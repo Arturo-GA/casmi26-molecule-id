@@ -31,7 +31,8 @@ puesto en una molécula de 350 Da vale cero. Por eso el pipeline es de recuperac
 
 Ver [docs/COMPETITION.md](docs/COMPETITION.md) para las reglas y el formato de datos,
 [docs/RESEARCH.md](docs/RESEARCH.md) para lo que se aprendió de los notebooks
-públicos y la literatura, y [docs/IDEAS.md](docs/IDEAS.md) para lo que falta probar.
+públicos y la literatura, y [docs/IDEAS.md](docs/IDEAS.md) para lo que falta probar y
+[docs/STRATEGY.md](docs/STRATEGY.md) para el plan con el que se intenta superar al top.
 
 ## Estructura
 
