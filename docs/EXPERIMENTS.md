@@ -6,7 +6,10 @@ exista); `LB` es el puntaje público de Kaggle. Los detalles de cada corrida van
 
 | id | fecha | descripción | MRR val | LB | notas |
 |---|---|---|---|---|---|
-| exp_000 | pendiente | v1: ventana ±10 ppm + propagación de análogos (sim³·Tanimoto), pool train+COCONUT, CPU | — | — | primer envío |
+| exp_000 | 17-sep-2026 | v1: ventana ±10 ppm + propagación de análogos (sim³·Tanimoto), pool train+COCONUT, CPU | — | **0.230** | 47.7 min de 9 h; sin validación propia todavía |
+
+Referencia del leaderboard el 17-sep-2026: top público 0.339, pelotón 0.32–0.34
+(mayormente forks del mismo notebook), búsqueda en librería sola ≈ 0.151.
 
 ## Plantilla de notas por experimento
 
