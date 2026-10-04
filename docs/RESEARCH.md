@@ -1,5 +1,11 @@
 # Qué se sabe hasta ahora (17-sep-2026, día 3 de la competencia)
 
+> Actualización del 4-oct-2026: este documento queda como foto del día 3. El techo
+> público pasó de 0.339 a 0.405 (canal de PubChem, candidatos generados y modelos
+> molécula → espectro). Lo nuevo está en [PUBLIC_PIPELINES.md](PUBLIC_PIPELINES.md),
+> [FORUM.md](FORUM.md) y [PAPERS.md](PAPERS.md); las conclusiones de diseño, en
+> [ARCHITECTURES.md](ARCHITECTURES.md).
+
 Resumen de lo leído en los notebooks públicos más votados, el tutorial oficial y la
 literatura. Las cifras entre paréntesis son las que reportan sus autores, no
 mediciones propias.

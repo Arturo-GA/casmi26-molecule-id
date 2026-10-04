@@ -112,3 +112,37 @@ para que el pico base sea 1.0.
 
 Usar `collision_energy_ev`, que es la columna convertida a la convención del test.
 `collision_energy_orig` es el valor crudo de cada fuente (eV, NCE, voltios o nada).
+
+## Aclaraciones posteriores (al 4-oct-2026)
+
+Tomadas de las reglas y de respuestas del anfitrión en el foro; el detalle y los números
+de hilo están en [FORUM.md](FORUM.md).
+
+**Reglas operativas.** Equipos de hasta 5; 5 envíos por día; 2 envíos finales. El
+leaderboard público usa ~33 % del test (~130 moléculas) y el privado el resto. Entrenar
+fuera de Kaggle y traer los pesos está permitido. Las GPU P100 están retiradas.
+
+**Métrica.**
+
+- Las soluciones se guardan sin estereoquímica antes de canonicalizar. La clave de la
+  métrica puede cambiar según se escriba o no la estereoquímica, así que conviene enviar
+  y deduplicar con SMILES sin estéreo.
+- Las entradas vacías se descartan antes de asignar rangos (`A;;B` deja a B en el
+  puesto 2).
+- En el scorer publicado (v13) un intento que RDKit no puede leer solo consume un puesto.
+  Aun así hay un reporte de 0.000 al rellenar con cadenas basura; el anfitrión lo está
+  investigando. Usar los 25 puestos, pero solo con candidatos reales.
+
+**Clases.** La clase 3 está ausente de PubChem y también de COCONUT. Las proporciones
+siguen ocultas; las estimaciones que circulan (16 / 45 / 39) salen de sondear el
+leaderboard.
+
+**Datos.** El test no incluye CCS ni movilidad iónica, a propósito. El `test.parquet`
+visible está hecho con filas de enveda-180. Hay una fuga pendiente de corrección: el test
+oculto parece reutilizar los `molecule_id` del visible.
+
+**Datos y modelos externos.** Prohibido todo lo entrenado con NIST. Permitidos
+explícitamente: estructuras de PubChem y COCONUT, CFM-ID 4, MassSpecGym y los modelos
+entrenados con él (incluidos ICEBERG y GLACIER con esos pesos), el release de Enveda-180
+en Zenodo y cualquier modelo abierto entrenado con `train.parquet`. Tabla completa en
+[RESOURCES.md](RESOURCES.md).

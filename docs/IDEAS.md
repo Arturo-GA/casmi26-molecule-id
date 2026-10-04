@@ -1,5 +1,12 @@
 # Ideas pendientes, en orden de rendimiento esperado por hora de trabajo
 
+> Revisión del 4-oct-2026: estas ideas, con la evidencia nueva a favor y en contra de cada
+> una y un criterio para aceptarlas, están en [BACKLOG.md](BACKLOG.md). Tres cambios de
+> fondo: la huella de consenso suave está medida peor que el máximo sobre análogos; la
+> fórmula no sirve como filtro de candidatos (reduce 1.4×); y el canal espectro → huella
+> ya no es lo único que separa al linaje público, que ahora usa modelos molécula →
+> espectro.
+
 Todo lo de aquí es CPU salvo donde se indique.
 
 ## Ya implementado (v1)

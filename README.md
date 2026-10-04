@@ -34,6 +34,26 @@ Ver [docs/COMPETITION.md](docs/COMPETITION.md) para las reglas y el formato de d
 públicos y la literatura, y [docs/IDEAS.md](docs/IDEAS.md) para lo que falta probar y
 [docs/STRATEGY.md](docs/STRATEGY.md) para el plan con el que se intenta superar al top.
 
+Investigación del 4-oct-2026 (foro completo, notebooks públicos, literatura y
+competencias previas), pensada para decidir qué arquitecturas probar:
+
+- [docs/ARCHITECTURES.md](docs/ARCHITECTURES.md): principios de diseño con su evidencia
+  y cuatro arquitecturas para probar. Empezar por aquí.
+- [docs/BACKLOG.md](docs/BACKLOG.md): experimentos concretos, con criterio para aceptar
+  cada uno, y lo que ya está descartado con evidencia.
+- [docs/VALIDATION.md](docs/VALIDATION.md): cómo medir sin engañarse (paneles, fugas,
+  ruido).
+- [docs/PUBLIC_PIPELINES.md](docs/PUBLIC_PIPELINES.md): qué hacen los notebooks públicos
+  (0.335 → 0.405) y cuánto vale cada pieza.
+- [docs/FORUM.md](docs/FORUM.md): mediciones, defectos de los datos y reglas aclaradas
+  por el anfitrión.
+- [docs/PAPERS.md](docs/PAPERS.md): unos 45 trabajos por etapa del pipeline, con
+  arquitectura, cifras, ablaciones y límites.
+- [docs/PAST_COMPETITIONS.md](docs/PAST_COMPETITIONS.md): CASMI anteriores y competencias
+  de Kaggle con estructura parecida.
+- [docs/RESOURCES.md](docs/RESOURCES.md): datos, pesos y herramientas externas, con su
+  elegibilidad y cifras de cómputo.
+
 ## Estructura
 
 ```
