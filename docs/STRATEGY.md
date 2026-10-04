@@ -1,5 +1,9 @@
 # Estrategia para superar al top 2 (escrita el 18-sep-2026)
 
+> Revisión del 4-oct-2026: el top público pasó de 0.353 a 0.471 y los notebooks públicos
+> llegan a 0.405. Qué se mantiene de este plan y qué cambia está en
+> [ARCHITECTURES.md](ARCHITECTURES.md) §5. El plan de abajo no se ha modificado.
+
 Estado: nuestro exp_000 = **0.230** (canales 1–2, sin ranker). Top público: m3r1al
 **0.353**, Ozymandias31415 **0.348**; ninguno tiene notebook público. Todo el pelotón
 0.33–0.35 desciende del mismo linaje público (prvsiyan → haideptry → beraterolelk):
