@@ -90,7 +90,7 @@ que aparece una sola vez.
 ## P5. Picos por encima del precursor e isótopos
 
 El test conserva picos hasta precursor + 2 Da. Medido por un equipo **[foro]** (hilo
-743254): la razón M+1/M0 en MS2 es casi insesgada cuando el precursor supera el 30 %
+[743254](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254)): la razón M+1/M0 en MS2 es casi insesgada cuando el precursor supera el 30 %
 del pico base y la energía es baja, lo que da el número de carbonos con ±25 %; pero
 solo es usable en ~41 % de las moléculas y añade +0.011 de MRR sobre la masa del
 precursor. M+2 sale suprimido ~9× y no sirve. Prioridad baja.
@@ -103,7 +103,7 @@ precursor. M+2 sale suprimido ~9× y no sirve. Prioridad baja.
 | 0.05 Da | Li 2021 | entropía |
 | 0.02 Da | GNPS de alta resolución (Bittremieux 2023) | redes |
 | 0.01 Da | notebooks públicos, este repo | todo |
-| 0.005 Da | [foro] 743254: +0.005 de MRR (t = 1.0) frente a 0.01 en MetFrag-lite | fragmentación in-silico |
+| 0.005 Da | [foro] [743254](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254): +0.005 de MRR (t = 1.0) frente a 0.01 en MetFrag-lite | fragmentación in-silico |
 | 10 mDa | Kong 2025 | subfórmulas |
 
 Una tolerancia en ppm es más ancha arriba y más estrecha abajo que una en Da. A
@@ -147,7 +147,7 @@ Convención `peso = intensidad^n × (m/z)^m`:
   cuando el espectro tiene poca entropía.
 - Dos mediciones del foro en contra de la raíz cuadrada: intensidad lineal mejor que
   sqrt en la similitud de entropía ponderada (notebook de prvsiyan) y en MetFrag-lite
-  (+0.017, t = 2.0, hilo 743254).
+  (+0.017, t = 2.0, hilo [743254](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254)).
 
 Lectura: no hay un exponente correcto. Probar por canal {1, 0.5, 0.25, regla de Li} y
 dejar que el ranker reciba la similitud con y sin peso como dos features.

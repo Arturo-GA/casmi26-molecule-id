@@ -4,6 +4,10 @@ Resumen de lo leído en los notebooks públicos más votados, el tutorial oficia
 literatura. Las cifras entre paréntesis son las que reportan sus autores, no
 mediciones propias.
 
+> Actualización del 4-oct-2026 en [research/](research/README.md): el leaderboard, la
+> receta pública y varias conclusiones de esta página cambiaron (ver
+> [research/01-estado-competencia.md](research/01-estado-competencia.md)).
+
 ## 1. Generar SMILES no funciona; recuperar y ordenar sí
 
 El tutorial oficial (`inversion/casmi-denovo-tutorial-notebook`) entrena un

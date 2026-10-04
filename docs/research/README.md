@@ -62,7 +62,8 @@ Los números de terceros son de sus autores. Nada de esto fue medido por nosotro
    compuestos que ya se han estudiado.
 4. **La búsqueda híbrida de NIST es el canal de análogos bien hecho**: reparte la
    abundancia de un pico entre su versión directa y su versión desplazada, no limita
-   ΔM, funciona mejor a baja energía y usa los 100 primeros hits, no solo el primero.
+   ΔM, funciona mejor a baja energía y saca información de toda la lista de hits, no
+   solo del primero.
 5. **El piso de intensidad se decide por canal.** El 93 % de los picos del test está
    por debajo del 1 % del pico base. La consulta timsTOF es ruidosa; la librería
    curada no, y limpiarla más la empeora.

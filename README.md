@@ -34,6 +34,11 @@ Ver [docs/COMPETITION.md](docs/COMPETITION.md) para las reglas y el formato de d
 públicos y la literatura, y [docs/IDEAS.md](docs/IDEAS.md) para lo que falta probar y
 [docs/STRATEGY.md](docs/STRATEGY.md) para el plan con el que se intenta superar al top.
 
+[docs/research/](docs/research/README.md) amplía la investigación al 4-oct-2026:
+reglas derivadas de la literatura sobre las librerías de NIST, del foro y del código
+público de Enveda, con un checklist priorizado en
+[docs/research/REGLAS.md](docs/research/REGLAS.md).
+
 ## Estructura
 
 ```
@@ -42,6 +47,7 @@ kaggle/kernel-metadata.json    metadatos del kernel (CPU, sin internet, datasets
 tests/test_kernels.py          pruebas de los núcleos numba, sin datos de la competencia
 tools/                         scripts para subir el kernel y enviar el submission
 docs/                          contexto de la competencia, investigación, ideas, bitácora
+docs/research/                 reglas por etapa del pipeline, licencias, bibliografía y tablas
 experiments/                   una carpeta por envío: config, métricas y notas
 ```
 

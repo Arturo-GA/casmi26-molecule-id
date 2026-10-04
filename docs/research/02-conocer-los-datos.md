@@ -30,9 +30,11 @@ leído en el código **[código]**:
   **la suma**.
 - **Un espectro por aducto y energía**, sumando microscans, y además **un espectro
   fusionado** cuando hay dos o más energías. El fusionado es una suma, no un promedio.
-- **Calibración** con clusters de formiato sódico. En positivo la constante usada es
-  la masa del Na neutro (22.989769) y no la de Na⁺ (22.989221): de ahí el desfase de
-  ~0.5 mDa en modo positivo (ver [01](01-estado-competencia.md), alertas).
+- **Calibración**: ajuste lineal de m/z por corrida contra iones de referencia, entre
+  ellos clusters de formiato sódico. En positivo la constante usada para esos
+  clusters es la masa del Na neutro (22.989769) y no la de Na⁺ (22.989221): de ahí
+  el desfase de ~0.5 mDa en modo positivo (ver [01](01-estado-competencia.md),
+  alertas).
 - Campos de calidad que el pipeline calcula y que **no** vienen en la competencia:
   entropía espectral normalizada, intensidad explicada por SIRIUS, nº de picos
   explicados, error mediano de los fragmentos en ppm, nº de microscans fusionados, CCS.
@@ -49,7 +51,7 @@ Consecuencias **[lectura]**:
    relativo (ver [03](03-preprocesamiento-espectros.md), P2).
 3. El espectro "fusionado 20,40,60" pesa más las energías con más señal total. En el
    test visible queda cerca del de 20 eV: fragmento medio / precursor = 0.57, frente a
-   0.64 a 20 eV, 0.44 a 40 eV y 0.36 a 60 eV ([foro], hilo 741423).
+   0.64 a 20 eV, 0.44 a 40 eV y 0.36 a 60 eV ([foro], hilo [741423](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741423)).
 
 ## 2. Las otras librerías de train
 
@@ -102,17 +104,17 @@ Todo **[foro]**, con el hilo o notebook entre paréntesis.
 | Problema | Tamaño | Qué hacer |
 |---|---|---|
 | Aducto etiquetado que no cuadra con la estructura (> 10 ppm) | 6.9 % de las filas de librerías de productos naturales (174 977 de 2 532 125) | limpiar o bajar peso en la librería |
-| De esos, rescatables con otro aducto | 40.1 %; **12 043 de 16 037 rescates son formiato `[M+CH2O2-H]-` mal etiquetado** | corregir el aducto en la librería (hilo 742087) |
+| De esos, rescatables con otro aducto | 40.1 %; **12 043 de 16 037 rescates son formiato `[M+CH2O2-H]-` mal etiquetado** | corregir el aducto en la librería (hilo [742087](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742087)) |
 | Aducto mal etiquetado en Enveda | 0 de 250 en `enveda-np-examples` | **no** gastar esfuerzo en re-hipotetizar el aducto del test |
 | Error del precursor > 20 ppm | ~120 000 filas | fuera de la librería de referencia, o ventana ancha solo para esa fuente |
 | Menos de 3 picos | ~99 000 filas | casi sin información: bajar peso |
 | Espectros idénticos byte a byte de la misma estructura | 57 642 filas | deduplicar antes de buscar |
-| Espectros idénticos con **estructuras distintas** | 22 pares (6 pares de isómeros; p. ej. bergapteno / xantotoxina, msdial vs riken) | excluir de train: enseñan que dos isómeros son indistinguibles (hilo 744446) |
+| Espectros idénticos con **estructuras distintas** | 22 pares (6 pares de isómeros; p. ej. bergapteno / xantotoxina, msdial vs riken) | excluir de train: enseñan que dos isómeros son indistinguibles (hilo [744446](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744446)) |
 | Misma configuración repetida para una estructura | 27 % de las filas | pesar por estructura, no por fila |
 | Varias energías fusionadas en un espectro | 19.5 % de las filas | tratar como tipo de adquisición aparte |
 | Sin energía de colisión | 13 % de las filas | codificar "desconocida", no imputar |
 | `base_peak_intensity` ausente | 46 % de las filas | no usarla como feature de librería: identifica la fuente, no la molécula |
-| Dímeros (`[2M+H]+`, `[2M+Na]+`, `[2M-H]-`) | 13 % de train, 0 en el test visible | fuera de la librería o del ranking (hilo 744011) |
+| Dímeros (`[2M+H]+`, `[2M+Na]+`, `[2M-H]-`) | 13 % de train, 0 en el test visible | fuera de la librería o del ranking (hilo [744011](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744011)) |
 | Precursor fuera de ~50–2 000 m/z | pocos (mín. 2, máx. ~2.4 millones) | error de unidades o de parseo: descartar |
 | Energía escrita como `60`, `60.0` y `[60.0]` | — | parsear a número antes de usar |
 | Energía en negativo guardada con signo menos en `collision_energy_orig` | — | usar `collision_energy_ev` |
@@ -126,7 +128,7 @@ Oficial (página de datos y host): ~400 moléculas, 1–16 espectros por molécu
 timsTOF, masas 157–1 159 Da, 10 aductos, sin CCS; se quitaron espectros con pico base
 < 1 000 cuentas y picos por encima de precursor + 2 Da.
 
-Del test visible **[foro]** (hilos 741423 y 741641). Ojo: es un marcador de formato
+Del test visible **[foro]** (hilos [741423](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741423) y [741641](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741641)). Ojo: es un marcador de formato
 sacado de train, así que esto describe el *formato* de los espectros Enveda, no la
 química del test oculto.
 
