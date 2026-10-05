@@ -10,6 +10,12 @@ Etiquetas: **[paper]**, **[LB]**, **[foro]**, **[lectura]** (inferencia nuestra)
 
 "Los compuestos que la gente mide suelen ser compuestos que la gente ya estudió."
 
+Las ediciones anteriores de CASMI están resumidas en
+[`../PAST_COMPETITIONS.md`](../PAST_COMPETITIONS.md), con la conclusión de que el prior
+es enorme cuando los compuestos son conocidos y nulo cuando son oscuros. Aquí van
+las cifras que lo sostienen y dos fuentes que allí no están (MetFrag y el prior
+taxonómico).
+
 Lo que dice la literatura **[paper]**:
 
 - **MetFrag** (Ruttkies et al. 2016): con PubChem, ordenar solo por número de
@@ -30,7 +36,9 @@ Lo que dice la literatura **[paper]**:
   puesto de 214 a 1 510 (de 2 107) para una librería in-silico, y de 975 a 1 508 para
   SIRIUS. El test no trae organismo, así que no es aplicable tal cual.
 
-Lo que se midió en esta competencia:
+Lo que se midió en esta competencia (cifras del notebook v29; el resumen del notebook
+v44 atribuye al mismo prior +0.002, `../PUBLIC_PIPELINES.md` §1; todas están por debajo
+del ruido del LB público):
 
 - `pop = log(1 + nº de sustancias PubChem) + log(1 + nº de artículos PubMed)`.
 - En la lista solo-PubChem, `z(huella) + 0.25·pop`: **+0.004 [LB]**.
@@ -74,7 +82,7 @@ score(c) = 1/(3 + r_principal) + 0.6/(3 + r_segundo)
 ```
 
 - 0.390 → 0.413 al pasar a la base v4n y añadir el segundo motor con esta fusión
-  **[LB]**.
+  **[LB]**. El resumen de v44 atribuye a la fusión sola +0.008.
 - Un candidato que solo propone el segundo motor vale como mucho 0.6/4 = 0.15, menos
   que el tercero de la lista principal (1/6): no puede desplazar a los tres primeros.
 - La fusión se aplica solo cuando no hay match fuerte de librería (`lib_max < 0.9`).
@@ -88,7 +96,7 @@ score(c) = 1/(3 + r_principal) + 0.6/(3 + r_segundo)
 - Las respuestas que no quedan primeras están justo debajo: en 250 consultas de
   clase 2 simulada, 100 quedaron entre los puestos 2 y 25, de ellas 36 en el 2 y 23 en
   el 3; solo 4 faltaban del pool **[foro]** (hilo [742055](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742055)). Los puestos 10–25 valen
-  casi nada (0.04–0.1 cada uno), así que son el sitio donde arriesgar.
+  casi nada (0.04–0.1 cada uno): arriesgar ahí es gratis, pero también rinde poco.
 - Una molécula del LB público vale ~0.0077 (1/130); una del test completo, 0.0025.
 
 Consecuencias:
@@ -166,9 +174,12 @@ Regla de inserción **[lectura]**, derivada de lo anterior:
 1. Generar solo cuando la evidencia de librería es débil (`lib_max` bajo) **y** hay
    análogos fuertes con ΔM en la lista de transformaciones conocidas.
 2. Pocos candidatos (decenas), todos con la fórmula que exige la masa.
-3. Meterlos en la cola (puestos 15–25), nunca por delante de candidatos del pool,
-   salvo que el simulador de espectro los prefiera con margen claro dentro de su grupo
-   de fórmula.
+3. La cola (puestos 16–25) es segura pero casi no vale: aunque toda la clase 3 se
+   acertara en el puesto 16 sumaría +0.024 ([`../ARCHITECTURES.md`](../ARCHITECTURES.md)
+   §1.1). Un candidato generado solo rinde si entra arriba, y solo debe entrar arriba
+   con una probabilidad calibrada de que la respuesta esté fuera del pool (§3.7 del
+   mismo documento) o cuando el simulador de espectro lo prefiere con margen claro
+   dentro de su grupo de fórmula.
 4. Medir por separado: respuestas nuevas ganadas y respuestas existentes desplazadas.
 
 ## Reglas
@@ -182,5 +193,5 @@ Regla de inserción **[lectura]**, derivada de lo anterior:
   fiables por ranuras fijas.
 - **K5.** Deduplicar por la clave del scorer; 25 candidatos válidos siempre.
 - **K6.** Promediar semillas del ranker; features de margen y de tamaño de grupo.
-- **K7.** Candidatos generados: pocos, con compuerta, a la cola, juzgados por el
-  simulador.
+- **K7.** Candidatos generados: pocos, juzgados por el simulador, y arriba solo con
+  probabilidad calibrada; la cola sola no paga.

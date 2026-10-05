@@ -65,6 +65,10 @@ Reglas prácticas:
   dio +0.0000: el ajuste eligió peso cero en 10 de 10 particiones **[foro]** (hilo
   [742055](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742055)).
 
+El linaje público midió lo mismo desde otro lado: el 72 % de los candidatos de la
+ventana ya comparte la fórmula verdadera y filtrar por fórmula predicha reduce el
+conjunto solo 1.4× ([`../PUBLIC_PIPELINES.md`](../PUBLIC_PIPELINES.md) §2).
+
 En CASMI 2022 el patrón es el mismo: los mejores acertaron el aducto en 94–96 % de los
 retos y la fórmula en 94–95 %, pero la clase química solo en 69–75 % y la estructura
 2D en 29–38 % (página de resultados del Fiehn Lab).
@@ -85,6 +89,11 @@ Convierte "230 picos" en "los picos que este candidato podría explicar".
 - pérdidas neutras con fórmula asignada: `−C6H10O5` es una hexosa aunque el precursor
   sea desconocido.
 
+**Vocabulario fijo de fórmulas.** En NIST-20, 10 000 fórmulas de ion producto y de
+pérdida neutra explican el 98 % de las cuentas de iones de moléculas no vistas
+(Murphy et al. 2023). Es la base para tokenizar espectros por fórmula; ver
+[03](03-preprocesamiento-espectros.md), P13.
+
 **Estadística de fragmentos por fórmula.** Un participante propone medir, una vez
 conocida la fórmula, la plausibilidad de cada subfórmula de fragmento dada la fórmula
 total, la energía y la frecuencia de ese fragmento en las librerías (hilo [745468](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745468)).
@@ -103,6 +112,12 @@ El test no trae MS1 ni patrón isotópico completo. Tres enfoques publicados:
   casi a la par del ganador en modo positivo.
 - **SIRIUS** (Dührkop et al. 2019) **[paper]**: árboles de fragmentación. No es
   utilizable aquí (ver [09](09-modelos-y-licencias.md)).
+
+Comparación directa sobre NIST23 y MoNA ([`../PAPERS.md`](../PAPERS.md) §3): MIST-CF
+reentrenado en el dominio supera a SIRIUS en `[M+H]+` (top-5 de 0.87–0.99), pero en
+los aductos en fuente se invierte: `[M+H-H2O]+` 0.16–0.36 frente a 0.73–0.95 de
+SIRIUS, y `[M+H-2H2O]+` 0.00–0.15 frente a 0.95–1.00. Tres de los diez aductos del
+test son de ese tipo.
 
 Solo hace falta predecir la fórmula para **candidatos generados** (clase 3). Para los
 de base de datos, la fórmula viene con el candidato.

@@ -1,95 +1,173 @@
-# Reglas, por prioridad
+# Reglas derivadas de NIST, como experimentos
 
-Todas las reglas de las páginas 02–09 en una lista, ordenadas por cuánta evidencia
-tienen y cuánto mueven el score. El código entre paréntesis lleva a la página donde
-está el detalle y la fuente.
+[`../BACKLOG.md`](../BACKLOG.md) ya lista los experimentos que salen del foro, de los
+notebooks públicos y de la literatura de modelos (E00–E61). Esta página añade los que
+salen de la literatura sobre las librerías de NIST y del código de Enveda, numerados
+N01–N16 para no chocar, con el mismo formato. Al final, la correspondencia entre las
+reglas de esta carpeta y los experimentos que ya existen.
 
-Evidencia: **[LB]** medido en el leaderboard por otro equipo · **[foro]** medido en la
-validación de otro · **[paper]** · **[host]** · **[lectura]** hipótesis nuestra.
+Paneles (C1, C2, ISO): los de [`../VALIDATION.md`](../VALIDATION.md) §2. Todo lo de aquí
+es hipótesis hasta medirlo: la evidencia es de otros datos (NIST, GNPS) o de otros
+pipelines.
 
-## A. Bloqueantes: sin esto lo demás no se puede medir o no cuenta
+## Bloque N1. El canal de análogos al estilo de NIST
 
-| # | Regla | Evidencia |
-|---|---|---|
-| A1 | Nada de NIST, METLIN ni librerías de fabricantes, ni modelos entrenados con ellos. Excepción única: CFM-ID 4. (L1) | [host] |
-| A2 | Agrupar, unir, deduplicar y partir por la **clave del scorer** (InChIKey14 tras canonicalizar tautómeros con RDKit 2026.03.3), no por el `inchikey14` almacenado. (D3, V1, K5) | [foro] |
-| A3 | Validación con identidades disjuntas y **cero auto-coincidencias** de librería en el conjunto retenido. `enveda-np-examples` retenido por nombre de librería no vale. (V1, V2) | [foro] [LB] |
-| A4 | Panel de isómeros de la misma fórmula como métrica de desarrollo, construido desde más de un dataset. (F1, V6) | [foro] |
-| A5 | Todo lo que dependa de las masas del test se calcula dentro de la corrida. Nada precalculado con el test visible. | [foro] |
-| A6 | No construir sobre la fuga de `molecule_id`. | [foro] |
-| A7 | Solo SMILES válidos en la lista; 25 siempre; sin duplicados por clave del scorer. (K5) | [host] [LB] |
+`ARCHITECTURES.md` §3.3 da el canal por saturado: más análogos, ventana más ancha,
+consenso suave o normalizar por instrumento no suman. Estos experimentos cambian otra
+cosa: cómo se emparejan los picos, qué energía se compara y cómo se lee la lista.
 
-## B. Lo que movió el leaderboard a otros
+**N01. Emparejamiento pico a pico con reparto de abundancia.** Qué: sustituir
+`max(similitud directa, similitud desplazada)` por el espectro híbrido de NIST: cada
+pico de librería se empareja directo, desplazado ΔM o de las dos formas, y en ese caso
+su abundancia se reparte. Por qué: es el algoritmo con el que NIST obtiene 85 % de hits
+de la misma clase y 93 % en el mejor hit; en su ejemplo de flavonoides un análogo pasa
+de 0 a 990 ([04](04-busqueda-y-analogos.md) §2 y §4). Medir: C2 solo con análogos
+(referencia ajena 0.52) y el diagnóstico de esqueleto de [08](08-validacion.md) §3.
+Costo: un núcleo numba nuevo. Riesgo: comprobar antes en `refs/prvsiyan_*` si su
+búsqueda ya empareja pico a pico; si lo hace, lo nuevo es solo el reparto.
 
-| # | Regla | Efecto reportado | Evidencia |
-|---|---|---|---|
-| B1 | Modelo espectro→huella leyendo todos los espectros de la molécula a la vez, con aducto, polaridad y energía. | base de todas las recetas > 0.30 | [LB] |
-| B2 | Simulador de espectro (ICEBERG / GLACIER con pesos MassSpecGym) reordenando **dentro de cada grupo de la misma fórmula**, con z-score por grupo. (F2) | +0.013 | [LB] |
-| B3 | GLACIER solo en espectros `[M+H]+`. (F3) | +0.006 | [LB] |
-| B4 | Prior de popularidad de PubChem, `log(1+sustancias) + log(1+artículos)`, como término aditivo pequeño (0.15–0.25) sobre el score estandarizado. Nunca sobre candidatos generados. (K1) | +0.014 | [LB] [paper] |
-| B5 | Segundo motor independiente y fusión por rangos recíprocos `1/(3+r₁) + 0.6/(3+r₂)`, solo cuando no hay match fuerte de librería. (K3) | ≈ +0.015 a +0.02 (mezclado con un cambio de base) | [LB] |
-| B6 | Canal solo-PubChem con compuerta (`lib_max < 0.9`) e inserción por ranuras fijas. (K4) | incluido en la receta de 0.37–0.39 | [LB] |
-| B7 | Reconsiderar la restricción solo-CPU: B2 necesita GPU y la GPU está permitida. (F8) | — | [lectura] |
+**N02. Energía del espectro representante.** Qué: elegir el representante de cada
+estructura para la búsqueda de análogos por energía baja (la menor disponible, o
+≤ 25 eV) en vez de "el de más picos", y lanzar la consulta de 20 eV antes que las de
+40 y 60. Por qué: "la búsqueda híbrida funciona mejor a energías bajas" (Cooper 2019 y
+ASMS 2020); a energía alta los fragmentos pequeños coinciden con compuestos sin
+relación. El espectro con más picos tiende a ser el de mayor energía o el fusionado
+(lectura nuestra). Medir: C2 por energía de consulta y de referencia. Riesgo: prvsiyan
+midió que tres espectros por estructura rinden peor que uno; aquí se cambia cuál, no
+cuántos.
 
-## C. Reglas de NIST y de la literatura para los canales que ya tenemos
+**N03. Subestructura común de la lista más ΔM.** Qué: MCS con umbral de los mejores m
+de n análogos (`rdFMCS.FindMCS(..., threshold=m/n)`), una por molécula de consulta;
+features por candidato: contiene la MCS, tamaño relativo de la MCS, y si la fórmula que
+le sobra respecto de la MCS es una transformación conocida. Por qué: es el método de
+NIST para leer la lista entera (ASMS 2020, [04](04-busqueda-y-analogos.md) §5), y ataca
+el fallo conocido de la propagación por Tanimoto: premia duplicados de los análogos
+cuando la respuesta es un derivado. Medir: ISO y C2. Costo: medio; `FindMCS` necesita
+tiempo límite. Riesgo: con análogos de esqueletos distintos la MCS queda diminuta; por
+eso se usa el tamaño relativo como feature y no como filtro.
 
-| # | Regla | Evidencia |
-|---|---|---|
-| C1 | Canal de análogos al estilo de la búsqueda híbrida: emparejar pico a pico con desplazamiento ΔM y **repartir la abundancia** cuando un pico coincide directo y desplazado. (B1) | [paper] |
-| C2 | No limitar ΔM; convertir "ΔM es una transformación conocida" en feature. (B2) | [paper] |
-| C3 | Análogos: más peso a la vista de **baja energía** (20 eV); exigir ≥ 6 picos emparejados; bajar la nota con pocos picos. (B4, B5) | [paper] |
-| C4 | Usar decenas de análogos, no el mejor; añadir la media sobre los vecinos estructurales del candidato además del máximo. (B6) | [paper] |
-| C5 | Desconfiar de la evidencia de análogo cuando el espectro es la pérdida de un conjugado (azúcar, glucurónido, sulfato). (B7) | [paper] |
-| C6 | Un hit de identidad con la misma masa puede ser un isómero: no anclarlo sin evidencia que separe isómeros. (B8) | [paper] |
-| C7 | Piso de intensidad por canal y por lado: 1 % para identidad, 0.1–0.2 % + top-k para análogos y fragmentos. No "limpiar más" la librería curada. (P1, D4) | [paper] [foro] |
-| C8 | Sin peso por m/z. Exponente de intensidad a probar por canal {1, 0.5, 0.25, regla de Li}. No pesar espectros con un pico dominante (> 70 % de la intensidad). (P7) | [paper] |
-| C9 | Excluir la zona del precursor de la similitud; usar su intensidad relativa como feature. (P4) | [paper] |
-| C10 | MetFrag-lite parsimonioso: 2ª ruptura a 0.6×, intensidad lineal, 0.005 Da, H de −2 a +3, sin 3ª ruptura. (F4) | [foro] |
-| C11 | Pérdidas neutras con fórmula como evidencia **solo positiva**, tolerancia ≤ 0.005–0.01 Da. (F5) | [paper] |
-| C12 | Masa neutra = mediana sobre todos los espectros de la molécula; ventana 8.5–10 ppm; no re-hipotetizar aductos del test. (M1–M3) | [foro] |
-| C13 | Limpiar la librería: formiatos mal etiquetados, precursores a > 20 ppm, dímeros, duplicados, pares idénticos con etiquetas en conflicto, espectros de < 3 picos. (D2) | [foro] |
-| C14 | Entrenar modelos y rankers con negativos de la **misma fórmula**. (F7) | [paper] |
-| C15 | Promediar semillas del ranker; features de margen entre primero y segundo y de tamaño del grupo de fórmula. (K6) | [foro] [paper] |
+**N04. Nota ajustada y features de lista.** Qué: dar al ranker, por cada hit, el número
+de picos emparejados y la diferencia entre el coseno y una nota rebajada cuando son
+menos de cuatro; por cada consulta, el margen entre el primer hit y el segundo y el
+número de compuestos distintos a menos de 0.05 del mejor. Por qué: así separa NIST
+identificación de coincidencia (guía de NIST 20; Stein 1994, citado en Cooper 2019); y
+un hit de identidad con la misma masa puede ser un isómero. Medir: C1, mirando los
+anclajes falsos. Relación: `ARCHITECTURES.md` §3.7 ya propone el margen para estimar
+el nivel del pool.
 
-## D. Hipótesis nuestras, baratas de probar
+**N05. Consultas con aducto en fuente.** Qué: para `[M-H2O+H]+`, `[M-2H2O+H]+` y
+`[M-H2O-H]-`, añadir una búsqueda sin filtro de precursor contra los espectros
+`[M+H]+` / `[M-H]-` (modo "en fuente" de NIST), calcular ΔM sobre masa neutra, y
+reportar todos los paneles separados por aducto. Por qué: son 3 de los 10 aductos del
+test; NIST los trata como precursores propios (32 % de NIST 20); los modelos entrenados
+con `[M+H]+` fallan en ellos ([04](04-busqueda-y-analogos.md) §7). Medir: C1 y C2
+restringidos a esos aductos. Relación: la "librería con desplazamiento de aducto" de
+megayak en `PUBLIC_PIPELINES.md`.
 
-| # | Hipótesis | De dónde sale |
-|---|---|---|
-| D1 | Piso en **cuentas absolutas** para la consulta, usando `base_peak_intensity`. (P2) | código de Enveda-180 |
-| D2 | Filtrar picos por **subfórmula** de la fórmula del candidato (10 mDa, admitiendo radicales). (P3, M5) | Kong 2025 |
-| D3 | Restar ~0.5 mDa a los m/z en modo positivo antes de asignar subfórmulas. (M6) | hilo [743395](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743395) |
-| D4 | Peso por masa relativa (α ≈ 1.8) y por rareza del fragmento en MetFrag-lite. (F4) | Ruttkies 2016 |
-| D5 | Tolerancia híbrida `max(0.005 Da, 20 ppm)`. (P6) | NIST usa ppm |
-| D6 | Para aductos en fuente (`[M-H2O+H]+`…), buscar sin filtro de precursor contra espectros `[M+H]+`. (B9) | modo "en fuente" de NIST |
-| D7 | Localizar la modificación con los picos desplazados para desempatar derivados isoméricos. (B10) | ModiFinder |
-| D8 | Simulador propio ajustado con `enveda-180` para predecir intensidades en estilo timsTOF. (F, §5) | hilo [744343](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744343) |
-| D9 | Comparar intensidades relativas entre energías para isómeros de posición. (F6) | Cooper 2019 |
-| D10 | Unir picos casi duplicados en los espectros fusionados. (P8) | código de Enveda-180 |
+**N06. ΔM con nombre.** Qué: feature "el ΔM entre consulta y análogo está en la tabla
+de transformaciones" ([tablas/delta_masas.csv](tablas/delta_masas.csv)) y, mejor,
+"cuántas veces aparece ese ΔM entre pares de train con Tanimoto alto". Por qué: la
+librería de sospechosos descartó los ΔM vistos menos de 10 veces por ser emparejamientos
+espurios; los cinco más frecuentes son H₂, C₂H₄, CH₂, H₂O y O (Bittremieux 2023).
+Medir: C2. Relación: da el orden de transformaciones para E50.
 
-## E. Lo que no hay que hacer (ya lo pagó otro)
+## Bloque N2. Preprocesamiento
 
-| # | No hacer | Costo medido |
-|---|---|---|
-| E1 | Ampliar el generador de clase 3 sin compuerta | −0.024 [LB] |
-| E2 | Un router aprendido que ponga primero a PubChem | −0.069 [LB] |
-| E3 | Añadir PubChem entero como pool sin un separador de isómeros | de ruido a catastrófico [LB] [foro] |
-| E4 | Flags de bases curadas o NP-likeness como features de orden | baja el LB [foro] |
-| E5 | Permitir una tercera ruptura de enlace en la fragmentación in-silico | −0.031 [foro] |
-| E6 | Ajustar el modelo de huellas con `enveda-180` y validar en np-examples | 0.337 → 0.328 [LB] |
-| E7 | Ajustar hiperparámetros y medir en el mismo panel | infla 2.8× [foro] |
-| E8 | Simular clase 3 borrando la respuesta del pool | sobreestima 3× [foro] |
-| E9 | Elegir entre variantes con el LB público | ruido ±0.016 [foro] |
-| E10 | Invertir en "acertar la fórmula" para candidatos de base de datos | peso 0 en 10 de 10 particiones [foro] |
-| E11 | Re-hipotetizar el aducto de las consultas del test | 0 de 250 lo necesitan [foro] |
-| E12 | Pesos de propensión de enlace escritos a mano | −0.002 [foro] |
+**N07. Piso en cuentas absolutas para la consulta.** Qué: además del piso relativo,
+descartar picos con menos de c cuentas (`intensidad × base_peak_intensity`), c entre 3
+y 10. Por qué: los espectros Enveda son sumas de cuentas crudas sin consenso; con pico
+base de 1 000, el 0.1 % es una cuenta ([02](02-conocer-los-datos.md) §1). Medir: C1, C2
+e ISO por decil de `base_peak_intensity`. Riesgo: solo aplica a la consulta; en train
+falta el campo en el 46 % de las filas.
 
-## Orden sugerido
+**N08. Similitud sobre el rango de m/z común.** Qué: comparar consulta y referencia
+solo por encima del mayor de sus m/z mínimos, o pasar al ranker la fracción de
+intensidad de la consulta que cae fuera del rango de la referencia. Por qué: es el
+comportamiento por defecto del buscador de NIST; la trampa de iones corta por debajo de
+~1/3 del precursor. Medir: C1 con consulta timsTOF y referencia de otra familia.
 
-1. A2–A4: clave del scorer, partición limpia y panel de isómeros. Sin esto no se
-   distingue una mejora de un artefacto.
-2. C13, C7, C12: limpiar la librería y fijar el preprocesamiento por canal.
-3. C1–C4: reescribir el canal de análogos como búsqueda híbrida.
-4. B1: modelo de huellas. Es el escalón obligatorio.
-5. B2–B4: simulador dentro del grupo de fórmula y prior de popularidad.
-6. B5: fusión con un segundo motor.
-7. D1–D10, una por una contra el panel de isómeros.
+**N09. Exponente de intensidad por canal y "no pesar" con pico dominante.** Qué: probar
+{1, 0.5, 0.25, regla de entropía} por canal; desactivar el realce de picos pequeños
+cuando un pico supera el 70 % de la intensidad. Por qué: el paper de Enveda sobre pesos
+(coautor: el host) encuentra que realzar los picos pequeños ayuda en general y
+perjudica en espectros de un pico dominante, sobre todo glicósidos; y que los pesos por
+m/z de Stein & Scott empeoran la búsqueda MS/MS ([03](03-preprocesamiento-espectros.md),
+P7). Relación: prvsiyan ya midió lineal con entropía mejor que raíz. Medir: C1 y C2,
+separando los espectros con pico dominante.
+
+**N10. Vocabulario fijo de fórmulas.** Qué: asignar a cada pico de train la subfórmula
+más cercana de su molécula, y quedarse con las ~10 000 fórmulas de producto y de
+pérdida más frecuentes. Primer número a sacar: qué fracción de la intensidad de los
+espectros timsTOF explica ese vocabulario. Por qué: en NIST-20 explica el 98 % (GrAFF-MS,
+de Enveda). Usos: tokens para el modelo de huellas, similitud a nivel de fórmula,
+pérdidas neutras con nombre. Relación: E27 (limpieza por fórmula del candidato) y los
+codificadores por subfórmula de `PAPERS.md` §4. Costo: medio, una vez, fuera de la
+corrida.
+
+**N11. Dos filtros de librería más.** Qué: (a) marcar espectros cuya razón nº de picos
+/ m/z del precursor esté fuera de los percentiles 10–90 de su energía; (b) para
+estructuras con tres fuentes o más, marcar el espectro que no se parece a los demás.
+Por qué: (a) es el filtro de Enveda al evaluar GrAFF-MS en GNPS; (b) es la regla de
+NIST para encontrar errores entre librerías. Medir: C1, C2 y recall de análogos, como
+en E10. Riesgo: quitar de más.
+
+## Bloque N3. Fragmentación y fórmula
+
+**N12. Peso por masa relativa y por rareza en la fragmentación in-silico.** Qué: sobre
+E13, pesar cada pico explicado por `(m/z relativo)^α` con α entre 1 y 2, y por el
+inverso de la fracción de candidatos del grupo que también lo explican. Por qué: MetFrag
+usa α = 1.84; el fragmentador "lite" trata igual un pico de m/z 80 que uno de 300, y
+dos isómeros comparten casi todos sus fragmentos pequeños. Medir: ISO. Riesgo: en el
+foro, penalizar fragmentos "alcanzables por muchas vías" restó; esto pesa por rareza
+entre candidatos, que es otra cosa, pero puede fallar igual.
+
+**N13. Pérdidas neutras con fórmula, solo como evidencia positiva.** Qué: features
+"la consulta muestra la pérdida X y el candidato tiene la subestructura que la
+produce", para azúcares y acilos ([tablas/perdidas_neutras.csv](tablas/perdidas_neutras.csv)),
+con tolerancia ≤ 0.005–0.01 Da. No usar la ausencia de la pérdida. Por qué:
+especificidad de 99 % y sensibilidad de 35–86 % sobre NIST11 y MassBank (MS2Analyzer);
+pares frecuentes difieren en 0.02 Da (hexosa y cafeoilo). Medir: ISO restringido a
+candidatos con y sin la subestructura.
+
+**N14. Siete Reglas de Oro para candidatos generados.** Qué: filtrar por las tablas de
+[05](05-masa-aductos-formula.md) §5 las fórmulas de los candidatos de E50 y E51. Por
+qué: solo el 0.6 % de las fórmulas de PubChem no las pasa. Costo: horas.
+
+**N15. Intensidades relativas entre energías.** Qué: para candidatos que son isómeros
+de posición, comparar cómo cambia la intensidad de los mismos fragmentos de 20 a 40 a
+60 eV. Por qué: los isómeros 6-C y 8-C glicosilados comparten fragmentos y difieren en
+abundancias (Cooper 2019). Prioridad baja: en el foro una feature de "profundidad por
+energía" separó isómeros en una cohorte y movió 4 moléculas de 249.
+
+**N16. Calibración del desfase en modo positivo.** Ya propuesta en
+`ARCHITECTURES.md` §3.2 (estimar el desfase dentro de la corrida con los aciertos de
+librería). El origen del desfase está identificado en el código de Enveda-180: la
+constante de Na usada para los clusters de formiato en positivo
+([02](02-conocer-los-datos.md) §1). Importa para N10, N13 y E27.
+
+## Correspondencia con BACKLOG.md
+
+| Regla de esta carpeta | Experimento que ya la cubre |
+|---|---|
+| Clave del scorer en todo el código (02 D3) | E00 |
+| Limpieza de la librería: formiato, dímeros, duplicados (02 D2) | E10; N11 añade dos filtros |
+| Ventana de masa y sesgo (05 M1–M2) | E16 |
+| MetFrag-lite parsimonioso (06 F4) | E13; N12 añade dos pesos |
+| Filtrar picos por subfórmula del candidato (03 P3, 05 M5) | E27 |
+| Localizar la modificación con picos desplazados (04 B10) | E26 |
+| Simulador de espectro dentro del grupo de fórmula (06 F2–F3) | E21–E24 |
+| Negativos de la misma fórmula (06 F7) | E23, E41 |
+| Prior de popularidad como término pequeño (07 K1) | E34 |
+| Fusión de motores (07 K3) | E60 |
+| Compuerta e inserción de candidatos de fuera del pool (07 K4, K7) | E31, E32, E52 |
+| Candidatos generados (07 §5) | E50, E51; N14 añade el filtro de fórmula |
+
+## Por dónde empezar
+
+Después del bloque 0 de `BACKLOG.md` (sin paneles no se mide nada):
+
+1. N07 y N08: son una línea de código cada uno y afectan a todos los canales.
+2. N01 y N02: rehacer el núcleo del canal que ya existe.
+3. N05: tres de diez aductos del test.
+4. N03: la apuesta con más base para que los análogos dejen de premiar duplicados.
+5. N10: abre el camino a E27 y a un modelo de huellas por fórmulas.

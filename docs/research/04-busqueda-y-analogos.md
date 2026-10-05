@@ -5,7 +5,15 @@ reinventa la **búsqueda híbrida** de NIST. Esta página describe el original c
 parámetros, lo que NIST midió con él, y lo que aportan los métodos abiertos
 posteriores.
 
-Fuente principal: Cooper et al. 2019, *Anal. Chem.* 91, 13924 (texto completo leído).
+Fuentes principales, leídas completas: Cooper et al. 2019, *Anal. Chem.* 91, 13924; la
+presentación de Cooper, Mak y Stein en ASMS 2020 ("Beyond the Top Hit"); y la guía
+"Information for NIST 20 Tandem Library Users".
+
+Contexto: [`../ARCHITECTURES.md`](../ARCHITECTURES.md) §3.3 considera saturado el
+canal de análogos tal como lo implementa el linaje público (más análogos, ventana más
+ancha o consenso suave no suman). Lo de aquí no es "más de lo mismo": son tres cosas
+que ese linaje no hace (repartir abundancia pico a pico, elegir la energía, y leer la
+lista de hits como una subestructura común más un ΔM).
 Etiquetas: **[paper]**, **[foro]**, **[lectura]** (inferencia nuestra, a validar).
 
 ## 1. Los tres modos de búsqueda de NIST
@@ -26,6 +34,16 @@ con el mismo precursor.
   contaminantes y no penalizan.
 - Si la librería contiene isómeros, también dan hits de identidad altos, "y no hay
   forma fácil de saber cuál es el correcto".
+- La guía de NIST 20 distingue dos números por hit: el *Dot Product* (999 = idéntico)
+  y el *Score*, que se rebaja cuando hay pocos picos, en general menos de cuatro. Un
+  espectro de un solo pico que coincide da 999 de producto punto y un Score mucho
+  menor. La diferencia entre ambos es su estimación de la incertidumbre.
+- Recomienda mostrar siempre tres columnas en la lista: tipo de precursor, tipo de
+  instrumento y energía. Una búsqueda devuelve muchos hits del mismo compuesto (varias
+  energías, precursores y métodos de fragmentación) y hay que colapsarlos.
+- Tamaño de la librería sobre la que se midió todo esto: NIST 17 tiene 574 826
+  espectros de 40 266 precursores de 13 808 compuestos; NIST 20, 1.3 millones de
+  espectros de 186 000 precursores de 31 000 compuestos.
 
 **En fuente (in-source).** Para cuando el precursor no coincide con ninguno de la
 librería, por fragmentación o aducción en la fuente. Sustituye el filtro de precursor
@@ -131,7 +149,63 @@ O-glicósidos pierden el azúcar entero; los C-glicósidos fragmentan el propio 
 Vitexina, el isómero 8-C, dio hit de **identidad**: los isómeros de posición comparten
 fragmentos y solo cambian las abundancias relativas.
 
-## 5. Qué añade la literatura abierta
+## 5. Más allá del primer hit: la lista como subestructura común más un ΔM
+
+Presentación de NIST en ASMS 2020 **[paper]**. Parte de una crítica a las tres formas
+de medir si un hit se parece a la consulta:
+
+- pertenencia a una clase química: las definiciones son arbitrarias y dejan fuera
+  parecidos útiles;
+- huellas moleculares: codifican mejor la conectividad local que los rasgos
+  estructurales grandes;
+- **subestructura común máxima (MCS)** sobre el grafo: favorece subestructuras grandes.
+
+El método:
+
+1. Tomar los mejores n hits de la búsqueda híbrida.
+2. Calcular la MCS de **los mejores m de esos n** con `FindMCS` de RDKit y su argumento
+   `threshold`, que permite dejar fuera una fracción de las estructuras. Así sale una
+   MCS útil aunque algunos hits no tengan relación con la consulta. Ejemplos de la
+   presentación: "2 de 3–10", "5 de 5–10", "mejores 3 de los 5 primeros".
+3. Calcular el **ΔM de la MCS**: masa de la consulta − masa de la MCS. Es lo que le
+   falta a la subestructura común para ser la molécula, y se busca en una tabla de
+   modificaciones comunes (en su ejemplo aparecen −14.0157, 162.0528 y 176.0109).
+4. Para isómeros de posición en anillos fusionados: `FindMCS` con "anillo solo
+   coincide con anillo" y "solo anillos completos".
+
+Dos medidas, con el tamaño de un grafo |G| = átomos pesados + enlaces:
+
+- `C3 = |G_MCS| / min(|G_hit|, |G_consulta|)`: cuánto de la más pequeña cubre la MCS;
+- `HQ = |G_MCS de la lista| / |G_consulta|`: tamaño relativo de la MCS de la lista.
+
+Con `C3 = 1` y `HQ < 1`, la MCS está completamente incluida en la consulta: es su
+esqueleto, y el resto es ΔM.
+
+Conclusiones de la presentación: la información estructural está repartida por toda
+la lista y la MCS con umbral ayuda a extraerla; hay que fijarse en el tipo de hit
+(sobre todo los hits de identidad, que son isómeros) y en el ΔM de la MCS; la búsqueda
+híbrida funciona mejor a energías bajas.
+
+Para nosotros **[lectura]**. La propagación actual puntúa `sim(a)^p · Tanimoto(c, a)`,
+y el análisis del linaje público explica por qué falla: el Tanimoto lo maximizan los
+casi-duplicados de los análogos, mientras que la respuesta suele ser un *derivado*
+(Tanimoto mediano 0.83 con su mejor análogo, casi siempre a ±CH₂ o ±O;
+[`../PUBLIC_PIPELINES.md`](../PUBLIC_PIPELINES.md) §2). La receta de NIST modela justo
+eso. Como features por candidato:
+
+- **contiene la MCS** de los mejores m de n análogos (sí/no, o `C3` contra la MCS);
+- **la parte que no es MCS tiene la fórmula que exige el ΔM**: masa del candidato −
+  masa de la MCS dentro de la tolerancia, que para candidatos de la ventana se cumple
+  siempre, así que lo informativo es si esa diferencia de *fórmula* es una
+  transformación conocida ([tablas/delta_masas.csv](tablas/delta_masas.csv));
+- tamaño relativo `HQ`: una MCS pequeña no dice nada.
+
+Premia a un derivado del esqueleto común y no premia especialmente a un duplicado de
+un análogo concreto. Costo: `FindMCS` es exponencial en el peor caso; hay que ponerle
+tiempo límite y calcular una MCS por molécula de consulta, no por candidato (luego
+comprobar si cada candidato la contiene es una búsqueda de subestructura, barata).
+
+## 6. Qué añade la literatura abierta
 
 **Coseno modificado frente a pérdidas neutras** (Bittremieux et al. 2022) **[paper]**.
 Sobre 10 millones de pares de espectros de moléculas pequeñas, el coseno modificado
@@ -152,10 +226,14 @@ La cuarta es la que más aporta. Principio: si una molécula de librería es bue
 de la consulta, sus vecinas químicas también deberían puntuar alto. Encuentra análogos
 fiables para el 35 % de los espectros con Tanimoto medio 0.63.
 
-Para nosotros **[lectura]**: la propagación actual es `max_a sim(a)^p · Tanimoto`. El
-máximo es frágil ante un único análogo espurio. Añadir como feature la **media sobre
-los k vecinos estructurales** del candidato que tienen espectro mide lo mismo que la
-feature fuerte de MS2Query: consistencia de vecindario.
+Para nosotros **[lectura]**: la propagación actual es `max_a sim(a)^p · Tanimoto`. La
+feature fuerte de MS2Query mide otra cosa, consistencia de vecindario: para cada
+candidato, la media de la similitud de la consulta con los espectros de sus k vecinos
+estructurales. Hay precedentes en contra de las variantes ingenuas, todos de prvsiyan
+([`../PUBLIC_PIPELINES.md`](../PUBLIC_PIPELINES.md) §2): la huella de consenso suave
+promediada sobre análogos dio 0.43 frente a 0.52 del máximo; más análogos, plano;
+reponderar análogos por su ajuste a la huella predicha, 0.521 → 0.512. Si se prueba,
+que sea como feature adicional del ranker y no en lugar del máximo.
 
 **Librería de sospechosos** (Bittremieux et al. 2023) **[paper]**. 87 916 espectros
 propagados desde vecinos anotados en redes moleculares.
@@ -168,6 +246,13 @@ propagados desde vecinos anotados en redes moleculares.
   (H₂O), ±15.995 (O). De 1 350 ΔM frecuentes, 852 siguen sin explicación.
 - Dos ΔM nominales iguales pueden ser química distinta: −79.966 (fosfato) y −79.957
   (sulfato).
+
+**Uso de la búsqueda híbrida en un estudio real** (Blaženović et al. 2019)
+**[paper]**. En metabolómica de orina, la búsqueda híbrida contra NIST 17 anotó
+6 447 espectros MS/MS, el 95 % de los adquiridos, en 10 minutos. Los autores avisan
+de que no son identificaciones sino "el vecino conocido más cercano", y los usan a
+nivel de clase química. En el mismo estudio CSI:FingerID acertó el primer puesto en
+el 40 % de 103 compuestos conocidos y el top-3 en el 52 %.
 
 **ModiFinder** (Shahneh et al. 2024) **[paper]**. Usa los picos desplazados del
 alineamiento entre un compuesto conocido y su análogo desconocido para puntuar, átomo
@@ -194,12 +279,17 @@ vecinos, no para desempatar isómeros.
 misma molécula fragmentan distinto y quedan desconectados en una red. Aquí el
 `molecule_id` ya los agrupa: usar esa agrupación para combinar evidencia entre aductos.
 
-## 6. Fragmentos en fuente del test
+## 7. Fragmentos en fuente del test
 
 Tres de los diez aductos del test son fragmentos en fuente: `[M-H2O+H]+`,
 `[M-2H2O+H]+`, `[M-H2O-H]-`. NIST los trata como precursores propios: su librería
-incluye MS2 de iones formados en la fuente y espectros MS3/MS4 (Yang et al. 2017)
-**[paper]**.
+incluye MS2 de iones formados en la fuente y espectros MS3/MS4 (Yang et al. 2017), y
+en NIST 20 son el **32 % de todos los espectros** **[paper]**.
+
+Son los aductos donde más falla la predicción de fórmula aprendida: sobre NIST23 y
+MoNA, MIST-CF acierta el top-5 en 0.16–0.36 para `[M+H-H2O]+` y 0.00–0.15 para
+`[M+H-2H2O]+`, frente a 0.73–1.00 de SIRIUS ([`../PAPERS.md`](../PAPERS.md) §3). Un
+modelo entrenado sobre todo con `[M+H]+` no sabe qué hacer con ellos.
 
 Para nosotros **[lectura]**: el MS2 de `[M-H2O+H]+` es, aproximadamente, lo que se
 obtendría al fragmentar el ion `[M+H-H2O]+` que aparece dentro del MS2 de `[M+H]+`.
@@ -222,8 +312,8 @@ Dos consecuencias:
 - **B4.** Bajar la nota cuando coinciden pocos picos; exigir ≥ 6 picos emparejados
   para considerar fiable un análogo.
 - **B5.** Canal de análogos: pesar más la vista de baja energía (20 eV).
-- **B6.** Usar toda la lista de análogos (decenas), no solo el mejor; añadir la media
-  sobre los vecinos estructurales del candidato además del máximo.
+- **B6.** Usar toda la lista de análogos (decenas), no solo el mejor. La media sobre
+  vecinos estructurales, solo como feature adicional (hay precedentes negativos).
 - **B7.** Desconfiar de la evidencia de análogo cuando el espectro está dominado por
   la pérdida de un conjugado (azúcar, glucurónido, sulfato): comparar por el aglicón.
 - **B8.** Un hit de identidad con masa neutra igual puede ser un isómero: no anclarlo
@@ -232,3 +322,11 @@ Dos consecuencias:
   precursor.
 - **B10.** Para candidatos derivados de un análogo, usar los picos desplazados para
   localizar la modificación.
+- **B11.** Subestructura común de los mejores m de n análogos (MCS con umbral) más ΔM
+  de la MCS: features "el candidato contiene el esqueleto común" y "lo que le sobra es
+  una transformación conocida".
+- **B12.** Elegir el espectro representante de cada estructura para análogos por
+  energía baja, no por número de picos; comparar la consulta de 20 eV con referencias
+  de energía parecida.
+- **B13.** Dar al ranker el número de picos emparejados y la diferencia entre el
+  producto punto y la nota ajustada; colapsar los hits de un mismo compuesto.

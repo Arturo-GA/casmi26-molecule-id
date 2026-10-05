@@ -1,7 +1,7 @@
 # 06 · Fragmentación e isómeros: el cuello de botella
 
 Cuando la respuesta está en la lista de candidatos y no queda primera, quien le gana
-tiene su misma fórmula casi siempre (ver [01](01-estado-competencia.md), §3). Masa,
+tiene su misma fórmula casi siempre (ver [`../FORUM.md`](../FORUM.md) §2). Masa,
 fórmula y similitud de huellas ya no separan. Esta página reúne lo que se sabe sobre
 la única evidencia que queda: **cómo se rompe cada estructura**.
 
@@ -21,7 +21,10 @@ revisión).
   electrón par. Con ellas, rupturas de enlace más desplazamientos de H explican el
   78.4 % de 18 506 iones fragmento de MassBank y el 84.8 % de 36 370 de GNPS (Tsugawa
   et al. 2016) **[paper]**. El ~15–20 % restante son reordenamientos que ningún
-  fragmentador por ruptura de enlaces va a explicar.
+  fragmentador por ruptura de enlaces va a explicar. Dos medidas más del mismo
+  límite: CFM-ID no logra asignar una fórmula a 10 ppm al 42 % de los picos
+  monoisotópicos de NIST-20 (Murphy et al. 2023), y las masas que FraGNNet puede
+  generar cubren el 80–90 % de la intensidad real (`../PAPERS.md` §5).
 - **Qué grupos funcionales dejan huella** (Levsen et al. 2007; 121 compuestos modelo,
   trampa de iones) **[paper]**:
   - pérdida característica y específica: COOH, COOCH₃ y SO₃H en modo negativo; NO₂ en
@@ -145,7 +148,10 @@ explicar vale más), que es la pregunta abierta del propio truthseeking.
 
 En vez de preguntar "¿puede este candidato explicar estos picos?", predicen el
 espectro completo del candidato, **intensidades incluidas**, y lo comparan con el
-medido. Es la única evidencia del LB público que funcionó para isómeros.
+medido. Es la única evidencia del LB público que funcionó para isómeros. El detalle
+de cada modelo está en [`../PAPERS.md`](../PAPERS.md) §5 y el de cómo los encadenan
+los notebooks en [`../PUBLIC_PIPELINES.md`](../PUBLIC_PIPELINES.md) §3; aquí va solo
+lo necesario para las reglas.
 
 | Modelo | Qué reporta su paper | Pesos utilizables |
 |---|---|---|
@@ -170,12 +176,21 @@ Cómo se usan en los notebooks públicos **[LB]**:
   hace de sustituto;
 - no amplían el pool: solo reordenan lo que ya está.
 
+Cada una de esas cifras está por debajo del ruido del LB público (±0.016 entre dos
+envíos), y el resumen del notebook v44 atribuye valores algo distintos a las mismas
+palancas (`../PUBLIC_PIPELINES.md` §1). Lo creíble es el conjunto, no cada paso.
+
 Límites:
 
 - Necesitan GPU. El notebook público completo (dos motores + ICEBERG + GLACIER) tarda
-  4–5 h en una T4 sobre el test oculto. **Este repo es solo-CPU por decisión propia,
+  4–5 h en una T4 sobre el test oculto según su autor (2 h 15 min con dos T4 según
+  el log del notebook v44). **Este repo es solo-CPU por decisión propia,
   no por regla**: el límite es 9 h de CPU o de GPU.
-- Están entrenados con Orbitrap y QTOF de librerías públicas, no con timsTOF.
+- Están entrenados con Orbitrap y QTOF de librerías públicas, no con timsTOF, y casi
+  solo con `[M+H]+`: fuera de ese aducto los notebooks apagan GLACIER. El modo
+  negativo es además más difícil de predecir (3DMolMS: coseno 0.691 en `[M+H]+` y
+  0.478 en `[M-H]-`). Afinarlos con `train.parquet` es la propuesta E22 de
+  [`../BACKLOG.md`](../BACKLOG.md).
 - GLACIER no modela reordenamientos que cambian la conectividad de átomos pesados.
 - Un participante midió ICEBERG como feature aprendida en el estrato de > 100
   candidatos: +0.0015 **[foro]**. Como desempate dentro de la fórmula rinde; como una

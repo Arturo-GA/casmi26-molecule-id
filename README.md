@@ -55,7 +55,7 @@ competencias previas), pensada para decidir qué arquitecturas probar:
   elegibilidad y cifras de cómputo.
 - [docs/research/](docs/research/README.md): complemento centrado en la literatura
   sobre las librerías de NIST y el código público de Enveda, con reglas por etapa del
-  pipeline, tablas de masas y un checklist en
+  pipeline, tablas de masas y sus propios experimentos (N01–N16) en
   [docs/research/REGLAS.md](docs/research/REGLAS.md).
 
 ## Estructura
