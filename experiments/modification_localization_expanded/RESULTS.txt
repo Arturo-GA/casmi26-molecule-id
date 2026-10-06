@@ -1,0 +1,60 @@
+E4b: localizacion de cambios entre analogos - resultados
+
+Estado: COMPLETO; verificacion de identidad, separacion y pares: PASS.
+Ejecucion CPU: 439.6 segundos (no incluye preparacion del codigo).
+Sin GPU ni envio a Kaggle. No se entreno ningun modelo.
+
+Cobertura:
+Estructuras originales inspeccionadas: 277566.
+Consultas reservadas: 2140.
+Referencias estructurales encontradas: 158.
+Consultas con analogo estructural: 109.
+Pares espectrales evaluados: 55; consultas unicas: 41.
+
+Metrica primaria: probabilidad de acertar el atomo terminal sustituido
+en el primer puesto; los empates se reparten uniformemente.
+No son porcentajes de identificacion de moleculas completas.
+Control: permutar etiquetas de picos desplazados/no desplazados.
+Paneles y subconjuntos se reportan separados; no sumar duplicados.
+
+strict / validation: n=25
+  Top1 terminal: 70.90%; azar: 47.90%; control: 55.40%.
+  Consultas con picos desplazados anotados: 17/25.
+  Componentes independientes para bootstrap: 25.
+  Diferencia vs terminal_random_top1: +23.00 pp; IC95 agrupado [8.00, 38.67] pp.
+  Diferencia vs terminal_shuffled_top1: +15.50 pp; IC95 agrupado [5.32, 27.02] pp.
+  DESCRIPTIVO: menos de 30 consultas; no respalda conclusion general.
+strict / evaluation: n=15
+  Top1 terminal: 77.22%; azar: 34.50%; control: 48.62%.
+  Consultas con picos desplazados anotados: 10/15.
+  Componentes independientes para bootstrap: 15.
+  Diferencia vs terminal_random_top1: +42.72 pp; IC95 agrupado [27.28, 58.61] pp.
+  Diferencia vs terminal_shuffled_top1: +28.60 pp; IC95 agrupado [13.73, 44.47] pp.
+  DESCRIPTIVO: menos de 30 consultas; no respalda conclusion general.
+strict / np_eval: n=0
+  Sin cobertura; no es una medida negativa de exactitud.
+cross_source / validation: n=9
+  Top1 terminal: 37.70%; azar: 35.85%; control: 40.70%.
+  Consultas con picos desplazados anotados: 3/9.
+  Componentes independientes para bootstrap: 9.
+  DESCRIPTIVO: menos de 30 consultas; no respalda conclusion general.
+  No se estima intervalo por escasez de componentes.
+cross_source / evaluation: n=6
+  Top1 terminal: 53.33%; azar: 36.53%; control: 43.50%.
+  Consultas con picos desplazados anotados: 1/6.
+  Componentes independientes para bootstrap: 6.
+  DESCRIPTIVO: menos de 30 consultas; no respalda conclusion general.
+  No se estima intervalo por escasez de componentes.
+cross_source / np_eval: n=0
+  Sin cobertura; no es una medida negativa de exactitud.
+
+Interpretacion y limites:
+Se conoce la estructura de consulta para construir pares con cambio conocido.
+Este benchmark condiciona a haber encontrado un analogo adecuado; no mide
+busqueda ciega de analogos, generacion, ranking CASMI ni posibilidad de medalla.
+Se corrigio la comparacion de nucleos: ahora conserva la posicion de union.
+No combinar estos resultados con el piloto E4 previo de un solo par.
+La busqueda puede omitir representaciones tautomericas diferentes; no es
+un censo exhaustivo de todos los analogos quimicamente posibles.
+Anotacion de fragmentos aproximada, no validada como simulador fisico.
+No ajustar esta heuristica usando evaluation o np_eval.

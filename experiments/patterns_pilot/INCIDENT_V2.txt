@@ -1,0 +1,38 @@
+Fallo y correccion del piloto CASMI
+
+V1: wheel de Python 3.12 incompatible con Python 3.13 de Kaggle.
+V2: ejecucion llega a 9577 moleculas y falla en el primer batch de entrenamiento.
+Tiempo reportado por el script: 298.064 segundos desde el reinicio tras instalar.
+Error: mat1 and mat2 must have the same dtype, but got Double and Float.
+
+Causa: metadata float32 / counts int32 promueve a float64. Concatenar con
+espectros float32 promueve toda la entrada. torch.tensor inferia float64,
+pero la red tiene parametros float32. La prueba anterior creaba tensores
+directamente en float32, por eso no recorria el camino que realmente fallo.
+
+Correccion local: prepare_inputs valida conteos, normaliza en float32 y crea
+entradas y etiquetas con dtype explicito. La regresion reproduce primero el
+fallo original y despues recorre conversion, tres brazos, optimizacion y
+prediccion en CPU con datos sinteticos. No sustituye una prueba real de datos.
+
+Tambien se guarda prepared_data.npz antes del entrenamiento; modo
+CASMI_PREPARE_ONLY=1 permite preparar datos sin entrenar. Para aprovecharlo
+en una fase GPU separada aun falta implementar y verificar el lector de cache.
+
+No se relanzo Kaggle. No hay modelos entrenados ni resultados cientificos.
+El estado RUNNING antes informado solo confirmaba el proceso, no su salud
+durante entrenamiento. Debio esperarse una primera iteracion exitosa.
+
+Antes de otra GPU: verificar procesamiento real en CPU, datos preparados
+recuperables y un batch real de los tres brazos. GPU reservada al entrenamiento.
+No aumentar datos, epochs o presupuesto para resolver problemas de software.
+
+Actualizacion: prueba real local completada.
+Se descargaron los datos oficiales una vez y se extrajeron 2048 filas de train.
+real_data_cpu_check.py ejecuto el pipeline real con una epoca por brazo y
+preentrenamiento enmascarado corto, en un hilo CPU y CUDA deshabilitado.
+Estado CPU_SMOKE_COMPLETE; 35.531 segundos. Se guardaron datos preparados,
+los tres checkpoints, predicciones, metricas y comparaciones.
+Esta prueba verifica software; no demuestra rendimiento cientifico ni valida
+todavia el entorno completo Python 3.13/CUDA de Kaggle. No hubo relanzamiento.
+Evidencia: cpu_real_check/status.json y cpu_real_check/execution.log.

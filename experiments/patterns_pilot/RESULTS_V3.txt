@@ -1,0 +1,34 @@
+E1 - piloto terminado correctamente, version 3
+
+Kaggle: COMPLETE. GPU Tesla T4. Script: 300.714 s tras reinicio de RDKit;
+el tiempo total de plataforma incluye preparacion y exportacion adicionales.
+Datos: 9577 moleculas, 26296 espectros. Entrenamiento 7437, seleccion 914,
+evaluacion general 976, productos naturales reservados 250.
+
+AP macro por motivo quimico (NO exactitud de identificacion, NO MRR@25):
+                      evaluacion general  productos naturales
+masa/condiciones      0.5020              0.3848
+espectros supervisado 0.6324              0.5642
+preentrenamiento      0.6371              0.5647
+
+Comparacion pareada de entropia cruzada (positivo indica mejora):
+Supervisado frente a masa/condiciones:
+ general +0.04453, IC bootstrap 95% [0.03243,0.05536]
+ naturales +0.15917, IC [0.12981,0.18532]
+Preentrenamiento frente a supervisado:
+ general -0.00274, IC [-0.00560,-0.00031]
+ naturales +0.00361, IC [-0.00238,0.00940]
+
+Interpretacion: espectros aportan informacion sobre motivos. No hay beneficio
+consistente demostrado del preentrenamiento probado. Mayor AUC en naturales no
+equivale a mejora robusta en todas las metricas. Una sola semilla; bootstrap
+por molecula no mide variacion de entrenamiento. No generalizar a todas las
+formas de aprendizaje autosupervisado.
+
+No se midio taxonomia de familias, ranking de estructuras completas, MRR de
+competencia, ni generacion de estructuras ausentes. Split por identidad, no
+por esqueleto; tres primeras mediciones por molecula y bins de 1 Da.
+
+Siguiente experimento: comprobar ranking de candidatos de igual formula y
+retencion antes de reducir candidatos por motivos. Reutilizar checkpoints y
+datos preparados; primero en CPU. No se lanzo otra ejecucion Kaggle al revisar.

@@ -1,0 +1,33 @@
+E3 completo: piloto CPU, cero ejecuciones Kaggle y GPU local deshabilitada.
+
+Datos: 5156 pares elegibles por metadatos; 5115 utilizables tras limpieza.
+Entrenamiento 3983, seleccion 487, evaluacion general 511, naturales 134.
+Cobertura naturales 134/250=53.6%; no extrapolar al resto.
+
+Comparacion principal, orden de energia frente a media de los mismos espectros:
+General: AP macro 0.5119 vs 0.4773. BCE 0.44864 vs 0.44753 (menor es mejor).
+Mejora BCE -0.00111, IC95 [-0.01378,0.01055].
+Naturales: AP macro 0.4578 vs 0.4558. BCE 0.63499 vs 0.62469.
+Mejora BCE -0.01030, IC95 [-0.05305,0.03305].
+No hay ventaja demostrada en la metrica principal. La AP de general sube,
+pero no se sostiene en naturales; no cambiar a posteriori el criterio de exito.
+
+Control final: signo aleatorio independiente de la funcion de particionado.
+Durante preparacion se detecto que reutilizar la paridad del hash de split
+confundia el control. Se corrigio con prefijo energy_flip y se recalculo sobre
+el cache sin repetir normalizacion ni leer espectros. Resultados finales:
+evaluation.log y results/*.json. execution.log es la primera pasada no final.
+
+El tiempo del status final (3.109 s) corresponde a reevaluacion con cache;
+no incluye la preparacion de identidades y pares. Los pares, modelos y
+predicciones quedan guardados para reutilizacion.
+
+Conclusiones limitadas: modelo ridge, bins de 1 Da y proyeccion de 128 dim.
+No localiza enlaces ni modela cascadas. No compara candidatos de estructura.
+No demuestra que energia no sirva en otros modelos o datos.
+No invertir mas GPU en esta variante sin un mecanismo mas especifico.
+
+Siguiente frente del orden propuesto: localizar modificaciones entre analogos
+conocidos mediante fragmentos conservados/desplazados, usando condiciones
+compatibles. Eso requiere seleccionar pares estructurales con cambio conocido
+y evaluar localizacion antes de generar estructuras nuevas.

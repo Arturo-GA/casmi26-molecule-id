@@ -1,0 +1,36 @@
+E4: localizacion de una sustitucion terminal entre analogos. Piloto CPU.
+Estimacion inicial: 25-40 minutos incluyendo preparacion y analisis.
+
+Sin entrenar modelos ni utilizar test de competencia. Reutilizar identidades
+y espectros de E3 y particiones E1. Referencias exclusivamente train;
+consultas validation, evaluation o np_eval. Mismo aducto [M+H]+ o [M-H]-,
+fuente, instrumento, polaridad y energia exacta. En np_eval la restriccion
+de fuente probablemente reduzca cobertura; reportar tambien cero pares.
+
+Seleccion estructural: eliminar un atomo terminal unido por enlace simple,
+conservar un nucleo conectado sanitizable; buscar nucleos canonicos iguales
+con distintos elementos terminales. Elegir un analogo por consulta por hash,
+sin usar su espectro para seleccionar. Excluir cambios de masa cercanos a cero.
+Esta seleccion conoce estructuras y sirve solo como diagnostico controlado.
+
+Alinear picos sin desplazar y desplazados por diferencia de precursor,
+tolerancia max(0.005 Da,20 ppm), excluir precursor +/-2 Da. Emparejamiento
+voraz uno-a-uno, puntuacion sqrt(producto intensidades). Anotar picos de
+referencia con fragmentos conectados obtenidos al cortar uno o dos enlaces
+no aromaticos, sumando masas de atomos e hidrogenos originales; permitir
+transferencias de -2..2 H. Es una aproximacion, no un simulador quimico.
+
+Cada alineamiento desplazado apoya sitios contenidos en el fragmento;
+los no desplazados apoyan sitios fuera. Promediar anotaciones ambiguas.
+Comparar con ranking uniforme entre todos los atomos pesados y con control
+que permuta las etiquetas desplazado/no desplazado dentro de cada par.
+Aceptar sitios equivalentes por simetria del grafo de referencia.
+Metrica primaria: exactitud top-1 esperada con empates, incluyendo abstenciones
+como ranking uniforme. Secundaria: cobertura de anotacion. No seleccionar
+hiperparametros mirando evaluation. Resultados descriptivos si n<30.
+Reportar ademas ranking restringido a atomos terminales y su azar/control,
+pues el diseno ya conoce que la modificacion es terminal. El azar entre
+todos los atomos por si solo no es un control suficiente para este prior.
+
+Este piloto restringido NO demuestra localizacion general, generacion de
+estructuras, rendimiento de ModiFinder ni mejora de MRR de Kaggle.

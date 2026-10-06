@@ -1,0 +1,37 @@
+CASMI E1 - piloto autorizado 4 octubre 2026
+
+Objetivo: probar si los espectros aportan informacion sobre motivos quimicos y si
+preentrenar con enmascaramiento mejora esa prediccion respecto a supervision sola.
+No son etiquetas taxonomicas de familias: son 12 patrones SMARTS interpretables,
+mas una tarea auxiliar de huella Morgan de 256 bits.
+
+Tres brazos, misma arquitectura y semilla:
+1. Solo precursor y condiciones: control de informacion ajena a los fragmentos.
+2. Espectros supervisados.
+3. Reconstruccion enmascarada solo en entrenamiento, seguida de supervision.
+
+Identidad: remover estereoquimica, canonicalizar tautomeros RDKit 2026.03.3,
+InChIKey14. Grupos disjuntos entrenamiento/seleccion/evaluacion. Todos los
+productos naturales de enveda-np-examples se reservan por identidad, incluyendo
+sus equivalentes encontrados en otras bibliotecas seleccionadas. Sus consultas
+usan exclusivamente espectros de np-examples.
+
+Seleccion determinista por fuente. Hasta 3 espectros por estructura, primeros
+en orden de archivo: sesgo conocido que se reporta. No se consulta test.parquet.
+No se usan pesos preentrenados, NIST ni fuentes nuevas.
+
+Metricas: AP y ROC AUC por motivo y macro; comparacion pareada de entropia
+cruzada con bootstrap por molecula. El intervalo no mide variacion de semilla.
+Una sola semilla es exploratoria. No es MRR de competencia ni evidencia de
+generacion de moleculas. No avanzar a conclusiones de medalla con este piloto.
+
+Presupuesto: limite externo Kaggle 1800 segundos. GPU local no utilizada.
+Cuota antes de lanzar: 16.75 h GPU restantes; no reservar toda esa cuota a CASMI.
+
+Siguientes pasos en orden, dependientes de resultados:
+E2: panel de candidatos misma formula y ranking contra baseline existente.
+E3: energia individual/aductos compatibles y comprobacion de fragmentacion.
+E4: localizacion de cambios entre analogos.
+E5: generacion dirigida y recuperacion de estructuras fuera de coleccion.
+El control adicional por esqueletos se requiere antes de afirmar generalizacion
+a familias nuevas. El split inicial es por estructura, no por esqueleto.

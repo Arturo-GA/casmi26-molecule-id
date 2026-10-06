@@ -1,0 +1,46 @@
+E8: recuperacion + generacion + ranking con masa observada, CPU local.
+Estimacion: 20-35 min incluyendo preparacion, ejecucion y analisis.
+Un hilo CPU, sin GPU, nuevos envios ni cambios al E7 que corre en Kaggle.
+
+Usar exactamente biblioteca E1 train (7437) y consultas reservadas E6 (2140).
+Reutilizar top25 de las busquedas joint y mz del E6. Ambos brazos emplean
+el mismo generador E7, catalogo de 185 grupos derivado solo de train,
+sim^3 * Tanimoto Morgan2048 para puntuar y limites fijos de generacion.
+No seleccionar analogos con la estructura verdadera ni consultar formula.
+
+Preparar masa neutra solo con precursor/aducto de los mismos primeros tres
+espectros validos usados por E1. np_eval solo fuente enveda-np-examples.
+Usar conversiones E7 y mediana de masas reconocidas; si ninguna se reconoce,
+suponer [M+H]+ como el baseline. Comprobar promedio de precursor contra E1
+para verificar que se usaron las mismas filas. Guardar indices de fila.
+
+Predictor recibe masa observada, indices/puntuaciones de analogos y estructuras
+de referencia. Nunca estructura, formula, sitio verdadero ni lista de analogos
+positivos de consulta. Generar cambios de grupos 0-4 con una union, >=70% de
+nucleo y >=8 atomos retenidos, masa <=10 ppm. Hasta 128 por analogo, hasta
+2000 por consulta. Normalizar solo los 100 productos de mayor puntuacion,
+como hace E7; deduplicar por tautomero RDKit2026.03.3 sin estereo.
+Todos los candidatos deduplicados se ordenan por mejor puntuacion; empates
+uniformes para metricas. Control: ranking uniforme en el mismo pool generado.
+
+Metricas sobre TODAS las consultas: verdad incluida en pool, top1, top25,
+MRR25. Sin candidatos o sin verdad son fallos, no se excluyen. Informar
+tambien n de candidatos y resultados en consultas con analogo E6 como
+diagnostico secundario, sin cambiar los parametros.
+Primaria: diferencia MRR25 joint - mz por panel. 2000 bootstrap agrupado
+por consultas que comparten algun analogo positivo E6; sin positivos son
+singleton. Estos intervalos son exploratorios, no split de scaffolds.
+
+SOLO despues de generar: comparar con identidad verdadera y masa estructural
+para diagnosticar errores de masa. No corregirlos con la respuesta correcta.
+Se permite guardar estructuras de consulta en archivos de evaluacion, pero
+no pasarlas al predictor. No optimizar al ver evaluation/np_eval.
+
+No reproduce E7 completo: biblioteca mas pequena, busqueda de cosenos E6,
+sin pool COCONUT ni candidatos originales; mide el canal generado por si solo.
+No extrapolar este MRR a leaderboard. E7 sigue su flujo independiente.
+
+Revision de recursos antes de revisar exactitud: el primer intento canonizaba
+todos los productos y avanzo lentamente. Se detuvo, se conservaron sus archivos
+initial_* y se fijo el limite top100 del E7. Las masas y nucleos ya calculados
+se reutilizan. Comparar ambos brazos con el mismo limite, incluyendo fallos.

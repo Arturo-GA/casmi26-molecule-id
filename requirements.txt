@@ -1,6 +1,12 @@
+# Entorno local (.venv, CPython 3.12). Versiones alineadas con runtime/ y con el scorer.
+# Instalar:  uv pip install -r requirements.txt
 numpy
 pandas
-pyarrow
-numba
+pyarrow==25.0.1
+numba==0.68.0
+llvmlite==0.50.0
 rdkit==2026.3.3
+scikit-learn
+packaging
 kaggle
+# torch NO se instala por defecto (solo lo usa experiments/patterns_pilot, que corre en Kaggle).

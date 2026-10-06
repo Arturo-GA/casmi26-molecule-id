@@ -1,0 +1,37 @@
+E9: V29 + bounded fragmentation parsimony, parameters fixed 4 October 2026.
+Reference: wangpenghua/casmi26-v29-fusion-pop-glmh. Reported 0.415, not a
+matched new control submission. No fixed molecule_id answers; no NIST spectra/weights.
+GitHub research snapshot: Arturo-GA/casmi26-molecule-id @
+58bcf01dfedfccee57e9c019c5881debb8960c68, docs/ARCHITECTURES.md section3.6,
+docs/PAPERS.md sections5-6. NIST results are methodological precedents only.
+
+Hypothesis: positional isomers can be separated by the fraction of observed
+intensity explained by simple connected fragments. Score one-cut matches 1,
+two-cut-only matches .6. Top128 fragment peaks, remove precursor +/-1.5Da,
+minimum5 usable peaks. Tolerance max(.005Da,5ppm); H shifts -2 through +3.
+Only [M+H]+ and [M-H]- supported, up to16 spectra, mean across usable spectra.
+No interpretation of high collision energy as intrinsically stronger molecules.
+
+Only existing top10 same-formula candidates can swap positions; preserve tail
+and candidates, and preserve all rankings with library_max>=.9. Fixed score
+1-original_index/9 + .20*minmax_within_formula(fragment_evidence).
+Require raw evidence spread>=.05 before normalization; never amplify near-ties.
+Graph limit80 heavy atoms/85 bonds, cached fragment mass lists, CPU scoring.
+This does NOT inject the E8 generator wholesale: V29 already generates derivatives.
+E4/E5 motivate positional discrimination, E8 shows blind generation helps some
+natural products but limited coverage; do not equate E8 MRR with Kaggle score.
+
+Checks: local 55 spectra correctness/resource test PASS; tiny ambiguous E5
+panel is exploratory, reused, oracle-defined, not an independent V29 benchmark.
+First separate 2-query GPU load probe, 30min cap, never submitted. Must verify
+nonempty engine2, PubChem, main engine zero errors, ICEBERG and GLACIER n_scored>0.
+Runtime compatibility only: isolated RDKit2025.3.6 simulator wheels match ABI;
+main identity code RDKit2026.3.3. Both runner and installer use the same copied pkg.
+Then modified E9 notebook: visible smoke2, hidden full rerun, 8h upper timeout.
+Save baseline control CSV in same run, diagnostics and component validation.
+Submission exactly once only after successful visible run and validations.
+No local GPU or modifications to RSNA. No unchanged full baseline submission.
+
+Interpretation: a new Kaggle score measures E9 overall against a historical
+reference; difference cannot isolate this modification as a causal improvement
+without matched baseline rerun. Candidate availability/runtime may differ.

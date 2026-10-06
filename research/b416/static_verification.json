@@ -1,0 +1,236 @@
+{
+  "method": "Static inspection only; no model execution or weight deserialization",
+  "datasets": {
+    "ahmedberatozer__casmi26-fpnet-full1": {
+      "files": 1,
+      "bytes": 198791233
+    },
+    "ahmedberatozer__casmi26-glacier": {
+      "files": 39,
+      "bytes": 61108325
+    },
+    "ahmedberatozer__casmi26-iceberg": {
+      "files": 40,
+      "bytes": 66922972
+    },
+    "ahmedberatozer__casmi26-pubchem-tier": {
+      "files": 3,
+      "bytes": 7214128278
+    },
+    "ahmedberatozer__casmi26-v2-pool": {
+      "files": 7,
+      "bytes": 1684590501
+    },
+    "ahmedberatozer__casmi26-v3-models": {
+      "files": 18,
+      "bytes": 411860921
+    },
+    "ahmedberatozer__casmi26-v4b-models": {
+      "files": 66,
+      "bytes": 1682593139
+    },
+    "dmitriigluzdov__casmi26-pubchem-popularity-prior": {
+      "files": 34,
+      "bytes": 2761823452
+    },
+    "megayak__casmi26-simulated-ranker-rows": {
+      "files": 6,
+      "bytes": 365973865
+    },
+    "metric__rdkit-2026-3-3-wheel": {
+      "files": 4,
+      "bytes": 148891687
+    },
+    "prvsiyan__casmi26-fp-models-v2": {
+      "files": 2,
+      "bytes": 288220510
+    },
+    "prvsiyan__casmi26-ranker-features": {
+      "files": 1,
+      "bytes": 9553020
+    },
+    "prvsiyan__chebi-lipidmaps-casmi26": {
+      "files": 3,
+      "bytes": 60447249
+    },
+    "prvsiyan__coconut-casmi26-candidates": {
+      "files": 4,
+      "bytes": 423346355
+    }
+  },
+  "manifest_checks": {
+    "ahmedberatozer__casmi26-v4b-models": {
+      "absent_from_inventory": [],
+      "hash_verified": [
+        "code/casmi/__init__.py",
+        "code/casmi/build.py",
+        "code/casmi/chem.py",
+        "code/casmi/derive.py",
+        "code/casmi/dreams_model.py",
+        "code/casmi/engine.py",
+        "code/casmi/fpnet.py",
+        "code/casmi/fpnet6.py",
+        "code/casmi/frag.py",
+        "code/casmi/graphs.py",
+        "code/casmi/library.py",
+        "code/casmi/pool.py",
+        "code/casmi/ranker.py",
+        "code/casmi/spectra.py",
+        "code/casmi/structs.py",
+        "code/casmi/traindata.py",
+        "code/casmi/xenc.py",
+        "code/fe_v4/ctxlib.py",
+        "code/fe_v4/chemfeat.py",
+        "code/fe_v4/hooks_v1.py",
+        "code/fe_v4/v1engine.py",
+        "code/fe_v4/derive6.py",
+        "code/fe_v4/fragcaps.py",
+        "code/fe_v4/fams/__init__.py",
+        "code/fe_v4/fams/derivation.py",
+        "code/fe_v4/fams/frag2.py",
+        "code/fe_v4/res/frag2/caps.txt",
+        "code/fe_v4/fams/analog_struct.py",
+        "code/fe_v4/fams/model_views.py",
+        "code/fe_v4/fams/fragnet.py",
+        "code/fe_v4/res/fragnet/stageB.txt"
+      ],
+      "hash_mismatch": [],
+      "not_downloaded": [
+        "code/fe_v4/res/derivation/parity_fixture.pkl",
+        "code/fe_v4/res/derivation/prior_tables.pkl",
+        "code/fe_v4/res/frag2/pool_cap.npy",
+        "code/fe_v4/res/frag2/pool_f1_mass.npy",
+        "code/fe_v4/res/frag2/pool_f1_off.npy",
+        "code/fe_v4/res/analog_struct/pool_coresmi_buf.npy",
+        "code/fe_v4/res/analog_struct/pool_coresmi_off.npy",
+        "code/fe_v4/res/analog_struct/pool_elsmi_buf.npy",
+        "code/fe_v4/res/analog_struct/pool_elsmi_off.npy",
+        "code/fe_v4/res/analog_struct/pool_fvec.npy",
+        "code/fe_v4/res/analog_struct/pool_hash.npy",
+        "code/fe_v4/res/analog_struct/pool_num.npy",
+        "code/fe_v4/res/analog_struct/train_coresmi_buf.npy",
+        "code/fe_v4/res/analog_struct/train_coresmi_off.npy",
+        "code/fe_v4/res/analog_struct/train_elsmi_buf.npy",
+        "code/fe_v4/res/analog_struct/train_elsmi_off.npy",
+        "code/fe_v4/res/analog_struct/train_fvec.npy",
+        "code/fe_v4/res/analog_struct/train_hash.npy",
+        "code/fe_v4/res/analog_struct/train_num.npy",
+        "code/fe_v4/res/fragnet/countsA.npz",
+        "code/fe_v4/res/fragnet/featB.npz",
+        "code/fe_v4/res/fragnet/rec_aoff.npy",
+        "code/fe_v4/res/fragnet/rec_atom.npy",
+        "code/fe_v4/res/fragnet/rec_boff.npy",
+        "code/fe_v4/res/fragnet/rec_bond.npy",
+        "code/fe_v4/res/fragnet/rec_ok.npy",
+        "code/fe_v4/res/fragnet/sets.pkl",
+        "code/fe_v4/res/fragnet/stageA.npz",
+        "fpnet_0.pt",
+        "fe_A.pt",
+        "fe_B.pt",
+        "fe_D.pt",
+        "ranker_v4b.pkl"
+      ]
+    },
+    "ahmedberatozer__casmi26-iceberg": {
+      "absent_from_inventory": [
+        "dataset-metadata.json"
+      ],
+      "hash_verified": [
+        "fuse.py",
+        "ice_runner.py",
+        "LICENSE-NOTICE.txt",
+        "README.md",
+        "shim/dgl/__init__.py",
+        "shim/dgl/backend/__init__.py",
+        "shim/dgl/backend/pytorch.py",
+        "shim/dgl/function.py",
+        "shim/dgl/nn/__init__.py",
+        "shim/torch_scatter/__init__.py",
+        "src/ms_pred/__init__.py",
+        "src/ms_pred/common/__init__.py",
+        "src/ms_pred/common/chem_utils.py",
+        "src/ms_pred/common/denoising_utils.py",
+        "src/ms_pred/common/fingerprint.py",
+        "src/ms_pred/common/misc_utils.py",
+        "src/ms_pred/common/parallel_utils.py",
+        "src/ms_pred/common/splitter.py",
+        "src/ms_pred/iceberg/dag_data.py",
+        "src/ms_pred/iceberg/gen_model.py",
+        "src/ms_pred/iceberg/inten_model.py",
+        "src/ms_pred/iceberg/joint_model.py",
+        "src/ms_pred/magma/fragmentation.py",
+        "src/ms_pred/magma/run_magma.py",
+        "src/ms_pred/nn_utils/__init__.py",
+        "src/ms_pred/nn_utils/dgl_graph_ops.py",
+        "src/ms_pred/nn_utils/dgl_modules.py",
+        "src/ms_pred/nn_utils/form_embedder.py",
+        "src/ms_pred/nn_utils/mol_graph.py",
+        "src/ms_pred/nn_utils/nn_utils.py",
+        "src/ms_pred/nn_utils/transformer_layer.py"
+      ],
+      "hash_mismatch": [],
+      "not_downloaded": [
+        "ckpt/gen.pt",
+        "ckpt/inten.pt",
+        "dataset-metadata.json",
+        "src/ms_pred/LICENSE",
+        "wheels/einops-0.8.2-py3-none-any.whl.ice",
+        "wheels/lightning_utilities-0.15.3-py3-none-any.whl.ice",
+        "wheels/pytorch_lightning-2.6.6-py3-none-any.whl.ice",
+        "wheels/rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl.ice",
+        "wheels/torchmetrics-1.9.0-py3-none-any.whl.ice"
+      ]
+    },
+    "ahmedberatozer__casmi26-glacier": {
+      "absent_from_inventory": [
+        "dataset-metadata.json"
+      ],
+      "hash_verified": [
+        "gl_fuse.py",
+        "gl_runner.py",
+        "LICENSE-NOTICE.txt",
+        "README.md",
+        "shim/dgl/__init__.py",
+        "shim/dgl/backend/__init__.py",
+        "shim/dgl/backend/pytorch.py",
+        "shim/dgl/function.py",
+        "shim/dgl/nn/__init__.py",
+        "shim/LinSATNet/__init__.py",
+        "shim/torch_scatter/__init__.py",
+        "src/ms_pred/__init__.py",
+        "src/ms_pred/common/__init__.py",
+        "src/ms_pred/common/chem_utils.py",
+        "src/ms_pred/common/denoising_utils.py",
+        "src/ms_pred/common/fingerprint.py",
+        "src/ms_pred/common/misc_utils.py",
+        "src/ms_pred/common/parallel_utils.py",
+        "src/ms_pred/common/splitter.py",
+        "src/ms_pred/glacier/dataset.py",
+        "src/ms_pred/glacier/joint_model.py",
+        "src/ms_pred/graphormer/__init__.py",
+        "src/ms_pred/graphormer/graphormer_graph_encoder.py",
+        "src/ms_pred/graphormer/graphormer_graph_encoder_layer.py",
+        "src/ms_pred/graphormer/graphormer_layers.py",
+        "src/ms_pred/graphormer/multihead_attention.py",
+        "src/ms_pred/iceberg/dag_data.py",
+        "src/ms_pred/iceberg/graph_mutate.py",
+        "src/ms_pred/magma/fragmentation.py",
+        "src/ms_pred/nn_utils/__init__.py",
+        "src/ms_pred/nn_utils/dgl_graph_ops.py",
+        "src/ms_pred/nn_utils/dgl_modules.py",
+        "src/ms_pred/nn_utils/form_embedder.py",
+        "src/ms_pred/nn_utils/mol_graph.py",
+        "src/ms_pred/nn_utils/nn_utils.py",
+        "src/ms_pred/nn_utils/transformer_layer.py"
+      ],
+      "hash_mismatch": [],
+      "not_downloaded": [
+        "ckpt/glacier.pt",
+        "dataset-metadata.json",
+        "src/ms_pred/LICENSE"
+      ]
+    }
+  },
+  "rdkit_2025_cp313_matches": [],
+  "total_input_gib": 14.322112786583602
+}

@@ -1,0 +1,43 @@
+[{"stream_name":"stdout","time":6.795108046,"data":"Processing /kaggle/input/casmi-rdkit-2026033-py313/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":7.460490035,"data":"Installing collected packages: rdkit\n"}
+,{"stream_name":"stdout","time":8.697517643,"data":"Successfully installed rdkit-2026.3.3\n"}
+,{"stream_name":"stdout","time":29.318936846,"data":"[20.5s] Reading identity and source columns only\n"}
+,{"stream_name":"stdout","time":255.492454651,"data":"[246.7s] Canonical molecules: 9577; reserved natural products: 250\n"}
+,{"stream_name":"stdout","time":299.204478865,"data":"[290.4s] Data ready {'train': 7437, 'validation': 914, 'evaluation': 976, 'np_eval': 250}\n"}
+,{"stream_name":"stderr","time":306.916801866,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":306.918003814,"data":"  File \"/kaggle/src/script.py\", line 247, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":306.918024846,"data":"    try: main()\n"}
+,{"stream_name":"stderr","time":306.918028718,"data":"         ~~~~^^\n"}
+,{"stream_name":"stderr","time":306.918046866,"data":"  File \"/kaggle/src/script.py\", line 211, in main\n"}
+,{"stream_name":"stderr","time":306.918052329,"data":"    logits=model(inputs[ids]); labels=ty[ids]\n"}
+,{"stream_name":"stderr","time":306.918057194,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":306.918063085,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":306.918068092,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":306.918073628,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":306.918079246,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":306.91808417,"data":"  File \"/kaggle/src/script.py\", line 181, in forward\n"}
+,{"stream_name":"stderr","time":306.918089147,"data":"    def forward(self,z): return self.head(self.encoder(z))\n"}
+,{"stream_name":"stderr","time":306.918094197,"data":"                                          ~~~~~~~~~~~~^^^\n"}
+,{"stream_name":"stderr","time":306.918099438,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":306.918104858,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":306.918109782,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":306.918114546,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":306.918119255,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":306.918125598,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py\", line 253, in forward\n"}
+,{"stream_name":"stderr","time":306.918133468,"data":"    input = module(input)\n"}
+,{"stream_name":"stderr","time":306.918136534,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":306.918139766,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":306.918142799,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":306.918146164,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":306.918149266,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":306.918161696,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py\", line 134, in forward\n"}
+,{"stream_name":"stderr","time":306.918164464,"data":"    return F.linear(input, self.weight, self.bias)\n"}
+,{"stream_name":"stderr","time":306.91816677,"data":"           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":306.918171748,"data":"RuntimeError: mat1 and mat2 must have the same dtype, but got Double and Float\n"}
+,{"stream_name":"stderr","time":317.042252717,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":317.042283799,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":317.522634584,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":317.522669802,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":318.463675863,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":319.940279595,"data":"[NbConvertApp] Writing 354179 bytes to __results__.html\n"}
+]

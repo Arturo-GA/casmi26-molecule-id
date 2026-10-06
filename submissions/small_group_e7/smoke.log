@@ -1,0 +1,28 @@
+[     0.2s] RDKit verified 2026.03.3; Python 3.12.15
+[     0.2s] competencia en C:\Kaggle\CASMI 2026\submissions\small_group_e7\smoke: ['.numba_cache', 'sample_submission.csv', 'test.parquet', 'train.parquet']
+[     0.5s] train.parquet leido: 54 espectros
+[     0.5s] espectros con aducto reconocido y >=1 pico: 54 (100.0%)
+[     0.5s] limpiando espectros de libreria...
+[     7.4s] libreria lista: 54 espectros, 2,267 picos
+[     7.5s] estructuras unicas en train: 42
+[     7.5s] masas exactas calculadas para 42 estructuras de train
+[     7.5s] pool final: 42 estructuras (108.1 - 424.2 Da)
+[     8.4s] test: 8 espectros -> 8 moleculas (mediana 1 espectros/molecula)
+[    11.5s] 8/8 moleculas (0.4s c/u, restan ~0.0 min)
+[    11.6s] submission.csv escrito: 8 filas, 0 con fallback
+[    11.6s] --- diagnostico ---
+[    11.6s] candidatos por molecula: mediana 33, min 26, max 42
+[    11.6s] similitud directa: mediana 0.000, >=0.6 en 0.0% de moleculas
+[    11.6s] similitud de analogo: mediana 0.627
+[    11.6s] tiempo total: 0.2 min
+{
+  "status": "PASS",
+  "real_queries": 8,
+  "reference_spectra": 54,
+  "changed_rows": 7,
+  "generated_total": 43,
+  "inserted_total": 18,
+  "seconds": 11.469000000000051,
+  "control_algorithm_ast_identical": true,
+  "protected_top5": true
+}

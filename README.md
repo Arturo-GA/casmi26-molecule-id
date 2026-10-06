@@ -6,8 +6,19 @@ dado el espectro MS/MS de una molécula desconocida, predecir hasta 25 estructur
 candidatas (SMILES) ordenadas de mejor a peor. Métrica: **MRR@25** sobre el
 InChIKey14 (conectividad 2D, sin estereoquímica).
 
-**Todo el pipeline corre en CPU** (4 vCPU de Kaggle, sin GPU), dentro del límite de
-9 horas y sin acceso a internet.
+**Estado al cierre del 5-oct-2026 (Perú): experimentos pausados por Arturo.** El
+baseline V29 propio, que usa GPU de Kaggle, obtuvo **0.397**; el reordenamiento
+E9 obtuvo el mismo puntaje mostrado. E11 fue enviado y sigue pendiente en la
+instantánea de cierre. La GPU local permanece reservada para RSNA.
+
+- [Cierre y evidencia E1–E11](docs/CIERRE_20261005.md).
+- [Roadmap para una solución robusta](docs/ROADMAP_ROBUSTO.md).
+- [Estado operativo y cronología](experiments/STATUS.txt).
+
+La descripción siguiente corresponde al **pipeline CPU original (0.230)**.
+El pipeline V29 actual y sus fuentes están en `submissions/baseline_audit_e10/`
+y `submissions/v29_e9/`. No ejecutar coordinadores históricos ni enviar nuevas
+versiones mientras siga la pausa.
 
 ## Idea
 

@@ -1,0 +1,66 @@
+B416 - Auditoria estatica de reproducibilidad, 4 octubre 2026 (Mexico)
+Fuente: https://www.kaggle.com/code/lszlst/casmi26-b416
+
+DICTAMEN: no completamente reproducible tal como esta adjuntado.
+0.416 es la referencia de trabajo solicitada por Arturo, no una medicion nueva.
+No se ejecuto notebook, inferencia, entrenamiento ni submission; cero GPU.
+
+Se inventariaron los 14 datasets no vacios del metadata. Todos respondieron.
+Tamano agregado inventariado: 14.322 GiB, sin datos de competencia ni espacio
+adicional de instalacion. No equivale al volumen minimo necesario.
+El metadata incluye ademas una entrada vacia: eliminar al preparar nuestra copia.
+
+INPUTS
+- train/test/sample_submission de la competencia: lectura y agrupacion espectral.
+- v2-pool: 7 tablas de masas/estructuras, huellas, fragmentos y referencias.
+- v3-models: codigo de FPNet/canal PubChem, dos checkpoints y ranker.
+- v4b-models: motor, generacion, 5 familias de features, fe_A/B/D, fpnet_0,
+  ranker_v4b y recursos quimicos. Todos los archivos de su MANIFEST aparecen
+  en el inventario; 31 archivos descargados coinciden con SHA256, cero discrepancias.
+- fpnet-full1: checkpoint alternativo que el notebook selecciona si existe.
+- fp-models-v2 + ranker-features + simulated-ranker-rows: segundo motor.
+- COCONUT + ChEBI/LIPID MAPS: candidatos del segundo motor.
+- PubChem tier: 105875489 estructuras segun manifiesto de popularidad.
+- Popularidad: 4 arrays principales alineados con tier y pool de 710701 filas
+  segun su manifiesto; alineacion binaria no comprobada en esta auditoria.
+- ICEBERG: codigo, gen.pt, inten.pt y wheels.
+- GLACIER: codigo, glacier.pt y shims; reutiliza entorno de ICEBERG.
+- RDKit metric: wheels 2026.3.3 para cp310/311/312/313.
+
+BLOQUEOS REPRODUCIBLES POR LECTURA DEL CODIGO
+1. notebook_source.txt: _claw_swap_rdkit_wheel exige
+   rdkit-2025.3.6-cp313*. Ningun inventario adjunto contiene ese archivo.
+   ICEBERG trae solo 2025.3.6 cp312. La busqueda lanza FileNotFoundError.
+   El except permite seguir sin ICEBERG; items tampoco se construye, por lo
+   que GLACIER puede fallar a continuacion. CSV existente no prueba pipeline completo.
+2. Aun adjuntando el wheel faltante, _claw_preseed_site crea el marcador
+   .ice_site_ok con la lista modificada. fuse.run_ice envia el paquete ORIGINAL;
+   ice_runner.install_site compara con sus wheels originales cp312 y, al no
+   coincidir, intenta reinstalarlos. El parche no conecta el entorno corregido
+   con el instalador real de ICEBERG. GLACIER si recibe wheels=CLAW_WHEELS.
+3. Existen fallbacks que omiten segundo motor, PubChem, ICEBERG o GLACIER sin
+   impedir escribir submission.csv. Nuestra copia debera exigir componentes
+   cargados y resultados no vacios antes de gastar en inferencia completa.
+
+LIMITES DE LO VERIFICADO
+- Inspeccion de fuentes y manifiestos; no se deserializaron pesos ni rankers.
+- Los hashes comprobados de ICEBERG (31) y GLACIER (36) coinciden. Sus manifiestos
+  tambien nombran dataset-metadata.json, ausente del listado publico: archivo
+  administrativo, no entrada de inferencia de los runners revisados.
+- Las dependencias no quedan fijadas por version en el metadata exportado.
+  Congelar versiones/hashes al preparar el experimento modificado.
+- No se encontro tabla de respuestas por molecule_id en las rutas revisadas.
+  La firma del placeholder cambia el presupuesto, no asigna respuestas.
+  Esto no certifica la procedencia de entrenamiento de todos los pesos.
+- FPNet full1 requiere excluir sus estructuras vistas de cualquier evaluacion
+  local que se presente como independiente.
+
+SIGUIENTE PASO TECNICO
+Corregir solo empaquetado: wheel 2025.3.6 cp313 aislado para simuladores,
+mantener 2026.3.3 para identidad/metrica, unificar instalador/marcador y rutas,
+validar carga/hashes/dimensiones en una comprobacion acotada sin ranking completo.
+No lanzar una submission identica para volver a medir 0.416. Despues integrar
+una modificacion experimental y medir contra esa referencia de trabajo.
+
+Evidencia: inventories/, external/, embedded/, static_verification.json,
+download_audit.json, notebook_source.txt y kernel-metadata.json.

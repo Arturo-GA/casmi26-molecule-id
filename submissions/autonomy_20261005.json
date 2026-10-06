@@ -1,0 +1,96 @@
+{
+  "status": "PAUSED_BY_USER",
+  "deadline_utc": "2026-10-06T01:00:00+00:00",
+  "deadline_peru": "2026-10-05 20:00",
+  "max_additional_submissions": 3,
+  "accepted_additional_submissions": [
+    {
+      "ref": "56862981",
+      "fileName": "submission.csv",
+      "date": "2026-10-05 22:44:43.730000",
+      "description": "E11-v1-retry1: original FPNet A vs full1; validated unchanged notebook; user requested launch",
+      "status": "SubmissionStatus.PENDING",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "56860334",
+      "fileName": "submission.csv",
+      "date": "2026-10-05 19:26:33.880000",
+      "description": "E10-control-v2-retry1: unchanged validated V29 control; retry Kaggle system error",
+      "status": "SubmissionStatus.COMPLETE",
+      "publicScore": "0.397",
+      "privateScore": ""
+    },
+    {
+      "ref": "56860034",
+      "fileName": "submission.csv",
+      "date": "2026-10-05 19:08:55.470000",
+      "description": "E11-v1: E10 with main FPNet original A instead of full1; no other ranking changes",
+      "status": "SubmissionStatus.ERROR",
+      "publicScore": "",
+      "privateScore": ""
+    },
+    {
+      "ref": "56859751",
+      "fileName": "submission.csv",
+      "date": "2026-10-05 18:51:06.333000",
+      "description": "E10-control-v2: exact V29 before E9 rerank; compatible simulator runtime",
+      "status": "SubmissionStatus.ERROR",
+      "publicScore": "",
+      "privateScore": ""
+    }
+  ],
+  "baseline_existing_refs": [
+    56842042,
+    56840630,
+    56316979,
+    56303653
+  ],
+  "heartbeat_id": "casmi-hasta-las-20-h-de-per",
+  "e9_score": 0.397,
+  "e7_score": 0.227,
+  "previous_baseline_score": 0.23,
+  "reported_v29_score_not_reproduced": 0.415,
+  "rejected_attempt": {
+    "experiment": "E10 alternate filename",
+    "http_status": 400,
+    "confirmed_no_submission": true,
+    "remaining_quota_after": 3
+  },
+  "plan": [
+    "E10: matched V29 control, same inference before E9 postprocessing, writes submission.csv",
+    "E11: main engine full1 checkpoint -> fpnet_0 (A), otherwise exact E10. Validate before submit; independent ablation of checkpoint/ranker mismatch.",
+    "Third slot: decide after control/E11 evidence; do not launch unvalidated speculative variant just to exhaust quota"
+  ],
+  "constraints": [
+    "No ID lookup",
+    "No NIST data/weights",
+    "No local GPU",
+    "One local CPU thread",
+    "No launches or submissions after deadline",
+    "Reconcile locks before retry; no duplicate submissions"
+  ],
+  "e10_error": "Initial E10 system error excluded from quota. Identical retry56860334 completed0.397; root cause of initial error unknown.",
+  "next_action": "Finish GitHub upload only, then stop. No experiments, submissions, or monitoring unless explicitly requested again.",
+  "remaining_authorized_attempts": 1,
+  "budget_policy": "User correction 2026-10-05: failed system-error submissions do not count; three quota-consuming submissions remain. Reconcile Kaggle quota before each submission; never auto-loop retries.",
+  "excluded_failed_refs": [
+    56859751,
+    56860034
+  ],
+  "quota_consuming_refs_since_correction": [
+    56860334,
+    56862981
+  ],
+  "last_quota_check": {
+    "utc": "2026-10-05T22:51:49Z",
+    "today": 4,
+    "lifetime": 6,
+    "remaining_today": 1
+  },
+  "e10_score": 0.397,
+  "paused_at_utc": "2026-10-06T01:23:07.054318+00:00",
+  "last_verified_utc": "2026-10-06T01:29:12.358317+00:00",
+  "stop_policy": "User latest instruction: finish GitHub archive and roadmap, then stop all work in this chat. No time-based continuation or scheduled monitoring; heartbeat remains PAUSED."
+}

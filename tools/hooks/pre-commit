@@ -1,0 +1,18 @@
+#!/bin/sh
+# Rechaza commits con archivos de mas de 5 MB o con nombres tipicos de credenciales.
+limit=5242880
+problems=$(git diff --cached --name-only --diff-filter=AM | while IFS= read -r f; do
+  case "$f" in
+    *kaggle.json|*access_token|*credentials.json|*.env|*.pem)
+      echo "pre-commit: posible secreto: $f" ;;
+  esac
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$limit" ]; then
+    echo "pre-commit: $f pesa $size bytes (>5 MB). Agregarlo a .gitignore o subirlo como dataset de Kaggle."
+  fi
+done)
+if [ -n "$problems" ]; then
+  echo "$problems"
+  exit 1
+fi
+exit 0

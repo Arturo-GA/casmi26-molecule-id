@@ -1,0 +1,53 @@
+{
+  "wangpenghua": {
+    "file": "research\\closeout_20261005\\wangpenghua\\casmi26-v29-fusion-pop-glmh.ipynb",
+    "source_sha256": "2a7ed9daa2736a042ddb95b2067c775cf11965b0f8e67d67e619f21405d73a7b",
+    "code_lines": 403,
+    "selected_lines": [
+      "POOLPOP_MU = 0.15",
+      "print('v19 pool popularity re-rank, mu', POOLPOP_MU, 'pool', len(POOL_POP))",
+      "    if POOLPOP_MU > 0 and len(scs) > 1:            # v19: popularity re-rank of the top-60 base list",
+      "            f_ = z_ + POOLPOP_MU * np.where(isg_, 0.0, POOL_POP[np.maximum(pid_, 0)])",
+      "    ICE_SCORES = ice_fuse.run_ice(ICE_PKG, items, workdir='/kaggle/working/ice_work', device='cuda', budget_s=ICE_BUDGET,",
+      "    meta_f = '/kaggle/working/ice_work/ice_out.json.meta.json'",
+      "    GL_SCORES = gl_fuse.run_gl(GL_PKG, gl_items, workdir='/kaggle/working/gl_work', device='cuda', budget_s=GL_BUDGET,",
+      "    meta_f = '/kaggle/working/gl_work/gl_out.json.meta.json'"
+    ],
+    "id_literals_count": 0
+  },
+  "gengsr": {
+    "file": "research\\closeout_20261005\\gengsr\\casmi26-fusion-glacier-mh-lb-0-413.ipynb",
+    "source_sha256": "c4cdd20dd02899c2cfd2140783ae47a9b096eff50d00bfd98fc1f6df5ac22005",
+    "code_lines": 431,
+    "selected_lines": [
+      "    POP_MU=0.0,",
+      "    FRAG_LAM=0.0, FRAG_MODE='all',",
+      "CFG.update({'VERSION': 'v4b-libgate-pop025', 'POP_MU': 0.25, 'FRAG_LAM': 0.5, 'FRAG_MODE': 'gap', 'ICE_LAM_LIB': 0.0, 'GL_LAM_LIB': 0.0})   # --set overrides from build_notebook.py",
+      "        ICE_SCORES = ice_fuse.run_ice(ICE_PKG, items, workdir=os.path.join(WORK, 'ice_work'), device='cuda',",
+      "        meta_f = os.path.join(WORK, 'ice_work', 'ice_out.json.meta.json')",
+      "        GL_SCORES = gl_fuse.run_gl(GL_PKG, gl_items, workdir=os.path.join(WORK, 'gl_work'), device='cuda',",
+      "        meta_f = os.path.join(WORK, 'gl_work', 'gl_out.json.meta.json')",
+      "if CFG['FRAG_LAM'] > 0:",
+      "if CFG['POP_MU'] > 0:"
+    ],
+    "id_literals_count": 0
+  },
+  "v4n420": {
+    "file": "research\\closeout_20261005\\v4n420\\casmi26-v4n-fusion-pubchem-on-public-0-420.ipynb",
+    "source_sha256": "42295f645d077df3c6ce95d4099eeee041821652081ecbd1c8d1d00855974794",
+    "code_lines": 604,
+    "selected_lines": [
+      "    POP_MU=0.0,",
+      "    FRAG_LAM=0.0, FRAG_MODE='all',",
+      "CFG.update({'VERSION': 'v12a-v4b-pcjoin50-lib07', 'POP_MU': 0.25, 'FRAG_LAM': 0.5, 'FRAG_MODE': 'gap', 'ICE_LAM_LIB': 0.0, 'GL_LAM_LIB': 0.0, 'PC_JOIN_N': 50, 'PC_JOIN_MAX_LIB': 0.7})   # --set overrides from build_notebook.py",
+      "        ICE_SCORES = ice_fuse.run_ice(ICE_PKG, items, workdir=os.path.join(WORK, 'ice_work'), device='cuda',",
+      "        meta_f = os.path.join(WORK, 'ice_work', 'ice_out.json.meta.json')",
+      "        GL_SCORES = gl_fuse.run_gl(GL_PKG, gl_items, workdir=os.path.join(WORK, 'gl_work'), device='cuda',",
+      "        meta_f = os.path.join(WORK, 'gl_work', 'gl_out.json.meta.json')",
+      "if CFG['FRAG_LAM'] > 0:",
+      "        GL_MH = gl_fuse.run_gl(GL_PKG, _mh, workdir=os.path.join(WORK, 'gl_work_mh'), device='cuda',",
+      "if CFG['POP_MU'] > 0:"
+    ],
+    "id_literals_count": 0
+  }
+}

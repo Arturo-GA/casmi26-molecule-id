@@ -1,0 +1,54 @@
+Reading structure labels from official training file (no spectra)
+Candidate SMILES to canonicalize 55463
+Canonicalized 0 / 55463
+Canonicalized 2500 / 55463
+Canonicalized 5000 / 55463
+Canonicalized 7500 / 55463
+Canonicalized 10000 / 55463
+Canonicalized 12500 / 55463
+Canonicalized 15000 / 55463
+Canonicalized 17500 / 55463
+Canonicalized 20000 / 55463
+Canonicalized 22500 / 55463
+Canonicalized 25000 / 55463
+Canonicalized 27500 / 55463
+Canonicalized 30000 / 55463
+Canonicalized 32500 / 55463
+Canonicalized 35000 / 55463
+Canonicalized 37500 / 55463
+Canonicalized 40000 / 55463
+Canonicalized 42500 / 55463
+Canonicalized 45000 / 55463
+Canonicalized 47500 / 55463
+Canonicalized 50000 / 55463
+Canonicalized 52500 / 55463
+Canonicalized 55000 / 55463
+Traceback (most recent call last):
+  File "C:\Kaggle\CASMI 2026\experiments\isomer_ranking\evaluate.py", line 189, in <module>
+    'not a scaffold-disjoint evaluation; not competition leaderboard MRR',
+
+  File "C:\Kaggle\CASMI 2026\experiments\isomer_ranking\evaluate.py", line 116, in main
+    parse_failures=errors,source='official train structure labels; no external candidates',
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\Documents\Codex\2026-10-04\https-github-com-arturo-ga-https\work\rsna-active\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "C:\Users\Arturo\Documents\Codex\2026-10-04\https-github-com-arturo-ga-https\work\rsna-active\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 53 / 573520 (0.00924%)
+First 5 mismatches are at indices:
+ [306, 28]: 1.0 (ACTUAL), 0.0 (DESIRED)
+ [306, 30]: 1.0 (ACTUAL), 0.0 (DESIRED)
+ [306, 133]: 0.0 (ACTUAL), 1.0 (DESIRED)
+ [306, 169]: 0.0 (ACTUAL), 1.0 (DESIRED)
+ [306, 189]: 1.0 (ACTUAL), 0.0 (DESIRED)
+Max absolute difference among violations: 1.
+Max relative difference among violations: 1.
+ ACTUAL: array([[0., 0., 1., ..., 0., 0., 0.],
+       [1., 0., 1., ..., 0., 0., 0.],
+       [0., 0., 1., ..., 0., 0., 0.],...
+ DESIRED: array([[0., 0., 1., ..., 0., 0., 0.],
+       [1., 0., 1., ..., 0., 0., 0.],
+       [0., 0., 1., ..., 0., 0., 0.],...

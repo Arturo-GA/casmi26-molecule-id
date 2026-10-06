@@ -1,0 +1,24 @@
+[{"stream_name":"stderr","time":4.244028407,"data":"ERROR: rdkit-2026.3.3-cp312-cp312-manylinux_2_28_x86_64.whl is not a supported wheel on this platform.\n"}
+,{"stream_name":"stderr","time":4.3165469,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4.317418937,"data":"  File \"/kaggle/src/script.py\", line 243, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4.317433515,"data":"    try: main()\n"}
+,{"stream_name":"stderr","time":4.317437586,"data":"         ~~~~^^\n"}
+,{"stream_name":"stderr","time":4.31744113,"data":"  File \"/kaggle/src/script.py\", line 54, in main\n"}
+,{"stream_name":"stderr","time":4.317444877,"data":"    install_rdkit()\n"}
+,{"stream_name":"stderr","time":4.317450269,"data":"    ~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stderr","time":4.317456856,"data":"  File \"/kaggle/src/script.py\", line 45, in install_rdkit\n"}
+,{"stream_name":"stderr","time":4.3174593439999995,"data":"    subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps',\n"}
+,{"stream_name":"stderr","time":4.3174616740000005,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4.317464195,"data":"                    '--force-reinstall', wheels[0]], check=True)\n"}
+,{"stream_name":"stderr","time":4.317466619,"data":"                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4.317468954,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 577, in run\n"}
+,{"stream_name":"stderr","time":4.3174713,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":4.317473711,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":4.317476202,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '-m', 'pip', 'install', '--no-index', '--no-deps', '--force-reinstall', '/kaggle/input/datasets/aidensong123/casmi26-offline-rdkit-2026033/rdkit-2026.3.3-cp312-cp312-manylinux_2_28_x86_64.whl']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":6.448126739,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6.448167573,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6.773255328,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6.773290187,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.7629909040000005,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8.847457355,"data":"[NbConvertApp] Writing 353016 bytes to __results__.html\n"}
+]

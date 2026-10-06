@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "rows": 400,
+  "visible_changed_rows": 2,
+  "components": {
+    "status": "PASS",
+    "python": "3.13.15 (main, Aug  6 2026, 11:06:22) [GCC 13.3.0]",
+    "rdkit": "2026.03.3",
+    "queries": 2,
+    "engine2": 2,
+    "pubchem": 2,
+    "simulators": {
+      "iceberg": {
+        "status": "ok",
+        "n_mols": 2,
+        "n_mols_scored": 2,
+        "n_mols_covered": 2,
+        "n_cands": 134,
+        "n_scored": 134,
+        "errors": [],
+        "rdkit": "2025.03.6",
+        "torch": "2.11.0+cu128",
+        "device": "cuda",
+        "t_load": 29.55,
+        "n_pred": 268,
+        "n_pred_fail": 0,
+        "t_pred": 9.0,
+        "n_bad_smiles": 0,
+        "pred_per_s": 29.79,
+        "max_mem_gb": 3.2,
+        "seconds": 43.47,
+        "log_tail": [
+          "[ice     0.0s] installing wheels -> /kaggle/working/ice_site",
+          "[ice     2.7s] stubbed (absent) modules: ['pygmtools']",
+          "[ice    29.1s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache",
+          "[ice    29.5s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True)",
+          "[ice    43.5s] chunk: 2 mols 268 jobs 9.4s (2/2 covered mols scored)"
+        ]
+      },
+      "glacier": {
+        "model": "glacier",
+        "status": "ok",
+        "n_mols": 2,
+        "n_mols_scored": 2,
+        "n_mols_covered": 2,
+        "n_cands": 134,
+        "n_scored": 134,
+        "errors": [],
+        "rdkit": "2025.03.6",
+        "torch": "2.11.0+cu128",
+        "device": "cuda",
+        "t_load": 17.54,
+        "n_pred": 268,
+        "n_pred_fail": 0,
+        "n_feat_fail": 0,
+        "t_pred": 4.5,
+        "n_bad_smiles": 0,
+        "pred_per_s": 59.62,
+        "bs_final": 32,
+        "max_mem_gb": 0.31,
+        "seconds": 26.67,
+        "log_tail": [
+          "[gl     0.0s] site ready (marker matches): /kaggle/working/ice_site",
+          "[gl     0.1s] stubbed (absent) modules: ['pygmtools']",
+          "[gl    17.5s] GLACIER loaded: 15,108,154 params ",
+          "[gl    17.5s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True, threads 2)",
+          "[gl    26.7s] chunk: 2 mols 268 jobs 4.9s (2/2 covered mols scored)"
+        ]
+      }
+    }
+  }
+}

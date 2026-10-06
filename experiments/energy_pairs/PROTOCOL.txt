@@ -1,0 +1,30 @@
+E3 - energia de colision, piloto CPU
+
+Hipotesis: conservar cambios dirigidos entre energia baja y alta aporta
+informacion de motivos quimicos frente a fusionar los mismos espectros.
+
+Se reutilizan exactamente identidades y particiones de E1. Mapear los ids
+originales mediante la misma normalizacion RDKit, sin aproximar por nombre.
+Panel naturales reservado por identidad y consultas solo enveda-np-examples.
+Admitir unicamente energia individual medida en eV. No conversion de NCE,
+energia desconocida ni espectro mezclado. Emparejar identidad, aducto,
+polaridad, instrumento y fuente. Diferencia minima 10 eV; comprobar precursor.
+Elegir un grupo por molecula con mayor intervalo, desempates deterministicos.
+
+Cuatro modelos ridge de igual dimension y mismas etiquetas de 12 motivos:
+collapsed: media del par, bloque diferencial nulo;
+unordered: media y valor absoluto de diferencia en espacio proyectado;
+ordered: media y diferencia alta-baja;
+shuffled: diferencia con signo aleatorio estable por molecula.
+Todos reciben los dos valores de energia y polaridad; el control mantiene
+las condiciones disponibles. Proyeccion aleatoria fija de 128 dimensiones,
+independiente de etiquetas. Normalizacion solo ajustada sobre entrenamiento.
+Penalizacion ridge elegida en seleccion, nunca en evaluacion.
+
+Entropia cruzada y AP macro. Comparaciones pareadas por molecula, 2000
+bootstrap, una sola semilla. Intervalos no incluyen variacion del entrenamiento.
+No compara exactitud de estructuras completas ni localiza enlaces.
+No se extrapolan resultados de motivos a MRR del leaderboard.
+
+Se guardan pares y modelos. Sin Kaggle y sin GPU local. Si no hay suficientes
+pares, reportar cobertura y abstenerse de conclusiones de rendimiento.

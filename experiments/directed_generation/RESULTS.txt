@@ -1,0 +1,47 @@
+E5 - generacion dirigida: COMPLETO; verificacion PASS.
+
+Ejecucion CPU: 1.641 segundos, reutilizando pares y espectros E4b.
+No incluye preparacion del codigo. Sin entrenamiento, GPU ni Kaggle.
+Se aporta formula verdadera y un analogo adecuado; no se aporta el sitio.
+La generacion encontro el objetivo en 55/55 pares.
+Esto verifica el generador para cambios conocidos de un atomo terminal;
+NO es cobertura de moleculas arbitrarias desconocidas.
+
+strict / validation: 25 pares.
+  Un candidato: 19; varios candidatos: 6; maximo: 3.
+  SOLO ambiguos, top1: espectros 63.89%; azar 44.44%; control 50.64%.
+  SOLO ambiguos, MRR25: espectros 0.8102; azar 0.7037; control 0.7363.
+  Muestra ambigua insuficiente para afirmar generalizacion.
+strict / evaluation: 15 pares.
+  Un candidato: 13; varios candidatos: 2; maximo: 2.
+  SOLO ambiguos, top1: espectros 100.00%; azar 50.00%; control 59.00%.
+  SOLO ambiguos, MRR25: espectros 1.0000; azar 0.7500; control 0.7950.
+  Muestra ambigua insuficiente para afirmar generalizacion.
+strict / np_eval: 0 pares.
+cross_source / validation: 9 pares.
+  Un candidato: 5; varios candidatos: 4; maximo: 3.
+  SOLO ambiguos, top1: espectros 45.83%; azar 41.67%; control 45.83%.
+  SOLO ambiguos, MRR25: espectros 0.7153; azar 0.6806; control 0.7153.
+  Muestra ambigua insuficiente para afirmar generalizacion.
+cross_source / evaluation: 6 pares.
+  Un candidato: 6; varios candidatos: 0; maximo: 1.
+  Muestra ambigua insuficiente para afirmar generalizacion.
+cross_source / np_eval: 0 pares.
+
+Conclusion:
+En strict/evaluation, 13 de 15 consultas quedan resueltas por formula y
+analogo antes de usar los espectros. Los dos casos ambiguos quedan bien
+ordenados, pero dos casos no justifican una afirmacion de rendimiento.
+El 100% total de este panel seria enganoso como indicador de CASMI.
+En strict/validation solo hay seis casos ambiguos. Entre fuentes no hay
+evidencia adicional robusta; np_eval sigue sin cobertura.
+Este E5 reutiliza E4b: no constituye una replicacion independiente.
+
+Orientacion:
+La generacion de cambios pequenos desde analogos es implementable y barata.
+La limitacion principal ahora es cobertura y dificultad del benchmark,
+no capacidad de GPU. Antes de entrenar un modelo grande, ampliar a cambios
+de grupos pequenos y evaluar casos con muchos isomeros posibles, ademas
+de recuperar analogos sin usar la estructura verdadera de la consulta.
+La prediccion de motivos E1/E2 sigue siendo la senal mas amplia disponible.
+No se ha medido una mejora del baseline publico ni del leaderboard.

@@ -1,0 +1,48 @@
+E6: recuperacion ciega de analogos con cambios de grupos pequenos.
+Estimacion inicial: 25-40 min, incluyendo preparacion, ejecucion y analisis.
+CPU de un hilo; sin GPU, Kaggle, entrenamiento ni datos test.
+
+Pregunta: dada una consulta espectral, podemos recuperar una referencia
+estructuralmente util sin consultar la estructura verdadera para escogerla?
+Se separa esto de localizar/generar: E4b y E5 recibian el analogo adecuado.
+
+Biblioteca FIJA: las 7437 identidades train de E1, elegidas anteriormente,
+no los 158 analogos seleccionados con estructura de consulta en E4b.
+Consultas: validation 914, evaluation 976, np_eval 250. Identidades disjuntas.
+Usar vectores E1 ya guardados: 1500 bins m/z y 1500 perdidas neutras (1 Da),
+agregados de hasta tres espectros por identidad. np_eval conserva sus espectros
+de origen reservado. Se mezclan condiciones como en E1, sin simular un panel
+de igual instrumento/energia. No comparar directamente cobertura con E4b,
+que busco en un catalogo mucho mayor y con otras condiciones.
+
+Etiqueta de analogo, SOLO para evaluacion: neutral, conectado, <=80 atomos;
+un corte de enlace simple no ciclico separa un grupo de 1-4 atomos pesados,
+dejando un nucleo >=8 atomos y >=70% del total. Nucleo con atomo ficticio
+en punto de union para conservar posicion. Admitir tambien H como grupo
+virtual (adicion/eliminacion de grupo pequeno). Dos estructuras distintas
+son analogos admisibles si comparten nucleo y difiere el grupo conectado.
+No cubre cambios de anillo, enlaces multiples, conectores con dos uniones,
+cargas, reordenamientos o todos los analogos quimicamente utiles.
+
+Motor de recuperacion recibe exclusivamente vectores espectrales y metadatos,
+sin estructura, formula verdadera, lista de positivos ni sitio del cambio.
+Puntuar TODA la biblioteca; no prefiltrar mediante el grafo de consulta.
+Metodo primario: coseno del vector concatenado m/z + perdidas neutras.
+Comparaciones fijadas: coseno solo m/z, solo perdidas neutras, cercania de
+precursor observado (promedio E1) y ranking uniforme. Sin ajuste de pesos.
+
+Metricas: cobertura de analogos en biblioteca; probabilidad de que top1/5/25/100
+contenga al menos uno, tanto en todas las consultas como condicionada a que
+exista un analogo. Empates: esperanza exacta bajo desempate uniforme, incluido
+vector sin senal. Reportar paneles por separado, sin elegir el mejor usando
+evaluation o np_eval. Primaria: recall@25 condicionado a cobertura del metodo
+conjunto; comparaciones con m/z y precursor. No es MRR@25 de estructuras.
+
+Intervalos 2000 bootstrap por componentes de consultas que comparten algun
+analogo positivo; solo si >=10 componentes. Indicar pocos casos, especialmente
+si hay menos de 30 consultas cubiertas. Los componentes no son un split por
+scaffold y los intervalos son exploratorios.
+
+Si no hay suficiente cobertura, reportar esa limitacion: no entrenar un modelo
+mayor automaticamente. Si hay senal, el siguiente trabajo sera ampliar la
+biblioteca y conectar la recuperacion con generacion en una evaluacion integral.

@@ -1,0 +1,50 @@
+E4b: ampliar cobertura del piloto E4. Protocolo fijado antes de los resultados.
+Estimacion: 20-35 min total, 10-20 preparacion y 10-15 evaluacion.
+CPU de un hilo; sin GPU, Kaggle, pesos externos ni datos test.
+
+Consultas: todas las identidades reservadas E1 (validation, evaluation,
+np_eval). Buscar analogos entre todas las estructuras de train.parquet,
+excluyendo de referencias TODAS las identidades reservadas, canonizadas
+sin estereoquimica y con tautomero RDKit2026.03.3. No entrenar un modelo.
+El conjunto ampliado de referencias puede incluir identidades no usadas en E1.
+
+Cambio admitido: sustitucion de un atomo terminal neutro con enlace simple,
+elemento distinto y masa diferente. Nucleo ROOTED: marcar el vecino del
+atomo eliminado para exigir que ambos sustituyentes ocupen la misma posicion.
+Esto corrige una insuficiencia del E4 inicial: un nucleo sin raiz no garantiza
+que el cambio este en la misma posicion. No combinar metricas E4 y E4b.
+Excluir moleculas con carga formal, fragmentos desconectados o >80 atomos.
+La busqueda inicial usa representaciones sin estereo de la tabla; canonizar
+tautomeros y verificar nuevamente los candidatos. Puede omitir analogos
+si la representacion inicial tiene otro tautomero: cobertura es limite inferior.
+
+Conservar todos los espectros disponibles, sin exigir dos energias E3.
+Unicamente aductos [M+H]+/[M-H]-, energia individual en eV finita >=0,
+polaridad e instrumento conocidos. Seleccionar pares por metadatos, nunca
+por alineamiento, anotacion o exito de localizacion.
+Panel strict: misma fuente, instrumento, aducto, polaridad y energia exacta.
+Panel cross_source: fuentes distintas, mismo instrumento y demas condiciones.
+No mezclar paneles. np_eval solo espectros de consulta enveda-np-examples.
+Una referencia/par de espectros por consulta y panel; desempate hash estable
+de identidad y sitios, luego maxima energia comun, luego numero de fila.
+Verificar diferencia de precursor contra diferencia de masas estructurales.
+
+Localizacion: reutilizar alineamiento y anotacion aproximada E4, tolerancia
+max(0.005Da,20ppm), excluir precursor, fragmentos por hasta dos cortes no
+aromaticos e hidrogenos transferidos -2..2. No es implementacion de ModiFinder.
+Objetivo: localizar el atomo terminal sustituido en la referencia. Simetrias
+equivalentes cuentan correctas. No se busca predecir la molecula completa.
+
+Metrica primaria: top1 entre sitios terminales admisibles; comparar con azar
+y control de 100 permutaciones de etiquetas desplazado/no desplazado.
+Secundaria: top1 entre todos los atomos, cobertura de picos desplazados
+anotados. Abstenciones reciben ranking uniforme, no se eliminan. Conservar
+todos los casos incluyendo control no informativo (cero picos desplazados).
+2000 bootstrap por componentes de consultas que comparten nucleo sin raiz o
+identidad de referencia; no interpretar IC si menos de 10 componentes.
+Si <30 consultas por panel, considerarlo descriptivo; no implica potencia
+suficiente superar ese umbral. No seleccionar parametros sobre evaluation.
+
+Limitaciones: acceso a estructura de consulta para construir el benchmark
+de analogos, no busqueda ciega del analogo. No prueba mejora de Kaggle MRR,
+generacion de estructuras ausentes ni posibilidad de medalla.

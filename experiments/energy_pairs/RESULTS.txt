@@ -1,0 +1,26 @@
+E3 - efecto de conservar la direccion de energia
+CPU; sin Kaggle; etiquetas de motivos, no identificacion molecular.
+Pares comparables por molecula: 5115
+{'train': 3983, 'validation': 487, 'evaluation': 511, 'np_eval': 134}
+{'enveda-180': 3934, 'enveda-np-examples': 134, 'massbank': 495, 'mona': 125, 'msdial': 38, 'riken': 377, 'spectraverse': 12}
+
+evaluation
+  collapsed: n=511, BCE=0.44753, AP=0.4773466806311917
+  unordered: n=511, BCE=0.45508, AP=0.47112414735398694
+  ordered: n=511, BCE=0.44864, AP=0.5119187268778232
+  shuffled: n=511, BCE=0.46229, AP=0.4654215250316769
+  ordered_vs_collapsed: mejora BCE=-0.00111; IC95=[-0.013783392926760769, 0.010546619620816877]
+  ordered_vs_unordered: mejora BCE=0.00644; IC95=[-0.006560752452257888, 0.018710742062885827]
+  ordered_vs_shuffled: mejora BCE=0.01365; IC95=[-0.0003359226930168843, 0.02761574492590078]
+np_eval
+  collapsed: n=134, BCE=0.62469, AP=0.45584783448662375
+  unordered: n=134, BCE=0.62376, AP=0.4520297703831431
+  ordered: n=134, BCE=0.63499, AP=0.45784992966396787
+  shuffled: n=134, BCE=0.66650, AP=0.4353043373599215
+  ordered_vs_collapsed: mejora BCE=-0.01030; IC95=[-0.05304789382402557, 0.03305374807898085]
+  ordered_vs_unordered: mejora BCE=-0.01123; IC95=[-0.06072201831333662, 0.041197277810066005]
+  ordered_vs_shuffled: mejora BCE=0.03151; IC95=[-0.017230400415233153, 0.07970511051418891]
+
+Menor BCE y mayor AP son mejores. Intervalo que cruza cero no demuestra ventaja.
+Sin localizacion de enlaces, sin espectros simulados, sin MRR de Kaggle.
+Es un piloto ridge; resultado nulo no descarta modelos de energia mas ricos.

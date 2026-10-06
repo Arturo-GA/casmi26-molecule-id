@@ -1,0 +1,30 @@
+E4 - piloto finalizado, evidencia INSUFICIENTE.
+
+Se busco una sustitucion de un atomo terminal entre una referencia de train
+y una consulta de validation/evaluation/np_eval en la muestra espectral E3.
+Ademas se exigieron misma fuente, instrumento, polaridad, aducto y energia.
+Solo 1 par de evaluation cumplio los filtros; validation=0; np_eval=0.
+No se identificaron picos desplazados anotados en ese par. El ranking real
+y el control de etiquetas permutadas son identicos. No hay evidencia para
+afirmar que este procedimiento localice cambios mejor que el control.
+
+Las fracciones top-1 del unico ejemplo son desempates esperados, NO tasas
+de exito poblacionales. No reportar intervalos bootstrap con un solo nucleo:
+serian degenerados y no expresarian incertidumbre real. La salida de consola
+inicial contiene esos intervalos; metrics.json corregido los omite.
+
+Esta falta de cobertura NO refuta la idea del usuario. La muestra E3 fue
+elegida para estudiar energia dentro de la misma molecula, no para asegurar
+analogos entre moleculas. Exigir igual fuente impide en particular evaluar
+np_eval con referencias de train, pues su fuente esta reservada.
+
+Siguiente paso recomendado: un censo de analogos sobre una coleccion mayor,
+antes de entrenar nada. Seleccionar pares por cambios estructurales pequenos
+y conservar todos sus espectros compatibles, sin exigir que cada molecula
+tenga el par de energias de E3. Separar un panel con condiciones identicas
+y otro entre fuentes; no mezclar sus conclusiones. Requerir al menos 30
+consultas independientes como puerta inicial de viabilidad, no como garantia
+de potencia estadistica. Para modificar grupos completos se necesita definir
+una nueva etiqueta de localizacion y un protocolo separado.
+
+CPU exclusivamente. Sin Kaggle, GPU local ni entrenamiento adicional.

@@ -1,0 +1,24 @@
+{
+  "pairs": 5115,
+  "excluded": {
+    "not_single_measured_ev": 144455,
+    "missing_instrument": 4
+  },
+  "panels": {
+    "train": 3983,
+    "validation": 487,
+    "evaluation": 511,
+    "np_eval": 134
+  },
+  "sources": {
+    "enveda-180": 3934,
+    "enveda-np-examples": 134,
+    "massbank": 495,
+    "mona": 125,
+    "msdial": 38,
+    "riken": 377,
+    "spectraverse": 12
+  },
+  "rule": "same identity/adduct/polarity/instrument/source; two individual measured eV values; gap>=10 eV",
+  "information": "independent acquisitions, not a time-resolved fragmentation trajectory"
+}

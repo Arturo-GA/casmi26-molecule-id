@@ -1,0 +1,39 @@
+E8: generacion ciega con masa observada - COMPLETO, verificacion PASS.
+
+Ejecucion final CPU con caches: 1150.2 segundos (19.2 min).
+Intento inicial detenido: 424.5 segundos; total de ambas ejecuciones: 26.2 min, sin preparacion externa.
+Se normalizan solo los 100 productos mejor puntuados, igual que E7.
+Limite aplicado por coste antes de revisar aciertos; intento inicial conservado.
+Sin GPU, nuevos envios ni cambios a E7. Biblioteca: 7437 referencias.
+Consultas: 2140; no se proporcionaron formula, estructura ni analogo correcto.
+Cada brazo recupera top25 referencias y genera cambios con masa <=10ppm.
+Se evalua solo el canal de generacion, sin candidatos base ni COCONUT.
+
+validation: n=914, masa observada dentro de 10ppm en 873, fallback de aducto en 1.
+  joint: verdad generada 45/914; top1 1.204%; top25 4.486%; MRR25 0.019818.
+    MRR25 al ordenar uniformemente el mismo pool: 0.011076; sin candidatos: 243; mediana candidatos: 5.0.
+  mz: verdad generada 32/914; top1 1.240%; top25 3.282%; MRR25 0.017544.
+    MRR25 al ordenar uniformemente el mismo pool: 0.007970; sin candidatos: 308; mediana candidatos: 3.0.
+  Diferencia MRR25 conjunta - m/z: +0.002275; IC95 [-0.001721, 0.006689].
+evaluation: n=976, masa observada dentro de 10ppm en 942, fallback de aducto en 0.
+  joint: verdad generada 35/976; top1 1.742%; top25 3.253%; MRR25 0.020795.
+    MRR25 al ordenar uniformemente el mismo pool: 0.008221; sin candidatos: 294; mediana candidatos: 4.0.
+  mz: verdad generada 25/976; top1 1.434%; top25 2.254%; MRR25 0.016464.
+    MRR25 al ordenar uniformemente el mismo pool: 0.008819; sin candidatos: 360; mediana candidatos: 2.0.
+  Diferencia MRR25 conjunta - m/z: +0.004331; IC95 [-0.000562, 0.010025].
+np_eval: n=250, masa observada dentro de 10ppm en 250, fallback de aducto en 0.
+  joint: verdad generada 23/250; top1 2.800%; top25 8.800%; MRR25 0.039824.
+    MRR25 al ordenar uniformemente el mismo pool: 0.024383; sin candidatos: 44; mediana candidatos: 9.5.
+  mz: verdad generada 12/250; top1 1.200%; top25 4.800%; MRR25 0.020106.
+    MRR25 al ordenar uniformemente el mismo pool: 0.017157; sin candidatos: 91; mediana candidatos: 2.0.
+  Diferencia MRR25 conjunta - m/z: +0.019718; IC95 [0.005262, 0.036726].
+
+Interpretacion:
+Ahora el acierto exige identidad de estructura completa, no solo un analogo.
+La masa se infiere de observaciones y no se corrige con etiquetas verdaderas.
+Los fallos de cobertura y de generacion cuentan en el denominador completo.
+Este MRR no es comparable directamente con 0.230 de Kaggle: distinta biblioteca,
+otra busqueda, consultas reservadas y ausencia de los candidatos del baseline.
+El analisis reutiliza los paneles anteriores y sus intervalos son exploratorios;
+no es una replicacion externa independiente ni una validacion por scaffold.
+Consultar submission_ledger.json de E7 para el estado de la submission separada.

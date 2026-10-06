@@ -1,0 +1,40 @@
+E6: recuperacion ciega de analogos - COMPLETO, verificacion PASS.
+CPU: 140.8 segundos. Sin GPU, entrenamiento ni Kaggle.
+Biblioteca fija: 7437 identidades; consultas: 2140.
+Estructuras de consulta usadas solo para evaluar, no para recuperar.
+
+validation: 77/914 consultas con analogo admisible (8.42%).
+  joint: hit@25 condicionado 64.94%; sobre todas 5.47%.
+  mz: hit@25 condicionado 45.45%; sobre todas 3.83%.
+  neutral_loss: hit@25 condicionado 42.86%; sobre todas 3.61%.
+  precursor: hit@25 condicionado 3.90%; sobre todas 0.33%.
+  uniform: hit@25 condicionado 0.48%; sobre todas 0.04%.
+  Conjunto vs mz: +19.48 pp; IC95 [9.09, 30.67] pp.
+  Conjunto vs precursor: +61.04 pp; IC95 [48.65, 72.15] pp.
+evaluation: 60/976 consultas con analogo admisible (6.15%).
+  joint: hit@25 condicionado 55.00%; sobre todas 3.38%.
+  mz: hit@25 condicionado 41.67%; sobre todas 2.56%.
+  neutral_loss: hit@25 condicionado 36.67%; sobre todas 2.25%.
+  precursor: hit@25 condicionado 1.67%; sobre todas 0.10%.
+  uniform: hit@25 condicionado 0.40%; sobre todas 0.02%.
+  Conjunto vs mz: +13.33 pp; IC95 [3.22, 23.81] pp.
+  Conjunto vs precursor: +53.33 pp; IC95 [39.34, 66.67] pp.
+np_eval: 48/250 consultas con analogo admisible (19.20%).
+  joint: hit@25 condicionado 45.83%; sobre todas 8.80%.
+  mz: hit@25 condicionado 22.92%; sobre todas 4.40%.
+  neutral_loss: hit@25 condicionado 20.83%; sobre todas 4.00%.
+  precursor: hit@25 condicionado 2.08%; sobre todas 0.40%.
+  uniform: hit@25 condicionado 0.55%; sobre todas 0.11%.
+  Conjunto vs mz: +22.92 pp; IC95 [9.09, 37.26] pp.
+  Conjunto vs precursor: +43.75 pp; IC95 [29.55, 57.69] pp.
+
+Interpretacion:
+Los espectros permiten recuperar analogos de cambios pequenos sin elegirlos
+con ayuda de la estructura de consulta. Sumar perdidas neutras mejora hit@25
+frente a usar solo m/z en los tres paneles de esta biblioteca fija.
+En naturales hay 48 consultas cubiertas: recuperacion conjunta 22/48 vs
+11/48 con m/z. Sobre las 250 consultas originales son 22/250 = 8.8%.
+La cobertura de la biblioteca y la recuperacion siguen limitando el sistema.
+Encontrar un analogo no equivale a identificar la molecula ni a MRR Kaggle.
+No comparar directamente con E4b: distinta biblioteca y condiciones.
+Los intervalos son exploratorios y no representan un split por scaffold.

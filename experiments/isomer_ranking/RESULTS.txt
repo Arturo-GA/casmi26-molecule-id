@@ -1,0 +1,62 @@
+E2 - comparacion de isomeros con modelos E1 congelados
+CPU; sin entrenamiento nuevo ni ejecuciones Kaggle.
+Formula verdadera conocida. Catalogo restringido a estructuras de train.
+Metricas locales; NO son estimaciones del leaderboard de CASMI.
+Evaluacion con catalogo previamente construido: 7.2 segundos; no incluye preparacion quimica.
+
+unseen_candidates
+  evaluation: 797 consultas ambiguas / 976; mediana 14.0 candidatos, maximo 471
+    metadata_only: MRR25=0.2795, top1=0.1237, top25=0.7716
+    supervised_spectra: MRR25=0.3111, top1=0.1506, top25=0.7917
+    masked_pretraining: MRR25=0.3160, top1=0.1544, top25=0.7980
+    random: MRR25=0.2847, top1=0.1342, top25=0.7668
+    motifs_only: MRR25=0.3262, top1=0.1724, top25=0.7878
+    fingerprint_only: MRR25=0.2861, top1=0.1230, top25=0.7729
+    oracle_motifs: MRR25=0.5481, top1=0.3848, top25=0.9601
+    oracle_fingerprint: MRR25=0.9765, top1=0.9618, top25=1.0000
+    supervised_spectra_vs_metadata_only: delta MRR25=0.0316, IC95 agrupado por formula=[0.016668529528453224, 0.046506786290765725]
+    supervised_spectra_vs_random: delta MRR25=0.0264, IC95 agrupado por formula=[0.009816603916558388, 0.04286821377226652]
+    masked_pretraining_vs_supervised_spectra: delta MRR25=0.0049, IC95 agrupado por formula=[-0.002028219233724508, 0.012176444098536054]
+  np_eval: 218 consultas ambiguas / 250; mediana 7.0 candidatos, maximo 216
+    metadata_only: MRR25=0.3498, top1=0.1560, top25=0.9083
+    supervised_spectra: MRR25=0.4172, top1=0.2156, top25=0.9404
+    masked_pretraining: MRR25=0.4271, top1=0.2202, top25=0.9450
+    random: MRR25=0.3873, top1=0.1876, top25=0.9350
+    motifs_only: MRR25=0.4739, top1=0.2910, top25=0.9320
+    fingerprint_only: MRR25=0.3625, top1=0.1468, top25=0.9266
+    oracle_motifs: MRR25=0.6818, top1=0.5096, top25=0.9960
+    oracle_fingerprint: MRR25=0.9989, top1=0.9977, top25=1.0000
+    supervised_spectra_vs_metadata_only: delta MRR25=0.0674, IC95 agrupado por formula=[0.029664038721042025, 0.10544242974340212]
+    supervised_spectra_vs_random: delta MRR25=0.0299, IC95 agrupado por formula=[-0.005571519765139365, 0.06859692218415603]
+    masked_pretraining_vs_supervised_spectra: delta MRR25=0.0099, IC95 agrupado por formula=[-0.002465569166607876, 0.02423043663844036]
+
+all_candidates
+  evaluation: 802 consultas ambiguas / 976; mediana 14.5 candidatos, maximo 477
+    metadata_only: MRR25=0.2752, top1=0.1197, top25=0.7718
+    supervised_spectra: MRR25=0.3058, top1=0.1437, top25=0.7918
+    masked_pretraining: MRR25=0.3108, top1=0.1477, top25=0.7968
+    random: MRR25=0.2830, top1=0.1332, top25=0.7649
+    motifs_only: MRR25=0.3219, top1=0.1662, top25=0.7861
+    fingerprint_only: MRR25=0.2820, top1=0.1187, top25=0.7743
+    oracle_motifs: MRR25=0.5445, top1=0.3807, top25=0.9595
+    oracle_fingerprint: MRR25=0.9752, top1=0.9607, top25=1.0000
+    supervised_spectra_vs_metadata_only: delta MRR25=0.0306, IC95 agrupado por formula=[0.016609887983125824, 0.044814533154576994]
+    supervised_spectra_vs_random: delta MRR25=0.0228, IC95 agrupado por formula=[0.006601200856229354, 0.03907151976407243]
+    masked_pretraining_vs_supervised_spectra: delta MRR25=0.0050, IC95 agrupado por formula=[-0.0021713602840755628, 0.012002564947020494]
+  np_eval: 218 consultas ambiguas / 250; mediana 7.0 candidatos, maximo 221
+    metadata_only: MRR25=0.3382, top1=0.1468, top25=0.9083
+    supervised_spectra: MRR25=0.4001, top1=0.1972, top25=0.9404
+    masked_pretraining: MRR25=0.4074, top1=0.1972, top25=0.9450
+    random: MRR25=0.3762, top1=0.1792, top25=0.9293
+    motifs_only: MRR25=0.4541, top1=0.2637, top25=0.9254
+    fingerprint_only: MRR25=0.3498, top1=0.1376, top25=0.9220
+    oracle_motifs: MRR25=0.6636, top1=0.4854, top25=0.9949
+    oracle_fingerprint: MRR25=0.9989, top1=0.9977, top25=1.0000
+    supervised_spectra_vs_metadata_only: delta MRR25=0.0619, IC95 agrupado por formula=[0.025754231190591323, 0.09956764161695146]
+    supervised_spectra_vs_random: delta MRR25=0.0239, IC95 agrupado por formula=[-0.010843628287357422, 0.06199204357474195]
+    masked_pretraining_vs_supervised_spectra: delta MRR25=0.0073, IC95 agrupado por formula=[-0.003949443490078164, 0.020021935223649697]
+
+Limites: una semilla, formulas conocidas, misma distribucion de espectros de E1,
+particiones por identidad sin disjuncion de esqueleto. No mide generacion.
+Los oraculos usan etiquetas verdaderas: diagnostican ambiguedad de representacion,
+no describen un modelo desplegable. No usar resultados para poda dura sin medir retencion.

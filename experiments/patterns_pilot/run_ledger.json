@@ -1,0 +1,25 @@
+{
+  "experiment": "E1-patterns-pilot",
+  "kernel": "jarturo/casmi-patterns-pilot-001",
+  "upstream_commit": "58bcf01dfedfccee57e9c019c5881debb8960c68",
+  "private": true,
+  "timeout_seconds_per_run": 1800,
+  "runs": [
+    {"version": 1, "status": "FAILED_BEFORE_TRAINING", "reason": "Upstream RDKit wheel CPython 3.12 incompatible with Kaggle CPython 3.13", "outputs": "run_v1"},
+    {"version": 2, "status": "FAILED_AT_FIRST_TRAINING_BATCH", "elapsed_seconds": 298.064440474,
+     "error": "NumPy metadata/counts division promoted model inputs to float64; model is float32",
+     "outputs": "run_v2",
+     "script_sha256": "265ce33f7256b1337e2b3ad5da5584ee0e5bb52d480de406acea3d65bbe8a1e5", "dependency": "jarturo/casmi-rdkit-2026033-py313"},
+    {"version": 3, "status": "COMPLETE", "outputs": "run_v3", "elapsed_seconds": 300.713540807,
+     "device": "Tesla T4", "script_sha256": "a592f9bdcea74cb5cb93b3ddc43ea1b2c69d71d3302c1812303a58d6a46ba447",
+     "authorization": "Explicit user request to push corrected version after real-data CPU check",
+     "preflight": "cpu_real_check/status.json: CPU_SMOKE_COMPLETE on 2048 official rows, all three arms"}
+  ],
+  "checks": ["AST syntax", "actual network CPU forward shapes", "finite reconstruction loss gradients", "metadata-only feature isolation", "private and offline metadata"],
+  "competition_submission": false,
+  "local_gpu_used": false,
+  "relaunch_status": "VERSION_3_COMPLETE_NO_FURTHER_RUN_LAUNCHED",
+  "account_gpu_quota_hours_before": 16.75,
+  "account_gpu_quota_hours_after": 16.66,
+  "quota_note": "Rounded account-wide delta approximately 5.4 minutes; not per-run billing."
+}

@@ -1,0 +1,35 @@
+E7 submission: baseline espectral + cinco candidatos por pequenos cambios.
+Estimacion: 20-30 min preparacion; 45-75 min por ejecucion completa Kaggle CPU.
+La prueba visible y el rerun oculto son ejecuciones distintas. Sin GPU.
+
+Control: notebook privado jarturo/casmi26-analog-retrieval-cpu, descargado
+el 4-oct-2026; submissions 56316979 y 56303653, score publico 0.230.
+Conservar su busqueda espectral, pool train+COCONUT, puntuacion y parametros.
+Generar tambien submission_control.csv dentro del mismo run para auditar.
+
+Tratamiento: si best_direct<0.60, usar los primeros 25 analogos recuperados
+por el baseline y generar cambios de grupos de 0-4 atomos, un punto de union,
+con nucleo >=8 atomos y >=70% de ambos compuestos. Catalogo de grupos extraido
+SOLO de las 7437 estructuras train E1, mas H. No usa identidades ni estructuras
+de test. Entrada: masa neutra inferida de precursor/aducto, no formula oracle.
+Exigir masa exacta dentro de 10ppm; sanitizar RDKit. Hasta 128 candidatos por
+analogo, maximo 2000 por consulta. Puntuar sim(analogo)^3 * Tanimoto(Morgan).
+No se afirma que todos estos candidatos esten ausentes del catalogo existente.
+
+Conservar los cinco primeros candidatos del baseline. Insertar hasta cinco
+candidatos generados distintos por identidad canonica, despues de ellos;
+rellenar el resto con baseline hasta 25. Si no se generan candidatos, conservar
+baseline entero. Hits directos fuertes quedan intactos. Parametros fijados
+antes de resultados locales o leaderboard; no ajustar mirando score publico.
+
+Comprobar previamente reconstruccion quimica y generacion con datos reales,
+ejecucion integrada y validez del CSV. Instalar RDKit2026.03.3 con wheel
+compatible con Python actual, sin internet; verificar version antes de quimica.
+Notebook privado nuevo, CPU e internet desactivados. Nunca usar molecule_id
+para inferir respuestas; solo para asociar espectros y emitir filas.
+
+El test visible es un placeholder. Su score local no verifica generalizacion.
+El score oculto publico prueba la variante completa E7, NO aisla el efecto
+del coseno m/z+perdidas del E6 (baseline usa su propia similitud desplazada).
+No implica mejora: las inserciones pueden desplazar respuestas correctas
+que estuvieran en posiciones 6-25. Usar el control para medir ese riesgo.

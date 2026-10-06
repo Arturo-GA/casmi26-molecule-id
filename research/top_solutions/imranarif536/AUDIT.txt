@@ -1,0 +1,11 @@
+V44 audit: excluded as an unchanged baseline under the user's no-ID-exploit constraint.
+Source: https://www.kaggle.com/code/imranarif536/casmi26-v44-pairtail-locked-top1
+Static AST count: _champion_top1 contains 400 literal molecule_id -> SMILES entries.
+source.txt line 1704 defines the dictionary; lines 1705-1715 overwrite the first
+candidate using _champion_top1[str(_row.molecule_id)], regardless of current spectra.
+The comment attributes these to earlier V29 predictions, not proven true labels.
+Therefore this inspection establishes hardcoded ID-conditioned predictions, not
+that every entry is ground truth or that a specific score gain comes from them.
+Unseen IDs raise KeyError because direct indexing is used.
+Removing this block changes the method; published score cannot be transferred.
+No GPU or model execution performed.

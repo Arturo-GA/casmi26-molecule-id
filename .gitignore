@@ -1,10 +1,49 @@
+# --- entornos y caches ---
 .venv/
+runtime/
 __pycache__/
 *.pyc
 .numba_cache/
+.ipynb_checkpoints/
+
+# --- datos de la competencia y datasets (se descargan, no se versionan) ---
 data/
 refs/
 *.parquet
 *.whl
+
+# --- artefactos pesados de experimentos (quedan en disco, fuera de Git) ---
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.pkl
+*.joblib
+*.jsonl
+*cache*.json
+
+# --- copias de codigo/datos de terceros descargadas para auditoria ---
+research/*/external/
+research/*/embedded/
+
+# --- secretos ---
+.env
+.env.*
+kaggle.json
+access_token
+credentials.json
+*.pem
+*.key
+
+# --- ajustes locales de herramientas ---
+.claude/settings.local.json
+
+# --- del repo original ---
 /submission.csv
 /diagnostics.csv
+
+# --- copia local del repo en el commit 58bcf01; la raiz ya es el checkout ---
+upstream/

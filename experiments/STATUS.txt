@@ -1,0 +1,76 @@
+Estado al 4 de octubre de 2026, despues de E4b y E5.
+
+E1 motifs/patterns_pilot: terminado en Kaggle (run_v3), antes de esta sesion.
+Espectros ayudan a predecir motivos. Preentrenamiento enmascarado sin ventaja
+consistente frente al supervisado. Una semilla, no identificacion completa.
+
+E2 isomer_ranking: terminado CPU. Motivos aportan senal para ordenar isomeros
+con formula verdadera suministrada; generalizacion a naturales no concluyente.
+
+E3 energy_pairs: terminado CPU. Conservar direccion baja/alta energia no dio
+mejora clara en metrica primaria. evaluation.log es la reevaluacion definitiva.
+
+E4 modification_localization: terminado inconcluso; solo un par disponible.
+
+E4b modification_localization_expanded: terminado CPU y verificado.
+277566 registros estructurales revisados; 55 pares, 41 consultas unicas.
+Senal de localizacion en panel estricto pequeno; sin pares np_eval.
+Corrige posicion de union del nucleo; no mezclar metricas con E4 original.
+
+E5 directed_generation: terminado CPU y verificado sobre los mismos pares.
+Generador valido para sustituciones terminales con formula y analogo dados.
+La mayoria de casos queda resuelta con un candidato; solo dos ambiguos en
+strict/evaluation. No interpretar el 100% total como rendimiento CASMI.
+
+E6 blind_analog_retrieval: terminado CPU y verificado (140.8 segundos).
+Biblioteca fija train E1: 7437 referencias; 2140 consultas reservadas.
+En naturales: 48/250 tienen analogo de grupo pequeno; conjunto m/z+perdidas
+recupera 22/48 en top25 vs 11/48 con m/z. Sobre todas: 22/250 = 8.8%.
+Recuperacion ciega; no identifica aun la estructura completa.
+
+E7 submission small_group_e7: notebook privado v1 lanzado en Kaggle CPU.
+Slug real: jarturo/casmi26-small-group-generation-e7-cpu.
+Control baseline publico 0.230; ver submissions/small_group_e7/submission_ledger.json
+para estado de submission. No confundir ejecutar notebook con enviar a competencia.
+Sin GPU ni modificaciones a RSNA. Codigo experimental sigue local, sin push GitHub.
+
+E8 blind_generation_e8: terminado y verificado, CPU, un hilo, sin GPU.
+2140 consultas, masa observada sin formula ni analogo verdadero en prediccion.
+Compara generacion desde recuperacion conjunta contra solo m/z.
+Normalizacion limitada a top100 productos por brazo, igual que E7.
+Intento inicial detenido por coste (424.5 s), conservado en results/initial_*.
+Estado final y resultados: experiments/blind_generation_e8/results/status.json.
+Duracion final1150.2s mas424.5s iniciales. NP250: conjunta top25 8.8%,
+MRR.039824 vs m/z top25 4.8%, MRR.020106. Solo canal generado; no baseline.
+
+E9 V29 parsimony: carga de componentes en Kaggle (2 consultas, max30min).
+Base wangpenghua/casmi26-v29-fusion-pop-glmh; sin tabla de respuestas por ID.
+Modulo CPU de fragmentacion una/dos rupturas; rankeo acotado dentro de formula.
+Pruebas funcionales55 espectros PASS; no equivalen a validacion de mejora.
+Coordinador finito submissions/v29_e9/orchestrate.py: solo despues de carga PASS,
+lanzar notebook modificado y un unico submission validado. Consultar watch_state.json.
+Fuente investigacion GitHub commit58bcf01dfedfccee57e9c019c5881debb8960c68.
+
+Antes de entrenamiento costoso: benchmark con cambios de grupos pequenos,
+recuperacion de analogos sin estructura de consulta y suficientes casos
+ambiguos/naturales. Falta demostrar mejora en ranking completo del baseline.
+
+PAUSA solicitada por Arturo: no iniciar experimentos ni nuevos envios hasta indicacion explicita. Seguimiento local detenido; E9 submission56842042 sigue en Kaggle.
+
+REANUDADO 2026-10-05: autorizacion autonoma hasta20:00Peru (2026-10-06T01:00Z). Max3 submissions ADICIONALES. Ver submissions/autonomy_20261005.json y heartbeat casmi-hasta-las-20-h-de-per. E9=0.397; preparar control E10 comparable y ablacion FP-A E11. Intento archivo alternativo400 no consumio cupo.
+
+2026-10-05 18:52Z: E10 control COMPLETE y validado: 2 consultas, ICE/GL 133 candidatos cada uno sin fallos; salida visible identica al control previo de E9. Submission56859751 PENDING confirmado en API. E11 fp_a v1 RUNNING confirmado; coordinador unico PID9324. 1/3 envios adicionales aceptados; no repetir. El resultado oculto aun no tiene puntaje.
+2026-10-05 19:04Z: E10 submission56859751 ERROR: API says system error, suggests resubmit. Counted 1/3; no retry. Stopped coordinator PID9324 before E11 submission; E11 notebook remains running. Next: validate E11 output then reconcile and submit once if PASS; reserve third slot.
+
+2026-10-05 19:13Z CORRECTION: PID9324 stop attempt was ineffective; finite coordinator submitted validated E11 ref56860034 and exited normally. Both E10/E11 ERROR generic Kaggle system error (API confirmed). No active runner found. Count2/3; preserve final attempt pending diagnosis. E11 visible test all components PASS, 134 candidates per simulator, 2 changed rows.
+2026-10-05 19:26Z: USER CORRECTION failed submissions do not count; Kaggle confirmed 3 remaining. E10 source prefix exactly equals successful E9 before reranker; metadata only title/id differ; submission CLI identical. One controlled retry of existing E10 v1 submitted ref56860334 PENDING, no notebook rerun. Preserve all failed records; reconcile remaining quota before future sends. Do not restart runner or chain retries. Browser unauthenticated, no additional private logs accessible.
+
+2026-10-05 19:31Z: E10 retry56860334 still PENDING; quota now today3/lifetime5/remaining2. Record one consumed slot since user correction; two remain authorized. No new launch. Format audit submissions/baseline_audit_e10/submission_format_audit.json PASS: E10 visible CSV byte-identical E9, E11 valid; no uint problem found.
+
+2026-10-05T22:44:48.684539+00:00: User requested another experiment. E11 unchanged validated v1 resubmitted once, ref56862981 PENDING. E10 remains pending. Two quota-consuming attempts since correction; one reserved. No local GPU or notebook rerun. Monitor both; do not restart coordinator.
+
+2026-10-05 22:51Z: E10 retry56860334 COMPLETE 0.397, same displayed public score as E9. Measured reproducible V29 baseline=0.397, not claimed0.415. E9 parsimony has no demonstrated gain at displayed precision; not proof identical hidden predictions. Unchanged retry succeeded, initial system error not reproduced. E11 retry56862981 PENDING; quota4today/6lifetime/1remaining. Reserve final slot for justified change.
+
+2026-10-06T01:23:07.054318+00:00: PAUSA EXPLICITA de Arturo. Heartbeat PAUSED confirmado; ningun coordinador local activo. No iniciar experimentos ni submissions. E11 ref56862981 sigue PENDING; dejar terminar. Preparar archivo GitHub y roadmap, sin ejecucion experimental.
+
+2026-10-06T01:30:14.346659+00:00: Arturo aclara: ignorar limite horario y programas; terminar subida GitHub/roadmap y parar todo trabajo del chat. Automatizacion permanece PAUSED. No ejecutar nuevas pruebas ni envios ni seguimiento programado.

@@ -1,5 +1,10 @@
 # Bitácora de envíos
 
+Actualización del 5-oct-2026: consultar la [tabla completa E1–E11 y submissions](CIERRE_20261005.md)
+y [experiments/STATUS.txt](../experiments/STATUS.txt). El baseline medido actual
+es V29/E10 **0.397**, E9 **0.397**, E7 **0.227**; E11 pendiente al cierre.
+Trabajo experimental pausado. La tabla inferior conserva el inicio histórico.
+
 Una fila por envío. `MRR val` es la métrica medida en la simulación propia (cuando
 exista); `LB` es el puntaje público de Kaggle. Los detalles de cada corrida van en
 `experiments/<id>/`.

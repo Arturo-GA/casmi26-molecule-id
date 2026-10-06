@@ -1,0 +1,35 @@
+{
+  "counts": {
+    "train": 781,
+    "validation": 98,
+    "evaluation": 121
+  },
+  "energy": {
+    "single": 0,
+    "merged": 0,
+    "missing": 1000
+  },
+  "selected_raw_structures": 1000,
+  "spectra_used": 1000,
+  "motifs": {
+    "aromatic_ring": "a1aaaaa1",
+    "hydroxyl": "[OX2H]",
+    "carbonyl": "[CX3]=[OX1]",
+    "carboxylic_acid": "[CX3](=O)[OX2H1]",
+    "ester": "[CX3](=O)[OX2][#6]",
+    "amide": "[NX3][CX3](=[OX1])",
+    "amine_nonamide": "[NX3;!$(N-C=O)]",
+    "ether": "[OD2]([#6])[#6]",
+    "nitrile": "[C]#[N]",
+    "halogen": "[F,Cl,Br,I]",
+    "sulfur": "[#16]",
+    "phosphorus": "[#15]"
+  },
+  "limitations": [
+    "source-row capped at 3 spectra; not random spectrum sampling",
+    "1 Da binning loses high-resolution detail",
+    "motifs are not chemical family taxonomy",
+    "single pilot seed; hash structure split, not scaffold-disjoint",
+    "formula ranking uses sampled candidate pool only; not competition MRR"
+  ]
+}

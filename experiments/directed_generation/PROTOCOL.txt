@@ -1,0 +1,33 @@
+E5: generacion dirigida de sustituciones terminales. Diagnostico CPU.
+Estimacion: 8-12 min incluyendo preparacion. Sin entrenamiento ni GPU.
+
+Usar los pares E4b ya seleccionados sin volver a elegirlos por rendimiento.
+Es una prueba complementaria sobre los mismos casos, NO una validacion
+independiente de la senal E4b. No ajustar parametros viendo sus resultados.
+
+Se SUPONE conocida la formula molecular exacta de la consulta y disponible
+el analogo correcto de E4b. Se proporciona esa formula, no la posicion real.
+Derivar el cambio de elemento de la diferencia de composiciones: exactamente
+un elemento pierde un atomo y otro gana uno. Enumerar TODOS los atomos
+terminales de ese elemento en la referencia, sustituir el elemento, sanitizar,
+exigir formula exacta y canonizar tautomeros sin estereo RDKit2026.03.3.
+Deduplicar por InChIKey14. No consultar el sitio verdadero al generar ni al
+puntuar. No buscar el SMILES de consulta en el catalogo para agregarlo.
+
+Ranking: maximo de la puntuacion E4b entre sitios que producen la misma
+estructura; mismos alineamiento y anotador sin cambio. Controles: ranking
+uniforme entre estructuras validas y 100 permutaciones E4b. Empates uniformes.
+
+Reportar cobertura del generador (estructura correcta presente), numeros de
+candidatos, casos sin candidatos y casos de candidato unico. La utilidad del
+ranking se mide SOLO entre consultas con >=2 estructuras candidatas; si falta
+la estructura correcta, se mantiene como fallo. Reportar aparte rendimiento
+completo incluyendo triviales. Metricas top1 y MRR@25 de estructura completa.
+Separar strict/cross_source y validation/evaluation/np_eval. Intervalos por
+componentes de nucleo o referencia compartidos solo si >=10 componentes.
+Menos de 30 consultas ambiguas: resultados descriptivos, no concluyentes.
+
+Limitaciones: formula y analogo suministrados hacen la tarea mas sencilla que
+CASMI. Cambios de un solo atomo terminal; no moleculas arbitrarias, cambios
+de grupo ni anillos. Esta prueba no es una estimacion del leaderboard ni una
+prueba independiente de generalizacion a productos naturales.

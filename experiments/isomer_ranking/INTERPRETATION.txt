@@ -1,0 +1,33 @@
+E2 - interpretacion y decision
+
+Se completo sin Kaggle ni GPU. Se reutilizaron predicciones y pesos de E1.
+Primario: candidatos que no estuvieron en entrenamiento E1.
+Evaluacion: 797 casos ambiguos de 976; naturales: 218 de 250.
+Los restantes se excluyen de las metricas de isomeria porque solo tienen candidato unico.
+
+Combinacion supervisada elegida en seleccion (25% motivos, 75% huella):
+MRR25 general 0.3111 frente a 0.2795 de masa/condiciones y 0.2847 de azar.
+MRR25 naturales 0.4172 frente a 0.3498 de masa/condiciones y 0.3873 de azar.
+Ventaja frente a control masa/condiciones sostenida en ambos paneles; frente
+a azar, IC de naturales cruza cero. No declarar mejora concluyente alli.
+Preentrenamiento: diferencias vs supervisado cruzan cero en ambos paneles.
+
+Observacion exploratoria: motivos solos 0.4739 en naturales; huella sola 0.3625.
+La mezcla seleccionada en validacion no fue la mejor en evaluacion. No volver
+a elegir el peso con estos resultados ni reportar el mejor como seleccionado.
+Hace falta nuevo holdout/validacion cruzada antes de promover motivos solos.
+
+Techo descriptivo: motivos verdaderos solo top1 0.5096 entre isomeros naturales;
+huella verdadera top1 0.9977. Sugiere que necesitamos prediccion mas precisa de
+subestructuras detalladas, no una familia unica ni filtros duros.
+No son porcentajes de acierto en el examen de CASMI.
+
+Durante la comprobacion de consistencia, se detectaron 8 identidades del E1
+con representaciones equivalentes que tenian diferentes bits. Se conservaron
+los representantes guardados en E1 para TODAS sus identidades, sin consultar
+las puntuaciones de las respuestas. Prueba exacta de etiquetas paso despues.
+La normalizacion costosa se conservo en cache; no se repitio.
+
+Siguiente paso propuesto en el orden autorizado: E3, auditar espectros a
+energias individuales y aductos comparables; conservar motivos como canal
+auxiliar. No entrenar un modelo mas grande ni gastar GPU para repetir E2.

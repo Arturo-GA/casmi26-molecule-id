@@ -1,0 +1,22 @@
+E2: distinguir candidatos de igual formula con modelos congelados de E1.
+No entrenar ni gastar GPU. Usar predicciones ya guardadas, solo estructuras
+oficiales y version RDKit 2026.03.3. Formula verdadera proporcionada como
+condicion de diagnostico; no afirmar que se predijo la formula.
+
+Primario: candidatos que no se usaron para entrenar E1. Secundario: todos.
+Consultas: seleccion 914, evaluacion 976 y naturales 250 del E1. Las consultas
+de evaluacion nunca seleccionan los pesos de mezcla.
+
+Puntuacion: log-verosimilitud media de motivos y huella Morgan. Mezcla de
+0, .25, .5, .75, 1 elegida solamente en seleccion para cada brazo.
+Controles: masa/condiciones, azar con empates justos, motivos solos, huella sola
+y descriptores verdaderos como techo por colisiones. No desempatar por orden
+del candidato, ni contar casos con candidato unico como evidencia de isomeria.
+
+MRR@25 local, top1 y top25 sobre casos con >=2 candidatos. Bootstrap pareado
+por grupos de formula, no solamente filas. Reportar cuantos casos existen.
+Catalogo de candidatos solo train, no representa toda la dificultad de CASMI.
+Una semilla y estructuras relacionadas entre splits: conclusiones exploratorias.
+
+Se reutilizan cache de candidatos, predicciones y particiones. Los resultados
+no autorizan por si solos poda dura por familia ni demuestran generacion.
