@@ -1,0 +1,110 @@
+R37 — nuestra red frente a la base publica fuerte: aporte no establecido
+Cierre revisado: 2026-11-04T05:15:30.861654+00:00
+COMPLETE_AUDITED_NEURAL_INCREMENT_NOT_ESTABLISHED
+
+DECISION
+Conservar la base publica. Ningun brazo neuronal alcanzo la mejora minima
+preinscrita en calibracion. No incorporar R34/R36 ni el ajuste de masa a una
+submission con esta evidencia. R36 sigue siendo positivo sobre nuestro propio
+sistema de desarrollo; ese resultado no se ha trasladado a la base fuerte.
+
+CONTEXTO DE KAGGLE
+Consulta API de solo lectura durante la preparacion: submission57962347
+COMPLETE, scorepublico0.479, reproduccion exacta de la base por otro chat.
+Submission57965262, ensemblepublico0.480, seguiaPENDING. No se duplico ni
+modifico ninguno; R37 no genero notebook, envio o automatizacion.
+El0.479 es un scorepublico real de esa reproduccion, no un resultado deR37.
+
+QUE SE EJECUTO
+512moleculas/875espectros de R10:128calibracion y384evaluacion externa ya
+observada, disjuntos por esqueleto. No se abrio ninguna reserva nueva.
+La base completa ya estaba calculada. Reutilizarla evito repetir3h45.
+Pool comun:25finales primero, luego contexto exportado; deduplicado por
+identidad de metrica, mediana70candidatas. La cola no es ranking oficial.
+32759identidades-candidatas;32582soportadas. Las177restantes conservan su
+puesto, al igual que la consulta con library_max>=.90. Sin respuestas insertadas.
+
+R34pretrained, scratch y adquisicion: checkpoints congelados, sin entrenamiento.
+875espectros se procesaron con todos sus picos; logits promediados por consulta.
+CEdesconocida se mantuvo desconocida. Instrumentos:871Orbitrap,3TOF,1otro.
+Se probaron red, red+masa16 deR36, red limitada a permutas dentro de formula,
+masa sola, adquisicion y scratch. FusionRRF, offset3, alpha0/.05/.1/.2/.35/.5.
+Peso y ganador escogidos solamente en128; predicciones congeladas antes de
+evaluar384. Ganancia minimaMRR.002 y guardas preregistradas deTop1/Recall25.
+
+CALIBRACION128
+BaseMRR.466777. Mejor delta elegible para red+.000512, red+masa+.000965,
+redentreisomeros+.000358, scratch+.001346: ninguno alcanza.002.
+Por el criterio congelado, todos quedaron conalpha0. No afirmar que cada
+peso pequeno empeoro: hubo mejoras diminutas, insuficientes para el gate.
+Los pesos mayores perjudicaron las primeras elecciones en calibracion.
+Masaalpha.35 fue el ganador global: MRRcal.470803, sin cambiarlo despues.
+
+EVALUACION384 — DESARROLLO EXTERNO REUTILIZADO
+Metodo                         MRR25       Top1      Top3      Recall25
+Base completa                  0.421494   132/384   173/384   251/384
+Base+red (alpha0)              0.421494   132/384   173/384   251/384
+Base+red+masa (alpha0)         0.421494   132/384   173/384   251/384
+Base+red en isomeros(alpha0)   0.421494   132/384   173/384   251/384
+Base+masa(alpha.35)            0.427735   134/384   180/384   253/384
+
+Masa menosbase: deltaMRR+.006241, IC95por esqueleto[-.000578,+.013513].
+Top1:132->134,3correcciones y1dano. Recall25:251->253,4recuperaciones y2perdidas.
+No pasa el criterio de mejora estadistica. Ademas tiene la limitacion numerica
+de empates detallada abajo, por lo que no se adopta ni se reajusta.
+
+La respuesta esta en el contexto de279/384casos;105no se pueden recuperar
+con ningun reordenador de este pool. De las133fuera25,28estan mas abajo.
+En las512: baseMRR.432815,Top1183/512; masaMRR.438502,Top1184/512.
+Estos numeros incluyen calibracion y son descriptivos, no confirmacion.
+
+DIAGNOSTICOS QUE NO SE ELIGIERON PARA ENVIO
+Ordenar por nuestra red sola, con los mismos soportes/fallbacks: MRR.081110;
+red+masa16 sola.103442; adquisicion.048346; scratch.052312.
+Son mucho inferiores a la base. Un componente puede complementar pese a ser
+peor solo, pero aqui la prueba de fusion no encontro aporte suficiente.
+Control permutado:32consultas en total,28en evaluacion. Al elegiralpha0para
+redentreisomeros, ambos rankings quedan iguales; el0del control es vacuo,
+no evidencia de insensibilidad espectral ni de correcta discriminacion.
+Solo9raros en evaluacion/1en calibracion: no permite conclusiones robustas.
+
+EXPOSICION Y CAMBIO DE DOMINIO
+Cero claves de R10 en las117324identidades permitidas de R32; cero firmas
+espectrales exactas contra653940registros permitidos de entrenamiento/desarrollo.
+339de512comparten un Murcko exacto con esas identidades;108esqueletos.
+Los173sin match no prueban novedad total: la comparacion no armonizo tautomeros
+y agrupa aciclicas. La comparacion inicial por scaffold_group numerico no era
+comparable con los SMILES deR10; se corrigio con Murcko antes de congelarR37.
+R10 excluyo train/Sanpier/MSG, pero no conocemos todo historial de todos los
+motores publicos. Su estado originalDEGRADED por candidatas ICE/GL rechazadas
+se conserva; no hubo fallos de motores. No se presenta como una base nueva limpia.
+R37 difiere de R35/R36 en identidades, instrumento, CE y catalogo. No identifica
+por si solo cual causa la caida, ni prueba que la red sea inutil en timsTOF.
+
+LIMITACION NUMERICA EN EL CONTROL DE MASA
+El orden de masa usaba igualdad exacta para empates. Calculando masas en
+distinto orden de atomos aparecen diferencias insignificantes entre isomeros.
+Auditoria:571grupos en221consultas con dispersion>0 pero<1e-6ppm;
+maximo6.43e-10ppm. RRF puede convertir esos residuos en rangos diferentes.
+Diagnostico posterior, alpha.35FIJO y sin volver a seleccionar: redondear
+ppm a6decimales cambia214ordenes completos, MRR.427735->.429136,Top1sigue134.
+Ese resultado corregido NO es un brazo validado/adoptado. La conclusion de
+no adoptar las redes permanece: sus pesos se fijaron a0en calibracion.
+Una prueba futura de masa debe fijar tolerancia fisica antes de seleccionar
+parametros. No presentar la masa como señal capaz de resolver isomeros.
+
+AUDITORIA Y RECURSOS
+Corrida completa04-nov05:05:09->05:05:39UTC (00:05Peru),30segundos.
+Inferencia19.66s incluyendo inicializacion GPU, pico0.125GiB; CPU1.
+Los5-15min anunciados eran conservadores por el arranque frio del benchmark.
+Preparacion/cierre y revisiones requieren tiempo adicional. No hubo entrenamiento.
+63pines,196554scores,26112rankings y46intervalos recalculados por segundo codigo.
+875espectros reempaquetados independientemente y512fingerprints auditados.
+GPU:36espectros externos y18consultas originales R34 reproducidos; error
+maximo4.77e-6 en logits. Promedios de todas las512consultas exactos.
+Modelos, orden de filas, unidades y preprocesamiento verificados; no atribuir
+el resultado negativo a un fallo de carga. Revision propia, no auditor externo.
+Incidente tecnico: consola de prepare/smoke fallo tras guardar resultados
+por keywordutcduplicado. Corregido antes del freeze; no se repitio GPU ni
+preparacion. Evidencia enchecks/logging_incident.json.
+ReservasR32/R27fold0/R21/R22 sin abrir. R38no iniciado. VerNEXT_STEPS.txt.

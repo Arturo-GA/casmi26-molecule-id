@@ -1,0 +1,5 @@
+# Stage 3 · rebuild the public 0.466 file exactly, build every variant, then choose and validate the answer file
+if NEURAL_OK:
+    CONSENSUS_OK, REPORT, MOVES = build_consensus()
+SUBMITTED = choose_and_submit()
+show_variant_board()

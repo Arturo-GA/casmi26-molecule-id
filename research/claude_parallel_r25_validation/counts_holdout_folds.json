@@ -1,0 +1,790 @@
+{
+  "generated_utc": "2026-11-02T17:42:34.741238+00:00",
+  "seconds": 20.0,
+  "inputs": {
+    "structures_parquet": "C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\C--Kaggle-CASMI-2026\\bb6026ce-3bad-4533-b013-dad300af9a83\\scratchpad\\kaggle_docs\\dmitriigluzdov__casmi26-identity-disjoint-validation-folds__structures.parquet\\structures.parquet",
+    "split_parquet": "C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\C--Kaggle-CASMI-2026\\bb6026ce-3bad-4533-b013-dad300af9a83\\scratchpad\\kaggle_docs\\dmitriigluzdov__casmi26-fold-safe-fpnet__split.parquet\\split.parquet",
+    "folds_columns": [
+      "inchikey14",
+      "scorer_key",
+      "alias",
+      "smiles",
+      "formula",
+      "mono_mass",
+      "n_heavy",
+      "scaffold",
+      "identity_group",
+      "scaffold_group",
+      "fold_identity",
+      "fold_scaffold",
+      "n_spectra",
+      "n_enveda_spectra",
+      "n_pos",
+      "libs"
+    ],
+    "split_columns": [
+      "sid",
+      "inchikey14",
+      "key",
+      "fold"
+    ],
+    "split_reasons": null,
+    "excluded_fold0_keys": 55031,
+    "base_fold_coverage": {
+      "1": 3771,
+      "2": 3674,
+      "0": 3644,
+      "3": 3624,
+      "4": 3574
+    }
+  },
+  "sets": {
+    "enveda180_x_sanpier_val": {
+      "name": "enveda-180 ∩ validacion Sanpier",
+      "note": "",
+      "identities": 18287,
+      "formulas": 7494,
+      "formulas_with_2plus_in_set": 3089,
+      "identities_in_shared_formulas": 13882,
+      "same_formula_pairs_in_set": 53873,
+      "in_massspecgym": 2,
+      "only_in_enveda180": 18045,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 649,
+        "ge5": 15562,
+        "ge20": 11413
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 6157,
+        "ge5": 8760,
+        "ge20": 4267
+      },
+      "scaffold_fold_distribution": {
+        "0": 3490,
+        "1": 3739,
+        "2": 3739,
+        "3": 3758,
+        "4": 3561
+      },
+      "spectra": {
+        "spectra": 115678,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 11153,
+        "identities_with_both_polarities": 6771,
+        "identities_with_3plus_energies": 13496,
+        "identities_with_2plus_energies": 18091,
+        "adducts": {
+          "[M+H]+": 58955,
+          "[2M+Na]+": 18945,
+          "[M-H]-": 18552,
+          "[2M+H]+": 9078,
+          "[2M-H]-": 5206,
+          "[M+CH2O2-H]-": 2498
+        },
+        "ce_values_top": {
+          "40.0": 63434,
+          "60.0": 29878,
+          "20.0": 22173,
+          "30.0": 186,
+          "50.0": 7
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_idfold0": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 0",
+      "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+      "identities": 3644,
+      "formulas": 2538,
+      "formulas_with_2plus_in_set": 619,
+      "identities_in_shared_formulas": 1725,
+      "same_formula_pairs_in_set": 2143,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3611,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 136,
+        "ge5": 3074,
+        "ge20": 2249
+      },
+      "coconut_same_formula": {
+        "median": 3.0,
+        "zero": 1249,
+        "ge5": 1714,
+        "ge20": 839
+      },
+      "scaffold_fold_distribution": {
+        "0": 705,
+        "1": 732,
+        "2": 751,
+        "3": 762,
+        "4": 694
+      },
+      "spectra": {
+        "spectra": 23395,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2239,
+        "identities_with_both_polarities": 1365,
+        "identities_with_3plus_energies": 2724,
+        "identities_with_2plus_energies": 3601,
+        "adducts": {
+          "[M+H]+": 11846,
+          "[2M+Na]+": 3839,
+          "[M-H]-": 3691,
+          "[2M+H]+": 1886,
+          "[2M-H]-": 1112,
+          "[M+CH2O2-H]-": 536
+        },
+        "ce_values_top": {
+          "40.0": 12822,
+          "60.0": 6041,
+          "20.0": 4484,
+          "30.0": 47,
+          "50.0": 1
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_idfold1": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 1",
+      "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+      "identities": 3771,
+      "formulas": 2577,
+      "formulas_with_2plus_in_set": 656,
+      "identities_in_shared_formulas": 1850,
+      "same_formula_pairs_in_set": 2357,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3717,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 137,
+        "ge5": 3220,
+        "ge20": 2376
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1288,
+        "ge5": 1794,
+        "ge20": 896
+      },
+      "scaffold_fold_distribution": {
+        "0": 744,
+        "1": 774,
+        "2": 769,
+        "3": 743,
+        "4": 741
+      },
+      "spectra": {
+        "spectra": 23560,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2296,
+        "identities_with_both_polarities": 1405,
+        "identities_with_3plus_energies": 2718,
+        "identities_with_2plus_energies": 3742,
+        "adducts": {
+          "[M+H]+": 12070,
+          "[M-H]-": 3871,
+          "[2M+Na]+": 3761,
+          "[2M+H]+": 1859,
+          "[2M-H]-": 1014,
+          "[M+CH2O2-H]-": 507
+        },
+        "ce_values_top": {
+          "40.0": 12938,
+          "60.0": 6142,
+          "20.0": 4438,
+          "30.0": 40,
+          "50.0": 2
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_idfold2": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 2",
+      "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+      "identities": 3674,
+      "formulas": 2543,
+      "formulas_with_2plus_in_set": 625,
+      "identities_in_shared_formulas": 1756,
+      "same_formula_pairs_in_set": 2162,
+      "in_massspecgym": 1,
+      "only_in_enveda180": 3628,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 129,
+        "ge5": 3125,
+        "ge20": 2286
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1239,
+        "ge5": 1749,
+        "ge20": 856
+      },
+      "scaffold_fold_distribution": {
+        "0": 719,
+        "1": 757,
+        "2": 717,
+        "3": 763,
+        "4": 718
+      },
+      "spectra": {
+        "spectra": 23254,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2245,
+        "identities_with_both_polarities": 1377,
+        "identities_with_3plus_energies": 2727,
+        "identities_with_2plus_energies": 3621,
+        "adducts": {
+          "[M+H]+": 11825,
+          "[2M+Na]+": 3782,
+          "[M-H]-": 3659,
+          "[2M+H]+": 1853,
+          "[2M-H]-": 1016,
+          "[M+CH2O2-H]-": 582
+        },
+        "ce_values_top": {
+          "40.0": 12735,
+          "60.0": 5967,
+          "20.0": 4516,
+          "30.0": 35,
+          "50.0": 1
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_idfold3": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 3",
+      "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+      "identities": 3624,
+      "formulas": 2525,
+      "formulas_with_2plus_in_set": 591,
+      "identities_in_shared_formulas": 1690,
+      "same_formula_pairs_in_set": 2197,
+      "in_massspecgym": 1,
+      "only_in_enveda180": 3560,
+      "train_same_formula_competitors": {
+        "median": 36.0,
+        "zero": 135,
+        "ge5": 3081,
+        "ge20": 2284
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1180,
+        "ge5": 1776,
+        "ge20": 863
+      },
+      "scaffold_fold_distribution": {
+        "0": 623,
+        "1": 747,
+        "2": 744,
+        "3": 787,
+        "4": 723
+      },
+      "spectra": {
+        "spectra": 23118,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2219,
+        "identities_with_both_polarities": 1346,
+        "identities_with_3plus_energies": 2681,
+        "identities_with_2plus_energies": 3584,
+        "adducts": {
+          "[M+H]+": 11672,
+          "[2M+Na]+": 3856,
+          "[M-H]-": 3726,
+          "[2M+H]+": 1827,
+          "[2M-H]-": 1051,
+          "[M+CH2O2-H]-": 482
+        },
+        "ce_values_top": {
+          "40.0": 12670,
+          "60.0": 5975,
+          "20.0": 4437,
+          "30.0": 34,
+          "50.0": 2
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_idfold4": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 4",
+      "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+      "identities": 3574,
+      "formulas": 2512,
+      "formulas_with_2plus_in_set": 609,
+      "identities_in_shared_formulas": 1671,
+      "same_formula_pairs_in_set": 1903,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3529,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 112,
+        "ge5": 3062,
+        "ge20": 2218
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1201,
+        "ge5": 1727,
+        "ge20": 813
+      },
+      "scaffold_fold_distribution": {
+        "0": 699,
+        "1": 729,
+        "2": 758,
+        "3": 703,
+        "4": 685
+      },
+      "spectra": {
+        "spectra": 22351,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2154,
+        "identities_with_both_polarities": 1278,
+        "identities_with_3plus_energies": 2646,
+        "identities_with_2plus_energies": 3543,
+        "adducts": {
+          "[M+H]+": 11542,
+          "[2M+Na]+": 3707,
+          "[M-H]-": 3605,
+          "[2M+H]+": 1653,
+          "[2M-H]-": 1013,
+          "[M+CH2O2-H]-": 391
+        },
+        "ce_values_top": {
+          "40.0": 12269,
+          "60.0": 5753,
+          "20.0": 4298,
+          "30.0": 30,
+          "50.0": 1
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_foldsafe0_excluded": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ exclusion real del fpnet_fold0",
+      "note": "exclusion publicada split.parquet del checkpoint fpnet_fold0.pt",
+      "identities": 3644,
+      "formulas": 2538,
+      "formulas_with_2plus_in_set": 619,
+      "identities_in_shared_formulas": 1725,
+      "same_formula_pairs_in_set": 2143,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3611,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 136,
+        "ge5": 3074,
+        "ge20": 2249
+      },
+      "coconut_same_formula": {
+        "median": 3.0,
+        "zero": 1249,
+        "ge5": 1714,
+        "ge20": 839
+      },
+      "scaffold_fold_distribution": {
+        "0": 705,
+        "1": 732,
+        "2": 751,
+        "3": 762,
+        "4": 694
+      },
+      "spectra": {
+        "spectra": 23395,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2239,
+        "identities_with_both_polarities": 1365,
+        "identities_with_3plus_energies": 2724,
+        "identities_with_2plus_energies": 3601,
+        "adducts": {
+          "[M+H]+": 11846,
+          "[2M+Na]+": 3839,
+          "[M-H]-": 3691,
+          "[2M+H]+": 1886,
+          "[2M-H]-": 1112,
+          "[M+CH2O2-H]-": 536
+        },
+        "ce_values_top": {
+          "40.0": 12822,
+          "60.0": 6041,
+          "20.0": 4484,
+          "30.0": 47,
+          "50.0": 1
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_foldsafe0_excluded_notMSG": {
+      "name": "... y fuera de MassSpecGym",
+      "note": "",
+      "identities": 3644,
+      "formulas": 2538,
+      "formulas_with_2plus_in_set": 619,
+      "identities_in_shared_formulas": 1725,
+      "same_formula_pairs_in_set": 2143,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3611,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 136,
+        "ge5": 3074,
+        "ge20": 2249
+      },
+      "coconut_same_formula": {
+        "median": 3.0,
+        "zero": 1249,
+        "ge5": 1714,
+        "ge20": 839
+      },
+      "scaffold_fold_distribution": {
+        "0": 705,
+        "1": 732,
+        "2": 751,
+        "3": 762,
+        "4": 694
+      },
+      "spectra": {
+        "spectra": 23395,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2239,
+        "identities_with_both_polarities": 1365,
+        "identities_with_3plus_energies": 2724,
+        "identities_with_2plus_energies": 3601,
+        "adducts": {
+          "[M+H]+": 11846,
+          "[2M+Na]+": 3839,
+          "[M-H]-": 3691,
+          "[2M+H]+": 1886,
+          "[2M-H]-": 1112,
+          "[M+CH2O2-H]-": 536
+        },
+        "ce_values_top": {
+          "40.0": 12822,
+          "60.0": 6041,
+          "20.0": 4484,
+          "30.0": 47,
+          "50.0": 1
+        }
+      }
+    },
+    "np_examples_x_foldsafe0_excluded": {
+      "name": "np-examples ∩ exclusion fpnet_fold0",
+      "note": "",
+      "identities": 250,
+      "formulas": 240,
+      "formulas_with_2plus_in_set": 8,
+      "identities_in_shared_formulas": 18,
+      "same_formula_pairs_in_set": 13,
+      "in_massspecgym": 236,
+      "only_in_enveda180": 0,
+      "train_same_formula_competitors": {
+        "median": 5.0,
+        "zero": 32,
+        "ge5": 132,
+        "ge20": 45
+      },
+      "coconut_same_formula": {
+        "median": 33.0,
+        "zero": 1,
+        "ge5": 216,
+        "ge20": 157
+      },
+      "scaffold_fold_distribution": {
+        "0": 44,
+        "1": 54,
+        "2": 39,
+        "3": 61,
+        "4": 52
+      },
+      "spectra": {
+        "spectra": 0,
+        "spectra_per_identity_median": NaN,
+        "identities_with_2plus_adducts": 0,
+        "identities_with_both_polarities": 0,
+        "identities_with_3plus_energies": 0,
+        "identities_with_2plus_energies": 0,
+        "adducts": {},
+        "ce_values_top": {}
+      }
+    },
+    "np_examples_x_sanpier_val_x_foldsafe0_excluded": {
+      "name": "np-examples ∩ validacion Sanpier ∩ exclusion fpnet_fold0",
+      "note": "",
+      "identities": 18,
+      "formulas": 18,
+      "formulas_with_2plus_in_set": 0,
+      "identities_in_shared_formulas": 0,
+      "same_formula_pairs_in_set": 0,
+      "in_massspecgym": 17,
+      "only_in_enveda180": 0,
+      "train_same_formula_competitors": {
+        "median": 2.0,
+        "zero": 3,
+        "ge5": 5,
+        "ge20": 2
+      },
+      "coconut_same_formula": {
+        "median": 16.0,
+        "zero": 0,
+        "ge5": 13,
+        "ge20": 8
+      },
+      "scaffold_fold_distribution": {
+        "0": 3,
+        "1": 3,
+        "2": 7,
+        "3": 2,
+        "4": 3
+      },
+      "spectra": {
+        "spectra": 0,
+        "spectra_per_identity_median": NaN,
+        "identities_with_2plus_adducts": 0,
+        "identities_with_both_polarities": 0,
+        "identities_with_3plus_energies": 0,
+        "identities_with_2plus_energies": 0,
+        "adducts": {},
+        "ce_values_top": {}
+      }
+    },
+    "enveda180_x_sanpier_val_x_scaffoldfold0": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 0",
+      "note": "",
+      "identities": 3490,
+      "formulas": 2416,
+      "formulas_with_2plus_in_set": 594,
+      "identities_in_shared_formulas": 1668,
+      "same_formula_pairs_in_set": 2079,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3444,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 131,
+        "ge5": 2959,
+        "ge20": 2171
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1158,
+        "ge5": 1702,
+        "ge20": 812
+      },
+      "scaffold_fold_distribution": {
+        "0": 3490
+      },
+      "spectra": {
+        "spectra": 21988,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2129,
+        "identities_with_both_polarities": 1295,
+        "identities_with_3plus_energies": 2575,
+        "identities_with_2plus_energies": 3450,
+        "adducts": {
+          "[M+H]+": 11153,
+          "[2M+Na]+": 3582,
+          "[M-H]-": 3541,
+          "[2M+H]+": 1754,
+          "[2M-H]-": 1016,
+          "[M+CH2O2-H]-": 521
+        },
+        "ce_values_top": {
+          "40.0": 12048,
+          "60.0": 5696,
+          "20.0": 4209,
+          "30.0": 35
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_scaffoldfold1": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 1",
+      "note": "",
+      "identities": 3739,
+      "formulas": 2451,
+      "formulas_with_2plus_in_set": 667,
+      "identities_in_shared_formulas": 1955,
+      "same_formula_pairs_in_set": 2613,
+      "in_massspecgym": 1,
+      "only_in_enveda180": 3689,
+      "train_same_formula_competitors": {
+        "median": 38.0,
+        "zero": 112,
+        "ge5": 3237,
+        "ge20": 2425
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1223,
+        "ge5": 1862,
+        "ge20": 916
+      },
+      "scaffold_fold_distribution": {
+        "1": 3739
+      },
+      "spectra": {
+        "spectra": 23524,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2259,
+        "identities_with_both_polarities": 1368,
+        "identities_with_3plus_energies": 2779,
+        "identities_with_2plus_energies": 3703,
+        "adducts": {
+          "[M+H]+": 12219,
+          "[2M+Na]+": 3836,
+          "[M-H]-": 3692,
+          "[2M+H]+": 1769,
+          "[2M-H]-": 998,
+          "[M+CH2O2-H]-": 507
+        },
+        "ce_values_top": {
+          "40.0": 12912,
+          "60.0": 6040,
+          "20.0": 4525,
+          "30.0": 45,
+          "50.0": 2
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_scaffoldfold2": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 2",
+      "note": "",
+      "identities": 3739,
+      "formulas": 2585,
+      "formulas_with_2plus_in_set": 642,
+      "identities_in_shared_formulas": 1796,
+      "same_formula_pairs_in_set": 2181,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3695,
+      "train_same_formula_competitors": {
+        "median": 33.0,
+        "zero": 134,
+        "ge5": 3179,
+        "ge20": 2297
+      },
+      "coconut_same_formula": {
+        "median": 3.0,
+        "zero": 1296,
+        "ge5": 1735,
+        "ge20": 871
+      },
+      "scaffold_fold_distribution": {
+        "2": 3739
+      },
+      "spectra": {
+        "spectra": 24093,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2346,
+        "identities_with_both_polarities": 1439,
+        "identities_with_3plus_energies": 2774,
+        "identities_with_2plus_energies": 3702,
+        "adducts": {
+          "[M+H]+": 12068,
+          "[2M+Na]+": 3978,
+          "[M-H]-": 3859,
+          "[2M+H]+": 1974,
+          "[2M-H]-": 1141,
+          "[M+CH2O2-H]-": 514
+        },
+        "ce_values_top": {
+          "40.0": 13215,
+          "60.0": 6251,
+          "20.0": 4593,
+          "30.0": 32,
+          "50.0": 2
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_scaffoldfold3": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 3",
+      "note": "",
+      "identities": 3758,
+      "formulas": 2590,
+      "formulas_with_2plus_in_set": 657,
+      "identities_in_shared_formulas": 1825,
+      "same_formula_pairs_in_set": 2154,
+      "in_massspecgym": 0,
+      "only_in_enveda180": 3708,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 147,
+        "ge5": 3161,
+        "ge20": 2333
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1289,
+        "ge5": 1777,
+        "ge20": 831
+      },
+      "scaffold_fold_distribution": {
+        "3": 3758
+      },
+      "spectra": {
+        "spectra": 23451,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2239,
+        "identities_with_both_polarities": 1348,
+        "identities_with_3plus_energies": 2730,
+        "identities_with_2plus_energies": 3717,
+        "adducts": {
+          "[M+H]+": 12062,
+          "[M-H]-": 3809,
+          "[2M+Na]+": 3797,
+          "[2M+H]+": 1844,
+          "[2M-H]-": 1019,
+          "[M+CH2O2-H]-": 437
+        },
+        "ce_values_top": {
+          "40.0": 12840,
+          "60.0": 6060,
+          "20.0": 4510,
+          "30.0": 38,
+          "50.0": 3
+        }
+      }
+    },
+    "enveda180_x_sanpier_val_x_scaffoldfold4": {
+      "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 4",
+      "note": "",
+      "identities": 3561,
+      "formulas": 2462,
+      "formulas_with_2plus_in_set": 607,
+      "identities_in_shared_formulas": 1706,
+      "same_formula_pairs_in_set": 2120,
+      "in_massspecgym": 1,
+      "only_in_enveda180": 3509,
+      "train_same_formula_competitors": {
+        "median": 34.0,
+        "zero": 125,
+        "ge5": 3026,
+        "ge20": 2187
+      },
+      "coconut_same_formula": {
+        "median": 4.0,
+        "zero": 1191,
+        "ge5": 1684,
+        "ge20": 837
+      },
+      "scaffold_fold_distribution": {
+        "4": 3561
+      },
+      "spectra": {
+        "spectra": 22622,
+        "spectra_per_identity_median": 6.0,
+        "identities_with_2plus_adducts": 2180,
+        "identities_with_both_polarities": 1321,
+        "identities_with_3plus_energies": 2638,
+        "identities_with_2plus_energies": 3519,
+        "adducts": {
+          "[M+H]+": 11453,
+          "[2M+Na]+": 3752,
+          "[M-H]-": 3651,
+          "[2M+H]+": 1737,
+          "[2M-H]-": 1032,
+          "[M+CH2O2-H]-": 519
+        },
+        "ce_values_top": {
+          "40.0": 12419,
+          "60.0": 5831,
+          "20.0": 4336,
+          "30.0": 36
+        }
+      }
+    }
+  }
+}

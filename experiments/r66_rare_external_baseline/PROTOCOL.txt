@@ -1,0 +1,52 @@
+ACTUALIZACION 2026-11-05T20:41:44.875793+00:00 — R66 CANCELADO por cambio de objetivo aclarado por Arturo.
+Clase 3 requiere estructuras fuera de PubChem y COCONUT; rareza elemental no es un sustituto.
+El panel Orbitrap sin CE no se evaluo ni se usara como ensayo principal de clase 3.
+Kaggle muestra Cancelled; recibo: experiments/r66_rare_external_baseline/stop_receipt.json.
+Esta decision reemplaza el plan de ejecucion que sigue, conservado como historial.
+Fuentes y diseno corregido: research/r66_blind_elimination/CLASS3_PRIMARY_REVIEW.txt.
+
+R66 — base completa0.480 en panel externo enriquecido por poca representación
+2026-11-05. Preparación estimada20–40min; Kaggle GPU60–120min, límite12000s.
+
+Motivo: Arturo rechazó el panel saturado bridge96(92/96Top1). Correcto: no sirve
+como prueba principal del descarte ciego para moléculas poco conocidas. Suspender
+el piloto anterior antes de puntuarlo. Mantener archivos y no abrir sus respuestas.
+
+Curador separado selecciona64de512identidades R10yaobservadas, sin resultados
+anteriores:32enriquecidas por baja frecuencia elemental o distancia estructural
+al train y32controles comparables en masa/aducto/polaridad. Definición exacta y
+diagnóstico de matching en safe_manifest.json antes de predicciones. El decisor
+no recibe mapas de grupos ni respuestas. No excluir a posteriori los fallos de
+soporte químico del sistema: cuentan como limitaciones del sistema.
+
+Auditoría de identidad: fuera del trainoficial, manifiesto neural público auditado
+yMassSpecGym. No afirmar desconocimiento para full1/LightGBM u otros entrenamientos
+opacos. Dominio externo principalmenteOrbitrap, sinCEutilizable; no convertir esto
+en exactitud deltesttimsTOF. Selección enriquecida no estima exactitud poblacional.
+
+Ejecutar por primera vez source0480dd60e6... y secondmodelc08d2101... sobre este
+panel. Mismos modelos, pesos, priors y reglas; solamente nuevas rutas de consultas,
+CPU1yexportes de diagnóstico. Bibliotecas originales sin máscara porque las
+identidades fueron excluidas por curador; sin eliminación ajena de312identidades.
+Comprobar source/checkpoints/prior antes de los motores; cualquier discrepancia
+para el proceso. No repetir automáticamente fallos, no cambiar pesos ni umbrales.
+
+Datasetykernel privados. Subir solo espectros/metadatos permitidos y samplevacío,
+código/modelo previamenteadmitido y agregado de curación. Ninguna etiqueta ni
+correspondencia de rareza. No NIST, molecule_idpredictor, reservas ni submission.
+
+Después: curador calcula métricas y elige por hash hasta12erroresTop1 y hasta
+8controlescorrectos, mezclados y con nuevosIDs. Si hay menos, se reporta el número
+real; no sustituir la base ni forzar errores. Lista cerrada antes del análisis.
+Analista recibe espectros y metadatos, sin fórmula verdadera, fuenteidentificable,
+categoría ni rankingbase; recupera candidatos por masa y evidencia permitida.
+Congelar top25 completo y justificaciones/fuentes antes de respuestas. Registrar
+qué parte del orden es asistida por scripts; no fingir25deducciones independientes.
+
+Evaluación: MRR25/Top1/Recall25, correcciones ydaños frentebase y masa solamente,
+fuentes externas nuevas y cobertura. Descriptivo; no ajuste sobre los mismos casos.
+Separar aporte de catálogo, evidencia espectral, representación y combinación.
+Si biblioteca externa resuelve un caso, denominar recuperación, no reconstrucción.
+
+No entrenamiento. GPUlocal permanece libre; CPU1; disco>=20GiB. RemindersPAUSED.
+Un solo lanzamiento. Recibos y estados reales se reconcilian antes de repetir.

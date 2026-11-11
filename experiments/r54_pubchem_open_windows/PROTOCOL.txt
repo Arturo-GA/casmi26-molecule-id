@@ -1,0 +1,43 @@
+R54 — Open PubChem observed-mass coverage, no answer-conditioned retrieval
+2026-11-04. R53 found zero additional R10 answers reachable by expanding the
+existing own train+COCONUT catalogue beyond the stored public context.
+
+Hypothesis: some of the 133 answers missing from that context exist in the
+public PubChem tier and are lost through ranking/shortlist gates, rather than
+requiring de novo generation. Establish catalogue and query-window coverage
+before spending more training budget. Already-observed R10 development only.
+
+Phase 1: private Kaggle CPU notebook, no GPU, no internet, one CPU thread.
+Attach ahmedberatozer/casmi26-pubchem-tier (mass, UTF8 bytes and offsets only).
+Embed ONLY observed neutral masses and precursors from R37, query order/IDs for
+alignment. Do not attach answer files, reserve datasets, NIST or trained weights.
+Recover every candidate in +/-20 ppm of ANY observed neutral mass, tolerance
+relative to observed precursor, matching the fixed R35/R53 policy. No formula,
+gold identity, catalogue-popularity gate, library gate, top5000 truncation or
+correct-structure insertion. Deduplicate source rows, not chemical identities.
+Hash all mounted source files and emitted outputs. Stop with counts if more than
+2,000,000 unique rows, rather than silently truncating or changing the window.
+
+Phase 2: retrieve compact outputs. Validate query hashes, mass boundaries, source
+row indices and unchanged input order. Canonicalize all retrieved candidates to
+the official metric identity (streamed/restart-safe cache if necessary), with
+RDKit version and exact canonicalization code pinned. Preserve unsupported
+structures in the coverage audit. Join known R10 answers ONLY after query-only
+retrieval and canonical keys are frozen. No label-based candidate generation.
+
+Report coverage among all512, historical128/384, and the133missing context; pool
+size and supported-domain fractions. Separately mark the known mass/adduct
+inconsistent record, but retain it in primary denominators. Missing this one
+public tier is NOT proof of class3/unknown chemistry; it excludes other source
+versions, salts, aliases, newer entries or annotation errors.
+
+No model success or leaderboard improvement can be inferred from coverage alone.
+If >=10 additional supported answers become reachable, design a frozen-score
+open-retrieval experiment with honest rank metrics, controls and exposure audit.
+Otherwise investigate data/source gaps before more reranking/training. Do not
+select new mass windows from results. No submissions in R54.
+
+ETA phase1 extraction/queue5–15min; phase2 determined by actual unique structures
+and measured canonicalization throughput. Initial phase2 allowance20–60min,
+update immediately if observed size requires longer. Local CPU1,disk>=20GiB;
+GPU remains free. One private kernel push, reconcile status before any retry.

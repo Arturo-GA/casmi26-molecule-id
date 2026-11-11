@@ -1,0 +1,45 @@
+R4-ISOMER-MOTIFS. Preregistro 2026-10-29; antes de resultados de R3/R4/R5.
+Pregunta: aprender especificamente los motivos que distinguen candidatos de la
+misma formula ayuda en los isomeros cercanos donde R2 fallo?
+
+Reusar dataset privado R3, sin nuevas descargas ni pesos: 29998 train,500val,
+1000test,87 test dificiles (maxTanimotoMorgan>=.65); 3401 train dificiles.
+Formula/scaffold/identidad de consultas disjuntos entre train,val,test. Mismos
+pares de energias y pools completos8..256. Diagnostico ORACLE de formula verdadera,
+NO recuperacion ciega ni pronostico de leaderboard. Test compartido con R3/R5:
+comparacion de hipotesis preregistradas, NO replica independiente. No RIKEN/NP.
+
+Transformer espectral 4capas256,8cabezas, dos vistas con media final, predice
+2048 logits de presencia de motivos MorganR2. Logverosimilitud Bernoulli de cada
+candidato: logits dot fingerprint /8; el termino independiente del candidato
+se cancela. Se agrega R1 fisico congelado, estandarizado por consulta, coeficiente
+positivo aprendido. No hay embedding aprendido de IDs ni lookup de identidades.
+
+Tres brazos con iguales parametros y mismos negativos cercanos (hasta16):
+full: loss ranking +0.1 BCE de los2048bits.
+differential: mismo ranking +0.1 BCE solo en bits que varian entre los candidatos
+del pool COMPLETO. La mascara depende del catalogo, NO del candidato verdadero.
+shuffled: mismo ranking +0.1 BCE en una permutacion fija aleatoria de esa mascara;
+mantiene numero de bits para comprobar si ayuda informacion discriminante real.
+Normalizar BCE por numero de bits de cada consulta. Ponderacion positiva por
+frecuencias SOLO train, clip1..20, igual en tres brazos. Si ningun bit varia,
+loss diferencial cero; reportar colisiones: este encoder no resuelve identicosFP.
+
+Dos semillas8401/8402; AdamW.0003,weight_decay.01,batch32,AMP,clip1. Hasta24epocas
+por modelo, mismo maximo obtenido con benchmark del brazo mas lento. Paciencia4
+tras minimo4epocas por MRRval (pool completo). Checkpoints mejores solo por val.
+Test una vez al completar los seis modelos; guardar rangos,puntajes,componentes.
+
+PRIMARIA: differential-full MRR@25 sobre los87casos dificiles, promedio2semillas;
+IC95bootstrap2000 agrupando dependencia por formula O scaffold. Secundarias:
+los1000casos, comparacion mascara barajada, R1 congelado, top1,recall25, colisiones.
+Gate: ICprimario inferior>0,ambas semillas positivas,no degradar global,
+superar mascara barajada en dificil y R1 en global. Si falla no adoptar.
+Solo Enveda180,timsTOF,H+ y formula conocida: aun pasando exige transferencia
+independiente y prueba con ranker publico vigente antes de cualquier submission.
+
+Presupuesto: notebook privado GPU Kaggle, max10800s (3h), estimado1-2h con parada
+temprana. GPU local libre, CPUlocal1hilo. Sin NIST, sin exploit molecule_id,
+sin submissions ni automatizaciones. Preflight CPU y CUDA: hashes, aislamiento,
+loss/gradientes finitos, checkpoint, permutacion de candidatos/picos/vistas,
+consistencia scoring entrenamiento/inferencia y mascara de pool completo.

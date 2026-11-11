@@ -1,0 +1,34 @@
+E00 (docs/BACKLOG.md, Bloque 0): clave de la metrica en todo el codigo.
+Escrito antes de ejecutar, 2026-10-05 (Peru).
+
+Pregunta: cuanto difiere la clave de la metrica (sin estereo -> tautomero canonico RDKit
+2026.03.3 -> InChIKey14) del inchikey14 que trae train.parquet, y cuantos puestos de una
+lista de 25 se pierden hoy en duplicados bajo esa clave.
+
+Datos: todas las estructuras unicas de data/train.parquet (normalized_smiles). Listas reales:
+submissions/small_group_e7/run_v1/submission_control.csv (control 0.230) y submission.csv (E7).
+No se usa test oculto ni se consulta nada por molecule_id.
+
+Medidas:
+ 1. Fraccion de estructuras cuya clave de metrica difiere del inchikey14 de train, total y
+    por libreria de origen.
+ 2. Cuantas claves inchikey14 distintas colapsan en la misma clave de metrica (duplicados
+    tautomericos / de estereo). Referencia ajena: ~8 %.
+ 3. Efecto de quitar la estereoquimica aparte del tautomero (clave plana sin estereo).
+ 4. Estructuras que RDKit no lee o no canonicaliza; tiempo por estructura (para decidir si
+    hay que precalcular: riesgo declarado en el backlog).
+ 5. En las listas reales: candidatos duplicados por lista bajo la clave de metrica =
+    puestos liberables.
+
+Salida reutilizable: results/metric_keys.parquet (smiles, inchikey14, plain_key, metric_key),
+que consumira E01 para definir identidad y splits.
+
+Criterio: no es un experimento de mejora; produce la funcion tools/metric_key.py y numeros.
+Se considera valido si falla < 0.1 % de las estructuras y el calculo completo es precalculable
+(< 1 h en 4 procesos).
+
+Advertencia conocida (research/next_direct_w088): deduplicar candidatos por tautomero de
+forma temprana bajo de 0.339 a 0.327 en LB publico en un pipeline ajeno. E00 mide; no cambia
+ningun pipeline ni justifica por si solo un envio.
+
+Presupuesto: CPU, 4 procesos, sin GPU, sin Kaggle. Estimacion: 10-40 min.

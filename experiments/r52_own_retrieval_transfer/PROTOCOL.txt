@@ -1,0 +1,33 @@
+R52 — Fiabilidad aprendida usada por el modelo propio para recuperar candidatas
+R49 y R51 no apoyan ponderar scorers publicos. R46/R47 si mejoraron el propio.
+Pregunta distinta: aplicada al modelo propio, la ponderacion congelada recupera
+estructuras que el top25 publico dejo fuera? No volver a ajustar pesos publicos.
+
+CPU1, caches R37/R48; sin nuevo entrenamiento o inferencia GPU. R10 externo512,
+175queries2-6vistas elegibles, Orbitrap/CEdesconocida. Panel observado, no confirmacion
+ni representativo timsTOF; no reservas. Reusar exactamente875logits y18pesos R48.
+Modelo/semillas R46 elegidos solo en A, no en R10. No usar R51 modelos descartados.
+Pool fijo R37 (26-90identidades por query), contiene top25publico y contexto
+recuperado previamente; no nueva busqueda ni inyeccion de verdad.
+
+Scoring:logits uniformes originales R37 + suma((peso-uniforme)*logit_por_vista).
+Esto ancla el control a la precision original y elimina diferencias numericas de
+recalcular una media float32. ScoreFP y scoreFP-masa16; escala de penalizacion
+CONGELADA de R37, no recalcularla con los pesos nuevos. Aliases=maxentre
+representaciones, elegibilidad/proteccion y ordenacion exactamente fuse(alpha1)
+de R37. No alpha grid ni fusion nueva. Reproducir scores/rangos uniformes R37.
+Primario contexto R46+masa16 contra uniforme+masa16 en175elegibles; todo512 como
+guardia y descripcion. Otros gates/semillas yFPsinmasa diagnosticos no seleccionables.
+Mostrar recall@25,poolrecall,MRR,Top1,Top3; IC95bootstrap5000scaffolds semilla37037.
+Medir respuestas fuera del25publico que entran en25neural, y ganadas/perdidas
+contra uniforme. Candidata fuera del pool es inalcanzable, no error de ranker.
+Gate: primario deltaMRR>=.005 e IC95inferior>0, Top1>=-.01,3semillas no negativas,
+contexto supera media5barajados IC95>0 y recupera al menos3respuestas NUEVAS
+ausentesdel25publico respecto a uniforme; no seleccionar recetas por esos casos.
+Si falla, documentar que mejora propia timsTOF no dio aporte externo y cambiar
+de hipotesis/dominio; no reintentar R10 con otros pesos. Si pasa, disenar fusion
+preinscrita/protegida, sin afirmar incremento full0.480 o enviar por este ensayo.
+
+Congelar nuevas predicciones antes de unir respuestas. Auditoria de hashes,
+reproduccion control, claves/permutaciones y calculo independiente de metricas.
+ETA15-30min incluyendo implementacion/revision. No nueva submission.

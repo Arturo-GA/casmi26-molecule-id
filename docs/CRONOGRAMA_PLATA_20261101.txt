@@ -1,0 +1,101 @@
+CASMI — plan hacia medalla de plata, actualizado 1-nov-2026.
+Objetivo explícito de Arturo: plata en la clasificación final de la competencia.
+Mantener estrategia de contribución especializada y transferible a bases públicas.
+Este cronograma es una estimación de trabajo; no crea automatizaciones ni implica
+que procesos futuros ya estén corriendo. No se lanzaron experimentos en esta revisión.
+
+REFERENCIA VERIFICADA
+API Kaggle 2026-11-01T18:12:54Z: cierre14-dic23:59UTC;4530equipos;puesto propio1447.
+Regla vigente1000+equipos: plata o mejor top5%, redondeando hacia abajo; hoy226.
+Puestos50/100/150/200/226/250/300 muestran0.479;puesto400 muestra0.478.
+Empates, participación final, elegibilidad y clasificación privada cambian el corte.
+Nuestro mejor público confirmado0.456. La base0.479 sigue siendo cifra declarada
+del autor; R10 evalúa su transferencia y el aporte marginal de R8, no una submission.
+No fijar0.479 como garantía ni inventar un score final de plata. Objetivo operativo:
+entrar con margen respecto al corte móvil (orientativamente top100–150 hoy), con
+evidencia fuera de muestra y solución reproducible. Ese puesto público tampoco
+garantiza la medalla privada. No se asigna una probabilidad numérica sin evidencia.
+
+HECHOS QUE CAMBIAN EL PLAN
+R11 completó6cabezas/3semillas,385.77s: MRRexterna741 diferencial.446097,
+descriptores.247167,permutado.289404. Evidencia física candidata-específica positiva
+en paneles reutilizados; no es mejora en leaderboard ni confirmación independiente.
+R10 continúa en Kaggle, nuevaGNPS128cal+384confirmación, modelos congelados sobre
+base comunitaria, selección de fusión solo en calibración. Mantener intacto el test;
+tras abrirlo pasa a ser evidencia ya observada para futuros ajustes.
+
+1–3 NOVIEMBRE: CONFIRMAR UTILIDAD EN SISTEMA FUERTE
+Auditar R10: completitud de etapas, presencia de la respuesta en top25/pool,
+ganancia frente a base, R6, cobertura y controlbarajado; correcciones y daños.
+Aplicar criterio preregistrado antes de adoptar; no reinterpretar FAIL como PASS.
+R12 propuesto: panel con coincidencias fiables de biblioteca y ambiguas para
+comprobar protección de aciertos. Umbral de protección elegido en calibración,
+congelado antes de evaluar; no asumir que library_max0.90 siempre es suficiente.
+Piloto30–90minGPU estimados; preparación/auditoría1–2días.
+Si R10 pasa y R12 no degrada, preparar primer candidato integrado para submission
+de confirmación. Reutilizar caches; no volver a correr base sin cambio útil.
+Si R10 es negativo/inconcluso: diagnosticar redundancia, desplazamiento de dominio,
+calibración y techo de recuperación. No escalar ni añadir peso por intuición.
+
+4–10 NOVIEMBRE: FAMILIAS COMO SEÑAL COMPLEMENTARIA
+R13 propuesto: espectro -> probabilidades de familias/motivos; compatibilidad
+con cada candidato. Usar señal suave: no descartar moléculas por clase incierta.
+Auditar licencia, origen, solapamientos y anotaciones computacionales de Zenodo.
+Separar beneficio de etiquetas de beneficio de nuevos espectros; comparar base,
+base+R8,base+familias y combinación. Mantener panel nuevo de confirmación cerrado.
+Piloto1–3hGPU estimados; ampliación6–10h solo con señal marginal repetible.
+La pregunta es qué errores de R8 corrige, no cuánta exactitud tiene el clasificador.
+
+11–20 NOVIEMBRE: MEJORAR EL CUELLO DE BOTELLA MEDIDO
+Si predomina orden entre isómeros: negativos difíciles reales de la base,
+fragmentos discriminantes y evidencia contradictoria, adaptación controlada a
+aductos/vistas/energía conocida-desconocida. No equiparar intensidad con enlace fuerte.
+Si predomina respuesta ausente: priorizar recuperación/ampliación de candidatos
+antes de profundizar ranker; medir recall de pool y daño por reemplazar top25.
+Una o dos hipótesis por ciclo; tres semillas y controles apropiados. Detener líneas
+redundantes con la nueva base pública. No repetir R7/R9 sin hipótesis distinta.
+
+21–30 NOVIEMBRE: TRANSFERENCIA Y ROBUSTEZ
+Integrar módulo útil con otra base comunitaria que aporte evidencia realmente
+distinta; forks de los mismos pesos no son validación independiente.
+Evaluar fuente/instrumento, naturalezas químicas, aductos, rareza y confianza.
+Medir también consultas no cubiertas; no seleccionar solo éxitos. Confirmación
+nueva, presupuesto de inferencia y protección de referencias confiables.
+Hito deseado: candidato en zona pública de plata con margen y ganancia local
+replicada; no un objetivo numérico de LB a costa de sobreajustarlo.
+
+1–7 DICIEMBRE: CONGELAR DOS CANDIDATOS
+Elegir versión conservadora y variante validada por complementariedad de errores.
+Auditar procedencia de datos/pesos/código de entrenamiento, versiones, licencias,
+identidad del scorer, deduplicación y25predicciones válidas por molécula.
+La reproducibilidad también afecta medallas según aclaración organizadora748882.
+Actualizar solo dependencias necesarias; dejar margen para corregir integración.
+
+8–13 DICIEMBRE: ENSAYO FINAL Y SELECCIÓN
+Ejecución completa offline, cobertura real de cada etapa, tiempos máximos,
+fallbacks explícitos y salida correcta. Verificar las dos selecciones finales
+permitidas y el estado aceptado de sus submissions; seguir reglas vigentes.
+No estrenar arquitectura en las últimas48h. Cierre14-dic23:59UTC.
+
+REGLAS DE DECISIÓN Y RECURSOS
+- Adoptar por mejora marginal fuera de muestra y daño controlado, no por LB solo.
+- Si el intervalo es inconcluso, ampliar evidencia o retirar; no elegir otra
+  configuración mirando el mismo test de confirmación.
+- Kaggle: ejecuciones largas e integración completa; RTX5070Ti local: controles,
+  pilotos y caches en paralelo. Estimar duración antes de cada experimento y
+  corregirla con benchmark. CPU local1hilo y memoria acotada mientras se comparta.
+- Revisar código/discusiones públicas2–3veces por semana durante trabajo activo;
+  integrar novedades en hitos. No confiar en futuras publicaciones no garantizadas.
+- Mantener base funcional propia y hashes de activos. Sin molecule_id exploit ni
+  datos/pesos NIST; no gastar el cupo de submissions por obligación.
+- Distribución orientativa del esfuerzo70%fragmentación/transferencia,
+  20%familiascomplementarias,10%seguimiento/integridad; reajustar por resultados.
+
+FUENTES Y EVIDENCIA
+research/review_20261101/silver_target_snapshot.json (API oficial;400primeros).
+https://www.kaggle.com/progression/competitions
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882
+experiments/r10_r8_confirmation_0479_gpu/PROTOCOL.txt
+experiments/r11_physical_controls_local_gpu/RESULTS.txt

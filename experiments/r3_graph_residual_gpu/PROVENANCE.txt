@@ -1,0 +1,17 @@
+Datos de competencia disponibles en la cuenta del usuario; arrays derivados
+subidos exclusivamente a dataset y notebook privados del mismo usuario.
+Sin NIST, pesos preentrenados ni respuestas por molecule_id.
+
+Preparacion quimica y puntuacion fisica reutilizan codigo auditado R1; hashes
+en input_manifest. El modelo espectro/grafo y experimento son codigo de este repo.
+La variante GINE sigue la idea de agregar mensajes con atributos de enlaces,
+sin usar pesos de terceros. Referencia metodologica (no fuente de datos):
+Hu et al., Strategies for Pre-training Graph Neural Networks, ICLR2020:
+https://arxiv.org/abs/1905.12265
+Implementacion con API nativa PyTorch, sin instalar PyTorch Geometric:
+https://docs.pytorch.org/docs/stable/generated/torch.Tensor.scatter_reduce_.html
+
+No evaluar modelos sobre consultas que aparecieron en su entrenamiento. R1
+congelado no vio las nuevas consultas test; los encoders nuevos usan el mismo
+train/validacion. R1 se entreno originalmente en otra poblacion; no es una
+ablacion de arquitectura con todos los restantes factores iguales.

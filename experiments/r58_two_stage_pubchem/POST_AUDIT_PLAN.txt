@@ -1,0 +1,24 @@
+R58 secondary failure analysis, specified before the prediction freeze.
+
+Run only after the existing coordinator has finished evaluation and its audit
+has passed. This does not change proposals, scores, weights, ranks or primary
+gates. CPU1, no GPU, approximately 2-5 minutes with existing caches.
+
+Distinguish losses in source availability, coarse proposals, chemical support,
+alias deduplication, full-fingerprint ranking and final top25. Count raw source
+rows and normalized SMILES separately from metric identities; canonicalization
+was deliberately limited to leading score prefixes, so do not claim a complete
+metric-identity count of the whole million-row shortlist.
+
+Only AFTER predictions and audit are immutable, R55's answer-aware source-index
+lookup may be joined to frozen R58 proposals as a DIAGNOSTIC. It must never be
+passed into candidate generation, scoring or training. Its matches are a lower
+bound: a missed raw index key does not prove that no tautomeric alias exists.
+This script outputs counters and per-query failure labels, not candidate lists.
+
+Replay primary raw rank positions of known R55 source rows, describe whether
+they survived the independently generated beam, and separately use actual R58
+metric-key predictions to measure top25/top100 success. Report duplicate burden
+in the primary100 prefixes and whether a wrong leader still has the right formula.
+Summarize both all512 observed queries and133 previously absent from context.
+Never select a replacement primary arm or retune weights based on this audit.

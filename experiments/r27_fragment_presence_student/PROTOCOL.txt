@@ -1,0 +1,100 @@
+R27 — Estudiante de presencia de fragmentos, piloto entrenado en GPU local
+2 noviembre2026. Fijado después del censo de metadatos y antes de entrenar.
+
+OBJETIVO
+Aprender desde estructura y energía qué iones de fragmentos teóricos aparecen,
+sin disponer del espectro real de la candidata en inferencia. R26 usaba referencias
+reales y no prueba que podamos predecir su presencia. Este es el puente a una
+señal entrenable. Aporte a la base 0,479 es un hito posterior, no un resultado
+de este piloto de componente. Objetivo global: solución robusta hacia plata.
+
+DATOS Y SEPARACIONES
+Train oficial Enveda180, timsTOF, [M+H]+ y20/40/60eV individuales, precerror<=10ppm,
+>=5picos. Neutras, un componente,3..60átomos y<=75enlaces, sin radicales.
+Limitación deliberada del piloto: no cubre aún cargas, dímeros o polaridad negativa.
+E180-H se reproduce:3644/3771/3674/3624/3574identidades por fold de Gluzdov en
+validación de Sanpier. Se verifica por hashes el manifiesto y auditoría de fold1,
+y se reproduce su receta:55106filas de fold excluidas,265NP,220439entrenadas.
+Esto verifica documentación/receta; los bytes del checkpoint no se descargaron.
+
+Nuestro entrenamiento:8192identidades elegidas por hash de folds2,3,4.
+Validación interna:1024identidades de esos folds, con scaffold_group separado
+por hash antes de elegir. Excluir NP-examples por identity_group.
+Desarrollo:fold1 ∩ validaciónSanpier,256consultas;96con rival de igual fórmula,
+mismo scaffold yTanimoto>=0,65 fuera del fold;96mismo scaffold pero no cercanía
+anterior;64con otro rival de igual fórmula. Cada consulta tiene tres energías.
+Confirmación futura:misma selección enfold0,256,solo metadatos por ahora.
+El censo dio101/117cercanas enfold1/0, no las200que supondría aplicar todos los
+filtros a la propuesta amplia de Claude. Es piloto, no confirmación completa.
+No hay entrenamiento en identidades de folds0/1. No afirmar esqueletos inéditos
+globalmente: puede haber scaffold compartido entre esos folds y folds2..4.
+R21/R22 y sus reservas permanecen intactos; no leer sus respuestas.
+
+CANDIDATOS Y MÉTRICA DE COMPONENTE
+Por consulta, verdadera + hasta8rivales de igual fórmula con mayor Tanimoto,
+seleccionados solo por estructura y ordenados por hash. Catálogo cerrado/oráculo
+de fórmula explícito; recuperación de la respuesta garantizada por construcción.
+MRR@9 yTop1 no equivalen aMRR@25 del sistema abierto ni al leaderboard.
+El piloto debe demostrar señal frente a controles antes de afirmar transferencia.
+
+FRAGMENTOS E INPUTS
+Reutilizar enumeración R21 de conjuntos conectados tras<=2cortes, sin consultas.
+Ion teórico=masa de conjunto + dh*H + protón,dh=-2..3. Excluir m/z<10 y
+precursor-1,5 o mayor; estados con Htotal+dh<0. Duplicar fórmulas/masas no debe
+multiplicar coincidencias: agrupar por masa redondeada a5decimales y elegir
+representación por menos cortes/menor|dh|/máscara canónica. Máximo512iones,
+elegidos por cortes,|dh|,hash de masa, nunca por consulta. Reportar truncamiento.
+Input:molecularMorgan1024,contextoMorgan por átomos de fragmento plegado256,
+descriptores de masa/corte/átomos/grupos/estadoH y energía. No identidad o ID.
+Target:presencia de pico limpio asignado al ion más cercano en0,005Da/5ppm,
+sin intensidades en la pérdida. Referencias del train solamente; no queries de
+desarrollo o confirmación para ajustar. No equivale a verdad de vía de fragmentación.
+Limpieza:picos positivos finitos entre10 yprecursor-1,5; >=0,1%delpico máximo;
+unir masas repetidas. No recortar por importancia después de ver predicciones.
+
+MODELOS Y CONTROLES PREFIJADOS
+Mismos inputs/targets,3semillas27011/27012/27013:
+- Lineal:regresión logística sobre las mismas características, energía e
+  interacciones energía×descriptores explícitas.
+- MLP completo:capas128/64,GELU,dropout0,1; misma tarea binaria.
+- MLP de descriptores:sin huellas moleculares o de fragmento; controla que la
+  mejora se deba solo a masas/cortes/composición/energía.
+Comparador no entrenado:todos los iones teóricos tienen probabilidad constante.
+BCE con peso positivo estimado solo en train, limitado[1,20]. AdamW,lr3e-4MLP,
+lr1e-3lineal,decay1e-4;12épocas×256pasos,batch64moléculas×64iones aleatorios,
+energía aleatoria entre3. Seleccionar checkpoint por BCE ponderada de validación
+interna; paciencia4, mínimo6épocas. Nada de selección por fold0.
+Salidas corregidas por prior de clase:sigmoid(logit-log(pos_weight)); no afirmar
+calibración absoluta de probabilidad. Score candidato=coseno entre presencia
+binaria observada y probabilidad de sus iones, con asignación única más cercana;
+promediar20/40/60. Sin ajustar pesos por leaderboard.
+
+GATES Y CONTROLES
+Preflight sintético antes de train:formas,dtypes,separaciones,carga checkpoint,
+gradientes finitos,capGPU,modelo distingue señal simple,CPU/GPU coherentes.
+Preflight12moléculas de train mide cobertura y coste; no usa confirmación.
+Si cálculo del grafo se trunca o una estructura no es compatible, registrarlo;
+no insertarle la respuesta ni sustituir un caso según su resultado.
+Desarrollo256:MLP completo debe superar lineal, descriptores y uniforme en las
+3semillas y tener delta mediaMRR positiva conIC95 por scaffold_group antes de
+presentar el componente como prometedor. Reportar corregidos/dañados, cobertura,
+empates y estratos. Si falla, guardar modelos/resultados y replantear tarea;
+no abrir fold0 para buscar una cifra favorable.
+Confirmación y prueba sobre base fuerte solo tras fijar modelo/fusión. No asumir
+que ganancia aislada se trasladará: los experimentos previos muestran lo contrario.
+
+RECURSOS Y ACTIVIDAD
+GPU local RTX5070Ti, máximo6GiB de memoria Torch,CPU1hilo, entrenamiento total
+acotado inicialmente a90min; piloto medirá ETA antes de entrenamientos largos.
+Intérprete Torch existente se usa en solo lectura con-B; no instalar ni modificar
+entornos de RSNA. Preparación científica con .venv de CASMI.
+No notebook/submission/coordinador antiguo ni automatización nuevos en este piloto.
+Se permite preparar una evaluación de base fuerte posterior; antes hay que
+validar montajes, modelos retenidos, alias y runtime sobre12consultas.
+
+CORRECCIONES A LA PROPUESTA EXTERNA
+library_max>=0,87 es alerta para auditar identidad, no exclusión automática:
+puede ser un isómero legítimo y quitarlo sesgaría la dificultad. Tampoco Tanimoto1
+prueba identidad molecular; usar equivalencia estructural y clave de métrica.
+Exposición de FPNet A+B/LightGBM sin roster se declara desconocida, no probada
+para cada molécula. La base completa con refit/full1 sí tiene exposición relevante.

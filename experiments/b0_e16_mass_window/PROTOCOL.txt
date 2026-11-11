@@ -1,0 +1,27 @@
+E16 (docs/BACKLOG.md, Bloque 1): ventana y sesgo de masa. Incluye la medida de E10 sobre
+precursores inconsistentes. Escrito antes de ejecutar, 2026-10-05 (Peru).
+
+Motivo inmediato: en E01 la respuesta queda fuera de la ventana de 10 ppm en 7-17 % de las
+consultas de gnps, riken y massbank (0 % en las dos librerias de Enveda), incluso en el
+control de fuga. Hipotesis: precursor o aducto inconsistente con la estructura en las
+librerias publicas, que el test no tiene porque el anfitrion lo filtro.
+
+Datos: todas las filas de train con aducto reconocido; masa exacta por RDKit del SMILES.
+Sin busqueda espectral, sin test, sin Kaggle.
+
+Medidas:
+ 1. Por fila: error en ppm entre masa neutra (precursor + aducto) y masa exacta. Fraccion
+    con |error| > 10 ppm por libreria y por aducto (referencia ajena: 6.9 % de filas).
+ 2. Por consulta al estilo del test (estructura x libreria, solo los 10 aductos del test,
+    mediana de la masa neutra de sus espectros): recall de la ventana a 5, 7, 8.5, 10, 12,
+    20 y 30 ppm, sin correccion y con desplazamiento de +1.4 y -1.4 ppm. Por libreria.
+ 3. Sesgo: mediana del error en ppm por libreria y polaridad, entre filas con |error| < 20.
+ 4. Costo de la ventana: numero de candidatos del pool (train + COCONUT) dentro de cada
+    ventana para las consultas de enveda-np-examples.
+
+Criterio: referencia ajena "10 ppm es la menor ventana sin perdida". Se confirma si el recall
+en las librerias de Enveda (mismo instrumento que el test) ya es ~1.0 a 10 ppm y cae por
+debajo. La correccion de sesgo se acepta solo si mejora el recall a ventana fija en Enveda;
+enveda-np-examples se informa pero no se usa para elegir.
+
+Presupuesto: CPU, 1 hilo, pocos minutos.

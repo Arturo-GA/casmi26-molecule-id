@@ -1,0 +1,70 @@
+R65-F recomendado tras R65-E — diseño, NO ejecutado
+
+Problema: todos los ajustes R65-E empeoran la cabeza inicial en ranking amplio;
+U-F no demuestra incremento y no mejora los20 pares cercanos. La pérdida FIT
+baja y la corrección depende del espectro. No es evidencia de que no haya
+aprendizaje: falta preservar decisiones generales mientras se especializa.
+La continuación O también regresa, incluso más. Muestra pequeña/repetida, vistas
+únicas y ausencia de conservación de la cabeza son posibles factores comunes.
+
+Hipótesis: entrenamiento con replay FIT amplio y conservación de la puntuación
+del maestro inicial puede reducir ese desajuste, sin anular la señal de isómeros.
+No afirmar esta causa antes de compararla. No reutilizar pesos E como nuevo mejor
+modelo; partir del mismo Q65065 y encoder R63mass16 anteriores a la regresión.
+
+Preparación30-60min; ejecución orientativa20-40min incluida inferencia/auditoría.
+Medir memoria, pasos y tiempo en preflight antes de fijar la estimación de GPU.
+GPU local hasta6GiB, CPU1, disco20GiB mínimo. Mantener reminders PAUSADOS.
+
+1. Censo y contrato de replay, solo FIT.
+   Fijar por hash consultas ordinarias del universo R63 FIT y su par original de
+   vistas, evitando selección por errores del panel observado. Conservar sus
+   candidatos ordinarios y el maestro Q65065 congelado. Excluir desarrollo y
+   reserva por identidad/alias/esqueleto según el contrato vigente. Verificar
+   intersección con parejas E y reportarla; no presentar duplicados como soporte.
+   Elegir tamaño y secuencia antes de ver predicciones de desarrollo. Exportar
+   las features de capas congeladas bajo math, único backend en todos los brazos.
+
+2. Máximo tres brazos controlados, mismos ejemplos/orden/pasos y parámetros.
+   P: objetivo de parejas, evalúa el lote de replay pero su peso de pérdida es0.
+   M: mismo objetivo de parejas + objetivo supervisado de ranking en replay amplio.
+   K: igual a M + conservación de las distribuciones de puntuación del maestro
+      sobre esos candidatos FIT; proteger decisiones de la cabeza, no solo logits
+      de huella. Temperatura/coeficientes fijos antes de desarrollo, sin rejilla.
+   P-M aísla añadir supervisión general; M-K aísla conservación del maestro.
+   Si el coste excede el piloto, empezar solo P/M y dejar K para un paso separado,
+   declarando la decisión antes del entrenamiento. No cambiar dos factores y
+   atribuir el resultado a uno. Incluir el modelo inicial sin cambios como control.
+   Mantener último bloque global/cabeza como parámetros entrenables. No añadir
+   más capas ni modificar recuperación en esta prueba de objetivo/distribución.
+
+3. Comprobaciones antes de ejecutar.
+   Igualdad exacta de modelos iniciales y scores con mismo backend; todos los
+   gradientes autorizados, maestro constante y sin labels de desarrollo.
+   No truncar picos. Comprobar también consultas externas y condiciones igualadas
+   en el smoke técnico para evitar repetir el fallo de ruta numérica de R65-E.
+   Actualizaciones FIT de preflight descartadas. Fijar endpoint, pesos, brazos,
+   comparaciones y criterio antes de entrenar; no elegir el mejor epoch observado.
+
+4. Evaluación y parada.
+   Ranking amplio y diagnóstico de pares existentes, incluidos controles de
+   corrección intercambiada. Comparar con el maestro inicial, no celebrar solo
+   superar al brazo P deteriorado. Reportar los20 pares cercanos sin hacerlos
+   objetivo de selección; no son suficientes para confirmar generalización.
+   Paso útil: recuperar la calidad general del maestro y mejorar discriminación
+   pareada; definir margen de no inferioridad con escala práctica antes de correr,
+   no aceptar 'no significativo' como demostración de equivalencia. Si no puede
+   sostenerse por potencia, dejar la decisión como exploratoria.
+   Aplicar prueba externa y posteriormente base0.480 completa si hay candidato
+   razonable; ningún incremento propio equivale por sí solo a mejora en Kaggle.
+   Replicar semilla antes de confirmación única y submission. No abrir reservas
+   para diagnosticar o seleccionar pesos. No entrenar más épocas por inercia.
+
+Si el objetivo/distribución preservado tampoco discrimina, cerrar esta rama de
+ajuste global y estudiar acceso/aprendizaje de evidencia local con un rival de
+igual presupuesto. R65-A ya refutó ventaja de acceso local con encoder congelado;
+entrenar extracción local sería una hipótesis distinta, no repetición de ese ensayo.
+No entrenar especialista de átomos raros sin construir soporte real adecuado.
+
+Este documento es una recomendación posterior al resultado, no un protocolo
+retroactivo de R65-E. Ningún entrenamiento R65-F se ha lanzado al guardarlo.

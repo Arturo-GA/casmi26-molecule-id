@@ -1,0 +1,49 @@
+R63-D — control de continuación y distribución de rivales, 5 noviembre 2026.
+Preparación estimada20–30min; entrenamiento pareado GPU local20–30min;
+evaluación y revisión5–15min. CPU1, Torch<=6GiB, disco libre>=20GiB.
+
+Motivo: R63 mejoró el componente timsTOF, pero no estableció mejora externa.
+Falta separar más pasos de entrenamiento del cambio de distribución de rivales.
+No escalar arquitectura ni cantidad de rivales basándose solo en esa ganancia.
+
+Dos armas nuevas, mismo R34 pretrained_best_internal, mismas37821 consultas,
+dos mediciones y2400 lotes de R63. Mismos objetivos/temperatura/AdamW nuevo/lr,
+precisiónFP32, dropout por paso, máximo128bloques y16identidades. Semilla63063
+igual a R63. Endpoint fijo2400;1200 solo curva descriptiva, sin selección.
+L: continuación con hasta8 rivales archivados de igual fórmula de R34epoch0,
+incluidos sus cercanos de mismo esqueleto. Vincular por pareja de observaciones.
+M: hasta8 rivales uniformes de la ventana observada20ppm de los mismos fit.
+Por consulta igualar cantidad efectiva a min(8,legado válido,masa válida).
+Conservar consultas sin rival: ranking cero, auxiliares idénticos. No ocultarlas.
+Excluir equivalencias de identity_group/key y huella idéntica a respuesta, y
+deduplicar grupos de negativos en ambos. Auditar cualquier saneamiento respecto
+al archivo original; esto es política antigua saneada, no reproducción exacta
+de toda R34 ni continuación de su estado AdamW/scheduler.
+
+En comparación L/M solo cambia distribución de negativos. El R63masa16 anterior
+es comparador contextual: además de distribución cambia número/cobertura del
+objetivo de ranking. No atribuir toda su diferencia a una sola causa.
+No otra semilla en este piloto: no confundir bootstrap molecular con réplica.
+
+Comprobar en CPU todos los negativos, separación de roles y listas emparejadas.
+PreflightGPU: replay R34, equivalencia loss antigua/actual con permutación de
+candidatas, gradientes finitos, peor lote y memoria; descartar sus actualizaciones.
+Congelar fuentes/config/inputs antes de entrenamiento. Un coordinador con lock,
+recibo STARTED no reutilizable y tope90min; fallo no autoriza repetirlo sin revisar.
+
+Evaluación fija del endpoint:512internasR63,128fit,29controles compatibles,
+4096externas de desarrollo propio y512históricasR10. Reutilizar candidatas
+abiertas train+COCONUT por masa de R35 para propias, contexto fijoR37 paraR10.
+Métricas de R63 con esperanza en empates1e-6; IC95bootstrap por scaffold2000.
+Primario de política M-L en outer4096; cada arma vsR34 como contraste de
+continuación, más control vectorial global de128FIT. Externo: ranking propio y
+fusiónR37alpha.10 fijos, sin buscar alpha. Misma base pública histórica0.479;
+no es prueba del sistema completo0.480. Comparador R63masa16 descriptivo.
+
+Logits y rankings se congelan antes del join de respuestas observadas. R33/R34
+ya usaron estos paneles para selección: no reserva ni afirmación de total
+independencia. No NIST, exploit molecule_id, reservas nuevas o submission.
+Una ganancia interna aislada no justifica un envío. Si M no supera L con evidencia
+útil, cerrar atribución de rivales y pasar a una alternativa de representación
+según cronogramaR64/R65. Si mejora solo dominio propio, registrar desajuste externo
+sin inferir causalidad del instrumento a partir de estos paneles diferentes.

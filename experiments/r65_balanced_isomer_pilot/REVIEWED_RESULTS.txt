@@ -1,0 +1,121 @@
+R65-E — resultado revisado, 5 de noviembre de 2026
+
+Decisión: no promover estos pesos ni hacer submission. El piloto aprendió en FIT,
+pero todos los ajustes empeoraron el ranking general respecto del modelo inicial.
+Permitir aprendizaje en la última capa global no demostró ventaja sobre mantener
+el encoder congelado. Esto refuta este ajuste concreto, no todo deep learning ni
+la posibilidad de aprender diferencias entre isómeros.
+
+Qué se ejecutó
+
+Selección exclusiva de entrenamiento: 1536 pares, 2773 identidades, 2996 espectros
+reales, 902 fórmulas. Mitad de pares difíciles bajo el criterio fijado de mismo
+esqueleto no vacío o similitud Morgan >=0.65; 323 pares seleccionados superan esa
+similitud. Condiciones comparables de instrumento, aducto y energía. Tres pasadas,
+1152 actualizaciones y 9216 presentaciones espectrales por brazo.
+
+O: continúa la cabeza con candidatos ordinarios de masa para esas mismas consultas.
+F: aprende la cabeza con ambos sentidos de cada pareja, encoder congelado.
+U: mismo objetivo y cabeza que F, aprende además la última capa global Transformer
+   (1232960 parámetros); proyección de huellas y normalización final congeladas.
+Inicialización común Q65065, endpoint final fijado. No selección de semilla, época,
+mezcla ni alfa por resultados. O/F/U comparten las consultas y el orden; F-O cambia
+la política de candidatos/objetivo, no aísla solamente el balanceo.
+
+Resultados de ranking — mayor MRR@25 es mejor
+
+Panel de desarrollo observado, 4096 moléculas, misma recuperación por masa:
+                            MRR@25    Top1
+Modelo anterior Q65065      0.423191  26.2209%
+O continuación ordinaria    0.380292  23.1752%
+F parejas, encoder fijo     0.400293  24.7793%
+U parejas, última capa      0.401523  24.8476%
+
+U - modelo anterior: -0.021668, IC95 por esqueleto [-0.027986,-0.015305].
+U - F: +0.001230, IC95 [-0.001777,+0.004096]; incremento no establecido.
+F - O: +0.020001, IC95 [+0.011950,+0.028015]; ambos siguen debajo del inicial.
+La continuación ordinaria sobre esta muestra también perjudica: no se puede
+atribuir todo el daño al objetivo de parejas o a descongelar el encoder.
+
+Pares de isómeros — las dos candidatas verdaderas se proporcionan al diagnóstico
+
+1728 pares tims con condiciones igualadas; media que da igual peso a cada fórmula:
+Ambos miembros correctos: inicial79.1615%, O77.9898%, F76.9644%, U77.6120%.
+U-F: +0.6476 puntos porcentuales, IC95[-0.4101,+1.8659]; no establecido.
+Sin ponderar por fórmula: inicial1458/1728, U1445/1728; U corrige48 y pierde61.
+20 pares muy cercanos: inicial3/20; O, F y U2/20. Ningún brazo corrige un par
+adicional de estos20 y todos pierden uno. Este estrato es pequeño; no es una
+estimación precisa del rendimiento en todos los isómeros cercanos.
+37 pares de mismo esqueleto: inicial6/37, O5/37, F6/37, U7/37; descriptivo.
+
+Panel externo histórico512: MRR del componente inicial0.082817, U0.080761;
+U-inicial IC95[-0.007584,+0.005609]. Fusión fija alfa0.10: base pública histórica
+0.432815, inicial0.433226, U0.433160. U-base +0.000345,
+IC95[-0.000223,+0.000741]. Líder preservado por diseño, Top1 igual en todos.
+No demuestra aporte a la base operativa0.480. Estos MRR no son puntajes de Kaggle.
+
+Qué aprendimos y qué sigue siendo una hipótesis
+
+La pérdida FIT baja dentro de cada brazo; no falló el flujo de gradientes.
+Media primeros/últimos100 pasos: O0.7138/0.3232; F0.3687/0.2531;
+U0.3687/0.2522. No comparar directamente O y F como el mismo problema de pérdida.
+U supera al control que intercambia la nueva corrección entre espectros de la
+pareja: +2.5057 puntos en ambos-correctos, IC95[+0.3299,+4.7534]. Existe respuesta
+al espectro, pero no constituye una mejora sobre el modelo inicial.
+
+Diagnóstico posterior, no criterio de selección: si mA y mB son los márgenes
+correctos para los dos espectros, S=(mA+mB)/2 y B=(mA-mB)/2; ambos aciertan cuando
+S>|B|. De los61 pares que U pierde frente al inicial,59 tienen mayor |B| y21
+se pierden a pesar de aumentar S. Es asimetría de puntuaciones; por sí sola no
+prueba que el mecanismo sea un prior estructural. No se usa esta descomposición,
+que conoce la pareja verdadera, como regla de inferencia.
+
+Hipótesis siguiente: continuar sobre una muestra estrecha y sobre vistas únicas
+puede desajustar la cabeza ya aprendida. El objetivo de conservación actual solo
+protege logits de huella; en O/F vale exactamente cero y no protege las decisiones
+de la cabeza. Conviene probar replay de consultas FIT generales y conservación
+de sus puntuaciones/orden antes de aumentar capacidad o épocas. No conocemos aún
+cuánto explica cada factor. Diseño en docs/SIGUIENTE_PILOTO_R65F_20261105.txt.
+
+Incidente técnico y reparación reproducible
+
+El entrenamiento terminó a17:38:43UTC. La inferencia inicial paró a17:45:06UTC
+por discrepancia entre atención fused histórica y atención math usada para
+entrenar la última capa. Se conservaron pesos, código original y salidas fallidas.
+Diagnóstico sin unir respuestas:192 consultas con ambas rutas reprodujeron la
+diferencia. No se relajó el umbral, no se repitió entrenamiento ni se escogieron
+resultados. REPAIR_FREEZE fijó código y pesos antes de evaluar etiquetas.
+
+Se recalcularon TODOS los brazos, controles y pares con math, y se reprodujo la
+ruta histórica por separado sobre todo el panel. Error máximo histórico de
+encoder1.1444e-5, cabeza0 y raw0; pasan los umbrales originales. Diferencia máxima
+math/histórico de logits0.007549. La sensibilidad de MRR del control propio es
+-0.00004146, mucho menor que la regresión del entrenamiento; Top1 agregado igual.
+Cambian el primer candidato2/4096 órdenes propios y1/512 externos, y128/4096 y
+16/512 órdenes top25, respectivamente. No confundir orden con exactitud.
+
+Auditoría de pesos en CPU: cambian los12 tensores de la última capa autorizada y
+las18 matrices/vectores de cada cabeza; proyección y normalización iguales a la
+fuente. Auditoría de métricas recalcula26112 filas de ranking y50985 filas de
+pares; error máximo1.11e-16. Auditorías hechas por este agente con cálculos
+separados; no son una revisión humana o de un segundo agente independiente.
+
+Recursos y límites
+
+Entrenamiento63.969s al reutilizar las capas congeladas; no es un entrenamiento
+completo del encoder. Inferencia reparada580.921s; incluye reproducción histórica.
+Torch máximo medido0.211GiB, hilos numéricos1, disco libre por encima de20GiB.
+La preparación y el diagnóstico técnico son adicionales a esos tiempos.
+No hay proceso de entrenamiento pendiente, job nuevo en Kaggle ni submission.
+Reminders PAUSADOS. Reservas sin abrir; no NIST ni exploit de molecule_id.
+
+Todo es desarrollo ya observado y una sola inicialización. La exposición del
+preentrenamiento R33 no desaparece; la separación FIT supervisado/desarrollo sí
+se auditó por clave, identidad y esqueleto. Los pares contienen las respuestas
+por construcción: no son identificación ciega ni recuperación de catálogo abierto.
+No hay pares raros elegibles bajo la definición vigente; no se probó esa capacidad.
+
+Evidencia: CENSUS.json, PREPARED.json, PROTOCOL.txt, RUN_FREEZE.json,
+TRAINING_COMPLETE.json, WEIGHT_AUDIT.json, BACKEND_DIAGNOSIS.json,
+REPAIR_FREEZE.json, BACKEND_FULL_AUDIT.json, SCORE_FREEZE.json, RESULTS.json,
+REVIEW_AUDIT.json, TRADEOFF_DIAGNOSIS.json y checks/failed_mixed_backend/.

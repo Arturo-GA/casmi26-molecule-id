@@ -1,0 +1,51 @@
+# ── Figure 3 · pipeline map ──────────────────────────────────────────────────────────────────
+from matplotlib.patches import FancyBboxPatch
+
+
+def pipeline_map():
+    fig = plt.figure(figsize=(14.5, 6.4))
+    ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis('off')
+    cols = [
+        ('Evidence', None, [
+            ('MS/MS spectra', '1–16 per molecule · timsTOF\nadduct, polarity, collision energy', MUTED),
+            ('Reference library', '2.54 M training spectra\n+ 751 public MassBank / MoNA / GNPS', MUTED),
+            ('Candidate stores', 'pool 0.71 M (training + COCONUT)\nPubChem tier 105.9 M + supplements\nChEBI · LIPID MAPS · PubChemLite', MUTED)]),
+        ('Candidate engines', None, [
+            ('Engine 1', 'FPNet full1 · 4 LightGBM rankers\nanalogue generation · popularity re-order', BLUE),
+            ('Engine 2', 'two rankers (BIO + AFIX)\n8 + 4 gradient-boosted models', ORANGE),
+            ('PubChem channel', 'FPNet A + B + fold-safe model\ndocumentation prior · 25 proposals', AQUA)]),
+        ('Fusion and physics', None, [
+            ('Gated merge', 'PubChem slots when library match < 0.9\nrank-1 promotion on the leader\'s evidence', MUTED),
+            ('Identity fusion', 'one vote per metric identity\nweights 1.0 / 0.6, offset 3', MUTED),
+            ('Forward models', 'GLACIER · ICEBERG · MetFrag-lite\nsame-formula re-order of the best 40', MUTED),
+            ('Rank-2 placement', 'Engine 2 leader at rank 2', MUTED)]),
+        ('This notebook', VIOLET, [
+            ('Neural scores', 'spectrum ↔ structure model\n(unchanged public scorer)', VIOLET),
+            ('Leader-safe consensus', 'rank 1: weight 0.25 (public rule)\nranks 2–25: weight 0.50', VIOLET),
+            ('Tail rescue · optional', 'outside candidates compete\nfor the last 3 places', VIOLET),
+            ('Fail-safe selector', 'must rebuild the 0.466 file exactly\n→ submission.csv', VIOLET)]),
+    ]
+    x0s, w = [0.012, 0.264, 0.516, 0.768], 0.22
+    top, bottom = 0.885, 0.04
+    for (head, head_col, boxes), x0 in zip(cols, x0s):
+        ax.text(x0 + 0.004, 0.955, head.upper(), fontsize=10, fontweight='bold',
+                color=head_col or INK2, va='center')
+        gap = 0.022
+        h = (top - bottom - gap * (len(boxes) - 1)) / len(boxes)
+        for i, (title, body, stripe) in enumerate(boxes):
+            y = top - (i + 1) * h - i * gap
+            new = head_col is not None
+            ax.add_patch(FancyBboxPatch((x0, y), w, h, boxstyle='round,pad=0,rounding_size=0.012',
+                                        fc='#f1effc' if new else '#ffffff', ec='#d8d3f6' if new else '#dddcd5', lw=1.0))
+            ax.add_patch(FancyBboxPatch((x0, y + 0.012), 0.005, h - 0.024, boxstyle='round,pad=0,rounding_size=0.002',
+                                        fc=stripe, ec='none'))
+            ax.text(x0 + 0.017, y + h - 0.03, title, fontsize=12, fontweight='bold', color=INK, va='top')
+            ax.text(x0 + 0.017, y + h - 0.08, body, fontsize=10, color=INK2, va='top', linespacing=1.5)
+    for xa in (0.236, 0.488, 0.740):
+        ax.annotate('', xy=(xa + 0.024, 0.46), xytext=(xa + 0.002, 0.46),
+                    arrowprops=dict(arrowstyle='-|>', color=AXIS, lw=1.6, mutation_scale=16))
+    plt.show()
+
+
+if SHOW:
+    pipeline_map()

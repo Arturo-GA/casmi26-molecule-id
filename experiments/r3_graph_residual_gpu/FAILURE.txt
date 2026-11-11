@@ -1,0 +1,29 @@
+R3 v1 ERROR confirmado 2026-10-29 22:00UTC; fallo remoto a los1401.62s (~23.4min).
+RuntimeError('Nonfinite gradient') en train_step, brazo graph,seed8301,
+epoca18 despues delstep800. Ultima epoca completa17. No es fallo de Kaggle ni
+de formato de submission: el codigo aborta al detectar norma de gradiente inf/nan.
+No se completo la comparacion de6modelos ni se evaluo el test; no hay conclusion.
+
+Recuperados outputs y checkpoints de fingerprint(epoch4) y graph(epoch17).
+check_saved_weights.py: ambos tienen todos sus pesos finitos y backwardFP32
+finito en8consultasTRAIN, CPU1hilo,sinGPUlocal. Esto preserva trabajo pero NO
+reproduce el batch exacto que fallo ni demuestra la causa del desbordamiento.
+
+Defecto encontrado en control numerico: aborta antes de que GradScaler pueda
+omitir un paso con overflow y reducir su escala, comportamiento normal deAMP.
+Desbordamiento de precision mixta es una hipotesis plausible, aun no probada:
+no guardabamos la escala ni el batch exacto del fallo. Documentacion oficial:
+https://docs.pytorch.org/docs/stable/notes/amp_examples.html
+
+Correccion candidata safe_amp_step.py: comprobar gradientes antes de clipping,
+permitir skip/backoff de GradScaler, registrar escala y parar tras3overflows
+consecutivos o loss no finita. RegressionCPU inyecta inf y verifica que pesos no
+cambian, escala baja y siguiente paso valido se recupera. No sustituye pruebaGPU.
+
+ANTES DE FUTURA REEJECUCION: integrar la correccion en una nueva version, guardar
+optimizer/scaler/RNG y ultimo batch/epoca para permitir reanudar exactamente;
+los checkpoints actuales contienen solo pesos, NO permiten continuacion exacta
+del optimizador. No repetir automaticamente ni mezclar pruebas incompletas.
+R4/R5 v1 conservan el control estricto heredado y pueden detenerse si hayoverflow;
+no se modificaron ni reiniciaron trabajos sanos para aplicar una correccion no
+validadaGPU. Actualmente ambosRUNNING. Si fallan, recuperar antes de decidir.

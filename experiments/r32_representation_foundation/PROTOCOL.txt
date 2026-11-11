@@ -1,0 +1,68 @@
+R32 — Día 1: datos, particiones, arquitectura y prueba técnica
+Autorizado por Arturo el 2-nov-2026. Inicio 23:19 UTC / 18:19 Perú.
+Estimación inicial 8–16 horas. GPU solo preflight local <=30 minutos; no R33 aún.
+
+OBJETIVO
+Preparar una representación espectral de mayor capacidad para aprendizaje
+autosupervisado y multitarea, antes de una corrida larga. Entregar censo, particiones,
+datos compactos, objetivos estructurales, implementación, auditoría y tiempos medidos.
+No afirmar mejora científica por pasar un smoke ni por aumentar parámetros.
+
+DATOS Y EXCLUSIONES
+Usar el train oficial local y su tabla pública de identidades/esqueletos. Censar
+fuentes, aductos, energías, elementos y estructuras antes de fijar volumen final.
+Sin datos/pesos NIST; sin usar IDs o fuente de biblioteca como predictores.
+Mantener identidades y scaffold_group disjuntos entre fit, desarrollo y confirmación.
+Respetar las reservas R27/R21/R22. Excluir conservadoramente identidades de folds
+0/1 de la tabla pública para proteger R27; no leer confirmation_reserved.json.
+R21/R22 externos fueron construidos excluyendo todo train oficial: verificar código,
+manifiestos y hashes de las fuentes de exclusión, sin leer sus respuestas selladas.
+No cargar datos externos nuevos en esta etapa sin resolver su exclusión.
+
+No utilizar las 128 respuestas de R31 para selección ni nueva confirmación.
+Familias de validación/evaluación R31 se destinan solo a desarrollo en R32.
+Particionar los grupos restantes por hash fijo R32-split-v1: 80% fit, 10% desarrollo,
+10% confirmación. Si identidad_group conecta grupos, usar su componente conjunto.
+Todos los alias y vistas de una identidad pertenecen a una sola partición.
+Selección solo por metadatos; ningún modelo ni resultados nuevos en el censo.
+Las fórmulas verdaderas y propiedades derivadas son targets o auditoría, nunca
+entradas al predictor de espectro. Fórmula suministrada se etiqueta diagnóstico.
+Preparar fit/desarrollo; para confirmación guardar únicamente exclusiones/roster
+congelado por custodia, sin puntuar ni abrir sus espectros en esta fase.
+
+DOMINIO A FIJAR TRAS CENSO
+Ampliar fuentes respecto de Enveda y permitir energía faltante con indicador.
+Prioridad a aductos monoméricos conocidos del test y condiciones documentadas.
+La tabla de exclusiones debe incluir cargas/radicales, multicomponente, masas,
+tamaño y ausencia de equivalencia canónica; no excluir elementos raros por defecto.
+Asignar etiquetas de huella completa y motivos estructurales reproducibles desde
+SMILES. No considerar una coincidencia teórica de fragmento como mecanismo medido.
+Preservar todos los picos positivos finitos, registrando cada limpieza y cobertura.
+Deduplicar contenidos y auditar colisiones entre identidades/particiones.
+
+ARQUITECTURA Y PRUEBAS
+Codificador jerárquico con atención entre picos dentro de bloques y entre bloques;
+condiciones de masa del precursor, aducto, polaridad, instrumento y energía.
+Objetivo provisional 8–20 M parámetros, a contar realmente antes de preflight.
+Salidas: representación continua, huella y propiedades; cabezas auxiliares para
+preentrenamiento de señales ocultas. Ningún peso público inicial.
+Procesar todos los bloques sin top-k de intensidad. Si la memoria exige otra
+aproximación, documentarla y probarla antes del entrenamiento principal.
+
+Controles técnicos: columnas válidas, orden de picos, alineamiento de etiquetas,
+CPU/GPU, precisión, gradientes finitos, ejemplo controlado, pequeño conjunto real,
+guardar/reanudar incluyendo RNG/optimizer/scheduler/sampler, lote de mayor longitud.
+Un target enmascarado no puede reaparecer por pérdida de masa u otro canal auxiliar.
+Comparar con priors simples y espectros intercambiados; smoke no es generalización.
+Medir velocidad y memoria con cargas reales y proponer épocas completas y ETA.
+Un fallo técnico se registra antes de corregir; no reiniciar un trabajo sin revisar
+estado y recibos. No repetir entrenamientos de R31 ni de la base comunitaria.
+
+RECURSOS Y RESULTADO
+CPU un hilo; GPU RTX5070Ti con cap inicial6GiB; preflight<=30min acumulados.
+Reutilizar intérprete Torch en solo lectura con -I -B, sin tocar entorno RSNA.
+Hasta15GiB nuevos, disco libre>=20GiB. Kaggle: lectura de cuota/estado solamente
+en día1 salvo que una necesidad técnica concreta de benchmark remoto se documente.
+No notebook/submission/automatización/coordinador antiguo lanzado automáticamente.
+Registrar manifiestos, estados, errores y estimaciones en esta carpeta y STATUS.
+No avanzar a R33 mientras haya auditorías requeridas fallidas o preparación incompleta.

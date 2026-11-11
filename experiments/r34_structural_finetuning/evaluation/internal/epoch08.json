@@ -1,0 +1,54 @@
+{
+  "status": "EVALUATED_INTERNAL",
+  "utc": "2026-11-03T18:37:45.535693+00:00",
+  "seconds": 25.436999999990803,
+  "model_hashes": {
+    "pretrained": "ed70696703cf8a47e05ca8cb032f8b76f3f0f6a0baa7b63111a4710d55c0c63b",
+    "scratch": "473f64243b95c19d33153704af0e47bb431302461a0a235820bb7bf73204763c",
+    "acquisition": "8ae8249f47103eef635106fa4276c6f0846a3fed8c483ef8f4e6255f13a047cd"
+  },
+  "arms": {
+    "pretrained": {
+      "fp_bce": 0.042136793493322514,
+      "fp_brier": 0.00893709622323513,
+      "property_huber": 0.14995206174345516,
+      "conditional_queries": 3432,
+      "mrr25": 0.6599074585797741,
+      "top1": 0.5001092657342657,
+      "top3": 0.7825247668997669
+    },
+    "scratch": {
+      "fp_bce": 0.04450800135295151,
+      "fp_brier": 0.009307309985160828,
+      "property_huber": 0.16185419477591417,
+      "conditional_queries": 3432,
+      "mrr25": 0.5382279994217033,
+      "top1": 0.3623373154623154,
+      "top3": 0.6538340132090132
+    },
+    "acquisition": {
+      "fp_bce": 0.0457303213552683,
+      "fp_brier": 0.009529190137982368,
+      "property_huber": 0.17861509772694567,
+      "conditional_queries": 3432,
+      "mrr25": 0.35833196633083697,
+      "top1": 0.19537927350427353,
+      "top3": 0.4289894133644133
+    }
+  },
+  "files": {
+    "evaluation/internal/epoch08_pretrained_logits.npy": "5d2b5b27b3da8de8a3def660b9b307f5bfc582c7618bc44511bb39f1ca968a85",
+    "evaluation/internal/epoch08_pretrained_properties.npy": "63524606755045bbbf89ffb8712007d87c87fcaec3e8412518760d705916a491",
+    "evaluation/internal/epoch08_pretrained_per_identity.npz": "09deaea2841ee7a8e9086d559cc2bc03813bfe9614f7cf203db63209a2d67892",
+    "evaluation/internal/epoch08_scratch_logits.npy": "e30caf70b9945d94bb1012a956b971269fc5dab0df7511a416bc42e5bac5db3d",
+    "evaluation/internal/epoch08_scratch_properties.npy": "e6643de63ad46a31c61ca45745a5ed51ad20a11efcb7321e6a3f50d65a800d29",
+    "evaluation/internal/epoch08_scratch_per_identity.npz": "5d9e89ed231671566f98e0a5c4327021c47d73926890ef1a43a44bc9915d3d8d",
+    "evaluation/internal/epoch08_acquisition_logits.npy": "c7b81d860374f9358b39646d3f6e4d54ddc6b445412c4cc0b22d9365c00b37b9",
+    "evaluation/internal/epoch08_acquisition_properties.npy": "bae3b3cbc6a1f68739521ef44b926e741ba1d12aaa7eec2f09c7bfbe1e2a1de0",
+    "evaluation/internal/epoch08_acquisition_per_identity.npz": "1b5937a39c757c1fdfa8c2c24ddb85f05d6ef212a2b1133232c0166a35d8d867"
+  },
+  "identities": 4096,
+  "formula_oracle_diagnostic": true,
+  "answer_in_catalog_by_construction": true,
+  "confirmation_access": false
+}

@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-05T15:09:57.537101+00:00",
+  "cause": "GPU interpreter has no pyarrow; detected in query-only scoring smoke before scientific training",
+  "repair": "Prepare table metadata using existing CPU environment; use pinned numpy functions by AST on GPU",
+  "learning_code_unchanged": [
+    "model.py",
+    "runtime65.py",
+    "run65.py"
+  ],
+  "preflight_repeated_and_passed": true,
+  "scoring_smoke_sha256": "ed47fb4366aa657c171647a68677a0ae12e89825514952d8993b9ccc92f07791",
+  "training_restarted": false,
+  "no_environment_installations": true
+}

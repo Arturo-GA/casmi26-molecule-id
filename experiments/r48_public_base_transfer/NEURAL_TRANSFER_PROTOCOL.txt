@@ -1,0 +1,51 @@
+R48 phase2 — cross-encoder transfer of learned measurement reliability.
+Fixed before new public scorer predictions or R10 label join. No new training.
+
+Scope: exact two public0.480 neural checkpoints and their scoring/ensemble/CUSTOM
+consensus formulas, on actual frozen R10 open-retrieval candidates (512x25).
+This is the NEURAL BLOCK and consensus, NOT the whole0.480 system. The fragment,
+documentary-prior and dedup/fill stages are not part of this phase. Do not report
+these metrics as a full0.480 score or compare localMRR numerically to leaderboard.
+R10 external data are already observed, chieflyOrbitrap with unknownCE. R10 retains
+its original degraded optional-simulator qualification. No answers injected.
+
+Public original final_model SHA44436b2d...; second checkpoint from our previously
+submitted0.480 notebook's ours_bundle SHA c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46.
+Code/features/config checked against published MODEL_PINS. Both use2048bit tautomer
+canonical fingerprint and96strongest peaks, as originally published. R48 gates
+use frozen R34full-peak features. No modifications to public weights/features.
+CPU1 and FP32; no package or interpreter changes.
+
+Queries: R10upload/queries.parquet875records, aligned to R37by(mid,spectrum_id).
+Two-model mean baseline: each model scores every valid observed spectrum against
+each of its actual candidates, then mean across spectra; finally .5*z(model1)+
+.5*z(model2) per molecule, ddof0,std clipped1e-6. Treatment changes ONLY that mean
+to weighted mean using R46A-selected3seed ensemble. Renormalize on the public
+preprocessor's valid records. Apply uniform at>6originalviews and one-view cases.
+Keep all public candidate lists and stable tie order. R46 context is primary;
+per_view,metadata,each9seeds and5fixed within-query shuffles are diagnostics.
+No new weight grid or architecture selection on R10.
+
+Technical fixture: downloaded committed notebook stores400IDs but only12processed
+real rows (remaining IDs are fallback), not the400query graded rerun. Use only its
+12processed groups and matching public test spectra to replay both neural scorers.
+Before analysis, require max absolute score error<=.001 versus saved neural_public
+and neural_ours. Also reproduce original Sanpier scores for R10within.001.
+Any failed replay stops analysis, not a silent change of baseline.
+
+Evaluation after prediction freeze: all512 and predeclared eligible subset with
+2..6originalviews and >=2 valid public records. Gold key/scaffold from previously
+observed R10labels only for metrics/bootstrap, never model input or calibration.
+Standalone neural ordering and published CUSTOM(w_top.25,w_mid.75,k3) both reported.
+Primary component gate: eligible context-minus-uniform neuralMRR>=.005 with CI95
+lower>0, Top1 guard>=-.01, all3contextseeds deltaMRR>=0; context-minus-mean5shuffle
+MRR CI95lower>0. CUSTOM overall deltaMRR>=0. Bootstrap5000scaffolds,seed46046.
+Comparisons with metadata/per_view descriptive, not new selection. No rare-specific
+claim from a small or unlabelled element stratum. Candidate recall remains fixed.
+
+A pass supports full-stack and timsTOF testing only; no automatic submission.
+A fail records a domain/transfer limitation, not proof R46timsTOFsignal is absent.
+No sealedR32/R27fold0/R21R22 opened. NoNIST or molecule_id prediction features.
+IDs only align spectra, candidates and metric output. No new Kaggle compute needed.
+Preparation may take5-20min for canonicalization;GPUscore~1-3min; complete audit
+within the previously announced30-60min integration budget if technical checks pass.

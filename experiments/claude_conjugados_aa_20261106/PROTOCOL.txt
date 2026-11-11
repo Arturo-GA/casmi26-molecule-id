@@ -1,0 +1,43 @@
+CLAUDE-CONJ-AA — ¿Una regla "añadir aminoácido por amida" alcanza la clase 3 que la base no alcanza?
+Escrito ANTES de ejecutar. 2026-11-06 ~02:30 UTC. Claude Opus 5.5. CPU un hilo, sin GPU, sin Kaggle.
+
+MOTIVO (hecho observado antes de este protocolo, por el curador de CLAUDE-CIEGO-C3, sobre etiquetas R10)
+En R10 hay 27 respuestas ausentes de PubChem y COCONUT (tipo clase 3; 19 confirmadas por PubChem
+PUG REST). 16 de las 27 son conjugados esteroide–aminoácido por amida (ácidos biliares conjugados), y
+la base 0.479 acierta 0/20 conjugados (4/20 en el top 25). En varios casos la estructura conocida más
+parecida está en train (Tanimoto 0.82–0.94) y difiere exactamente en un residuo de aminoácido. El
+generador de derivados de la base (fe_v4/derive6.py) no tiene reglas de aminoácidos por amida.
+Esta observación usa respuestas: la prueba de abajo NO las usa para generar, solo para evaluar.
+
+PREGUNTA
+Si a cada consulta de R10 se le buscan análogos espectrales en train y a esos análogos se les añade
+(o intercambia) un aminoácido por amida cuando la diferencia de masa lo permite, ¿en cuántas consultas
+aparece la respuesta entre los productos, con cuántos productos competidores, y cuántos productos se
+generan en consultas cuya respuesta NO es un conjugado (falsos positivos que habría que filtrar)?
+
+DATOS
+R10, 512 consultas externas ya observadas (875 espectros; Orbitrap; sin energía). Train completo como
+fuente de padres (índice compacto de CLAUDE-CIEGO-C3: 2.54 M espectros, 16 picos). R10 excluye train
+por construcción, así que la respuesta nunca es un padre.
+
+MÉTODO (fijado aquí; sin ajustar con respuestas)
+1. Masa neutra de cada consulta desde precursor y aducto (media de vistas).
+2. Padres: identidades de train con ácido carboxílico libre (adición) o con un aminoácido terminal unido
+   por amida (intercambio). Ventana: M − masa(padre) dentro de [residuo mínimo − 0.02, residuo máximo +
+   0.02] para adición; |Δ| ≤ 190 Da para intercambio.
+3. Similitud espectral: coseno modificado aproximado (directo o desplazado por la diferencia de
+   precursores; 16 picos; tolerancia 0.01 Da), misma polaridad. Se guardan los 10 mejores padres con
+   coseno ≥ 0.3 y ≥ 3 picos coincidentes.
+4. Aminoácidos: 20 proteinogénicos (Leu e Ile como dos productos), taurina, β-alanina, GABA, ornitina,
+   citrulina. Adición: COOH del padre + amina del aminoácido → amida (−H2O). Intercambio: se corta el
+   aminoácido terminal del padre y se añade otro. Se acepta un producto si su masa monoisotópica cae a
+   ≤ 10 ppm de M.
+5. Productos únicos por clave de la métrica; orden por coseno del padre (desempate: menor ppm).
+MÉTRICAS: consultas con ≥1 producto; respuesta entre los productos y su puesto; número de productos;
+por estrato (tipo clase 3 conjugado / tipo clase 3 otro / resto). Recuperación potencial de MRR si se
+insertaran solo cuando hay productos (descriptivo; no es un ranking final ni una integración).
+CRITERIO: es una prueba de alcance y de precisión del disparo; no se adopta nada. Si la respuesta
+aparece en una fracción relevante de los conjugados con pocos competidores y la regla dispara poco en el
+resto, se propone a Codex como regla del generador de clase 3 (Engine1) con una prueba en la base
+completa. Límite: R10 está sesgado a GNPS (muchos conjugados de ácidos biliares de bibliotecas
+recientes); no estima la composición de la clase 3 del test oculto.

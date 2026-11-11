@@ -1,0 +1,80 @@
+PUBLIC BASE 0480 ENSEMBLE — análisis del 0.480 y rebase de nuestra base
+Claude, 2026-11-03. Arturo: "Revisa el 0.480 analízalo si vale la pena tomarlo como base y si es
+así alista una submission". Escrito antes de ejecutar. R35 corría en local; esto no usa cómputo local.
+
+ANÁLISIS: QUÉ CAMBIA EL 0.480 RESPECTO DEL 0.479
+Comparación estructural de los dos notebooks públicos de alexchilton, sin ejecutarlos
+(scripts en el scratchpad de la sesión: compare_bases.py, diff_layers.py):
+  - El blob congelado `FROZEN_B64` es byte a byte IDÉNTICO: 498 308 caracteres,
+    sha256 2a0cb5f621e46dd0… en los dos. La base congelada de abajo es la misma.
+  - Los tres módulos son byte a byte IDÉNTICOS: runner.py (1 575), neural_scores.py (7 051) y
+    consensus.py (8 377 caracteres).
+  - De las 13 celdas de código, 11 son idénticas. Solo dos difieren, y `build.py` lo verifica por
+    aserción antes de generar el kernel.
+  - Celda 0.479[11] → 0.480[12], 12 líneas: envuelve `find_bundle` en un try/except y, si falla,
+    busca `final_model.pt` junto a `config.json` bajo una ruta que contenga
+    `casmi-spectrum-model-v1`. Es una corrección de robustez en el descubrimiento del bundle, no
+    toca la puntuación. El 0.479 puede fallar ahí según los datasets adjuntos.
+  - Celda 0.479[13] → 0.480[14], de 1 049 a 3 930 caracteres: es el cambio real. Busca bajo
+    /kaggle/input un SEGUNDO bundle de scorer (`final_model.pt` con `config_used.json` al lado,
+    excluyendo el público y la copia escenificada), corre la puntuación neural dos veces, guarda
+    `neural_public.parquet` y `neural_ours.parquet`, y promedia por molécula:
+    `neural_score = 0.5·z(público) + 0.5·z(nuestro)`, con `neural_cos`, `neural_fp` y `neural_std`
+    promediados y `neural_ok` en AND. Todo lo que viene después (consenso, fragment check, capa
+    final, dedup y relleno) queda igual.
+
+PROCEDENCIA DEL SEGUNDO SCORER, LEÍDA EN SU FUENTE
+Se adjunta como salida del notebook público `bgunshui/casmi26-scorer-train-public`, cuyo código
+está archivado en research/review_20261103/alexchilton_0480/. Entrena el kit público de sanpier
+(`casmi_spectrum_model_v1`) con su propio `config.json`, cambiando solo: `epochs` 80 en vez de 16,
+`holdout_hours` 5, `refit_hours` 6, y el arreglo de alias `normalized_smiles` en prepare.py.
+Datos: el único `train.parquet` bajo /kaggle/input, es decir el oficial, y `external_paths = []`.
+Sin NIST, sin espectros externos, sin otras fuentes. Sus dependencias declaradas son el kit de
+sanpier y un dataset de wheels. Exposición: ve todo el train, igual que el modelo público; eso es
+estándar para un envío y es la misma limitación que ya aceptamos del scorer público, pero impide
+usarlo para validar sobre paneles derivados de train.
+
+VEREDICTO: SÍ VALE COMO BASE
+1. El cambio es un ensamblado de dos modelos entrenados por separado, promediados 50/50 sobre
+   z-scores por molécula. Es reducción de varianza, no una constante ajustada a mano: es
+   cualitativamente distinto de la capa de prior documental que nuestra ablación del 2-nov midió
+   como perjudicial sobre moléculas no expuestas. Esa clase de cambio tiende a trasladarse.
+2. Corrige además un fallo real de robustez del 0.479.
+3. La procedencia del segundo modelo es verificable y limpia: kit público, solo train oficial.
+4. Razón estratégica, la más importante: `_swap_to_ours` acepta CUALQUIER fuente adjunta con
+   `final_model.pt` y `config_used.json`. Es el enganche donde entra nuestro propio scorer de R34
+   si R35 confirma que su señal sobrevive a la recuperación abierta. Rebasar aquí pone nuestra
+   investigación en un camino directo a un envío, en vez de tener que abrir el notebook otra vez.
+5. Degrada con gracia: si el segundo bundle no aparece, el notebook conserva el público y el
+   promedio se vuelve `z(público)`, que por molécula es monótono y no cambia los rangos. O sea,
+   sin el segundo modelo el 0.480 EQUIVALE al 0.479. Por eso el kernel comprueba explícitamente
+   que el promedio se aplicó y, en corrida completa, se niega a seguir si no fue así.
+Lo que NO sostiene el veredicto: el +0,001 público. Son una o dos moléculas en ~125, dentro del
+ruido. La razón para adoptarlo es el argumento estructural y el enganche, no esa diferencia.
+
+QUÉ CORRE
+`kernel.py`, GENERADO por `build.py` desde `kernel_template.py`: arranca del 0.479 ya fijado por
+sha256 en nuestro dataset de entrada, sustituye esas dos celdas por las del 0.480 comprobando el
+sha256 de cada una antes y después, y ejecuta el resultado con la competencia real montada. Así no
+hay que subir ningún dataset nuevo. Único parche nuestro: volcar el contexto de candidatas junto a
+la exportación de evidencia que el notebook ya hace. Ningún peso, umbral u orden cambia.
+Se escriben las mismas variantes que en la corrida anterior, sin promover ninguna.
+
+CONTRATOS Y PARADAS
+En corrida completa se exige: banderas del notebook en verdadero; columnas `molecule_id,smiles`;
+400 filas; ids únicos e iguales al sample; ninguna candidata vacía; ≤ 25 sin duplicados; y
+`ensemble_applied` verdadero, que requiere los tres artefactos (`ours_bundle/final_model.pt`,
+`neural_ours.parquet`, `neural_public.parquet`). Si el segundo scorer no se aplicó, la corrida
+falla a propósito: enviarla sería enviar el 0.479 con otro nombre. En modo muestra no se valida ni
+se promueve nada, y una `SystemExit` del notebook se trata como salida temprana, no como fallo.
+
+PRESUPUESTO
+GPU de Kaggle, T4, timeout 28 800 s. En modo muestra la corrida anterior tardó ~30 min; la corrida
+completa la dispara Kaggle al enviar (referencia R10: 13 171 s para 512 moléculas). CPU local: nada.
+
+LÍMITES
+No demuestra ninguna mejora propia: es una base ajena mejor ensamblada, con una capa cuyo aporte
+sobre el privado no está medido. Nuestra propia ablación advierte que las capas de este linaje se
+ajustaron sobre ~125 moléculas públicas. Tener los dos envíos, 0.479 y 0.480, y elegir al final es
+deliberado. El riesgo de licencia del linaje (espejos CC-BY-NC-SA de ChEBI/LIPID MAPS y COCONUT,
+anotado en docs/RESOURCES.md) no cambia: afecta a todos los que usan esta base.

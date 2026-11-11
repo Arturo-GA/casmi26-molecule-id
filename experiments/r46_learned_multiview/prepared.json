@@ -1,0 +1,28 @@
+{
+  "status": "PREPARED_FIT_CACHE",
+  "utc": "2026-11-04T14:00:11.879825+00:00",
+  "seconds": 3.2969999999913853,
+  "fit_identities": 32768,
+  "spectra": 137663,
+  "rare": 636,
+  "estimated_output_gib": 2.2780114635825157,
+  "validation": {
+    "A": {
+      "source": "experiments/r44_multiview_information",
+      "queries": 2095,
+      "views": "experiments/r44_multiview_information/inputs/views.npz",
+      "logits": "experiments/r44_multiview_information/predictions/spectral_logits.npy",
+      "representations": "experiments/r44_multiview_information/predictions/features.npy"
+    },
+    "B": {
+      "source": "experiments/r45_multiview_replication",
+      "queries": 2001,
+      "views": "experiments/r45_multiview_replication/inputs/views.npz",
+      "logits": "experiments/r45_multiview_replication/predictions/spectral_logits.npy",
+      "representations": "experiments/r45_multiview_replication/predictions/features.npy"
+    }
+  },
+  "source_checkpoint_sha256": "189713f96d943c977e9d3d2746eed94f4cec73d26a0ea42aad12442728730609",
+  "sealed_reserves_read": false,
+  "selection": "existing R39 hash-fit32768; R34epoch0pairs and negatives; unchanged R44 extra-view policy"
+}

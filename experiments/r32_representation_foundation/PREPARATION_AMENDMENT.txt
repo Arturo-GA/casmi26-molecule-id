@@ -1,0 +1,29 @@
+R32 — Aclaraciones antes de preparar espectros y antes de cualquier modelo
+2026-11-02
+
+1. La exclusión NP debe usar la unión de bibliotecas de TODOS los alias de cada
+identity_group, antes de elegir un representante. El primer censo expuso 66 filas
+NP elegibles por tomar solo una variante; ese censo y su código se archivaron en
+checks/census_attempt2_alias y no se usaron para entrenar. Se corrigió la unión
+y se exige cero filas NP elegibles. El fallo inicial de separador Windows, anterior
+al censo, también está archivado. Ninguno consumió GPU ni envíos.
+
+2. Para garantizar ausencia de entradas idénticas entre entrenamiento y confirmación
+nueva R32, el preparador de custodia calcula exclusivamente hashes de sus espectros.
+No los entrega al modelo, no los puntúa ni muestra sus respuestas. Esta es una
+excepción técnica a la formulación inicial «no abrir espectros» de R32, establecida
+antes de la lectura: permite excluir duplicados sin ajustar por resultados.
+Las reservas antiguas R21/R22/R27 no se abren, ni siquiera para este cálculo.
+
+3. Se seleccionan hasta 4096 identidades de desarrollo y1024 de confirmación por
+hash y metadatos, con máximo4 por scaffold_group. Prioridad a256 cercanas y128
+raras si existen, completando con el resto. La definición de cercano es fórmula
+y scaffold compartidos, identity_group diferente y Morgan4096radio2 Tanimoto>=0,65.
+No se garantiza alcanzar esas cuotas antes del censo; los faltantes se reportan.
+
+4. Para no dominar por réplicas de una identidad, hasta2registros por condición
+(aducto,instrumento,energía), hasta24 por identidad. Selección por hash antes de
+leer picos. Se deduplican contenidos, sin top-k ni umbral de intensidad de picos.
+Entradas idénticas con identidades contradictorias se excluyen antes de aprender.
+Esto conserva picos válidos dentro de cada registro seleccionado, no afirma que
+se utilicen todos los registros originales de train.

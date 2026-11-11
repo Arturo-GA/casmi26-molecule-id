@@ -1,0 +1,1438 @@
+{
+  "status": "COMPLETE_AUDITED",
+  "experiment": "R13-MOLECULAR-FAMILIES",
+  "primary": {
+    "delta_mrr25": 0.5,
+    "ci95": [
+      0.5,
+      0.5
+    ],
+    "per_seed_delta": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "per_source_delta": {
+      "all": 0.5
+    },
+    "n": 2,
+    "dependency_groups": 2,
+    "bootstrap": "Poisson grouped"
+  },
+  "panels": {
+    "ood": {
+      "n": 2,
+      "arms": {
+        "baseline": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "families": {
+          "mrr25": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "top1": 1.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            2,
+            2,
+            2
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "metadata": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fingerprint": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "comparisons": {
+        "families_minus_baseline": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_metadata": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_fingerprint": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_permuted": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "fingerprint_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "metadata_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        }
+      },
+      "fixed_weight_020_sensitivity": {
+        "families": 0.5,
+        "metadata": 0.5,
+        "fingerprint": 0.5,
+        "permuted": 0.5
+      }
+    },
+    "enveda": {
+      "n": 2,
+      "arms": {
+        "baseline": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "families": {
+          "mrr25": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "top1": 1.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            2,
+            2,
+            2
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "metadata": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fingerprint": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "comparisons": {
+        "families_minus_baseline": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_metadata": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_fingerprint": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_permuted": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "fingerprint_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "metadata_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        }
+      },
+      "fixed_weight_020_sensitivity": {
+        "families": 0.5,
+        "metadata": 0.5,
+        "fingerprint": 0.5,
+        "permuted": 0.5
+      }
+    },
+    "multiview": {
+      "n": 4,
+      "arms": {
+        "baseline": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "families": {
+          "mrr25": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "top1": 1.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            4,
+            4,
+            4
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "metadata": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fingerprint": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "comparisons": {
+        "families_minus_baseline": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_metadata": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_fingerprint": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_permuted": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "fingerprint_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "metadata_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        }
+      },
+      "fixed_weight_020_sensitivity": {
+        "families": 0.5,
+        "metadata": 0.5,
+        "fingerprint": 0.5,
+        "permuted": 0.5
+      }
+    },
+    "low_entropy": {
+      "n": 4,
+      "arms": {
+        "baseline": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "families": {
+          "mrr25": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "top1": 1.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            4,
+            4,
+            4
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "metadata": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fingerprint": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "comparisons": {
+        "families_minus_baseline": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_metadata": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_fingerprint": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_permuted": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "fingerprint_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        },
+        "metadata_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 4,
+          "dependency_groups": 4,
+          "bootstrap": "Poisson grouped"
+        }
+      },
+      "fixed_weight_020_sensitivity": {
+        "families": 0.5,
+        "metadata": 0.5,
+        "fingerprint": 0.5,
+        "permuted": 0.5
+      }
+    },
+    "source_enveda-180": {
+      "n": 2,
+      "arms": {
+        "baseline": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "families": {
+          "mrr25": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "top1": 1.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            2,
+            2,
+            2
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "metadata": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fingerprint": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "comparisons": {
+        "families_minus_baseline": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_metadata": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_fingerprint": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_permuted": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "fingerprint_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "metadata_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        }
+      },
+      "fixed_weight_020_sensitivity": {
+        "families": 0.5,
+        "metadata": 0.5,
+        "fingerprint": 0.5,
+        "permuted": 0.5
+      }
+    },
+    "source_gnps": {
+      "n": 2,
+      "arms": {
+        "baseline": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "families": {
+          "mrr25": 1.0,
+          "per_seed": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "top1": 1.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            2,
+            2,
+            2
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "metadata": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fingerprint": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        },
+        "permuted": {
+          "mrr25": 0.5,
+          "per_seed": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "top1": 0.0,
+          "recall25": 1.0,
+          "top1_fixed_per_seed": [
+            0,
+            0,
+            0
+          ],
+          "top1_lost_per_seed": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "comparisons": {
+        "families_minus_baseline": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_metadata": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_fingerprint": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "families_minus_permuted": {
+          "delta_mrr25": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ],
+          "per_seed_delta": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "per_source_delta": {
+            "all": 0.5
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "fingerprint_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        },
+        "metadata_minus_baseline": {
+          "delta_mrr25": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "per_seed_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "per_source_delta": {
+            "all": 0.0
+          },
+          "n": 2,
+          "dependency_groups": 2,
+          "bootstrap": "Poisson grouped"
+        }
+      },
+      "fixed_weight_020_sensitivity": {
+        "families": 0.5,
+        "metadata": 0.5,
+        "fingerprint": 0.5,
+        "permuted": 0.5
+      }
+    }
+  },
+  "fusion_weights": {
+    "families": 0.5,
+    "metadata": 0.0,
+    "fingerprint": 0.0,
+    "permuted": 0.0
+  },
+  "promising_for_new_confirmation": true,
+  "semantic_specific_advantage": true,
+  "audit": {
+    "status": "PASS",
+    "independently_recomputed_ranks": 60,
+    "model_score_hashes_unchanged": true,
+    "zero_weight_exact_baseline": true
+  },
+  "exploratory_reused_panels": true,
+  "independent_confirmation": false,
+  "public_0479_tested": false,
+  "competition_submission": false,
+  "selection": [
+    {
+      "name": "structure",
+      "seed": 8601,
+      "fixture": true
+    },
+    {
+      "name": "families",
+      "seed": 8601,
+      "fixture": true
+    },
+    {
+      "name": "metadata",
+      "seed": 8601,
+      "fixture": true
+    },
+    {
+      "name": "fingerprint",
+      "seed": 8601,
+      "fixture": true
+    },
+    {
+      "name": "structure",
+      "seed": 8602,
+      "fixture": true
+    },
+    {
+      "name": "families",
+      "seed": 8602,
+      "fixture": true
+    },
+    {
+      "name": "metadata",
+      "seed": 8602,
+      "fixture": true
+    },
+    {
+      "name": "fingerprint",
+      "seed": 8602,
+      "fixture": true
+    },
+    {
+      "name": "structure",
+      "seed": 8603,
+      "fixture": true
+    },
+    {
+      "name": "families",
+      "seed": 8603,
+      "fixture": true
+    },
+    {
+      "name": "metadata",
+      "seed": 8603,
+      "fixture": true
+    },
+    {
+      "name": "fingerprint",
+      "seed": 8603,
+      "fixture": true
+    }
+  ],
+  "kernel_sha256": "9a173d865c3aa47153febfdc5182b87fa8a48ee201958f1234f41f8e8f3e8289",
+  "elapsed_seconds": 2.063000000000102,
+  "limitations": [
+    "Labels computational, not curated",
+    "R6 representations frozen; not a test of all family architectures",
+    "Entropy is not calibrated correctness",
+    "External training excludes heldout formula/scaffold; support is narrower than full chemical universe"
+  ]
+}

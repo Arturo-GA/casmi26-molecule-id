@@ -1,0 +1,69 @@
+R10 — Frozen R8 confirmation over the public MIDX base claiming LB 0.479
+Preregistered 2026-11-01 before new-query predictions. No leaderboard submission.
+
+Objective: test whether explicit physical evidence adds value to a strong
+community system on molecular identities not used in our previous experiments.
+The public 0.479 is the author's reported LB, not a reproduced personal score.
+
+BASE: alexchilton/casmi26-lb-0-479-midx-exact-dedup-fill, downloaded Nov 1.
+Pinned notebook and embedded pipeline; identical ranking, models, priors and
+optional-stage budgets. Adapt only query/sample paths to this labelled benchmark,
+export diagnostic candidate pools, suppress decorative output, enforce integrity.
+No target injection, answer ID lookup, NIST data, NIST weights or fragment atlas.
+Any skipped or failed baseline stage is reported; degraded runs cannot pass.
+
+DATA: GNPS records in Zenodo20042904, CC-BY-4.0, Luca Cappelletti.
+Select by fixed identity hash before predictions. Exclude all official train
+metric identities, all public neural-bundle identities, and MassSpecGym identities
+in both Zenodo and the full public TSV. Supported neutral structures 150..750Da,
+8..55 heavy atoms, <=65 bonds; explicit supported adduct, >=5 clean peaks.
+No precursor-error filter using the answer, no forced answer in candidate pools.
+At most 128 calibration +384 confirmation identities. Minimum64+128 after further
+exclusions. Calibration/confirmation scaffold-disjoint, fixed by scaffold hash.
+R8 training scaffold/formula novelty is reported, not used to select outcomes.
+True identities and structures are kept in a separate labels file; inference never
+reads it. Exclusion from undocumented public pretraining cannot be guaranteed.
+This is external GNPS confirmation, not an estimate of hidden timsTOF performance.
+Final input audit:512 identities(128calibration/384confirmation),875spectra;
+185 multi-view molecules. No retained spectrum has an explicitly usable eV
+value in this release. This tests physical/cross-view transfer with unknown CE,
+not a confirmation of collision-energy-direction hypotheses. No values invented.
+
+R8: freeze original R6 late backbones and all coverage/differential/scrambled
+heads at seeds8601,8602,8603. No retraining or early stopping on new queries.
+Preserve R8 spectrum preprocessing, physical features, model scales and adducts.
+Construct physical differential evidence over the label-free union of the
+community candidates (final25 first; at most500 unique SMILES/query).
+Pool distribution differs from R8's original official-train mass catalogue;
+this is an explicit deployment transfer, not an identical-pool replication.
+Use the original same-formula shuffle as the scrambled control. Unsupported
+candidates retain the baseline behavior; unsupported queries are unchanged.
+
+ARMS: public base alone; base+R6; base+R8 coverage; base+R8 differential;
+base+R8 scrambled. Mean logits across the three fixed seeds, preserving the
+original R6 cosine/.07 + bounded R8 residual. Rerank only baseline final25:
+the same candidates and existing metric duplicates are retained in every arm.
+Queries with library_max>=0.90 are frozen exactly. No new-tail candidate injection.
+Combine ranks by (1-w)/(3+baseline_rank)+w/(3+research_rank).
+Calibration grid w={0,.05,.10,.20,.35,.50}; select separately per arm by MRR@25,
+ties choose smaller weight. Freeze all selected weights before opening test labels.
+Report the fixed w=.20 sensitivity; do not promote it after observing test results.
+
+PRIMARY: paired test MRR@25 delta base+R8 differential minus public base.
+SECONDARY: differential minus coverage, scrambled and R6 controls; top1, recall25,
+conditional rank gain when truth retrieved; damage/fixes and scaffold/formula slices.
+Report precursor error against labels only as an offline quality audit, with a
+within10ppm secondary slice; never filter the primary panel by that audit.
+Bootstrap paired differences by molecular scaffold, 5000 resamples, fixed seed10101;
+also bootstrap by formula as a sensitivity check. Empty scaffold is one cluster.
+Confirmation PASS only if >=128 test queries, baseline integrity passes, the
+primary lower95%CI>0, differential beats coverage with lower95%CI>0, and all
+three seed-specific deltas versus base at the frozen ensemble weight are >=0.
+Otherwise inconclusive/negative; no implicit adoption or leaderboard submission.
+Report power limitations, source shift and catalogue-recall ceiling explicitly.
+
+EXECUTION: private Kaggle T4 notebook, CUDA required; local preparation one CPU
+thread, no local GPU. First bounded GPU preflight, then full paired run in same
+notebook (no duplicate full baseline). Hard wall budget10h; stop before any new
+stage when insufficient time and preserve checkpoints/partial diagnostics.
+No recurring coordinator or scheduled automation.

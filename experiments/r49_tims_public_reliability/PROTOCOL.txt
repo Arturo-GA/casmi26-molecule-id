@@ -1,0 +1,72 @@
+R49 — Transferencia de fiabilidad a un scorer publico retenido, dominio timsTOF
+Preinscripcion 2026-11-04, despues del resultado negativo/inconcluso R48.
+
+PREGUNTA
+R46 aprende cuales mediciones convienen al modelo propio. R48 no demostro que
+esos pesos mejoren los scorers publicos en Orbitrap sin CE. Antes de otra corrida
+completa de la base, comprobar transferencia en timsTOF/CE conocida con un scorer
+publico que no entreno en las identidades evaluadas. No ajustar pesos en R10.
+
+PANEL Y EXPOSICION
+Interseccion del outer4096 YA OBSERVADO R47 con validacion de Sanpier, fuera de
+las primeras1000identidades de validacion usadas por su checkpoint selection;
+solo queries timsTOF con2-6vistas R47. Requerir CE conocida y ninguna identidad
+equivalente en train de Sanpier segun identity_group publico. Excluir aliases
+que se crucen tambien con sus1000identidades de seleccion. No elegir por error,
+confianza, formula verdadera, numero de aciertos ni inclusion de la respuesta.
+Factibilidad preliminar312, antes de comprobaciones de aliases/CE.
+Usar TODO el conjunto elegible; parar preparacion si quedan menos de200.
+El modelo R34 y selector R46 no entrenaron supervisadamente en outer4096.
+R33 habia seleccionado pretraining con ese development; R47 ya observo resultados.
+Por ello NO es confirmacion independiente. Sanpier holdout no es scaffold-disjoint.
+Sanpier final refit y el modelo largo SI vieron esas identidades: brazos expuestos
+solo para comparar transferencia, nunca como prueba de generalizacion.
+No leer R32sealed, R27fold0 ni R21/R22. Las estructuras publicas usadas para
+auditar aliases no son las listas de reservas ni se abren sus resultados.
+
+ENTRADAS Y CANDIDATOS
+Reutilizar exactamente vistas/pesos de R47 y los9modelos A-locked R46.
+Registros originales de train por row_id, solamente columnas de consulta.
+No crear espectros, condiciones ni estructuras nuevas. Featurizacion original
+Sanpier/RDKit2026.03.3; sus descartes de <3picos renormalizan todos los brazos por
+igual. Si queda menos de2vistas utiles, excluir antes de prediccion y registrarlo.
+Pool abierto R36/development ya congelado (train+COCONUT, masa observada), TODO
+el pool de cada query. No inyectar respuesta ni filtrar por su formula. Mantener
+aliases agrupados por clave metrica, maxscore entre representaciones como R36.
+El pool no incluye todo PubChem: esto es un ensayo de componente, NO full0.480.
+El filtro de calidad de precursor de R32 usaba masa verdadera; sesgo heredado
+documentado, no presentarlo como seleccion posible en test sin etiquetas.
+
+BRAZOS FIJOS
+Scorers: Sanpier best_validation_model.pt SHA969d1344... como primario;
+Sanpier final SHA44436b2d... y largo SHAc08d2101... como diagnosticos expuestos.
+Media uniforme, selector contexto (3semillas promediadas), per_view, metadata,
+cada una de9semillas y5barajados de pesos contexto dentro de la misma consulta
+(conservar los barajados R47 ya congelados). Ninguna nueva seleccion.
+Score por espectro: coseno/0.1 +2*predFP@candidateFP/2048, sin modificarlo.
+Agregacion ponderada es el unico cambio primario. No prior de masa adicional
+ni busqueda de alpha. Comparacion final refit+largo .5z+.5z secundaria.
+No biblioteca de referencias ni FPNet en este ensayo, por tanto no masking
+de biblioteca ni afirmacion sobre la base completa o el leaderboard.
+
+METRICAS Y GATE
+MRR@25,Top1,Top3,Recall25, empates esperados tolerancia1e-6 como R46/R47.
+IC95 bootstrap5000 por scaffold_group, semilla46046. Congelar predicciones antes
+de unir claves verdaderas. Reportar todos los brazos sin elegir ganador.
+Gate primario: contexto-uniforme en checkpoint retenido deltaMRR>=.005,
+limite inferiorIC95>0; Top1 delta>=-.01;Recall25 delta>=-.005;
+las3semillas contexto deltaMRR>=0; contexto supera media de5barajados con IC95>0.
+Requisito adicional de identificabilidad: uniforme no saturado (MRR<.95) y
+recall posible del pool>=.6. Reportar brazo expuesto como secundario, no sustituir
+el primario si este falla. Oracle de ranking/pool solo diagnostico posterior.
+
+AUDITORIA Y DECISION
+Hashes de datos/modelos/codigo, ausencia de fit/aliases, alineacion de espectros
+y pesos, fuente original de CE, reconstruccion independiente de scores agregados
+y rankings. Smoke GPU local verifica entorno sin pyarrow, finitud y contrato;
+comparar inferencia CPU/GPU en12consultas antes de interpretar.
+Positivo -> disenar evaluacion de integracion completa con exposicion explicita.
+Negativo -> descartar transferencia universal de pesos R46 a scorers publicos;
+considerar selector entrenado para el scorer destino o fusion condicionada, solo
+con entrenamiento fuera del panel y rival uniforme. No repetir ni reajustar aqui.
+No submission por R49 solo. CPU1, Torch<=6GiB, disco>=20GiB; ETA30-60min.

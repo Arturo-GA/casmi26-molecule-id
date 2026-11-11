@@ -1,0 +1,54 @@
+{
+  "seed": 65065,
+  "width": 128,
+  "microbatch": 4,
+  "arms": [
+    "query_65065",
+    "prior_65065",
+    "query_65066",
+    "prior_65066",
+    "query_65067",
+    "prior_65067"
+  ],
+  "steps": 2400,
+  "ranking_weight": 0.1,
+  "temperature": 10,
+  "residual_bound": 2,
+  "optimizer": {
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "foreach": false
+  },
+  "dtype": "float32",
+  "tf32": false,
+  "encoder": "R63/mass_step2400",
+  "encoder_sha256": "819be4da19b01203f7a39b24743c32f636b7c406877dc96820d3186a528fa0e9",
+  "encoder_frozen": true,
+  "all_peaks": true,
+  "max_gpu_gib": 6,
+  "min_free_disk_gib": 20,
+  "max_runtime_seconds": 5400,
+  "preflight_batches": [
+    0,
+    2126
+  ],
+  "endpoint": "step2400_fixed_no_selection",
+  "new_confirmation": false,
+  "seeds": [
+    65065,
+    65066,
+    65067
+  ],
+  "new_arms": [
+    "prior_65065",
+    "query_65066",
+    "prior_65066",
+    "query_65067",
+    "prior_65067"
+  ],
+  "reused_arm": "query_65065",
+  "capture_local_tokens": false,
+  "primary": "outer4096/mean_query_minus_mean_prior",
+  "seed_scope": "head initialization only; fixed batches and candidates",
+  "preflight_replay_steps": 3
+}

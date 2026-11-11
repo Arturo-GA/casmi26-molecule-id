@@ -1,0 +1,101 @@
+R19 — Recuperación y señales automáticas en mezcla ciega — 2026-11-01
+Prerregistro antes de seleccionar casos, predecir o consultar respuestas R19.
+
+Objetivo autorizado: corregir recuperación, automatizar señales motivadas por
+R16/R17/R18 y confirmar en 200 consultas nuevas, mezclando comunes y raras.
+100 consultas adicionales se usarán exclusivamente para desarrollo/calibración.
+Esto no garantiza un modelo robusto ni medalla; no compara el baseline MIDX
+completo. Comparadores: cobertura física y R13 congelado de este repositorio.
+No nuevos pesos neuronales, Kaggle, submissions, NIST ni publicación.
+CPU1núcleo/hilo; GPUlocal autorizada, límite asignador6GiB.
+ETA anunciada60–120min, inferencia concreta se anunciará antes de comenzar.
+
+Inventario agregado: 2.539.608 filas, catálogo263.971 estructuras,137.109 consultas
+elegibles de identidad nueva. Fuentes GNPS/RIKEN/MassBank/Enveda-180 existentes.
+Exclusiones: todos los paneles registrados, consultas R6/R13, R10 solo exclusión,
+reservorios completos R16=125,R17=127,R18=30. Sin consultar resultados R10.
+El código inicial del inventario calculó componentes transitivos de fórmula y
+esqueleto sobre TODO el reservorio; uno conecta127.573 consultas y produce
+una partición desequilibrada. Esa partición NO se usará para muestrear.
+Se reemplaza antes de selección/predicción por exclusión directa entre muestras:
+ninguna identidad/fórmula/esqueleto seleccionado de desarrollo aparece en
+confirmación. Los compuestos no seleccionados no crean puentes artificiales.
+Se conserva survey.json como evidencia del inventario inicial.
+
+Muestreo reproducible: orden por SHA256(R19_large_shuffle_20261101_v1 + clave).
+Una fuente por identidad elegida por hash. Metadatos elegibles: aductos
+[M+H]+/[M-H]-/[M+Na]+/[M+NH4]+, masa neutra OBSERVADA150–750Da,>=5picos útiles,
+hasta4vistas. No filtro por masa verdadera, acierto de recuperación, número de
+candidatos ni predicciones. Verificar arrays reales antes de fijar selección.
+Selección de confirmación primero para preservar diversidad escasa; desarrollo
+excluye sus fórmulas y esqueletos. Dentro de cada muestra preferir estructuras
+de fórmula/esqueleto no repetidos, y desempatar por hash.
+Confirmación200: objetivo60raras/140comunes; raras P25/I25/B5/Si4/Se1, sin duplicar
+identidades con varios elementos. Si un estrato no tiene suficientes tras validar,
+redistribuir por rondas P/I/B/Si/Se y registrar el resultado al abrir respuestas.
+Desarrollo100: objetivo20raras/80comunes; rondas P/I/B/Si y redistribución si falta.
+Los grupos solo se usan por el custodio de selección y evaluación.
+El motor de recuperación/ranking no recibe grupo verdadero, fórmula verdadera,
+SMILES verdadero, fuente de biblioteca, identidad original ni porcentaje raro.
+Orden final de las300consultas y candidatos barajado con semillas fijas19101/19102.
+Esta muestra está enriquecida en elementos raros, no replica prevalencia Kaggle.
+Novedad histórica reportada en estratos: identidad/fórmula/esqueleto nuevos,
+solo fórmula nueva, solo identidad nueva. No ocultar posibles negativos R6.
+
+Recuperación, sin insertar respuestas: catálogo fijo263.971; política original
+R0=masa neutra mediana de vistas,±10ppm. Políticas candidatas:
+R1=unión masas neutras de vistas,±10ppm;
+R2=igual±25ppm;R3=igual±50ppm;
+R4=R2 más hipótesis de pérdida H2O en el ion, masa neutral+18.010564684;
+R5=R3 más esa hipótesis. No otras búsquedas de identidad ni fórmula oracle.
+Máximo256candidatos/política: preservar primero originales R0, luego candidatos
+sin pérdida ordenados por menor error normalizado, después hipótesisH2O.
+Empates por hash del SMILES. Documentar truncamiento y fallos de recuperación.
+Política elegida SOLO en100desarrollo: mayor recall de recuperación, desempate
+menor número medio de candidatos, coste limitado a media<=max(80,4*mediaR0).
+No cambiar esta elección al conocer confirmación.
+
+Señales nuevas automáticas: compatibilidad exacta de fórmulas de fragmentos
+acotadas por composición de cada candidato y su aducto, errores de masa
+continuos, coincidencias comparadas con masas desplazadas como control nulo,
+evidencia conjunta de varios picos. No seleccionar por mera presencia de elemento
+raro en candidato. Reglas aplicadas igual a comunes/raras, sin adaptación porcaso.
+Las fórmulas no prueban mecanismo, conectividad ni estereoquímica.
+Se permiten límites explícitos de enumeración/tiempo con indicador de no-cálculo,
+nunca descartar silenciosamente la consulta. Parámetros físicos y costes se
+fijan en config técnica antes de consultar respuestas de desarrollo.
+
+Ranking físico base: media porvista(cobertura1corte+0.6*extra2cortes), comoR18.
+Control masa: ordenar error de precursor bajo hipótesis elegida.
+Feature exacta de composición independiente de conectividad: medir su aportación
+sobre la misma lista de candidatos; distinguir recuperación frente a reordenado.
+Calibrar un único peso alpha entre[0,.1,.25,.5,1] para mezcla convexa de evidencia
+física y exacta, en desarrollo por MRR@25; empate menor alpha.
+Comparar componente neural R13 congelado: tres semillas, principal8601;
+RRF familias0.05 ya congelada. Si se combina señal con R13, usar RRF de ranking
+con peso en[0,.05,.1,.2] elegido solo en desarrollo, empate menor peso.
+No entrenar redes. Los rankings baseline se calculan con sus propios pools,
+incluida evidencia diferencial R8 dependiente del pool.
+Control preregistrado de sesgo: filtrar candidatos a cualquiera P/B/Si/Se/I y
+ordenar cobertura; aplicar a TODAS las consultas, sin conocer el grupo verdadero.
+Control adicional: evidencia exacta barajada entre candidatos de cada consulta
+con RNG19177, manteniendo lista y tamaños; no optimizar ese control con etiquetas.
+
+Cegamiento: algoritmos leen solo entradas permitidas; respuestas de confirmación
+se guardan separadas. El calibrador puede abrir desarrollo y emitir solo resúmenes.
+Fijar configuración elegida, predicciones de TODOS los brazos y hashes antes de
+abrir confirmación. El revisor no inspecciona respuestas/IDs originales/casos
+individuales de confirmación hasta ese momento. Sin cambios posteriores de peso,
+pool ni exclusión. Los fallos y respuestas ausentes cuentan en denominadores.
+Pruebas: invariancia a orden de consulta/candidatos, correspondencia de vistas,
+composición/aducto/mecanismo de recuperación, tolerancias y métricas recalculadas.
+
+Evaluación: recall del catálogo recuperado, candidatos añadidos/truncados,
+Top1/Top3/MRR25, errores corregidos/introducidos, por elemento/fuente/novedad,
+subgrupo comunes, subgrupo raras y candidatos de igual fórmula. Intervalos
+pareados bootstrap por molécula y agrupación por esqueleto cuando haya soporte.
+No elegir semilla ganadora tras ver test; reportar las tres.
+Criterio exploratorio de adopción: MRR global mayor con intervalo95%pareado
+positivo y sin pérdida Top1 global; informar daños por subgrupo aunque pase.
+Si no pasa, conservarbaseline y entregar los resultados negativos sin seguir
+buscando pesos en los200casos. No combinar estos porcentajes conR16/R17/R18.

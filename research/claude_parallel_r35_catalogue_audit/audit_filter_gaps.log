@@ -1,0 +1,109 @@
+C:\Kaggle\CASMI 2026\research\claude_parallel_r35_catalogue_audit\audit_filter_gaps.py:132: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  iso = coco.canonical_smiles.fillna('').str.contains(r'\[(\d+)[A-Za-z]', regex=True).to_numpy()
+{
+ "utc": "2026-11-03T20:22:00Z",
+ "rows": 2539608,
+ "1_precursor_error_ppm_null_rows": 4286,
+ "1_null_share": 0.0016876620328806651,
+ "1_null_rows_own_error": {
+  "n": 3856,
+  "p50": 551.2924402067367,
+  "p90": 6266.251258119079,
+  "p99": 991178.9126772833,
+  "p100": 5043513.9978397675,
+  "over_20ppm": 2576,
+  "over_1000ppm": 560
+ },
+ "1_null_rows_by_library": {
+  "massbank": 3170,
+  "mona": 746,
+  "pluskal_ms2": 215,
+  "gnps": 91,
+  "riken": 64
+ },
+ "1_null_rows_timsTOF": 0,
+ "1_declared_rows_own_error_over_20ppm": 63276,
+ "1_declared_rows_with_declared_over_20ppm": 117525,
+ "1_note": "R32 census rejected 50130 rows for precursor_error_over20ppm using the declared column; rows whose column is null were not checked against any mass",
+ "1_panel_views": {
+  "development": {
+   "views": 8192,
+   "views_with_null_declared_error": 3,
+   "declared_abs_ppm": {
+    "p50": 1.0596442061712725,
+    "p95": 3.2476839290938257,
+    "p100": 18.184341908407575
+   },
+   "own_abs_ppm_vs_annotated_formula": {
+    "p50": 1.755805772951419,
+    "p95": 3.578077869510315,
+    "p100": 118156.01181709414
+   },
+   "views_over_20ppm_own": 3,
+   "views_over_20ppm_own_and_null_declared": 3,
+   "libraries_of_views_over_20ppm": {
+    "massbank": 3
+   },
+   "instruments_of_views_over_20ppm": {
+    "LC-ESI-ITFT": 2,
+    "LC-ESI-QIT": 1
+   },
+   "adducts_of_views_over_20ppm": {
+    "[M-H]-": 2,
+    "[M+H]+": 1
+   },
+   "note": "own_abs_ppm here uses the formula annotated in train for that row; the window audit used the identity mass of the R32 roster, so the two agree except where the row and the identity disagree"
+  },
+  "internal": {
+   "views": 8192,
+   "views_with_null_declared_error": 5,
+   "declared_abs_ppm": {
+    "p50": 1.2150882679799195,
+    "p95": 3.4395856185758866,
+    "p100": 18.867396404121603
+   },
+   "own_abs_ppm_vs_annotated_formula": {
+    "p50": 1.5222037935431976,
+    "p95": 3.5672013780361542,
+    "p100": 20.554727665872083
+   },
+   "views_over_20ppm_own": 1,
+   "views_over_20ppm_own_and_null_declared": 0,
+   "libraries_of_views_over_20ppm": {
+    "mona": 1
+   },
+   "instruments_of_views_over_20ppm": {
+    "LC-ESI-QTOF": 1
+   },
+   "adducts_of_views_over_20ppm": {
+    "[M+H]+": 1
+   },
+   "note": "own_abs_ppm here uses the formula annotated in train for that row; the window audit used the identity mass of the R32 roster, so the two agree except where the row and the identity disagree"
+  }
+ },
+ "2_polarity_mismatch_rows": 6087,
+ "2_polarity_mismatch_by_adduct": {
+  "[M-H]-": 5258,
+  "[M+H]+": 675,
+  "[M-H2O+H]+": 70,
+  "[M]+": 26,
+  "[M+Cl]-": 18,
+  "[M+Na]+": 18,
+  "[M+NH4]+": 10,
+  "[M-H2O-H]-": 5,
+  "[M+H3O]+": 3,
+  "[M+Na-H2]-": 3,
+  "[M-H2]2-": 1
+ },
+ "2_polarity_mismatch_in_r35_adducts": 6054,
+ "2_polarity_mismatch_by_library": {
+  "riken": 4951,
+  "gnps": 555,
+  "mona": 370,
+  "massbank": 211
+ },
+ "3_coconut_rows_with_isotope_label": 217,
+ "3_coconut_isotope_rows_accepted": 189,
+ "3_note": "an accepted isotopologue keeps the connectivity block of its unlabelled twin but its RDKit exact mass is shifted by the label, so it can only be admitted into a window that is not its own; R35 groups candidates by metric key, so such a row can lend its key a wrong-mass representation",
+ "seconds": 4.9
+}

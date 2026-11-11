@@ -1,0 +1,29 @@
+import os, sys, glob, html, json, re, itertools, subprocess, time
+from pathlib import Path
+import numpy as np, pandas as pd, pyarrow.parquet as pq
+import matplotlib.pyplot as plt
+from IPython.display import HTML, display
+
+try:
+    from rdkit import Chem
+except ImportError:                                   # RDKit is normally preinstalled; install it if it is not
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "rdkit"])
+    from rdkit import Chem
+import rdkit
+from rdkit import RDLogger
+from rdkit.Chem import AllChem, rdMolDescriptors
+from rdkit.Chem.Draw import rdMolDraw2D
+RDLogger.DisableLog("rdApp.*")
+print("RDKit", rdkit.__version__)
+
+# Locate the TRAINING file only. (test.parquet is a dummy and is never opened.)
+TRAIN = os.environ.get("TRAIN_PATH") or next(iter(sorted(glob.glob("/kaggle/input/**/train.parquet", recursive=True))), None)
+assert TRAIN, "train.parquet not found: add the competition data to this notebook"
+OUT_DIR = Path("/kaggle/working") if Path("/kaggle/working").exists() else Path(os.environ.get("OUT_DIR", "out"))
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+print("train:", TRAIN, "| output dir:", OUT_DIR)
+
+LIGHT = ["ingest_lib", "inchikey14", "normalized_smiles", "molecular_formula", "adduct", "instrument_type", "ionization_mode"]
+tr = pq.read_table(TRAIN, columns=LIGHT).to_pandas()
+print(f"{len(tr):,} spectra | {tr.inchikey14.nunique():,} structures (inchikey14) | "
+      f"{tr.molecular_formula.nunique():,} molecular formulas | {tr.ingest_lib.nunique()} libraries")

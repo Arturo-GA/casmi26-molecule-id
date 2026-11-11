@@ -1,0 +1,74 @@
+R68 explicit Engine2 reuse helper; no root runner/audit changes included.
+
+API
+  make_resume_cell32(original_cell_source) -> loader source string
+  validate_cache(payload) -> verified provenance and exact parsed ENG
+  resume_engine2(scope, *, payload, root) -> explicit reuse receipt, sets scope['ENG']
+
+PACKAGING
+Add engine2_resume.py, ENGINE2_CACHE_FREEZE.json renamed engine2_cache_freeze.json,
+and the eight flat filenames from engine2_resume.CACHE_FILES. Sources are fixed
+to output_v2/baseline_observer. The second arm was independently computed and its
+ENG bytes, ordered identities and four sources match exactly; origin is fixed
+before replay, never selected by outcome. Both new arms must use the same cache.
+Include every file in the new payload manifest. Existing v2 remains unchanged.
+
+INTEGRATION REQUIRED FROM ROOT
+In runner, for cell32 call make_resume_cell32(original) instead of the computation
+patch. Keep the existing source ledger append before exec: its original SHA is
+90af83... and its executed SHA must be the NEW loader SHA, NOT c23c5d... .
+The loader requires this ledger entry and checks its exact bytes. Keep all other
+cell adaptations/ranking/prediction branches unchanged.
+
+Source preflight must validate both contracts: original cell32 + unchanged
+computation patch still matches c23c5db7871786d6d4adca03ee2209f34ad8c22f2e2791f13c6a1e745ae17651;
+actual execution for cell32 is the distinct cache loader. validate_cache checks
+the freeze, each archived artifact, source/query/sample/mask/lookup hashes and
+original runtime/preflight receipts before any original model inference.
+
+RUNTIME OUTPUTS
+eng_lists.json and r68_engine2_mask.json are byte-for-byte copies of the sealed
+original outputs. r68_engine2_reuse.json states computation_executed_this_run=false,
+loader_executed_this_run=true, cache and freeze hashes, origin notebook/version,
+old computation source hash, actual loader source hash and current payload hash.
+The original mask receipt is inherited evidence, not a claimed fresh computation.
+No existing ENG/output may be overwritten. Scope COMP must point to exactly the
+sealed query/sample bytes. Query IDs (20), spectrum rows (75), all candidate rows
+and the live global retrieval mask are checked before ENG is set.
+
+FULL_AUDIT / CURATOR CONTRACT
+Require PASS_EXPLICIT_ENGINE2_REUSE, fixed freeze SHA
+22c04c3a2ef82a5f38f7ecfa91e0a0e21f3a5598b20af1668e432361504d83cf,
+cache SHA 0d38ac95cd94473e6c8d61575164bba35d19fa0174484e947bf3ffb3d0d5f191,
+the actual loader hash and pinned original computation hash. Compare source
+preflight to the actual loader ledger, not to an asserted new Engine2 run.
+Add reuse receipt and eng_lists.json to completion hashes. Preserve copied mask
+receipt hash and origin. Require both arms share cache SHA, query/sample/mask and
+lookup hashes. All other existing channel/runtime checks remain mandatory.
+Report a complete paired pipeline with an explicitly reused shared component;
+do not claim Engine2 was reexecuted. Scientific comparison remains development
+on the same 20 queries, not independent confirmation or a measured LB improvement.
+
+DOWNSTREAM DEPENDENCY AUDIT
+Exact source0480 frozen cells33+ parsed by AST (embedded code strings not executed):
+- No subsequent Name load of ENG_DIR, ENG_FILES, _n or _src.
+- rr in cell34 is assigned by its own subprocess call before loads at14–15.
+- _t0 in cell51 is assigned at15 before the elapsed-time read at34.
+- Actual ENG consumers: cell41 (simulator union),45(fusion),48(tail checks),
+  49(metric fusion),51(fragment gap),56(display only); scope['ENG'] consumers
+  include50(postflight),52(window overlay),53(rank2) and54(execution receipt).
+  Export_evidence/outsiders read ENG from scope or exported records as before.
+- The only predictive output required from cell32 is ENG with its exact
+  smiles/keys sequences. No later stage reads eng/ arrays or Engine2 model objects.
+- Cell32 introduces no notebook-level import dependency: its Python imports are
+  in strings materialized for a separate subprocess. The new loader is explicit.
+
+The stored Engine2 keys use its own canon_key (tautomerization before any explicit
+stereo removal). Three of 727 keys differ from the official metric normalization;
+this was already present in both runs, has no duplicate metric identities here,
+and is intentionally preserved. Rewriting keys would change the experiment.
+
+TESTS
+test_engine2_resume.py: valid source/cache, byte tampering with identical JSON,
+query fingerprint mismatch, missing source ledger and both arms loading the same
+exact artifact. Actual identities/mask are checked; no labels/reserves are read.

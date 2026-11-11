@@ -1,0 +1,52 @@
+R65-C: independently trained candidate-only prior versus query-conditioned head.
+Authorized continuation, 5 November 2026. Reminders remain PAUSED.
+
+Question: does access to the query improve ranking beyond learning preferences
+for candidate structures under an identical optimizer and training distribution?
+R65-B's constant-context intervention was post hoc, not a trained null model.
+
+Frozen encoder: R63 mass16 endpoint, unchanged. Same Compatibility architecture
+and 763265 trainable parameters in each head. Q receives actual spectrum globals.
+P receives the frozen FIT128 centroid for every query; candidate fingerprints and
+true frozen base scores stay unchanged. P residual cannot access query-dependent
+logits, globals, context, mass, identity, or metadata. P trains with real labels
+and the same query-dependent base scores; this is intentional matched residual
+learning, not removal of the spectral information from the whole pipeline.
+
+Paired initializations 65065,65066,65067; only initialization varies. Same fixed
+query sequence, candidates, 37821 training identities/75642 views and 2400 steps.
+Reuse Q65065 from R65-A/B, checking its source, initialization, first three updates
+and frozen predictions. Train only P65065, Q/P65066 and Q/P65067. No full rerun of
+Q65065. All technical preflight updates are discarded. AdamW lr0.0002 wd0.01,
+microbatch4, ranking weight0.1, temperature10, clip1, bounded residual2; FP32,
+TF32 off. Fixed endpoint; no alpha, seed or checkpoint selection.
+
+Primary: outer4096 difference of mean per-query MRR@25 across the three Q heads
+minus mean per-query MRR@25 across three P heads. Cluster bootstrap by scaffold,
+2000 draws, inherited seed63064. Report individual seed contrasts, Top1, recall25,
+Q/P versus frozen encoder. Seeds are not independent additional molecules.
+Mean metrics are not a deployable ensemble. Secondary: internal512 and R10 raw
+and fixed alpha0.10 historical0.479 fusion. Same candidate membership and exact
+tie-aware metric. This fusion cannot move Top1; do not claim otherwise.
+
+All panels are observed development, not new confirmation. R65-A/B influenced
+this design; exposure in the encoder is unchanged. A positive result isolates
+query-conditioned information, not necessarily chemical reasoning or rare-atom
+generalization. The external panel has domain and energy differences. No claim
+of increment over operational0.480, no new submission, no reserve, no NIST or
+molecule_id exploit. Mapping IDs are used only to align archived artifacts.
+
+Freeze sources, inputs, protocol, preflight, five endpoints, candidate scores,
+then join development labels. Stop on replay mismatch, nonfinite loss, mutated
+source, alias/candidate mismatch, disk<20GiB or Torch reserved>6GiB. One locked
+coordinator with STARTED receipt; no automatic retry. Runtime bound90 minutes.
+
+Interpretation: Q-P CI95 lower>0 plus positive signs in all three seeds supports
+an own-domain query-conditioning signal. Otherwise do not infer it merely from
+Q beating the encoder. External increment requires a separately positive raw
+Q-P interval and Q-base interval; local success alone does not justify an entry.
+After auditing, select a concrete domain/learning diagnostic before increasing
+capacity or partially unfreezing the encoder. No automatic escalation by score.
+
+Estimate communicated before start: preparation20-40min, training/evaluation15-30min.
+

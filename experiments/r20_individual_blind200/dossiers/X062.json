@@ -1,0 +1,664 @@
+{
+  "case_id": "X062",
+  "candidate_count": 14,
+  "original_count": 1,
+  "views": [
+    {
+      "view": "V1",
+      "adduct": "[M+H]+",
+      "precursor_mz": 410.0069999694824,
+      "energy_ev": null,
+      "peaks": [
+        {
+          "mz": 337.94701,
+          "intensity": 1.0,
+          "loss": 72.05999,
+          "one": [],
+          "two": [
+            "C003",
+            "C010"
+          ]
+        },
+        {
+          "mz": 211.042,
+          "intensity": 0.608,
+          "loss": 198.965,
+          "one": [],
+          "two": [
+            "C009"
+          ]
+        },
+        {
+          "mz": 243.03401,
+          "intensity": 0.289,
+          "loss": 166.97299,
+          "one": [],
+          "two": []
+        },
+        {
+          "mz": 210.03699,
+          "intensity": 0.076,
+          "loss": 199.97001,
+          "one": [],
+          "two": [
+            "C009"
+          ]
+        },
+        {
+          "mz": 184.03199,
+          "intensity": 0.043,
+          "loss": 225.97501,
+          "one": [
+            "C012"
+          ],
+          "two": [
+            "C010"
+          ]
+        }
+      ]
+    }
+  ],
+  "raw_views": [
+    {
+      "ms2_mzs": [
+        184.032,
+        210.037,
+        211.042,
+        243.034,
+        337.947,
+        410.005
+      ],
+      "ms2_normalized_intensities": [
+        0.043,
+        0.076,
+        0.608,
+        0.289,
+        1.0,
+        0.037
+      ],
+      "base_peak_intensity": null,
+      "adduct": "[M+H]+",
+      "ionization_mode": "positive",
+      "instrument_type": null,
+      "precursor_mz": 410.007,
+      "collision_energy_orig": null,
+      "collision_energy_ev": null,
+      "collision_energy_orig_units": "unknown"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "C001",
+      "smiles": "O=C(c1ccccn1)N1CCC(NS(=O)(=O)c2ccc(Br)cc2)C1",
+      "formula": "C16H16BrN3O3S",
+      "mass": 409.00957447200005,
+      "origin": "direct",
+      "direct_ppm": 24.0854407821301,
+      "water_ppm": 42155.22258380638,
+      "coverage": 0.0,
+      "exact": 0.7448603514996367,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        5,
+        6,
+        3
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "amide": 1,
+        "sulfone": 1
+      }
+    },
+    {
+      "candidate_id": "C002",
+      "smiles": "CN(CC(=O)Nc1ccccc1Cl)C(=O)CNc1ccc(Br)cc1F",
+      "formula": "C17H16BrClFN3O2",
+      "mass": 427.00984475200005,
+      "origin": "water",
+      "direct_ppm": 44034.55597238622,
+      "water_ppm": 1.0385355837298162,
+      "coverage": 0.0,
+      "exact": 0.5847878088013024,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        2,
+        5,
+        1
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "amide": 2,
+        "amine": 1
+      }
+    },
+    {
+      "candidate_id": "C003",
+      "smiles": "CCOc1ccc(S(=O)(=O)Nc2ccc(C(=O)OC)cc2Br)c(C)c1",
+      "formula": "C17H18BrNO5S",
+      "mass": 427.00890577599995,
+      "origin": "water",
+      "direct_ppm": 44032.260185993044,
+      "water_ppm": 3.2374896277175096,
+      "coverage": 0.29761904193891797,
+      "exact": 0.7023290985664765,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        1,
+        3,
+        2
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.49603173656486327,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "ester": 1,
+        "methoxy": 1,
+        "sulfone": 1
+      }
+    },
+    {
+      "candidate_id": "C004",
+      "smiles": "O=C(c1cc(=O)c2cc(Br)ccc2o1)N(Cc1ccco1)Cc1ccco1",
+      "formula": "C20H14BrNO5",
+      "mass": 427.005534648,
+      "origin": "water",
+      "direct_ppm": 44024.01781367346,
+      "water_ppm": 11.132212759664993,
+      "coverage": 0.0,
+      "exact": 0.339531577989994,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        3,
+        2,
+        4
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "amide": 1
+      }
+    },
+    {
+      "candidate_id": "C005",
+      "smiles": "O=C1c2ccccc2C(O)(c2ccccc2)N1c1ccc(I)cc1",
+      "formula": "C20H14INO2",
+      "mass": 427.006926688,
+      "origin": "water",
+      "direct_ppm": 44027.42133675659,
+      "water_ppm": 7.872244467442225,
+      "coverage": 0.0,
+      "exact": 0.6375868846879842,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        10,
+        11,
+        12
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "amide": 1,
+        "OH": 1
+      }
+    },
+    {
+      "candidate_id": "C006",
+      "smiles": "COC(=O)C1C(=N)Oc2c(c(=O)oc3ccccc23)C1c1ccccc1Br",
+      "formula": "C20H14BrNO5",
+      "mass": 427.00553464800004,
+      "origin": "water",
+      "direct_ppm": 44024.0178136736,
+      "water_ppm": 11.132212759531873,
+      "coverage": 0.0,
+      "exact": 0.339531577989994,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        8,
+        7,
+        9
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "ester": 1,
+        "methoxy": 1
+      }
+    },
+    {
+      "candidate_id": "C007",
+      "smiles": "CC(C)(c1noc(C2(C#N)CCC2)n1)S(=O)(=O)c1ccc(Br)cc1",
+      "formula": "C16H16BrN3O3S",
+      "mass": 409.00957447200005,
+      "origin": "direct",
+      "direct_ppm": 24.0854407821301,
+      "water_ppm": 42155.22258380638,
+      "coverage": 0.0,
+      "exact": 0.7448603514996367,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        4,
+        13,
+        7
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "nitrile": 1,
+        "sulfone": 1
+      }
+    },
+    {
+      "candidate_id": "C008",
+      "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OS(=O)(=O)O)C(O)C1O",
+      "formula": "C10H14N5O10PS",
+      "mass": 427.0198992779998,
+      "origin": "water",
+      "direct_ppm": 44059.13918215684,
+      "water_ppm": 22.507796383406298,
+      "coverage": 0.0,
+      "exact": 0.8467874530165833,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        14,
+        14,
+        13
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "OH": 2,
+        "sulfone": 1,
+        "phosphate": 1,
+        "amine": 1
+      }
+    },
+    {
+      "candidate_id": "C009",
+      "smiles": "Cc1oc(C(N)=O)cc1-c1csc(NC(=O)Cc2ccc(Cl)c(Cl)c2)n1",
+      "formula": "C17H13Cl2N3O3S",
+      "mass": 409.00546763600005,
+      "origin": "direct",
+      "direct_ppm": 14.044270180531335,
+      "water_ppm": 42164.840234980904,
+      "coverage": 0.20357142912692952,
+      "exact": 0.9538225135267392,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        11,
+        9,
+        10
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.3392857152115492,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "amide": 2
+      }
+    },
+    {
+      "candidate_id": "C010",
+      "smiles": "CC1(C)COC(c2cccc(I)c2Sc2ccccc2)=N1",
+      "formula": "C17H16INOS",
+      "mass": 408.999733132,
+      "origin": "original",
+      "direct_ppm": 0.023468526949305377,
+      "water_ppm": 42178.269663166284,
+      "coverage": 0.3104166603261672,
+      "exact": 0.6796818820261941,
+      "original_ranks": [
+        1,
+        1,
+        1
+      ],
+      "expanded_ranks": [
+        7,
+        1,
+        5
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.5173611005436121,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {}
+    },
+    {
+      "candidate_id": "C011",
+      "smiles": "Brc1cc2c(cc1C=Nc1c(-c3ccco3)nc3ccccn13)OCO2",
+      "formula": "C19H12BrN3O3",
+      "mass": 409.00620334399997,
+      "origin": "direct",
+      "direct_ppm": 15.843068462267471,
+      "water_ppm": 42163.1173069386,
+      "coverage": 0.0,
+      "exact": 0.755484588982011,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        13,
+        10,
+        11
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {}
+    },
+    {
+      "candidate_id": "C012",
+      "smiles": "CN(Cc1ccncc1)S(=O)(=O)c1cc2c(cc1Br)CCC(=O)N2",
+      "formula": "C16H16BrN3O3S",
+      "mass": 409.009574472,
+      "origin": "direct",
+      "direct_ppm": 24.085440781991117,
+      "water_ppm": 42155.22258380652,
+      "coverage": 0.021329363978748746,
+      "exact": 0.7448603514996367,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        9,
+        4,
+        8
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.021329363978748746,
+          "two": 0.0,
+          "discriminating": 0.010664681904017925
+        }
+      ],
+      "groups": {
+        "amide": 1,
+        "sulfone": 1
+      }
+    },
+    {
+      "candidate_id": "C013",
+      "smiles": "O=C1N=C(O)C(=Cc2c[nH]c3ccccc23)C(=O)N1c1ccc(Br)cc1",
+      "formula": "C19H12BrN3O3",
+      "mass": 409.006203344,
+      "origin": "direct",
+      "direct_ppm": 15.843068462406453,
+      "water_ppm": 42163.11730693847,
+      "coverage": 0.0,
+      "exact": 0.755484588982011,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        12,
+        8,
+        14
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "amide": 2,
+        "OH": 1
+      }
+    },
+    {
+      "candidate_id": "C014",
+      "smiles": "Cc1cc(NS(=O)(=O)c2ccc(Br)c(F)c2)n(-c2ccccc2)n1",
+      "formula": "C16H13BrFN3O2S",
+      "mass": 408.98958797600005,
+      "origin": "direct",
+      "direct_ppm": 24.781330636042338,
+      "water_ppm": 42202.02823826366,
+      "coverage": 0.0,
+      "exact": 0.5899020949233945,
+      "original_ranks": [
+        null,
+        null,
+        null
+      ],
+      "expanded_ranks": [
+        6,
+        12,
+        6
+      ],
+      "evidence": [
+        {
+          "view": "V1",
+          "one": 0.0,
+          "two": 0.0,
+          "discriminating": 0.0
+        }
+      ],
+      "groups": {
+        "sulfone": 1
+      }
+    }
+  ],
+  "automatic": {
+    "original_R13_8601": [
+      "C010"
+    ],
+    "original_R13_8602": [
+      "C010"
+    ],
+    "original_R13_8603": [
+      "C010"
+    ],
+    "original_consensus": [
+      "C010"
+    ],
+    "original_coverage": [
+      "C010"
+    ],
+    "original_exact_blend": [
+      "C010"
+    ],
+    "expanded_R13_8601": [
+      "C003",
+      "C002",
+      "C004",
+      "C007",
+      "C001",
+      "C014",
+      "C010",
+      "C006",
+      "C012",
+      "C005",
+      "C009",
+      "C013",
+      "C011",
+      "C008"
+    ],
+    "expanded_R13_8602": [
+      "C010",
+      "C004",
+      "C003",
+      "C012",
+      "C002",
+      "C001",
+      "C006",
+      "C013",
+      "C009",
+      "C011",
+      "C005",
+      "C014",
+      "C007",
+      "C008"
+    ],
+    "expanded_R13_8603": [
+      "C002",
+      "C003",
+      "C001",
+      "C004",
+      "C010",
+      "C014",
+      "C007",
+      "C012",
+      "C006",
+      "C009",
+      "C011",
+      "C005",
+      "C008",
+      "C013"
+    ],
+    "expanded_consensus": [
+      "C003",
+      "C002",
+      "C004",
+      "C010",
+      "C001",
+      "C012",
+      "C007",
+      "C014",
+      "C006",
+      "C009",
+      "C013",
+      "C005",
+      "C011",
+      "C008"
+    ],
+    "expanded_coverage": [
+      "C010",
+      "C003",
+      "C009",
+      "C012",
+      "C001",
+      "C002",
+      "C004",
+      "C005",
+      "C006",
+      "C007",
+      "C008",
+      "C011",
+      "C013",
+      "C014"
+    ],
+    "expanded_exact_blend": [
+      "C010",
+      "C003",
+      "C009",
+      "C012",
+      "C008",
+      "C011",
+      "C013",
+      "C001",
+      "C007",
+      "C005",
+      "C014",
+      "C002",
+      "C004",
+      "C006"
+    ]
+  },
+  "warning": "Candidate formulas, not true formula. Graph-cut coverage permissive; model ranks and formula compatibility do not prove a mechanism. True group/source/identity hidden."
+}

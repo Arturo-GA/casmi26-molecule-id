@@ -1,0 +1,51 @@
+{
+ "retrieved_utc": "2026-11-06T01:59:36.922429+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741597",
+ "topic": {
+  "id": 741597,
+  "title": "Using 250 enveda-np-examples structures as CV doesn't seem very helpful (CV-LB thread)",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741597",
+  "postDate": "2026-09-16T03:21:53.259Z",
+  "authorName": "Adarsh",
+  "authorUrl": "https://www.kaggle.com/madarshbb",
+  "votes": 7,
+  "commentCount": 4,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F14670471%2F323e9bbc726cd9ec15be348d1ff02259%2FScreenshot%202026-09-16%20085103.png?generation=1789528893788369&amp;alt=media\" alt=\"\"></p>\n<p>Using this dataset doesnt seem to have a good correlation with LB. Anyone else have any suggestions on a good candidate dataset to use as CV which correlated well with LB they would like to share?</p>"
+ },
+ "comments": [
+  {
+   "id": 3524874,
+   "authorName": "haideptry",
+   "postDate": "2026-09-16T04:35:21.897Z",
+   "content": "<p>The correlation breaks mainly because <code>enveda-np-examples</code> is leaking across other libraries, and because the actual test set is dominated by Class 2 and Class 3 rather than Class 1.</p>\n<ol>\n<li>Holding out <code>enveda-np-examples</code> by library name does not actually hold out its structures</li>\n</ol>\n<p>If the CV pipeline simply filters out rows where <code>ingest_lib == 'enveda-np-examples'</code> and uses them as validation queries, the holdout is still heavily contaminated. In fact, all 250 of those natural product structures are already present in other libraries such as <code>riken</code>, <code>gnps</code>, <code>mona</code>, <code>massbank</code>, and <code>pluskal_ms2</code>.</p>\n<p>Because of that, a direct spectral library search can immediately find the same structures from those other sources, giving an inflated CV score of around 0.33–0.37. A simple sanity check is to run the spectral library search on the holdout set. If it returns any exact matches, then the holdout is contaminated.</p>\n<ol>\n<li>The test set is mostly Class 2 and Class 3, not Class 1</li>\n</ol>\n<p>The test set is roughly composed of:</p>\n<ul>\n<li>Class 1 (~16%): Compounds that already have reference MS/MS spectra in public libraries. Spectral entropy can reach around 0.93 MRR on this group, but this class only contributes roughly 0.151 to the LB.</li>\n<li>Class 2 (~45%): Known natural products found in databases such as COCONUT or PubChem, but with no reference spectrum in the training data.</li>\n<li>Class 3 (~39%): Novel natural products.</li>\n</ul>\n<p>So when you evaluate mainly on <code>enveda-np-examples</code>, where library hits are available, you are effectively testing a Class 1 benchmark. That explains why the CV can reach 0.35+ while the Public LB stays around 0.15–0.16.</p>\n<p>It also explains why making the model more aggressive about library matching can actually hurt the leaderboard. The model gets better at Class 1, but that improvement does not help much on the much larger Class 2 portion, and can even make candidate ranking worse there. That is likely what happened when the LB dropped from 0.152 to 0.145.</p>",
+   "votes": 3,
+   "replies": [
+    {
+     "id": 3524962,
+     "authorName": "Adarsh",
+     "postDate": "2026-09-16T11:07:45.410Z",
+     "content": "<p>Thanks a lot,</p>\n<blockquote>\n  <p>The test set is roughly composed of:Class 1 (~16%): Compounds that already have reference MS/MS spectra in public libraries. Spectral entropy can reach around 0.93 MRR on this group, but this class only contributes roughly 0.151 to the LB.\n  Class 2 (~45%): Known natural products found in databases such as COCONUT or PubChem, but with no reference spectrum in the training data.\n  Class 3 (~39%): Novel natural products.</p>\n</blockquote>\n<p>How do we know this? Is this given somewhere?</p>",
+     "replies": [
+      {
+       "id": 3525011,
+       "authorName": "haideptry",
+       "postDate": "2026-09-16T15:32:02.260Z",
+       "content": "<p>The hosts (Enveda) did <strong>not</strong> explicitly give the exact percentages in the competition description. They only described the setup qualitatively in the Overview:</p>\n<ul>\n<li><p>The ~400 scored molecules are partitioned into three regimes: (1) has reference spectra in public libraries, (2) known structures in PubChem/COCONUT without reference spectra, and (3) novel natural products.</p>\n<p>The exact numbers (<strong>~16% Class 1, ~45% Class 2, ~39% Class 3</strong>) were analyzed and shared by <strong>@prvsiyan</strong> in their public notebook (<em><a href=\"https://www.kaggle.com/code/prvsiyan/analog-propagation-casmi-2026-baseline\" target=\"_blank\">Analog Propagation - CASMI 2026 baseline</a></em>):</p>\n<h3>1. Deriving Class 1 share (~16%)</h3></li>\n<li><p>If you submit a <strong>pure spectral library search</strong> (only predicting matches from <code>train.parquet</code> with zero database fallback), the public leaderboard score lands at <strong>0.151</strong>.</p></li>\n<li><p>On a rigorously held-out simulation of Class 1 (molecules that <em>are</em> in the library, tested across different instruments/libraries), modern spectral entropy similarity achieves an <strong>MRR@25 of ~0.92 – 0.93</strong>.</p></li>\n<li><p>Because Class 2 and Class 3 contribute exactly <strong>0.00</strong> to a library-only submission, the expected score is simply:\n$$\\text{Score} = f_1 \\times \\text{MRR}_1$$\n$$0.151 \\approx f_1 \\times 0.93 \\implies \\mathbf{f_1 \\approx 16.2\\%}$$</p></li>\n</ul>\n<h3>2. Deriving Class 2 share (~45%)</h3>\n<ol>\n<li><p>Adding COCONUT retrieval and mass-shifted analog propagation increases the LB from 0.151 → 0.245.</p></li>\n<li><p>On a held-out Class 2 simulation, analog propagation achieves ~0.521 MRR@25, while COCONUT 2.0 covers ~99.6% of the in-domain plant natural products in <code>enveda-np-examples</code>.</p></li>\n<li><p>Using the estimated Class 2 contribution:</p>\n<p><code>0.094 ≈ f2 × 0.996 × 0.521</code></p>\n<p>gives <code>f2 ≈ 18%</code>, so the ~45% estimate depends on the broader calibration/assumptions in <a href=\"/prvsiyan\" target=\"_blank\">@prvsiyan</a>’s analysis rather than this equation alone.</p></li>\n</ol>\n<h3>3. Class 3 (~39%)</h3>\n<p>The remaining ~39% is attributed to genuinely novel compounds that are absent from standard natural-product databases and therefore require approaches such as de novo generation or structural assembly.</p>",
+       "votes": 3
+      },
+      {
+       "id": 3525047,
+       "authorName": "Adarsh",
+       "postDate": "2026-09-16T17:24:57.090Z",
+       "content": "<p>Oh, okay, this is public LB-probed. Got it, thanks. Might be a long-shot that this would be hold in the pvt. test set but nevertheless, thanks. This helps</p>"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

@@ -1,0 +1,19 @@
+R38 — COMPLETO Y REVISADO
+
+4096 moléculas de desarrollo ya observado; mismos picos, candidatas y pesos.
+MRR@25 de la red preentrenada sobre el catálogo público de R35:
+original: MRR 0.337024; Top1 18.9414%; delta +0.000000; IC95 [0.0, 0.0]
+hide_ce: MRR 0.227392; Top1 10.6122%; delta -0.109632; IC95 [-0.1169246863408805, -0.1025794018132043]
+hide_instrument: MRR 0.091832; Top1 3.5462%; delta -0.245192; IC95 [-0.2554892599654539, -0.23550138709991145]
+hide_both: MRR 0.068031; Top1 2.6917%; delta -0.268993; IC95 [-0.2796544092471245, -0.2589403926839484]
+
+Conclusión: la red es sensible a la ausencia de energía e instrumento.
+Los casos que ya tenían esos datos ausentes conservan exactamente sus logits.
+Ocultar datos NO transforma un espectro timsTOF en Orbitrap ni aísla las causas de R37.
+No es un puntaje Kaggle ni una confirmación nueva. Sin pesos actualizados ni submission.
+Auditoría propia con recálculo separado: 48 archivos fuente, 98304 rankings, 152292 scores,
+todos los IC95 y 96 replays de consulta-condición en GPU; diferencia máxima 5.73e-6.
+Tiempo científico: 1m53s; inferencia GPU 70.7s, evaluación CPU 38.5s, VRAM máxima 0.158GiB.
+Siguiente: R39, continuación limpia vs continuación con dropout de metadatos, presupuesto igual.
+La prueba verificará también el daño en entradas completas y el traslado a R10 observado.
+Reservas R32/R27fold0/R21/R22 intactas. Ninguna adopción automática por este diagnóstico.

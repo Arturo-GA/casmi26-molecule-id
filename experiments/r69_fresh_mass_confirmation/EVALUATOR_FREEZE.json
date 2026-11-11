@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-06T18:01:43.877328+00:00",
+  "status": "FROZEN_BEFORE_R69_LABEL_JOIN",
+  "evaluator_sha256": "ebf3d1a86c71be1cb4c8bddc5e4b8eed0e76000a0968e2ba49b8e19af63b616e",
+  "protocol_sha256": "384efc7709e367d29d285cf3019cb51bf40ec45965c1d8f5ad3303c66af76e0d",
+  "panel_protocol_sha256": "68362c4bbf99b4c0af1b9a91fb648e7e3c9ecafb204b09c1f973a238fb93debd",
+  "metric_source_sha256": "1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681",
+  "dependency_pins": {
+    "panel/PANEL_FREEZE.json": "589b1f3af7c16cf6b1b2fc3de1b7ea63c70e49573c8254af3f8c3fe63418fd30",
+    "panel/safe_manifest.json": "90af75dde237d51e6efc4f8a0cfe79d13dc1a86e20e658b8de1b4aeb5d2fde08",
+    "consumers/BUILD.json": "ea3ec4090f1f684e1b2f8a33ce1b42c5f3a946bd5e7fbae43b94f7da823fff02",
+    "consumers/upload/launch_manifest.json": "71b164e1a7ba3f05b186cba3b9573e4f31e98f1c84eabffa976fbbd71f1031dc",
+    "bounded_handoff_v2.py": "43cecefd6aa228a50b1c836e8d66a8eef2ab8157b949d3be19c3a201d7f6f8e7"
+  },
+  "legacy_scientific_audit_sha256": "cf499f963abcab724cc2b3eb8cff36df73778f331ca36ef791aeef932a6a9c3c",
+  "prediction_audit_adaptation": {
+    "original_sha256": "f60b78d3ee846fa8d198c65a18b0b04b261c29ba87c9ce9e4c9e56cf2681305c",
+    "adapted_sha256": "8ecf992853ec3d927cdb4cebd936e0725b1b095e2226ee7e848e727c1c97380d",
+    "sole_change": "prediction/trace count20 -> len(qids), asserted40 by R69 panel gate"
+  },
+  "tests_sha256": "7a8987ed9147b96c862d6176abb3cc2e41911f2155829e713de9095547129160",
+  "test_source_sha256": "f6189e057948e031532650be574ca2142cc67a65a37e9f926118051e21904e2b",
+  "n_queries": 40,
+  "withdrawn": 24,
+  "controls": 16,
+  "bootstrap_repetitions": 5000,
+  "bootstrap_seed": 690611,
+  "primary_gate": "delta_MRR40>0 AND zero individual RR decreases in16controls",
+  "statistical_stability": "strictly positive95percent scaffold-bootstrap interval; otherwise no stable-positive claim",
+  "actual_predictions_read_during_preparation": false,
+  "answers_read": false,
+  "evaluation_authorized": false,
+  "evaluation_requires": "Explicit root notice after independent paired technical PASS and both complete freezes",
+  "submission": false
+}

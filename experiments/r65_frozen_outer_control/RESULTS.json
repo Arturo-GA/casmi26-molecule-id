@@ -1,0 +1,298 @@
+{
+  "status": "COMPLETE_AUDITED_FROZEN_OUTER",
+  "utc": "2026-11-05T15:32:14.503526+00:00",
+  "seconds": 8.686999999999898,
+  "decision": "GLOBAL_HEAD_QUERY_CONDITIONED_GAIN_ON_OBSERVED_OUTER",
+  "reports": {
+    "external_fused512/frozen": {
+      "n": 512,
+      "mrr25": 0.4331823148422437,
+      "top1": 0.357421875,
+      "recall25": 0.671875
+    },
+    "external_fused512/global": {
+      "n": 512,
+      "mrr25": 0.43322622996846993,
+      "top1": 0.357421875,
+      "recall25": 0.673828125
+    },
+    "external_fused512/global_centroid": {
+      "n": 512,
+      "mrr25": 0.4329381218134265,
+      "top1": 0.357421875,
+      "recall25": 0.671875
+    },
+    "external_fused512/linear": {
+      "n": 512,
+      "mrr25": 0.4331816255688812,
+      "top1": 0.357421875,
+      "recall25": 0.671875
+    },
+    "external_fused512/local": {
+      "n": 512,
+      "mrr25": 0.4332994703886023,
+      "top1": 0.357421875,
+      "recall25": 0.673828125
+    },
+    "external_fused512/public_base": {
+      "n": 512,
+      "mrr25": 0.4328146452030648,
+      "top1": 0.357421875,
+      "recall25": 0.6640625
+    },
+    "external_raw512/frozen": {
+      "n": 512,
+      "mrr25": 0.07968819085038698,
+      "top1": 0.015625,
+      "recall25": 0.46875
+    },
+    "external_raw512/global": {
+      "n": 512,
+      "mrr25": 0.08277827556508706,
+      "top1": 0.017578125,
+      "recall25": 0.484375
+    },
+    "external_raw512/global_centroid": {
+      "n": 512,
+      "mrr25": 0.08494505018932227,
+      "top1": 0.0234375,
+      "recall25": 0.48046875
+    },
+    "external_raw512/linear": {
+      "n": 512,
+      "mrr25": 0.08154797911128543,
+      "top1": 0.017578125,
+      "recall25": 0.470703125
+    },
+    "external_raw512/local": {
+      "n": 512,
+      "mrr25": 0.07976156787377159,
+      "top1": 0.017578125,
+      "recall25": 0.4765625
+    },
+    "outer4096/frozen": {
+      "n": 4096,
+      "mrr25": 0.38323092670691394,
+      "top1": 0.2308857755243956,
+      "recall25": 0.8684867054605085
+    },
+    "outer4096/global": {
+      "n": 4096,
+      "mrr25": 0.4232323272728794,
+      "top1": 0.26220901771189564,
+      "recall25": 0.8894556724743975
+    },
+    "outer4096/global_centroid": {
+      "n": 4096,
+      "mrr25": 0.41842210525670964,
+      "top1": 0.2602233406285623,
+      "recall25": 0.8838404380993975
+    },
+    "outer4096/linear": {
+      "n": 4096,
+      "mrr25": 0.3923361582140839,
+      "top1": 0.24101761146189563,
+      "recall25": 0.8723658287243975
+    },
+    "outer4096/local": {
+      "n": 4096,
+      "mrr25": 0.42340361749085564,
+      "top1": 0.26373489661814564,
+      "recall25": 0.8879908287243975
+    }
+  },
+  "comparisons": {
+    "outer4096/global-frozen": {
+      "n": 4096,
+      "delta_mrr25": 0.04000140056596545,
+      "ci95": [
+        0.034348223328959586,
+        0.04548660096346037
+      ],
+      "improved": 1523,
+      "harmed": 496,
+      "delta_top1": 0.031323242187500044,
+      "delta_recall25": 0.02096896701388895
+    },
+    "outer4096/global-global_centroid": {
+      "n": 4096,
+      "delta_mrr25": 0.004810222016169704,
+      "ci95": [
+        0.001121308467591471,
+        0.008689806205236726
+      ],
+      "improved": 818,
+      "harmed": 611,
+      "delta_top1": 0.0019856770833333592,
+      "delta_recall25": 0.005615234375
+    },
+    "outer4096/global_centroid-frozen": {
+      "n": 4096,
+      "delta_mrr25": 0.03519117854979575,
+      "ci95": [
+        0.029260520609622986,
+        0.041169986353578804
+      ],
+      "improved": 1491,
+      "harmed": 642,
+      "delta_top1": 0.029337565104166685,
+      "delta_recall25": 0.01535373263888895
+    },
+    "outer4096/local-global": {
+      "n": 4096,
+      "delta_mrr25": 0.00017129021797623835,
+      "ci95": [
+        -0.002922504844939773,
+        0.0031521427041242066
+      ],
+      "improved": 520,
+      "harmed": 589,
+      "delta_top1": 0.00152587890625,
+      "delta_recall25": -0.00146484375
+    },
+    "outer4096/linear-frozen": {
+      "n": 4096,
+      "delta_mrr25": 0.009105231507169971,
+      "ci95": [
+        0.006875598428063269,
+        0.011434519708800061
+      ],
+      "improved": 715,
+      "harmed": 269,
+      "delta_top1": 0.010131835937500028,
+      "delta_recall25": 0.0038791232638889506
+    },
+    "external_raw512/global-frozen": {
+      "n": 512,
+      "delta_mrr25": 0.0030900847147000846,
+      "ci95": [
+        -0.002981428922478744,
+        0.008098118666651681
+      ],
+      "improved": 93,
+      "harmed": 95,
+      "delta_top1": 0.001953125,
+      "delta_recall25": 0.015625
+    },
+    "external_raw512/global-global_centroid": {
+      "n": 512,
+      "delta_mrr25": -0.0021667746242352093,
+      "ci95": [
+        -0.009387733441443951,
+        0.003577056882993641
+      ],
+      "improved": 85,
+      "harmed": 94,
+      "delta_top1": -0.005859375,
+      "delta_recall25": 0.00390625
+    },
+    "external_raw512/global_centroid-frozen": {
+      "n": 512,
+      "delta_mrr25": 0.005256859338935294,
+      "ci95": [
+        -0.0023129962881142524,
+        0.013030325094801865
+      ],
+      "improved": 113,
+      "harmed": 102,
+      "delta_top1": 0.0078125,
+      "delta_recall25": 0.01171875
+    },
+    "external_raw512/local-global": {
+      "n": 512,
+      "delta_mrr25": -0.003016707691315462,
+      "ci95": [
+        -0.0063668191959370965,
+        0.0010138092038781581
+      ],
+      "improved": 53,
+      "harmed": 74,
+      "delta_top1": 0.0,
+      "delta_recall25": -0.0078125
+    },
+    "external_raw512/linear-frozen": {
+      "n": 512,
+      "delta_mrr25": 0.001859788260898459,
+      "ci95": [
+        -0.0019143517960171798,
+        0.006280835827523625
+      ],
+      "improved": 53,
+      "harmed": 28,
+      "delta_top1": 0.001953125,
+      "delta_recall25": 0.001953125
+    },
+    "external_fused512/global-frozen": {
+      "n": 512,
+      "delta_mrr25": 4.391512622623926e-05,
+      "ci95": [
+        -0.00016116646872669414,
+        0.00027128241123936095
+      ],
+      "improved": 6,
+      "harmed": 9,
+      "delta_top1": 0.0,
+      "delta_recall25": 0.001953125
+    },
+    "external_fused512/global-global_centroid": {
+      "n": 512,
+      "delta_mrr25": 0.00028810815504339265,
+      "ci95": [
+        -1.0645650991788386e-06,
+        0.0005788672082743081
+      ],
+      "improved": 11,
+      "harmed": 7,
+      "delta_top1": 0.0,
+      "delta_recall25": 0.001953125
+    },
+    "external_fused512/global_centroid-frozen": {
+      "n": 512,
+      "delta_mrr25": -0.0002441930288171534,
+      "ci95": [
+        -0.0005595210935275054,
+        6.303771400238596e-05
+      ],
+      "improved": 7,
+      "harmed": 15,
+      "delta_top1": 0.0,
+      "delta_recall25": 0.0
+    },
+    "external_fused512/local-global": {
+      "n": 512,
+      "delta_mrr25": 7.32404201324039e-05,
+      "ci95": [
+        5.850005850005952e-06,
+        0.00015993739255984755
+      ],
+      "improved": 6,
+      "harmed": 0,
+      "delta_top1": 0.0,
+      "delta_recall25": 0.0
+    },
+    "external_fused512/linear-frozen": {
+      "n": 512,
+      "delta_mrr25": -6.892733625070348e-07,
+      "ci95": [
+        -1.1743925463255937e-05,
+        1.1252137906202488e-05
+      ],
+      "improved": 1,
+      "harmed": 1,
+      "delta_top1": 0.0,
+      "delta_recall25": 0.0
+    }
+  },
+  "caveats": [
+    "Observed development, not a new confirmation",
+    "One training seed; no retraining in R65B",
+    "Centroid control is not an independently optimized candidate-only model",
+    "Query conditioning can use acquisition information as well as chemistry",
+    "External scores reused for unchanged arms; historical0.479 fusion"
+  ],
+  "per_query_sha256": "dc66be12b90115523cb316840fd8668a9304802339d15afabb870ca8109b8abe",
+  "score_freeze_sha256": "9692f4662362f15cf2ac36a6d9b987c337708a0ff08017e0a0e2914ad1aeba05",
+  "no_training": true,
+  "no_reserved_read": true,
+  "no_submission": true
+}

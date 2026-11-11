@@ -1,0 +1,56 @@
+COLS = ["ingest_lib", "inchikey14", "molecular_formula", "normalized_smiles", "adduct", "instrument_type",
+        "precursor_mz", "ms2_mzs", "ms2_normalized_intensities", "num_peaks", "collision_energy_ev"]
+BASE = [("adduct", "=", "[M+H]+"), ("num_peaks", ">=", 8), ("num_peaks", "<=", 300)]
+npx = pq.read_table(TRAIN, columns=COLS, filters=BASE + [("ingest_lib", "=", "enveda-np-examples")]).to_pandas()
+shared = sorted(set(npx.inchikey14) & set(tr[(tr.ingest_lib != "enveda-np-examples") & (tr.ingest_lib != "enveda-180")].inchikey14))
+oth = pq.read_table(TRAIN, columns=COLS, filters=BASE + [("inchikey14", "in", shared)]).to_pandas()
+oth = oth[~oth.ingest_lib.isin(["enveda-np-examples", "enveda-180"])]
+print(f"{len(npx)} np-examples spectra, {len(oth)} spectra of the same structures in other libraries")
+
+def spec(r): return np.asarray(r.ms2_mzs, float), np.asarray(r.ms2_normalized_intensities, float)
+def ce(r):
+    v = r.collision_energy_ev
+    return float(v[0]) if v is not None and len(v) else float("nan")
+
+def cosine(a, b, tol=0.01):
+    (ma, ia), (mb, ib) = a, b
+    ia, ib = np.sqrt(ia), np.sqrt(ib)
+    used, s = set(), 0.0
+    for i in np.argsort(-ia):
+        d = np.abs(mb - ma[i]); j = int(np.argmin(d))
+        if d[j] <= tol and j not in used:
+            used.add(j); s += ia[i] * ib[j]
+    return s / (np.linalg.norm(ia) * np.linalg.norm(ib) + 1e-12)
+
+# Example 1: the same structure in np-examples (timsTOF) and in another library; pick a pair with a typical cosine near 0.85
+ex1 = None
+oth_by = {k: d for k, d in oth.groupby("inchikey14")}
+for ik, d in npx.groupby("inchikey14"):
+    if ik not in oth_by: continue
+    a = d.iloc[0]
+    for _, b in oth_by[ik].head(30).iterrows():
+        c = cosine(spec(a), spec(b))
+        if 0.75 <= c <= 0.95 and (ex1 is None or abs(c - 0.85) < abs(ex1[2] - 0.85)): ex1 = (a, b, c)
+
+# Example 2: two different isomers (same formula), same collision energy, both in np-examples; pick the most alike pair below 0.97
+ex2 = None
+npx["ce1"] = [ce(r) for r in npx.itertuples()]
+one = npx.dropna(subset=["ce1"]).groupby(["inchikey14", "ce1"]).head(1)
+for (f, e), d in one.groupby(["molecular_formula", "ce1"]):
+    if d.inchikey14.nunique() < 2: continue
+    for (_, a), (_, b) in itertools.combinations(list(d.head(8).iterrows()), 2):
+        if a.inchikey14 == b.inchikey14: continue
+        c = cosine(spec(a), spec(b))
+        if c < 0.97 and (ex2 is None or c > ex2[2]): ex2 = (a, b, c)
+
+# Example 3: the same structure at two collision energies far apart; prefer pairs that look clearly different
+ex3 = None
+for ik, d in npx.groupby("inchikey14"):
+    d = d.dropna(subset=["ce1"]).query("ce1 > 0").sort_values("ce1")
+    if len(d) < 2 or d.ce1.iloc[-1] - d.ce1.iloc[0] < 20: continue
+    a, b = d.iloc[0], d.iloc[-1]
+    c = cosine(spec(a), spec(b)); gap = b.ce1 - a.ce1
+    key = (c < 0.6, gap)
+    if ex3 is None or key > ex3[3]: ex3 = (a, b, c, key)
+ex3 = ex3[:3] if ex3 else None
+print({"example 1": ex1 is not None, "example 2": ex2 is not None, "example 3": ex3 is not None})

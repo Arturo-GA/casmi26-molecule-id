@@ -1,0 +1,55 @@
+R1-CE-ISO — 2026-10-29. Protocolo fijado antes de medir resultados.
+
+Pregunta: la direccion baja->alta energia de la evidencia de fragmentacion de
+un candidato ayuda a distinguir isomeros, mas alla de la evidencia no ordenada?
+E3 predijo motivos desde bins de 1 Da; este piloto aprende a ordenar candidatos
+con evidencia de cortes y masas exactas. No es una repeticion de E3.
+
+Alcance acotado: [M+H]+, energia individual en eV (10..100), diferencia >=15 eV,
+misma identidad canonica, fuente, instrumento y aducto. Seleccionar el intervalo
+mas amplio usando solo metadatos. No interpretar las adquisiciones como una
+trayectoria temporal observada ni cortes de grafo como etiquetas reales de enlaces.
+Solo estructuras neutras, conectadas, 8..55 atomos pesados, <=65 enlaces,
+150..750 Da, precursor a <=10 ppm. Quitar precursor y conservar hasta 128 picos.
+
+Panel principal: nuevas consultas enveda-180, excluyendo identidades previamente
+usadas en E1 y b0_e01. Particion por scaffold de Murcko con hash fijo 70/15/15.
+Hasta 1200 train, 250 seleccion y 350 evaluacion. Excluir de train las formulas
+de seleccion/evaluacion/transferencia, y de seleccion las de evaluacion/transfer.
+Scaffolds de transferencia excluidos de consultas enveda. Identidades/formulas
+de evaluacion no aparecen en casos de entrenamiento. Scaffolds de candidatos
+negativos no se purgan globalmente: catalogo estructural compartido sin espectros.
+Transferencia: hasta 150 riken nuevas y todas NP elegibles (max250); NP se ha usado
+antes y es diagnostico exploratorio, no confirmacion nueva. Fuente no garantiza
+independencia de adquisicion. Reportar cobertura y filtros.
+
+Pool diagnostico: estructuras de train, claves de scorer E00, misma formula
+verdadera de consulta, minimo 8 y hasta 32 candidatos, seleccion hash estable y
+respuesta incluida. Este es un diagnostico ORACLE de isomeria: NO recuperacion
+ciega, NO MRR de sistema completo, NO estimacion del leaderboard.
+
+Evidencia: fragmentos por 0/1/2 cortes de grafo, tolerancia max(0.005 Da,5ppm),
+desplazamientos H -2..+3. Matrices de acierto por candidato y pico; intensidades
+explicadas, unicidad dentro del pool y picos compartidos entre adquisiciones.
+Sin datos/pesos NIST, sin modelos preentrenados ni pistas por ID.
+
+Brazos: heuristica fija sin orden; ranker de evidencia agregada; ranker no
+ordenado (media y diferencia absoluta); ranker ordenado (anade diferencia con
+signo alta-baja); tres controles con signo aleatorio por consulta, entrenados
+igual. Mismo pool, espectros, regularizacion candidata, particiones y presupuesto.
+Ranker lineal de comparaciones positivo-negativo; C elegida solo en seleccion
+entre 0.01,0.1,1,10. Escalado aprendido solo en train. Sin ajuste tras test.
+
+Primaria: delta MRR@25 ordenado-no ordenado en evaluacion enveda. Top1, recall25,
+empates y controles secundarios. IC95 bootstrap por scaffold (2000 replicas),
+sin inferir variacion entre entrenamientos. Comparar tambien condiciones
+permutadas en inferencia. No usar resultados del test para cambiar parametros.
+
+Senal suficiente para ampliar: delta primaria positiva con IC95 que excluya cero,
+superar controles permutados y direccion concordante en transferencia con n>=40.
+Si no pasa: describir nulo/inconcluso en esta representacion; no descartar toda la
+hipotesis de energia. Analizar techo de aciertos de fragmentacion y cobertura.
+
+Presupuesto: 45-75 min estimados incluyendo implementacion; CPU local 1 hilo,
+GPU local libre, 0 submissions. Medir coste en primer lote y detener antes de
+escalar si excede presupuesto. Sin coordinadores antiguos ni automatizaciones.

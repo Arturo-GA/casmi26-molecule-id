@@ -1,0 +1,66 @@
+R31 — Piloto de espectro completo y estructura molecular
+2026-11-02T22:23:24.422578+00:00
+
+DECISION: COMPONENT_IMPROVEMENT_NOT_ESTABLISHED
+Augmentation supera al mismo grafo sin augmentation: False
+
+DATOS Y ALCANCE
+9974 consultas fit:1782 con isomero cercano real y8192 generales de igual formula.
+141validacion interna/63esqueletos;128evaluacion/62esqueletos. Esqueletos disjuntos.
+Solo folds2–4; ningun esqueleto de evaluacion visto en fit/validacion deR27/R28.
+30971estructuras,7754421picos. Todos los picos positivos finitos, sin top-k.
+Aducto[M+H]+,timsTOF,20/40/60eV. Neutras3–60atomos; sinP/B/Si/Se/I en este dominio.
+La estructura verdadera forma parte de los candidatos por construccion.
+Esto NO mide recuperacion abierta, generacion, base0,479, leaderboard ni medalla.
+
+ENTRENAMIENTO
+12modelos desde cero:4brazosx3semillas. AdamW,CEcontrastiva+objetivo auxiliar de huella.
+Seleccion de checkpoints solo por141validacion; evaluacion abierta tras congelar predicciones.
+Augmentation calibrada en830condiciones/283identidades fit:2ppm,log-intensidad0,3,dropdebil0,05.
+Registros repetidos no prueban adquisiciones independientes; no datos sinteticos de nuevas estructuras.
+Tiempo entrenamiento:610.67s;pipeline:647.70s;GPUmax:0.893GiB.
+CPU1hilo,GPUlocal5070Ti. SinKaggle,submission,datos/pesosNIST ni cambiosRSNA.
+
+EVALUACION128 — promedios de3semillas
+Metodo | MRR esperado | Top1 esperado | Top1 con desempate fijo
+Proyeccion lineal | 0.746094 | 64.000/128 | 64/128
+Espectro + descriptores | 0.738281 | 62.000/128 | 69/128
+Espectro + grafo | 0.756510 | 67.000/128 | 67/128
+Espectro + grafo + augmentation | 0.738281 | 62.000/128 | 62/128
+R28 congelado | 0.765625 | 69.000/128 | 69/128
+Grafo + augmentation, espectro de otro isomero | 0.738281 | 62.000/128 | 62/128
+Azar dentro de cada lista:MRR=0.739149;Top1=0.486979.
+Los empates reparten el acierto y promedian posiciones; no se cuentan siempre como errores.
+
+CONTRASTES PAREADOS:grafo+augmentation frente a rival,IC95por62esqueletos
+Proyeccion lineal:deltaMRR=-0.007812,IC95=[-0.027777777777777776, 0.011450381679389313];corregidos=30,danados=32.
+Espectro + descriptores:deltaMRR=+0.000000,IC95=[-0.011718749999999995, 0.011718750000000003];corregidos=29,danados=36.
+Espectro + grafo:deltaMRR=-0.018229,IC95=[-0.03968406593406593, 0.0012725092973184546];corregidos=19,danados=24.
+R28 congelado:deltaMRR=-0.027344,IC95=[-0.05601129032258064, 0.0];corregidos=30,danados=37.
+Grafo + augmentation, espectro de otro isomero:deltaMRR=+0.000000,IC95=[-0.0234375, 0.0234375];corregidos=2,danados=2.
+
+DIAGNOSTICO DE APRENDIZAJE
+En256consultas dificiles fit,promedio3semillas:grafo127aciertos,grafo+augmentation125,33.
+El problema aparece tambien en entrenamiento;no atribuirlo solo a generalizacion.
+Precision en fit:grafo31011,BF16borra48/256margenes y cambia35argmax.
+El error mediano de precision(.002535)supera el efecto de intercambiar espectros(.001034).
+Esto identifica una limitacion numerica,no demuestra causa unica delresultado.
+ControlR31B:FP32ycurriculo de pares conambasestructuras como positivos;solo fit/val.
+No volver a usar las128respuestas para seleccionar modelos. Ver diagnosticos JSON.
+
+LIMITES
+128consultas es un piloto; evaluacion interna nueva para esta ejecucion, no una prueba universal de novedad.
+R28 tiene distinto entrenamiento:referencia comparativa, no ablation causal de la arquitectura.
+La ausencia de cinco elementos raros impide medir generalizacion a ellos.
+Atencion del modelo no identifica automaticamente un mecanismo quimico real.
+No ajustar ahora hiperparametros sobre estas128respuestas y llamarlas confirmacion nueva.
+R27fold0 y reservasR21/R22 siguen sin abrir.
+
+AUDITORIA
+41pines,4608metricas porconsulta/metodo,5contrastesbootstrap reproducidos.
+CPU independiente:456scores nuevos,maxerror1.07e-06;R28:798,maxerror1.15e-07.
+Datos:24espectros crudos/64grafosreconstruidos,particiones por esqueleto y sin consultas completas identicas entre splits.
+Preflight:orden de atomos/picos/candidatas,CPU/GPU,reload,gradientes/aprendizaje y mayor longitud.
+Intentos de smoke previos archivados:40pasos lineales insuficientes para umbral;FP16overflowdetectado.
+Corregido antes del entrenamiento principal:100pasos de smoke yBF16train/FP32validacion-inferencia.
+Ningun entrenamiento principal repetido por error; se conserva todo el historial de semillas.

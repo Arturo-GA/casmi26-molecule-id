@@ -1,0 +1,65 @@
+{
+ "retrieved_utc": "2026-11-06T01:55:44.604543+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751300",
+ "topic": {
+  "id": 751300,
+  "title": "Has anyone managed to improve their Class 3 score?",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751300",
+  "postDate": "2026-10-21T09:42:41.013Z",
+  "authorName": "Bull",
+  "authorUrl": "https://www.kaggle.com/welshonionman",
+  "votes": 8,
+  "commentCount": 6,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>I've been working on improving my Class 3 score for the past two weeks, but I still haven't managed to get any improvement on the leaderboard.</p>\n<p>My methods show improvements on local validation problems I've created from the training data, but those improvements don't translate to the LB at all.</p>\n<p>How is everyone else doing with Class 3?</p>"
+ },
+ "comments": [
+  {
+   "id": 3543348,
+   "authorName": "Tra Crew",
+   "postDate": "2026-10-23T09:04:25.583Z",
+   "content": "<p>I managed a class 3 lever with consistent tiny leaderboard gains but I am having a little trouble getting any more than +.003-.004 for weeks now..\n I think I may be close to another lever worth a +.007-.010 LB gain , but ive run out of GPU a few days ago -- just when I was really making some progress it seems…if I win, I am totally investing in a Spark or something. </p>",
+   "votes": 1,
+   "replies": [
+    {
+     "id": 3543430,
+     "authorName": "Bull",
+     "postDate": "2026-10-23T12:31:42.273Z",
+     "content": "<p>Are you doing local validation for Class 3? If so, is there a correlation between your local validation scores and the leaderboard scores?</p>"
+    }
+   ]
+  },
+  {
+   "id": 3542135,
+   "authorName": "Mansur Nurmukhambetov",
+   "postDate": "2026-10-21T12:51:56.797Z",
+   "content": "<p>Same here, I have my local / proxy class-3 metrics move, but the LB basically flat for me too. I don’t really trust validation carved from training anymore; feels optimistic vs true novelty (analogs, wrong difficulty). Still chasing recall not rerank tweaks, no clean LB win to report yet.</p>",
+   "votes": 1
+  },
+  {
+   "id": 3543467,
+   "authorName": "ZavodRobotov",
+   "postDate": "2026-10-23T13:43:07.587Z",
+   "content": "<p>Is there main problem is overfitting or underfitting? Train, validation, and LB datasets are small or big? Is the class balance shifted between CV and LB?</p>",
+   "replies": [
+    {
+     "id": 3543474,
+     "authorName": "Bull",
+     "postDate": "2026-10-23T13:56:34.297Z",
+     "content": "<p>I think my local validation problems are not accurately representative of the Class 3 problems on LB.</p>",
+     "replies": [
+      {
+       "id": 3543479,
+       "authorName": "ZavodRobotov",
+       "postDate": "2026-10-23T14:05:37.543Z",
+       "content": "<p>data balance (or class balance) shift is a very common reason of inconsistency of CV and LB</p>"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

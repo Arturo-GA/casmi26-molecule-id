@@ -1,0 +1,23 @@
+{
+  "status": "PASS_SYNTHETIC_CONTRACTS",
+  "methods": [
+    "sqrt_cosine",
+    "linear_cosine",
+    "l1_all",
+    "sqrt_l1",
+    "intensity_l1",
+    "global_noise_l1",
+    "soft_noise_l1",
+    "shuffled_weights_l1",
+    "mass_only"
+  ],
+  "noise_sha256": "42087c432752eb920a0fed91f0c5f7dbf5bdcd7d11ff642c44924f53c3fc5b8b",
+  "checks": [
+    "all methods prefer exact-like reference",
+    "candidate-swap antisymmetry",
+    "identical candidate tie",
+    "query cannot change weights or grid",
+    "positive bounded weights",
+    "shuffled control preserves weight distribution"
+  ]
+}

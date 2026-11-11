@@ -1,0 +1,33 @@
+R59B: incorporación de candidatas nuevas al bloque neural público
+Finalizado y auditado: 2026-11-04T22:24:29Z.
+
+512 consultas de desarrollo ya observadas; no confirmación nueva ni ejecución
+completa de la base0.480. Dos scorers públicos congelados, misma regla de fusión,
+identidades corregidas por R60, sin entrenamiento ni selección de pesos.
+
+                     MRR@25   Top1   Respuesta entre25
+Referencia R10       0.432815  183    340
+Misma fusión sin nuevas
+candidatas, C0       0.425517  183    340
+Nuevas candidatas B1 0.425557  183    337
+Control por masa     0.425359  183    339
+Control permutado    0.425050  183    337
+
+B1 añade2 respuestas y pierde5 frente a la referencia. Solo1 recuperación queda
+fuera del contexto previo. DeltaMRR frente a referencia:-0.007258,
+IC95[-0.012164,-0.002090]. Frente a C0:+0.000040,
+IC95[-0.002357,+0.003112]. Tampoco supera con claridad masa ni permutación.
+El daño principal ya aparece en C0: distinguir la fusión de la recuperación.
+No atribuir toda la caída al modelo de recuperación ni refutar toda arquitectura.
+
+Auditoría:2048 rankings recalculados;64 fingerprints reproducidas;12800 scores
+originales por modelo reproducidos(error máximo<2.4e-6). Líderes conservados por
+construcción. GPU1.07GiB pico;inferencias17.5s. Ninguna reserva abierta ni envío.
+
+La preparación original tuvo un NameError al imprimir DESPUÉS de guardar todos
+los datos y sus hashes. Se verificaron y reutilizaron mediante continue_run.py;
+no se repitió la preparación ni se modificó la hipótesis. Evidencia original
+conservada en FAILURE.json,phase_prepare.log y RUN_FREEZE.json.
+
+Decisión: no promover R59B, no ajustar esta regla sobre R10 para buscar éxito.
+Avanzar R61: contrato de exposición/dominio y puente de base completa temprano.

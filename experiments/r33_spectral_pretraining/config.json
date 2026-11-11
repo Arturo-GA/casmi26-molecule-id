@@ -1,0 +1,70 @@
+{
+  "stage": "R33_AUTHORIZED_PREPARATION",
+  "model": {
+    "properties": 105,
+    "width": 320,
+    "block_size": 128,
+    "local_layers": 6,
+    "global_layers": 4,
+    "dropout": 0.1,
+    "block_chunk": 16
+  },
+  "parameters": 16417911,
+  "seed": 32033,
+  "initialization": "fresh_random_not_R32_smoke",
+  "objective": "scientific_objective.r33_loss",
+  "identity_epochs": 8,
+  "spectra_per_identity_per_epoch": 2,
+  "view_rotation_stride": 2,
+  "max_identities_per_batch": 16,
+  "max_blocks_per_normal_batch": 128,
+  "oversized_pair": "keep_entire_pair_in_own_batch",
+  "drop_peaks": false,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "foreach": false
+  },
+  "scheduler": {
+    "name": "warmup_cosine",
+    "warmup_fraction": 0.05,
+    "min_lr": 2e-05
+  },
+  "gradient_clip": 1.0,
+  "gradient_accumulation": 1,
+  "contrast_temperature": 0.1,
+  "mass_mask_fraction": 0.15,
+  "intensity_mask_fraction": 0.15,
+  "mask_weights": "equal_query_mean",
+  "dtype": "float32",
+  "tf32": false,
+  "attention_backend": "math",
+  "cpu_threads": 1,
+  "local_gpu_cap_gib": 6,
+  "initial_execution_cap_hours": 10,
+  "local_execution_estimate_hours": [
+    6,
+    8
+  ],
+  "main_training_started": false,
+  "confirmation_access": false,
+  "training_data_allowlist": [
+    "data/spectra.npy",
+    "data/offsets.npy",
+    "data/conditions.npy",
+    "data/adduct.npy",
+    "data/instrument.npy",
+    "data/molecule.npy",
+    "data/role.npy",
+    "data/fingerprints_train.npy",
+    "data/properties_train.npy",
+    "data/fit_statistics.json"
+  ],
+  "authorized_utc": "2026-11-03T00:49:57+00:00",
+  "device": "local RTX5070Ti",
+  "data": "frozen R32",
+  "auxiliary_control": "acquisition-only MLP, same batches and epochs, separate optimizer",
+  "validation": "all4096development identities, fixed paired views and masks",
+  "checkpoint_every_steps": 1000
+}

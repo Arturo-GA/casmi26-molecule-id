@@ -1,0 +1,40 @@
+Ampliación posterior a R33: moléculas poco representadas
+Fuentes verificadas en solo lectura el 3-nov-2026 UTC. No se descargaron ni
+incorporaron nuevos datos de entrenamiento en esta preparación.
+
+Sí existen bibliotecas externas descargables:
+- MassBank: https://massbank.github.io/MassBank-documentation/about.html
+  Espectros y metadatos; archivos en GitHub/Zenodo y formatos de descarga.
+- GNPS: https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/
+  Bibliotecas comunitarias y colecciones importadas, con descargas MGF/MSP/JSON.
+  Su documentación distingue referencias de bibliotecas propagadas/suspect,
+  recomienda limpieza para ML y revisar licencias de colecciones de terceros.
+
+Estas fuentes ya aportan registros al train oficial: descargar de nuevo una
+biblioteca no equivale a conseguir moléculas nuevas. El primer resultado del
+estudio externo debe ser un censo de identidades/esqueletos/espectros realmente
+nuevos por B,Si,P,Se,I y por familias, tras quitar alias y duplicados.
+
+Orden propuesto, sin frenar R33:
+1. Censar metadatos externos y procedencia/licencia, con tamaño de descarga acotado.
+   Priorizar referencias con estructura verificada y MS/MS experimental adecuado.
+   Excluir datos/pesos NIST, orígenes dudosos y anotaciones propagadas como gold.
+2. Cruce por identidad canónica, alias, esqueleto y contenido espectral contra
+   R32 y reservas existentes. No abrir respuestas ni invalidar confirmaciones.
+   Comparar energía, aducto e instrumento; un espectro de otra técnica no es
+   automáticamente equivalente a los MS/MS timsTOF de la competencia.
+3. Separar estructuras sin espectro de pares estructura-espectro. Las primeras
+   pueden ampliar candidatos o apoyar un codificador molecular, pero no aportan
+   por sí solas una etiqueta experimental de fragmentación para ese compuesto.
+4. Si hay cobertura útil, partir de R33 y evaluar un ajuste/adaptador especializado
+   frente al modelo general y a una mezcla sin especialización, con particiones
+   por esqueleto y un grupo común de control para medir daños colaterales.
+5. Usar incertidumbre y probabilidades predichas para combinar especialistas;
+   no elegir el especialista con el elemento o familia verdaderos del test.
+   Publicar tamaños e incertidumbre por elemento. Con15B,15Si,2Se en fit actual,
+   no se afirma robustez sobre esos elementos a partir del promedio de raras.
+
+No se ha verificado aún cuánto B/Si/Se nuevo aportan estas fuentes, ni que todo
+registro pueda usarse bajo las reglas y licencias aplicables. Antes de entrenar
+el especialista deben cerrarse ese censo y sus exclusiones. Mantener R33 intacto
+como referencia reproducible para atribuir el efecto de la ampliación.

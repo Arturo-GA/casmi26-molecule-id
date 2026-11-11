@@ -1,0 +1,42 @@
+GPU QUOTA RECONCILIATION — read-only, 2026-11-06 UTC
+
+Conclusion: exhaustion is NOT established. The authenticated account UI, independently
+observed by root, reports GPU 13h 4m available of 30h. Use that current UI observation
+for planning; no notebook was launched as a quota test.
+
+Primary local evidence:
+1. experiments/r68_full_mass_repair/checks/QUOTA_UI_RECONCILIATION.json,
+   observed 2026-11-06T02:53:44.8385080Z, account jarturo.
+   UI https://www.kaggle.com/code, account menu, Your Kaggle Quota:
+   GPU 13h 4m / 30h; TPU 20h / 20h.
+   API: timeUsed=60932.481525s, totalTimeAllowed=21600s,
+   timeReserved=0s, refresh=2026-11-07T00:00:00Z.
+2. Installed official Kaggle CLI source:
+   .venv/Lib/site-packages/kaggle/api/kaggle_api_extended.py:6168-6210.
+   quota_view documents the user's WEEKLY GPU and TPU quota and calls
+   get_accelerator_quota_statistics without a GPU subtype argument.
+   quota_view_cli computes max(0, total_time_allowed - time_used).
+   Therefore CLI 0h is a mechanical consequence of the inconsistent API total,
+   not independent evidence that the service will reject a GPU allocation.
+3. Installed official SDK schema:
+   .venv/Lib/site-packages/kagglesdk/kernels/types/kernels_api_service.py.
+   ApiAcceleratorQuota contains time_used, time_reserved, total_time_allowed,
+   minimum_time_allowed (documented separately as the minimum guaranteed weekly
+   quota), is_pay_to_scale_enabled, and has_ever_run. The total is explicitly
+   documented as the user's allowance in the current weekly window. The response
+   has GPU/TPU quotas; no documented per-GPU
+   subtype breakdown explains this discrepancy. No causal API-bug diagnosis is
+   claimed from this schema alone.
+
+Arithmetic cross-check:
+60932.481525s = 16.92569h used.
+30h - 16.92569h = 13h 4m 27.518475s, consistent with the UI to the minute.
+6h - 16.92569h < 0, explaining the CLI display exactly.
+The used-time counter is consistent with the UI; the API total allowance is not.
+Reservations are zero, so reservation subtraction cannot explain the discrepancy.
+
+Operational consequence: do not call the GPU exhausted and do not waste a test
+launch. Planning may provisionally use ~13h 4m, with a fresh authenticated UI
+check before any later long run. Availability and admission remain separate:
+this review proves the present displayed quota, not capacity or future admission.
+No credentials, labels, model predictions, or sealed data accessed. No launches.

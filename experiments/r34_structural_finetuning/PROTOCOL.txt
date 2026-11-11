@@ -1,0 +1,81 @@
+R34 — entrenamiento estructural completo, autorizado 3-nov-2026
+Protocolo antes de la prueba tecnica y del entrenamiento cientifico.
+
+Pregunta: puede el codificador aprender subestructuras y distinguir candidatas
+con formula identica al recibir supervision directa? Comparar R33 con su
+inicializacion original: la sonda congelada no establecio beneficio de R33.
+Un solo preentrenamiento; no confundir tres brazos con tres semillas.
+
+Datos: R32 permitido, todos los picos, dos vistas reales rotatorias por
+identidad/epoca, sin datos nuevos. Entrenar en R32-fit EXCLUYENDO todos los
+esqueletos de las4096 identidades de seleccion interna ya fijadas por la sonda.
+Conservar esas4096 para escoger checkpoints y las4096 de desarrollo externo
+para una evaluacion al final. No abrir R32-confirmacion1024 ni R27/R21/R22.
+Preentrenamiento R33 vio la seleccion interna: declarar esa exposicion parcial;
+el entrenamiento supervisado no usa sus etiquetas ni estructuras como negativos.
+Desarrollo externo ya fue observado: no llamarlo confirmacion independiente.
+
+Brazos entrenados conjuntamente sobre exactamente los mismos lotes:
+A. Codificador R33 con aprendizaje de todas sus capas espectrales.
+B. Mismo codificador desde su inicializacion original anterior a R33.
+C. Control de condiciones de adquisicion, MLP22->320->320 de R33, sin picos.
+Los tres reciben las mismas cabezas estructurales, inicializadas iguales;
+se actualizan tambien sus respectivos codificadores. El control tiene menor
+capacidad, no es una ablacion de capacidad equivalente. Modulos de reconstruccion
+enmascarada y retrieval no usados permanecen congelados; no inflar parametros
+entrenables con esas cabezas. Ningun ID/fuente/formula/SMILES entra al predictor.
+
+Objetivos fijos: BCE de4096bits Morgan radio2 sin quiralidad, ponderacion positiva
+sqrt((1-f)/f) limitada[1,15]; Huber de105propiedades log1p estandarizadas; y CE
+de ranking entre la estructura verdadera y hasta8 rivales de misma formula.
+Peso1 para BCE y Huber; peso0,1 para ranking; temperatura10 para logits de
+ranking. Puntaje candidato = suma de logits de huella corregidos por log(peso)
+en sus bits presentes, equivalente al orden de verosimilitud Bernoulli.
+BCE/Huber por vista; ranking sobre media de las dos vistas. Identidades sin
+rivales aportan0 a ranking; media sobre todas las identidades del lote.
+Estadisticas de targets SOLO del fit supervisado. Bits/propiedades constantes
+no se aprenden; sus predicciones permanecen en el prior/media de fit.
+
+Negativos SOLO de fit supervisado, sin identidad verdadera ni huella identica.
+Hasta4 rivales mas similares de igual esqueleto; completar hasta8 con otros
+isomeros elegidos al azar, fijos por semilla y epoca. Sin heredar espectros de
+moleculas inventadas. Publicar soporte real de vecinos y pares indistinguibles.
+Misma formula se usa para preparar el objetivo supervisado, no como entrada.
+
+Presupuesto:8epocas completas de identidades; conservar dos vistas del plan R33
+por epoca, filtrando las identidades reservadas. Max16identidades/128bloques
+por lote normal; un par largo se procesa entero. FP32, TF32 desactivado.
+AdamW lr2e-4, weight_decay0,01, clip1; warmup5% y coseno hasta2e-5.
+Mismo orden y semillas de dropout por paso en los dos codificadores espectrales.
+Checkpoint exacto de los3 brazos/optimizers/schedulers/RNG/cursor cada1000pasos.
+Una sola corrida bloqueada; ningun reintento automatico. Cap inicial16h de
+entrenamiento total, guardar estado si se alcanza. CPU1, GPU local<=6GiB,
+>=20GiB disco libre. Los pesos de pruebas tecnicas se descartan.
+
+Seleccion interna: evaluar al inicio y despues de cada epoca. Elegir por mayor
+MRR@25 condicionado a formula, entre candidatas del fit supervisado+seleccion
+interna; solo consultas con>=2candidatas. Desempatar con BCE y epoca mas temprana.
+La formula es verdadera y la respuesta esta en el catalogo: diagnostico cerrado.
+No usar desarrollo externo para LR, peso, checkpoint, arquitectura o parada.
+
+Evaluacion final prefijada: cuatro perdidas/metricas quimicas (BCE, Brier, AP de
+huella, error/AP de motivos), ranking condicionado con el catalogo R32 de117324
+y control de intercambio de espectros ya fijado de342casos de la sonda. Misma
+regla de empates esperados/tolerancia1e-6; bootstrap5000 por scaffold_group.
+Informar cerca/raros con soporte, colisiones de huella y oraculo. Repetir nunca
+se convierte en confirmacion: etiquetas de desarrollo ya son conocidas.
+
+Criterio de progreso: evidencia estructural del brazo espectral frente a C
+(APhuella superior y limite inferior del IC95 deltaMRR>0), y deterioro al
+intercambiar evidencia especifica, sin limitarse a BCE. Beneficio de R33 solo
+si A supera a B tambien en AP y deltaMRR; no exigirlo para que B sea util.
+No adopcion en base0.479 ni promesa de plata sin recuperacion/integracion y
+confirmacion posterior. No afirmar isomeros cercanos/elementos raros por una
+ganancia global. No RL ni especialista externo en esta corrida.
+
+Antes de arrancar: comprobar alineacion/particiones/negativos y hashes;
+CPU/GPU con pesos actualizados; aprendizaje de un lote FIT con rivales reales
+en ambas inicializaciones; ranking no depende de orden de candidatas; exacto
+save/resume, peor longitud y benchmark con memoria/tiempo reales. Si falla,
+registrar fallo y reparar antes del entrenamiento principal, sin ajustar por
+desarrollo. Registrar todo cambio del protocolo antes del RUN_FREEZE.

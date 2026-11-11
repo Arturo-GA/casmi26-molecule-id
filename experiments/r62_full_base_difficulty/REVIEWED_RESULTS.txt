@@ -1,0 +1,50 @@
+R62 — diagnóstico de dificultad y atribución de etapas, 5 noviembre 2026 UTC
+
+R61-C terminó y pasó su auditoría técnica. 96 moléculas / 435 espectros:
+92 primeras posiciones, las 96 respuestas dentro de las 25 candidatas.
+Los cuatro errores son isómeros de igual fórmula. Los pesos públicos finales
+han visto estas moléculas; enmascarar referencias no elimina esa exposición.
+No hay una demostración de generalización ni de mejora de nuestro modelo.
+
+Comparación reproducible de archivos reales, sin ajustar pesos:
+  Congelado 0.465:   95/96 Top1, MRR25 0.9947916667
+  Fusión V1:        95/96 Top1, MRR25 0.9947916667
+  Fusión V2:        95/96 Top1, MRR25 0.9947916667
+  Fusión CUSTOM:    95/96 Top1, MRR25 0.9921875000
+  Base final 0.480: 92/96 Top1, MRR25 0.9765625000
+
+Tres líderes correctos fueron sustituidos por fragment_neural_top1 en la
+comprobación de fragmentos. La posterior integración conserva esos cambios.
+El cuarto error ya estaba en rango 2: CUSTOM lo pasó al 4 y la etapa final
+lo dejó allí. No atribuir los tres Top1 perdidos a la fusión neural previa.
+El canal main tenía la respuesta en rango absoluto 1 en las 96 consultas:
+otro indicio de saturación/exposición, no una medición sobre moléculas inéditas.
+
+Los rankings individuales dentro de estas 25 candidatas NO son ablaciones
+de recuperación completa. En particular, Recall25=1 es inevitable al reordenar
+esta lista ya conocida. Los cuatro rangos neurales se verificaron sin empates;
+la etiqueta antigua reciprocal-MRR del JSON inicial coincide aquí con rango real.
+El archivo mutable submission_control_V2.csv fue sobrescrito con CUSTOM.
+La atribución usa los exports variants/V2 y CUSTOM, cuyos hashes coinciden
+exactamente con los recibos del runtime. No se alteraron resultados originales.
+
+La referencia externa R10 observada tenía 132/384 Top1 y 251/384 en Top25,
+pero usa 0.479, Orbitrap y energía desconocida. No es una comparación causal
+de exposición: dominio, motores y dificultad también cambian. Se utiliza como
+evidencia histórica de que recuperar y distinguir siguen sin estar resueltos.
+
+Decisión: no ampliar este panel saturado ni entrenar sobre sus cuatro errores.
+No modificar pesos del envío por este diagnóstico. Pasar a R63: aprendizaje
+controlado del componente propio, con separación documentada de identidades,
+misma inicialización, consultas, pasos y pérdida; variar solo los rivales.
+R34/R35 ya demostraron aprendizaje espectral y caída al pasar de fórmula-oráculo
+a búsqueda por masa. R41 mostró candidatos externos estructuralmente más
+parecidos. R58/R59B no demostraron mejora integrada sobre una base completa.
+
+R63 no será un nuevo entrenamiento del pipeline público ni una confirmación
+en reserva. Su panel interno ya se utilizó en selección R34 y en preentrenamiento
+R33; su valor es desarrollo comparativo. Mantener reservas cerradas y exigir
+posteriormente incremento emparejado sobre una base pública en dominio difícil.
+
+Kaggle confirmado COMPLETE; cuota disponible 16.82 h GPU. Sin nueva submission.
+Recordatorios continúan pausados. CPU1; GPU local <=6GiB; disco >=20GiB.

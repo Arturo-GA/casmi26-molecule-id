@@ -1,0 +1,118 @@
+R32 / día 1 — Datos, arquitectura y pruebas técnicas completados
+
+Inicio: 2 de noviembre de 2026, 23:19 UTC / 18:19 Perú.
+Cierre exacto: DAY1_FREEZE.json.
+Resultado: infraestructura auditada y protocolo R33 preparado. Todavía no hay
+una mejora científica, de leaderboard o de probabilidad de medalla demostrada.
+
+DATOS FINALES
+
+                             Entrenamiento    Desarrollo    Confirmación reservada
+Moléculas                    113.228          4.096         1.024
+Espectros en el cache        631.801          22.139        No exportados al trainer
+Grupos de esqueletos         66.777           3.519         Panel congelado
+Moléculas con B/Si/P/Se/I     2.176            129           129
+Con isómero cercano          4.900            258           257
+
+Por elemento en entrenamiento: P: 1.986; I: 158; B: 15; Si: 15; Se: 2.
+En desarrollo: P: 110; I: 16; B: 0; Si: 2; Se: 1.
+Los grupos pueden solaparse. No hay soporte suficiente para concluir robustez
+en B, Si o Se. Fósforo y yodo permiten estudios más informativos, sin garantizar
+transferencia a los otros elementos.
+
+Diez fuentes del train oficial, incluidos 337.674 espectros timsTOF de Enveda y
+217.454 Orbitrap/Q Exactive. Diez aductos monoméricos. Energía conocida en
+571.576 de los 631.801 espectros de entrenamiento.
+El censo original fue de 2.539.608 registros; sus recuentos anteriores a filtros
+y límites por identidad NO son el tamaño real de entrenamiento.
+Máximo de 24 vistas por identidad y 2 por condición de adquisición.
+
+Se conservan 136.196.107 picos positivos finitos en entrenamiento y desarrollo,
+sin elegir únicamente los más intensos. Mediana: 80 picos; percentil 90: 527;
+percentil 99: aproximadamente 1.551; máximo: 56.400.
+Los 169.925 picos de masa >=1.500 Da siguen como entradas, pero quedan fuera
+de los objetivos de la cabeza de reconstrucción de masa de 1.500 bins.
+
+AUDITORÍA DE DATOS
+
+PASS_INPUT_AUDIT: 653.940 registros comprobados; 163 estructuras y 59 espectros
+reconstruidos desde las fuentes originales; 18 hashes; estadísticas de
+normalización calculadas exclusivamente con identidades de entrenamiento.
+Sin cruces de identidad/esqueleto entre entrenamiento y desarrollo, ni alias
+de np-examples o identidades de los folds 0/1 en el trainer.
+Un contenido se repetía con la partición protegida: se excluyó la identidad entera.
+
+La confirmación propia se seleccionó antes de obtener predicciones. El custodio
+procesó sus espectros únicamente para hashes, según PREPARATION_AMENDMENT.txt.
+No se abrieron las reservas R27/R21/R22. Excluir folds 0/1 por identidad no prueba
+excluir todos sus esqueletos relacionados: esas reservas no sirven para afirmar
+generalización por esqueleto del nuevo R32.
+
+IMPLEMENTACIÓN REAL
+
+Transformer jerárquico de 16.417.911 parámetros: 6 capas locales y 4 globales.
+Salidas: huella de 4.096 bits, 105 propiedades, vector de 256 dimensiones y
+cabezas para señales enmascaradas. Inicialización desde pesos nuevos.
+Las propiedades derivadas de estructuras conocidas son objetivos, nunca entradas.
+El modelo resume bloques antes de relacionarlos: conservar todos los picos no
+equivale a prestar atención directa a todas las parejas posibles de picos.
+Detalle de columnas, límites y arquitectura: MODEL_AND_DATA.txt.
+
+PRUEBAS TÉCNICAS
+
+- CPU/GPU FP32: diferencia absoluta máxima de 0,0001775, dentro de la tolerancia
+  fijada de 0,0002. No se usó precisión reducida para ocultar diferencias.
+- El orden de los picos no cambia la predicción. Los datos ajenos al contrato
+  no entran al modelo. Una masa oculta no se filtra por pérdidas de masa ni por
+  la formación de bloques.
+- Señal sintética de cuatro clases con igual precursor y adquisición: 100% de
+  memorización. Al intercambiar espectros, las predicciones siguen el cambio y
+  dan 0% contra las etiquetas originales. Es funcionamiento técnico, NO una
+  estimación de exactitud al identificar moléculas reales.
+- En 24 pasos sobre cuatro consultas reales, todas las pérdidas se reducen y
+  los gradientes permanecen finitos. Solo es ajuste de un pequeño lote.
+- Reanudación idéntica bit a bit de pesos, optimizador, scheduler, RNG y sampler.
+- El espectro más largo, de 56.400 picos, pasó forward y backward completos.
+  Memoria asignada máxima: 0,924 GiB; reservada: 1,256 GiB; límite: 6 GiB.
+- El objetivo científico promedia por consulta: un espectro largo no recibe
+  más peso por tener más picos. Cálculos manuales y gradientes GPU lo verifican.
+
+TIEMPOS Y PRÓXIMA CORRIDA
+
+Benchmark: 8.192 identidades, 16.384 vistas y 517 lotes en 149,47 segundos de
+pasos, FP32 y un hilo de CPU. En 7.694 parejas se usaron registros distintos;
+en 498 se aplicaron dos máscaras al mismo registro.
+
+Extrapolación local: 34,43 minutos por recorrido completo de identidades con dos
+vistas cada una; 4,59 horas de cálculo para ocho recorridos.
+R33: reservar 6–8 horas de ejecución, con validaciones, checkpoints y margen;
+reestimar después de los primeros 100 lotes reales.
+
+Ocho épocas de identidad son 1.811.648 presentaciones, NO ocho pasadas por todos
+los espectros. Se prevén 606.596 registros únicos mediante rotación de vistas.
+El objetivo final por consulta cambia una reducción respecto del benchmark por
+pico: se auditó por separado; su pequeño coste queda dentro del margen.
+No se midió este modelo en T4/P100: no se presenta un tiempo remoto como medido.
+
+Pruebas GPU del día 1: 202,656 segundos de sesiones registradas en total,
+aproximadamente 3 minutos y 23 segundos; límite acordado: 30 minutos.
+Archivos nuevos: aproximadamente 2,24 GiB. Espacio libre: 44,79 GiB al medir.
+Kaggle: 20,50 horas de GPU disponibles al consultar, sin consumo remoto en R32.
+R29/R23: COMPLETE. R21: ERROR histórico. Ningún notebook, submission o
+automatización nuevos. El entrenamiento principal R33 no se inició.
+
+INCIDENCIAS RESUELTAS Y CONSERVADAS
+
+1. Primer censo: separador de ruta de Windows diferente al buscar un hash.
+   Falló antes de procesar datos; se archivó y corrigió.
+2. Segundo censo: la exclusión de np-examples sobre un representante omitía
+   alias. Se corrigió la unión por identidad y se repitió el censo antes de
+   entrenar. Intento anterior conservado en checks/census_attempt2_alias/.
+3. El test del promedio por consulta exigía igualdad decimal exacta en float32.
+   Falló antes de GPU. El objetivo permaneció intacto; se corrigió el test a
+   tolerancia de 0,000001 y se verificaron también sus contribuciones de gradiente.
+
+Configuración y protocolo siguientes: config.json y R33_PROTOCOL.txt.
+No reutilizar los pesos de estas pruebas como inicialización científica.
+La preparación terminó antes de la estimación inicial de 8–16 horas gracias
+a las cachés reutilizables y a pruebas acotadas; no se alargaron artificialmente.

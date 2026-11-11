@@ -1,0 +1,29 @@
+# CASMI26 | Training Molecule Explorer: 2D, 3D & spectra
+
+This notebook is a **picture book of the training data**. It lets you browse real molecules from `train.parquet`, flip them into 3D, and look at the MS/MS spectra behind them. It does not train a model and it does not make a submission.
+
+**What you get**
+
+1. A searchable catalog of molecules (2D structure, formula, exact mass, SMILES, how many spectra, which libraries, which adducts and instruments, and a 3D viewer). The same catalog is saved as a single HTML file in `/kaggle/working`, so you can download it and use it offline.
+2. Three mirror plots of real spectra that show what the data looks like and why this task is hard.
+3. A few summary tables and charts: libraries by instrument, adducts, and how many structures share one molecular formula.
+
+Everything is configurable in the next cell. Fork the notebook, change the settings, and re-run.
+
+---
+
+## Background in five minutes
+
+**What is an MS/MS spectrum?** A mass spectrometer turns a molecule into an ion and weighs it (the *precursor*, whose mass-to-charge ratio is `precursor_mz`). The ion is then hit with gas in a collision cell, and it breaks into smaller pieces called *fragments*. The instrument weighs the fragments and records how many of each it saw. The result is a list of peaks: `m/z` (how heavy the fragment is) and `intensity` (how many were seen). Harder collisions (a higher *collision energy*, in eV) break the molecule into smaller pieces. This peak list is a fingerprint of the molecule's structure, and the competition is about **identifying the molecule behind a spectrum**.
+
+**What is in the training data?** `train.parquet` has about 2.5 million spectra of about 276,000 distinct structures, collected from 11 libraries:
+
+* `enveda-180` and `enveda-np-examples` are measured on a Bruker **timsTOF**. `enveda-180` is the large one (over a million spectra); `enveda-np-examples` is small (about 250 structures) and consists of natural products.
+* The other libraries (for example `gnps`, `massbank`, `mona`, `msdial`, `riken`, `pluskal_ms2`, `spectraverse`, `masaryk`, `drug_plus`) come from public or academic collections, measured on a mix of instruments (Orbitrap, Q-TOF, and others). Instrument names are recorded as free text, so the same instrument can appear under several spellings.
+* An **adduct** says how the molecule became an ion, for example `[M+H]+` (a proton added, positive mode), `[M-H]-` (a proton removed, negative mode), `[M+Na]+` (a sodium added), or `[2M+H]+` (two molecules stuck together). The precursor mass depends on the adduct.
+
+**Stereochemistry is ignored by the scoring.** Two molecules count as the same answer when the **first 14 characters of the InChIKey** (the `inchikey14` column) agree, after tautomer normalization. That part of the key encodes which atoms are connected to which, but not the 3D arrangement. So mirror-image molecules and other stereoisomers are one and the same answer. The 3D views below are therefore only illustrations: when a structure has no stereochemistry specified, the 3D builder simply picks one arrangement.
+
+**This notebook shows training data only.** The real test set is hidden and cannot be seen here. The `test.parquet` that is visible in the competition files is a dummy placeholder, and this notebook never opens it.
+
+**Tools used:** RDKit (structures, formulas, masses, 3D conformers) and the 3Dmol.js viewer (loaded from the web, so Internet must be switched on for the 3D buttons to work). No external data is used.

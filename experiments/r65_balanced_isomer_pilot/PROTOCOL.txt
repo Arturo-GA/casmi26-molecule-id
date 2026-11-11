@@ -1,0 +1,69 @@
+R65-E, 5 November2026. FIT balanced isomer pilot; exploratory development.
+
+Primary intervention: permit learning in the final global Transformer layer.
+All arms start from frozen R63mass16 encoder and R65-A Q65065 head (no seed
+selection). Three arms with exactly the same selected FIT spectra, order,
+number of presentations and optimizer updates:
+O ordinary: train head with archived R63 mass16 candidates for each identity.
+F pair_frozen: train head with the two isomers, both directions per pair.
+U pair_unfrozen: same pair objective/head plus train the last global layer.
+U-F isolates trainable representation access. F-O compares candidate/target
+policies on the SAME reciprocal query stream; it does NOT isolate balance alone
+or claim to reproduce the historical full ordinary-query distribution.
+
+FIT only: restrict to the37821 R63 training identities so O candidates are
+available under the original contract. R34 supervised FIT has106531 identities;
+the pilot does not claim to use them all. Censo found102439 eligible tims pairs,
+838 hard (nonempty shared scaffold or Tanimoto>=.65),346 close>=.65. No rare
+elements in these matched pairs under the existing rare definition; no claim
+of rare-atom specialization. No development scores used for FIT construction.
+Fixed selection: hash order, cap4pairs per formula within hard/other stratum;
+take up to768 hard and equal number other. Require>=256 hard across>=100 formulas
+as a feasibility gate, not statistical power. Each pair contributes both real
+spectra under matched adduct/instrument/known energy summaries,<=20ppm precursor
+difference. Keep actual per-spectrum metadata. No artificial duplicate views.
+Three complete shuffled passes (seed65069+epoch),4pairs/batch; keep short final
+batch. Fixed final endpoint only; no validation-based early stopping or LR search.
+
+Loss all arms:0.1 cross-entropy(scores/10), plus0.1 mean squared corrected FP
+logit drift from the initial encoder on active bits. Drift is zero for O/F;
+U receives the same explicit preservation objective. Head AdamW lr.0002,
+last layer lr.00002, weight_decay.01, foreachFalse, clip total norm1. FP32,
+TF32off, deterministic math attention, dropout disabled in all encoders/heads.
+Only U final global layer and its head train; final norm and FP projection stay
+frozen but permit gradient to the representation. O/F heads only.
+
+Cache the immutable input to the last global layer, frozen representations and
+corrected logits for FIT spectra. This is an exact computation reuse, not a new
+model/augmentation. Verify individual and padded replay before training. No
+peaks truncated; all lower layers frozen. Cache contains FIT spectra only.
+Technical FIT updates are discarded; verify nonzero allowed gradients, no
+gradients/changes in forbidden parameters, learning and bounded memory.
+
+Evaluate after endpoint scores freeze:
+- All existing R65-D pair contexts. Primary: shared-condition tims pairs,
+  same-scaffold stratum37 and close>=.65 stratum20 reported cautiously. Known
+  true pair given, not blind retrieval. Use formula-equal metrics and dependency
+  components as R65-D. Primary U-F strict both-correct; include individual steps
+  only for training diagnostics, never select a checkpoint.
+- Counterfactual swap ONLY the new total correction relative to original
+  Q65065 between the pair's spectra, preserving that original model's scores.
+  This includes the change to the encoder as well as head. P65065 retained as
+  frozen structure-prior reference, not retrained in this round.
+- Outer4096 full fixed mass-window catalogue rankings, same retrieval membership.
+  Primary U-F paired MRR with scaffold bootstrap; compare each to Q65065 and
+  R63mass16. Means are not directly comparable to Kaggle scores.
+- Historical R10 external512 raw component and fixed alpha.10 fusion. No alpha
+  selection or full0.480 claim; alpha.10 leader invariant checked.
+No claim of advance from tiny close strata alone. An initial signal to replicate
+requires U-F positive CI on broad own MRR and pair primary, and no established
+degradation versus Q65065 on broad own MRR. Otherwise report tradeoffs/null and
+diagnose, rather than longer training by inertia. No submission from this pilot.
+
+All panels are observed development, and R33 exposure remains; no reserve opened.
+No NIST or molecule_id exploit. No changing pools based on evaluation labels.
+One worker, CPU1, Torch<=6GiB, disk>=20GiB; bound runtime2hours. Preserve failed
+artifacts, inspect before a repair; never rerun an identical scientific job.
+Estimate communicated: preparation30-60min; execution20-40min, refine after
+technical timing. Reminders remain PAUSED.
+

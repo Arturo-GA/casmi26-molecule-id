@@ -1,0 +1,58 @@
+POOL DEPTH 0479 — ¿pierde la base candidatas recuperables al truncar a 25?
+Claude, 2026-11-03. Solo lectura sobre exportaciones existentes de R10, CPU un hilo, 491 s.
+Sin GPU, sin Kaggle, sin reservas. R35 corría en paralelo y no se tocó.
+
+PREGUNTA (registrada antes de calcular; ver run.py, docstring)
+El adaptador de R10 exportó, además de las 25 candidatas finales, el contexto de candidatas que la
+base construye internamente (BASE ∪ PREFUSION ∪ ENG ∪ PC, deduplicado, tope 500; en la práctica
+mediana 76 por molécula). De las respuestas que la base deja fuera de sus 25 finales:
+  (a) ¿cuántas siguen dentro de ese contexto?
+  (b) ¿la pérdida es de FÓRMULA (la fórmula de la respuesta no está entre las 25) o de ORDEN entre
+      isómeros (su fórmula sí está, pero ella no)?
+La respuesta decide si existe una regla de selección sobre el pool que añada valor sin modelo nuevo.
+
+DATOS
+experiments/r10_r8_confirmation_0479_gpu/output/: r10_candidate_context.json (contexto),
+r10_baseline_0479.csv (las 25 finales), r10_payload/labels.json (claves verdaderas, 512 moléculas,
+384 confirmación y 128 calibración). Son las mismas etiquetas que ya habían abierto evaluate.py y
+audit_local.py de R10; no son reserva sellada. Identidad = clave de la métrica
+(tools/metric_key.py: SMILES sin estéreo → tautómero canónico → InChIKey14), la misma del scorer.
+
+MÉTRICA Y CRITERIO
+recall@25 frente a recall@pool, y la partición de las recuperables en pérdida de fórmula o de orden.
+Criterio fijado antes: una regla de selección sobre el pool vale la pena solo si las recuperables
+son muchas Y su posición en el pool es alta (cerca de 25), porque promoverlas desplaza candidatas
+buenas. Si la mayoría son isómeros de una fórmula que ya está en las 25 y están al fondo del pool,
+la única vía es un discriminador de isómeros mejor, no una regla de selección.
+
+RESULTADO
+Confirmación 384: recall@25 251 (65,4 %), recall@pool 279 (72,7 %), recuperables 28.
+Calibración 128: 89 (69,5 %) → 100 (78,1 %), recuperables 11.
+Total 512: 340 (66,4 %) → 379 (74,0 %), recuperables 39. MRR@25 de la base 0,4328.
+De las 39 recuperables, 38 tienen la fórmula de la respuesta YA presente entre las 25 y solo 1 no.
+Su posición en el contexto: mediana 59, p90 72, máximo 86. Fórmulas distintas en las 25: mediana 2;
+en el contexto: mediana 3. De las 133 sin respuesta en el contexto, 127 tienen su fórmula en él.
+
+CONCLUSIÓN
+La idea queda refutada. No hay regla barata de selección que añada valor: las respuestas que la base
+descarta son isómeros de una fórmula que ya tiene, están rankeadas alrededor del puesto 59 por todos
+sus motores, y traerlas al top 25 desplazaría 39 candidatas sin un discriminador mejor. El techo de
+una regla perfecta que las colocara justo en el puesto 25 es 39/512 × 1/25 = 0,003 de MRR@25.
+Diversificar por fórmula tampoco sirve: solo 1 de 39 es un problema de fórmula.
+
+PARA DÓNDE APUNTA
+El hueco es exactamente ordenar isómeros dentro de un pool de unas 76 candidatas que cubre 2 o 3
+fórmulas. Eso es lo que R34 se entrenó para hacer (negativos de igual fórmula). Si R35 confirma que
+su señal sobrevive a la recuperación abierta, el lugar correcto de integración es como reordenador
+sobre ese contexto de ~76, no sobre las 25 ya truncadas; y el sustrato para desarrollarlo es el
+contexto de candidatas del test real, que produce submissions/public_base_test_context/.
+
+LÍMITES
+Panel de R10: 512 moléculas GNPS/Zenodo, Orbitrap, sin energía de colisión utilizable, ya observado.
+No es la distribución del test (timsTOF, 250-430 Da). El contexto exportado es el de esa corrida de
+la base, no el de cualquier otra configuración. Las etiquetas ya habían sido observadas, así que
+esto es diagnóstico, no confirmación.
+
+REPRODUCCIÓN
+.venv\Scripts\python.exe -I experiments\pool_depth_0479\run.py   (491 s, un hilo; escribe
+results/pool_depth.json y results/pool_depth_per_molecule.csv al lado del script)

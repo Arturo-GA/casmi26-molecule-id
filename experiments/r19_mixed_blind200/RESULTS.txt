@@ -1,0 +1,91 @@
+R19 — Mezcla ciega de 200 moléculas, recuperación y señales automáticas
+1 noviembre 2026. COMPLETO Y AUDITADO. CAMBIO COMPLETO NO ADOPTADO.
+
+Petición: ampliar el shuffle y confirmar señales antes de entrenar un modelo.
+Inventario137109 identidades elegibles; selección300 nuevas/809espectros.
+Desarrollo100 y confirmación200, disjuntos por identidad/fórmula/esqueleto.
+Confirmación:140sin P/I/B/Si/Se y60con esos elementos(P25,I25,B5,Si4,Se1).
+200esqueletos distintos. Novedad histórica:43identidad+fórmula+esqueleto,
+50fórmula nueva,107soloidentidad nueva. Muestreo enriquecido/diverso, no simple
+muestra aleatoria representativa de Kaggle. Todas las verdades existen en el
+catálogo263971; las consultas no se filtraron por recuperación ni aciertos.
+
+Prerregistro PROTOCOL.txt y technical_config.json antes de desarrollo.
+Entradas del ranker: espectros/metadatos/candidatos; nunca grupo verdadero,
+fuente, identidad o fórmula verdadera. Candidato sí tiene fórmula/estructura.
+Recuperación R4 elegida solo en100desarrollo: unión de vistas±25ppm más
+hipótesis H2O, preservar R0±10ppm, máximo256. Recuperación98->100 en desarrollo;
+coste medio81.72->164.29. Alpha composición.1 y fusión RRF.2 elegidos en desarrollo.
+Todas las predicciones congeladas2026-11-01T22:37:09.327005Z antes de apertura.
+
+CONFIRMACIÓN200 (fallos y pools vacíos incluidos):
+                         Top1  Top3  MRR25
+R0 cobertura               129  161  .7392873282
+R4 cobertura               121  156  .7080107436
+R4 cobertura+composición   121  156  .7087944020
+R0 R13 principal8601       137  163  .7661667496
+R4 R13 principal8601       116  150  .6849302548
+R4 R13+evidencia química   116  156  .6957918470
+
+Recuperación190/200->195/200. Media69.36->140.485 candidatos,71consultas
+ampliadas truncadas. RescatadasM010,M107,M116,M131,M296. Tres por vista fiable
+oculta por mediana,una por ampliar ventana,una compatible con pérdidaH2O.
+Persisten5ausentes: M174porcap256; M014/M179/M187/M211fuera de hipótesis.
+
+Ampliar pools manteniendo cobertura:3correcciones/11daños, deltaMRR-.031277
+IC95pareado[-.058874,-.003439]. Ocho de11daños ganados por candidatosH2O.
+Composición en MISMO pool:2correcciones(M132I,M173Si),2daños(M230P,M299común),
+delta+.000784 IC[-.012912,+.014016]; sin confirmación de mejora.
+Composición barajada119top1 frente121real; deltaMRR+.009835,ICincluye0.
+Composición sola33top1; no resuelve conectividad entre isómeros.
+
+Fusión química sobre R13yaampliado:deltaMRR+.010862 IC[+.002589,+.019117],
+1corrección/1daño; pasa criterio exploratorio solo de esa comparación local.
+No aísla contribución de composición respecto a cobertura ni justifica el cambio
+completo: frenteR13original delta-.070375 IC[-.102979,-.038067],2ganancias/23daños.
+Las3semillas empeoran frente a su original; no elegir semilla a posteriori.
+
+Grupo        N   coberturaR0  coberturaR4+exacta  R13R0  R13R4+química
+Comunes     140      80             73            101        97
+Raras        60      49             48             36        19
+P            25      19             17             14         8
+I            25      23             23             16         7
+B             5       4              5              3         3
+Si            4       2              2              2         0
+Se            1       1              1              1         1
+No estimar robustez por elemento con B5/Si4/Se1. El control sesgado que filtra
+solo candidatos con cualquiera de esos elementos logra55/200 y falla los140
+comunes: el panelR18solo-raro no justificaba una conclusión general.
+
+INTERPRETACIÓN Y DECISIÓN:
+No adoptar ampliación global ni señal exacta como mejora general. Conservar
+referencia. La búsqueda sí rescata respuestas, pero introduce falsos competidores
+que el ranker no maneja bien, especialmente en raras. Investigar activación
+selectiva por evidencia observable, coherencia de vistas e hipótesis de ion,
+con negativos difíciles, antes de redes grandes. No usar grupo verdadero como
+selector. Ver NEXT_STEPS.txt; propuestas no ejecutadas.
+
+AUDITORÍA:
+47artefactos congelados;19802claves de candidatos recalculadas independientemente;
+7200rankings/4800métricas por caso/809filas públicas comprobadas.
+48controlesencoder exactos,16384comprobacionesCPU/GPU; cero candidatos no soportados.
+R0 yR4 tuvieron inferencia física/neural propia: no reutilizar diferencialR8 de
+un pool ampliado como si fuera baseline original. Predicciones sin cambios.
+20000bootstrap por molécula y por esqueleto; intervalos exploratorios descriptivos,
+condicionados al muestreo y desarrollo, sin ajuste por múltiples comparaciones.
+
+RECURSOS:
+Secuencia local preparación restante+inferencia176.266s; GPUtasks~103.75s de
+proceso incluyendo arranque. MáximoGPUmodelo.5542GiB,cap6GiB,CPU1núcleo/hilo.
+Sin entrenamiento, sin Kaggle/submissions/NIST externo/push/publicación/automatización.
+R10 separado, sin analizar sus resultados. Finalizó el usoGPU de R19.
+
+LÍMITES:
+R13 congelado, NO MIDX0.479completo, NO puntajeKaggle, NO garantía de medalla.
+Identidades nuevas como consultas no excluyen aparición previa como candidatos
+negativos. No generación fuera de catálogo. Cegamiento procedimental en el mismo
+workspace. Los200casos ya abiertos no sirven como futura confirmación intacta.
+
+REPORT.html:200casos,277estructuras,datos de vistas completos,controles,
+comparaciones y próximos pasos. QA escritorio1280/móvil320, filtros y búsqueda.
+evaluation.json/diagnosis.json/audit.json conservan evidencia detallada.

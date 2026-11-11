@@ -1,0 +1,523 @@
+VALIDACION DE ISOMEROS CERCANOS SOBRE LA BASE COMUNITARIA 0,479
+Revision independiente paralela a R24/R25. Claude, 2026-11-02, 16:00 a 19:30 UTC (11:00 a 14:30 Lima).
+Solo lectura sobre el proyecto; salidas unicamente en research/claude_parallel_r25_validation/.
+
+======================================================================
+0. ALCANCE, ORDEN DE TRABAJO Y LO QUE NO SE LEYO
+======================================================================
+
+Pregunta: que conjunto de isomeros cercanos se puede evaluar sobre la base completa atribuida
+a 0,479, separando (1) "nuestra mejora aporta sobre esa base" de (2) "generaliza a moleculas
+que los pesos publicos no vieron".
+
+Orden seguido. Etapa 1: codigo y documentacion de los motores (modulos publicos decodificados,
+bundle de Sanpier, datasets publicos de Gluzdov, Ozer, prvsiyan, megayak), recuentos propios
+sobre train.parquet, claves metricas de E00, roster de Sanpier, exclusiones de MassSpecGym y
+COCONUT. Etapa 2: contraste con R10 y con la revision externa del 2-nov (que escribi yo mismo
+esa madrugada) y con el contraste de Codex en research/review_20261102/.
+
+No se leyo: nada de experiments/r24_isomer_information/, r25_discriminative_peak_reliability/
+ni r26_soft_uncertainty/ (ni PROTOCOL ni resultados); ninguna carpeta sealed/, *labels*.json
+ni respuesta de R21/R22; ninguna reserva futura de R25. De research/review_20261102/ se
+leyeron los archivos filtrando las lineas que mencionan R24 o R25 (una sola linea, en
+audit_external_claims.py). No se ejecuto GPU, notebook, coordinador, submission ni push.
+CPU a un hilo (OMP/MKL=1, pyarrow cpu_count=1); los tres scripts tardan 81 s, 20 s y el
+tercero unos minutos. Se descargaron solo archivos de documentacion y tablas de particion
+publicas (la mayor, structures.parquet, 23,8 MB, cuyo sha256 coincide con el pin del
+SPLIT_AUDIT de Gluzdov); ningun peso.
+
+Resultado en una frase: con moleculas tomadas de train no se puede responder la pregunta 2
+para el 0,479 "tal cual", porque sus pesos finales (FPNet full1, FPNet A+B, LightGBM,
+final_model.pt de Sanpier) vieron todo train; si se puede responder la pregunta 1 y una
+version parcial de la 2 (dos componentes intercambiados por sus checkpoints retenidos) sobre
+un panel timsTOF grande y limpio: enveda-180 ∩ validacion de Sanpier ∩ fold de identidad k,
+3 574 a 3 771 identidades por fold, con 1 903 a 2 357 pares de igual formula con espectros
+reales en ambos lados y 624 a 651 identidades por fold cuyo isomero de misma formula y mismo
+esqueleto tiene espectros timsTOF en la biblioteca. No existe fuente timsTOF externa (0
+registros en el archivo GNPS+MassSpecGym de Zenodo). El panel NP de 250 (np-examples) queda
+descartado como "no expuesto":
+las 250 fueron el panel de desarrollo del congelado, 236 estan en MassSpecGym y solo 18 estan
+en la validacion de Sanpier (recuento propio, coincide con el de Codex).
+
+======================================================================
+1. MATRIZ POR MOTOR Y CHECKPOINT
+======================================================================
+
+Leyenda: [D] documentado en archivo citado; [I] inferido del codigo o de recuentos; [?] desconocido.
+"Biblioteca" = conjunto contra el que se busca o se construyen candidatos. "Seleccion de pesos" =
+datos con los que se eligieron hiperparametros, epocas o umbrales.
+
+1.1 Motor principal, Engine 1 (congelado 0,465; canqiang E006 + Ozer v4b/v3/full1; prvsiyan)
+  Entrenamiento
+    FPNet A+B (casmi26-v3-models, fpnet_0.pt, fpnet_1.pt): train.parquet; traindata.py excluye los
+      "holdout_folds" nombrados ('np','nplib','syn','plusk','twin') [D, codigo]; la composicion de
+      esos nombres (que identidades) [?]: el split.parquet de ese dataset no es publico.
+    FPNet full1 (casmi26-fpnet-full1): "FPNet entrenado en todos los folds de entrenamiento" [D,
+      texto del congelado]; roster [?]. Es el que ordena la lista principal.
+    4 boosters LightGBM (casmi26-v4b-models, ranker.pkl): "ranker reentrenado sobre la simulacion
+      sim1x del motor v1" [D, texto]; filas, identidades de consulta y de decoy [?].
+    Generador de analogos (v4b "generator"): codigo no visible [?].
+  Seleccion de pesos: panel de 250 np-examples ("the thresholds of the pipeline were chosen on
+    these molecules", congelado, seccion 3) y leaderboard publico [D].
+  Biblioteca: todas las 2 539 608 filas de train.parquet (library.py, load_library) mas, desde la
+    version 15, 751 espectros publicos MassBank/MoNA/GNPS de 469 estructuras ya entrenadas [D].
+  Pool de candidatos: COCONUT (prvsiyan) ∪ ChEBI/LMSD ∪ PubChemLite CC0 ∪ estructuras de train no
+    presentes en COCONUT = 710 701 [D]; la union usa inchikey14 crudo (`tr.drop_duplicates("ik")`,
+    `~tr.ik.isin(co_keys)`), no la clave del scorer [D, casmi_engine.py 122-130].
+  Identidad: inchikey14 crudo para construir el pool; clave tautomero-canonica (canon_key) solo
+    al deduplicar la lista final [D]. Riesgo de alias: 4 467 estructuras de train cuya clave
+    metrica difiere del inchikey14 (E00; folds de Gluzdov "alias_rows 4467"); 1 541 claves
+    metricas agrupan 2 o mas inchikey14 (hasta 6).
+  Sales y cargas: train no tiene SMILES multifragmento (0 de 277 566) pero si 4 826 SMILES
+    con carga formal; ni el pool ni la clave metrica desalan ni neutralizan [I].
+
+1.2 Segundo motor, Engine 2 (prvsiyan + megayak + seyitkaangunes)
+  Entrenamiento: dos rankers HistGradientBoosting ajustados EN INFERENCIA sobre filas
+    precalculadas [D, fit_rankers / fit_pv_rankers]:
+    rank_train.npz (prvsiyan/casmi26-ranker-features, 9,5 MB): X, Y, M (M=0 simulacion de clase 1);
+      identidades de consulta y de decoy [?] (el npz no trae claves).
+    sim_rank_rows_nofp.npz (megayak): 399 790 filas de 2 250 moleculas simuladas de 7 bibliotecas:
+      enveda-np-examples 250, gnps 400, riken 300, mona 300, msdial 300, massbank 300,
+      pluskal_ms2 400; S=0 clase 1 (biblioteca de la consulta retirada), S=1 clase 2 (espectros
+      retirados, estructura en el pool); pool COCONUT + train a ±10 ppm [D, README megayak].
+      Consecuencia: las 250 np-examples son consultas de entrenamiento del ranker [I].
+    Modelos de huella del segundo motor (fp_single_s2.pt, fp_merged_m1.pt, prvsiyan): train.parquet
+      [I]; roster y split [?]. megayak publico variantes "leak-free" con las 3 150 estructuras de
+      simulacion retenidas, pero el congelado usa las de prvsiyan [D, ROLE del congelado].
+  Seleccion de pesos: priors (0,30, 0,60) y semillas fijos en codigo; w_pv=0,88 [D]; origen de
+    esos valores [?] (probablemente leaderboard).
+  Biblioteca y pool: train + COCONUT + ChEBI/LMSD + PubChemLite [D].
+  Identidad: inchikey14 crudo en meta de pool; clave tautomero-canonica en la lista [D].
+
+1.3 Canal PubChem (congelado, seccion 4 del notebook)
+  Entrenamiento: logits = z_AB + 0,5·z_fold0, con fpnet_fold0.pt de Gluzdov entrenado sin el
+    fold de identidad 0 (55 102 estructuras) y sin las 250 np-examples (265 filas) [D, SPLIT_AUDIT:
+    excluded_identity_keys 55 031, training_identity_keys 219 155, panel_training_overlap 0].
+    A+B: ver 1.1.
+  Seleccion de pesos: prior documental S = z + 0,15·(ln(1+SID)+ln(1+PMID)); "este prior añadio
+    +0,004 en el leaderboard"; regla de promocion (S > 6 y pop ≥ 5) elegida en el panel np-examples
+    [D, README del panel NP].
+  Biblioteca: 105 875 489 filas PubChem a ±10 ppm sin respaldo; excluye claves del pool; top 5 000
+    por huella parcial; puerta lib_max < 0,9; 5 huecos [D].
+  Identidad: clave tautomero-canonica (chem.score_key) [D].
+
+1.4 Simuladores ICEBERG y GLACIER (Ozer, paquetes casmi26-iceberg / casmi26-glacier)
+  Entrenamiento: ICEBERG 2.1 ms-pred, checkpoint "MassSpecGym msg_all"; GLACIER JointModel,
+    checkpoint MassSpecGym [D, MANIFEST.json y README de ambos]. Exposicion = identidades de
+    MassSpecGym: 28 897 claves (cache de R10, fetch_msg_identities.py).
+  Seleccion de pesos: lam 0,5 por simulador, top_n 60, cubos de 5 eV; elegidos en paneles "syn/np"
+    del autor [D, README ICEBERG]; composicion de esos paneles [?].
+  Uso: solo [M+H]+ y [M+Na]+ positivo; RDKit 2025.03.6 obligatorio; rechaza elementos raros y
+    SMILES que no superan ida y vuelta por InChI [D].
+  Identidad: SMILES → InChI round trip propio [D]; distinta de la clave del scorer [I].
+
+1.5 Scorer neural de Sanpier (sanpier/casmi-spectrum-model-v1)
+  Entrenamiento: solo train.parquet (external_paths []); 2 430 327 espectros aceptados de
+    2 539 608 (rechaza 10 242 duplicados de entrada y 99 039 con pocos picos); 273 833 moleculas;
+    holdout ALEATORIO del 10 % por identidad = 27 383, no disjunto por esqueleto; negativos duros
+    de igual formula y masa cercana [D, data_audit.json, train.py; sha256 de las copias locales en
+    R23 coinciden con sha256.json del bundle].
+  Checkpoints: best_validation_model.pt (epoca elegida por MRR diagnostico en la validacion:
+    0,484) y final_model.pt (refit con TODO, incluida la validacion) [D]. El 0,479 fija
+    final_model.pt, sha 44436b2d… [D, notebook linea 392 y 507]. Conclusion: en el 0,479 tal cual
+    no existe ninguna identidad de train no vista por este componente.
+  Seleccion de pesos: epoca en su validacion; pesos de fusion 0,25/0,75 en el leaderboard [D].
+  Identidad: "stereo-stripped tautomer-canonical InChIKey14; no salt stripping or uncharging"
+    [D]. Sus claves coinciden 273 833/273 833 con el universo de claves metricas de E00 [verificado].
+  Variante larga (ahmedberatozer/casmi26-spectrum-model-long, 40×2000 pasos, diag 0,718): mismo
+    prepare.py y semilla, por tanto mismo holdout [I]; no la usa el 0,479 [D].
+
+1.6 Capas de reordenacion sin entrenamiento
+  Consenso leader-safe (0,25/0,75), fragment check (frag_rescore, MetFrag-lite sin entrenar;
+    umbrales fijos), prior documental final (POP_W 0,10, SPEC_W 0,05, NP_W 0,02, LIB_HIT_GATE 0,87),
+    relleno de outsiders. Seleccion de pesos: leaderboard publico (~125 moleculas) [D]. Su efecto
+    sobre moleculas no expuestas se midio el 2-nov: −0,011 MRR en R10 (reproducido por Codex).
+
+1.7 Recurso DreaMS (hengck23): embeddings DreaMS de Enveda-180 y MassSpecGym y pesos del
+    codificador (preentrenado en GeMS, derivado de GNPS). En el congelado solo aporta "candidatos
+    para rangos vacios" por masa [D, ROLE]; no puntua. Exposicion irrelevante para el orden [I].
+
+Lo que esta matriz establece: para cualquier molecula de train, al menos FPNet full1, FPNet A+B,
+los LightGBM y final_model.pt la vieron. Retirar sus espectros de la biblioteca (como hizo R23)
+elimina la coincidencia directa (situacion "sin referencia") pero no el aprendizaje. Solo dos
+componentes tienen checkpoints retenidos publicos: Sanpier (best_validation_model.pt) y el FPNet
+fold-safe (cinco modelos, uno por fold). Nada mas se puede "desexponer" sin reentrenar.
+
+======================================================================
+2. LAS DOS PREGUNTAS Y QUE PANEL RESPONDE CADA UNA
+======================================================================
+
+P1, mejora incremental: ¿nuestra regla, aplicada sobre la salida de la base, mejora MRR@25 de
+forma pareada? Se puede medir en cualquier panel donde la base no este saturada. Con moleculas
+de train hay que enmascarar la biblioteca (si no, library_max ≥ 0,9 protege la lista y la base
+acierta 0,98–0,99: panel NP de Gluzdov, R23). Aun enmascarada, la base conserva ventaja por
+memoria de FPNet/LightGBM; la medida es valida para P1 pero optimista respecto del test.
+
+P2, generalizacion a moleculas no vistas por los pesos publicos: requiere identidades fuera de
+train (ningun componente las vio) o reemplazar cada componente expuesto por uno retenido. Lo
+primero solo existe hoy en fuentes externas (R10: GNPS Orbitrap, sin energia; 871 de 875
+espectros Orbitrap). Lo segundo es imposible para full1, A+B y LightGBM con los pesos publicos.
+Por tanto, con moleculas de train solo cabe una P2 parcial: "no vista por Sanpier ni por el FPNet
+fold-safe, con biblioteca enmascarada", declarando que el resto de componentes la vieron.
+
+Que mide cada panel candidato (recuentos en la seccion 3):
+
+  Panel                                   P1   P2 total   P2 parcial   timsTOF   isomeros reales
+  np-examples (250)                       no*  no         no           si        13 pares
+  np-examples ∩ val Sanpier (18)          si   no         casi (17 MSG) si       0 pares
+  enveda-180 ∩ val Sanpier ∩ fold k       si   no         si           si        1 903–2 357 pares
+  R10 GNPS externo (384)                  si   si**       si           no        no medido
+  * desarrollo del congelado y consultas del ranker de Engine 2; ** salvo preentrenamientos no
+    documentados y DreaMS/GeMS; sin energia de colision; 3 de 875 espectros TOF.
+
+======================================================================
+3. RECUENTOS (verificados; scripts y JSON en esta carpeta)
+======================================================================
+
+3.1 Universo. train: 2 539 608 espectros, 275 810 inchikey14, 274 195 claves metricas (E00).
+Roster de Sanpier: 273 833 claves, todas dentro del universo metrico; 362 claves de train no
+estan en el roster (rechazadas por pocos picos o duplicado); validacion 27 383, train 246 450,
+interseccion 0. MassSpecGym (exclusion de R10): 28 897 claves. COCONUT local: 479 721 claves,
+97 783 formulas.
+
+3.2 Bibliotecas de train ∩ validacion de Sanpier (identidades; "tims" = alguna fila timsTOF):
+  biblioteca        ident.   en MSG   tims   con CE   pares igual formula en el conjunto
+  enveda-180        18 287        2  18 287  18 287   53 873
+  pluskal_ms2        4 720    1 493     255   4 720    1 387
+  gnps               4 583    2 065      91   2 035      803
+  riken              1 585    1 091      19   1 309      233
+  mona               1 196      870      16     998      117
+  spectraverse         954      158       0     113      132
+  massbank             929      575      15     923       87
+  msdial               911      570      17     748       96
+  drug_plus            288      238      11     257        5
+  masaryk               42       39       4      40        0
+  enveda-np-examples    18       17      18      18        0
+  timsTOF fuera de enveda-180, en validacion y fuera de MSG: 1 identidad.
+
+3.3 np-examples: 250 identidades, 240 formulas, 8 formulas con ≥ 2 (13 pares), 180 esqueletos
+Murcko, 236 en MassSpecGym, las 250 aparecen tambien en otra biblioteca de train, las 250
+excluidas del fpnet_fold0 (por diseño), 18 en la validacion de Sanpier (17 de ellas en MSG, 0
+pares de igual formula). Son ademas el panel con el que el congelado eligio umbrales y 250 de
+las 2 250 consultas de entrenamiento del ranker de Engine 2 (filas megayak).
+
+3.4 enveda-180 ∩ validacion de Sanpier: 18 287 identidades; 7 494 formulas; 3 089 formulas con
+≥ 2 miembros (13 882 identidades con al menos un isomero de igual formula dentro del conjunto);
+53 873 pares; 14 391 esqueletos Murcko; 2 en MSG; 18 045 no aparecen en ninguna otra biblioteca;
+competidores de igual formula en el pool de train: mediana 34 (649 con 0; 11 413 con ≥ 20);
+en COCONUT: mediana 4 (6 157 con 0). Espectros: 115 678, mediana 6 por identidad; 11 153
+identidades con ≥ 2 aductos; 6 771 con ambas polaridades; 13 496 con ≥ 3 energias (20/40/60 eV).
+Aductos: [M+H]+ 58 955, [2M+Na]+ 18 945, [M-H]- 18 552, [2M+H]+ 9 078, [2M-H]- 5 206,
+[M+CH2O2-H]- 2 498.
+
+3.5 Cruce con los folds publicos por identidad (Gluzdov, structures.parquet, sha 7c16c496…) y
+con la exclusion real del fpnet_fold0 (split.parquet, sha dd62549f…):
+  fold identidad   ident.   formulas   form. ≥2   ident. en form. ≥2   pares   MSG   solo e180
+  0                3 644      2 538        619              1 725      2 143     0     3 611
+  1                3 771      2 577        656                  –      2 357     0     3 717
+  2                3 674      2 543        625                  –      2 162     1     3 628
+  3                3 624      2 525        591                  –      2 197     1     3 560
+  4                3 574      2 512        609                  –      1 903     0     3 529
+  La interseccion con la lista de exclusion publicada del fpnet_fold0 es exactamente el fold 0
+  (3 644 = 3 644): el checkpoint fold-safe 0 no entreno con ninguna de estas identidades. Para
+  los folds 1–4 existen fpnet_fold1..4.pt (README fold-safe, 2026-10-21); no se verifico su
+  lista de exclusion porque no se descargaron (pendiente, un archivo pequeño por fold si existe).
+  Fold 0 en detalle: 23 395 espectros, mediana 6; 2 239 con ≥ 2 aductos; 1 365 con ambas
+  polaridades; 2 724 con ≥ 3 energias; 25 identidades con inchikey14 ≠ clave del scorer (alias);
+  3 613 solo en enveda-180, 18 tambien en pluskal_ms2, 13 en gnps+pluskal. Reparto por fold de
+  esqueleto 694–762.
+  Esqueletos de anillo (scaffold_group de Gluzdov, counts_scaffolds.json): el conjunto de 18 287
+  tiene 14 411 grupos (12 725 de un solo miembro; el mayor, 240). Fold 0: 3 290 grupos entre
+  3 644 identidades; entre las 1 725 con hermano de igual formula dentro del panel hay 1 638
+  grupos y solo 15 formulas cuyos miembros comparten esqueleto. Es decir, los pares "reales"
+  dentro del panel son casi siempre isomeros de formula con anillos distintos. Los isomeros
+  cercanos de verdad (misma formula y mismo esqueleto) estan en la BIBLIOTECA, no en el panel:
+  en fold 0, 3 508 identidades tienen ≥ 1 hermano de igual formula con espectros en train fuera
+  del panel (3 467 con hermano timsTOF), y 651 tienen ≥ 1 hermano de igual formula y mismo
+  esqueleto (633 timsTOF; 94 con ≥ 3). Cifras por fold 1–4: 624–647 y 611–631.
+
+3.6 Alias y claves: 1 541 claves metricas agrupan ≥ 2 inchikey14; 4 467 filas alias; 4 826 SMILES
+con carga; 0 multifragmento. Diferencia clave/inchikey14 por biblioteca (E00): enveda-180 0,5 %,
+np-examples 6,4 %, riken 7,7 %.
+
+3.7 Panel externo de R10: 875 espectros, 871 Orbitrap, 3 "TOF", 1 FT. Recuento de instrumentos
+en todo el archivo Zenodo (443 905 registros): ver seccion 3.8 y counts_external_instruments.json.
+
+3.8 Archivo externo completo (Zenodo 20042904, 443 905 registros GNPS + MassSpecGym; solo
+cabeceras; identidad por INCHIKEY[:14] crudo, aproximacion): cero registros con "tims" en el
+campo de instrumento. Identidades fuera de train y fuera de MSG por familia de instrumento:
+Orbitrap 2 191 (7 699 registros), "TOF" 678 (1 160 registros; el archivo armonizado no conserva
+el fabricante), trampa ionica 32, cuadrupolo 11, sector magnetico 17, FT 6, vacio 12. Conclusion:
+no existe una fuente timsTOF externa en este archivo; la fuente externa mas cercana en
+instrumentacion es "TOF" con 678 identidades, sin energia garantizada ni fabricante.
+
+======================================================================
+4. PROPUESTA MINIMA DE EVALUACION
+======================================================================
+
+Nombre: E180-H (enveda-180, retenido por dos checkpoints). Es una propuesta para P1 y P2 parcial;
+no es un instrumento de P2 total y no se presentara como tal.
+
+4.1 Origen, instrumento, aductos, energias
+  Consultas: identidades de enveda-180 ∩ validacion de Sanpier ∩ fold de identidad k, k = 0..4
+  (3 574–3 771 por fold). timsTOF (Enveda), 20/40/60 eV, aductos principales [M+H]+, [M-H]-,
+  mas dimeros [2M+Na]+, [2M+H]+, [2M-H]- y formiato. Vistas: usar TODOS los espectros de la
+  identidad en train como consulta (el test tiene 1–16, mediana 3; aqui mediana 6; emular la
+  distribucion del test submuestreando a ≤ 16 y registrando el numero de vistas por consulta).
+  Energia: el test trae listas o rampas; enveda-180 trae valores unicos; no inventar rampas.
+
+4.2 Tamaño efectivo y seleccion
+  Dos folds: uno de calibracion (k = 1) y uno de confirmacion (k = 0), con FPNet fold-safe propio
+  cada uno. Dentro de cada fold, tres estratos, seleccionados por hash fijo de la clave (como
+  R10), nunca por prediccion ni por masa:
+    A1 "isomero cercano con referencia": identidades con ≥ 1 hermano de igual formula y mismo
+       esqueleto cuyos espectros SI quedan en la biblioteca (651 en fold 0, 633 timsTOF). Es la
+       situacion mas dura y mas parecida a la clase 2 del test: el verdadero no tiene referencia
+       y su isomero cercano si. Tomar ~250.
+    A2 "pares reales en panel": formulas con ≥ 2 miembros dentro del fold (619 formulas, 1 725
+       identidades), grupos completos, ~150 identidades; mide discriminacion entre isomeros de
+       formula con espectros reales en ambos lados (casi siempre esqueletos distintos).
+    B  "control sin isomero": ~100 identidades sin hermano de igual formula en train (136 en fold 0
+       tienen 0 competidores de igual formula en el pool de train).
+  Tamaño minimo por fold: 200 en A1 y 100 en A2; si no se alcanza tras exclusiones, parar.
+  Costo: la base tardo 3 h 45 min por 512 consultas en T4 (R10) → ~26 s por consulta; 500 por
+  fold ≈ 3 h 40 min; dos folds ≈ 7,5 h de T4, dentro del cupo semanal de 30 h y de 9 h por sesion.
+
+4.3 Candidatos cercanos de igual formula
+  La estructura verdadera permanece en el pool (train ∪ COCONUT): situacion "estructura conocida
+  sin espectro de referencia" (clase 2 emulada). Competidores de igual formula en el pool:
+  mediana 34 de train (136 identidades del fold 0 con 0; estas van al estrato B) mas COCONUT.
+  Registrar por consulta: numero de isomeros en la ventana ±10 ppm, cuantos entran en los 25 de
+  la base, y si el isomero hermano del panel (misma formula, espectros reales) aparece en los 25.
+  Regimen opcional C3: retirar ademas la estructura del pool (como "Not in the pool" de Gluzdov,
+  0,361) para medir generacion; no es el objetivo de R24/R25 y se deja fuera del minimo.
+
+4.4 Exclusiones y enmascarado
+  Biblioteca: retirar de train (copia de trabajo) TODOS los espectros de las identidades del
+  panel, por clave metrica, por inchikey14, por identity_group de Gluzdov (cubre los 25 alias de
+  fold 0) y por SMILES normalizado; retirar tambien cualquier fila de las 751 referencias externas
+  del congelado cuya estructura coincida (pendiente: ese archivo esta en el dataset
+  natural-product-knowledge-table, no en local). Verificar tras enmascarar que library_max < 0,9
+  en todas las consultas; cualquier ≥ 0,87 se audita y se excluye (leccion de R23: 14/100).
+  Checkpoints: Sanpier best_validation_model.pt (sha 969d1344…) en lugar de final_model.pt;
+  fpnet_fold{k}.pt del fold evaluado en el canal PubChem. Lo demas queda expuesto y se declara.
+  Simuladores: ICEBERG/GLACIER no vieron estas identidades (0–1 en MSG por fold); no requieren
+  cambio. Prior documental: sin cambio (no aprende de train).
+  Pesos de fusion de la mejora: fijar en el fold de calibracion; abrir el fold de confirmacion
+  una sola vez; nada de rejillas despues.
+
+4.5 Comparadores y brazos (pareados por identidad; IC95 por bootstrap de scaffold_group)
+  B0  base 0,479 con enmascarado y checkpoints retenidos (referencia).
+  B0x base 0,479 con enmascarado y checkpoints EXPUESTOS (final_model.pt, A+B+fold0 original):
+      mide cuanto inflan los dos componentes; si B0x − B0 ≈ 0, la exposicion restante domina.
+  B1  B0 + la regla de isomeros propuesta (R24/R25), con pesos del fold de calibracion.
+  C1  B0 + la misma regla con evidencia barajada entre consultas de igual formula (control de
+      mecanismo, como el "scrambled" de R10).
+  C2  B0 + regla reducida a "calidad de coincidencia" sin el termino especifico (control de
+      cobertura, como R21-P1).
+  O   oraculo de orden dentro de los 25 de B0 (techo) y azar dentro de los 25 (piso).
+  Metricas: MRR@25, Top1, recall@25 (debe ser identica entre B0, B1, C1, C2: solo reordenan),
+  rango condicional del acierto, y en el estrato A: fraccion de pares del panel en que la regla
+  ordena correctamente al hermano verdadero frente al hermano isomero (ambos con espectros reales:
+  esto es lo que ningun panel anterior podia medir).
+
+4.6 Que permite afirmar y que no
+  Permite: "sobre moleculas timsTOF con biblioteca enmascarada, no vistas por Sanpier ni por el
+  FPNet fold-safe, la regla X cambia MRR@25 en Δ (IC95) frente a la base 0,479 modificada, y
+  discrimina pares reales de isomeros con exactitud p". Permite comparar Δ con los controles.
+  No permite: afirmar generalizacion a moleculas nuevas para todos los pesos publicos; afirmar
+  nada sobre clases 2/3 del test oculto ni sobre su proporcion; trasladar Δ al leaderboard
+  (una molecula del LB vale 0,004 y la base alli esta en 0,479 con 381 equipos empatados).
+  Resultado "negativo" util: si B0x − B0 es grande (> 0,05), la exposicion de Sanpier y del FPNet
+  explica buena parte de la saturacion local y ningun panel de train sirve para P2.
+
+======================================================================
+5. RIESGOS DE FALSA INDEPENDENCIA
+======================================================================
+
+5.1 Fuentes que comparten registros. np-examples: las 250 identidades estan en otra biblioteca
+de train y 236 en MassSpecGym; gnps/mona/massbank/riken/msdial en validacion de Sanpier estan en
+MSG en 45–73 %. El congelado añade 751 espectros externos de 469 estructuras de train a su
+biblioteca. DreaMS de hengck23 trae embeddings de Enveda-180 y MSG. Un panel "externo" de GNPS
+no es independiente de ICEBERG/GLACIER salvo que se excluya MSG (R10 lo hizo).
+
+5.2 Falta de identificadores de adquisicion. train.parquet no tiene spectrum_id ni accesion;
+no se puede saber si dos filas son la misma adquisicion reprocesada. Sanpier rechazo 10 242
+"duplicate_model_input" (entradas identicas tras preprocesar). Los replicados de enveda-180
+(mediana 6 espectros) pueden ser repeticiones del mismo run: la "similitud entre replicas" del
+Experimento 2 debe tratarse como cota superior.
+
+5.3 Claves que agrupan estructuras distintas. 1 541 claves metricas reunen ≥ 2 inchikey14; el
+pool de Engine 1 se construye por inchikey14 crudo y la lista final por clave canonica: una
+estructura puede entrar dos veces al pool y ser deduplicada despues, o un alias puede sobrevivir
+al enmascarado por una sola clave (R23). Hay 4 826 SMILES con carga sin neutralizar en ninguna
+identidad. En el fold 0 del panel hay 25 alias: enmascarar por identity_group, no por clave.
+
+5.4 Modelos que ya vieron las moleculas. Tabla:
+  componente            vio enveda-180 ∩ val ∩ fold k   remedio disponible
+  FPNet full1           si (todo)                       ninguno
+  FPNet A+B             si (salvo holdouts nombrados)   ninguno (composicion desconocida)
+  LightGBM ×4           desconocido (sim1x)             ninguno
+  Engine 2 rankers      como decoy; no como consulta    ninguno; impacto menor [I]
+  Sanpier final_model   si                              best_validation_model.pt
+  FPNet fold0 (PubChem) no                              ya aplicado por diseño
+  ICEBERG/GLACIER       no (0–1 en MSG)                 n/a
+  prior documental      no aprende                      n/a
+  biblioteca            si                              enmascarar (4.4)
+
+5.5 Seleccion de parametros con la misma evaluacion. Umbrales del congelado y regla de
+promocion PubChem: elegidos en np-examples. Pesos de consenso, fragment check y prior final:
+leaderboard. Epoca de Sanpier: su propia validacion (misma reserva que usariamos; sesgo pequeño
+pero real: el checkpoint es el mejor de 16 sobre esas identidades). R10: pesos en calibracion,
+correcto. Propuesta: fold de calibracion ≠ fold de confirmacion, y pesos congelados por escrito
+antes de abrir el segundo.
+
+5.6 Riesgo propio del cegamiento. En R21 las etiquetas viajan en el mismo dataset que las
+consultas; en E180-H las etiquetas son train.parquet mismo. El cegamiento solo puede ser de
+orden de programa (predicciones escritas y hasheadas antes de leer la respuesta), como en R10.
+
+======================================================================
+6. PLAN DE COSTE MINIMO Y CRITERIOS DE PARADA
+======================================================================
+
+6.1 Antes de cualquier GPU (CPU, horas, en este orden; cada paso puede parar el plan)
+  a. Verificar fpnet_fold1.pt y su lista de exclusion (descargar solo la lista); confirmar que
+     fold 1 de Gluzdov = exclusion del checkpoint 1. Parar si no hay checkpoint o no coincide.
+  b. Construir la lista de identidades por fold con hash fijo y los estratos A/B; escribir el
+     manifiesto con hashes antes de mirar ninguna prediccion. Parar si A < 300 por fold.
+  c. Auditoria de alias del enmascarado: para cada identidad, reunir inchikey14, clave, SMILES,
+     identity_group; comprobar que ninguna otra fila de train comparte estructura (Tanimoto 1,0
+     sobre Morgan 2048) sin estar enmascarada. Parar si quedan filas sin enmascarar.
+  d. Comprobar en el bundle de Sanpier que best_validation_model.pt carga con el mismo
+     inference.py y que su sha coincide (969d1344…); comprobar que el pin de neural_scores.py es
+     un unico argumento ('final_model.pt' en lineas 507 y 531 del notebook). Parar si el cambio
+     exige tocar el congelado.
+  e. Smoke en CPU de 12 consultas con biblioteca enmascarada (el congelado admite limit): verificar
+     library_max < 0,9 en todas y que la estructura verdadera esta en el pool. Parar si alguna
+     consulta enmascarada conserva library_max ≥ 0,87.
+  f. Estimar el tiempo: 26 s/consulta × N; si N × 26 s > 4 h por fold, reducir N, no el estrato A.
+  g. Preinscribir en PROTOCOL.txt: brazos, controles, pesos del fold de calibracion, criterio de
+     exito y de refutacion, y que el fold de confirmacion se abre una vez.
+
+6.2 Criterios de parada despues de GPU
+  - B0 (enmascarado, checkpoints retenidos) con MRR@25 ≥ 0,95 en el fold de calibracion: el panel
+    esta saturado por los componentes expuestos; no sirve para medir reglas finas. Reportar B0x−B0
+    y detener la linea E180-H para P2.
+  - recall@25 de B0 < 0,6: la emulacion de clase 2 pierde demasiadas respuestas; revisar pool.
+  - C1 (barajado) ≥ B1: mecanismo refutado; no adoptar aunque B1 > B0.
+  - B1 − B0 con IC95 que incluye 0 en confirmacion: sin mejora demostrada; no re-ajustar.
+  - Tres semillas o tres subconjuntos con signo distinto: inestable; no adoptar.
+
+6.3 Que resultado refutaria cada recomendacion
+  R1 "np-examples no sirve como panel no expuesto": refutada si alguien demuestra que los umbrales
+     del congelado y el ranker de Engine 2 no dependen de esas 250 (no basta la cardinalidad 18).
+  R2 "P2 total es imposible con moleculas de train": refutada si aparecen rosters publicos que
+     prueben que full1, A+B y LightGBM excluyeron un conjunto identificable (por ejemplo, el
+     significado de 'nplib', 'syn', 'twin' en traindata.py); entonces esas identidades ∩ fold k ∩
+     val de Sanpier serian un panel de P2 total.
+  R3 "E180-H sirve para P1 y P2 parcial": refutada por 6.2 (saturacion ≥ 0,95 o fuga de alias).
+  R4 "no existe panel timsTOF externo": contrastada con el recuento del archivo Zenodo (3.8):
+     0 registros timsTOF; se sostiene. Quedaria refutada si otra fuente publica con procedencia y
+     licencia verificables (por ejemplo, un deposito GNPS/MassIVE con Bruker timsTOF anotado)
+     aportara ≥ 300 identidades fuera de train y de MSG; no se busco fuera de Zenodo 20042904.
+     Alternativa externa mas cercana: 678 identidades "TOF" sin fabricante (P2 total, dominio
+     distinto, sin energia garantizada).
+
+6.4 Si no existe un panel suficiente (caso R4 confirmado)
+  La afirmacion mas limitada que si es valida: "mejora pareada sobre la base 0,479 modificada
+  (biblioteca enmascarada, dos checkpoints retenidos) en moleculas timsTOF de train no vistas por
+  esos dos componentes", mas "generalizacion a moleculas no vistas por ningun peso publico,
+  medida en GNPS Orbitrap sin energia" (R10, 384, ya ejecutado y reutilizable sin GPU para
+  cualquier regla que solo reordene los 25 finales, con sus limites de dominio).
+
+======================================================================
+7. CONTRASTE CON R10, CON LA REVISION DEL 2-NOV Y CON EL CONTRASTE DE CODEX
+======================================================================
+
+R10 sigue siendo el unico panel de P2 total: 133/384 inalcanzables, 119 errores de orden, 93 con
+top1 de la misma formula. Su limite para R24/R25 es que no tiene energia ni timsTOF y que no
+contiene pares de isomeros con espectros reales en ambos lados; sirve como confirmacion externa de
+una regla ya fijada, no como instrumento de desarrollo de isomeros.
+
+Revision del 2-nov (mia): proponia un panel NP timsTOF con ≥ 50 consultas en la validacion de
+Sanpier. Refutado por recuento propio y de Codex: 18, y de ellas 17 en MSG. La condicion de parada
+que yo mismo escribi ("parar si la interseccion es < 50") se cumple: ese diseño se retira. Lo que
+queda en pie de esa revision: el instrumento debe sustituir checkpoints, no solo enmascarar; y la
+ablacion offline del 0,479 (reproducida por Codex) sigue siendo el punto de partida. Adopto dos
+correcciones de Codex: el scorer neural esta por encima del azar (+0,071, IC95 [0,052; 0,095]) y
+w_top 0,25 puede cambiar el lider en casos extremos (lider con rango neural ≥ 18).
+
+Contraste de Codex (research/review_20261102/CONTRASTE_CODEX.txt): coincide en cardinalidad 18 y
+en que "usar checkpoints held-out de dos componentes no vuelve automaticamente no expuesto al
+sistema"; esta propuesta lo asume explicitamente (P2 parcial) y añade lo que faltaba: el tamaño
+real del panel alternativo (3 574–3 771 por fold, 2 143 pares en fold 0), la verificacion de que
+fold 0 de Gluzdov = exclusion exacta del fpnet_fold0, y la matriz de exposicion por componente.
+
+======================================================================
+8. VERIFICADO FRENTE A PENDIENTE
+======================================================================
+
+Verificado (archivo y recuento):
+  - 18 np-examples en validacion de Sanpier; 17 en MSG; 0 pares (counts_panels.json).
+  - 18 287 / 3 644 / 2 143 (counts_holdout_folds.json); fold 0 = exclusion fpnet_fold0.
+  - Sanpier: split aleatorio 10 %, final_model refit con todo, 0,479 fija final_model (sha).
+  - Copias locales de train.py/config.json/data_audit.json/molecules.parquet = sha256.json del bundle.
+  - ICEBERG/GLACIER = checkpoints MassSpecGym (MANIFEST.json de ambos paquetes).
+  - np-examples = panel de desarrollo del congelado y consultas del ranker megayak.
+  - 751 espectros externos en la biblioteca del congelado (seccion 4 del notebook).
+  - 1 identidad timsTOF en validacion fuera de enveda-180 y de MSG.
+  - R10 externo: 871/875 Orbitrap. Archivo Zenodo completo: 0 timsTOF; 678 identidades "TOF" y
+    2 191 Orbitrap fuera de train y de MSG.
+  - Fold 0: 651 identidades con hermano de igual formula y esqueleto en la biblioteca (633 timsTOF);
+    solo 15 formulas del panel con dos miembros del mismo esqueleto.
+Inferido:
+  - Que A+B vieron casi todo train (holdouts nombrados sin composicion publica).
+  - Que la variante larga de Sanpier comparte holdout (misma semilla y prepare.py).
+  - Que Engine 2 solo expone enveda-180 como decoy.
+Desconocido / pendiente:
+  - Rosters de full1, LightGBM, rank_train.npz, fp_single/fp_merged de prvsiyan.
+  - Listas de exclusion de fpnet_fold1..4 (no descargadas).
+  - Si alguna de las 3 644 esta entre las 469 estructuras de los 751 espectros externos.
+  (Los recuentos de esqueletos por fold y de instrumentos del archivo Zenodo se completaron y
+   estan en la lista de verificados: counts_scaffolds.json, counts_external_instruments*.json.)
+
+======================================================================
+9. REPRODUCCION (solo lectura; no imprime respuestas reservadas)
+======================================================================
+
+  .venv\Scripts\python.exe -I research\claude_parallel_r25_validation\count_panels.py
+      → counts_panels.json (81 s). Lee train.parquet (metadatos), metric_keys.parquet,
+        molecules.parquet de Sanpier (cache R10), msg_excluded_keys.json, COCONUT.
+  .venv\Scripts\python.exe -I research\claude_parallel_r25_validation\count_holdout_folds.py <dir>
+      → counts_holdout_folds.json (20 s). <dir> contiene structures.parquet (Gluzdov, folds) y
+        split.parquet (fold-safe). Descarga:
+        kaggle datasets download -d dmitriigluzdov/casmi26-identity-disjoint-validation-folds -f structures.parquet -p <dir> --unzip
+        kaggle datasets download -d dmitriigluzdov/casmi26-fold-safe-fpnet -f split.parquet -p <dir> --unzip
+        sha256 esperados: 7c16c4968a15956e… y dd62549f81b95408… (coinciden con SPLIT_AUDIT.json).
+  .venv\Scripts\python.exe -I research\claude_parallel_r25_validation\count_external_instruments.py
+      → counts_external_instruments.json (lee el .mgf.zst de la cache de R10, solo cabeceras).
+  build_evidencia.py → EVIDENCIA.json (ensambla los tres JSON y la matriz).
+
+======================================================================
+10. FUENTES PUBLICAS CONSULTADAS (fecha de acceso 2026-11-02; hashes en EVIDENCIA.json)
+======================================================================
+
+  kaggle.com/datasets/sanpier/casmi-spectrum-model-v1 (README, data_audit, sha256.json)
+  kaggle.com/datasets/ahmedberatozer/casmi26-spectrum-model-long (README, training_result)
+  kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet (README, SPLIT_AUDIT, MODEL_INPUTS,
+    FIVEFOLD_VALIDATION, VALIDATION_20261019, SOURCE_CHECK, split.parquet)
+  kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark (README, SUMMARY,
+    DIFFICULTY_METHOD, VALIDATION_20261020, carpeta de folds: README, SPLIT_METHOD, SUMMARY)
+  kaggle.com/datasets/dmitriigluzdov/casmi26-identity-disjoint-validation-folds (structures.parquet,
+    split_categories.csv)
+  kaggle.com/datasets/ahmedberatozer/casmi26-v3-models (code/casmi/traindata.py, library.py, pool.py)
+  kaggle.com/datasets/ahmedberatozer/casmi26-iceberg y casmi26-glacier (README, MANIFEST)
+  kaggle.com/datasets/megayak/casmi26-simulated-ranker-rows (README)
+  Listados de archivos (solo metadatos) de prvsiyan/casmi26-fp-models-v2, prvsiyan/casmi26-ranker-
+    features, ahmedberatozer/casmi26-fpnet-full1, prvsiyan/coconut-casmi26-candidates,
+    hengck23/hengck23-dreams-enveda-casmi26.
+  Locales: notebook 0,479 y congelado 0,465 decodificado (scratchpad de la revision, copias
+    identicas en experiments/r21_signal_confirmation_gpu_v2/diagnosis/public_modules/ por md5);
+    experiments/r23_teacher_student_enveda/public_training_audit/; R10 (cache, output, upload);
+    research/review_20261101/ y review_20261102/; data/train.parquet; E00 metric_keys.parquet;
+    data/external/coconut/coconut_structures.parquet.

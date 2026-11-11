@@ -1,0 +1,90 @@
+{
+  "status": "PASS_STATIC_SOURCE_DEPENDENCIES",
+  "source_sha256": "dd60e6df82856ddb055d8ad8c8a6399d6e7d318fe242a83a0b196a9574c6be64",
+  "frozen_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+  "minimum_sequence": [
+    2,
+    5,
+    26,
+    28,
+    30,
+    32
+  ],
+  "cells": [
+    {
+      "cell": 2,
+      "source_sha256": "0b72f1fbd6eeb6c58ed764b1894915f65e195db2b81b4452e81b12ecaab7d7ff",
+      "prior_global_dependencies": [],
+      "unresolved_top_level_globals": []
+    },
+    {
+      "cell": 5,
+      "source_sha256": "f1a45ae4e7c57b03ea350cb419bd572dbc07966dc817d6865f1d36bc451116e7",
+      "prior_global_dependencies": [],
+      "unresolved_top_level_globals": []
+    },
+    {
+      "cell": 26,
+      "source_sha256": "2fb4d2f329805d7cae230abe318c9a1901c4198692a7ef67134f82fccf7c5ec0",
+      "prior_global_dependencies": [
+        "FOLD",
+        "POP",
+        "glob",
+        "os",
+        "subprocess",
+        "sys",
+        "time"
+      ],
+      "unresolved_top_level_globals": []
+    },
+    {
+      "cell": 28,
+      "source_sha256": "c9107394ec784dfa3affd7cd9f62aa9fcbfeb8e3d5304a793b35f8b73d455f09",
+      "prior_global_dependencies": [],
+      "unresolved_top_level_globals": []
+    },
+    {
+      "cell": 30,
+      "source_sha256": "5064b6cd900543abbf28ae18783798f64a7676769260ce2f7c7bfc05a89dedda",
+      "prior_global_dependencies": [
+        "COMP",
+        "ICE_BUDGET",
+        "hashlib",
+        "os"
+      ],
+      "unresolved_top_level_globals": []
+    },
+    {
+      "cell": 32,
+      "source_sha256": "90af83b179e38273c2a3e7f6bd6719f3dabc062404f87c06b09664926f5a519e",
+      "prior_global_dependencies": [
+        "COMP",
+        "_n",
+        "json",
+        "os",
+        "subprocess",
+        "sys",
+        "time"
+      ],
+      "unresolved_top_level_globals": []
+    }
+  ],
+  "embedded_sources": {
+    "pv.py": "ac2e7c527f327cfe2acdef6c1a6128a0a360f1f91d5e3e0c8ade338a4a9078f6",
+    "pv_fp.py": "86a760b10a75f3b527a75fca8533e030783c3fd542daaca4711e051734914bcd",
+    "casmi_engine.py": "e461349b37f5097fa2c2e52cedc0716e6fa26567513bab0bb3841cc37e1d5b4f"
+  },
+  "required_runtime_adaptations": [
+    "Override COMP after26 before28",
+    "Allow only pinned benchmark path in28",
+    "Require IS_RERUN and unchanged COMP after30",
+    "Use exact pinned masked Engine2 computation patch32"
+  ],
+  "limitations": [
+    "Static module globals only; no environment/asset/kernel execution",
+    "Nested functions depend on their documented public mounts and packages"
+  ],
+  "notebook_executed": false,
+  "gpu_used": false,
+  "data_loaded": false
+}

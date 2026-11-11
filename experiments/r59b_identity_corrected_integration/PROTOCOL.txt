@@ -1,0 +1,34 @@
+R59B — corrected continuation of R59 after R60 identity audit
+2026-11-04. ETA15–30min; local GPU<=6GiB, CPU1,>=20GiB free. No remote push,
+submission, training or sealed-reserve access. Reminders remain paused.
+
+R59 original remains FAILED and immutable. R60 reproduced two original-SMILES
+versus normalized-cache identity mismatches, checked113217structures including
+12397reused public features, and independently replayed5120rankings. Nine lists
+changed identity entries; zero true ranks changed; all five incremental R58hits
+survive. All are already-observed development, not new confirmation.
+
+Inputs: R60corrected_panels.json frozen BEFORE its answer join. Identity is computed
+on exact output SMILES; public fingerprint features were generated directly from
+that same input with the unchanged public feature code. The original R10 baseline
+25 and protection masks remain unchanged for all512queries. Cached feature bytes
+are reused by exact original-SMILES identity from R60, never keyed by a transformed
+SMILES alone. No partial uncommitted R59fingerprint file is reused.
+
+Scientific specification is exactly R59: two pinned public scorers, uniform views;
+C0 baseline25, B1+primary100, Cmass+mass100, Cperm+permuted_mass16_100, deduplication
+by output metric identity. Original leader locked; whole list protected if
+library_max>=.87; k3,w.75 tail rule; new candidates have zero original rank prior.
+Numerical scores of all12800original candidates must replay R48 within.001.
+
+infer.py,rank.py,evaluate.py,audit.py are copied byte-identically from frozen R59.
+common.fused_order/bootstrap AST is unchanged; only experiment state name changes.
+Preparation changes only corrected candidate identity/feature reuse and receipts.
+No tuning of beam, weight or gate after viewing R60 results. Freeze before scoring.
+
+Preserve R59 gate and report it as a component development screen, not as a
+universal research stopping criterion: B1CI95 above original/C0/Cmass/Cperm,
+>=3new outside old context and all original leaders retained. This is NOT a full
+0.480stack rerun, nor proof of unseen-all-components generalization. Full-base
+bridge and domain/exposure design belong to R61/R67-A even if this screen fails.
+No automatic submission or selection of a successful control as a new primary.

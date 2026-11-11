@@ -1,5 +1,17 @@
 # Roadmap: señales para una solución robusta de CASMI
 
+**Objetivo vigente desde el 1-nov-2026: medalla de plata.** El cronograma basado
+en R10/R11 y la clasificación actual está en
+[CRONOGRAMA_PLATA_20261101.txt](CRONOGRAMA_PLATA_20261101.txt).
+La pausa del cierre histórico que aparece abajo ya fue revocada por Arturo;
+consultar `experiments/STATUS.txt` para el estado de las ejecuciones actuales.
+
+**Prioridad actualizada el 29-oct-2026 por Arturo:** investigar una contribución
+especializada que se integre con futuras bases públicas, evitando orientar el
+trabajo a microajustes del leaderboard. El orden estratégico vigente está en
+[ESTRATEGIA_INVESTIGACION.txt](ESTRATEGIA_INVESTIGACION.txt). Los resultados y el
+orden de trabajo que siguen documentan el cierre histórico del 5 de octubre.
+
 Fecha de cierre: 5 de octubre de 2026, hora de Perú. **Trabajo experimental pausado por Arturo.**
 Este documento propone trabajo futuro; no autoriza ejecuciones ni submissions.
 Estado y resultados: [CIERRE_20261005.md](CIERRE_20261005.md).

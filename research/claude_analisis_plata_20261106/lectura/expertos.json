@@ -1,0 +1,202 @@
+{
+ "resumen": "1) En R16–R20 el analista corrigió 65 primeras opciones del modelo propio R13 (semilla 8601): R16 10, R17 7, R18 12 y R20 36. Causó 15 daños: 7 frente a R13, 2 al seguir votos en la fase B, 1 frente a RRF y 5 frente a cobertura en R20.\n2) Criterios decisivos en las correcciones (codificación manual, aproximada): pérdidas neutras 35, iones diagnósticos/isótopos 32, masa y fórmula exacta 25, mitades complementarias 14, clases químicas 12, coherencia entre aductos 7, desempate 6, hipótesis de ion 5, energías 4, cobertura bruta 2, popularidad 0.\n3) Daños: en 13 de 15 decidió un desempate (voto de semillas o ID aleatorio) entre isómeros de igual fórmula. Masa y fórmula no causaron ninguno.\n4) 47 de 65 correcciones ya las daba el control de cobertura sin entrenar, y 51 la cobertura o el consenso de semillas. Solo 14 fueron aporte propio: 5 rescates al ampliar el pool, 8 de química propia y 1 desempate con suerte.\n5) 39 de 65 correcciones ocurrieron en pools donde la fórmula verdadera era única. Ahí no hubo ningún daño; todos los daños fueron en pools con isómeros.\n6) Es el perfil opuesto al error de la 0.479: en R10, 93 de 119 errores de orden pierden contra un isómero de igual fórmula (mediana de 23 candidatos).\n7) Por qué no se trasladan:\n   - catálogo cerrado con la respuesta presente, sin generación, así que no miden la clase 3;\n   - comparador débil (R13) y no la 0.479/0.480;\n   - selección por ambigüedad o por elementos raros (un prior trivial resolvía 27/30 en R18);\n   - consultas de train expuestas a los pesos públicos;\n   - ganancia concentrada en GNPS (Enveda solo +2/80).\n8) Sobre una base fuerte (R23) el mismo procedimiento dio 1 corrección y 6 daños, 5 de ellos por pérdidas neutras compatibles pero no exclusivas.\n9) Automatizar estos criterios (R19, R21) ayudó a la base débil, pero sobre la 0.479 no superó a un control simple de calidad de coincidencias.\n10) Automatizable offline, con los datos del test: masa y fórmula de fragmentos, pérdidas, iones diagnósticos, pares Cl/Br, coherencia entre vistas (108/400 moléculas con más de un aducto) y energías (341/400 con varias CE). El desempate entre isómeros de posición no se puede automatizar con información útil: haría falta RT, CCS o MSn, que el test no trae.\n11) Una prueba útil necesita la 0.480 exacta, un panel timsTOF no expuesto, recuperación abierta, clase 3 simulada (retirando la respuesta de los catálogos), estratos por número de isómeros y unas 500–1000 moléculas para poder ver +0.010.",
+ "informe_markdown": "# R16–R20: qué información hizo que el analista corrigiera al modelo y qué causó daños\n\n**Alcance.** Leí RESULTS, PROTOCOL y NEXT_STEPS, `evaluation.json`, `posthoc_analysis.json` y `predictions_A/B.json` de R16–R18; las 200 decisiones de R20 (`decisions/manual_batch_*.json`, también en el campo `choice` de `evaluation.json`); 12 dossiers de R20 (todos los de daño o desempate) y `diagnosis.json` de R19 y R20. Como contexto usé R21, R23, R40, `research/review_20261102/CONTRASTE_CODEX.txt` y `research/r66_blind_elimination/`. No abrí `sealed/answer_key.json`, `curator_private/` ni reservas. Trabajé en el scratchpad con CPU a un hilo y no escribí en el proyecto.\n\n**Método.** Leí cada caso y codifiqué a mano el criterio **decisivo** y los de apoyo (es INFERENCIA de un solo lector) en dos conjuntos:\n- 65 correcciones frente al comparador fijado de antemano, R13 semilla 8601: R16 A 10, R17 A 7, R18 A 12 y R20 36.\n- 15 daños: R17 4 y R20 3 frente a R13; 2 en que la fase B estropeó la A (R16 B19, R17 B37); R16 B07 frente a la fusión RRF; y 5 de R20 frente a la cobertura.\n\nUn conteo por palabras clave sobre las 270 decisiones da el mismo orden, aunque con ruido: pérdidas 200, cobertura 188, fórmula de fragmentos 141, energía 131 y votos/desempates 107. **R19 no tuvo analista**: automatizó las señales de R16–R18 y por eso mide si se pueden automatizar.\n\n## 1. Resultados de partida (HECHO)\n\n| Prueba | n | Analista top1 | R13 8601 | Cobertura sin entrenar | Corr./daños vs R13 |\n|---|---|---|---|---|---|\n| R16 (casos ambiguos) | 20 | A 12 · B 11 | 2 | 9 | 10/0 |\n| R17 (réplica) | 20 | A 10 · B 11 | 7 | 8 | 7/4 |\n| R18 (P/B/Si/Se/I) | 30 | 26 | 14 | 24 (prior trivial: 27) | 12/0 |\n| R19 (automático) | 200 | — | 137 | 129 | ampliación: 3/11 |\n| R20 (individual) | 200 | 170 | 137 | 145 (consenso: 145) | 36/3 (vs consenso 27/2; vs cobertura 31/6) |\n\n## 2. Criterios: correcciones, daños y automatización\n\nEn cada celda, «decisivo/aparece». Daños: R16–R20 (n=15) · R23 sobre base fuerte (n=6). Las cifras del test son del test visible (400 moléculas), sin etiquetas.\n\n| Criterio | Correcciones (n=65) | Daños | ¿Automatizable offline? | Datos necesarios |\n|---|---|---|---|---|\n| 1. Masa y fórmula (ppm del precursor; composición exacta de fragmentos ≤1 mDa) | **25/37** | **0/0** · 0 | Sí, y la base ya usa la masa. En R19 la composición exacta dio 2 corr./2 daños, ΔMRR +0.0008, IC con 0 | precursor y aducto (el test trae 7 aductos), masas con RDKit, subfórmulas acotadas por el candidato (σ≈1 mDa/2 ppm), control de desplazamiento nulo |\n| 2a. Coherencia entre aductos, polaridades y vistas (Na−H = 21.982) | 7/13 | 0/0 · 0 | Sí, pero solo con >1 vista: 108/400 moléculas del test tienen >1 aducto y 97/400 ambas polaridades. R21 la incluyó en su señal combinada, que no superó al control simple | espectros agrupados por `molecule_id`, tabla de desplazamientos |\n| 2b. Hipótesis de ion (agua en fuente, ventana por vista) | 5/9, todas fuera del pool original | 1/1 · 0. R20 por agua 1/5; R19 8 de 11 daños | Arriesgado. En el test el aducto M−H2O+H viene anotado y el precursor filtrado: no hay que adivinarlo | aducto anotado; error por vista, no la mediana |\n| 3. Pérdidas neutras (H2O, CO, CO2, NH3, HF, HCN, H2S, CH3OH, H3PO4, azúcares, residuos) | **35/49** | 1/6 · **R23 5/6** | Sí: tabla de masas exactas con SMARTS (R21 ya calculó pérdidas conectadas) | tabla de pérdidas con grupo compatible. Test: H2O 42/400, CO2 11, HF 10, CH3OH 9, azúcar o acilo 2/400 |\n| 4. Iones diagnósticos e isótopos (I⁻, PO3⁻/H2PO4⁻, BO2⁻, C3H9Si⁺, nucleobases, imonios, par Cl/Br) | **32/38**, ~mitad elemento raro o halógeno | 0/4 · 0 | Sí: tabla ion→subestructura y patrón isotópico en MS2 | tabla con fórmula y SMARTS. Test: par tipo Cl 38/400, tipo Br 12/400, tropilio 92/400, 130.065 29/400; iones de P/S/B/Si/I: 0 |\n| 5a. Cobertura bruta (1–2 cortes) | 2/9 | 2/2 · 0 | Ya automatizada: el control de cobertura acertaba 47 de las 65 correcciones | SMILES, enumerador de cortes, tolerancia |\n| 5b. Mitades complementarias (fragmento + pérdida = precursor) | 14/17 | 1/1 · R23 2 | Sí. La «calidad de coincidencias» de R21 fue el mejor control (R10: 0.4306 frente a base 0.4215) | igual que 5a, más error continuo y penalización por H |\n| 6. Coherencia entre energías | 4/7 | 1/2 · R23 2 | Parcial: 341/400 moléculas tienen >1 CE; las listas multivalor no se separan | `collision_energy_ev` por espectro |\n| 7. Popularidad / química común | 0/1 (implícito) | 0/0 | Sí (conteos de PubChem/COCONUT). Pero quitar el prior documental de la 0.479 mejoró R10 en +0.0064, y no sirve para clase 3 | conteos precalculados |\n| 8. Clases químicas (esteroide, glicósido, péptido, siloxano) | 12/19 | 0/0 · R23 2; además errores donde ambos fallaban (B10, B13, B15) | Parcial: clase del candidato por reglas; la clase desde el espectro (familias de R13) no mostró ventaja | reglas de clase; modelo espectro→clase sin NIST |\n| 9. Desempates (voto de semillas, consenso, ID aleatorio) | 6/13 | **13/13 · R23 6/6** | Trivial, pero no aporta información | ninguno; separar isómeros de posición exige datos que el test no trae (RT, CCS, MSn) |\n\n## 3. Hallazgos clave\n\n1. **La mayoría de las correcciones no necesitaba al analista** (HECHO). 47 de 65 ya las tenía el control de cobertura sin entrenar, y 51 de 65 la cobertura o el consenso de tres semillas. Solo 14 no las daba ningún control simple:\n   - 5 rescates fuera del pool original (X041, X050, X091, X103, X110);\n   - 8 casos de química propia dentro del pool (B01, B27, E13, E25, X039, X066, X123, X140), resueltos por fórmula exacta de fragmentos, pérdidas con clase química o iones de Si;\n   - 1 desempate por ID aleatorio que salió bien (B19).\n2. **Régimen de la ganancia** (HECHO calculado). 39 de 65 correcciones ocurrieron en pools donde la fórmula verdadera era única, y ningún daño (0/15) se produjo ahí. Los 15 daños estaban en pools con ≥2 candidatos de igual fórmula (5 con 2–5, 10 con ≥6). En R20, 19 de los 24 errores de elección conservaban la fórmula verdadera.\n3. **El voto produce daños.** El desempate fue decisivo en 13 de 15 daños. En X026, X036 y X084 la respuesta y la elegida tenían cobertura idéntica (0.5585, 0.8497 y 0.7462): el «daño frente a cobertura» es una moneda. El voto acertó en X046, X129, X162 y X179, y falló en X013, X026, X036, X084, X124 y X182.\n4. **Hipótesis de ion.** Elegir por pérdida de agua acertó 1 de 5 veces en R20 y causó 8 de los 11 daños de la ampliación de R19. Recuperar por vista individual acertó 4 de 5 en R20.\n5. **R18 está inflado.** El filtro trivial «tiene P/B/Si/Se/I» daba 27/30; sobre la mezcla de R19 solo 55/200.\n6. **Depende de la fuente.** En R20 GNPS pasó de 63/97 a 88/97, mientras que Enveda (el instrumento del test) solo de 60/80 a 62/80.\n7. **La automatización no supera al control simple.** R21-P1 automatizó cortes, error, pérdidas conectadas y coherencia entre vistas:\n   - en R20, sola: 154/200 (29 corr./12 daños);\n   - en R10 sobre la 0.479, sola: 64/384 (25/93);\n   - en fusión conservadora: +3/0 (ΔMRR +0.0086), sin superar la calidad de coincidencias.\n8. **Sobre una base fuerte, el analista daña.** En R23 la base acertó 98/100 y el analista 93/100: 1 corrección y 6 daños. Cinco de los seis vinieron de pérdidas compatibles pero no exclusivas (NH3 leído como amida primaria, CH2O como hidroximetilo, CO), junto con el acuerdo de puntuaciones de componentes.\n\n## 4. Por qué R16–R20 no se trasladan a la 0.480 ni al LB\n\n1. **Catálogo cerrado con la respuesta presente.** La respuesta estaba en los 20 pools de R16; en R19 todas las verdades existían en el catálogo de 263 971 estructuras. No hubo generación de novo, así que **no miden la clase 3**, ausente de PubChem y COCONUT por definición. R40: «listas cerradas con respuesta presente; en varios casos la fórmula es oráculo».\n2. **Comparador débil.** El rival fue R13 propio (2/20 en R16), no la 0.479/0.480. Las correcciones se cuentan frente a la semilla 8601, no frente al mejor control automático.\n3. **Selección no representativa.** R16 y R17 se eligieron por desacuerdo entre semillas; R18–R20 se enriquecieron con elementos raros (60/200), un prior que resolvía por sí solo 27 de 30 casos en R18.\n4. **Exposición.** Las consultas salen de train, con el que se reajustaron los pesos públicos: R23 dio 98/100 y bridge96 92/96 con la base. En ese régimen la 0.480 casi no tiene fallos que corregir.\n5. **Régimen de error distinto** (INFERENCIA). El analista ganó sobre todo eligiendo la fórmula (39 de 65 con fórmula única). En R10, 93 de los 119 errores de orden de la 0.479 pierden contra un isómero de igual fórmula (mediana de 23), justo donde el analista recurría al voto o dañaba.\n6. **Dominio.** La ganancia vino de GNPS, RIKEN y MassBank; en Enveda/timsTOF fue de +2/80.\n7. **Medición.** El MRR mezcla un prefijo manual con una cola automática; el cegamiento fue procedimental, con un único agente; la confianza no está calibrada.\n\n## 5. Qué tendría que cambiar en una prueba nueva\n\n1. Ejecutar la **0.480 exacta** sobre el panel y contar correcciones y daños frente a su top-25, con una regla de no daño fijada antes.\n2. Usar un panel **no expuesto** a los pesos públicos (matriz de exposición por motor), timsTOF con CE en eV, los aductos del test (incluidos M−H2O+H y M+CH2O2−H), química parecida a NP y 157–1159 Da.\n3. **Recuperación abierta**: el catálogo de la base (PubChem/COCONUT y su generador), sin insertar la respuesta; medir el recall aparte.\n4. **Clase 3 simulada**: retirar la estructura y sus alias por InChIKey14 de todos los catálogos y bibliotecas, comparar contra la 0.480 con catálogos intervenidos y exigir generación (diseño en `CLASS3_PRIMARY_REVIEW.txt`, líneas 59–102).\n5. **Estratificar** por número de candidatos de igual fórmula y por clase simulada 1/2/3. No seleccionar por desacuerdo ni por rareza; el analista no debe conocer el estrato.\n6. **Inferir la fórmula** en lugar de darla, y no usar `precursor_error_ppm` calculado con la verdad.\n7. **Fijar las señales automáticas antes**, compararlas con la calidad de coincidencias y registrar qué información cambió cada decisión y si existe en el test.\n8. **Tamaño suficiente.** Detectar +0.010 de MRR exige ~500–1000 moléculas (INFERENCIA: si el ~5 % de las consultas cambia con |Δ|≈0.5, el error estándar es ≈0.007 con n=500). Usar un custodio separado y congelar antes de abrir.\n\n## 6. Fuentes (archivo:línea)\n\n- `experiments/r16_blind_expert20/RESULTS.txt`: 36–56, 58–74; `posthoc_analysis.json`: 4–23; `PROTOCOL.txt`: 31–34.\n- `experiments/r17_blind_replication20/RESULTS.txt`: 15–21; `posthoc_analysis.json`: 5–104.\n- `experiments/r18_rare_elements_blind30/RESULTS.txt`: 18–37.\n- `experiments/r19_mixed_blind200/RESULTS.txt`: 30–58, 84–87; `NEXT_STEPS.txt`: 3–37; `diagnosis.json` (comparisons).\n- `experiments/r20_individual_blind200/RESULTS.txt`: 17–27, 45–52, 56–63, 78–86; `PROTOCOL.txt`: 33–44; `evaluation.json` (comparisons, cases); `diagnosis.json`; dossiers X013, X026, X036, X084, X124, X182, X119, X173, X046, X129, X162, X179.\n- `experiments/r21_connected_evidence/RESULTS.txt`: 35–58, 69–73.\n- `experiments/r23_teacher_student_enveda/RESULTS.txt`: 4–42; `teacher/decisions/Z007…Z098.json`.\n- `experiments/r40_evidence_leakage_audit/REVIEWED_RESULTS.txt`: 21–22.\n- `research/review_20261102/CONTRASTE_CODEX.txt`: 21–34, 43–47, 53–55.\n- `research/r66_blind_elimination/HISTORY_REVIEW.txt`: 82–106; `CLASS3_PRIMARY_REVIEW.txt`: 14–39, 59–102.\n- `data/test.parquet`: censo sin etiquetas, scripts en el scratchpad (`r16r20/`).",
+ "hallazgos": [
+  {
+   "titulo": "65 correcciones y 15 daños frente a los comparadores",
+   "detalle": "Frente al comparador fijado de antemano (R13 semilla 8601) el analista corrigió 65 primeras opciones: R16 A 10/20, R17 A 7/20, R18 A 12/30 y R20 36/200. Causó 7 daños: R17 4 (B29, B31, B33, B38) y R20 3 (X013, X119, X173). Hubo 8 daños más: la fase B estropeó la A en R16 B19 y R17 B37; R16 B07 frente a la fusión RRF; y 5 de R20 frente a cobertura (X026, X036, X084, X124, X182). R20 frente al consenso: 27 correcciones y 2 daños; frente a la cobertura: 31 y 6.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r16_blind_expert20/evaluation.json (comparisons)",
+    "experiments/r17_blind_replication20/RESULTS.txt:15-19",
+    "experiments/r18_rare_elements_blind30/evaluation.json (comparisons)",
+    "experiments/r20_individual_blind200/RESULTS.txt:17-27",
+    "experiments/r20_individual_blind200/evaluation.json (comparisons)"
+   ]
+  },
+  {
+   "titulo": "Criterios que decidieron las correcciones",
+   "detalle": "Codificación manual de un solo lector, criterio decisivo/aparece sobre 65 correcciones: pérdidas neutras 35/49; iones diagnósticos e isótopos 32/38; masa y fórmula exacta (ppm del precursor y composición de fragmentos ≤1 mDa) 25/37; mitades complementarias 14/17; clases químicas 12/19; coherencia entre aductos y vistas 7/13; desempate 6/13; hipótesis de ion o ampliación 5/9; energías 4/7; cobertura bruta 2/9; popularidad 0/1, solo implícita. El conteo por palabras clave sobre las 270 decisiones da el mismo orden.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "experiments/r16_blind_expert20/predictions_A.json",
+    "experiments/r17_blind_replication20/predictions_A.json",
+    "experiments/r18_rare_elements_blind30/predictions_A.json",
+    "experiments/r20_individual_blind200/decisions/manual_batch_01..20.json",
+    "scratchpad r16r20/manual_coding.py, classify.py"
+   ]
+  },
+  {
+   "titulo": "Los daños vienen de desempates entre isómeros",
+   "detalle": "El desempate (voto de semillas, consenso o ID aleatorio) fue decisivo en 13 de 15 daños. Las excepciones son X119 (pérdidas HCN/CO a 60 eV que cambiaron un líder unánime) y X173 (candidato que dependía de la hipótesis de agua). Masa y fórmula no decidieron ningún daño. En R17, los 4 daños de la fase A fueron órdenes por ID aleatorio entre regioisómeros.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "experiments/r17_blind_replication20/posthoc_analysis.json (B29, B31, B33, B37, B38)",
+    "experiments/r20_individual_blind200/evaluation.json (cases X013, X119, X173, X026, X036, X084, X124, X182)"
+   ]
+  },
+  {
+   "titulo": "Cobertura idéntica entre la respuesta y la elección en daños frente a cobertura",
+   "detalle": "En X026, X036 y X084 la respuesta correcta y la elegida tenían exactamente la misma cobertura (0.5585, 0.8497 y 0.7462) y la misma fórmula. X013 (0.828 frente a 0.8276) y X182 (0.8926 frente a 0.8859) estaban casi empatados. El acierto de la cobertura en esos casos es un desempate, no información. El voto de semillas acertó en X046, X129, X162 y X179 y falló en X013, X026, X036, X084, X124 y X182.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r20_individual_blind200/dossiers/X013.json, X026.json, X036.json, X084.json, X124.json, X182.json, X046.json, X129.json, X162.json, X179.json",
+    "experiments/r20_individual_blind200/evaluation.json"
+   ]
+  },
+  {
+   "titulo": "El 72 % de las correcciones ya lo daba la cobertura sin entrenar",
+   "detalle": "En 47 de 65 correcciones el control de cobertura sin entrenar (1 corte + 0.6 × extra de 2 cortes) ya ponía la respuesta primera; en 51 de 65 la tenía la cobertura o el consenso de tres semillas. Solo 14 no las daba ningún control simple: 5 rescates fuera del pool original (X041, X050, X091, X103, X110), 8 de química propia dentro del pool (B01, B27, E13, E25, X039, X066, X123, X140) y B19, un desempate por ID que salió bien.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r16_blind_expert20/evaluation.json",
+    "experiments/r17_blind_replication20/evaluation.json",
+    "experiments/r18_rare_elements_blind30/evaluation.json",
+    "experiments/r20_individual_blind200/evaluation.json (methods original_coverage/original_consensus)"
+   ]
+  },
+  {
+   "titulo": "La ganancia está en pools con fórmula única; los daños, en isómeros",
+   "detalle": "Por número de candidatos con la fórmula verdadera: 39 de 65 correcciones ocurrieron en pools con un solo candidato de esa fórmula, 15 en pools con 2–5 y 11 con ≥6. De los 15 daños, ninguno ocurrió con fórmula única, 5 con 2–5 y 10 con ≥6. En R20, 22 de las 36 correcciones fueron con fórmula única, y 19 de los 24 errores de elección conservaban la fórmula verdadera pero no la conectividad.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r20_individual_blind200/diagnosis.json (same_formula_candidates)",
+    "experiments/r16..r18/phase_A_cases.json + evaluation.json (true_formula)",
+    "experiments/r20_individual_blind200/RESULTS.txt:49-50"
+   ]
+  },
+  {
+   "titulo": "Perfil de error de la 0.479 en R10",
+   "detalle": "De 384 consultas, 133 no tienen la respuesta en el top-25 (105 ni siquiera en la unión de candidatos). De las 119 respuestas presentes pero mal ordenadas, en 93 (78.2 %) gana una molécula de igual fórmula, con una mediana de 23 candidatos de igual fórmula; en 78 solo hay isómeros por delante. Solo unas 26 tienen un top-1 de otra fórmula.",
+   "tipo": "hecho",
+   "fuentes": [
+    "research/review_20261102/CONTRASTE_CODEX.txt:43-47"
+   ]
+  },
+  {
+   "titulo": "El régimen donde ganaba el analista es minoritario en los fallos de la base",
+   "detalle": "El analista ganó sobre todo eligiendo la fórmula o un bloque con un elemento o ion específico. La 0.479 falla sobre todo entre isómeros de igual fórmula, que es donde el analista recurría al voto o causaba daños. Por eso no cabe esperar que sus criterios corrijan a la 0.480 en proporción parecida a R20.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "research/review_20261102/CONTRASTE_CODEX.txt:45",
+    "experiments/r20_individual_blind200/diagnosis.json"
+   ]
+  },
+  {
+   "titulo": "Hipótesis de agua: dañina; recuperación por vista: útil",
+   "detalle": "En R20, de 5 elecciones por hipótesis de agua solo acertó 1 (X103); X173 fue daño y X051, X093 y X105 fallaron. De 5 elecciones de la ventana directa por vista (±25 ppm), acertaron 4 (X041, X050, X091, X110). En R19 la ampliación automática subió la recuperación de 190/200 a 195/200, pero dio 3 correcciones y 11 daños con cobertura: 8 de los 11 daños los ganaron candidatos de agua. ΔMRR −0.031, IC95 [−0.059, −0.003].",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r20_individual_blind200/RESULTS.txt:45-52",
+    "experiments/r20_individual_blind200/diagnosis.json (origin_counts)",
+    "experiments/r19_mixed_blind200/RESULTS.txt:30-36",
+    "experiments/r19_mixed_blind200/NEXT_STEPS.txt:3-14"
+   ]
+  },
+  {
+   "titulo": "R18 está inflado por el prior del panel",
+   "detalle": "El control trivial (quedarse con candidatos que tengan P/B/Si/Se/I y elegir la mejor cobertura) logró 27/30, frente a 26/30 del analista. En 21 de 30 casos había un solo candidato con esos elementos, y 23 de 27 respuestas recuperadas no tenían rival de igual fórmula. En la mezcla de R19 el mismo control solo logró 55/200 y falló los 140 casos comunes.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r18_rare_elements_blind30/RESULTS.txt:22-27",
+    "experiments/r19_mixed_blind200/RESULTS.txt:56-58"
+   ]
+  },
+  {
+   "titulo": "Ganancia concentrada en bibliotecas externas",
+   "detalle": "Analista frente a R13 en R20, por fuente: GNPS 88/97 frente a 63/97 (25 correcciones, 0 daños); Enveda-180 (timsTOF, el instrumento del test) 62/80 frente a 60/80 (5 correcciones, 3 daños; frente a cobertura, 19 y 5); RIKEN 10/13 frente a 5/13; MassBank 10/10 frente a 9/10.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r20_individual_blind200/RESULTS.txt:79-81",
+    "experiments/r20_individual_blind200/evaluation.json"
+   ]
+  },
+  {
+   "titulo": "La automatización de los mismos criterios no supera a un control simple sobre la 0.479",
+   "detalle": "R21-P1 automatizó cortes conectados, error de masa, pérdidas desde el precursor y entre fragmentos, y coherencia entre vistas. Sola en R20: 154/200 (29 correcciones y 12 daños frente a R13). Sola en R10: 64/384 frente a 132/384 de la base (25 correcciones, 93 daños). En fusión conservadora: 132→135 (+3/0), ΔMRR +0.0086, IC [+0.0036, +0.0149]. Pero la calidad de coincidencias sin relaciones adicionales ya llegaba a 0.430580, frente a 0.430061 de R21.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r21_connected_evidence/RESULTS.txt:35-58"
+   ]
+  },
+  {
+   "titulo": "Sobre una base fuerte, el analista daña (R23)",
+   "detalle": "Base 98/100 frente a maestro 93/100: 1 corrección (Z094, pérdida de H2O+N2 desde un tetrazol) y 6 daños (Z007, Z021, Z025, Z027, Z050, Z098). Cinco de los seis se apoyaron en pérdidas compatibles pero no exclusivas (NH3 como amida primaria, CH2O como hidroximetilo, CO) y en el acuerdo de puntuaciones neural/ICE/GL. MRR 0.990→0.9617.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r23_teacher_student_enveda/RESULTS.txt:4-37",
+    "experiments/r23_teacher_student_enveda/teacher/decisions/Z007.json..Z098.json"
+   ]
+  },
+  {
+   "titulo": "Motivos documentados para no trasladar R16–R20",
+   "detalle": "Catálogo cerrado con la respuesta presente (R16: 20/20 pools; R19: todas las verdades en el catálogo de 263 971), sin generación de novo, así que no hay clase 3. Comparador R13 propio, no la 0.479/0.480. Selección por desacuerdo entre semillas (R16/R17) o enriquecida en elementos raros (60/200). Consultas de train expuestas a los pesos públicos (R23 98/100, bridge96 92/96). MRR con cola automática. Cegamiento procedimental de un solo agente.",
+   "tipo": "hecho",
+   "fuentes": [
+    "experiments/r16_blind_expert20/RESULTS.txt:36,71-74",
+    "experiments/r19_mixed_blind200/RESULTS.txt:10-11,84-87",
+    "experiments/r20_individual_blind200/PROTOCOL.txt:74-77",
+    "experiments/r40_evidence_leakage_audit/REVIEWED_RESULTS.txt:21-22",
+    "research/review_20261102/CONTRASTE_CODEX.txt:53-55",
+    "research/r66_blind_elimination/HISTORY_REVIEW.txt:82-87",
+    "research/r66_blind_elimination/PANEL_CORRECTION.txt:7-10"
+   ]
+  },
+  {
+   "titulo": "Información disponible en el test visible",
+   "detalle": "400 moléculas y 1213 espectros, todos timsTOF con CE en eV. 341/400 moléculas tienen más de un ajuste de CE, 108/400 más de un aducto y 97/400 ambas polaridades. Censo sin etiquetas (±3 mDa, intensidad ≥5 %), pérdidas desde el precursor: H2O 42, CO2 11, HF 10, CH3OH 9; azúcar o acilo solo 2. Iones PO3⁻, H2PO4⁻ y Cl⁻: 0. Pares isotópicos tipo Cl en 38 moléculas y tipo Br en 12. Tropilio 91.054 en 92 y 130.065 en 29.",
+   "tipo": "hecho",
+   "fuentes": [
+    "data/test.parquet (censo sin etiquetas)",
+    "scratchpad r16r20/test_np_census.py"
+   ]
+  }
+ ],
+ "ideas_para_plata": [
+  {
+   "idea": "Veto por fórmula en el top-k de la 0.480, solo entre fórmulas distintas",
+   "mecanismo": "Para cada consulta y sobre el top-10 de la 0.480 se calculan: el error del precursor con el aducto anotado; la fracción de intensidad de los 24 picos principales que explican subfórmulas del candidato a ≤1 mDa/2 ppm, con control de desplazamiento nulo como en R19; y la coherencia de los pares isotópicos Cl/Br en los fragmentos. Un candidato de OTRA fórmula solo puede subir por encima del top-1 si lo supera por un margen fijado en desarrollo. Nunca se reordena dentro de una misma fórmula.",
+   "evidencia": "HECHO: masa y fórmula fueron decisivas en 25/65 correcciones y en 0/15 daños; 39/65 correcciones ocurrieron con fórmula única. Los pares isotópicos decidieron X159, B20, B37 y X041. En R10, 26 de 119 errores de orden de la 0.479 tienen un top-1 de otra fórmula y 41 de 119 algún no-isómero delante (CONTRASTE_CODEX:45). En contra: la composición exacta automática de R19 dio 2 correcciones y 2 daños, con IC que incluye 0, y la base ya usa la masa.",
+   "moleculas_afectables": "Errores entre fórmulas distintas: ~7–11 % en R10 (Orbitrap); en el test timsTOF, con precursores limpios, probablemente menos. INFERENCIA: entre ~5 y 20 de unas 270 privadas serían candidatas a cambiar y 1–4 corregibles, ≈ +0.004–0.015 de MRR si llegan al top-1.",
+   "coste_y_riesgo": "CPU offline (RDKit y el enumerador de subfórmulas de R19 exact_formula.py), 1–2 días. Riesgo de daño bajo gracias a la compuerta. Riesgo alto de ganancia nula si la 0.480 ya capta la fórmula con sus scorers ICE/GL. Hay que medirlo en un panel no expuesto antes de enviar."
+  },
+  {
+   "idea": "Regla de no daño: congelar el orden de la base dentro de cada fórmula",
+   "mecanismo": "Cualquier señal o fusión nueva, propia o pública, solo puede mover candidatos entre fórmulas distintas. Dentro de una misma fórmula se conserva el orden de la 0.480, salvo que haya un ion diagnóstico exclusivo: explicable con ≤1 corte por un solo isómero, a ≤2 ppm y con intensidad ≥10 %.",
+   "evidencia": "HECHO: el desempate decidió 13/15 daños. En X026, X036 y X084 la respuesta y la elegida tenían cobertura idéntica. En R23 los 6 daños vinieron de reordenar candidatos cercanos con pérdidas no exclusivas. En R10, 93 de 119 errores de la 0.479 son entre isómeros y ninguna señal propia los resolvió (R21, R30 y R37 sin incremento).",
+   "moleculas_afectables": "Protege lo que la base ya acierta (~45–50 % en paneles externos). INFERENCIA: evita perder 1–3 moléculas privadas por cada señal fusionada; R23 dio 6 daños en 100.",
+   "coste_y_riesgo": "Coste mínimo. Riesgo: renunciar a pocas correcciones reales entre isómeros; en R16–R20 solo 11/65 correcciones ocurrieron en pools con ≥6 isómeros, y 4 de ellas fueron por voto."
+  },
+  {
+   "idea": "Clase 3: usar la evidencia de familia para elegir análogo y delta en el generador de la base, y colocar los generados en la cola",
+   "mecanismo": "1. Inferir la fórmula (idea 1). 2. Detectar bloques por iones diagnósticos, pérdidas y mitades complementarias. 3. Elegir análogos de PubChem/COCONUT que conserven esos bloques. 4. Generar variantes por el delta de fórmula, con el generador derive_rec de la 0.480 que se está reparando en R67b/R68. 5. Ordenarlas según qué fragmentos se desplazan Δ. 6. Insertarlas hacia los puestos 10–25 para no desplazar el top de la base.",
+   "evidencia": "HECHO: en R16–R20 la familia se identificaba aunque fallara la posición (B02, B03, B11, B22, B29, B33, B35, X026, X036, X084); en R20, 19 de 24 errores conservaban la fórmula. E5 generó 55/55 cuando se le daban la fórmula y el análogo; E8, sin ese oráculo, llegó a ~3.25 % en el top-25 (HISTORY_REVIEW). R67 detectó un delta erróneo (carboxyl_CH3) y un orden de transformaciones incompleto. No hay evidencia propia de aciertos en clase 3.",
+   "moleculas_afectables": "Clase 3: ≈39 % (estimación no oficial), unas 105 de ~270 privadas. INFERENCIA: si el generador acierta un 5–10 % con un puesto medio de 10–15, serían 0.5–1 molécula-equivalente (+0.002–0.004). El techo depende del recall del generador.",
+   "coste_y_riesgo": "Alto: días de trabajo, más CPU/GPU de Kaggle para validar con clase 3 simulada. El riesgo de diluir la lista es pequeño si va en la cola. El riesgo principal es el tiempo y que el generador no produzca la estructura."
+  },
+  {
+   "idea": "Coherencia multivista del test como evidencia de fórmula",
+   "mecanismo": "En moléculas con más de un aducto o polaridad, exigir que el fragmento neutro explicado en una vista reaparezca en las otras desplazado por la masa del aducto (Na−H 21.982; H⁺/H⁻ 2.015; formiato). Con varias CE, usar la supervivencia de los fragmentos grandes a baja energía. Entra como un término más del veto de la idea 1, nunca entre isómeros.",
+   "evidencia": "HECHO: la coherencia entre aductos fue decisiva en 7/65 correcciones (B08, B20, B24, E11, X027, X070, X117) sin ningún daño. La energía decidió 4/65, pero también 1 daño (X119) y 2 de R23. R21 incluyó la coherencia de vistas en su señal combinada sin medir su efecto aislado.",
+   "moleculas_afectables": "Test visible: 108/400 moléculas con más de un aducto y 97/400 con ambas polaridades, es decir ~70 de 270 privadas con el dato. INFERENCIA: decidiría en 1–3 casos.",
+   "coste_y_riesgo": "Bajo, solo CPU. Riesgo bajo si actúa solo entre fórmulas. Ganancia incierta."
+  },
+  {
+   "idea": "Medir antes de enviar: 0.480 exacta sobre un panel no expuesto con clase 3 simulada",
+   "mecanismo": "Panel timsTOF parecido a NP y no expuesto, con recuperación abierta y un estrato con la respuesta retirada de los catálogos (clase 3 simulada). Estratos por número de isómeros, 500–1000 moléculas. Se reportan correcciones y daños por estrato y el aporte sobre la calidad de coincidencias.",
+   "evidencia": "HECHO: R20 dio 85 % en catálogo cerrado, mientras que R23 sobre base fuerte dio 1 corrección y 6 daños; R16–R20 no midieron la 0.480 ni la clase 3. CLASS3_PRIMARY_REVIEW:59-102 define el diseño; R68 parece preparar el enmascarado de catálogos (no verificado).",
+   "moleculas_afectables": "Todas: sin esta medición, +0.010 (~3 de 270 moléculas) no se distingue del ruido.",
+   "coste_y_riesgo": "Horas de GPU de Kaggle y días de preparación. Riesgo de calendario (cierre el 14-dic). Ningún riesgo para el LB."
+  }
+ ],
+ "pendientes": [
+  "La codificación manual del criterio decisivo es de un solo lector: falta una segunda codificación independiente (acuerdo kappa) o reproducirla con reglas automáticas.",
+  "Auditar el código de la 0.480 (research/review_20261103/alexchilton_0480/) para ver si ICE/GL ya usan composición exacta de fragmentos y pares isotópicos antes de implementar la idea 1.",
+  "Calcular en las exportaciones de R10 (desarrollo ya observado, sin reservas) cuántos errores de la 0.479 tienen un top-1 de otra fórmula y si la evidencia de fórmula los separa; aquí solo se usaron los agregados de CONTRASTE_CODEX.",
+  "Revisar si el diseño de R68 (enmascarado de catálogos/PubChem) cumple los requisitos de la sección 5; solo hojeé sus notas, sin resultados.",
+  "El censo del test visible usó tolerancias heurísticas (±3 mDa, intensidad ≥5 %); falta uno anotado con fórmulas acotadas. Sigue sin conocerse la composición por clases del test oculto (16/45/39 es estimación no oficial).",
+  "Hacer un análisis de potencia formal del tamaño de panel necesario para detectar +0.010 de MRR, con la distribución real de cambios por consulta.",
+  "REPORT.html de R16–R20 no se leyó en detalle (solo las fuentes JSON/TXT); no se esperan datos distintos, pero no está verificado.",
+  "Archivos de trabajo (fuera del proyecto): C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\eb800354dc7f5661\\bb6026ce-3bad-4533-b013-dad300af9a83\\scratchpad\\r16r20\\ (manual_coding.py/.json, manual_tally.json, mention_counts.json, r20_table.tsv, test_np_census.py, informe.md)."
+ ]
+}

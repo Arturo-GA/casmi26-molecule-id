@@ -1,0 +1,53 @@
+R38 — sensibilidad pareada a metadatos ausentes
+04-nov-2026. Arturo autorizo continuar autonomamente hasta completar R39.
+R30-R37 cerrados; no repetirlos. R38 no entrena ni envia a Kaggle.
+
+Panel: TODAS las4096consultas de desarrollo YA OBSERVADO R34/R35, dos vistas
+fijas originales. No seleccionar un subconjunto despues de ver resultados.
+Mismos espectros, orden, picos, precursor, aductos, candidatos, checkpoints.
+No tocar ninguna reserva R32/R27fold0/R21/R22 ni trabajo publico de otros chats.
+
+Tres redes congeladas R34: pretrained,scratch,acquisition. Cuatro condiciones:
+original (predicciones existentes auditadas), hide_ce (conditions[:,1:5]=0),
+hide_instrument (instrument=0), hide_both (ambos cambios).
+El codigo0 denota dato ausente; NO representa un espectrometro nuevo ni simula
+fisicamente Orbitrap. No inventar energias ni cambiar picos para estas ablaciones.
+Validar que exactamente esos tensores cambian y el resto permanece identico.
+Replay12consultas originales y prueba transformada CPU/GPU antes del freeze.
+
+Inferencia completa de9combinaciones nuevas, todos los pares originales y limites
+de lotes R34. Media de logits corregidos sobre las dos vistas, igualR34/R35.
+Guardar/hash antes de evaluar. Sin nuevo ajuste ni eleccion de checkpoint.
+
+Primario: MRR25/Top1/Top3/Recall25 sobre la misma ventana20ppm y catalogo publico
+R35, maximo por identidad entre representaciones como R35. Reutilizar los indices
+de representaciones y grupos ya auditados de R36. No recomputar ventana ni pool.
+Tolerancia de empates1e-6, como R35; no ordenar masas por desempates exactos R37.
+Secundario: mismo catalogo condicionado a formula de R34, solo3556consultas
+con>=2candidatas; se declara como diagnostico con formula verdadera y respuesta
+presente, no recuperacion desplegable. Comparaciones pareadas con original.
+Bootstrap5000por scaffold_group, semilla38038; desarrollo repetido, no confirmacion.
+Informar cada brazo y condicion, con cobertura de metadata originalmente conocida,
+rarezas/soporte y controles. No interpretar un cero de cambio en entradas ya
+desconocidas como invariancia aprendida.
+
+Decision para R39 predefinida antes de inferencia:
+Existe sensibilidad material si pretrained pierde>=.02MRR y el IC95 de la
+diferencia ocultado-original tiene limite superior<0 en primario o secundario,
+para hide_ce,hide_instrument o hide_both. En ese caso R39 prioriza un piloto
+pareado de continuacion con dropout de condiciones frente a continuacion limpia.
+Si no hay esa sensibilidad, priorizar diversidad espectral/quimica del fit en
+R39 y no atribuir R37 a falta de metadata. Diseñar R39 despues de auditar R38;
+no elegir sus hiperparametros por respuestas externas R10 ni abrir reservas.
+
+Inventario previo: contar fit disponible y realmente presentado en R34 por
+instrumento, energia conocida/desconocida, fuente y elementos raros; comprobar
+separacion fit/interno/desarrollo y que negativos solo pertenecen a fit.
+No inferir causalidad de cambio de dominio a partir de esta ablacion: ocultar
+metadatos conserva la misma fisica y quimica de los espectros timsTOF originales.
+
+GPUlocal<=6GiB,CPU1,disco libre>=20GiB,FP32,sinTF32. Estimacion previa5-20min
+de calculo GPU mas preparacion/revision1-2h; refinar con smoke12antes de lanzar.
+Bloqueo/recibo unico,fuentes/codigo congelados,sin reintento automatico.
+Recalcular scores/metricas e inferencia de muestra para auditar resultados.
+Sin NIST, exploit de ID, instalacion, nuevos datos ni submission.

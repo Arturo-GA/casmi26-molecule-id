@@ -1,0 +1,64 @@
+{
+ "retrieved_utc": "2026-11-06T01:55:42.433117+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751373",
+ "topic": {
+  "id": 751373,
+  "title": "Which third-party pretrained spectrum models are OK? (MS2DeepScore, FIORA, SIRIUS/CSI:FingerID)",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751373",
+  "postDate": "2026-10-21T15:24:27.176Z",
+  "authorName": "GEN.CHOVY",
+  "authorUrl": "https://www.kaggle.com/oxazolidinone",
+  "votes": 1,
+  "commentCount": 6,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>Following up on the earlier clarification that any weights need the original training code plus permitted training data, could you confirm how this applies to a few commonly used open models and artifacts?</p>\n<ol>\n<li>Models trained only on public libraries (GNPS / MassBank / MoNA) with public training code, e.g. MS2DeepScore 2.0 or FIORA-OS: allowed?</li>\n<li>SIRIUS / CSI:FingerID: the training set isn't fully public and may include NIST, so I assume not allowed?</li>\n<li>Chemical language / graph models pretrained on PubChem structures only (no spectra), used just as a prior over candidates: allowed?</li>\n<li>For weights whose training code is public, is it enough to have the code and the permitted data, or does every intermediate file (e.g. a ranker's training table shipped in a public notebook) need to be reproducible bit-for-bit?</li>\n<li>PubChemLite (a CC BY 4.0 subset of PubChem) as a candidate source, with attribution: fine?</li>\n</ol>\n<p>Thanks, just want to make sure we don't build on something that gets disqualified later.</p>"
+ },
+ "comments": [
+  {
+   "id": 3543071,
+   "authorName": "David Healey",
+   "postDate": "2026-10-22T21:23:15.250Z",
+   "content": "<ol>\n<li>Models trained only on public libraries: correct, allowed</li>\n<li>SIRIUS / CSI:FingerID: correct, not allowed</li>\n<li>Chemical language / graph models correct, allowed</li>\n<li>We need the code that generates the intermediates as well</li>\n<li>Yes PubChem Lite is fine</li>\n</ol>",
+   "replies": [
+    {
+     "id": 3544243,
+     "authorName": "XZXZZX",
+     "postDate": "2026-10-25T03:25:55.170Z",
+     "content": "<p>Thank you for the answer. Two short follow-ups; a yes/no per item is enough.</p>\n<ol>\n<li><p>Intermediates (your point 4). Is it sufficient that the code that generates the intermediates (candidate tables, ranker training rows, etc.) and the permitted input data are available so they can be regenerated, or must the shipped intermediate files be reproducible bit-for-bit (for example, when an upstream public source such as COCONUT or PubChem has since released a newer version)?</p></li>\n<li><p>Using relationships across test spectra (thread 752297, which so far has only a participant reply). Is fully automated, label-free use of similarity between test spectra of different molecule_ids at inference time allowed, e.g. letting a confidently identified test molecule inform the ranking of candidates for a spectrally similar one?</p></li>\n</ol>\n<p>Thank you!</p>",
+     "replies": [
+      {
+       "id": 3545025,
+       "authorName": "David Healey",
+       "postDate": "2026-10-26T17:04:47.867Z",
+       "content": "<ol>\n<li><p>yes its sufficient to just make sure the code and permitted data are there; bit for bit reproducibility isn't required where versions are changing. However, we would ask that you provide a version number or download date so that it could be reproducible. </p></li>\n<li><p>yes its allowed</p></li>\n</ol>",
+       "votes": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3542486,
+   "authorName": "Satwik",
+   "postDate": "2026-10-22T00:52:22.177Z",
+   "content": "<p>I think a general rule to follow based on the hosts' previous comments is that both training data and training code need to be publicly available under a valid license for it to be eligible.</p>"
+  },
+  {
+   "id": 3542208,
+   "authorName": "GEN.CHOVY",
+   "postDate": "2026-10-21T15:43:04.610Z",
+   "content": "<p>Follow-up question on one specific case: coleygroup released MIST checkpoints on Zenodo (record 23303289) on Oct 20 under MIT, with the training code public. They are trained on MassSpecGym; the \"aug\" variant additionally uses simulated spectra from GLACIER-MSG. I assume these are allowed on the same basis as the GLACIER/ICEBERG MassSpecGym weights, but wanted to confirm since the augmented one is partly distilled from another model. Thanks!</p>",
+   "replies": [
+    {
+     "id": 3545007,
+     "authorName": "David Healey",
+     "postDate": "2026-10-26T16:45:52.370Z",
+     "content": "<p>yes allowed</p>"
+    }
+   ]
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

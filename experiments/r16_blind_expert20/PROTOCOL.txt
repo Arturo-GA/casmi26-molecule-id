@@ -1,0 +1,66 @@
+R16 — Prueba ciega de razonamiento químico, 20 casos nuevos
+Prerregistrado 2026-11-01 antes de selección, inferencia o lectura de respuestas.
+
+Objetivo: comprobar si revisión explícita de espectros y candidatos ayuda al
+identificador R13. Piloto diagnóstico, no demostración de mejora en Kaggle.
+No entrenamiento, submission, búsqueda de identidad por web ni lectura R10.
+R10 sigue separado; sus claves sólo sirven automáticamente como exclusiones.
+
+Separación de datos:
+prepare.py puede leer respuestas exclusivamente para excluir identidades ya
+entrenadas/evaluadas y guardar el archivo sealed/answer_key.json. Su salida a
+consola sólo contiene contadores. No imprimir identidades/filas de las consultas.
+Excluir todos los paneles previos listados, identidades R13 y R10 por clave;
+excluir también fórmulas/scaffolds de R6 y R13 (positivo supervisado), con auditoría.
+El catálogo de estructuras R6 permanece disponible: una estructura candidata
+conocida no equivale a ver el espectro etiquetado de la consulta.
+
+Reservorio máximo 128 moléculas de train público, priorizando GNPS/RIKEN/MassBank
+y Enveda, orden hash fijo. Aductos soportados, 150–600 Da, 4–40 candidatos en
+ventana de masa ±10ppm y al menos 5 picos válidos. Sin forzar la respuesta al
+catálogo ni filtrar según acierto/rango del modelo. Calidad/split pueden usar
+identidad de referencia offline; no su acierto. Conservar todos los espectros
+elegidos para el modelo y datos originales adicionales cuando estén disponibles.
+
+Inferencia congelada de tres semillas R6+R8 diferencial+R13 familia; peso familiar
+del archivo calibration.json previo. Comparador principal: semilla8601, fijada
+ahora; las otras dos semillas sólo cuantifican desacuerdo y son asistencia.
+La portabilidad de cálculos se comprueba con casos de referencia ya auditados
+antes de revelar casos nuevos. Todas las transformaciones y hashes se guardan.
+
+Elegir20 por ambigüedad observable, sin answer_key: desacuerdo entre semillas y
+margen pequeño de top1/top2 en puntuación R6+R8. Muestrear hasta5 por categoría
+en orden: varios aductos, varias energías conocidas, energía desconocida/vista
+pobre, otros candidatos cercanos. Vacantes se llenan por ambigüedad global.
+Los grupos son estratos de selección, no familias ni causas de fallo.
+No ver resultados ni reemplazar casos después de seleccionar.
+
+Identificadores B01..B20 y C01..Cnn aleatorios reproducibles; candidatos completos
+de cada pool en orden barajado. No imprimir etiquetas de referencia, fórmula
+verdadera, fuente/fila, SMILES verdadero, familia anotada ni error ppm verdadero.
+Sí permitir: m/z, intensidades, aductos, polaridad, instrumento, energía/unidad,
+calidad; fórmulas y propiedades calculadas para TODOS los candidatos.
+No consultar bibliotecas por espectro exacto ni buscar el nombre del compuesto.
+Se permite calculador de masas/fragmentos sin entrenamiento ni etiquetas.
+
+Fase A: razonamiento por caso, primera opción y ranking completo hasta25,
+confianza cualitativa, evidencia y objeciones. Congelar predictions_A.json y hash.
+Fase B: revelar puntuaciones/ranking de R13 (NO respuestas), permitir revisar
+decisiones; registrar cambios/razones y congelar predictions_B.json y hash.
+Sólo entonces evaluate.py verifica20 predicciones válidas por fase y abre respuestas.
+No modificar ninguno de los dos archivos después del desbloqueo.
+
+Evaluación: exactitud top1, top3, MRR@25, respuesta fuera del pool, errores
+corregidos/aciertos estropeados vsR13, comparación A/B y por nivel de confianza.
+Una molécula es una unidad, no tres observaciones por las tres semillas.
+Si el pool no contiene la respuesta, se cuenta fallo; no insertar respuesta.
+Reportar los20 casos, incluidos errores. IC y pruebas exactas descriptivas,
+muestra seleccionada y pequeña: no estimar leaderboard o medallas.
+
+Este cegamiento es procedimental, con archivos separados y hashes; el asistente
+no es un revisor clínico/químico independiente ni se afirma aislamiento seguro
+de memoria/preentrenamiento. No abrir sealed/ hasta que ambas fases estén fijadas.
+Persistir fallos y cambios de implementación antes de evaluar.
+
+Recursos: CPU1hilo/1núcleo, GPUlocal autorizada para inferencia congelada,
+cap6GiB, sin tocar RSNA ni procesos ajenos. Tiempo estimado1–2h con revisión.

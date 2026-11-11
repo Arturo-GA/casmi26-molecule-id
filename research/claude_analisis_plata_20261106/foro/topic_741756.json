@@ -1,0 +1,39 @@
+{
+ "retrieved_utc": "2026-11-06T02:08:04.092447+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741756",
+ "topic": {
+  "id": 741756,
+  "title": "Data leak: every test spectrum appears verbatim in train.parquet",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741756",
+  "postDate": "2026-09-17T07:12:39.975Z",
+  "authorName": "Nipon Sriwasut",
+  "authorUrl": "https://www.kaggle.com/nipon16840",
+  "votes": -6,
+  "commentCount": 3,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>Hi organizers, and thanks for putting this competition together — reviving CASMI is a great thing to do.</p>\n<p>I want to flag a leak I ran into while profiling the data, before it distorts the leaderboard. All 1,213 spectra in test.parquet are present in train.parquet as bitwise-identical rows, and those train rows carry normalized_smiles, inchikey14 and molecular_formula. That makes all 400 test molecules resolvable by exact lookup, with no modeling involved.</p>\n<p>I'm reporting this rather than using it, and I haven't submitted anything based on it.</p>\n<p>What I found\n1,213 / 1,213 test spectra have an exact match in train.parquet.\nMatches are bitwise identical — same num_peaks, and ms2_mzs / ms2_normalized_intensities compare equal under np.array_equal, not merely within a tolerance.\nAll 1,213 matches come from a single source library: enveda-180, instrument_type == 'timsTOF'.\n400 / 400 test molecules are resolved, each to exactly one inchikey14 — the molecule_id → inchikey14 mapping is 1:1, with no conflicts across the multiple spectra belonging to a molecule.\nThe adduct field agrees between the test row and its matched train row in 100% of cases.</p>\n<p>How to reproduce\nPrefilter on peak count and precursor m/z, then compare the raw arrays:\n`import numpy as np, pandas as pd, pyarrow.parquet as pq</p>\n<p>test = pd.read_parquet(\"test.parquet\")\ntest[\"n\"] = test.ms2_mzs.apply(len)\nby_n = {}\nfor pos, n in enumerate(test.n.values):\n    by_n.setdefault(int(n), []).append(pos)</p>\n<p>cols = [\"num_peaks\", \"precursor_mz\", \"inchikey14\", \"normalized_smiles\", \"ms2_mzs\",\n        \"ms2_normalized_intensities\"]\npf = pq.ParquetFile(\"train.parquet\")\nhits = {}\nfor rg in range(pf.metadata.num_row_groups):\n    df = pf.read_row_group(rg, columns=cols).to_pandas()\n    for row in df.itertuples(index=False):\n        for pos in by_n.get(int(row.num_peaks), ()):\n            if pos in hits or abs(row.precursor_mz - test.precursor_mz.values[pos]) &gt; 1e-4:\n                continue\n            if np.array_equal(np.asarray(row.ms2_mzs),\n                              np.asarray(test.ms2_mzs.values[pos])):\n                hits[pos] = row.inchikey14          # &lt;- the answer\n    if len(hits) == len(test):\n        print(\"all matched at row group\", rg + 1)   # -&gt; 9\n        break\nprint(len(hits), \"/\", len(test))                    # -&gt; 1213 / 1213`</p>\n<p>Runs in a few minutes — it stops at row group 9 of 21, because by then every test spectrum has already been matched.</p>\n<p>Worked examples\nmolecule_id    spectrum_id adduct  precursor m/z   peaks   formula recovered from train\nm_005e53    s_4d19d522  [M+H]+  375.0709    183 C18H19BrN2O2\nm_006153    s_3c74e9fe  [M+H]+  342.1569    219 C17H19N5O3\nm_00b5aa    s_04dffc2a  [M+H]+  307.2023    244 C17H26N2O3\nI'm deliberately not posting the recovered structures or the full mapping.</p>\n<p>Why it matters\nA plain spectral-library lookup against enveda-180 scores close to MRR@25 = 1.0 without learning anything about structure elucidation, which is the opposite of what the competition is trying to measure. Anyone who runs a routine nearest-neighbour baseline will stumble into this by accident, so the leaderboard will stop being informative fairly quickly.</p>\n<p>Suggested fix\nRemove the test molecules from train.parquet by inchikey14 — not just the identical spectra, since other replicate spectra of the same compounds are also in enveda-180 and would still allow near-exact retrieval. It would also be worth confirming that the intended held-out set really is disjoint from the public library at the structure level (ideally scaffold-level too), since the interesting part of CASMI is performance on molecules that are not in any reference library.</p>\n<p>Happy to share my verification script or re-run the check against a re-released dataset if that's useful.</p>"
+ },
+ "comments": [
+  {
+   "id": 3525232,
+   "authorName": "c-number",
+   "postDate": "2026-09-17T07:47:38.993Z",
+   "content": "<blockquote>\n  <p>test.parquet — the spectra to identify. One row per spectrum; the structure is not given. Note: the file you see is comprised of examples from the training dataset; it will be replaced by the hidden test set during re-run, and will be approximately the same size.</p>\n</blockquote>\n<p><a href=\"https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data\" target=\"_blank\">https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data</a></p>",
+   "votes": 5
+  },
+  {
+   "id": 3526274,
+   "authorName": "Shair Khan ✪",
+   "postDate": "2026-09-20T20:30:54.123Z",
+   "content": "<p>Huge thanks for responsibly flagging this before the leaderboard got totally ruined! Finding that $100\\%$ bitwise match with the enveda-180 library is a massive save for everyone trying to build actual $de$ $novo$ models.Really hope the organizers update train.parquet soon so we can get back to proper evaluation!</p>",
+   "votes": 2
+  },
+  {
+   "id": 3525288,
+   "postDate": "2026-09-17T11:59:18.670Z"
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

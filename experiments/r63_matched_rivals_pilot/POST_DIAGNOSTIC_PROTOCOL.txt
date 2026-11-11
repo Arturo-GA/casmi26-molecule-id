@@ -1,0 +1,29 @@
+R63 revisión posterior, 5 noviembre2026. CPU1, estimación5–10min.
+Diagnóstico sobre desarrollo ya observado; no nueva confirmación, ajuste,
+pesos elegidos, entrenamiento, nueva submission ni apertura de reservas.
+Conservar los resultados y checkpoints originales.
+
+La mejora masa/congelado y mezcla/congelado es consistente en este panel.
+Mezcla–masa=+0.000571, IC95[-0.006062,+0.007086]: la etiqueta automática
+MIXTURE_EXPLORATORY_SIGNAL NO establece ventaja de entrenar con la mezcla.
+Faltan un control de continuación con objetivo antiguo y evidencia externa.
+
+Preguntas nuevas prefijadas antes de calcular estos diagnósticos:
+1. ¿Mejora la ordenación entre candidatas de la misma fórmula verdadera?
+   Filtrar representaciones por fórmula SOLO para este diagnóstico oráculo;
+   no dar esa fórmula al predictor ni insertar la respuesta si desaparece.
+   Agrupar identidades después del filtro; conservar denominadores y ausencias.
+2. ¿Una corrección global, igual para todas las consultas, explica la ganancia?
+   Vector de corrección=promedio(logits_R63-logits_R34) sobre los128 casos FIT
+   ya seleccionados. Aplicarlo sin ajuste al R34 de las512 consultas internas.
+   Segundo control: usar solo la media escalar de ese vector, que cambia la
+   preferencia por densidad de huella. Ningún coeficiente se optimiza.
+3. ¿La corrección individual necesita el espectro correcto? En los29 controles
+   compatibles existentes, mantener R34 original y añadir únicamente la diferencia
+   R63-R34 calculada con espectros del donante compatible. Comparar con R63 original.
+   El control anterior sustituía el espectro entero y no aislaba el incremento.
+
+Mismos candidatos reales y puntuación de R63, empates1e-6; verificar replay exacto
+contra las métricas congeladas. IC95 pareado por esqueleto, descriptivo post hoc.
+El catálogo contiene las respuestas por construcción; no afirmar recuperación
+fuera del catálogo ni generalización para los pesos públicos.

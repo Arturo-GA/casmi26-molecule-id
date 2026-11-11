@@ -1,0 +1,101 @@
+R24 — Información observable entre isómeros, 2026-11-02.
+Fijado después del censo de metadatos y antes de comparar espectros.
+
+Objetivo: medir cuándo los espectros reales distinguen estructuras de igual fórmula, qué
+parte se confunde con la variación entre registros repetidos y si varias energías/aductos
+aportan evidencia adicional. No entrenar un modelo ni estimar un puntaje de Kaggle.
+R21/R22 permanecen en pausa. No abrir sus reservas ni usar NIST, GPU o submissions.
+
+Datos: exclusivamente train.parquet oficial y tabla de claves de métrica ya calculada.
+Primaria: enveda-180/timsTOF. Transferencia descriptiva separada: riken, massbank, mona,
+msdial y spectraverse. NP no tiene repeticiones elegibles; GNPS no conserva energía eV
+individual utilizable. No interpretar fuentes diferentes como réplicas independientes.
+Las fuentes externas pueden compartir espectros; no agruparlas para inflar n.
+
+Elegibilidad fijada: energía individual explícita en eV, 0<CE<=200; mismo valor a seis
+decimales (sin promediar energías mezcladas), mismo origen/instrumento/aducto/modo,
+precursor_error_ppm absoluto<=10, >=5 picos informados, aductos [M+H]+/[M-H]-/[M+Na]+.
+Comparar moléculas de fórmula molecular igual y clave de métrica distinta. Réplica:
+misma normalized_smiles exacta, misma clave, misma fórmula y condición. No convertir
+estereoisómeros/tautómeros con distinta SMILES en réplicas por compartir clave de métrica.
+Este diseño usa estructuras conocidas para formar los pares: diagnóstico ORACLE, no
+recuperación ciega ni reconstrucción de novo.
+
+Preprocesado: quitar picos no finitos/no positivos, ordenar m/z, sumar intensidades de
+masas exactamente duplicadas, normalizar suma=1. Hash de masas a 6 decimales y de
+intensidad relativa al máximo a 6 decimales; quitar copias así equivalentes dentro de
+cada estructura y condición. También excluir del panel principal cualquier par de
+referencia/consulta con ese hash idéntico entre identidades distintas; reportarlo como
+colisión ambigua de registro, sin elegir qué etiqueta es correcta. Mantener por separado
+el diagnóstico de estas colisiones para no ocultar su frecuencia.
+
+Picos informativos: m/z>=10, m/z<precursor-1.5 Da; intensidad>=0.001 del máximo dentro
+de esa ventana; mínimo 5 picos remanentes. Sin top-k. Tolerancia primaria de fragmentos:
+max(0.005 Da, 5ppm*max(mz_a,mz_b)), emparejamiento uno a uno por producto de intensidad
+descendente, desempate determinista. Sensibilidades predefinidas 0.002 y 0.010 Da como
+piso, sin elegir retrospectivamente la mejor.
+
+Comparadores fijos: coseno de intensidades sqrt (primario), coseno lineal, Dice de picos,
+similitud 1-JS/log(2) sin ponderación de entropía aprendida, coseno sqrt de pérdidas
+neutrales observadas y media 0.5*coseno_sqrt+0.5*entropía. Diagnóstico adicional: coseno
+sqrt con precursor incluido. No hay pesos de aprendizaje ni calibración con NIST.
+Estas son medidas de espectro contra espectro, no puntuaciones de Sanpier/ICEBERG/etc.
+Medir aportes de esos motores requeriría otra etapa con su exposición documentada.
+
+Panel de réplicas: usar todas las condiciones con >=2 claves y cada una con >=2 hashes
+de espectro distintos. Si varias SMILES comparten clave, elegir la SMILES elegible de
+menor hash estable, nunca la que da mejor separación. Elegir dos registros por hash de
+contenido (semilla fija) y hacer dos orientaciones consulta/referencia. Máximo 32 claves
+por condición, elegidas por hash, manteniendo el mismo conjunto en todos los brazos.
+No elegir pares por dificultad observada. Registrar toda exclusión y cobertura.
+
+Métrica primaria: probabilidad emparejada de que la similitud consulta-réplica sea mayor
+que consulta-isómero (empate=0.5), promediando primero dentro de identidad/condición y
+después por fórmula. Se reporta también media por consulta, Top1 con desempates
+fraccionales y rango recíproco esperado de empates en el pool diagnóstico, no MRR del
+sistema CASMI. IC95 por bootstrap de fórmula (2000, semilla 24021), para evitar contar
+muchas energías, pares o réplicas de una misma fórmula como casos independientes.
+
+Umbral de confusión con réplicas: separar fórmulas por hash, 30% calibración, 70%
+evaluación. El umbral es el percentil 5 de similitudes de réplica en calibración,
+ponderando por fórmula, por fuente e instrumento y aducto; solo si >=50 pares de réplica
+y >=10 fórmulas de calibración. No usar las etiquetas de evaluación para elegirlo.
+Reportar aceptación de réplicas y de isómeros por encima del umbral en evaluación.
+Es solapamiento operativo con las réplicas, no imposibilidad física demostrada.
+Si no hay tamaño suficiente, no fabricar un umbral ni mezclar dominios para obtenerlo.
+
+Energía: dentro de las mismas moléculas y candidatos, comparar 40 eV contra media fija
+20/40/60 eV cuando todos tengan las tres energías. Contrastes secundarios 20 y 60 eV.
+Mismo origen, instrumento, aducto y fórmula; las dos referencias por energía se eligen
+sin resultados. No asumir que distintas filas pertenecen a la misma inyección. Fuente
+externa sin esos tres niveles no se fuerza a equivalencia. Aductos: si hay cobertura,
+comparar [M+H]+ a 40 eV contra media H+/H- a 40 eV con mismo pool; Na+ descriptivo.
+Las mejoras deben conservar signo en las dos orientaciones; resultados con <30 fórmulas
+se consideran pequeños/descriptivos. No seleccionar un nuevo modelo con este panel.
+
+Panel amplio secundario: hasta 10000 pares de isómeros Enveda con 20/40/60 eV completos
+y [M+H]+, por selección hash de metadatos, máximo 3 pares por fórmula. Un registro por
+identidad/energía. Medir similitud por energía, precursor incluido/excluido y fracción
+de pares con coseno>=0.95 en cada energía y en todas. Sin réplicas no es tasa de acierto
+ni techo de identificación; permite localizar diferencias espectrales y examinar
+familias. Duplicados de contenido entre etiquetas se reportan aparte.
+
+Decisiones: si las medidas distinguen isómeros sobre las réplicas y una segunda vista
+mejora de forma emparejada, investigar qué fragmentos/energías aportan esa diferencia.
+Si un grupo se solapa con réplicas, examinar ruido, representación y calidad de datos;
+no declarar inútiles todos los reordenadores por un umbral arbitrario del 50%.
+No ajustar pesos sobre este análisis y llamarlo confirmación independiente después.
+
+Limitaciones: faltan IDs de adquisición, lotes y réplicas biológicas/técnicas verificadas;
+registros distintos son réplicas candidatas, no garantía de experimentos independientes.
+La selección por repetición puede sesgar hacia ciertas familias. Los pesos públicos
+pueden haber visto estos datos; por eso no se utilizan aquí para reclamar generalización.
+
+Validación: fixtures de identidad, espectros disjuntos, permutación de picos, tolerancia,
+simetría, normalización y empates; recomputación independiente de una muestra con
+asignación óptima para detectar sesgo del emparejamiento greedy. Verificar que ningún
+query comparte hash con su réplica, que todos los negativos son otra clave de igual
+fórmula/condición, y que el contraste multivista conserva pool y fórmulas.
+
+Estimación 2–4 h con CPU local 1 hilo. Registrar progreso, archivos, hashes y tiempos.
+Sin proceso coordinador, automatización, entrenamiento GPU ni cambios a submissions.

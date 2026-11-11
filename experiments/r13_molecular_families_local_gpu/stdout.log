@@ -1,0 +1,114 @@
+[19.1s] GPU PREFLIGHT PASS
+[20.1s] REAL DATA GPU PREFLIGHT PASS {"structure": 0.6967114806175232, "families": 0.6928053498268127, "metadata": 0.6967257261276245, "fingerprint": 0.692735493183136}
+[24.0s] STAGE ENCODING {"seed": 8601}
+[24.4s] ENCODE external 8601 0/12000
+[26.3s] ENCODE external 8601 4096/12000
+[28.2s] ENCODE external 8601 8192/12000
+[30.1s] ENCODE heldout 8601 0/2741
+[31.6s] RESOURCE PLAN {"status": "PASS", "models": 12, "max_epochs": 60, "measurements": {"structure": {"step_seconds": 0.005166666666506596, "validation_seconds": 0.01599999999962165, "epoch_seconds": 0.3184999999903084}, "families": {"step_seconds": 0.00783333333341337, "validation_seconds": 0.0, "epoch_seconds": 0.446500000004562}, "metadata": {"step_seconds": 0.0051666666668097605, "validation_seconds": 0.0, "epoch_seconds": 0.29450000000815635}, "fingerprint": {"step_seconds": 0.0026666666666036085, "validation_seconds": 0.0, "epoch_seconds": 0.15199999999640568}}, "estimated_upper_remaining_seconds": 818.0699999998978, "hard_timeout_seconds": 10800}
+[31.6s] STAGE TRAINING {"seed": 8601, "head": "structure"}
+[31.8s] EPOCH structure_8601 {"epoch": 1, "train_bce": 0.33916386412946803, "validation_bce": 0.14273285759301008, "seconds": 0.21899999999914144}
+[32.7s] EPOCH structure_8601 {"epoch": 5, "train_bce": 0.05332620618374724, "validation_bce": 0.09414068086363866, "seconds": 0.2029999999995198}
+[33.7s] EPOCH structure_8601 {"epoch": 10, "train_bce": 0.0199256514346129, "validation_bce": 0.1164615128832391, "seconds": 0.18800000000010186}
+[34.2s] STAGE TRAINING {"seed": 8601, "head": "families"}
+[34.4s] EPOCH families_8601 {"epoch": 1, "train_bce": 0.31071217358112335, "validation_bce": 0.15428526888132812, "seconds": 0.20300000000133878}
+[35.2s] EPOCH families_8601 {"epoch": 5, "train_bce": 0.13621632970477404, "validation_bce": 0.1362478493412558, "seconds": 0.18800000000010186}
+[36.3s] EPOCH families_8601 {"epoch": 10, "train_bce": 0.12746949219389966, "validation_bce": 0.1322889434100737, "seconds": 0.18800000000010186}
+[37.3s] EPOCH families_8601 {"epoch": 15, "train_bce": 0.12161354014748021, "validation_bce": 0.1306964793930883, "seconds": 0.2029999999995198}
+[38.4s] EPOCH families_8601 {"epoch": 20, "train_bce": 0.11602904216239326, "validation_bce": 0.13115383048946366, "seconds": 0.2039999999997235}
+[39.4s] EPOCH families_8601 {"epoch": 25, "train_bce": 0.11016562835950601, "validation_bce": 0.13259476829308967, "seconds": 0.20300000000133878}
+[39.4s] STAGE TRAINING {"seed": 8601, "head": "metadata"}
+[39.6s] EPOCH metadata_8601 {"epoch": 1, "train_bce": 0.3599574244336078, "validation_bce": 0.1645770025789558, "seconds": 0.2039999999997235}
+[40.5s] EPOCH metadata_8601 {"epoch": 5, "train_bce": 0.15418095180862829, "validation_bce": 0.15259891767030742, "seconds": 0.2180000000007567}
+[41.5s] EPOCH metadata_8601 {"epoch": 10, "train_bce": 0.1525615645866645, "validation_bce": 0.1516809479986549, "seconds": 0.2039999999997235}
+[42.5s] EPOCH metadata_8601 {"epoch": 15, "train_bce": 0.15160493317403292, "validation_bce": 0.1506889694487797, "seconds": 0.20300000000133878}
+[43.5s] EPOCH metadata_8601 {"epoch": 20, "train_bce": 0.15105356432889638, "validation_bce": 0.15021647712407418, "seconds": 0.2029999999995198}
+[44.6s] EPOCH metadata_8601 {"epoch": 25, "train_bce": 0.15034883351702438, "validation_bce": 0.1507481339287768, "seconds": 0.18800000000010186}
+[45.4s] STAGE TRAINING {"seed": 8601, "head": "fingerprint"}
+[45.5s] EPOCH fingerprint_8601 {"epoch": 1, "train_bce": 0.2756378472243485, "validation_bce": 0.10019339238755723, "seconds": 0.11000000000058208}
+[46.0s] EPOCH fingerprint_8601 {"epoch": 5, "train_bce": 0.08347517604890622, "validation_bce": 0.08361690900690638, "seconds": 0.10899999999855936}
+[46.7s] EPOCH fingerprint_8601 {"epoch": 10, "train_bce": 0.08087132067272537, "validation_bce": 0.0818287633420371, "seconds": 0.125}
+[47.3s] EPOCH fingerprint_8601 {"epoch": 15, "train_bce": 0.0794260123450505, "validation_bce": 0.08104686088478365, "seconds": 0.125}
+[48.0s] EPOCH fingerprint_8601 {"epoch": 20, "train_bce": 0.07842260089359786, "validation_bce": 0.08049135146164658, "seconds": 0.125}
+[48.7s] EPOCH fingerprint_8601 {"epoch": 25, "train_bce": 0.0775368713626736, "validation_bce": 0.0801740507697474, "seconds": 0.125}
+[49.3s] EPOCH fingerprint_8601 {"epoch": 30, "train_bce": 0.07677858558140303, "validation_bce": 0.08006653476713343, "seconds": 0.11000000000058208}
+[49.9s] EPOCH fingerprint_8601 {"epoch": 35, "train_bce": 0.07610079704930908, "validation_bce": 0.0799591678146191, "seconds": 0.125}
+[50.6s] EPOCH fingerprint_8601 {"epoch": 40, "train_bce": 0.07542269441642259, "validation_bce": 0.07990256065099444, "seconds": 0.125}
+[51.3s] EPOCH fingerprint_8601 {"epoch": 45, "train_bce": 0.07475394637961137, "validation_bce": 0.08005775439421062, "seconds": 0.14099999999962165}
+[51.6s] STAGE ENCODING {"seed": 8602}
+[51.8s] ENCODE external 8602 0/12000
+[53.7s] ENCODE external 8602 4096/12000
+[55.5s] ENCODE external 8602 8192/12000
+[57.3s] ENCODE heldout 8602 0/2741
+[58.5s] STAGE TRAINING {"seed": 8602, "head": "structure"}
+[58.8s] EPOCH structure_8602 {"epoch": 1, "train_bce": 0.33933082615074356, "validation_bce": 0.1367451984513899, "seconds": 0.21899999999914144}
+[59.6s] EPOCH structure_8602 {"epoch": 5, "train_bce": 0.050600181872907435, "validation_bce": 0.09429912986590644, "seconds": 0.2029999999995198}
+[60.8s] EPOCH structure_8602 {"epoch": 10, "train_bce": 0.018643222945301158, "validation_bce": 0.11988799002629337, "seconds": 0.25}
+[61.3s] STAGE TRAINING {"seed": 8602, "head": "families"}
+[61.5s] EPOCH families_8602 {"epoch": 1, "train_bce": 0.30419626322231796, "validation_bce": 0.1551514136678332, "seconds": 0.2029999999995198}
+[62.3s] EPOCH families_8602 {"epoch": 5, "train_bce": 0.1363714353034371, "validation_bce": 0.13480311426247085, "seconds": 0.2029999999995198}
+[63.4s] EPOCH families_8602 {"epoch": 10, "train_bce": 0.12843010456938492, "validation_bce": 0.13214442879923757, "seconds": 0.2029999999995198}
+[64.5s] EPOCH families_8602 {"epoch": 15, "train_bce": 0.12192091404607422, "validation_bce": 0.1310985750272979, "seconds": 0.21900000000096043}
+[65.5s] EPOCH families_8602 {"epoch": 20, "train_bce": 0.11651726478808805, "validation_bce": 0.12953427458984607, "seconds": 0.21899999999914144}
+[66.7s] EPOCH families_8602 {"epoch": 25, "train_bce": 0.11107650144319785, "validation_bce": 0.13115032991611697, "seconds": 0.26599999999962165}
+[67.3s] STAGE TRAINING {"seed": 8602, "head": "metadata"}
+[67.6s] EPOCH metadata_8602 {"epoch": 1, "train_bce": 0.3466930048246133, "validation_bce": 0.164327594954753, "seconds": 0.2029999999995198}
+[68.4s] EPOCH metadata_8602 {"epoch": 5, "train_bce": 0.15376305619352743, "validation_bce": 0.1520343439760159, "seconds": 0.18699999999989814}
+[69.6s] EPOCH metadata_8602 {"epoch": 10, "train_bce": 0.1525164207345561, "validation_bce": 0.1514045380206648, "seconds": 0.2029999999995198}
+[70.7s] EPOCH metadata_8602 {"epoch": 15, "train_bce": 0.1516655009043844, "validation_bce": 0.15074793880887963, "seconds": 0.21899999999914144}
+[71.8s] EPOCH metadata_8602 {"epoch": 20, "train_bce": 0.15100813304123126, "validation_bce": 0.14991341580669273, "seconds": 0.2029999999995198}
+[72.9s] EPOCH metadata_8602 {"epoch": 25, "train_bce": 0.15029867856126083, "validation_bce": 0.15035430874693154, "seconds": 0.2029999999995198}
+[73.8s] STAGE TRAINING {"seed": 8602, "head": "fingerprint"}
+[74.0s] EPOCH fingerprint_8602 {"epoch": 1, "train_bce": 0.2772260578839402, "validation_bce": 0.10100377927719906, "seconds": 0.14099999999962165}
+[74.6s] EPOCH fingerprint_8602 {"epoch": 5, "train_bce": 0.08331371726174104, "validation_bce": 0.08348485207152274, "seconds": 0.125}
+[75.2s] EPOCH fingerprint_8602 {"epoch": 10, "train_bce": 0.0810271883873563, "validation_bce": 0.08197409372890606, "seconds": 0.10900000000037835}
+[75.9s] EPOCH fingerprint_8602 {"epoch": 15, "train_bce": 0.0796868438391309, "validation_bce": 0.08119735061750297, "seconds": 0.125}
+[76.6s] EPOCH fingerprint_8602 {"epoch": 20, "train_bce": 0.07866880552549112, "validation_bce": 0.08065281923518733, "seconds": 0.14099999999962165}
+[77.4s] EPOCH fingerprint_8602 {"epoch": 25, "train_bce": 0.07779896769084428, "validation_bce": 0.08040049368073804, "seconds": 0.10900000000037835}
+[78.1s] EPOCH fingerprint_8602 {"epoch": 30, "train_bce": 0.0770797568716501, "validation_bce": 0.08020978295887743, "seconds": 0.10900000000037835}
+[78.7s] EPOCH fingerprint_8602 {"epoch": 35, "train_bce": 0.07631371640845348, "validation_bce": 0.0800727523359768, "seconds": 0.125}
+[79.3s] EPOCH fingerprint_8602 {"epoch": 40, "train_bce": 0.07553644968490851, "validation_bce": 0.08009427432748607, "seconds": 0.10900000000037835}
+[79.7s] STAGE ENCODING {"seed": 8603}
+[79.9s] ENCODE external 8603 0/12000
+[81.9s] ENCODE external 8603 4096/12000
+[83.7s] ENCODE external 8603 8192/12000
+[85.7s] ENCODE heldout 8603 0/2741
+[86.9s] STAGE TRAINING {"seed": 8603, "head": "structure"}
+[87.2s] EPOCH structure_8603 {"epoch": 1, "train_bce": 0.33606120238178655, "validation_bce": 0.13976469236974104, "seconds": 0.2180000000007567}
+[88.0s] EPOCH structure_8603 {"epoch": 5, "train_bce": 0.05350420663231298, "validation_bce": 0.09357492149427847, "seconds": 0.2029999999995198}
+[89.1s] EPOCH structure_8603 {"epoch": 10, "train_bce": 0.019538132228741522, "validation_bce": 0.11663021778128961, "seconds": 0.17199999999866122}
+[89.7s] STAGE TRAINING {"seed": 8603, "head": "families"}
+[90.0s] EPOCH families_8603 {"epoch": 1, "train_bce": 0.2997160271594399, "validation_bce": 0.15209433122077382, "seconds": 0.2029999999995198}
+[90.8s] EPOCH families_8603 {"epoch": 5, "train_bce": 0.13352572172880173, "validation_bce": 0.13341034871850402, "seconds": 0.2029999999995198}
+[91.9s] EPOCH families_8603 {"epoch": 10, "train_bce": 0.1255194915360526, "validation_bce": 0.13184272916446305, "seconds": 0.23399999999855936}
+[93.0s] EPOCH families_8603 {"epoch": 15, "train_bce": 0.12003718669477262, "validation_bce": 0.12978697964922395, "seconds": 0.21899999999914144}
+[94.1s] EPOCH families_8603 {"epoch": 20, "train_bce": 0.11520387487191903, "validation_bce": 0.1310898486494351, "seconds": 0.2029999999995198}
+[95.2s] EPOCH families_8603 {"epoch": 25, "train_bce": 0.10984789344825242, "validation_bce": 0.13266403352167397, "seconds": 0.20300000000133878}
+[96.1s] STAGE TRAINING {"seed": 8603, "head": "metadata"}
+[96.3s] EPOCH metadata_8603 {"epoch": 1, "train_bce": 0.3449454017375645, "validation_bce": 0.16457573680132564, "seconds": 0.2029999999995198}
+[97.1s] EPOCH metadata_8603 {"epoch": 5, "train_bce": 0.15410788553325752, "validation_bce": 0.15172871120444054, "seconds": 0.2039999999997235}
+[98.2s] EPOCH metadata_8603 {"epoch": 10, "train_bce": 0.152749754880604, "validation_bce": 0.15192866381185607, "seconds": 0.18699999999989814}
+[99.2s] EPOCH metadata_8603 {"epoch": 15, "train_bce": 0.1517070967115854, "validation_bce": 0.15076606456082903, "seconds": 0.21899999999914144}
+[100.4s] EPOCH metadata_8603 {"epoch": 20, "train_bce": 0.1511702329704636, "validation_bce": 0.15036537862906824, "seconds": 0.23399999999855936}
+[101.5s] EPOCH metadata_8603 {"epoch": 25, "train_bce": 0.15047327899619153, "validation_bce": 0.15043013058907503, "seconds": 0.2029999999995198}
+[102.5s] EPOCH metadata_8603 {"epoch": 30, "train_bce": 0.14992041885852814, "validation_bce": 0.14986883363639594, "seconds": 0.18800000000010186}
+[103.5s] EPOCH metadata_8603 {"epoch": 35, "train_bce": 0.1493413593423994, "validation_bce": 0.1498503203580362, "seconds": 0.1720000000004802}
+[103.9s] STAGE TRAINING {"seed": 8603, "head": "fingerprint"}
+[104.1s] EPOCH fingerprint_8603 {"epoch": 1, "train_bce": 0.28450606606508555, "validation_bce": 0.10066578980155202, "seconds": 0.125}
+[104.6s] EPOCH fingerprint_8603 {"epoch": 5, "train_bce": 0.08290200876562219, "validation_bce": 0.08309245431892738, "seconds": 0.10999999999876309}
+[105.3s] EPOCH fingerprint_8603 {"epoch": 10, "train_bce": 0.08027049859887675, "validation_bce": 0.0813708409211577, "seconds": 0.1400000000012369}
+[106.0s] EPOCH fingerprint_8603 {"epoch": 15, "train_bce": 0.07884940701095682, "validation_bce": 0.08069408580089919, "seconds": 0.125}
+[106.7s] EPOCH fingerprint_8603 {"epoch": 20, "train_bce": 0.07789115803806405, "validation_bce": 0.08027313957235395, "seconds": 0.10900000000037835}
+[107.3s] EPOCH fingerprint_8603 {"epoch": 25, "train_bce": 0.07705072529221836, "validation_bce": 0.08008111174307761, "seconds": 0.125}
+[108.0s] EPOCH fingerprint_8603 {"epoch": 30, "train_bce": 0.07638965900007047, "validation_bce": 0.07987192578475844, "seconds": 0.14099999999962165}
+[108.6s] EPOCH fingerprint_8603 {"epoch": 35, "train_bce": 0.07572446057670995, "validation_bce": 0.0798061550805346, "seconds": 0.10899999999855936}
+[109.3s] EPOCH fingerprint_8603 {"epoch": 40, "train_bce": 0.07508210857447825, "validation_bce": 0.07987034616224528, "seconds": 0.125}
+[110.0s] EPOCH fingerprint_8603 {"epoch": 45, "train_bce": 0.07437892571875923, "validation_bce": 0.0799301067400071, "seconds": 0.125}
+[111.3s] STAGE SCORING {"seed": 8601}
+[115.8s] STAGE SCORING {"seed": 8602}
+[120.2s] STAGE SCORING {"seed": 8603}
+[124.3s] STAGE CALIBRATING {}
+[126.8s] FUSION WEIGHTS FROZEN {"families": 0.05, "metadata": 0.1, "fingerprint": 0.0, "permuted": 0.0}
+[126.8s] STAGE EVALUATING_AND_AUDITING {}
+[131.6s] R13 COMPLETE {"primary": {"delta_mrr25": 0.0008237916571772168, "ci95": [0.000505263560626164, 0.0012045091039676699], "per_seed_delta": [0.0008943853053679788, 0.0008637801299369954, 0.0007132095362266759], "per_source_delta": {"all": 0.0008237916571772168}, "n": 741, "dependency_groups": 450, "bootstrap": "Poisson grouped"}, "promising": true, "semantic_specific": false}
+[131.9s] STAGE COMPLETE_AUDITED {}

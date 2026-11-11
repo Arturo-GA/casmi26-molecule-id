@@ -1,0 +1,91 @@
+R25 — Reproducción de diferencias entre isómeros cercanos
+2 de noviembre de 2026. COMPLETE_AUDITED; hipótesis ensayada NO ADOPTADA.
+
+DECISIÓN
+No entrenar una red ni lanzar GPU para escalar el filtro de picos estables
+ensayado. Contiene información, pero pierde frente a conservar todas las
+intensidades con la misma distancia L1. Esto refuta esta regla de selección,
+no todas las posibilidades de modelar incertidumbre o distinguir isómeros.
+La base de competición permanece intacta. R21/R22 siguen en pausa.
+
+QUÉ SE MIDIÓ
+Desarrollo retrospectivo sobre los espectros públicos ya seleccionados en R24.
+Pares de estructuras distintas de igual fórmula, Morgan radio2/2048 >=0,65;
+misma fuente, instrumento, aducto, modo y energía. Identidades de las candidatas
+conocidas y referencias realmente medidas. No es acierto de nuestro modelo,
+reconstrucción de moléculas nuevas ni estimación del puntaje Kaggle.
+
+Dos registros por candidata: 40 moléculas Enveda, 18 fórmulas, 26 pares de
+identidades y 67 condiciones. Una referencia define la señal y la otra la prueba;
+se invierte la orientación sin contarla como una molécula independiente.
+No existe ningún par Enveda con tres registros por candidata bajo la misma
+condición dentro de los datos elegibles. No se inventó un conjunto independiente
+usando las mismas dos mediciones para estimar estabilidad y evaluarla.
+
+Tres registros por candidata: RIKEN aporta 174 moléculas, 71 fórmulas,
+107 pares de identidades y 364 condiciones. Dos referencias construyen plantilla
+y filtro; la tercera queda fuera. Se hacen las tres rotaciones fijadas.
+Registros distintos por contenido no prueban independencia de adquisición:
+faltan identificadores de experimento. Las fuentes se analizan por separado.
+
+RESULTADO PRINCIPAL
+RIKEN, tercer registro reservado; victoria entre dos candidatas, empate=0,5,
+promedio por pareja y después por fórmula; bootstrap de 2000 fórmulas:
+  Coseno sqrt, espectro completo: 91,6235% [88,5808; 94,1699] IC95.
+  L1, todas las intensidades:     90,3866% [86,9582; 93,2737].
+  L1, diferencias estables:       86,8476% [83,5661; 90,0094].
+  L1, igual número al azar:       72,6950% [68,5192; 76,5363].
+Estable menos L1 completo: -3,5390 puntos; IC95 [-6,1578; -0,8294];
+IC97,5 [-6,6064; -0,4694]. Las tres rotaciones empeoran.
+Estable supera al control aleatorio en 14,1526 puntos, pero no supera al rival
+principal. Gate NOT_ESTABLISHED. Hubo 50 decisiones corregidas y 132 dañadas;
+son decisiones dirigidas repetidas, NO 182 moléculas independientes.
+
+Enveda, con solo una referencia por candidata: L1 diferencial 68,4028%
+frente a L1 completo 69,0394%; delta -0,6366 puntos, IC95 [-5,5556; +3,7037].
+No demuestra mejora. El 71,6435% de coseno lineal es descriptivo; con solo
+18 fórmulas no se eligieron pesos o parámetros a partir de esta comparación.
+No comparar estos porcentajes como mejoras sobre R24: cambian representación,
+selección de registros por hash y promedio jerárquico por parejas.
+
+REPRODUCCIÓN DE MARCADORES EN ENVEDA
+Picos que parecían presentes solo en una candidata en la primera referencia:
+  Umbral 0,1% de intensidad total: reaparece 39,3647%, conserva exclusividad
+  24,7092% [18,0007; 31,7707] IC95; 18 fórmulas.
+  Umbral 1%: reaparece 63,1535%, conserva exclusividad 28,6748%
+  [12,9111; 45,8659]; 17 fórmulas.
+  Umbral 5%: solo 5 fórmulas; no permite una conclusión robusta.
+No significa que desaparezca el 75% de todos los fragmentos: solo se estudian
+los marcadores seleccionados por aparente exclusividad frente a un rival cercano.
+Direcciones de intensidad con diferencia >=1%: signo se repite 63,3406%;
+signo y magnitud mínima se conservan 48,0476% [38,6556; 57,5873].
+Sensibilidad posterior sin rejilla: exclusividad de marcadores débiles 20,6–28,4%
+con tolerancias 0,002–0,010 Da y 5 ppm. No reemplaza la medición prefijada.
+
+BASE FUERTE: DIAGNÓSTICO R10 SEPARADO
+384 consultas históricas: 251 tienen respuesta en los 25 finales y 133 no.
+84 consultas tienen respuesta recuperada y rival cercano de igual fórmula:
+208 pares, 82 fórmulas. Subconjunto común neural/ICEBERG/GLACIER: 151 pares,
+67 consultas. Victoria por pares en ese mismo subconjunto: final ~76,9%,
+congelado ~79,6%, neural ~56,6%, ICEBERG ~69,6%, GLACIER ~71,2%.
+No seleccionar nuevas fusiones sobre este panel ya observado. GNPS sin energía
+eV utilizable no demuestra el comportamiento del scorer en Enveda/timsTOF.
+Los puntajes agregados permiten comparar componentes, NO atribuirles picos.
+Para esa atribución faltan predicciones espectrales completas o una ejecución
+instrumentada; no se ha demostrado qué diferencias aprovecha cada modelo.
+
+AUDITORÍA Y RECURSOS
+2389 separaciones referencia/consulta, 35636 métricas, 1050 márgenes recalculados,
+80 pruebas de consulta alterada/intercambio de candidata, 2288 métricas por
+componente R10 y 44 resúmenes bootstrap: PASS. Código de auditoría separado
+del mismo asistente; no se afirma revisión externa independiente.
+CPU a un hilo. Preparación15,281s; evaluación7,079s; diagnósticoR10 3,844s;
+auditoría5,875s. Implementación, revisión y documentación adicionales.
+Sin entrenamiento, GPU, notebooks, submissions, NIST, uploads o Git push.
+Reservas R21/R22 no abiertas. No quedan procesos de este experimento.
+
+REPORT.html contiene explicación, tablas y gráfico autocontenido. JSON/parquets
+de results conservan métricas, coberturas y límites. El estado preauditoría de
+evaluation.json es histórico; audit.json y state.json registran el cierre.
+Próximos pasos en NEXT_STEPS.txt. Prompt complementario para Claude en
+research/CLAUDE_PARALELO_VALIDACION_R25.txt (desde la raíz del proyecto).

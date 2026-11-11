@@ -1,0 +1,79 @@
+PUBLIC BASE TEST CONTEXT — corrida de la base pública 0.479 sobre el test real
+Autorizado por Arturo el 2026-11-03 ("si encuentras una idea que vale la pena darle push en kaggle
+hazlo ... crear notebooks tomando de base eso y un mix con nuestras ideas para probar").
+Escrito antes de ejecutar. Claude. R35 sigue corriendo en local; esto no usa cómputo local.
+
+PREGUNTA
+No es una pregunta científica: es infraestructura y una exportación. ¿Podemos correr nosotros mismos
+la base pública fijada sobre el test real, obtener su `submission.csv`, y quedarnos además con su
+contexto de candidatas y su evidencia por candidata en las 400 moléculas reales del test?
+
+POR QUÉ, Y POR QUÉ NO ES UN FORK
+Copiar el notebook público y enviarlo no añade nada: el público sube con el tiempo. Lo que no
+tenemos y esta corrida sí produce:
+  1. Un ejecutor propio de la base fuerte que escribe `submission.csv`. Sin esto no hay forma de
+     enviar nunca ningún incremento, por bueno que sea. Es prerrequisito de cualquier cosa que
+     salga de R34/R35.
+  2. `candidate_context.json`: la lista profunda de candidatas por molécula (BASE ∪ PREFUSION ∪
+     ENG ∪ PC, deduplicada) en el test REAL. En R10 esa exportación dio mediana 76 candidatas por
+     molécula frente a las 25 finales. Hoy solo podemos desarrollar contra paneles propios
+     (moléculas de train, expuestas) o contra el panel externo de R10 (Orbitrap, otro dominio).
+     Ninguno es el test. Esto es el sustrato de desarrollo que falta.
+  3. `neural_candidate_features.parquet`: rangos por motor (main, prefusion, engine2, pubchem),
+     puntajes de ICEBERG/GLACIER, `library_max`, los puntajes del scorer neural y la clave de la
+     métrica de cada candidata, en el test real.
+  4. Una comprobación de reproducción: si nuestra corrida no reproduce el comportamiento publicado,
+     lo sabemos antes de apostar un envío final.
+  5. Fecha temprana de envío, que es el desempate real en el montón de 0,479-0,480 del leaderboard
+     (4 671 equipos; 368 empatados en 0,480 y 259 en 0,479, puestos 446 a 704).
+
+QUÉ CORRE
+`kernel.py` (escrito a mano, no generado) ejecuta las celdas de código de `public_0479.ipynb`
+(sha256 913f882eff939fe4d63021eb314155279e26a2f1734882545e3d9bcd089cc3e2, byte a byte el notebook
+de alexchilton LB 0.479, el mismo que auditó R10) con la competencia real montada. Omite las celdas
+6, 7 y 19, que solo dibujan, igual que hizo R10. Parchea un único módulo, `runner.py`, para volcar
+el contexto de candidatas junto a la exportación de evidencia que el propio notebook ya hace; el
+parche queda registrado con los sha256 antes y después. No se toca ningún peso, umbral ni orden.
+
+Payload: se reutiliza el dataset privado que ya existe, `jarturo/casmi26-r10-confirmation-private-inputs`,
+que contiene el notebook fijado y `metric_key.py`. No se sube ningún dataset nuevo.
+
+VARIANTES QUE SE ESCRIBEN (ninguna se promueve aquí)
+  - `base_stack.csv`: la lista que publica el notebook. Es la que queda como `submission.csv`.
+  - `variant_v1.csv`: orden del congelado más fusión de rangos recíprocos del scorer neural con
+    peso 0,25 y offset 3, aplicada solo donde el propio notebook considera válido su scorer
+    (`processed` y `neural_ok`). Es la receta 0.466 que el notebook implementa en su propio
+    `submission.py`. Nuestra ablación del 2-nov la midió como la mejor variante de capa sobre el
+    panel no expuesto de R10: 0,4343 frente a 0,4215 de la lista publicada, IC95 [+0,0072,
+    +0,0196], con Top1 idéntico. ATENCIÓN: en el test público las capas suben (0,465 → 0,479), es
+    decir el signo es el contrario. Las dos mediciones no se pueden conciliar con lo que tenemos;
+    por eso la variante se escribe pero NO se envía, y nuestro propio informe del 2-nov dice que
+    nada de eso autoriza cambiar los pesos del notebook de envío.
+  - `*_keydedup.csv`: deduplicación por clave de la métrica (no por cadena SMILES, que es lo que
+    hace el notebook) y relleno de los huecos liberados con las siguientes candidatas del contexto.
+    Un puesto ocupado por un duplicado de clave no puede aportar nada a MRR@25. Se informa cuántas
+    listas tenían duplicados y cuántos puestos se rellenaron; si son cero, el archivo es idéntico.
+
+CONTRATOS QUE SE COMPRUEBAN
+Columnas exactamente `molecule_id,smiles`; 400 filas; ids únicos y iguales a `sample_submission.csv`;
+ninguna candidata vacía; ≤ 25 por fila; sin duplicados exactos. Las banderas del notebook
+(`IS_RERUN`, `PIPELINE_DONE`, `NEURAL_OK`, `CONSENSUS_OK`) tienen que ser verdaderas. Se guarda
+`pbtc_result.json` con los sha256 de cada CSV, los recuentos y el recibo del notebook.
+
+PRESUPUESTO
+GPU de Kaggle. En R10 la etapa de base pública tardó 13 171 s (3 h 40 min) para 512 moléculas; para
+400 se estiman 2 h 50 min a 3 h 30 min, dentro del límite de 9 h. Cuota declarada el 3-nov:
+20,50 h de 30 h, refresco el 7-nov. CPU local: nada. No compite con R35.
+
+LÍMITES, DICHOS AHORA
+Esta corrida no demuestra ninguna mejora: reproduce una base ajena y exporta su contexto. El
+contexto del test no trae etiquetas, así que sirve para desarrollar y para inspeccionar, NO para
+validar un incremento: eso sigue necesitando un panel pareado con respuestas (la etapa 2 propuesta
+en research/claude_parallel_r35_catalogue_audit/INFORME.txt). El notebook base usa espejos de
+ChEBI/LIPID MAPS y COCONUT con licencia CC-BY-NC-SA en Kaggle, riesgo para premio ya anotado en
+docs/RESOURCES.md; afecta a todo el que use esa base, no solo a nosotros.
+
+PARADAS
+No reintentar en bucle: un push por pedido. Si el notebook falla una bandera o el CSV no pasa los
+contratos, se conserva el log y no se envía nada. El envío a la competencia es una acción aparte y
+necesita su propio pedido explícito.

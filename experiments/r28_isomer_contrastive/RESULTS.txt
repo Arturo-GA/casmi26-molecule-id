@@ -1,0 +1,57 @@
+R28 — COMPLETO Y AUDITADO, señal positiva de desarrollo
+2026-11-02. Objetivo global: solución robusta hacia medalla de plata.
+
+Se afinaron nueve modelos reales (3brazos x3semillas) desde R27 con pérdida
+contrastiva entre candidatas de igual fórmula.5373consultas fit,670validación
+interna,28690pares consulta/candidata.8épocas x256pasos x4consultas.
+RTX5070Ti:187,00s total de entrenamiento;2,270GiB pico;CPU1hilo.
+
+DESARROLLO OBSERVADO, 256 MOLÉCULAS FOLD1
+Mismo panel/candidatos/puntuación que R27; respuesta inyectada entre hasta9
+candidatas de igual fórmula. No es MRR@25 de recuperación abierta ni Kaggle.
+
+Ensembles fijos de3semillas:
+R27 completo antes de afinar  MRR .758403 Top1 147 Top3 239
+R28 lineal afinado           MRR .756157 Top1 150 Top3 236
+R28 descriptores afinado     MRR .747786 Top1 142 Top3 241
+R28 completo afinado         MRR .789100 Top1 160 Top3 244
+Uniforme sin entrenamiento   MRR .696174 Top1 124 Top3 233
+
+Contrastes primarios de mediaMRR por semilla,IC95 bootstrap231scaffolds:
+Completo frente aR27inicial: +.026954 [+.004492,+.049868]
+Completo frente alineal:     +.033576 [+.003964,+.063951]
+Completo frente adescriptores:+.032454 [+.000916,+.063726]
+Las3semillas mejoran en los3contrastes:PASS_COMPONENT_DEVELOPMENT.
+Son intervalos de desarrollo observado; el límite del control de descriptores
+es pequeño y esto requiere confirmación. No es una garantía de generalización.
+
+Completo por estrato, ensemble:
+Cercanos96:41Top1,MRR.677183;antes33,MRR.634561;lineal42,MRR.675360.
+Mismo scaffold,otros96:68Top1,MRR.832465;antes64.
+Igual fórmula,otros64:51Top1,MRR.891927;antes50.
+Frente aR27completo corrige32 y daña19. No demuestra superioridadTop1 frente
+al lineal en el estrato cercano; parte de la ganancia está fuera de ese estrato.
+
+INTERPRETACIÓN Y LÍMITES
+Aprender la puntuación relativa entre estructuras aportó más que predecir
+presencia con BCE en este desarrollo. Esto sustenta probar transferencia.
+La validación interna es más sencilla:solo94/5373fit y11/670val tenían rival
+TanimotoMorgan1024>=.65. Su MRR .97-.98 no es exactitud sobre isómeros cercanos.
+Solo[ M+H ]+ neutras,timsTOF20/40/60;generadorR27cubre44,37%picos de desarrollo.
+No comparar .789 con0,479delLB:son tareas y conjuntos de candidatas distintos.
+No se tocó la confirmaciónfold0. R21/R22 siguen sin reanudarse.
+
+AUDITORÍA
+768condiciones de matching independientes antes de entrenar;GPUpreflight
+CPU/GPUscores,permutación de candidatas,checkpointreload,gradientes finitos.
+Posentrenamiento:22pins,6912probabilidadesCPU/GPU,6480matchingsdensos,
+21600scores,6400rankings,3contrastesbootstrap;todoPASS. Checkpoints elegidos
+porCE de validación interna. Predicciones/scores congelados antes de resultados.
+R27 inicial reproducido exactamente;noNIST,exploit,upload ni submission.
+
+SIGUIENTE PASO
+Congelar ensemble completo y probar sobre la base0,479 modificada con Sanpier
+best_validation_model y FPNetfold1, biblioteca sin identidad/alias verdaderos.
+Primero12consultas y contrato de montajes/checkpoints/masking;después medir
+aporte pareado y daños sobre desarrollo completo. No abrir confirmación ni
+seleccionar pesos porLB antes de fijar uso y validar ese pipeline.

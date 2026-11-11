@@ -1,0 +1,131 @@
+R6 MULTIVIEW TRANSFER — RESULTADO AUDITADO, 30 de octubre de 2026
+
+DECISIÓN
+Ejecución correcta; hipótesis principal NO respaldada. No adoptar la pérdida
+de consistencia como mejora general ni sustituir el baseline de competencia.
+Hay señal secundaria dentro de Enveda y evidencia de utilidad de varias vistas,
+pero la arquitectura conjunta no demuestra mejor transferencia entre bibliotecas.
+No hubo nuevos entrenamientos, submissions ni push GitHub durante esta revisión.
+
+EJECUCIÓN Y AUDITORÍA
+Notebook privado v1:
+https://www.kaggle.com/code/jarturo/casmi26-r6-multiview-transfer-long-gpu
+Kaggle COMPLETE. Duración medida: 24 620.5 s = 6 h 50 min 21 s, inferior al
+presupuesto de 10 h. Dos T4, nueve modelos, tres semillas, 209 épocas en total.
+Siete modelos completaron 24 épocas; dos pararon temprano a 20 y 21. No atribuir
+toda la diferencia respecto a la estimación al early stopping: el benchmark
+incluía margen conservador. Checkpoints elegidos únicamente por validación.
+33 pasos omitidos por overflow AMP, recuperados mediante reducción de escala;
+ningún fallo final, pesos finitos y carga estricta correcta de los nueve modelos.
+Kaggle informa 8.13 h de GPU usadas en total y 21.87 h restantes, consulta de
+30-oct ~14:05 UTC; incluye consumos anteriores, no es todo gasto de R6.
+
+Auditoría CPU a un hilo, GPU local oculta:
+- 31 338 posiciones recalculadas desde 2 266 614 puntuaciones candidato-consulta.
+- Nueve modelos x 1 741 consultas x controles multivista y vista única.
+- Dieciséis paneles: MRR, top-1, recall, diferencias e intervalos reproducidos.
+- Hashes de código/datos, exclusión de identidad/fórmula/scaffold y selección de
+  épocas verificados. Todo el entrenamiento terminó antes de evaluar test.
+- Nueve checkpoints seleccionados conservados y verificados: 15 855 494
+  parámetros por modelo. Los checkpoints completos restantes siguen en Kaggle;
+  no confundir su descarga parcial inicial con archivos restaurables completos.
+Ver audit.json, checkpoint_audit.json y results/metrics.json.
+
+QUÉ SE COMPARÓ
+42 998 moléculas de entrenamiento Enveda-180; 1 000 de validación; 1 000 nuevas
+de evaluación Enveda y 741 de GNPS/MassBank/RIKEN. Los conjuntos externos no se
+usaron para entrenar ni seleccionar épocas. Hasta cuatro espectros por molécula.
+Catálogo de 263 971 estructuras; candidatos por masa medida y aducto, ventana
+10 ppm. Sin fórmula verdadera proporcionada al ranker, ni respuesta añadida
+artificialmente al pool de evaluación. Sin NIST externo ni predictor molecule_id.
+
+late: codificar cada espectro por separado y promediar representaciones.
+joint: permitir atención conjunta entre espectros de la misma molécula.
+consistent: joint más pérdida para acercar representaciones de adquisiciones de
+la misma molécula y separarlas de otras. Mismos datos, capacidad y tres semillas.
+Cada cifra es promedio de modelos individuales; NO es un ensemble enviado.
+MRR@25: recompensa poner la respuesta al principio (1 en puesto 1, 1/2 en puesto
+2, 1/3 en puesto 3; 0 fuera de 25). No equivale a porcentaje de aciertos.
+
+RESULTADOS
+Panel                         late        joint       consistent
+Enveda nuevo, n=1000           0.785593    0.794478    0.795131
+Otras fuentes, n=741           0.247219    0.248062    0.242819
+Primaria OOD multivista, n=354  0.261491    0.259205    0.255442
+
+La fila primaria pondera por igual GNPS, MassBank y RIKEN, conforme al protocolo.
+El campo arms de metrics.json muestra medias por consulta para ese panel
+(0.262540/0.260200/0.257024); no restar esas medias para obtener el efecto primario
+ponderado por fuente. audit.json conserva explícitamente las medias ponderadas.
+
+Primaria consistent - late: -0.006049, IC95 [-0.018862, +0.007221].
+Tres semillas: -0.013587, -0.002539, -0.002021. No hay ganancia replicada.
+GNPS n=78: -0.009584; MassBank n=139: -0.015999; RIKEN n=137: +0.007436.
+El intervalo de RIKEN también incluye cero; no seleccionar esa fuente como éxito.
+Joint - late: -0.002285, IC95 [-0.014253, +0.008537].
+Gate preregistrado: FALLA (IC, semillas y fuentes); solo pasa no degradar Enveda.
+No es prueba de que toda forma de consistencia sea inútil: refuta la adopción
+de esta implementación/configuración con la evidencia y presupuesto medidos.
+
+SEÑALES SECUNDARIAS Y LÍMITES
+1. Enveda consistent - late: +0.009539, IC95 [+0.000476, +0.018859], positivo en
+   las tres semillas. Joint - late: +0.008885, IC95 [+0.000590, +0.017345].
+   Consistent - joint: solo +0.000654, IC95 [-0.006824, +0.008343]. La pérdida
+   adicional de consistencia no demuestra aporte propio sobre la atención conjunta.
+   Acierto top-1 Enveda: 68.17% late, 69.27% joint, 69.13% consistent.
+2. Varias vistas sí aportan frente a usar solo la primera vista seleccionada.
+   En la primaria externa, late multivista - late vista única: +0.019396,
+   IC95 [+0.008021, +0.032707], ponderado por fuente. Ya lo captura la agregación
+   simple. En ambas polaridades (497 consultas, fuentes mezcladas), la mejora de
+   late frente a una vista es +0.028972, IC95 [+0.018262, +0.039887]. Esto no aísla
+   el efecto causal de la polaridad: también cambian cantidad/calidad de vistas.
+3. La señal en pools >=128 candidatos se concentra en Enveda. Desglose posterior:
+   Enveda n=250 consistent-late +0.026655; externo n=185 +0.001746, IC incluye 0
+   y dos semillas negativas. No presentar el subgrupo mezclado como transferencia.
+4. Isómeros difíciles n=204: consistent-late +0.007173, IC95 [-0.014860,+0.029638].
+   No hay evidencia suficiente para adoptar ese brazo como especialista de isómeros.
+
+Los intervalos secundarios no tienen corrección por comparaciones múltiples.
+Los nuevos desgloses e intervalos multi-vista/vista única son diagnósticos, no
+confirmaciones independientes. Bootstrap por componentes de fórmula o scaffold,
+incluyendo dependencias entre fuentes; promedio de tres semillas fijas, no toda
+la incertidumbre de volver a entrenar. Reutilizar este test para ajustar pierde
+su condición de confirmación: reservar nuevas identidades antes del próximo diseño.
+
+DIAGNÓSTICO DE ERRORES, POSTERIOR AL RESULTADO
+Enveda: entre 85.0% y 88.7% de los errores top-1 de los tres brazos seleccionan
+otra estructura con la MISMA fórmula. Saber cuántos átomos hay no resuelve cómo
+se conectan. Con late y una fórmula verdadera hipotética, MRR solo subiría de
+0.785593 a 0.809439: la mayoría del trabajo restante está dentro de la fórmula.
+
+Otras bibliotecas: solo 48.1%-49.3% de errores top-1 conserva la fórmula verdadera;
+el resto ya falla en la composición. Con late, filtrar hipotéticamente por fórmula
+verdadera elevaría MRR de 0.247219 a 0.445696. Es un diagnóstico con información
+privilegiada, NO una predicción utilizable ni promesa de alcanzar ese valor.
+
+El salto Enveda/external no se explica simplemente por pools mayores: los estratos
+de cantidad de candidatos son parecidos. Entrenamiento y Enveda son timsTOF;
+las fuentes externas mezclan instrumentos, química, aductos y energías diferentes.
+R6 no permite adjudicar causalmente la caída solo al instrumento o solo a química.
+La cobertura del candidato verdadero es 100% en este panel prefiltrado por calidad
+del precursor usando estructuras conocidas. No extrapolar esa cobertura ni estos
+MRR al catálogo comunitario de millones de estructuras o al leaderboard oculto.
+
+SIGUIENTE DIRECCIÓN JUSTIFICADA (PROPUESTA, NO LANZADA)
+A. Conservar late como control y la señal de múltiples adquisiciones. No dedicar
+   otra tanda larga a aumentar epochs de consistent sin cambiar la hipótesis.
+B. Prioridad de nicho: evidencia diferencial entre candidatos de la misma fórmula.
+   Comparar motivos/enlaces que distinguen los candidatos con fragmentos y pérdidas
+   observadas en distintas adquisiciones, conservando energía/aducto. Medir tanto
+   aciertos corregidos como destruidos y robustez a datos ausentes/ruidosos.
+C. Evaluar ese módulo sobre un control comunitario reproducible y congelado en
+   el mismo panel, auditando que sus referencias/pesos no vieron las consultas.
+   R6 aún no ha demostrado complementariedad con nuestro baseline Kaggle 0.456.
+D. Para transferencia, separar error de fórmula y error dentro de fórmula.
+   Validar por fuente y calidad/aducto; estudiar entrenamiento balanceado por
+   adquisiciones y vistas faltantes antes de aumentar tamaño del modelo. No hacer
+   una compuerta basada en seleccionar a posteriori la biblioteca que mejor salió.
+E. Prerregistrar un contraste principal y confirmarlo en identidades/scaffolds
+   nuevos. Una submission solo después de demostrar aporte al pipeline completo.
+
+No se lanzó ningún experimento adicional al revisar estos resultados.

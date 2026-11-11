@@ -1,0 +1,41 @@
+R53 — Catalogue coverage and retrieval bottleneck diagnostic
+2026-11-04. ETA 10–20 minutes including implementation and review. CPU one thread.
+
+Question: what can an expanded retriever actually recover beyond the saved public
+top 25, and which answers are outside our admitted train+COCONUT catalogue?
+This is a descriptive audit on all 512 ALREADY OBSERVED R10 development cases.
+The historical split name 'confirmation' is not a new independent confirmation.
+No learning, parameter selection, leaderboard submission or sealed-reserve access.
+
+Before joining answers, rebuild observed precursor/adduct mass windows at fixed
+10/20/30 ppm over the existing R35 catalogue. Primary diagnostic is 20 ppm, the
+previously fixed R35 policy. Preserve every representation and identity, no gold
+formula, mass, group, identity or rare/common category used for retrieval.
+
+Disjoint outcome categories: correct at rank 1; at ranks 2–25; outside 25 but in
+the R37 context; outside that context but in the admitted catalogue and observed
+20 ppm window; in admitted catalogue but outside the window; absent admitted
+catalogue. Also cross-tabulate source (train/COCONUT), candidate support, observed
+mass error, same-formula competitors, and public source ranks where exported.
+Correct structures/formulae are used only to explain outcomes after retrieval.
+
+Validate canonical metric keys and final top-25 reconstruction; independently
+replay memberships and selected mass windows. R35 canonical identities may have
+several neutral representations/masses; membership uses ANY eligible representation.
+Audit raw public-train keys and direct raw COCONUT InChIKey matches for excluded
+structures. Lack of a raw InChIKey match is NOT proof of raw-catalogue absence:
+standardization/tautomer changes may change that key. 'Absent' refers strictly to
+the ADMITTED and canonicalized R35 catalogue, never all chemistry or all PubChem.
+
+R37 context is BASE + PREFUSION + Engine 2 + PubChem shortlists, capped at 500 raw
+SMILES (actual 26–90 identities), plus final top 25. It is not the full 105M
+PubChem search space. R10 uses Orbitrap spectra with unknown CE, not timsTOF test
+or guaranteed unknown class 3. ICE/GL have recorded optional candidate exclusions.
+
+Decision: quantify any genuine catalogue-window headroom before a new retrieval
+experiment. If present, next compare the frozen own model on the FULL mass window,
+not another weighting grid on the same small list. If absent, prioritize a public
+external-catalogue delta/source audit; do not train another reranker on unreachable
+answers. Diagnostic or oracle coverage is not model accuracy or a medal estimate.
+
+Keep GPU idle. One execution receipt. Preserve >=20 GiB disk. No NIST or ID exploit.

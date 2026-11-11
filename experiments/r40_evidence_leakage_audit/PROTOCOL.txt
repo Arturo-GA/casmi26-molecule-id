@@ -1,0 +1,10 @@
+R40 — Auditoria retrospectiva, sin entrenamiento ni seleccion de modelos.
+Solo datos permitidos R32 training_identities, fingerprints_train, packed_metadata;
+roles y pares R34; resultados/codigo ya publicados R10-R39. No estructuras globales
+R32 ni reservas R21/R22/R27fold0/R32confirmacion. Comprobar separacion por clave,
+identity_group, scaffold_group, SMILES y firmas espectrales; contar huellas identicas
+entre particiones como posible techo representacional, no asumir fuga de identidad.
+Documentar seleccion de checkpoint con desarrollo, filtro de calidad dependiente
+de masa verdadera, listas cerradas y exposicion de pesos publicos. Verificar solo
+hechos que se puedan reproducir; distinguir fuga directa, sesgo y limites de evidencia.
+Salidas exploratorias; no promocionar modelo, no consultar nuevas respuestas.

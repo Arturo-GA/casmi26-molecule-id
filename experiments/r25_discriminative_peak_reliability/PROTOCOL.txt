@@ -1,0 +1,93 @@
+R25 — Reproducción de evidencia diferencial entre isómeros cercanos.
+2 noviembre2026. Fijado después del censo de réplicas, antes de medir las reglas.
+
+Alcance: desarrollo sobre datos públicos ya usados por R24 y diagnóstico retrospectivo
+R10. No es confirmación en moléculas nuevas ni rendimiento de nuestro modelo Kaggle.
+Sin entrenamiento neuronal, RL, NIST, GPU, submissions o apertura de reservas R21/R22.
+R21/R22 siguen en pausa. Claude recibe una revisión complementaria de validación y
+exposición, no se le solicita duplicar esta prueba ni escribir en experimentos.
+
+Pregunta: cuáles diferencias de masa/intensidad entre dos candidatos cercanos se
+repiten en otra medición, y si seleccionar picos diferenciales estables ayuda respecto
+a comparadores simples, incluyendo un control de igual número de picos.
+
+Datos y pares: spectra_selected.parquet de R24; mismas reglas de limpieza/identidad,
+condiciones fuente/instrumento/aducto/modo/energía/fórmula. Copias por hash excluidas.
+Estructuras distintas según la clave de métrica, Morgan radio2/2048 >=0,65.
+Todos los pares elegibles, máximo32identidades por condición elegidas por hash fijo;
+si una clave tiene varias SMILES, seleccionar representación elegible por hash.
+No seleccionar pares por resultados espectrales. IC por fórmula; fuentes separadas.
+
+Dos estratos, que nunca se confunden:
+A. Dos registros por candidata: Enveda primario y otros orígenes descriptivos. Elegir
+registros por hash; construir diferencia solo con el registro1 de cada candidata y
+comprobarla en registro2. Invertir orientación como diagnóstico simétrico; no contar
+las dos orientaciones como moléculas independientes. Evalúa reproducibilidad y reglas
+simples sin un estimador de estabilidad entrenado. No afirmar separación train/test
+a nivel de molécula: la identidad de ambos candidatos se conoce por construcción.
+B. Tres registros por candidata: dos para la plantilla y estimar estabilidad, tercero
+para evaluar. Tres rotaciones fijadas; la consulta queda fuera de la plantilla, de
+la selección de picos y de cualquier peso. Ningún par Enveda cumple n>=3 por ambas
+candidatas bajo la misma condición, según el censo inicial. RIKEN se evalúa si hay
+casos cercanos, sin trasladar sus resultados automáticamente a Enveda.
+
+Representación: rejilla creada exclusivamente con masas de referencias (nunca consulta).
+Agrupar masas con intervalo total <=max(0,005Da,5ppm) respecto a la masa inicial de
+cada grupo; centro media de referencias. Agregar intensidades de una misma referencia
+en cada grupo. Consulta se asigna al centro más cercano dentro de esa tolerancia;
+picos sin soporte de plantilla no se asignan. Normalización original suma1; no
+renormalizar la parte que coincide. Reportar cobertura de intensidad de consulta.
+
+Comparadores fijados, sin ajuste global de pesos:
+- Coseno sqrt y coseno lineal en la misma rejilla, con plantilla promedio de referencias.
+- Distancia L1 de todas las intensidades (los picos de consulta no representados añaden
+  la misma constante a ambas candidatas y no cambian la decisión).
+- Picos exclusivos: masa presente en una plantilla y ausente de la otra; puntaje es
+  intensidad de consulta que apoya A menos la que apoya B. No infiere enlaces rotos.
+- L1 diferencial: restringir a bins con |mediaA-mediaB|>=0,01 de intensidad total.
+- L1 estable: solo estratoB, además mínimos/máximos de las dos referencias no se
+  solapan entre candidatas (mínimoA>máximoB o viceversa). Efecto>=0,01. No usa consulta.
+- Control aleatorio: mismo número de bins que L1diferencial/A o L1estable/B, elegidos
+  por hash con semilla fija por pareja y rotación; usa el mismo cálculo L1.
+No llamar nueva información a una transformación algebraicamente equivalente al
+coseno; comparar con ambos cosenos y L1completo. El brazo primario de B es L1estable
+contra L1completo y control aleatorio, no contra la base más débil observada.
+
+Reproducibilidad A: picos exclusivos de cada candidata en referencia, con intensidad
+>=0,001, >=0,01 y >=0,05 de intensidad total; comprobar presencia en su réplica y
+ausencia en la réplica rival usando la misma rejilla. Intensidad diferencial: signo
+de diferencia entre medias de referencia y diferencia entre consultas, a umbrales
+0,01 y0,05. Umbrales fijados, no seleccionar posteriormente el favorable.
+Bin ausente en ambas consultas no cuenta como señal reproducida. Describir masa
+compartida/ausente e intensidad, no asignar automáticamente fórmula del fragmento.
+
+Métricas: decisión entre A yB, acierto1/0/0,5 en empate. Promediar dentro de pareja
+de identidades, condición y orientación, después por fórmula. Mostrar también conteos,
+empates, referencia sin bins seleccionados, cobertura y casos corregidos/dañados.
+Bootstrap2000fórmulas,semilla25025; dos contrastes primarios B usan IC97,5 además de95.
+No declarar evidencia suficiente con <30fórmulas, sin superar L1completo y control,
+o si cambia de signo entre rotaciones. Una señal en RIKEN no confirma Enveda.
+
+Diagnóstico separado de base fuerte: R10 ya abierto, mismos25candidatos finales.
+Verdadero candidato presente, rivales de igual fórmula y Morgan>=0,65. Comparar orden
+final, congelado, rangos por motor, ICE/GL y scoresneurales. Para componentes ausentes
+reportar cobertura; neutral/tie0,5 sobre todo el conjunto y resultado disponible por
+separado. Nunca tratar rank0(ausente) como primer lugar ni como una predicción real.
+No insertar respuesta en listas ni ampliar candidatos. No entrenar/fusionar nuevos
+pesos con este panel. Son puntuaciones agregadas: no demuestran qué pico usó cada
+modelo. Para atribución por pico faltan predicciones espectrales/una ejecución nueva.
+
+Limitaciones: referentes reales de candidatos conocidos, subconjunto con repeticiones,
+IDs de adquisición ausentes, moléculas de los pesos públicos no necesariamente nuevas,
+RIKEN comparte registros con otras fuentes. La rejilla agrupa masas y puede variar
+frente al cosenoR24; se mide su efecto contra asignación original como control.
+
+Validación: separar explícitamente filas referencia/consulta, comprobar invariancia
+de selección al cambiar consultas, que intercambiar candidatos invierte el signo,
+controles sintéticos con señal reproducible/no reproducible y recomputación de
+métricas desde predicciones guardadas. Hashes de protocolo/código/datos antes de
+medir; ningún resultado ajusta selección de este experimento.
+
+Recursos: CPUlocal1hilo, estimación1–2h incluyendo implementación/auditoría.
+No lanzar GPU para compensar un panel insuficiente. Informe debe distinguir señal
+física, regla que funciona con referencias y aporte real a la base comunitaria.

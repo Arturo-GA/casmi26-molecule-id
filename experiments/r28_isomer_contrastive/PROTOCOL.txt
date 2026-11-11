@@ -1,0 +1,61 @@
+R28 — Aprender a discriminar isómeros con pérdida contrastiva
+2 noviembre2026. Protocolo anterior a construir pares o entrenar R28.
+
+HIPÓTESIS
+R27 predice mejor presencia de fragmentos con estructura, pero el control simple
+empata en discriminación. BCE recompensa masas comunes; entrenar la puntuación
+relativa entre isómeros de igual fórmula puede concentrar el aprendizaje en las
+diferencias. No se interpreta una red como reconstrucción química ni razonamiento
+humano. El objetivo final es aporte robusto a una base competitiva hacia plata.
+
+DATOS
+Reutilizar exclusivamente la selección y representaciones congeladas R27.
+Train:5373identidades de sus8192fit con al menos otro fit de igual fórmula.
+No introducir consultas ni candidatas de validación o folds0/1 en entrenamiento.
+Validación interna:670de1024identidades con rival en fit+validation; sus esqueletos
+son disjuntos del fit. Sus estructuras pueden estar en inferencia de validación,
+nunca en una actualización de gradientes. Folds2/3/4, excluidos NP.
+Por consulta, candidata verdadera+hasta8isómeros de mayor Tanimoto Morgan1024;
+selección solo por estructura, desempate/hash y orden de candidatos prefijado.
+Las fórmulas y respuesta dentro de lista son oráculos; reportar como componente.
+Developmentfold1=las256observadasR27, no nueva confirmación. Fold0no se abre.
+No modificar R27 ni reservas R21/R22 ni ejecutar sus coordinadores.
+
+INPUT Y PÉRDIDA
+Mismos iones R27 por <=2cortes y +/-H; mismos FPS/descriptores/20,40,60eV.
+Picos consulta limpios R27, presencia binaria, mismo matchúnico0.005Da/5ppm.
+Probabilidades=sigmoid(logit-log(pos_weightR27)); puntuación coseno binaria,
+media de tres energías, misma fórmula de R27, sin referencia medida candidata.
+Afinar parámetros con entropía cruzada de softmax(score/0.10) entre candidatas
+de la consulta. No ajustar temperatura por resultado, no pesos del leaderboard.
+La falta de cobertura de masas sigue siendo una limitación, no se rellena
+con etiquetas ni se excluyen consultas difíciles después de evaluarlas.
+
+BRAZOS
+Lineal,MLPdescriptores,MLPcompleto;3semillas27011/27012/27013.
+Inicializar cada brazo desde su checkpoint R27 de misma semilla.
+Controles:los9checkpointsR27sin afinar,uniforme y controles entrenados comparables.
+AdamWlr1e-4MLP/3e-4lineal,decay1e-4,clipgrad5,AMP.
+8épocas x256pasos x4consultas; muestreo idéntico por semilla entre brazos.
+Validar cada época sobre las670consultas; elegir mínimoCE de validación.
+Earlystop3épocas sin mejora,mínimo4. HardbudgetGPU60min total,CPU1hilo,cap6GiB.
+La consulta de validación nunca se usa en el sampler de entrenamiento.
+Guardado de métricas train/val,gradientes finitos,checkpoints y hashes.
+
+GATE
+Predicciones fold1 congeladas antes de métricas R28; es desarrollo observado.
+Comparar MRR/Top1 corregidos y dañados, cerca/mismo scaffold/otros.
+Completo debe mejorar a su R27 inicial y a lineal/descriptores afinados en las
+tres semillas,delta mediaMRR conIC95 por scaffold positivo frente a cada rival.
+Si falla,guardar resultados y no abrirfold0 ni promover a Kaggle.
+Si pasa,antes de medir confirmación: fijar uso en base fuerte con checkpoints
+retenidos, biblioteca enmascarada y smoke12consultas. El experimento aislado
+no demuestra aporte a0,479; full1/otros motores tienen exposición no resuelta.
+
+AUDITORÍA Y RECURSOS
+Comprobar integridad de R27;selecciónporfórmula/huella y separaciones.
+MatchindependienteCPU;scoreCPU/GPU;permutarorden de candidatas conservaCE.
+Gradientes en pares reales finitos;checkpointreload; no selección por fold0.
+Tiempo preliminar20-40min total; medir preflight antes del entrenamiento.
+GPUlocal autorizada;no paquetes instalados en entornoRSNA prestado(solo-I -B).
+Sin NIST,molecule_idexploit,submissions,uploads o automatizaciones.

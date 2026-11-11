@@ -1,0 +1,35 @@
+R65-B revisión final — 5 noviembre2026.
+Sin entrenamiento;165.8s inferencia/control,5.9s evaluación, GPUmax.170GiB.
+26112filas verificadas por hash/cronología/replay;2252390picos contabilizados.
+BaseR63masa16 reproducida exactamente. ModelosR65-A sin cambio, externos nativos
+reutilizados. Paneles de desarrollo YA observados, ninguna reserva abierta.
+
+Outer4096, mismo catálogo/ventana20ppm:
+                  MRR25       Top1       Recall25
+R63masa16         .383231     .230886     .868487
+RecalibraciónL    .392336     .241018     .872366
+GlobalG           .423232     .262209     .889456
+LocalP            .423404     .263735     .887991
+GlobalcentroideC  .418422     .260223     .883840
+
+G-base +.040001,IC95[.034348,.045487],1523mejoran/496empeoran.
+G-C +.004810,IC95[.001121,.008690],818mejoran/611empeoran.
+C-base +.035191,IC95[.029261,.041170]. Un residual que depende solo de la
+estructura ya reproduce gran parte del cambio medio. NO interpretar .035/.040
+como una descomposición causal de la ganancia ni una medida de razonamiento.
+El aporte adicional condicionado aconsulta es pequeño pero positivo aquí.
+C no es un prior entrenado independientemente; eso sigue pendiente. Condicionar
+enconsulta también permite usar adquisición; todavía no demuestra química nueva.
+
+P-G +.000171,IC95[-.002923,.003152]: la ampliación de panel tampoco respalda
+que consultar todos los tokens locales mejore este clasificador congelado.
+
+Externo512R10: G-base +.003090,IC95[-.002981,.008098];G-C -.002167,
+IC95[-.009388,.003577]. Sin incremento establecido. Ningún resultado es un
+score deKaggle ni una mejora validada sobre la basecompleta0.480.
+
+Decisión: conservar G como comparador sencillo y P como resultado negativo de
+esta configuración. Antes de afinar encoder o añadir grafos, contrastar cabeza
+condicionada con un prior candidato-solo ENTRENADO con igual presupuesto y
+replicar inicializaciones. Reservas siguen cerradas, no se justifica submission.
+Los tres experimentos R63-D/R65-A/R65-B están completos; no hay worker activo.

@@ -1,0 +1,61 @@
+R31 — Diseño congelado antes de preflight y entrenamiento,2026-11-02
+
+Datos del censo:1782fit difíciles/141validación/128evaluación,712/63/62esqueletos.
+Añadir8192consultas generales de fit para aprender relación espectro-estructura.
+Total9974fit,10243consultas,30971estructuras candidatas. Negativos de misma fórmula.
+Las consultas difíciles tienen rival>=0,65Tanimoto y mismo esqueleto, medido por
+Morgan2048radio2. Todas las candidatas del panel difícil tienen espectro real.
+La respuesta está en el conjunto por construcción: tarea cerrada, no recuperación.
+Evaluación/validación usan esqueletos no entrenados en R27/R28. Ningúnfold0/1 leído.
+
+830condiciones de repetición en283identidades fit permiten estimar augmentation:
+jitter gaussiano de masa sigma2ppm, intensidad multiplicada por lognormal sigma0,3,
+retirada conprobabilidad0,05solo para picos<10%del máximo. Son límites superiores
+conservadores fijados antes de estimar, no magnitudes elegidas por rendimiento.
+Las filas repetidas no certifican adquisiciones independientes. No usar datos
+sintéticos de moléculas nuevas. No se altera CE ni la identidad molecular.
+
+Limitación de rareza:ninguna de109769identidadesEnveda fold2–4 contieneP/B/Si/Se/I
+en su fórmula pública. La ausencia no se debe al filtro heredado. Por tanto este
+piloto no puede demostrar generalización a esos elementos; F/Cl/Br sí se conservan.
+
+Cuatro brazos,3semillas31011/12/13, sin pesos públicos:
+LINEAR:histograma de masas y pérdidas a1Da porCE,6144entradas->1024huellas,
+similitud coseno de huella probabilística con Morgan1024de cada candidata.
+DESCRIPTORS:espectro completo y24descriptoresglobales de candidata;sin enlaces.
+GRAPH:espectro completo ygrafo de candidata, sinaugmentation.
+GRAPH_AUG:mismoGRAPH,misma inicialización yminibatches, conaugmentationde fit.
+
+Espectro:todos los picos positivos finitos, sin top-k ni umbral de intensidad;
+7.754.421picos,mediana605/máximo9264porconsulta(tresenergías juntas).
+Representación por pico con m/z,pérdida,m/zprecursor,intensidad,CEyFourier.
+Atención de12vectores aprendidos a todos los picos, dimensión64.
+Grafo:3capas de mensajes por4tipos de enlace, datos de átomos y número atómico.
+Atención de átomos hacia resumen espectral y puntuación conjunta. Atención no
+equivale a mecanismo químico demostrado. El control no lineal comparte espectro.
+
+Optimización:AdamW3e-4,weight_decay1e-4;CEde clasificación entre candidatas más
+0,1BCEde huella1024conpos_weight5. Máximo16épocasx192pasosx16consultas/brazo.
+Precisión de entrenamiento BF16 en GPU compatible y FP32 como alternativa;
+selección de checkpoint e inferencia siempre FP32. El smoke FP16 detectó
+overflow de gradientes antes del entrenamiento principal y se conservó el log.
+El ensayo de aprendizaje fijo usa100pasos;40pasos redujeron3,87%la pérdida lineal,
+por debajo del5%exigido. Se mantiene el umbral, se amplía solo el smoke.
+Primeras2épocas muestra uniforme de todo fit; siguientes mitad difíciles/mitad
+generales. Elegir checkpoint solo porCE en141validación. Parada tras>=8épocas
+y5sinmejora. Límite4horasGPU para los12modelos; después auditar.
+Comparaciones de coste usan la arquitectura y presupuesto declarados, no igual
+número de parámetros. R28 es referencia congelada con distinto entrenamiento,
+no ablation causal de la arquitectura sobre los mismos datos.
+
+Evaluación128:predicciones FP32 congeladas antes de abrir archivo de respuestas.
+Empates se evalúan conTop1fraccional yMRR esperado en ordenación uniforme del empate;
+no castigar al control con empate como si siempre eligiera mal. Tolerancia1e-7.
+Reportar también decisiones deterministas para corregidos/dañados. IC95pareado
+por62esqueletos,5000remuestreos,semilla31051. Todas las semillas y ensembles.
+Primaria:GRAPH_AUGvsDESCRIPTORSyLINEAR; además exigir señal espectral frente a
+intercambio entre isómeros. Augmentation se admite solo si superaGRAPHsinaug.
+Para declarar avance de componente exigir límiteinferiorCI>0ymejoraen3semillas;
+no promover un brazo seleccionándolo retrospectivamente por evaluación.
+Sin mejora no escalar tamaño/tiempo por inercia. Aporte a base completa es otro
+experimento;ningún resultado de este piloto se presentará como puntajeKaggle.

@@ -1,0 +1,31 @@
+Auditoría de listas seguras antes de seleccionar R69
+
+Lista adicional admisible: máscara agregada de referencias de R61/R49, ya
+observados. experiments/r61_full_base_bridge96/upload/reference_mask.json,
+SHA9e90acb6d44f2df5d17449f8d2769ab313aa0173f95c72d77fc76e6c4048acfb.
+Su launch_manifest.json, SHAfba5fda119e35af7c49fd3d60c53f52e747ddf327077b32b2e878b6776124a75,
+la compromete como máscara agregada, con development previamente observado y
+sin etiquetas para scoring. Contiene312 tokens de grupos de identidad y cierre
+de alias; no correspondencia query->respuesta. Solo se usarán esos tokens para
+excluir, no las predicciones ni las respuestas antiguas. El protocolo R61-C
+explica que sus consultas provienen del desarrollo R49 ya observado.
+
+Decisión previa: excluir esos312 grupos además de las20 identidades/grupos y
+todos los esqueletos R67B. Si esto deja menos de40 esqueletos elegibles, detener
+sin selección. No se retirará la exclusión adicional para obtener un panel.
+
+Archivos descartados como prueba de frescura global:
+- R13 input_external/exclusion_manifest.json informa exclusiones de R6/R10,
+  pero no contiene la lista materializada de identidades. No se abrirán labels
+  ni paneles originales para reconstruirla; sus conteos no prueban exclusión.
+- R10 cache/msg_excluded_keys.json describe exposición a MassSpecGym, no la
+  unión de consultas históricamente analizadas. Se usará solo para declarar
+  exposición del panel, no como supuesto registro de experimentos.
+- No se encontró una unión segura y exhaustiva de TODOS los paneles históricos
+  evaluados. No se abrirán reservas para construirla.
+
+Alcance que puede afirmarse tras verificar el panel: identidades y esqueletos
+nuevos respecto de R67/R68 y sin los312 grupos de referencia R61/R49. No afirmar
+frescura global ni ausencia de entrenamiento público. La búsqueda por nombres
+de exclusión omitió reservas, resultados y curator_private; un directorio de
+fixture sintético con ACL inválida fue inaccesible, sin datos científicos.

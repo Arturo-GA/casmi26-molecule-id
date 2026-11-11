@@ -1,0 +1,50 @@
+CPU diagnostic continuation v2 — no scientific policy change
+
+Entry point: experiments/r68_full_mass_repair/pubchem_catalogue_preflight_v2.py
+SHA256:6b58a528fec31f326391104d1a3f2a2931d4dca34ab626324e3fbadc3ebe8bd2
+CLI: --payload DIR --input-root /kaggle/input --output-root /kaggle/working
+     --resume-report PRIOR_JSON --max-seconds 1050
+Dependencies and mounted datasets are identical to diagnostic v1. No models,
+new data upload, production pubchem_mask.py, GPU, labels or inference required.
+
+Continuation contract
+- Exact previous report SHA f6a1755c9b503634f9787704db3fff175a556adc6dde7a7f7013ed99cab7ea81.
+- Exact original diagnostic SHA1951bce..., notebook/frozen/V17/chem source pins,
+  query/mask/lookup/metric/component inputs and first8 query-order/targets.
+- Rechecks original mass/offset/SMILES bytes of windows0–7 against prior hashes.
+  Does not decode or compute candidate identities again for those windows.
+- Processes14 first, then8..13,15..19, each once. This priority comes from14
+  successful single-worker GPU receipts. A worker may progress after an error;
+  therefore index14 remains a technical hypothesis, not proven failing input.
+- Prior8 windows plus new committed windows are sorted by original query index
+  for cumulative counts. Per-run totals/unique counts remain separate.
+
+Optimizations and evidence
+- Reuses raw parser/public score_key result when raw input is exactly str.
+  Bytes and NumPy bytes keep separate raw/str/decode comparisons.
+- Wraps the original pinned metric_key function in functools.lru_cache; caches
+  None identically, and exceptions still propagate and are not cached. The
+  identity mask dynamically imports this same function, avoiding recomputation.
+- Exact inspection-dictionary parity on valid, forbidden, parse-invalid, dummy,
+  bytes and NumPy-bytes synthetic records. Tested errors, None caching, refusal
+  of changed report/input/window, and full synthetic continuation12+prior8.
+  Receipt: checks/PUBCHEM_CATALOGUE_PREFLIGHT_V2_TESTS.json.
+
+Outputs
+r68_pubchem_catalogue_diagnostic_v2.json
+r68_pubchem_invalid_candidates_v2.jsonl
+Progress every30seconds while classifying. First unkeyable candidate of each
+window is printed immediately with cause/type/parser/public key status, store
+row, hash and up to1000 SMILES characters; full record remains in JSONL.
+
+Counting limits / ETA
+The first run retained no identity cache. Cross-run distinct SMILES cannot be
+computed by summing unique counts. V1's partial ninth window (213 inspected
+rows) was not committed; v2 processes it in full. Cumulative counts use only
+committed windows. Known windows8–13 contain43,555 rows; last6 still lack measured
+counts. Roughly half the identity calls per new string are removed, but this
+does not guarantee completion inside1050seconds. Progress now supports a real
+runtime estimate. Partial results remain diagnostic, never a completed gate.
+
+Production masks and predictions are unchanged. The early quarantine proposal
+remains outside production and blocked pending actual failure classification.

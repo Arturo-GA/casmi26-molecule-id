@@ -1,0 +1,75 @@
+E01 paneles C1, C2 e ISO por libreria de origen. Motor: kaggle/casmi26_retrieval.py sin
+modificar (exp_000, LB publico real 0.230). Pool: 274 195 estructuras de train + 453 549 de
+COCONUT. Semilla 0. Tabla: python experiments/b0_e01_panels/report.py
+
+== Corrida base 20261006T032825Z_base_exp000 (sin filtrar consultas), 4143 s, 4 hilos ==
+Copia en results/base_sin_filtro/.
+
+panel               C1 MRR@25 (n) [IC95]           C2 MRR@25 (n=250) [IC95]   ISO    fuga(30)
+enveda-np-examples  0.882 (250) [0.845, 0.913]     0.520 [0.475, 0.571]       0.546  1.000
+gnps                0.935 (107) [0.888, 0.972]     0.562 [0.514, 0.611]       0.619  0.933
+riken               0.828 (230) [0.775, 0.874]     0.483 [0.429, 0.536]       0.523  0.867
+mona+msdial         0.954 (245) [0.931, 0.978]     0.560 [0.514, 0.610]       0.599  0.983
+massbank            0.864 (198) [0.815, 0.906]     0.514 [0.464, 0.566]       0.570  0.867
+enveda-180          1.000 (3)                      0.678 [0.638, 0.718]       0.691  0.967
+
+Criterios del protocolo
+- Control de fuga >= 0.95: se cumple en np-examples, mona+msdial y enveda-180; NO en gnps,
+  riken y massbank. Todos los fallos del control son respuestas fuera de la ventana de
+  10 ppm (2-3 de 30), no fugas ni errores de exclusion. Causa medida en E16: precursores
+  inconsistentes en esas librerias. Por eso hay una segunda corrida con consultas filtradas.
+- C1 en el rango ajeno 0.87-0.93: np-examples 0.882 dentro; el resto entre 0.83 y 0.95.
+- C2 frente al 0.52 ajeno "solo con analogos": np-examples 0.520. Coincide.
+- LB predicho con las constantes ajenas (A=0.162, B=0.22-0.27) en np-examples: 0.257-0.283,
+  frente al 0.230 real. Sobrestima 12-23 %. Con A fijo, el B que reproduce 0.230 es 0.167.
+  Las constantes ajenas no se transfieren a este motor; con un solo envio propio no se
+  pueden ajustar A y B por separado.
+
+Otras lecturas
+- Las 250 estructuras de enveda-np-examples tienen espectros en otra libreria: todas son
+  clase 1 simulable. Solo 3 de 250 de enveda-180 lo son.
+- En C2 la respuesta esta en la ventana en el 100 % de np-examples y enveda-180; la perdida
+  es de orden, no de recuperacion: en np-examples queda en el puesto 1 en 36 %, en 2-3 en
+  25 %, en 4-25 en 32 % y fuera de los 25 en 7 %.
+- Cuando el motor falla el primer puesto en C2, el ganador tiene la misma formula que la
+  respuesta en 89 % (np-examples) y 95 % (enveda-180) de los casos. Coincide con la tesis
+  del backlog de que el problema restante es de isomeros.
+- ISO (rango entre candidatos de la misma formula) apenas supera a C2 en Enveda (0.546
+  frente a 0.520): casi todos los candidatos de la ventana ya son isomeros (mediana 41 de 58).
+
+Limites
+- El muestreo de estructuras no es pareado entre paneles ni con la segunda corrida.
+- COCONUT se identifica por InChIKey14 plano: puede haber duplicados tautomericos en el pool.
+- Mide el motor base, no el pipeline V29 (0.397), que solo corre en Kaggle con GPU.
+- C1 de enveda-180 (n=3) no es interpretable.
+
+== Segunda corrida 20261006T044157Z_clean10ppm (consultas con precursor <= 10 ppm), 4578 s ==
+Es la version vigente en results/ y la que debe usarse como linea base de los paneles.
+
+panel               C1 MRR@25 (n) [IC95]           C2 MRR@25 (n=250) [IC95]   ISO    fuga(30)
+enveda-np-examples  0.882 (250) [0.845, 0.913]     0.520 [0.475, 0.571]       0.547  1.000
+gnps                0.954 (119) [0.918, 0.983]     0.673 [0.629, 0.717]       0.719  0.950
+riken               0.916 (232) [0.885, 0.946]     0.527 [0.481, 0.577]       0.562  0.950
+mona+msdial         0.958 (242) [0.935, 0.978]     0.522 [0.475, 0.576]       0.542  1.000
+massbank            0.917 (205) [0.879, 0.947]     0.593 [0.542, 0.640]       0.635  1.000
+enveda-180          1.000 (4)                      0.690 [0.645, 0.731]       0.714  0.967
+
+- La respuesta esta en la ventana de 10 ppm en el 100 % de las consultas de todos los
+  paneles y modos: el filtro elimina por completo las ausencias de la corrida base.
+- Control de fuga >= 0.95 en los seis paneles. Los pocos fallos que quedan (gnps, riken,
+  enveda-180) son la respuesta en los puestos 2-4, no ausencias; no se investigo la causa
+  (candidatos son espectros casi identicos de otra estructura o duplicados del pool).
+- C1 queda entre 0.88 y 0.96 en los cinco paneles interpretables (rango ajeno 0.87-0.93).
+- C2 entre 0.52 y 0.69. enveda-np-examples no cambia (0.520): sus consultas ya estaban
+  limpias y son las mismas 250 estructuras.
+- Fraccion de errores con ganador de la misma formula en C2: 83-94 % en todos los paneles.
+- LB predicho con constantes ajenas, por panel: 0.257-0.283 (np-examples) hasta 0.314-0.348
+  (enveda-180). El real es 0.230: sobrestima en todos; ver la nota sobre A y B arriba.
+
+Comparacion con la corrida base: no es pareada en los paneles publicos ni en enveda-180
+(el filtro cambia el muestreo), asi que las diferencias de C2 por panel (por ejemplo gnps
+0.562 -> 0.673) mezclan el efecto del filtro con el cambio de estructuras.
+
+Estado: instrumento aceptado segun el protocolo, con la salvedad de la calibracion al LB.
+Pendiente y no iniciado (Arturo pidio detener aqui): E10 limpieza de la libreria, medida
+sobre estos mismos paneles.

@@ -1,0 +1,21 @@
+Registro técnico de R26, 2026-11-02
+
+- Primer censo exploratorio de metadatos por stdin resultó ineficiente debido
+  a filtros repetidos sobre la tabla completa. Se detuvieron únicamente los
+  dos procesos Python de ese comando, identificados por PID y hora de inicio
+  17:26UTC. No produjo resultados científicos ni modificó datasets. El censo
+  persistido survey.py usa índices agrupados y terminó en11,281s.
+- El contrato sintético de presencia detectó np.dot sobre vectores booleanos:
+  no contaba el número de masas compartidas. Se reemplazó por count_nonzero
+  antes de cualquier evaluación real. Todos los contratos y la recomputación
+  independiente de4500márgenes pasaron. No se recalcularon resultados reales
+  para seleccionar un método favorable.
+- Claude Desktop: app Claude_pzs8sxrjxfjjc!Claude, ventana1115176 encontrada.
+  Activación/captura: FrameArrived timed out. Accesibilidad muestra marco de
+  ventana/panel deshabilitado sin área de texto. Maximizar devolvió coordinate
+  input geometry is unavailable. launch_app y Raise devolvieron sin error,
+  pero la interfaz no quedó verificablemente lista. No se cerró la aplicación,
+  no se tocó autenticación y no se introdujo ni envió el prompt.
+- No se encontró un comando claude en PATH ni en las ubicaciones locales
+  específicas comprobadas. No se instaló otra aplicación o CLI.
+- Todos los archivos científicos pertenecen a R26; R24/R25 permanecen intactos.

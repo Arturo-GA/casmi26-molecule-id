@@ -1,0 +1,52 @@
+R67-B — reparaciones causales de generación, seguido de integración condicional
+Preinscrito 2026-11-05 antes de predicciones. Meta competitiva: aporte neto sobre
+la base pública completa0.480 hacia0.500; ningún resultado de componente sustituye
+esa evaluación. RecordatoriosPAUSADOS. Sin NIST, exploit, entrenamiento ni envío.
+
+Hipótesis motivadas por R67 y discusiones primarias750241/743254/751300/741659:
+A) delta de carboxyl_CH3 debe ser O2-H2; B) dos operaciones no conmutativas
+necesitan considerar también el orden inverso. No ampliar presupuestos ni ajustar
+prior a la vez. Mejor selección/diversidad de padres queda para otra prueba,
+condicionada a las trazas de este experimento; no copiar pesos de títulos del LB.
+
+Etapa1, mecanismo: Engine1 real extraído del congelado exacto dentro de0.480,
+FPNetfull1, familias y ranker públicos sin modificar. Veinte consultasNPtimsTOF,
+seleccionadas previamente por custodio mediante hash,20esqueletos,75espectros.
+Retirada global de12identidades de referencias/mainpool/semillas;8controles.
+Asignaciones y respuestas permanecen privadas hasta congelar todas predicciones.
+Estas20están en train/MSG: no es una prueba de nuevos pesos ni de verdaderaC3.
+
+Brazos congelados: baseline_observer, mass_delta_only, reverse_order_only.
+Se ejecuta el mismo conjunto20x3, con límites6padres/60productosporpadre/
+150aceptados/800aplicacionesporpadre. Reverse añade órdenes después de originales
+por padre; puede desplazar productos de padres posteriores con el límite global.
+No combinar las reparaciones en este piloto. gen_steps heredado intacto por
+compatibilidad de features; registrar ruta real y profundidad por separado.
+
+Control técnico: replay original vs observador sobre las primeras2consultas
+por orden de sample, antes de aceptar inferencia: candidatos, X,F,orden y scores
+iguales; archivos/hashes y ausencia de cambios globales comprobados.
+Excluir identidades por cierre métrico/raw/grupo/SMILES sin usarlas como features.
+No bloquear un target legítimamente generado. Cada propuesta tiene padre y ruta.
+Fallar cerrado si hay identidad prohibida recuperada/semilla, fallback de pesos,
+error de motor, dato no finito o referencia externa ausente.
+
+Primarios exploratorios: en12retiradas, recuperación de respuesta entre todas
+propuestas generadas y luego top25Engine1; nuevos aciertos/perdidos por brazo.
+Secundarios: en8controles, daño enRR/top1; masa válida, productos rechazados,
+saturación60/150/800, tiempo y desplazamiento de candidatos. Mostrar20casos,
+sin test de significancia ni promesa deLB con n=20. Registrar resultados nulos.
+
+Gate a integración completa: trazabilidad/máscara/paridad PASAN y al menos una
+respuesta retirada nueva llega como propuesta válida respecto al original.
+Si solo hay nuevos distractores o cobertura0, no gastar GPU en tres fullruns:
+inspeccionar padres/caps para una hipótesis diferente preinscrita. Cualquier
+daño observado se informa, nunca ocultar controles o elegir subconjunto favorable.
+Si hay señal, congelar variante y evaluar baseCOMPLETA emparejada, incluyendo
+Engine2/PubChem/ICEBERG/GLACIER/dosscorers/priors, con máscara en TODOS sus canales.
+La etapa1 NO ejecuta esos otros componentes y NO estima incremento sobre0.480.
+
+Recursos: CPU1, GPUKaggle; preparar/verificar60–90min. ETA de ejecución se anuncia
+antes de lanzamiento después de preflight. Un notebook privado, sin autosubmit.
+Límite duro de ejecución90min; no reintento automático. >=20GiB disco local.
+Archivos whitelist únicamente; ninguna respuesta ni mapa consulta→verdad al job.

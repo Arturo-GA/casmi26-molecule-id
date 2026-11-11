@@ -1,0 +1,58 @@
+R31 — Piloto de compatibilidad espectro completo / estructura molecular
+2026-11-02. Autorizado por Arturo: continuar el piloto con recursos necesarios.
+Este protocolo fija el censo antes de leer espectros o entrenar. La arquitectura
+y coste final se fijarán tras el censo y una prueba de rendimiento, antes de
+predicciones sobre evaluación. No ajuste por leaderboard ni submission.
+
+HIPÓTESIS
+Pares reales de igual fórmula y estructura próxima pueden enseñar al alumno a
+comparar espectros y cambios químicos locales. El espectro completo puede aportar
+información ausente en la enumeración teórica R27/R28. Medir por separado efecto
+del grafo y de augmentation frente a descriptores, lineal y R28 congelado.
+Es un componente diagnóstico con fórmula suministrada para construir candidatos;
+no generación de moléculas, no recuperación abierta ni mejora de Kaggle por sí solo.
+
+CENSO Y SELECCIÓN
+Fuentes públicas ya locales: estructuras de folds Gluzdov, train de competición,
+metadatos R24/R27. Solo enveda-180 timsTOF [M+H]+ con tres energías20/40/60eV.
+Solo identidades de folds2–4; no leer consultas fold0/fold1 ni reservas R21/R22.
+Moléculas neutras, un componente,3–60átomos pesados y<=75enlaces, para comparación
+justa con R28. Contar otras exclusiones y elementos raros explícitamente.
+Verdaderos vecinos: misma fórmula, mismo scaffold_group, distinto scorer_key e
+identity_group, TanimotoMorgan2048radio2>=0,65. Candidatos hasta8rivales, por
+proximidad estructural y hash fijo; no seleccionar por espectros/resultados.
+Agrupar por scaffold_group al dividir. Reservar grupos no usados por R27 en fit
+ni validación interna para evaluación honesta del comparador congelado.
+Se asignará70/15/15por hash de esqueleto entre fit/validación/evaluación, salvo
+esqueletos expuestos a R27, que solo podrán entrar en fit. Evaluación es nuevo
+desarrollo interno del proyecto, no reserva universal no expuesta a pesos públicos.
+Antes de entrenar registrar cifras por papel, fórmula, esqueleto y elemento raro.
+Si faltan200consultas difíciles para fit o50para evaluación, no escalar esta tarea
+sin documentar el problema. No rebajar umbral después de mirar predicciones.
+
+ENTRENAMIENTO PROPUESTO
+Usar entrenamiento con familias disjuntas para seleccionar checkpoint. Medir
+lineal/descriptores, grafo sin augmentation y grafo con augmentation, tres semillas.
+El modelo de espectro debe procesar todos los picos válidos; si se limita longitud,
+declarar pérdida y cobertura antes de entrenar. Incluir condición de energía real.
+El grafo se forma solo de la candidata, sin identidad ni fuente como predictores.
+Augmentation limitada por diferencias entre réplicas de entrenamiento. No cambiar
+átomos conservando espectro positivo; no crear pseudo-respuestas del maestro.
+Mantener información original, brazo sin perturbación y control de espectros
+intercambiados entre isómeros. Ausencia de señal o un elemento raro no prueba clase.
+
+EVALUACIÓN
+Congelar modelos, hiperparámetros y predicciones antes de calcular resultados del
+panel de evaluación. MRR y Top1 con candidato real en conjunto explícito cerrado;
+comparación de errores corregidos/dañados. IC95 por scaffold, todas las semillas,
+moléculas raras por separado. Si evidencia permutada funciona igual, no atribuir
+aprendizaje a química espectral. No afirmar certeza de mecanismo por atención.
+El objetivo es obtener evidencia de generalización del alumno; la contribución a
+base0,479 y recuperación de nuevas estructuras necesitan pruebas posteriores.
+
+RECURSOS
+CPUlocal1hilo;GPUlocal5070Ti disponible,cap6GiB inicialmente. Kaggle autorizado si
+el coste medido exige más capacidad; cada lanzamiento se anuncia y registra antes.
+Estimación inicial1–2días para piloto completo y auditoría, a revisar tras preflight.
+No NIST, no modificaciones aRSNA, no instalaciones en su entorno. IntérpreteTorch
+existente se reutiliza con-I -B; archivos y caché propios. No automatizaciones.

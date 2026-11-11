@@ -1,0 +1,9 @@
+{
+  "experiment": "R63-B",
+  "stage": "FAILED_INSPECT_NO_AUTORETRY",
+  "utc": "2026-11-05T10:05:49.910792+00:00",
+  "active_process": false,
+  "pid": 17132,
+  "error": "CalledProcessError(4294967295, ['C:\\\\Kaggle\\\\CASMI 2026\\\\.venv\\\\Scripts\\\\python.exe', '-X', 'utf8', '-I', '-B', 'C:\\\\Kaggle\\\\CASMI 2026\\\\experiments\\\\r63_matched_rivals_pilot\\\\transfer_evaluate.py'])",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Kaggle\\CASMI 2026\\experiments\\r63_matched_rivals_pilot\\transfer_run.py\", line 70, in <module>\n    try:main()\n        ^^^^^^\n  File \"C:\\Users\\Arturo\\Documents\\Codex\\2026-10-04\\https-github-com-arturo-ga-https\\work\\rsna-active\\.venv\\Lib\\site-packages\\torch\\utils\\_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Kaggle\\CASMI 2026\\experiments\\r63_matched_rivals_pilot\\transfer_run.py\", line 67, in main\n    subprocess.run([str(c.CPU),'-X','utf8','-I','-B',str(c.HERE/'transfer_evaluate.py')],cwd=str(c.ROOT),check=True,timeout=900)\n  File \"C:\\Users\\Arturo\\Documents\\Codex\\2026-10-04\\https-github-com-arturo-ga-https\\work\\tools\\python\\cpython-3.12-windows-x86_64-none\\Lib\\subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['C:\\\\Kaggle\\\\CASMI 2026\\\\.venv\\\\Scripts\\\\python.exe', '-X', 'utf8', '-I', '-B', 'C:\\\\Kaggle\\\\CASMI 2026\\\\experiments\\\\r63_matched_rivals_pilot\\\\transfer_evaluate.py']' returned non-zero exit status 4294967295.\n"
+}

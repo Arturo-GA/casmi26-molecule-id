@@ -1,0 +1,46 @@
+R29 — Integración técnica de R28 en base completa con dos checkpoints retenidos
+2026-11-02. Protocolo antes de seleccionar las12consultas o puntuar la base.
+
+R28 pasó el gate de desarrollo, no demuestra aporte a base0,479. Hacer primero
+un smoke de12consultas:4por estrato(close/shared_scaffold/same_formula),elegidas
+por hash desde las256fold1R27. Sin filtrar por acierto o score. Son desarrollo
+observado, no confirmación nueva. Tres espectros20/40/60eVporconsulta.
+
+BASE
+Fuente0,479 exacta deR23/R10, con todas sus capas y mismos catálogos.
+Sanpier:best_validation_model.pt SHA969d1344...,no final_model.pt.
+PubChem:fpnet_fold1.pt SHA1739d568...,no fold0. Ver receta/exclusiónR27.
+Sanpier validación se usó para elegir checkpoint público; no llamarla totalmente
+independiente de selección. FPNetfull1 sigue expuesto; A+B/LightGBM sin roster
+completo. La retención es parcial, no generalización de todo el sistema.
+Retirar referencias de biblioteca por equivalencia métrica y alias/identity_group
+verificados, también extensiónexterna. Conservar catálogos. Similaridad>=.87
+es alerta, no eliminación de isómeros legítimos ni aborto automático.
+
+SEÑAL
+Ensemble fijo de3MLPcompletosR28, media de scores por modelo, no reentrenar.
+Generador/limpieza/energías exactamenteR27; probar reproducción de features.
+Solo estructuras compatibles neutrales[M+H]+. Si un grupo contiene alguna
+candidata no compatible, abstenerse en ese grupo y conservar su orden.
+Calcular señal para los25candidatos finales; nunca insertar la respuesta.
+Fusión prefijada: dentro de cada fórmula conservar los puestos ocupados por ese
+grupo, ordenar por .70/(3+rango_base)+.30/(3+rango_R28), con rangos dentro del
+grupo y empate resuelto por rango_base. No usar fórmula verdadera de consulta.
+Rangos de grupos singleton quedan iguales. No usar molecule_id como predictor.
+Exportar base,candidatas,features y orden experimental; no enviar competición.
+
+GATES TÉCNICOS
+Preflightlocal:patches exactos ambos niveles, hashesmodelos,checkpointargumentos,
+split/aliases,schema12columnas,36espectros,datos iguales a filas crudas,features
+y predicciónCPU/GPU por intérpretes separados,orden/ties/abstenciones.
+MontajeKaggle:pines completos antes de pipeline,CUDA/RDKit2026.03.3.
+Ejecutar todas las etapas una vez; exportar diagnóstico aunque exista rechazo
+de candidata soportadamente declarado. No silenciar fallos de motor/placeholder.
+Si hay error,guardar evidencia y no encadenar reintentos. No abrirfold0/R21/R22.
+Smoke no permite afirmar mejora estadística. Siguiente fase requiere256pareadas,
+controles y congelación de uso antes de confirmación.
+
+RECURSOS
+Un notebookprivadoKaggleGPU, estimación30-60min,hardlimit90min,offline.
+Solo payloadderivado nuevo, sin respuestas para scoring y sin reservas antiguas.
+SinNIST,exploits,submissions,automatizaciones ni cambios aRSNA. CPUlocal1hilo.

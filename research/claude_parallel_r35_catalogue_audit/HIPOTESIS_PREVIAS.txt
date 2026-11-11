@@ -1,0 +1,217 @@
+HIPOTESIS PREVIAS — auditoría paralela del catálogo y la recuperación por masa/aducto (R35)
+Autor: Claude (revisor paralelo). Fecha de registro: 2026-11-03 (UTC; hora exacta en EVIDENCIA.json).
+Estado: escrito ANTES de abrir cualquier archivo de experiments/r35_open_retrieval/ (ni PROTOCOL,
+ni código, ni resultados; solo vi el listado de nombres y tamaños de la carpeta) y antes de leer
+RESULTS/NEXT_STEPS de R34. Lo único que sé de R35 es el encargo
+(research/CLAUDE_PARALELO_R35_CATALOGO.txt): R34 ordenó candidatas con fórmula correcta y respuesta
+incluida; R35 pregunta si la señal se mantiene recuperando candidatas por masa y aducto, sin
+fórmula, sobre train público ∪ COCONUT. Conocimiento previo que uso: la revisión del 2-nov
+(research/review_20261102, R10, E00 metric keys, 0.479 y su pool COCONUT ∪ ChEBI/LMSD ∪
+PubChemLite ∪ train), tools/metric_key.py, el esquema de los parquet (COCONUT local 738 827 filas
+con identifier/canonical_smiles/exact_mass/inchikey/formula/annotation_level; train con
+adduct/adduct_orig/precursor_mz/precursor_error_ppm) y COCONUT_ATTRIBUTION.md (CSV Lite 09-2026,
+CC BY 4.0, filas sin estructura válida o sin masa finita positiva excluidas).
+
+Cada hipótesis lleva: qué fallaría, cómo lo comprobaré, qué evidencia la refutaría. Al final del
+trabajo cada una queda en INFORME.txt como CONFIRMADA / REFUTADA / PARCIAL / NO COMPROBABLE.
+
+----------------------------------------------------------------------------------------------
+A. ¿Es el catálogo un conjunto fijo e independiente de cada respuesta?
+----------------------------------------------------------------------------------------------
+
+H1  Cobertura artificial por construcción. Si el panel de evaluación son moléculas de train, la
+    unión train ∪ COCONUT contiene la respuesta en el 100 % de los casos por definición, no por
+    mérito del catálogo. La "recuperación" medida sería entonces solo "¿cae el precursor en la
+    ventana de masa?", y cualquier recall < 100 % sería un error de conversión o de anotación,
+    no de cobertura. Comprobación: para el panel público de R34/R35 (sin abrir reservas), contar
+    cuántas claves del panel están (a) en train, (b) solo en COCONUT, (c) en ninguno. Si
+    (a) = 100 % y (c) = 0, la cobertura informada no se traslada al test (clase 3).
+    Refutación: que el protocolo retire del catálogo las estructuras del panel (o informe recall
+    con train enmascarado) y que la cobertura reportada provenga de COCONUT.
+
+H2  Inserción de la respuesta. Que el catálogo se construya "train ∪ COCONUT ∪ {estructuras del
+    panel}" o que, al faltar la respuesta en la ventana, se añada como candidata (p. ej. para que
+    el ranker siempre tenga positivo). Comprobación: buscar en la implementación cualquier unión
+    con el conjunto de consultas, cualquier "si gold no está en candidatas, añadirlo" o
+    equivalente, y comparar el número de candidatas por consulta con y sin la respuesta.
+    Refutación: catálogo materializado en un archivo con hash fijado antes de ver el panel y
+    ninguna ruta de código que toque el gold al generar candidatas.
+
+H3  Filtro por fórmula gold residual. Aunque R35 diga "sin fórmula", puede quedar un filtro
+    indirecto: (i) ventana de masa calculada a partir de la masa monoisotópica de la fórmula gold
+    en vez del precursor medido; (ii) aducto tomado de la anotación de la respuesta y no del
+    espectro; (iii) ordenación por "misma fórmula que el líder" donde el líder viene del gold;
+    (iv) restricción a campos de train que solo existen porque se conoce la molécula
+    (molecular_formula, precursor_error_ppm, que se calcula contra la fórmula verdadera).
+    Comprobación: localizar de dónde sale la masa de consulta (precursor_mz del espectro vs
+    columna de la respuesta) y el aducto. Refutación: la consulta solo usa precursor_mz, aducto
+    declarado del espectro (metadato de adquisición presente también en test) y polaridad.
+
+H4  Multiplicidad de alias y representantes. train tiene ~4 467 filas alias (varios SMILES por
+    inchikey14) y E00 muestra 1 541 claves del scorer que fusionan ≥ 2 inchikey14. COCONUT trae su
+    propio SMILES canónico. Fallos posibles: (i) la respuesta aparece varias veces como candidatas
+    distintas (distintos SMILES, misma clave) y ocupa varios de los 25 puestos: si la métrica
+    deduplica por clave antes de puntuar hay inflación; si no, hay castigo por desperdicio;
+    (ii) representantes de COCONUT y de train para la misma clave se cuentan como dos estructuras
+    y la "cobertura de COCONUT" se mide por SMILES en lugar de por clave; (iii) el representante
+    elegido para la clave gold se toma del train (con el SMILES de la respuesta) cuando COCONUT
+    tiene otro, y el modelo se beneficia del SMILES exacto que vio al entrenar. Comprobación:
+    claves únicas vs SMILES únicos en el catálogo, cuántas claves tienen ≥ 2 representantes, y qué
+    representante se usa cuando una clave está en ambos. Refutación: catálogo deduplicado por
+    clave del scorer con un único representante por clave y regla de elección documentada.
+
+H5  Tautómeros y estéreo en la clave. La clave del scorer quita estéreo y canoniza tautómeros
+    (RDKit 2026.03.3). Si el catálogo se deduplica por inchikey14 crudo y no por la clave del
+    scorer, dos tautómeros de la misma molécula son dos candidatas (misma clave para el scorer) y
+    dos estereoisómeros también; si se deduplica por clave canónica pero con otra versión de RDKit
+    (COCONUT preprocesado antes), unas pocas claves no coincidirán y la respuesta "no estará" en el
+    catálogo aunque esté. Comprobación: recomputar la clave con tools/metric_key.py en una muestra
+    de COCONUT y comparar con la clave almacenada (inchikey de COCONUT es el completo, con
+    estéreo); medir el % de desacuerdo entre inchikey14 crudo y metric_key. Refutación: el mismo
+    código de clave para train, COCONUT y evaluación, y dedup por metric_key.
+
+H6  Sales, cargas y fragmentos. El inchikey14 de una sal (Na+, Cl−) o de un ion fijo (amonio
+    cuaternario) difiere del de la base neutra; COCONUT suele guardar la forma neutra; train puede
+    tener sales. Si la consulta es [M+H]+ de la base y el catálogo tiene la sal, la masa calculada
+    del catálogo no cae en la ventana. Comprobación: contar SMILES con '.' o carga formal neta ≠ 0
+    en cada catálogo y cuántos de ellos están en el panel. Refutación: cero o casi cero casos.
+
+----------------------------------------------------------------------------------------------
+B. Masa exacta, precursor, aducto, ppm y polaridad
+----------------------------------------------------------------------------------------------
+
+H7  Masa del catálogo. Si la masa monoisotópica de cada candidata se calcula con RDKit
+    (Descriptors.ExactMolWt) a partir del SMILES, es correcta para moléculas neutras; para SMILES
+    cargados o con isótopos explícitos difiere en la masa de uno o varios electrones (0,000549 Da,
+    ~1 ppm a 500 Da) o en varios Da. Si COCONUT trae una columna exact_mass precalculada, puede
+    estar redondeada o calculada con otra tabla de masas. Comprobación: recalcular ExactMolWt en
+    una muestra de ≥ 2 000 filas de cada catálogo y comparar con la columna almacenada;
+    distribución de |Δ| en ppm. Refutación: |Δ| < 1 ppm en > 99,9 %.
+
+H8  Masa del aducto. Constantes esperadas (Da): H+ 1,007276 (= 1,007825 − 0,000549); Na+ 22,989218;
+    NH4+ 18,033823; K+ 38,963158; [M−H]− : −1,007276; HCOO− 44,998201; Cl− 34,969402;
+    pérdida de H2O 18,010565; 2M+H = 2·M + 1,007276; 2M+Na; 2M−H. Fallos típicos: usar 1,00794
+    (masa promedio) o 1,007825 (sin descontar el electrón: 0,5 ppm a 1 000 m/z, 1 ppm a 500,
+    tolerable a 10 ppm pero no a 2); confundir signo en negativo; aplicar M+H al 2M; ignorar
+    aductos raros de train ([M+K]+, [M+ACN+H]+, [M+2H]2+) y perder esas filas. Comprobación:
+    extraer las constantes del código y comparar con las de arriba; recomputar precursor_mz
+    esperado para las filas de train con fórmula conocida y medir ppm respecto al precursor_mz
+    medido, por aducto. Refutación: todos los aductos usados en el panel con mediana |ppm| < 3 y
+    sin desplazamiento sistemático.
+
+H9  ppm referido al precursor vs a la masa neutra. 10 ppm sobre m/z del precursor y 10 ppm sobre
+    la masa neutra del catálogo difieren poco para [M+H]+, pero para 2M+Na la masa neutra es la
+    mitad del m/z: una ventana de 10 ppm sobre M (0,005 Da a 500) es 5 ppm sobre el m/z 1 023, y
+    viceversa. Si la ventana se aplica sobre la masa neutra derivada "desadductando" el precursor,
+    el error relativo se duplica para dímeros. Comprobación: ver dónde se aplica la tolerancia y si
+    se convierte la ventana. Refutación: tolerancia aplicada sobre el m/z calculado del candidato
+    con el mismo aducto que la consulta.
+
+H10 Precisión del precursor. Si el precursor_mz de train viene en float32 (o se castea al cargar
+    a float32 para ahorrar memoria), a m/z 1 000 la resolución es 6·10⁻⁵ Da (0,06 ppm) y no afecta
+    a 10 ppm, pero sí a tolerancias de ≤ 1 ppm. Si las masas del catálogo se guardan en float32 y
+    se construye un índice ordenado (searchsorted) sobre float64, hay fronteras en que un candidato
+    queda justo fuera. Comprobación: tipos de columna en parquet/npz/sqlite y en el código; simular
+    con el panel la diferencia en recall entre float32 y float64 para la ventana usada.
+    Refutación: diferencia de recall = 0 a la ventana usada; documentar el efecto a 1–2 ppm.
+
+H11 Precursor medido vs precursor teórico en train. En train el precursor_mz es el m/z del
+    instrumento (timsTOF): error típico de 1–5 ppm, con colas; a veces el precursor anotado es el
+    pico de aislamiento con 13C (+1,003 Da) o el instrumento anotó un aducto distinto del real
+    (p. ej. [M+H]+ donde la especie real es [M+H−H2O]+ o [M+NH4]+). Esto NO es un error de
+    código: es la fracción del train que no se puede recuperar por masa con la etiqueta de aducto
+    tal cual. Comprobación: para filas de train (fórmula conocida desde la anotación; legítimo
+    porque se mide la etiqueta, no se predice), ppm entre precursor medido y teórico por aducto;
+    % fuera de ±5, ±10, ±20 ppm; % explicado por +1,003 (13C) u otro aducto. Esta es la "pérdida
+    de recuperación" que el encargo pide separar de los errores entre isómeros. Refutación:
+    > 98 % dentro de ±10 ppm con el aducto declarado.
+
+H12 "Dos vistas". Interpreto que R35 puede generar candidatas por dos vías (p. ej. aducto declarado
+    y aducto alternativo; o ventana estricta y ventana amplia; o masa del precursor y masa
+    derivada de fragmentos) y unirlas. Riesgos: (i) la segunda vista solo se activa cuando la
+    primera no contiene la respuesta (fuga: la decisión depende del gold); (ii) la unión duplica
+    candidatas con distinto aducto y la respuesta entra dos veces; (iii) la segunda vista usa
+    información que no estará igual en test. Comprobación: la condición que dispara cada vista.
+    Refutación: ambas vistas se aplican a todas las consultas sin mirar la respuesta y la unión se
+    deduplica por clave.
+
+H13 Polaridad. Si el filtro de aducto no exige coherencia con la polaridad del espectro
+    ([M+H]+ en espectro negativo), se admiten candidatas imposibles que no dañan recall pero
+    inflan el número de candidatas y pueden empeorar el rango. Si en train la columna de polaridad
+    y el signo del aducto discrepan en algunas filas, esas filas pierden la respuesta.
+    Comprobación: cruzar ionization_mode × adduct en train. Refutación: 0 discrepancias.
+
+----------------------------------------------------------------------------------------------
+C. Procedencia, licencias, cobertura real de COCONUT y exclusiones
+----------------------------------------------------------------------------------------------
+
+H14 La caché local de COCONUT no representa todo COCONUT. La atribución dice CSV Lite 09-2026 y
+    que se excluyeron filas sin estructura válida o sin masa finita positiva: hay que saber
+    cuántas se perdieron. COCONUT anuncia ~695 000–740 000 productos naturales según versión.
+    Comprobación: filas (738 827), hash del parquet, % de SMILES que RDKit no parsea, duplicados
+    de inchikey14 dentro de COCONUT, y si la cifra coincide con la publicada para 09-2026
+    (verificable solo por URL oficial sin descargar el zip). Refutación: recuento ≈ el anunciado
+    y conteo documentado de exclusiones.
+
+H15 COCONUT contaminado con alias de train. Si al construir el catálogo se "enriqueció" COCONUT
+    con SMILES del train (para alinear representantes) o se reemplazaron sus SMILES por los de
+    train cuando coincide la clave, la cobertura "solo COCONUT" está inflada y el modelo ve el
+    SMILES exacto de entrenamiento. Comprobación: para claves presentes en ambos, comparar SMILES
+    canónicos COCONUT vs train; si son idénticos en > 95 % de los casos, sospechar copia (COCONUT y
+    Enveda no canonizan igual). Refutación: SMILES distintos en una fracción apreciable y
+    representaciones de COCONUT tomadas solo de su parquet.
+
+H16 Exclusiones de dominio. Si el catálogo excluye por diseño moléculas sintéticas, péptidos
+    grandes, > 1 000 Da, con elementos raros (B, Si, Se, halógenos múltiples), etc., parte del
+    test (Enveda incluye sintéticos y "plusk") queda fuera y la cobertura local sobreestima la de
+    test. Comprobación: distribución de masa y elementos; comparar precursor_mz y polaridad del
+    test público (solo espectros) con el panel. Refutación: misma distribución y política de
+    exclusiones documentada.
+
+H17 Licencia y huellas prohibidas. COCONUT es CC BY 4.0 (la atribución lo dice); PubChem dominio
+    público; LOTUS CC0; ChEBI CC-BY 4.0; LMSD con restricciones; NIST prohibido. Comprobación: que
+    la atribución nombre versión y licencia de cada fuente efectivamente usada y que no haya
+    tablas derivadas de NIST. Refutación: atribución completa y ausencia de huellas NIST.
+
+----------------------------------------------------------------------------------------------
+D. Catálogo PubChem local
+----------------------------------------------------------------------------------------------
+
+H18 Existe un catálogo PubChem local parcial pero no reproducible. El 0.479 usa un "canal
+    PubChem" (105,9 M filas, z-scores, ±10 ppm) a partir de datasets Kaggle de terceros, y el pool
+    de R10 incluía PubChemLite. Espero encontrar en cachés de R10/R21/R23 tablas con
+    CID/inchikey14/fórmula/masa, probablemente sin SMILES (el listado muestra
+    pubchemlite_mass.npy de 3 MB en R21: ≈ 385 000 masas float64, sin estructuras), útiles para
+    recuperar por masa pero no para puntuar con el modelo actual. Comprobación: inventario (ruta,
+    tamaño, hash, filas, columnas, origen, fecha), si incluye SMILES, y si hay script que lo
+    regenere. Refutación: existe una tabla con SMILES + clave + masa, con script de construcción y
+    hash, que cubra PubChemLite (~1,5 M) o más.
+
+H19 Morgan4096 no es intercambiable. Si el modelo de R34/R35 consume huellas Morgan radio 2, 4 096
+    bits, y el catálogo PubChem local trae huellas de otro radio/tamaño o counts, no se puede
+    reutilizar sin SMILES. Comprobación: parámetros de la huella en el código de R34/R35 (radio,
+    nBits, useChirality, useFeatures) y en las tablas locales. Refutación: SMILES disponibles →
+    se puede recomputar.
+
+----------------------------------------------------------------------------------------------
+E. Qué espero de los resultados de R35 (predicción registrada para contrastar después)
+----------------------------------------------------------------------------------------------
+
+P1  El recall@ventana (respuesta presente entre las candidatas) sobre el panel de train será alto
+    (≥ 90 %) porque la respuesta está en train por construcción; las pérdidas vendrán de
+    precursores mal anotados (H11), no de cobertura.
+P2  El número de candidatas por consulta crecerá mucho respecto a R34 (fórmula fija): mediana de
+    decenas a cientos a ±10 ppm con COCONUT (más de la mitad serán isómeros de fórmulas vecinas
+    dentro de la ventana, no de la misma fórmula). La ventaja de R33-init sobre desde-cero se
+    reducirá y su intervalo cubrirá 0 si la señal de R34 dependía de la fórmula dada.
+P3  Si R35 reporta recall ≈ 100 % y MRR cercano al de R34, sospechar H2/H3 (gold insertado o
+    fórmula filtrada) antes de aceptar que el catálogo lo explica.
+P4  Si R35 reporta recall notablemente < 90 %, sospechar H8/H9/H11 (conversión o anotación) y
+    cuantificar por aducto.
+
+----------------------------------------------------------------------------------------------
+F. Lo que no haré
+----------------------------------------------------------------------------------------------
+No abriré reservas selladas ni run.log/predicciones de R35 antes de fijar la recomendación, no
+descargaré datasets grandes, no modificaré nada fuera de
+research/claude_parallel_r35_catalogue_audit/, un hilo de CPU, sin GPU ni Kaggle.

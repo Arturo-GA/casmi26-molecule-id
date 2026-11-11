@@ -1,0 +1,33 @@
+R65-D propuesto después de R65-C, aún no ejecutado.
+
+Objetivo: determinar si la señal de consulta que supera al prior entrenado puede
+distinguir isómeros de manera recíproca, antes de ampliar o afinar el encoder.
+
+1. Censo CPU, 5-15min de preparación/ejecución según tamaño:
+   pares de identidades diferentes con igual fórmula, huellas distintas, ambas
+   con espectros y representaciones válidas en datos de desarrollo ya abiertos.
+   Reportar por separado parejas comparables en aducto, energía e instrumento.
+   No escoger solo errores o pares donde Q ya gana. No abrir reservas.
+
+2. Protocolo y puntuación congelada, 10-20min una vez viable el censo:
+   mismas dos representaciones candidatas para ambos espectros. Una única
+   representación fijada por identidad para cancelar realmente el prior: el
+   máximo entre tautómeros puede crear dependencia de consulta incluso cuando
+   el residual por representación es constante. No usar scores agregados para
+   atribuir esa dependencia al modelo sin resolver este punto.
+   Reusar los seis endpoints R65-C, encoder fijo, sin entrenamiento/selección.
+   Evaluar A>B con espectro A y B>A con espectro B; medir márgenes y resolución
+   de ambos lados. Control base, prior entrenado y corrección Q intercambiada.
+   Intervalos agrupados por fórmula/esqueleto con dependencias documentadas;
+   no tratar las dos direcciones o pares que comparten moléculas como independientes.
+
+3. Decisión, 10-20min de auditoría:
+   Si falta información útil al cambiar espectros comparables, estudiar acceso
+   a evidencias locales/afinamiento parcial con rival de igual presupuesto.
+   Si la información existe pero el modelo favorece una estructura en ambos
+   sentidos, probar entrenamiento balanceado de pares FIT con la misma pérdida
+   y comparación de continuación. Separar este diagnóstico del efecto operativo
+   sobre la base pública completa. No llamar a ninguno confirmación nueva.
+
+No lanzado por guardar este diseño. No reiniciar R65-C, no repetir Q65065, no
+submission por la ganancia de desarrollo. Recordatorios permanecen PAUSADOS.

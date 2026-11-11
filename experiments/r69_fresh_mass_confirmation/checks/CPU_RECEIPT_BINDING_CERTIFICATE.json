@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-06T15:14:15.516089+00:00",
+  "status": "PASS_EXACT_R69_CPU_RECEIPT_BINDING_INHERITANCE",
+  "binding_mode": "INHERITED_FROM_EXACT_DIAGNOSTIC_EXPLICIT_MASK",
+  "original_report_modified": false,
+  "candidate_data_recomputed": false,
+  "report_sha256": "3f29cddeccb2d38649f2be235abd732ba7e12ba52e42a5457020a36b4bbb0d2a",
+  "report_canonical_sha256": "d94a86cf7c1a43a6b60d196f6487583573dae92ea1a380c8208d6ef49479ac73",
+  "completion_sha256": "a6cde4a45d088d5cc414c2a294410bd696f860fb5d4fe23280bc331072ac6189",
+  "kernel_sha256": "c2544d9c50720ca9fd8530453ae889e7d827a980bc095dda4961e88e87d0374e",
+  "diagnostic_sha256": "e08e842b7f66d976fde524c41f8df619f9fbcbf1bbab8b949bfc2ac0809ca70e",
+  "policy_sha256": "40bb88d743a28bc220ddb6a0e7e70a300c69fd16b9affb8afa26c5d675d4610a",
+  "payload_manifest_sha256": "05d8b54d7a0309401ec08b73400dbc47c9c43d2bdc934f54ce72ecc02245b72d",
+  "input_sha256": {
+    "queries.parquet": "1d702283330e81846661ee46b0f3b47fad69b594e394f94fbedd018f345041fa",
+    "sample.csv": "4c3f9760e90230b240f87a6a969ea801da10239c2b652e9481010c5fa785b610",
+    "reference_mask.json": "bd5467c3ab30c116e243c9d808b1de93bb55d578898489ba2f12eb0e2b7b06cf",
+    "reference_identity_lookup.parquet": "226de34b0f85317a3c40bcd73ad5167f72af24775f717d23a44d02e157c1cdf9",
+    "metric_key.py": "1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681",
+    "component_mask.py": "1ab9ab6138350ed7ae4805867440f8ddfb0b63e13eea1a23a345c98c6326879d",
+    "safe_manifest.json": "90af75dde237d51e6efc4f8a0cfe79d13dc1a86e20e658b8de1b4aeb5d2fde08",
+    "public_0480.ipynb": "dd60e6df82856ddb055d8ad8c8a6399d6e7d318fe242a83a0b196a9574c6be64"
+  },
+  "mask_sha256": "bd5467c3ab30c116e243c9d808b1de93bb55d578898489ba2f12eb0e2b7b06cf",
+  "lookup_sha256": "226de34b0f85317a3c40bcd73ad5167f72af24775f717d23a44d02e157c1cdf9",
+  "receipt_count": 80,
+  "null_pair_count": 80,
+  "independent_reviews": [
+    {
+      "path": "pubchem_preflight/checks/CPU_ACTUAL_AUDIT.json",
+      "sha256": "a6e53a9d24b60a8034d59ed49296ceada27619d1b2b0406a0692a31cafb7e544"
+    },
+    {
+      "path": "checks/CPU_NULL_BINDING_SOURCE_REVIEW.json",
+      "sha256": "d0d408f5fb34a9f4fa6c4162c37b4abfd272b284c22e7ef0df9831335c80c740"
+    }
+  ],
+  "scientific_policy_changed": false,
+  "labels_loaded": false,
+  "limitation": "Per-receipt hashes were not directly recorded; binding is inherited from this exact source-pinned explicit-mask diagnostic. Wrong, mixed, absent or different job bindings are not accepted."
+}

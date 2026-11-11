@@ -1,0 +1,44 @@
+R67 — Auditoria del mecanismo de generacion de clase 3 de la base publica 0.480
+2026-11-05. Autorizado por Arturo: empezar el analisis del canal de generacion.
+Estimacion comunicada: 45–90 minutos para primera auditoria y prueba pequena si procede.
+
+PREGUNTA
+Que puede proponer realmente el generador existente y en que puntos una candidata
+generada desaparece: activacion, propuesta, compatibilidad, deduplicacion,
+truncamiento, simulacion, fusion, prior y top25. No asumir que un pid negativo
+demuestra novedad real frente a PubChem/COCONUT ni que el canal ya resuelve clase3.
+
+FASE A — fuente y trazabilidad, sin GPU
+1. Fijar fuente publica 0.480, blob congelado y dependencias efectivas por hash.
+2. Inspeccionar codigo del motor y wrapper; no ejecutar notebooks externos completos.
+3. Identificar entradas, transformaciones, limites, filtros y compuertas reales.
+4. Inspeccionar esquemas y conteos agregados de outputs ya producidos. No revelar
+   respuestas ni usar el panel R66 descartado. No abrir reservas R21/R22.
+5. Separar comportamiento comprobado, inferencia del codigo y opacidad de pesos.
+
+FASE B — comprobacion minima, solo si el mecanismo se puede aislar
+Reproducir contratos de filtrado/retencion con entradas sinteticas y controles de
+frontera; si se usan estructuras de prueba conocidas, declararlo diagnostico del
+software y NO acierto ciego ni validacion cientifica. Sin respuestas insertadas en
+una lista para reclamar rendimiento. CPU1 y preferiblemente segundos, tope5min.
+Registrar estimacion antes de ejecutar y fuente/hash de la funcion probada.
+No ajustar pesos ni umbrales. Una ejecucion GPU requiere diseño y ETA aparte.
+
+DATOS Y VALIDEZ
+Solo panel posterior de dominio relevante (NP-like, preferentemente timsTOF,
+aductos/CE observados) respondera el objetivo de Arturo. Retirar una estructura
+del catalogo se llamara clase3 simulada; no borra exposicion en pesos. Se mantiene
+el generador de la base como control. La formula debe inferirse en analisis ciego.
+Un fallo sobre espectros insuficientes o un dominio ajeno no demuestra incapacidad
+en clase3 del concurso. Tampoco seleccionar solo casos cuya recuperacion conozcamos.
+
+SALIDA
+Mapa de etapas, evidencia local/primaria, cobertura observacional, limites y cambios
+minimos propuestos para una prueba ciega de 20 casos si es defendible. No reportar
+porcentajes de acierto clase3 sin etiquetas/proveniencia/denominadores adecuados.
+No nuevos entrenamientos, submissions, recordatorios ni reinicios de R66.
+
+RECURSOS
+CPU local un hilo. GPU no utilizada en faseA/B. Disco libre >=20GiB. Dependencias
+remotas solo codigo/metadatos pequeños; no descargar pesos o tablas masivas sin
+necesidad. Un coordinador, ledger/STATUS actualizados solo por root.

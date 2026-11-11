@@ -1,0 +1,30 @@
+R31B — Control de aprendizaje tras diagnostico R31,2026-11-02
+Autorizacion:piloto de Arturo con recursos necesarios.Control adicional anunciado
+15–25min.Solo fit y validacion internaR31;nunca puntuar de nuevo128evaluacion.
+Los resultados son desarrollo y diagnostico,no confirmacion independiente.
+
+Motivo:R31grafo/augmentation cercanos al azar tambien en256fit.BF16 borro48/256
+margenes en una semilla;diferencia de precision mayor que efecto espectral.
+La precision es una limitacion plausible,no causa unica demostrada.R31 se cierra
+negativo;sus modelos/predicciones/evaluacion se conservan intactos.
+
+ArmA:grafoFP32conidenticos datos,arquitectura,semillas31011/12/13,curriculo y
+checkpointporCEvalidacion queR31.Aisla regimen numerico respecto aR31grafo.
+ArmB:grafoFP32,mismas2epocas iniciales.Despues,cada minibatchcontiene4pares
+dificiles y4paresgenerales;dos espectros ydos candidatas reales porpar,ambas
+estructuras verdaderas una vez.Solo preferir la misma candidata sin usar
+el espectro no permite resolver ambas consultas.CEde ambos sentidos+0,1BCEhuella.
+Esta variante cambia muestreo,tamano delconjunto ybalance conjuntamente;
+no es ablation pura de un factor.Evaluar en conjuntos completos originales
+de validacion y muestra fija de entrenamiento,no solo pares simplificados.
+
+Parejas de fit:distinta identidad,mismaformula,ambas con espectros reales.
+Dificiles de rivales delcenso;generales de candidatos originales que tambien
+son consultas generalesfit.Seleccion por metadatos yhash antes de entrenar.
+Validacion141/63scaffolds ya selecciono checkpointsR31:desarrollo.
+No se abrenR27fold0/R21R22 ni respuestas128R31.
+
+Presupuesto:6modelos,16epocasx192pasosx16consultas,maximo2horasGPU,CPU1hilo.
+Sinaugmentation;FP32completo,TF32desactivado.Mismaarquitectura/objetivoauxiliar.
+SinNIST/Kaggle/submission/instalacion.ReportarCE/MRR/Top1esperado fit/validacion
+ycomparar congrafoR31.No adoptar por una semilla o ventaja devalidacion.

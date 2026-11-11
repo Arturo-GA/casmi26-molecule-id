@@ -1,0 +1,51 @@
+E01 (docs/BACKLOG.md, Bloque 0): paneles C1, C2 e ISO por libreria de origen.
+Escrito antes de ejecutar, 2026-10-05 (Peru). Protocolo: docs/VALIDATION.md secciones 1-5.
+
+Pregunta: cuanto rinde en local, por clase simulada y por libreria de origen, el motor
+exp_000 (kaggle/casmi26_retrieval.py, sin modificar), cuyo LB publico conocido es 0.230.
+Sirve como instrumento: todo cambio posterior se mide contra estos mismos paneles.
+
+Identidad: clave de la metrica de E00 (results/metric_keys.parquet). Todo split y toda
+exclusion es por esa clave. Semilla fija para el muestreo de estructuras.
+
+Motor: nucleos numba, limpieza, ventana de 10 ppm, busqueda con desplazamiento +-200 Da,
+propagacion sim^3 * Tanimoto y anclaje >= 0.60, importados de kaggle/casmi26_retrieval.py con
+su CFG. Pool de nivel 0: estructuras de train + COCONUT (el mismo dataset publico que usa el
+kernel). Las entradas de COCONUT se identifican por su InChIKey14 sin canonicalizar tautomeros
+(limitacion declarada: puede dejar duplicados tautomericos en el pool).
+
+Paneles (consulta = espectros de la estructura en la libreria de origen, solo con los 10
+aductos del test, hasta 16 espectros, fusionados como hace el kernel):
+  enveda-np-examples (todas, ~250), gnps, riken, mona+msdial, massbank, enveda-180:
+  250 estructuras por panel elegidas al azar.
+  C2: se anulan en la libreria todos los espectros de la estructura (por clave) en todas
+      las librerias. La estructura sigue en el pool.
+  C1: se anula la libreria de origen entera. Solo sobre las estructuras del panel que
+      tienen espectros en otra libreria (se informa cuantas).
+  ISO: sobre el orden de C2, rango de la respuesta entre los candidatos de su misma formula.
+  Control de fuga: en las primeras 30 consultas de cada panel, sin anular nada; debe dar ~1.0.
+
+Metricas por panel y modo: MRR@25 con intervalo por bootstrap sobre moleculas (1000
+remuestreos), acierto en el puesto 1, retencion en la ventana de masa, distribucion del rango
+(1, 2, 3, 4-25, >25, ausente), fraccion de errores cuyo ganador tiene la misma formula.
+LB predicho = A*MRR(C1) + B*MRR(C2) con A=0.162, B en 0.22-0.27, frente al 0.230 real.
+
+Aceptar el instrumento si: el control de fuga da >= 0.95; C1 cae en el rango ajeno 0.87-0.93 o
+se explica la diferencia; C2 es comparable con el 0.52 ajeno "solo con analogos" (este motor
+es mas simple, se espera menos); y el LB predicho no contradice el 0.230.
+enveda-np-examples es solo evaluacion: no se ajusta nada con el.
+
+No es: una mejora, ni una estimacion del pipeline V29 (0.397), que solo corre en Kaggle.
+
+Presupuesto: CPU, 4 hilos, sin GPU ni Kaggle. Carga ~5-10 min; ~5-8 s por consulta;
+1500 consultas: 2-3.5 h. Guardado incremental por panel.
+
+Adenda 2026-10-06 04:45Z, antes de la segunda corrida (tag clean10ppm).
+La corrida base dejo la respuesta fuera de la ventana en 7-17 % de las consultas de gnps,
+riken y massbank, tambien en el control de fuga. E16 lo explica: 7-26 % de las filas de esas
+librerias tienen el precursor a mas de 10 ppm de la masa de la estructura; el anfitrion
+filtro eso en el test. Segunda corrida: mismas definiciones, pero las consultas solo usan
+espectros con error de precursor <= 10 ppm (param max_query_ppm=10). La libreria de
+referencia no se limpia (eso es E10). Las estructuras muestreadas cambian respecto de la
+corrida base en los paneles publicos, asi que la comparacion entre ambas no es pareada.
+Resultados de la corrida base conservados en results/base_sin_filtro/.

@@ -1,0 +1,28 @@
+{
+  "status": "PASS_ACTUAL_FAILURE_REGRESSION",
+  "original_failure_line": 23,
+  "queries": 480,
+  "engine2_lists": 479,
+  "abstentions": 1,
+  "removed_queries": 0,
+  "changed_rankings": 0,
+  "negative_controls_rejected": [
+    "additional_missing_engine2_query",
+    "changed_postflight_ranking",
+    "dropped_evaluation_query"
+  ],
+  "tested_original_and_repaired_cell50": true,
+  "later_consumer_cell52_missing_engine_branch": "returns original ranking via ENG.get",
+  "later_consumer_cell54_coverage": "counts ENG.get; no full coverage requirement",
+  "fixed_cell39_restore": "query bytes and checkpoint SHA pinned; no downstream use of removed popularity-local variables",
+  "structural_fixture_fields": [
+    "PREFUSION_LISTS",
+    "BASE_TAIL_CANDIDATES",
+    "FUSION_OVERFLOW"
+  ],
+  "limits": "CPU check tests serialization and guards; full scientific fusion replay is still required remotely at both boundaries.",
+  "labels_read": false,
+  "gpu_used": false,
+  "original_cell_sha256": "b4120c1fd03fa98969b55f93c9a4eacd99212d8b98214a38373fc2ae061fdf53",
+  "patched_cell_sha256": "20dc592940bf5955d6f931ed005fabc760bf28de3103e9d713452b689d6c8ea8"
+}

@@ -1,0 +1,47 @@
+Revisión independiente del coordinador R69: PASS, 2026-11-06
+
+Fuente final revisada: bounded_handoff.py
+SHA256: 941e3cb0d30b11012daddc8009302f3effd9f1f0ed7e0337c5de4706dc9cf0d7
+
+Se revisó una secuencia finita: comprobación CPU real, consumidor de control,
+auditoría de sus outputs, consumidor de corrección y congelación de ambos.
+El coordinador no evalúa respuestas, no hace submissions y no crea recordatorios.
+
+19 pruebas puras de recibos pasaron: dos fixtures coherentes aceptados y 17
+alteraciones rechazadas. Cubren ventanas incompletas, identidades prohibidas,
+fallos individuales ocultos por un resumen, selección previa al filtro, filas y
+priors desalineados, IDs repetidos, masas inválidas, máscaras/fuentes diferentes,
+ausencia de recibos, manifiestos incompletos, brazo incorrecto, canales ausentes y
+afirmaciones falsas de entrenamiento/procedencia. El fixture del consumidor usa
+el cargador real del caché R69, pero los demás resultados son sintéticos; no se
+presenta como una ejecución numérica de la base ni una prueba GPU de 40 consultas.
+
+12 escenarios adicionales de control de ejecución pasaron con SDK completamente
+simulado: éxito, NEW_SCRIPT seguido de COMPLETE, fallo CPU, cuota insuficiente,
+identidad remota existente, push ambiguo, ref incorrecta, fallo del control,
+auditoría del control fallida, fallo de la variante, descarga incompleta y error
+de autenticación. En todos, un segundo coordinador quedó bloqueado por el lock.
+La variante solo se lanza después de auditar el control. Un push siempre tiene
+intención persistida antes de la llamada; los fallos no desencadenan reintentos.
+Estos escenarios aíslan la orquestación y simulan las funciones de auditoría;
+las auditorías puras se ejercitaron aparte. Cero llamadas reales a Kaggle.
+
+Comprobaciones estáticas finales: build/revisión/código fijados por hash; revisión
+PASS vinculada al código; payload local y remoto coherentes; fuentes ejecutadas
+comparadas con el manifiesto; caché heredado de origen único comprometido;
+versión exacta en descargas; metadatos y respuesta de push ligados al ref;
+cuota mínima de 6,2 horas antes del control y 3,1 antes de la variante; margen
+temporal equivalente dentro de un límite de 10 horas; disco libre >=20 GiB más
+el tamaño máximo de una descarga. El lock y las intenciones se conservan al salir.
+
+Las omisiones inicialmente encontradas en los gates fueron corregidas por root;
+no se modificaron los paquetes científicos congelados, pesos, máscara, consultas
+o criterios de evaluación. Se contrastaron nombres de campos con full_audit.py
+actual y los esquemas de recibos R68 ya observados, sin abrir ningún ledger.
+
+Alcance: este PASS autoriza el coordinador desde el punto de vista técnico;
+todavía debe aprobar el reporte CPU real y cada consumidor real. No demuestra
+mejora predictiva, generalización, elegibilidad de datos/pesos ni éxito futuro.
+La procedencia completa del entrenamiento público sigue sin resolverse. Cualquier
+error/ambigüedad exige reconciliación manual antes de otra ejecución. La evaluación
+ciega de R69 permanece bloqueada hasta el aviso explícito de ambos congelados.

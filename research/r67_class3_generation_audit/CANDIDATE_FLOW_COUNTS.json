@@ -1,0 +1,82 @@
+{
+  "R10_0479": {
+    "all_context": {
+      "context_raw_occurrences": 35500,
+      "context_representation_occurrences": 35500,
+      "final_representation_occurrences": 12800,
+      "context_in_final": 12800,
+      "context_not_final": 22700,
+      "final_not_context": 0
+    },
+    "generation_provenance_available": false
+  },
+  "R61_bridge96_0480": {
+    "all_context": {
+      "context_raw_occurrences": 7430,
+      "context_representation_occurrences": 7430,
+      "final_representation_occurrences": 2400,
+      "context_in_final": 2400,
+      "context_not_final": 5030,
+      "final_not_context": 0
+    },
+    "generation_provenance_available": false,
+    "channels": {
+      "prefusion": {
+        "raw_occurrences": 2400,
+        "representation_occurrences": 2400,
+        "in_final": 1897,
+        "not_final": 503,
+        "queries": 96,
+        "queries_with_any_final": 96,
+        "queries_with_all_retained": 0
+      },
+      "engine2": {
+        "raw_occurrences": 3702,
+        "representation_occurrences": 3702,
+        "in_final": 1270,
+        "not_final": 2432,
+        "queries": 96,
+        "queries_with_any_final": 96,
+        "queries_with_all_retained": 0
+      },
+      "pubchem": {
+        "raw_occurrences": 2400,
+        "representation_occurrences": 2400,
+        "in_final": 434,
+        "not_final": 1966,
+        "queries": 96,
+        "queries_with_any_final": 88,
+        "queries_with_all_retained": 0
+      },
+      "base_tail": {
+        "raw_occurrences": 5084,
+        "representation_occurrences": 5084,
+        "in_final": 1672,
+        "not_final": 3412,
+        "queries": 96,
+        "queries_with_any_final": 96,
+        "queries_with_all_retained": 4
+      },
+      "fusion_overflow": {
+        "raw_occurrences": 1417,
+        "representation_occurrences": 1417,
+        "in_final": 10,
+        "not_final": 1407,
+        "queries": 96,
+        "queries_with_any_final": 4,
+        "queries_with_all_retained": 0
+      }
+    },
+    "frozen_to_final_set_changes": {
+      "queries_with_set_change": 0,
+      "candidates_added": 0,
+      "candidates_removed": 0
+    }
+  },
+  "audit": {
+    "matching": "EXACT_SMILES_STRING_ONLY",
+    "targets_read": false,
+    "generation_identified": false,
+    "note": "Source channels overlap. Aliases can count as different representations. Not metric-identity or generated-candidate counts. Expensive optional full canonicalization was cancelled before producing results."
+  }
+}

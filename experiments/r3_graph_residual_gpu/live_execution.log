@@ -1,0 +1,31 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+[0.3s] GPU Tesla T4
+[13.4s] PREFLIGHT {"status": "PASS", "device": "cuda:0", "checks": ["fingerprint_PASS", "graph_PASS", "hybrid_PASS"], "parameters": {"fingerprint": 4998913, "graph": 4128518, "hybrid": 6621446}, "invariants": ["candidate_permutation", "atom_permutation_graph", "spectrum_peak_permutation"], "input_checks": ["hashes", "int64_target", "no_formula_scaffold_overlap", "finite_loss_backward", "checkpoint_roundtrip"]}
+[16.1s] RESOURCE PLAN {"estimated_step_seconds": 0.07308965916666921, "validation_seconds": 1.7311501589999807, "conservative_epoch_seconds": 87.86156307166962, "max_epochs_per_model": 20, "models": 6, "estimated_training_seconds": 10543.387568600354, "batch": 32, "early_stop_patience": 4}
+[21.3s] fingerprint/8301 epoch1 step200 loss1.0654
+[26.4s] fingerprint/8301 epoch1 step400 loss1.0256
+[31.5s] fingerprint/8301 epoch1 step600 loss1.0100
+[36.6s] fingerprint/8301 epoch1 step800 loss0.9918
+/kaggle/src/script.py:244: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  physical_weight=float(F.softplus(model.log_physical_weight)),seconds=time.monotonic()-t)
+[40.4s] fingerprint/8301 {"epoch": 1, "loss": 0.9821084331729011, "validation_mrr25": 0.7992057803307803, "physical_weight": 1.1949175596237183, "seconds": 24.151338366999994}
+[45.5s] fingerprint/8301 epoch2 step200 loss0.8984
+[50.6s] fingerprint/8301 epoch2 step400 loss0.8873
+[55.8s] fingerprint/8301 epoch2 step600 loss0.8758
+[60.9s] fingerprint/8301 epoch2 step800 loss0.8627
+[64.7s] fingerprint/8301 {"epoch": 2, "loss": 0.8559370237245743, "validation_mrr25": 0.8116378193701723, "physical_weight": 1.3698755502700806, "seconds": 24.356966453999974}
+[69.9s] fingerprint/8301 epoch3 step200 loss0.7819
+[75.0s] fingerprint/8301 epoch3 step400 loss0.7779
+[80.2s] fingerprint/8301 epoch3 step600 loss0.7724
+[85.4s] fingerprint/8301 epoch3 step800 loss0.7681
+[89.2s] fingerprint/8301 {"epoch": 3, "loss": 0.7628391830524656, "validation_mrr25": 0.8035774531024531, "physical_weight": 1.5394713878631592, "seconds": 24.519332753000015}
+[94.5s] fingerprint/8301 epoch4 step200 loss0.7263
+[99.7s] fingerprint/8301 epoch4 step400 loss0.7130
+[104.9s] fingerprint/8301 epoch4 step600 loss0.7030
+[110.1s] fingerprint/8301 epoch4 step800 loss0.6954
+[113.9s] fingerprint/8301 {"epoch": 4, "loss": 0.6938995163260239, "validation_mrr25": 0.8134941197691197, "physical_weight": 1.707821011543274, "seconds": 24.67199413999998}
+[119.1s] fingerprint/8301 epoch5 step200 loss0.6551
+[124.3s] fingerprint/8301 epoch5 step400 loss0.6503
+[129.4s] fingerprint/8301 epoch5 step600 loss0.6442
+[134.6s] fingerprint/8301 epoch5 step800 loss0.6388

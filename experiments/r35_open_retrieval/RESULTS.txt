@@ -1,0 +1,15 @@
+R35 — terminado, pendiente de auditoria independiente
+
+Recuperacion por precursor/aducto observados; sin formula gold ni insercion por consulta.
+Panel observado de desarrollo:4096. Catalogo publico train+COCONUT,20ppm. No score Kaggle.
+
+pretrained: MRR25=0.337024; Top1=18.9414%; Top3=39.3742%; Recall25=84.0465%; Recall100=97.2046%; Recall1000=99.9756%; en ventana=4095/4096
+scratch: MRR25=0.189164; Top1=8.1857%; Top3=20.8277%; Recall25=67.1519%; Recall100=93.0565%; Recall1000=99.9756%; en ventana=4095/4096
+acquisition: MRR25=0.079925; Top1=3.3734%; Top3=7.8931%; Recall25=35.3893%; Recall100=73.6961%; Recall1000=99.9756%; en ventana=4095/4096
+frequency_prior: MRR25=0.053181; Top1=2.1305%; Top3=4.8272%; Recall25=26.3011%; Recall100=64.7287%; Recall1000=99.9756%; en ventana=4095/4096
+mass_only: MRR25=0.152602; Top1=7.3513%; Top3=15.6751%; Recall25=55.5744%; Recall100=87.6644%; Recall1000=99.9756%; en ventana=4095/4096
+
+DeltaMRR pretrained-scratch: {'delta': 0.14785977357763025, 'ci95': [0.13912525142400284, 0.15654228068668993]}
+No interpretar como mejora sobre la base0.479 ni como confirmacion de medalla.
+COCONUT solo, cobertura/ausencias, sensibilidades10/30ppm y calibracion: RESULTS.json.
+No se abrio reserva, se reentreno, se uso GPU nueva ni se envio a Kaggle.

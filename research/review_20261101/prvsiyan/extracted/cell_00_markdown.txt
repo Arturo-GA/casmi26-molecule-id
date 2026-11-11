@@ -1,0 +1,34 @@
+# CASMI retrieval with fold-specific IDF
+
+This version removes heldout molecule spectra before each cross-validation fold fits inverse-document-frequency (IDF) weights or retrieves references.
+
+## Full-index correction
+
+This version explicitly uses every row group in the mounted training file for references and query selection. The previous public run used groups 20, 0, and 1 only; its partial-index result is not full-index evidence.
+
+## Local validation
+
+| Measure | Result |
+|---|---:|
+| Cohort | 120 fixed identities, three folds of 40 |
+| Reference index | 2,539,608 training spectra across 21 row groups |
+| Candidate pool | 275,810 training structures |
+| Clean local proxy MRR@25 | 0.366666666667 |
+| Precursor-only baseline | 0.244717028571 |
+| Paired delta; 95% interval | +0.121949638096; [0.030834175038, 0.217347855025] |
+
+These are local training-vocabulary proxy results, not an official score or leaderboard result. The fixed cohort, split, and candidate pool are held constant. The train file hash is `9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98`; test data was hash-checked only during this replay, and its rows were not read.
+
+The preserved title contains an earlier 0.653 claim. This update does not revalidate that value. The reported 0.3667 comes from a separate, fold-isolated full-index replay.
+
+## Method
+
+Training spectra are vectorized into fragment and neutral-loss bins. Retrieval uses cosine similarity with IDF weights fitted on reference rows only. Each query's own molecule group is excluded from reference hits. Adduct mass error, fragment coverage, and reference-library priors feed a weighted logistic ranker.
+
+```text
+Training spectra → fold-only IDF and references → candidate features → weighted ranker → top 25
+```
+
+The local replay ran on an Apple M1 Max with two numerical threads. The three folds took 207.0, 201.9, and 249.1 seconds. RDKit 2026.03.3 supplied canonical tautomer identities.
+
+The Kaggle run retains its original competition input and notebook identity. Its own three-fold CV now fits IDF separately for each heldout fold. Final inference fits IDF on the complete training reference, where all training identities are available.

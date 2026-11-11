@@ -1,0 +1,192 @@
+R67 — Viabilidad de un panel NP timsTOF para auditar generación
+2026-11-05. Curador separado; análisis de viabilidad, NO panel seleccionado.
+
+Conclusión
+
+Hay material local suficiente para un piloto de 20 productos naturales con
+espectros timsTOF y energías conocidas, retirando su estructura de las fuentes
+de recuperación. Ese piloto puede auditar si existe un mecanismo capaz de
+proponer la estructura retirada y cómo obtiene evidencia. NO puede demostrar
+generalización real a clase 3: las moléculas son públicas, varias redes y los
+umbrales comunitarios las han visto. No confundir ausencia inducida en un
+catálogo de inferencia con ausencia durante aprendizaje o con química inédita.
+
+Recomiendo usar enveda-np-examples para la primera auditoría de mecanismo,
+declarando esa exposición. No reemplazarla por Enveda-180 llamándola NP: la
+auditoría previa describe Enveda-180 como drug-like. Su instrumento sí coincide;
+su dominio molecular no queda convertido en productos naturales por el nombre
+del proveedor. E180-H sirve como control de exposición parcial posterior.
+
+Lo que está disponible y lo que comprobé
+
+1. Productos naturales: data/train.parquet, ingest_lib=enveda-np-examples.
+   Auditoría existente: 250 identidades métricas, 240 fórmulas, 180 esqueletos,
+   1184 espectros; todos timsTOF y con metadatos eV. Las 250 aparecen además en
+   otras bibliotecas del train. 236 están en MassSpecGym; 236 figuran en COCONUT
+   según la comparación publicada de claves de aquella auditoría, que NO es una
+   prueba exhaustiva de ausencia para las otras 14.
+
+   Conteo de calidad nuevo de este turno, sin elegir identidades ni leer resultados:
+   - 1176/1184 registros tienen >=5 picos finitos de intensidad positiva, m/z>10
+     y m/z<precursor-1.5 Da. Las 250 identidades tienen al menos un registro así.
+   - 209 identidades tienen alguna medición [M+H]+ que supera ese filtro.
+   - 99 tienen >=3 energías positivas distintas en registros [M+H]+ de ENERGÍA
+     ÚNICA y con >=5 picos limpios. Es suficiente para plantear 20 consultas.
+   - Picos limpios por registro: mínimo2, P25=46, mediana130, P75=323.25,
+     máximo2964. No usar el recuento bruto como sustituto de esta limpieza.
+   - Longitud de la lista de CE: 773 registros de longitud1, 213 de longitud2,
+     82 de longitud3, 101 de longitud4 y15 de longitud5. Una lista de tres energías
+     en UN registro no son tres espectros independientes. No asignarle una CE
+     ficticia ni contar stepped-CE como replicación entre energías.
+   Estos recuentos usaron CPU1 y columnas filtradas de train; lectura de picos y
+   comprobación tardaron aproximadamente3s. No se exportó ningún ID ni respuesta.
+   Aún no se auditó el número de esqueletos distintos entre esas99 ni duplicados
+   de adquisición; eso pertenece a una preparación posterior, no está asumido.
+
+2. Exposición parcial: enveda-180 ∩ validación Sanpier.
+   Auditorías existentes:18287 identidades,115678 espectros, mediana6 por
+   identidad;18285 fuera de MSG;13496 con >=3 energías informadas. En fold de
+   identidad0:3644 identidades,23395 espectros,2724 con >=3 energías,0 MSG;
+   exclusión del checkpoint FPNet fold0 verificada. Esto no convierte a esos
+   checkpoints en scaffold-disjoint y no desexpone FPNet full1/A+B/LightGBM.
+   best_validation_model de Sanpier y FPNet fold0 permiten un brazo parcialmente
+   retenido. Los modelos finales/refit de la base sí están expuestos.
+   No escoger un nuevo fold0 sin comprobar previamente que no invada reservas
+   existentes; las reservas R21/R22/R27/R32 NO se abrieron en esta auditoría.
+
+3. R49:312 consultas/1393 espectros, timsTOF y energía conocida, ya observadas.
+   Source_query_records está listo, pero conserva solamente2–6 vistas seleccionadas
+   y una selección previa por error de precursor contra masa verdadera. No es
+   dominio NP establecido ni un nuevo holdout. Puede ser fixture técnico del
+   contrato de entradas; no lo recomiendo como sustituto del piloto NP20.
+
+4. Límite de un panel NP no visto por Sanpier y MSG simultáneamente.
+   De np-examples,18 identidades están en la validación de Sanpier;17 de esas18
+   están en MSG. Solo1 queda fuera de ambos. Es imposible prometer20 NP timsTOF
+   no expuestas a esos componentes a partir de esa intersección local. Reemplazar
+   final_model por best_validation_model ayuda solo a las18, no al resto de NP.
+   No abrir reservas ni mezclar Orbitrap sin CE para simular que se resolvió eso.
+
+Definición defensible de la prueba propuesta (todavía NO implementada)
+
+A. Nombre: auditoría ciega de generación bajo retirada de estructura, NP timsTOF.
+   Selección determinista por hash entre consultas elegibles de calidad, antes de
+   conocer resultados.20 identidades, preferiblemente20 grupos de esqueleto si
+   se verifica suficiente soporte. Sin cuotas de átomos raros, sin seleccionar
+   fallos previos, sin requerir respuesta a una distancia de edición conveniente.
+   La fórmula, el número de átomos, el esqueleto y los vecinos verdaderos no son
+   campos de inferencia. La selección por soporte técnico de [M+H]+ se declara
+   como alcance de un primer mecanismo, no representatividad de todo CASMI.
+
+B. Consultas: m/z e intensidad completos, precursor, aducto, polaridad,
+   instrumento y energía original/eV/unidades. Conservar al menos tres registros
+   de CE única cuando existan; no inventar datos faltantes. Otras vistas pueden
+   conservarse en un canal explícito, sin mezclarlas como si compartieran aducto
+   o condiciones. IDs opacos nuevos. Eliminar SMILES, InChIKey, fórmula verdadera,
+   ingest_lib por caso, precursor_error_ppm contra respuesta, índices originales
+   y etiquetas de facilidad/rareza.
+
+C. Retirada: el custodio calcula cierre de identidad usando la métrica oficial
+   (sin estereo + tautómero canónico + InChIKey14), raw-key aliases, identity_group
+   y variantes de serialización. Retira referencias de TODOS los índices y la
+   respuesta de TODOS los pools/semillas de recuperación. Esto incluye train,
+   COCONUT, canales PubChem, bibliotecas externas, cachés y cualquier retrieval
+   remoto que se permita. Un simple filtro del top25 final no basta.
+   La fórmula correcta no se suministra de forma encubierta mediante una lista
+   de candidatos todos de esa fórmula. Inferir fórmulas desde masa observada y
+   aducto; si se prueba fórmula-oráculo, es un brazo diagnóstico separado.
+
+D. Fundamental: retirar de la RECUPERACIÓN, no bloquear la identidad también
+   cuando la genera legítimamente el mecanismo. Una salida reconstruida mediante
+   pasos registrados puede coincidir con la respuesta. Debe quedar trazabilidad:
+   procedencia de semilla, cada edición/expansión, validez química, deduplicación,
+   evidencia de masa/espectro y puntuación. Si el modelo solo recibe candidatos
+   de un catálogo, retirar la respuesta lo deja incapaz de acertar por diseño.
+   Sin un operador generador o mecanismo de ensamblaje verificable, NO construir
+   ni lanzar el panel: un nuevo benchmark no arregla la falta de mecanismo.
+
+E. Internet: hallar la estructura pública por búsqueda de masa/espectros es
+   recuperación externa, no generación. Puede investigarse en un brazo propio,
+   con fuentes registradas, pero no mezclarlo con la afirmación de reconstrucción
+   de estructura retirada. Prohibir consultas por IDs/identidad verdaderos.
+
+F. Controles antes de entrenar: mismo conjunto de semillas sin respuesta,
+   propuestas sin evidencia espectral frente a propuestas condicionadas; evidencia
+   barajada entre consultas compatibles; presupuesto de propuestas y cómputo
+   igualado. La base con toda estructura verdadera retirada, si solo recupera,
+   tiene recall0 por construcción: superarla no demuestra alfa sobre0.480 real.
+   Usar20 como auditoría de implementación y ejemplos, no como prueba de mejora
+   pequeña, generalización a C3 ni probabilidad de medalla. Después de congelar
+   top25 y evidencia, el custodio puede evaluar todos los casos, incluidos fallos
+   y abstenciones; ninguna exclusión posterior por dificultad.
+
+Exposición que debe figurar en cualquier resultado
+
+Las250 NP fueron el panel con el que se escogieron umbrales del congelado y250
+consultas de entrenamiento del ranker de Engine2.236 están en MSG, utilizado
+por ICEBERG/GLACIER. El refit Sanpier vio su validación. FPNet full1, A+B y los
+rankers tienen exposición conocida o rosters incompletos. Retirar estructuras
+de bibliotecas no borra aprendizaje. El asistente/LLM también puede reconocer
+química conocida; no se puede certificar ausencia de esa exposición.
+
+Por tanto el resultado positivo admisible sería: "este mecanismo propuso una
+estructura retirada de sus canales de recuperación, usando estas entradas y con
+estas exposiciones". No: "reconocemos C3 inédita" ni "resolvimos lo que el modelo
+nunca vio". Hacer una estructura rara en B/Si/halógenos tampoco la convierte en C3.
+
+Rutas y esquemas necesarios, sin respuestas ni selección nueva
+
+- data/train.parquet:2539608 filas. Para extraer NP, el custodio usa ingest_lib;
+  la salida analítica solo usa precursor_mz, ms2_mzs,
+  ms2_normalized_intensities, base_peak_intensity, adduct, ionization_mode,
+  instrument_type, collision_energy_ev/orig/orig_units. Los demás campos son
+  administrativos y no deben viajar al analista/generador.
+- experiments/b0_e00_metric_key/results/metric_keys.parquet:
+  normalized_smiles,inchikey14,metric_key para identidad administrativa.
+- experiments/r27_fragment_presence_student/sources/structures.parquet:
+  inchikey14,scorer_key,alias,smiles,formula,identity_group,scaffold_group,
+  fold_identity/fold_scaffold y metadatos de espectros. Es tabla pública global,
+  no una lista de respuestas sellada; usar solo para auditoría/exclusiones.
+- experiments/r61_full_base_bridge96/upload/reference_identity_lookup.parquet:
+  277566 filas;normalized_smiles,group_token,metric_key. Reutilizar el contrato,
+  no la máscara fija de312identidades de R61: una nueva selección exige otro
+  cierre. reference_mask.json de R61 no es una máscara universal.
+- experiments/r10_r8_confirmation_0479_gpu/cache/public_neural/molecules.parquet:
+  key,smiles,formula,mass,split;273833 filas. Audita Sanpier, no todos los modelos.
+- experiments/r10_r8_confirmation_0479_gpu/cache/msg_excluded_keys.json:
+  conjunto público para exposición a MSG; no usar las respuestas de R10/R66.
+- experiments/r49_tims_public_reliability/inputs/source_query_records.parquet:
+  1393 registros;row_id,ms2_mzs,ms2_normalized_intensities,adduct,ionization_mode,
+  instrument_type,precursor_mz,collision_energy_ev. Solo fixture opcional.
+- research/claude_parallel_r25_validation/counts_panels.json y
+  counts_holdout_folds.json: agregados reproducidos citados arriba.
+- research/claude_parallel_r25_validation/VALIDACION_PROPUESTA.txt:
+  matriz de exposición, particiones y limitaciones.
+- tools/metric_key.py: contrato de evaluación. No desala ni desconecta metales;
+  tampoco distingue estereoisómeros en el primer bloque InChIKey de la métrica.
+
+Costes y reglas para decidir inversión
+
+La viabilidad ya comprobada es barata: lecturas/agregados CPU1, sin GPU ni red.
+Tras aprobar un mecanismo generador concreto, estimación de preparación honesta:
+45–90min para extracción20, anonimización, deduplicación, cierre de alias,
+congelación, máscara y prueba de que la respuesta no llega por recuperación.
+El número de consultas no fija el coste del generador. Perfilar primero2fixtures
+técnicos de desarrollo, fuera del20, y extrapolar un límite de propuestas/segundos
+ANTES de lanzarlo. No prometer tiempos de un modelo no especificado.
+Si se requiere el pipeline completo, el historial R61 sugiere alrededor de
+30–60min GPU para20 consultas más inicialización/exportaciones; la máscara de
+catálogos y un generador nuevo pueden cambiarlo, por lo que no es autorización
+de lanzamiento ni coste ya medido para R67. Revisión individual20:aprox1.5–3h,
+dependiendo del número de propuestas y la documentación de evidencia.
+
+Paradas: sin mecanismo generador verificable; imposibilidad de retirar aliases
+de un canal; fórmula verdadera usada sin declararlo; checkpoints/simuladores
+sin procedencia admisible; insuficiente número de consultas con calidad; salidas
+sin ruta de generación; o presupuesto no estimable tras el smoke. No ampliar a
+200 ni entrenar DL/RL solo para compensar una de esas faltas.
+
+Estado de esta auditoría R67 al entregar: cero nuevas consultas seleccionadas,
+cero dossiers creados, cero GPU, cero notebook, cero entrenamiento y cero envío.
+Durante R67 no se abrió ninguna reserva R21/R22/R27/R32 ni se evaluaron o leyeron
+las respuestas privadas del R66 descartado.

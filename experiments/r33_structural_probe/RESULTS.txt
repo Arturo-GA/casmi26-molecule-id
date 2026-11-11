@@ -1,0 +1,100 @@
+R33: prueba estructural de representaciones congeladas
+Completada y auditada: 2026-11-03T09:43:12.294753+00:00
+Decision: NO se establece una ventaja estructural del preentrenamiento R33.
+
+El preentrenamiento mejora algunas perdidas medias y supera al control que solo
+recibe masa/aducto/instrumento/energia. Sin embargo, no supera a la misma
+arquitectura espectral inicial, cuyos pesos permanecen aleatorios. Los lectores
+SI se entrenaron en todos los brazos. No son modelos aleatorios sin lector.
+No adoptar este checkpoint como una mejora quimica demostrada ni integrarlo en
+la base comunitaria con esta evidencia. Tampoco concluir que deep learning no
+sirve: esta prueba limita lo que un lector LINEAL extrae de R33 congelado.
+
+Se ajustaron cuatro lectores de 1.348.521 parametros, 30 epocas / 3.840 pasos
+cada uno, con las mismas 32.768 moleculas y el mismo orden de minibatches.
+4.096 identidades internas eligen checkpoints; otras 4.096 miden desarrollo.
+Las particiones de lectores no comparten identidad ni scaffold_group. El
+preentrenamiento ya vio las identidades de seleccion interna, no las de
+desarrollo. Desarrollo ya intervino en elegir el checkpoint pretext R33;
+NO es confirmacion independiente. Una sola inicializacion de los codificadores.
+Codificador espectral de 16,4M parametros; control de adquisicion de 0,675M.
+Igualamos lectores, no la capacidad de ambos tipos de codificador.
+
+Tabla de desarrollo (AP es una medida de discriminacion, NO porcentaje de
+moleculas identificadas):
+Brazo                                       AP huella AP motivos   MRR@25    Top1      Top3
+R33 preentrenado + lector                   0.033807  0.249259  0.291800   13.56%   35.64%
+Codificador aleatorio + lector entrenado    0.034213  0.252081  0.299140   14.77%   35.84%
+Control de adquisicion entrenado + lector   0.032556  0.234800  0.284172   13.34%   34.27%
+Adquisicion original + lector               0.029444  0.222211  0.281246   13.35%   33.71%
+Frecuencias del conjunto de ajuste          0.011761  0.137254  0.267149   12.13%   32.13%
+
+Huella: 4011 bits con soporte suficiente; motivos: 73.
+Las propiedades se predicen como recuentos log-estandarizados, no como
+probabilidades calibradas de presencia. El AP usa esos scores y se conserva
+el soporte positivo de cada propiedad en evaluation/per_property.json.
+Que N/O o anillos tengan AP alto no implica discriminacion fina: son muy
+frecuentes; siempre comparar con frecuencia y controles.
+
+El ranking usa 3.556 consultas con al menos dos candidatas de IGUAL FORMULA
+VERDADERA dentro de un catalogo de 117.324 estructuras. La respuesta esta
+incluida por construccion. Pools de 2 a 232; mediana16, percentil90=78.
+Hay empates de huella: Top1/Top3/MRR usan el valor esperado del desempate.
+Por eso algunos conteos equivalentes no son enteros. Referencia uniforme:
+MRR 0.275857, Top1 12.47%.
+Techo con huella verdadera: MRR 0.997651,
+Top1 99.58%; es representabilidad, no rendimiento.
+No es recuperacion abierta, score Kaggle ni comparacion con la base0.479.
+
+Efecto del preentrenamiento frente al codificador inicial:
+Delta AP de huella -0.000406;
+delta MRR -0.007340, IC95 por esqueletos
+[-0.012146, -0.002484].
+Frente a adquisicion: delta MRR +0.007628, IC95
+[+0.002884, +0.012419].
+Son intervalos descriptivos de desarrollo, no de confirmacion o leaderboard.
+R33 baja BCE a 0.042017 desde 0.042110
+del inicial; esa mejora media NO satisface el criterio estructural registrado.
+
+Casos dificiles: solo56 tienen un rival de igual formula, igual esqueleto y
+Tanimoto>=0,65 dentro de este catalogo reducido. R33 Top1=10/56, inicial9/56,
+adquisicion9/56, prior de frecuencia10/56. MRR R33=0.324932;
+delta frente al inicial +0.011496, IC95
+[-0.019126, +0.042943].
+No prueba discriminacion mejor de isomeros cercanos. No confundir estos56 con
+los258 del estrato R33 completo: aqui exigimos rival presente en el catalogo.
+
+Control prefijado de evidencia intercambiada:342 identidades de igual formula
+y firma de adquisicion comparable. MRR R33 original
+0.114704 -> permutado
+0.098160; codificador inicial
+0.107539 ->
+0.092891.
+Adquisicion y prior no cambian. La evidencia espectral influye en ambos
+codificadores; esa observacion no demuestra valor adicional del preentrenamiento.
+
+Elementos poco comunes:129 identidades de desarrollo segun la definicion R32,
+solo67 con rivales de formula. Top1 R33=38.43% frente a
+48.13% del inicial; son pools distintos al conjunto global.
+No se demuestra robustez rara. Soporte de los lectores fit/desarrollo:
+B6/0, Si4/2, Se1/1, P578/110, I41/16. No sacar conclusiones para B/Si/Se.
+
+Coste y verificacion:
+- Extraccion de81.920 vistas: 179.1s. Cuatro lectores:
+  91.3s total; inferencia 9.8s;
+  evaluacion 23.8s. La mayor parte del trabajo fue preparacion/auditoria.
+- GPU local RTX5070Ti; pico lector 0.762GiB; CPU un hilo.
+- Auditoria de36 archivos congelados/predicciones,41K alineaciones de
+  adquisicion y particiones;40.960 rankings recomputados;120 AP por definicion
+  de umbral;20.480 perdidas;512 consultas reproducidas con matrices CPU,
+  sin importar la implementacion del lector. Error maximo de logits <6e-6.
+- Checkpoints seleccionados solo en las4.096 internas; normalizacion solo fit.
+  Hashes de R33 intactos; codificadores congelados, sin nuevas actualizaciones.
+- Fixture tecnica inicial corregida: igualdad exacta de floats para5/6 paso
+  a tolerancia1e-14, antes de cualquier entrenamiento; no cambio de metrica.
+- Reservas R32/R27/R21/R22 no abiertas; sin datos/pesosNIST, nuevas fuentes,
+  entrenamiento R34 completo, Kaggle, submission, GitHub ni automatizacion.
+
+Decision operativa: ver NEXT_STEPS.txt. Conservar R33 y el inicial como dos
+inicializaciones a comparar; no extender R33 por inercia ni vender su perdida
+de reconstruccion como intuicion molecular generalizable.

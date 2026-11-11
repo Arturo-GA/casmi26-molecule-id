@@ -1,0 +1,39 @@
+R9 ACQUISITION ROBUSTNESS. Preregistro 2026-10-30.
+Hipótesis exploratoria: entrenar el encoder espectral con degradaciones moderadas
+que conservan identidad química ayuda frente a fuentes/condiciones distintas.
+No aumentar capacidad ni cambiar el encoder molecular.
+
+Partir de los tres checkpoints lateR6, congelar encoder molecular y afinar solo
+encoder espectral+auxiliarFP. Datos/splits/candidatos R6 sin cambios. Tresbrazos:
+clean: mismo afinamiento con adquisiciones originales (control de más entrenamiento).
+quality: perturbación de intensidades, eliminación parcial de picos y jitterm/z.
+quality_views: lo anterior y eliminación aleatoria de una de las dos vistas.
+Tressemillas,9modelos, inicialización y negativos pareados; conservar R6sinajuste.
+
+Quality train: potencia intensidadU[.7,1.3], ruido multiplicativo exp(N(0,.15)),
+20%dropout de picos manteniendo al menos5; jitter normal1ppm truncado±3ppm.
+Renormalizar intensidad y recalcular todas las columnas dependientes de m/z,
+intensidad y número de picos. No cambiar precursor, aducto ni energía original.
+Views: probabilidad.5 de ocultar una vista completa; conservar siempre otra.
+No introducir adquisición con metadatos falsos ni transformar energía por pico.
+
+Mismo loss local1+global.5+FP.1, molecular embeddings congelados. AdamW3e-5,wd.01,
+batch32,clip1,AMP con skip/backoff auditadoR6. Hasta8épocas según benchmark,
+earlystop3trasmínimo4, época0 R6 también elegible. Mejor MRRval limpio1000;
+test solo después de terminar todos los modelos. Checkpoints completos cada500
+pasos/época con RNG/optim/scaler. Si falla unworker se preserva comparación parcial
+y no hay relanzamientoautomático.
+
+Evaluación primaria exploratoria: quality_views-clean MRR externo741, peso igual
+por fuenteGNPS/MassBank/RIKEN; gruposbootstrap fórmulaOscaffold,3semillas.
+Secundarias:quality-clean,quality_views-quality,contraR6,Enveda1000,top1/recall25.
+Evaluar también estrés sintético fijo (semilla8800) sobre test, separado de limpio;
+no confundir resistencia a corrupción inventada con generalización real.
+Gate:ICprimario>0,3semillas>0,mejora>=2fuentes, no caída Enveda ni contraR6externo.
+PanelR6ya inspeccionado: desarrollo exploratorio; confirmación nueva antes de adoptar.
+
+Preflight de gradientes, invariantes de transformación, candidato/vista/pico,
+checkpoint completo y no modificación de encoder molecular. Datos oficiales,
+pesos propios, sin NIST ni molecule_id predictor. No submissions.
+Kaggle privado2workersT4,estimación1-3h,timeout4h(3h30training+30minevaluación).
+GPUlocal autorizada para preflight;CPUlocal1hilo y respetar trabajos ajenos.

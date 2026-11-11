@@ -1,0 +1,118 @@
+R66 — CORRECCIÓN DE OBJETIVO: CLASE 3 DEL TEST, NO RAREZA ELEMENTAL
+5 noviembre2026. Revisión de fuentes primarias por evidence_review.
+
+VERIFICACIÓN
+
+Se consultaron por API pública de Kaggle las páginas oficiales y los comentarios
+completos de los hilos742274,741404,753724. Copias actuales en primary_class3/,
+obtenidas con read_class3_primary.py. La herramientaweb sólo devolvía páginas
+vacías; la API sí permitió leer el texto. No se consultaron etiquetas, queries,
+reservas ni mapas privados. No se lanzóGPU ni se cambió un experimento.
+
+DEFINICIONES OFICIALES, NO INFERIDAS
+
+Clase1: estructura con espectros de referencia públicos.
+Clase2: estructura enPubChem oCOCONUT, sin espectro público de referencia.
+Clase3: estructura ausente dePubChem; el anfitriónDavidHealey confirma también
+ausencia deCOCONUT en hilo742274, comentario3527095 del23septiembre:
+«Class 3 is absent from both PubChem and COCONUT.»
+Fuente: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742274
+
+Las proporciones y la pertenencia de cada molécula permanecen ocultas.16/45/39
+no son proporciones oficiales. Clase3 no significa átomo raro, baja similitud,
+molécula pesada ni espectro pobre: una estructura nueva puede usar sóloCHNO.
+Una molécula conI/B/Si puede ser conocida y estar en clase1o2.
+
+DOMINIO PUBLICADO DEL TEST
+
+La páginaoficial define química parecida a muestras naturales de plantas,
+mamíferos y microbios: productos naturales confirmados o hipotéticos, análogos
+y sintéticos que plausiblemente puedan aparecer en naturaleza. No es exclusivamente
+un conjunto de productos naturales confirmados ni una muestra de químicaexótica.
+~400moléculas/~1500espectros; BrukertimsTOF,157–1159Da,mediana348Da;
+1–16espectros por molécula,mediana3. Energíaen eV; una lista multivalor indica
+mezcla de adquisiciones, no una secuencia separada que podamos recuperar.
+Aductos publicados: M+H,M+NH4,M-H2O+H,M-2H2O+H,M+Na,M+K positivos;
+M-H,M-H2O-H,M+CH2O2-H,M+Cl negativos. Se filtra precursor inconsistente,
+basepeak<1000cuentas y picos sobreprecursor+2Da. El conjuntoNPexamples es
+el más próximo en instrumento/procesado, pero deliberadamente común y presente
+en otrasbibliotecas. Enveda180 comparteinstrumento, no distribuciónquímica.
+Fuente: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data
+
+La frase del hilo741404 que llama engañoso al leaderboard público es del autor
+delEDA y fue corregida por el anfitrión: elLBpúblico se calcula en la partición
+pública del testOCULTO, no en elarchivo visible de ejemplosEnveda180.
+Fuente: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741404
+
+El hilo753724 ofrece un catálogo candidato deCOCONUT/PubChem; eso sirve para
+recuperación deestructuras conocidas. Aumentar ese inventario no demuestra
+generaciónclase3. SuInChIKey14tampoco equivale a familia/esqueletoMurcko.
+Fuente: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753724
+
+CONSECUENCIA PARA EL PANEL64
+
+El enriquecimiento porB/I/Si/Fe/Mg/Na y distanciaMorgan deOrbitrapsinCE no cumple
+la nueva intención. Puede estudiar límites de soporte/transferencia, pero no
+debe consumirGPU como supuesto ensayo principal de clase3parecidaalLB.
+No basta cambiar su nombre: hay que cambiar la pregunta y el dominio.
+
+PROXY MÍNIMO RELEVANTE, SI NO HAY DATOS REALES DE CLASE3 VERIFICABLES
+
+1. Priorizar química parecida a productosnaturales, masas dentro del rango
+   documentado y espectros reales de buena calidad conaducto/CE conocidos.
+   Primero timsTOF cuando exista; separar cualquierQTOF/Orbitrap como estrato
+   externo y no hacerlo pasar por mismodominio. No seleccionar porátomosraros
+   ni exigir distanciaMorganextrema. La calidad de masa no debe depender de
+   corregir la observación usando la fórmula verdadera delcaso.
+
+2. Curador forma un piloto pequeño,por ejemplo20identidades, mezclando sin
+   revelar grupos: estructura disponible en catálogo frente a estructura
+   retirada de TODOSloscatálogos y bibliotecas poridentidad métrica/alias.
+   Mantener candidatos competidores y análogos realistas; no suministrar el
+   análogo correcto ni la fórmula. No seleccionar únicamente casos resueltos
+   por una sola edición/única fórmula. Una lista cerrada con respuesta insertada
+   no mide esta pregunta.
+
+3. La parte retirada se llama CLASE3SIMULADA. Borrar una estructura no demuestra
+   ausencia realenPubChem/COCONUT ni quita exposición de pesos públicos. Si se
+   usan pesos expuestos, el resultado sólo prueba capacidad operacional de
+   generación/búsqueda bajo retiro, no generalización a estructuras inéditas.
+   Para la confirmación posterior se necesitan pesos/exclusiones documentadas
+   o moléculas realmente externas noexpuestas; no afirmar que eso sea imposible,
+   sino reconocer que todavía no se ha construido ese panel.
+
+4. Ejecutar flujo consulta→masa/aductos→hipótesis de fórmula→subestructuras/
+   análogos→generación de conectividades→top25. La fórmula se INFIERE; si otra
+   prueba da fórmula verdadera, llamarla explícitamente oráculo diagnóstico.
+   Guardar cada restricción, hipótesis, candidata generada y evidencia externa.
+   Generación debe competir contra catálogo permitido; no se inserta la verdad.
+
+5. Congelar top25 antes de respuesta. Medir por separado: cobertura de fórmula,
+   cobertura de estructura generada, posición entre generadas y ranking final;
+   correcciones y daños en los casos conestructura disponible. No seleccionar
+   sólo errores para estimar exactitudglobal. Una solución que protege conocidos
+   y recupera algunosretirados responde mejor alobjetivo que una redque gana
+   exclusivamente en pares cuya respuesta se conoce y está suministrada.
+
+6. El comparador bajo retirada es «pipeline0.480 con catálogos/bibliotecas
+   intervenidos», NO el0.480original intacto. Mostrar ambos si se ejecutan.
+   Quitar la respuesta garantiza fallo de recuperación pura; eso es una
+   propiedad deldiseño, no una nueva debilidad descubierta delbaseline.
+   El motor de análogos/generación de la base debe conservarse y auditarse,
+   porque es el control real para cualquier propuesta denovo.
+
+QUÉ INFORMACIÓN EXTERNA ES ÚTIL AQUÍ
+
+Reglas de química/valencia y masas, motivos y transformaciones plausibles,
+relaciones entreanálogo yfragmentos, y datosmedidos o entrenamiento permitido
+que ayuden a predecirfragmentación. Buscar la identidad exacta en internet sólo
+puede resolver lo que ya está publicado. Si se encuentra una referenciaexacta,
+registrar recuperación externa, sin llamarla reconstrucción de clase3real.
+Las fuentes deben poder congelarse en datos/pesos permitidos para inferencia
+sin internet. Masa descarta muchasfórmulas; no fija por sí sola cómo se conectan
+átomos de una mismafórmula. Esa conectividad es elobjetivo que mide la competencia.
+
+No decir «clase3es imposible». Decir: es un problema de proponer estructuras
+fuera delinventario, con catálogo/instrumento/exposición controlados; actualmente
+nuestros resultados no demuestran que lohayamos resuelto. El piloto propuesto
+busca quérestricciones faltan, sin prometer recuperación general.

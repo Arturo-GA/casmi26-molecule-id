@@ -1,0 +1,8 @@
+<a id="map"></a>
+## 3 · Pipeline map
+
+The first three columns are the public pipeline, assembled over many public versions by many authors (credited in section 7) and executed here unchanged. The fourth column is this notebook.
+
+- **Candidates come from three places.** Engine 1 searches 0.71 M stored structures (training set and COCONUT) within 10 ppm of the neutral mass and generates analogues of spectrally similar library compounds. Engine 2 adds ChEBI, LIPID MAPS and PubChemLite. The PubChem channel screens 105.9 M PubChem structures outside the pool with fingerprint models and a documentation prior.
+- **Fusion is identity-aware.** Structures that the scorer would count as the same answer get one vote; GLACIER, ICEBERG or a MetFrag-lite fragment score re-orders same-formula candidates among the best 40.
+- **The new layer only re-orders the final list**, so the candidate set and every upstream decision stay as published. The optional tail rescue (V3) is the one exception: it may swap the last three places for candidates the pipeline had ranked just outside its list.

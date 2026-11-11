@@ -1,0 +1,101 @@
+R16 — Prueba ciega de identificación de 20 moléculas
+COMPLETA Y AUDITADA — 2026-11-01
+
+Informe legible y autónomo: REPORT.html (20 expedientes, 45 dibujos de estructuras,
+decisiones previas, objeciones, respuestas, todos los rankings y espectros).
+
+Petición: probar si la interpretación del asistente puede identificar moléculas
+ambiguas sin conocer la respuesta. Autorización explícita de Arturo para iniciar.
+Estimación comunicada antes de iniciar: 1–2 h; inferencia congelada 2–5 min.
+Sin entrenamiento, nueva ejecución Kaggle ni submission. No búsquedas de identidad.
+
+DISEÑO
+Reservorio de 125 identidades nuevas según exclusiones previas; 297 espectros.
+Excluidas identidades de paneles anteriores, R10, R6/R13 y fórmulas/esqueletos
+R6/R13. Auditoría automatizada de exclusiones PASS, sin mostrar las respuestas.
+20 casos elegidos por desacuerdo/margen entre modelos, nunca por sus aciertos.
+4–37 candidatos por caso, recuperados por masa ±10 ppm; no insertar la verdad.
+412 candidatos y 50 vistas en los 20 casos. Candidatos e IDs en orden aleatorio.
+Sólo estos casos se corrigieron; no evaluar el resto del reservorio para buscar
+mejores ejemplos. Todo R10 sigue separado; sus claves sólo sirvieron de exclusión.
+
+Fase A: espectros, metadatos y todos los candidatos; calculador sin entrenamiento
+de fragmentos de hasta dos cortes. Sin ranking R13. Prefijo del ranking manual;
+cola declarada = cobertura de un corte +0.6*cobertura extra de dos cortes.
+Fase B: ranking de tres semillas R13 visible, respuestas aún ocultas.
+Se cambiaron cinco primeras opciones; quedaron fijados todos los rankings.
+
+A congelada: 2026-11-01T20:53:46.610605+00:00
+SHA256: 6c54a25cbd025b4ef5b300d742cff5fde062723e9b15b8b812cd93de50ed904b
+B congelada: 2026-11-01T20:56:54.314004+00:00
+SHA256: 7fc064a104ca8e739a3c0a71e78c09bc00eb63b7f11b88551bb0e7b2b5d46ca4
+Respuestas abiertas: 2026-11-01T20:58:05.885323+00:00
+No modificar A/B después de esta apertura. El cegamiento es procedimental,
+no aislamiento garantizado de memoria ni evaluación de varios expertos.
+
+RESULTADOS, 20 MOLÉCULAS (la respuesta estaba en los 20 pools)
+Método                              Top1    Top3    MRR@25
+R13 semilla8601, primaria fijada      2/20   13/20   0.397004
+R13 semilla8602                     10/20   15/20   0.661227
+R13 semilla8603                      7/20   13/20   0.518146
+R13 tres semillas, fusión RRF         5/20   17/20   0.499337
+Control de cobertura química         9/20   11/20   0.545441
+A: revisión sin ranking R13         12/20   15/20   0.722500
+B: revisión asistida por R13        11/20   19/20   0.730556
+
+La combinación RRF y el control de cobertura son controles secundarios de
+atribución, fijados tras A/B y ANTES de abrir respuestas. No sustituyen la
+comparación primaria. Las tres semillas no son 60 observaciones independientes.
+
+A contra R13 principal: 10 errores corregidos, 0 aciertos dañados.
+A contra cobertura: 3 errores corregidos, 0 aciertos dañados: B01/B04/B19.
+B19 fue un desempate por ID acertado; no evidencia de resolver su isomería.
+B contra A: 0 nuevos aciertos top1, 1 acierto dañado (B19); +4 casos en top3.
+Delta MRR B-A +0.008056, IC bootstrap descriptivo [-0.06417,+0.07139].
+Confianza A, declarada antes de corregir: alta7/7, media2/3, baja3/10.
+No interpretar 7/7 como probabilidad futura del100%.
+
+LECTURA HONESTA
+Sí hay una señal útil para investigar, pero no una solución robusta demostrada.
+La primaria tuvo un resultado inusualmente bajo en esta muestra seleccionada:
+la mejor semilla alternativa ya acertaba10/20. Mostrar todos los controles.
+La mayor parte de los aciertos de la revisión coincide con el control físico.
+Dos rescates con hipótesis química adicional: B01 (resolución/energía oculta
+en instrument_type) y B04 (serie126→98, región nitrogenada carbonilada).
+Errores relevantes: B07 explicación química plausible pero equivocada;
+B10/B13 fragmentos pequeños no prueban aromaticidad del precursor;
+B14 conjugado glutatión-terpenoide mal resuelto; B15 ácido diterpénico con
+masas difíciles, peor rango después de seguir preferencias del modelo.
+Estos20 casos ahora son desarrollo; no volver a llamarlos confirmación nueva.
+
+No se midió MIDX0.479 ni el test oculto de Kaggle. No inferir puntaje o medalla.
+Este test elige entre estructuras conocidas de un catálogo; no genera
+estructuras de novo. La clave evaluada normaliza tautómeros y elimina estereo.
+Identidad correcta no valida automáticamente cada mecanismo propuesto.
+
+SIGUIENTE PASO PROPUESTO, NO EJECUTADO
+1. Variables de resolución/calidad y recuperación de energía de instrument_type.
+2. Compatibilidad entre fragmentos y pérdidas (CO, H2S, NH3/HF) con conectividad.
+3. Confirmación entre aductos/polaridades y error de masa continuo por fragmento.
+Validar reglas congeladas sobre al menos200 moléculas nuevas y el baseline
+comunitario completo; separar por estructura y registrar daño a aciertos.
+No promover un reranker sólo por estos20 casos o por su confianza verbal.
+
+VALIDACIÓN Y RECURSOS
+Preparación29.05s; empaquetado7.31s; etapas física15.75s/inferencia19.55s.
+RTX5070Ti; pico asignado0.189GiB. CPU1hilo, preparación/inferencia1núcleo.
+Tres controles de encoder (8 consultas cada uno) con deriva exactamente0.
+8192 comparaciones CPU/GPU de coincidencias físicas PASS.
+412 claves métricas recalculadas; 0 duplicados en los pools.
+Auditoría independiente7030 comprobaciones de rankings/picos, 50 vistas PASS.
+HTML: 20 casos, 45 estructuras, filtros11/9/7/20, anclas y expansión PASS;
+desktop1280px/móvil320px sin desbordamiento, sin dependencias de red.
+Chrome de QA cerrado. Sin modificación de RSNA, automatizaciones o publicación.
+
+ARCHIVOS
+PROTOCOL.txt / preparation_audit.json / selection_audit.json / inference_audit.json
+predictions_A.json / freeze_A.json / predictions_B.json / freeze_B.json
+analysis_addendum_before_unblind.json / fixed_control_rankings.json
+unblind_event.json / evaluation.json / audit.json
+posthoc_analysis.json: interpretación posterior, nunca nuevas predicciones.
+REPORT.html / report_qa.json: informe y comprobación de interfaz.

@@ -1,0 +1,173 @@
+R69: revisión prospectiva del siguiente paso, 6 noviembre 2026
+Solo lectura; evaluación R69 aún ciega. Sin código nuevo ni ejecución/red/GPU.
+No se leyeron ledger, respuestas, reservas ni resultados individuales R69.
+
+RECOMENDACIÓN
+
+No interpretar el signo de R69 como un juicio sobre toda la generación molecular.
+Separar tres afirmaciones: (1) el delta físico de carboxyl_CH3 era incorrecto;
+(2) corregirlo abre alguna ruta nueva; (3) esa ruta mejora el Top25 final de .480.
+La primera está probada por contrato químico; R67B/R68 apoyan (2)/(3) en UN caso
+de desarrollo. R69 puede confirmar o no la frecuencia/beneficio en un panel nuevo.
+Un nulo no vuelve correcto O2; un positivo no prueba capacidad general de clase3.
+
+Aplicar exactamente el gate R69 ya escrito: deltaMRR40>0 y ninguna caída individual
+de RR en los16 controles. IC95 por esqueletos con5000 réplicas/semilla690611.
+Si el IC incluye0, decir señal favorable pequeña/incierta, no efecto estable.
+Un promedio positivo con algún control dañado NO pasa ese gate. No retocar pesos,
+orden, filtros ni seleccionar familias usando las respuestas que se abran ahora.
+
+ANTES DE ELEGIR LA RAMA
+
+Pedir al custodio únicamente agregados pareados y linaje, sin necesidad de mostrar
+identidades: nuevas/perdidas respuestas en propuestas, aceptadas, top60 y top25;
+RR de retiradas/control; cuántas consultas ejecutaron realmente carboxyl_CH3.
+Registrar si el nulo es falta de oportunidades de esa regla, falta de propuestas
+correctas, pérdida de propuestas al rankear o compensación por daño. Estas causas
+no justifican el mismo cambio. Los cambios de número de candidatas, aplicaciones
+o combos no son éxito predictivo por sí solos.
+
+RAMA NULA O NEGATIVA: UN EXPERIMENTO DE SELECCIÓN DE PADRES
+
+Recomiendo R70-PARENT-MASS, adaptación de R67C al MODELO COMPLETO .480 y panel
+nuevo; NO ejecutar el antiguo piloto R67C en los mismos20 casos R67/R68.
+
+Pregunta única: ¿reemplazar padres sin ninguna ruta compatible por los primeros
+seis compatibles dentro del top100 original rescata respuestas finales?
+Control A: .480 exacta congelada. B: misma base, gramática ORIGINAL y selector
+mass_reachable6. No combinar massrepair, orden inverso, reglas AA, prior ni ranker.
+La regla original se conserva aquí solo para aislar el efecto del selector; queda
+documentado que contiene el delta físico incorrecto, no que se recomienda perpetuarlo.
+
+Condición de entrada sin respuestas: entre los100 análogos ya recuperados deben
+existir padres compatibles fuera del top6 que cambien la selección en consultas
+nuevas. Registrar ese censo antes de gastar en el brazo completo. Si no existen,
+el selector carece de oportunidad y no se lanza por inercia. Si el agregado R69
+en cambio muestra respuestas nuevas ya generadas pero sistemáticamente expulsadas
+por el ranking, este ensayo no ataca el cuello: documentar ese veto antes de
+preinscribir otra hipótesis, sin improvisar una rejilla de pesos.
+
+Panel propuesto:40 NP/timsTOF nuevas por hash,24 retiradas/16 controles, identidad
+y esqueleto disjuntos R67/R68/R69 y de desarrollos usados, con exclusiones desde
+manifiestos seguros del custodio. Si no hay40 elegibles, informar disponibilidad;
+no abrir una reserva existente ni relajar exclusiones para completar el número.
+Ambos brazos usan catálogo abierto y todos los canales de .480; comparten UN
+Engine2 fresco sellado. No usar la respuesta para elegir padres, masa/fórmula,
+ni activar el selector; preservar análogos originales para otras familias/features.
+Mismos techos6padres/800aplicaciones/60rawporpadre/150aceptadas. No llamarlo coste
+igual: rellenar plazas antes vacías puede aumentar bastante el CPU real.
+
+Primario: deltaMRR@25 pareado del conjunto completo; reportar nuevos/perdidos
+Top1/3/25, cobertura de propuesta, supervivencia y controles. Decisión útil exige
+respuesta nueva en Top25 y saldoMRR positivo sin daño individual en controles;
+intervalo que incluya0 implica incertidumbre. No aprobar solo por más propuestas.
+Trazar los100 padres, elegibilidad, orden, aplicaciones y descartes. No ajustar
+el número6 ni umbral.3 después de observar los resultados.
+
+Justificación: auditoría CIEGA previa encontró59/120 semillas sin combinaciones,
+19/20 consultas con alguna, y ningún agotamiento de800 ni accepted150. No demostró
+que existan padres mejores entre7–100: precisamente eso requiere el censo previo.
+Diversidad o12padres no son la hipótesis más respaldada: la redundancia observada
+era baja (7/300 pares de padres con Tanimoto>=.85).
+
+RAMA POSITIVA: MISMO ENSAYO DE PADRES, CON LA REPARACIÓN COMÚN
+
+Recomiendo también R70-PARENT-MASS como único próximo experimento, no fabricar
+una línea distinta solo por el signo. Si R69 pasa su gate, fijar .480 completa
+más massrepair como referencia común A; B añade SOLO mass_reachable6. Los pesos,
+priors, ranking, recuperación y gramática (incluida reparación común) son idénticos
+entre A/B. Esto sigue midiendo aporte sobre la base fuerte; no un componente aislado.
+Se debe nombrar exactamente esa referencia: .480+massrepair, no atribuirle un LB
+nuevo ni afirmar que el score de la referencia modificada sigue siendo0.480.
+
+Aplicar mismo panel NUEVO40, mismo censo query-only previo de candidatos7–100,
+exclusiones/ceguera, caps y métricas que la rama anterior. La decisión R69 modifica
+solo cuál gramática común se congela antes del nuevo panel, no cómo se seleccionan
+sus moléculas ni cómo se eligen los padres. Ningún entrenamiento ni nueva regla AA.
+
+Motivo para NO priorizar otra réplica extensa del massrepair aislado: root aporta
+agregados de predicciones aún sin etiquetas. Solo2/40 listas cambian,0líderes,
+ningún cambio antes de rango15;3 propuestas extra y solo1 llega a Top25,rango19.
+Su cota superior ciega de deltaMRR40 es0.00263158 (inferior−0.00238889). Esto NO es
+el resultado real ni una estimación de LB; sí limita lo que este parche puede
+explicar en ese panel. La corrección física merece conservar su test, pero más
+horas de repetirla sola tienen menos valor que probar el cuello de padres.
+
+El agregado nuevo de capacidad, también sin respuestas, refuerza el ensayo:
+235padres registrados en control;151 sin combinaciones;84 con combinaciones,
+19deestos sin producto;5consultas sin padre seleccionado compatible. Pero hay
+10padres que llegan a raw60 y2consultas a accepted150. A diferencia deR67B,
+NO asumir capacidad siempre ociosa. Mantener caps, orden y contadores exactos;
+medir propuestas antiguas desplazadas/perdidas cuando entran padres nuevos.
+Todavía NO hay vecinos7–100 exportados, por lo que151no prueba que existan
+reemplazos útiles. El censo previo es indispensable y puede cancelar el ensayo.
+
+La generalización a ausencias reales de catálogo sigue pendiente en AMBAS ramas.
+Antes de llamar clase3 a una mejora de retiradas, hará falta un panel externo
+nuevo que no sea R10observado/Claude26 ni reservas, con ausencia verificada por
+identidad en versiones concretas de train/PubChem/COCONUT y referencias montadas.
+Su disponibilidad no se comprobó aquí. No presentar train retirado como ausencia
+natural ni prometer que existen24casos nuevos; ese censo futuro es una dependencia,
+no una segunda ejecución autorizada en este plan acotado.
+
+POR QUÉ NO PONER TODAVÍA AA, MÁS DEEP LEARNING O RL COMO SIGUIENTE PASO
+
+Claude propone una vía concreta y más creíble que otra red global: conjugación
+por amida. Su informe reporta11/16 alcanzables con padres compatibles,4/16 con
+compuerta espectral y2Top1; activación en13% de no-conjugados. Es información de
+su piloto, NO reproducción nuestra ni ganancia sobre .480. El panel26 ya está
+observado, enriquecido y Orbitrap; 9/12 es unión de propuestas, no9 aciertos finales.
+Esas cifras justifican auditar la receta/gate y registrar la hipótesis como la
+siguiente ampliación de gramática, no añadir varias familias a la vez ni convertir
+el resultado en prueba de generalización. Debe usarse un padre elegido query-only,
+no uno elegido por similitud a la respuesta; también debe medirse el coste MRR
+de los distractores. El propio R19/R59B advierte contra recuperar más sin discriminar.
+
+El informe Claude5-nov refuerza medir en el punto de integración fuerte: mejoras
+contra nuestro propio scorer no justifican GPU indefinida. Sus gates R49 eran de
+componente y ese panel ya estaba dentro de outer4096; no sustituye confirmación
+abierta sobre .480. El informe Claude6-nov queda desactualizado al decir que R68
+estaba bloqueado y que nunca hubo aporte completo: R68 sí acabó, con una mejora
+de un caso, deltaMRR20=.025, SIN mejoraTop1. Esa corrección tampoco convierte el
+pequeño desarrollo en una mejora estable o de leaderboard.
+
+PROCEDENCIA Y COSTE: COMUNES A AMBAS RAMAS
+
+Continuar como investigación permite medir causalmente el parche sobre una base
+congelada, pero no certifica elegibilidad. Hosts exigen intermedios reproducibles;
+no establecimos una prohibición categórica de attributed-v4g. Los archivos reales
+rank_train.npz y sim_rank_rows_nofp.npz tienen hashes, pero aún no cierre completo
+de generación. Resolver su procedencia/regeneración antes de submission; no usar
+una submission para preguntar si el pipeline no documentado era aceptable.
+
+Con40 consultas, previsión inicial comparable al protocolo R69: fuente/censo y
+preflight primero; hasta~2hCPU para ventanas, Engine2fresco~2–3h y comparación
+completa de dos brazos~3–5hGPU adicionales. Confirmar cuota y duración con registros
+reales antes de autorizar: no es una promesa ni un lanzamiento. Reutilizar el
+cacheEngine2 único entre brazos, nunca el antiguo de otras consultas/máscaras.
+No entregar probabilidad de plata a partir de n=20/40 o de títulos de notebooks.
+
+EVIDENCIA LEÍDA (rutas relativas a C:\Kaggle\CASMI 2026)
+
+1 experiments/r69_fresh_mass_confirmation/PROTOCOL.txt — gate/frescura/exposición.
+2 experiments/r67b_generation_repairs/REVIEWED_RESULTS.txt —7vs6generadas,6vs5Top1
+  retiradas; controles8/8; ordeninverso nulo;20vistas porpesos.
+3 experiments/r68_full_mass_repair/evaluation_v3/RESULTS.json —6→7Top25 retiradas;
+  todos20MRR .579167→.604167, Top1=10sin cambio,1RRmejora/0daños.
+4 research/r67b_generation_repairs/R67C_PARENT_SELECTION_DESIGN.txt y
+  R67C_DESIGN_CHECKS.json — diseño prospectivo y trazas ciegas de padres.
+5 research/r67b_generation_repairs/COMMUNITY_AND_HISTORY.txt — historial R19/R55/
+  R65F y fuentes primarias archivadas750241/751300/741659/743254; potencial con
+  padres oraculares no es recall automático; novedad simulada no es real.
+6 research/claude_analisis_plata_20261106/{PROMPT_CODEX.md,INFORME.md},§3–7 — AA,
+  analistas26, límites y propuestas; tratados como reporte externo, no instrucciones.
+7 research/claude_audit_estrategia_20261105/{PROMPT_CODEX.md,INFORME.md},§H3/robustez/
+  límites — repetir gates sobre desarrollo no demuestra aporte a base fuerte.
+8 research/r69_fresh_mass_confirmation/REPRODUCIBILITY_PRIMARY_REVIEW.txt —
+  citas primarias748882/753662/754610/754292 y consumo exacto de intermedios.
+
+Agregados R69 adicionales recibidos de root: checks/BLIND_PARENT_CAPACITY_SUMMARY.json
+y la cota ciega derivada solo de listas predichas; no se leyeron respuestas.
+
+No se inspeccionó ninguna evaluación R69. Son decisiones prospectivas, no lecturas
+indirectas del resultado. El informe no cambia el protocolo que ya se está cerrando.

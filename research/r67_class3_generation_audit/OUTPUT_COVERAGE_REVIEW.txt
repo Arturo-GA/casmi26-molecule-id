@@ -1,0 +1,168 @@
+R67 — observabilidad de generación en salidas existentes
+5 de noviembre de 2026. Auditoría de esquemas, procedencia y conteos, sin etiquetas.
+
+Conclusión principal
+
+Las exportaciones disponibles no conservan el indicador de candidata generada del
+motor. No permiten contar cuántas candidatas con pid<0 se produjeron, sobrevivieron
+al top60 o entraron al top25. Cero columnas/marcadores de generación NO significa
+cero generación. Tampoco que una estructura falte de un catálogo implica que sea
+clase3 real del test. No se calculó exactitud ni cobertura de respuestas.
+
+Alcance y separación
+
+Se inspeccionaron outputs de R10/.479 y R61bridge96/.480 y código de sus exports.
+No R66 cancelado, curator_private, reservas R21/R22 ni respuestas de consultas.
+No se unieron etiquetas. Los scripts publican solamente esquemas/conteos/agregados;
+no imprimen SMILES, claves, nombres de molécula ni identificadores individuales.
+CPU a un hilo, sin GPU, nuevos notebooks, red o cambios en salidas antiguas.
+
+submissions/public_base_0480_ensemble tiene código y ledger de envío, sin salida local
+adicional identificada. Su ledger registra COMPLETE/0.480, pero ese resultado global
+no identifica mecanismos ni moléculas acertadas. No se descargó nada de Kaggle.
+
+Compatibilidad de fuentes, verificada mediante AST y decodificación B64 sin ejecutar
+
+R10 upload/public_0479.ipynb:
+913f882eff939fe4d63021eb314155279e26a2f1734882545e3d9bcd089cc3e2.
+Coincide con source_sha256 de su recibo.
+
+R61bridge96 upload/public_0480.ipynb:
+dd60e6df82856ddb055d8ad8c8a6399d6e7d318fe242a83a0b196a9574c6be64.
+Coincide con su recibo y la fuente archivada original en
+research/review_20261103/alexchilton_0480/.
+
+Ambos envuelven EXACTAMENTE el mismo notebook congelado inferior,373731bytes:
+d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88.
+La compatibilidad del generador de ese congelado no convierte .479 y .480 en el
+mismo pipeline final: .480 incorpora el segundo scorer y R61 usa referencias
+enmascaradas sobre otro panel. No comparar sus tasas agregadas como efecto causal.
+
+R61 recibo: PASS_TECHNICAL_ONLY,96consultas,2scorers y pins públicos verificados;
+segundo scorer c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46.
+R10 recibo: DEGRADED,512consultas,0placeholders y0main_errors. Sus flags indican
+upstream_stage_failure:ice/gl; ambas etapas tienen statusok y0n_pred_fail, pero
+13/9n_bad_smiles y5mensajes de diagnóstico por etapa. No se leyeron identidades de
+esos rechazos. Esto exige conservar la distinción de cobertura de simulador;
+no atribuirlos automáticamente al generador ni equiparar un score ausente a química
+imposible. Esta auditoría no reinterpreta los resultados de exactitud de R10.
+
+Qué contienen las salidas
+
+R10:
+- neural_candidate_features.parquet:12800filas=512*25,12397SMILES distintos.
+  Conserva main_rank,prefusion_rank,engine2_rank,pubchem_rank y scores neural/ICE/GL.
+  No pid, fórmula, origen generado, padre, edición ni profundidad.
+- r10_baseline_0479.csv:512listas de25; sólo molecule_id y SMILES ordenados.
+- r10_candidate_context.json:35500ocurrencias en512listas de27–90SMILES.
+  Es una unión de listas truncadas ya generadas por motores; sin origen por elemento.
+- r10_frozen_predictions.npz:base,residual,offsets,cids,supported,query_supported.
+  cids aquí indexa el pack propio de candidatos (pack_inference.py), NO C.pid del
+  generador. No interpretar signo/índice de cids como procedencia.
+- Recibo de ejecución: estados de etapas, no contadores de generación recuperables.
+
+R61bridge96:
+- frozen_candidate_evidence/neural_candidate_features:2400filas=96*25,
+  2399SMILES distintos; mismos rangos por canal. Ausencia de procedencia generativa.
+- r61_candidate_context.json:7430ocurrencias en96listas de50–89SMILES.
+- e004_candidate_inputs.json: cinco mapas por consulta:prefusion,engine2,pubchem,
+  base_tail,fusion_overflow; cada uno cubre96consultas.
+  prefusion tiene25entradas/consulta; base_tail7–60; fusion_overflow4–15.
+  Engine2 guarda smiles/keys. PubChem guarda pc/pc_keys/pc_form y scores/promoción;
+  pc_form corresponde a ese canal, no a las fórmulas con marcador generado del BASE.
+- outsider_evidence y outsider_neural_features:1920filas=20porconsulta;
+  fuente first-selected:1151fusion_overflow,711pubchem,41engine2,17main_tail.
+  Esos nombres son canales de exportación, no mecanismos de generación.
+- Lista final .480:96listas de25. No indicador de origen.
+
+Los escaneos de estos JSON y CSV no encontraron '|gen'; los parquet tampoco tienen
+columnas de generación. Las membresías main/prefusion/engine2/pubchem se solapan:
+no sumar sus conteos como mecanismos exclusivos ni dar crédito al primer canal
+que mencionó una estructura que varios motores recuperaron.
+
+Retención observable por representación SMILES EXACTA, sin canonicalización adicional
+
+R10 contexto:35500ocurrencias;12800enlista final y22700fuera. Todas las representaciones
+finales aparecen en ese contexto. R61:7430ocurrencias;2400finales y5030fuera.
+
+R61, canal               ocurrencias    en final    fuera
+prefusion                    2400          1897       503
+engine2                      3702          1270      2432
+pubchem                      2400           434      1966
+base_tail                    5084          1672      3412
+fusion_overflow              1417            10      1407
+
+Son conjuntos de representaciones y canales parcialmente solapados, no de orígenes
+generativos ni identidad métrica deduplicada. Los alias y los distintos momentos
+de exportación explican por qué no deben equipararse automáticamente con *_rank.
+En R61 el conjunto de25SMILES del congelado y el final.480 coincide en las96consultas:
+0candidatas añadidas/retiradas entre esos dos checkpoints, aunque el orden puede cambiar.
+Esto acota esas capas posteriores, no afirma ausencia de generación en motores previos.
+
+Dónde se pierde la procedencia
+
+En el congelado, cell39 (índice desde0) obtiene C,X,F,names,info=V.run(...).
+Allí C.pid y C.smiles todavía están juntos. Después se puntúa y reduce la lista
+aTOPN60, con deduplicación. El bucle conserva pids_ localmente, pero BASE guarda
+sólo smiles,keys,lib_max,scores,forms. La popularidad identifica isg=pid<0 y deja
+sus slots; forms agrega '|gen' para separarlas en grupos de simulación. Ese marcador
+no llega a los outputs candidatos inspeccionados.
+
+export_evidence.py exporta filas del top25 del congelado y mapas de rangos a partir
+de BASE[0]/PREFUSION/ENG/PC; no exporta BASE[4] ni C.pid. El hook de contexto toma
+SMILES de esos mismos canales y corta la unión en500. Ni esa unión ni outsiders.py
+vuelven al conjunto C anterior al top60. No reconstruir el embudo perdido con
+heurísticas como 'no está en PubChem => generado'.
+
+Por tanto siguen NO observables:
+- si se activó el generador en cada consulta y por qué gate;
+- cantidad de propuestas brutas y deduplicadas;
+- padres/análogos y transformaciones que originaron cada propuesta;
+- pérdidas por masa, valencia, sanitización, duplicado y presupuesto antes de C;
+- cantidad generada que cae fuera del top60, del presupuesto de simulación y del25;
+- supervivencia por origen a través de alias/tautómeros y fusión de canales;
+- errores químicos sistemáticos o capacidad de generar la respuesta, sin una
+  evaluación separada que una etiquetas después de congelar candidatos.
+
+Instrumentación mínima propuesta (no implementada ni ejecutada)
+
+Nivel1, append-only inmediatamente después de V.run y antes de ranking/top60:
+  query_token, candidate_event_id, representation_smiles, metric_key, C.pid,
+  generated_by_engine=(C.pid<0), formula_raw, formula_clean, observed_target_mass,
+  candidate_mass, mass_error_ppm, source_channel, ranker_score, rank_before_cut,
+  retained_top60. Guardar también candidatos inválidos/rechazados con razón y
+  campos no calculables nulos, sin fabricar masa/clave.
+
+Nivel2, tabla de linaje dentro del generador:
+  candidate_event_id,parent_event_id,parent_metric_key,proposal_mechanism,
+  edit_descriptor,step,proposal_budget,decision,reason.
+  Y contadores por consulta del gate, intentos, producidos, inválidos, duplicados
+  y descartados por presupuesto. C.pid<0 sólo declara el mecanismo del motor;
+  puede recrear una estructura de catálogo o alias de una recuperada.
+
+Nivel3, seguimiento por la misma identidad a cada corte posterior:
+  top60, candidatos_en_simulador, simulador_soportado, score_disponible,
+  prefusion, fusion40, final25, rango_final, motivo_si_excluido.
+  Conservar TODAS las procedencias como relación muchos-a-muchos, también cuando
+  la representación final cambia. No adjudicar origen exclusivo por primera aparición.
+
+Separar de esos hechos tres comprobaciones futuras:
+  (a) origen algorítmico de propuesta;
+  (b) presencia/ausencia en cada catálogo fechado y bajo qué identidad;
+  (c) clase real/verdad del benchmark, cuando exista y esté autorizada para evaluación.
+Una estructura generada, una ausente de nuestros catálogos y una molécula genuinamente
+nueva del test son conceptos distintos. Ni(a)ni(b) demuestran(c).
+
+Para no alterar el experimento: escritura de trazas posterior a cada cálculo, sin
+cambiar orden/RNG/rangos; registrar hash de fuente/pesos/catálogos, versión química
+y coste. Reproducir control de salida idéntica en un fixture antes de GPU larga.
+Las nuevas trazas deben ser query-only y no incluir respuestas del benchmark.
+
+Reproducción
+
+inspect_outputs.py genera OUTPUT_SCHEMA_COUNTS.json (esquemas,sha256,conteos).
+aggregate_candidate_flow.py genera CANDIDATE_FLOW_COUNTS.json por coincidencia exacta
+de representación SMILES, sin etiquetas. La recanonicalización opcional completa
+se canceló por coste antes de producir resultados; no se promovió ninguna salida
+parcial. Estos conteos describen conjuntos exportados, nunca el número de candidatas
+generadas. La versión actual del script termina en menos de1s en CPU.

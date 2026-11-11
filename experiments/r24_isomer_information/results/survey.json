@@ -1,0 +1,334 @@
+{
+  "status": "METADATA_ONLY_FEASIBILITY",
+  "created_utc": "2026-11-02T16:10:05.853754+00:00",
+  "rows_total": 2539608,
+  "sources": [
+    {
+      "source": "drug_plus",
+      "rows": 2545,
+      "metric_identities": 2534,
+      "single_eV_rows": 0,
+      "multi_energy_rows": 0
+    },
+    {
+      "source": "enveda-180",
+      "rows": 1153785,
+      "metric_identities": 182941,
+      "single_eV_rows": 847063,
+      "multi_energy_rows": 306722
+    },
+    {
+      "source": "enveda-np-examples",
+      "rows": 1184,
+      "metric_identities": 250,
+      "single_eV_rows": 773,
+      "multi_energy_rows": 411
+    },
+    {
+      "source": "gnps",
+      "rows": 220849,
+      "metric_identities": 45647,
+      "single_eV_rows": 0,
+      "multi_energy_rows": 0
+    },
+    {
+      "source": "masaryk",
+      "rows": 652,
+      "metric_identities": 415,
+      "single_eV_rows": 0,
+      "multi_energy_rows": 0
+    },
+    {
+      "source": "massbank",
+      "rows": 101727,
+      "metric_identities": 9151,
+      "single_eV_rows": 40284,
+      "multi_energy_rows": 4542
+    },
+    {
+      "source": "mona",
+      "rows": 92416,
+      "metric_identities": 11620,
+      "single_eV_rows": 15934,
+      "multi_energy_rows": 4199
+    },
+    {
+      "source": "msdial",
+      "rows": 40765,
+      "metric_identities": 9101,
+      "single_eV_rows": 7333,
+      "multi_energy_rows": 1290
+    },
+    {
+      "source": "pluskal_ms2",
+      "rows": 527581,
+      "metric_identities": 46810,
+      "single_eV_rows": 0,
+      "multi_energy_rows": 174722
+    },
+    {
+      "source": "riken",
+      "rows": 347171,
+      "metric_identities": 15846,
+      "single_eV_rows": 146165,
+      "multi_energy_rows": 3616
+    },
+    {
+      "source": "spectraverse",
+      "rows": 50933,
+      "metric_identities": 9631,
+      "single_eV_rows": 1248,
+      "multi_energy_rows": 0
+    }
+  ],
+  "eligible_by_source": [
+    {
+      "source": "enveda-180",
+      "rows": 583096,
+      "identities": 177379,
+      "conditions": 103505,
+      "same_structure_repeat_conditions": 2550,
+      "repeat_identities": 776,
+      "conditions_with_isomers": 57237,
+      "conditions_with_two_repeated_isomers": 351,
+      "repeat_rows": 5173,
+      "instruments": {
+        "timsTOF": 583096
+      },
+      "energies": {
+        "40.0": 232462,
+        "60.0": 220745,
+        "20.0": 129889
+      },
+      "adducts": {
+        "[M+H]+": 430078,
+        "[M-H]-": 141363,
+        "[M+Na]+": 11655
+      }
+    },
+    {
+      "source": "enveda-np-examples",
+      "rows": 612,
+      "identities": 159,
+      "conditions": 605,
+      "same_structure_repeat_conditions": 0,
+      "repeat_identities": 0,
+      "conditions_with_isomers": 7,
+      "conditions_with_two_repeated_isomers": 0,
+      "repeat_rows": 0,
+      "instruments": {
+        "timsTOF": 612
+      },
+      "energies": {
+        "40.0": 171,
+        "60.0": 162,
+        "35.0": 99,
+        "80.0": 86,
+        "20.0": 85,
+        "50.0": 9
+      },
+      "adducts": {
+        "[M+H]+": 393,
+        "[M-H]-": 186,
+        "[M+Na]+": 33
+      }
+    },
+    {
+      "source": "massbank",
+      "rows": 25540,
+      "identities": 3791,
+      "conditions": 19885,
+      "same_structure_repeat_conditions": 2632,
+      "repeat_identities": 1185,
+      "conditions_with_isomers": 1687,
+      "conditions_with_two_repeated_isomers": 138,
+      "repeat_rows": 5931,
+      "instruments": {
+        "LC-ESI-QTOF": 21824,
+        "ESI-QTOF": 2023,
+        "LC-ESI-ITFT": 621,
+        "ESI-TOF": 569,
+        "LC-ESI-QFT": 412,
+        "LC-ESI-QQ": 47
+      },
+      "energies": {
+        "40.0": 4548,
+        "20.0": 3296,
+        "30.0": 2415,
+        "10.0": 2222,
+        "50.0": 2024,
+        "60.0": 1140,
+        "70.0": 1058,
+        "80.0": 1002,
+        "90.0": 938,
+        "100.0": 931,
+        "110.0": 844,
+        "120.0": 810
+      },
+      "adducts": {
+        "[M+H]+": 20031,
+        "[M-H]-": 5255,
+        "[M+Na]+": 254
+      }
+    },
+    {
+      "source": "mona",
+      "rows": 13688,
+      "identities": 2387,
+      "conditions": 7822,
+      "same_structure_repeat_conditions": 2526,
+      "repeat_identities": 803,
+      "conditions_with_isomers": 960,
+      "conditions_with_two_repeated_isomers": 224,
+      "repeat_rows": 7008,
+      "instruments": {
+        "LC-ESI-QTOF": 12411,
+        "LC-ESI-QFT": 973,
+        "LC-ESI-ITFT": 236,
+        "LC-ESI-QQ": 62,
+        "SYNAPT QTOF, Waters": 2,
+        "ESI-QTOF": 2
+      },
+      "energies": {
+        "10.0": 3207,
+        "20.0": 3159,
+        "40.0": 2936,
+        "30.0": 1731,
+        "35.0": 1675,
+        "50.0": 655,
+        "15.0": 77,
+        "25.0": 57,
+        "65.0": 42,
+        "55.0": 40,
+        "45.0": 26,
+        "33.3": 18
+      },
+      "adducts": {
+        "[M+H]+": 9927,
+        "[M-H]-": 3608,
+        "[M+Na]+": 153
+      }
+    },
+    {
+      "source": "msdial",
+      "rows": 4333,
+      "identities": 1424,
+      "conditions": 3265,
+      "same_structure_repeat_conditions": 376,
+      "repeat_identities": 181,
+      "conditions_with_isomers": 334,
+      "conditions_with_two_repeated_isomers": 18,
+      "repeat_rows": 923,
+      "instruments": {
+        "Flow-injection QqQ/MS": 1809,
+        "LC-ESI-QTOF": 1199,
+        "LC-ESI-QFT": 517,
+        "LC-ESI-TOF": 359,
+        "LC-ESI-ITFT": 169,
+        "LC-ESI-QQ": 159
+      },
+      "energies": {
+        "35.0": 1138,
+        "30.0": 685,
+        "20.0": 682,
+        "40.0": 592,
+        "50.0": 444,
+        "10.0": 287,
+        "60.0": 240,
+        "33.3": 43,
+        "15.0": 24,
+        "25.0": 23,
+        "80.0": 15,
+        "65.0": 13
+      },
+      "adducts": {
+        "[M+H]+": 2541,
+        "[M-H]-": 1758,
+        "[M+Na]+": 34
+      }
+    },
+    {
+      "source": "riken",
+      "rows": 60559,
+      "identities": 3992,
+      "conditions": 15882,
+      "same_structure_repeat_conditions": 11125,
+      "repeat_identities": 2223,
+      "conditions_with_isomers": 2018,
+      "conditions_with_two_repeated_isomers": 1292,
+      "repeat_rows": 52695,
+      "instruments": {
+        "QTOF": 48021,
+        "LC-ESI-QTOF": 10980,
+        "LC-ESI-QFT": 905,
+        "LC-ESI-ITFT": 307,
+        "LC-ESI-TOF": 163,
+        "ESI-QTOF": 94
+      },
+      "energies": {
+        "10.0": 17456,
+        "20.0": 14873,
+        "40.0": 10651,
+        "60.0": 6227,
+        "80.0": 4928,
+        "30.0": 2368,
+        "35.0": 1781,
+        "50.0": 1778,
+        "25.0": 89,
+        "15.0": 86,
+        "45.0": 66,
+        "55.0": 58
+      },
+      "adducts": {
+        "[M+H]+": 33626,
+        "[M+Na]+": 23534,
+        "[M-H]-": 3399
+      }
+    },
+    {
+      "source": "spectraverse",
+      "rows": 1069,
+      "identities": 395,
+      "conditions": 853,
+      "same_structure_repeat_conditions": 146,
+      "repeat_identities": 88,
+      "conditions_with_isomers": 20,
+      "conditions_with_two_repeated_isomers": 0,
+      "repeat_rows": 342,
+      "instruments": {
+        "qtof": 1069
+      },
+      "energies": {
+        "20.0": 353,
+        "10.0": 177,
+        "40.0": 171,
+        "30.0": 85,
+        "35.0": 71,
+        "50.0": 51,
+        "80.0": 28,
+        "60.0": 22,
+        "45.0": 20,
+        "5.0": 12,
+        "70.0": 11,
+        "6.0": 10
+      },
+      "adducts": {
+        "[M+H]+": 675,
+        "[M-H]-": 217,
+        "[M+Na]+": 177
+      }
+    }
+  ],
+  "conditions": [
+    "ingest_lib",
+    "instrument_type",
+    "adduct",
+    "ce_key",
+    "molecular_formula"
+  ],
+  "source_path": "data/train.parquet",
+  "source_bytes": 3033286496,
+  "metadata_rows_saved": 688897,
+  "spectral_similarities_computed": false,
+  "seconds": 7.890000000000327
+}

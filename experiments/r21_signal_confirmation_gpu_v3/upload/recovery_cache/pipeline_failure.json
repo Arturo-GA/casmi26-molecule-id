@@ -1,0 +1,10 @@
+{
+  "error": "RuntimeError('02_public_baseline failed 1')",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 95, in <module>\n    try:main()\n        ~~~~^^\n  File \"/kaggle/src/script.py\", line 74, in main\n    stage('02_public_baseline',[payload/'public_adapter.py',payload],27000)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 61, in stage\n    print((ROOT/(name+'.log')).read_text(errors='replace')[-12000:],flush=True);raise RuntimeError(name+' failed '+str(p.returncode))\n                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: 02_public_baseline failed 1\n",
+  "times": {
+    "00_public_preflight": 26.129877221999976,
+    "01_signal_and_training_preflight": 10.19473672199996,
+    "01b_training_path_preflight": 28.54982681300004
+  },
+  "elapsed_seconds": 10662.504959524
+}

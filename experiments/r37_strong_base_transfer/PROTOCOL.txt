@@ -1,0 +1,113 @@
+R37 — aporte incremental de R34/R36 a la base publica fuerte
+Protocolo anterior a inferencia R37 y a seleccionar pesos. 04-nov-2026 UTC.
+Autorizacion: Arturo pidio seguir con el paso recomendado despues de R36.
+Preparacion estimada1-3h; benchmark12consultas antes de anunciar/lanzar GPU completa.
+
+OBJETIVO Y ALCANCE
+Medir aporte a la base publica completa0.479, no solo a nuestra recuperacion.
+Reusar R10:512consultas externas GNPS/875espectros y contexto publico ampliado;
+la base costo3h45 y no se repite. Nuestra reproduccion en test ya confirmo0.479
+(submission57962347, API04-nov); ensemble0.480ref57965262 sigue pendiente.
+No modificar ni duplicar trabajo de ese otro chat. R37 no envia a Kaggle.
+
+R10 es desarrollo YA OBSERVADO:128calibracion/384evaluacion, disjuntos por
+esqueleto. Su antigua palabra confirmation NO significa reserva nueva en R37.
+871/875espectros son Orbitrap; CE ausente en todos. No inventar energias.
+La inferencia usa flags de CE desconocida existentes en el contrato R32.
+No es evidencia directa de timsTOF ni prueba de ninguna medalla.
+
+ENTRADAS Y PROVENIENCIA
+Queries R10 originales, baseline0479, candidate_context y cache metric_key
+auditada; checkpoints R34pretrained/scratch/acquisition seleccionados internamente,
+stats solo fit, architecture R32. Ningun entrenamiento ni pesos nuevos.
+Auditar cero solapamiento de claves con training_identities R32 (fit+dev permitido)
+y de firma espectral con packed_metadata. Contar solapamiento de esqueletos;
+no llamarlo scaffold-novel para todos. Preservar reservas R32/R27fold0/R21/R22.
+R10 excluyo train, manifiesto Sanpier y MSG; no conocemos toda exposicion de
+los motores publicos. Integridad original DEGRADED por candidatos ICE/GL rechazados,
+sin fallos de motores: conservar esa limitacion historica.
+
+Preprocesar exactamente como R32: picos validos positivos, unir m/z identicos,
+intensidad/maximo, float32; conservar todos los picos. Condiciones precursor/1500,
+CEmean/100, span/100, known, count/3, polarity; aductos/instrumentos del contrato.
+Promedio de logits corregidos por positive_weight sobre TODOS los espectros de
+la consulta, sin dar mas peso a la formula/respuesta. No se usa ID como señal.
+
+POOL COMUN Y SOPORTE
+Para cada consulta:25finales en su orden original, despues el contexto R10 en
+su orden exportado. Deduplicar por clave de metrica y conservar representaciones.
+No insertar respuestas ni ampliar con nuevos catalogos. El orden de la cola es
+una convencion determinista, no un ranking oficial posterior al puesto25.
+Con alpha0, las primeras25deben ser exactamente las mismas claves del baseline.
+
+Fingerprint Morgan4096radius2 sin estereo, por representacion. Soporte igualR35:
+una componente, carga0, sin radicales,3-100atomos pesados, organica con elementos
+H,B,C,N,O,F,Si,P,S,Cl,Se,Br,I. Si cualquier representacion de una identidad
+esta fuera de soporte o no comparte formula con sus alias, fijar su puesto
+original. Reordenar solamente los huecos ocupados por identidades soportadas.
+Esto conserva candidatas desconocidas en lugar de penalizarlas por falta de modelo.
+Si library_max>=.90, conservar lista completa original como gate de biblioteca.
+Reportar cobertura y excepciones; nunca excluirlas del denominador de512/384.
+
+BRAZOS CONGELADOS
+base: orden original ampliado, top25exacto.
+fp: dot fingerprint con logits R34pretrained, maximo por identidad.
+fp_mass16: score por representacion fp -16*max(1,IQR(fp por identidad soportada))*(ppm/20)^2,
+  ppm minimo frente a todos los precursores/aductos observados; maximo combinado.
+  El16 es R36 congelado, no se ajusta en R37. No recortar el pool por masa.
+fp_isomer: misma señal fp, pero solo puede permutar huecos dentro de cada formula
+  de CANDIDATA, conservando la secuencia de formulas completa de la base.
+mass: solo -minimo_error_ppm por candidata, como control fisico.
+acquisition: mismos fingerprints con logits del control R34 de adquisicion.
+scratch: mismos fingerprints con la red R34 sin preentrenamiento.
+
+Fusion RRF: (1-alpha)/(3+r_base)+alpha/(3+r_model).
+Rangos dentro de identidades soportadas (dentro de cada formula para fp_isomer).
+Rango modelo: promedio de posiciones empatadas a igualdad numerica exacta;
+empate fusion: menor puesto de base. alpha0 devuelve orden original sin recalculo.
+Rejilla fija alpha=[0,.05,.10,.20,.35,.50]. No fijar lider por artificio de ID.
+No entrenar un calibrador, no buscar otra rejilla o modificar pesos tras evaluar.
+
+SELECCION Y PRUEBA
+Congelar fuentes/codigo antes de inferencia cientifica. Predicciones neuronales
+guardadas y hasheadas antes de unir etiquetas para seleccion.
+Elegir alpha de cada brazo solamente en128calibracion por MRR25 con guardas:
+Recall25 no cae>.005, Top1 no cae>.01; MRRraros no cae>.02 si hay>=20raros.
+Empates1e-10 favorecen menoralpha; mejora minimaMRR.002, si no alpha0.
+Escoger un ganador global en calibracion; empates prefieren base,mass,acquisition,
+scratch,fp_isomer,fp,fp_mass16. Congelar antes de evaluar384.
+Todos los brazos con sus pesos congelados se evalúan una vez para diagnostico,
+incluso si todos eligenalpha0. No seleccionar ganador o peso por384.
+
+Placebo: despues de congelar inferencia, rotar logits entre consultas de igual
+formula y multiconjunto exacto (aducto,instrumento), sin cambiar condiciones
+originales. No se usa en selección. Hay32consultas elegibles en todo R10;
+usar alpha de fp_isomer y reportar solo cambiadas con su denominador. Poder
+limitado: si menos20cambiadas en evaluacion o IC incluye0, no afirmar señal
+de isomeria validada. Formula gold se usa SOLO para armar este control y
+diagnosticos, nunca para construir el ranking fp_isomer de una consulta real.
+
+Metricas sobre TODOS los casos: MRR25,Top1,Top3,Recall25,Recallpool. Ausencias0.
+IC95pareados por esqueleto5000remuestreos, semilla37037. Reportar correcciones,
+danos y respuestas recuperadas desde fuera25. Descomponer diagnostico dentro de
+formula verdadera (incluyendo ausencias), aparte del resultado abierto.
+Reportar componentes solos sin fusion como diagnostico, no candidatos elegibles
+para elegirlos post hoc ni resultados destinados a submission.
+
+GATE DE CONCLUSION
+Ganador congelado debe mejorar MRR frentebase conIC95inferior>0 y pasar guardas.
+Si es un brazo neuronal, debe superar tambien mass y acquisition congelados
+con IC95inferior>0 para atribuir aporte incremental aprendido. Si no, conservar
+base publica y clasificar señal como no establecida en este dominio.
+fp_isomer vs base y placebo son pruebas especificas de isomeria, no rescate del
+ganador global. Multiples comparaciones son descriptivas salvo ganador preelegido.
+Incluso un positivo es desarrollo externo reutilizado, requiere prueba timsTOF
+antes de adoptar en competicion. Ninguna reserva se abre para rescatar un nulo.
+
+RECURSOS Y AUDITORIA
+CPU1, GPUlocal<=6GiB, FP32 sinTF32; reutilizar entornoTorch sin modificarlo.
+Disco libre>=20GiB; offline despues de lectura del estado Kaggle.
+Smoke12porhash, sin etiquetas ni seleccion, CPU/GPU y invariancia de empaquetado;
+congelar codigo tras preflight y anunciar ETA antes de inferencia completa.
+Un lock, estado y recibo; no reintento automatico. Auditar ranks/metricas y pesos
+por calculo separado. No NIST, molecule_id exploit, nuevas descargas o submission.

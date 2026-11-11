@@ -1,0 +1,63 @@
+R65-C revisado, 5 noviembre 2026.
+
+Completados cinco entrenamientos nuevos; se reutilizó exactamente Q65065 de
+R65-A/B. Tres inicializaciones emparejadas, arquitectura idéntica (763265
+parámetros), mismo encoder R63masa16 congelado, 37821 consultas, 75642 vistas,
+2400 pasos, candidatos y optimizador iguales. P aprende con un contexto FIT128
+constante; Q recibe el contexto real de cada consulta. P mantiene el score base
+espectral, pero su corrección solo depende de la estructura candidata.
+
+Preparación técnica: reproducción exacta de los tres primeros pasos originales,
+de las predicciones reutilizadas, de los globales sin hooks y del score base.
+P no cambia su corrección al alterar los inputs de consulta. Inicializaciones
+emparejadas y permutación de candidatos verificadas. Updates técnicos descartados.
+
+Principal, 4096 consultas de desarrollo ya observadas. Promedio de métricas por
+consulta de tres semillas, NO puntuación de un ensemble desplegable:
+                             MRR@25     Top1       Recall25
+Encoder congelado           .383231    .230886    .868487
+Prior estructural entrenado .416837    .260907    .881960
+Cabeza con consulta         .424533    .265513    .888398
+
+Q-P +.007695 MRR, IC95 por esqueleto [.004607,.010847]. 1227 consultas mejoran y
+758 empeoran en la media de semillas. Top1 +.004606 absoluto; no equivale a que
+todas las consultas mejoren. Diferencias Q-P por semilla: +.006743,+.006845,
++.009498; los tres IC95 individuales también son positivos. Frente al encoder,
+Q +.041302 [.035978,.046436], P +.033606 [.028274,.038849]. Estas diferencias no
+son una descomposición causal porcentual. La señal de consulta se sostiene frente
+al rival entrenado, más exigente que el control post hoc de R65-B.
+
+Internal512: Q-P +.004785 [-.002764,.013074], inconcluso en ese panel menor.
+Externo512, componente solo, contexto histórico fijo: Q .084909, P .085249,
+encoder .079688. Q-encoder +.005221 [.000443,.009168]; Q-P -.000339
+[-.003659,.004511]. Hay mejora respecto al componente congelado en la media de
+inicializaciones, pero NO ventaja externa de la información de consulta frente
+al prior. No afirmar que no hubo ninguna mejora externa, ni atribuirla a química.
+
+Fusión histórica0.479, alpha fijo .10: Q .433209 frente a base .432815;
+incremento +.000395 [-.000268,.000958], inconcluso. Todos los líderes permanecen
+fijos por construcción. No se probó incremento sobre la base operativa0.480.
+No submission; no elección de semilla/alpha/endpoint; ninguna reserva evaluada.
+
+Interpretación: evidencia de utilidad del condicionamiento a consulta EN ESTE
+desarrollo. Puede incluir adquisición además de química. No demuestra lectura
+de isómeros cercanos, generalización completa ni moléculas nuevas para todos los
+pesos. No hacer crecer el modelo solo a partir de la ganancia global.
+
+Próximo paso recomendado: R65-D, diagnóstico recíproco de isómeros. Comparar dos
+moléculas de la misma fórmula usando AMBOS espectros y exactamente las mismas
+dos representaciones candidatas; verificar si la corrección cambia correctamente
+de preferencia al cambiar el espectro. Evitar que frecuencia de estructura,
+aducto/energía o selección por errores expliquen el efecto. Primero censar soporte
+y revisar aliases; excluir colisiones de huellas del estrato distinguible y
+reportarlas separadamente. No ajustar con fórmulas/respuestas de evaluación.
+Esto decide si merece entrenamiento de pares balanceados o afinado parcial del
+encoder, frente a investigación de condiciones/dominio. No entrenar aún sobre
+el resultado de este diagnóstico sin fijar controles, candidatos y comparación.
+
+Auditoría: 51200 filas, replay independiente de métricas (error máximo1.11e-16),
+hashes, cronología entrenamiento -> scores -> etiquetas, inicializaciones,
+copias reutilizadas exactas y protección de líderes. Hecha por otro script del
+mismo agente; NO presentarla como revisión humana o agente independiente.
+Entrenamiento400.219s; inferencia261.125s; evaluación~11s; Torch máximo.416GiB.
+CPU1, disco>20GiB, GPU local. Recordatorios PAUSADOS; fuentes congeladas intactas.

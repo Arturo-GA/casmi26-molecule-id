@@ -1,0 +1,37 @@
+R69 productor Engine2 v1: PASS técnico independiente, 2026-11-06
+
+Se verificaron los 12 archivos congelados, el manifiesto de lanzamiento, el panel
+40/137, las seis celdas ejecutadas y los cuatro módulos emitidos. Los cinco pins
+AST de las funciones públicas se conservaron. El productor ejecutó Engine2 nuevo;
+no reutilizó el caché de R68 ni ejecutó todavía Engine1 o el canal PubChem completo.
+
+40 consultas auditadas, todas con candidatas; 1.387 posiciones exportadas. Todas
+las parejas SMILES/clave cumplen la función canónica original de Engine2 y ninguna
+corresponde a una identidad prohibida. Se conservaron los arrays y su orden byte
+por byte. Seis claves originales difieren de la métrica unificada; no se alteraron
+esas claves, porque el contrato es el original del componente. Ninguna consulta
+tiene duplicados bajo la clave métrica. Los consumidores deben conservar esta
+distinción y aplicar sus auditorías de identidad, sin reescribir el caché.
+
+La máscara encontró los 24 grupos retirados: quitó 5.967 de 2.539.608 espectros,
+dejando 2.533.641. Los 40 recibos de canales, 40 ventanas, 40 registros y tres
+variantes de salida registran cero identidades prohibidas; se conservó la
+indexación del pool de 1.137.233 estructuras.
+
+Los 15 assets tienen hashes completos observados en esta ejecución. Los tres
+pins históricos obligatorios de train y entrenamiento de rankers coinciden.
+Además coinciden seis archivos con hashes completos disponibles en el inventario
+histórico. Para seis assets solo existían hashes históricos de cabecera/cola:
+no afirmar comprobación histórica completa de todos los pesos y arrays.
+El inventario local de 237 entradas es un subconjunto exacto del original de
+593 comprometido por el recibo R68; la diferencia de hash entre ambos no es
+cambio de datos y quedó reconciliada sin modificar el productor congelado.
+
+Límite: no se exportaron las puntuaciones ni todos los arrays intermedios, por lo
+que no se reprodujo numéricamente el ordenamiento. Sí se comprobó el código
+original exacto que lo produce y el orden serializado congelado.
+
+No se abrieron respuestas, pertenencia a controles ni otras reservas. No se
+calcularon métricas científicas ni se usó GPU o red en esta auditoría. Este PASS
+permite sellar el caché para los consumidores desde el punto de vista técnico;
+no resuelve la revisión científica de procedencia pendiente ni demuestra señal.

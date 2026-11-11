@@ -1,0 +1,50 @@
+Revisión de contratos heredados R61/R67B para R68
+
+R61 exact0.480 fijó source_sha256
+dd60e6df82856ddb055d8ad8c8a6399d6e7d318fe242a83a0b196a9574c6be64
+y segundo scorer
+c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46.
+Prior pool_popularity.csv completo:
+33955e2fb32d3e8b6d030f5585f7823097194829f434df90f8214be44b7ba764.
+Conservar todos los pesos de ensemble y simuladores; no reemplazar un componente
+por held-out y seguir llamándolo la misma base completa.
+
+R61 retiraba REFERENCIAS y preservaba catálogos deliberadamente. Sus assertions
+candidate_catalogue_unchanged o candidate_catalogue_built_before_mask NO prueban
+retirada de estructura. R68 necesita filtro adicional en mainpool,Engine2pool,
+PubChemcore/tier/delta/growth y comparación mainpool_fz, DreaMS y otros rellenos.
+Los canales recuperadores deben retirarse antes de selección de semillas.
+R67B ya auditó ventanasmainpool, no filtrado materializado global de710k.
+
+R61 validaba modelos ysource originales, dosscorers, IS_RERUN/PIPELINE_DONE/
+NEURAL_OK/CONSENSUS_OK/OUTSIDERS_OK, todos los stages sin fallos inesperados,
+ICEBERG yGLACIER presentes, fragmentcheck sinerror/timeout ymerge aplicado.
+Mantener esas condiciones con queries20 y máscara12, no copiar contadores312.
+Rechazos de candidatos por química no soportada deben seguir documentados;
+no eliminarlos del denominador ni usar un fallback oculto. Contar librerías de
+alta similitud es diagnóstico:>=0.87no implica identidad o fuga automáticamente.
+
+Enfull0.480 la lista final sí se normaliza/deduplica según clave de métrica;
+esto difiere del Top60 deEngine1 R67B, deduplicado solo por su claveoriginal.
+El evaluador R68debe medir la lista final verdadera y respetar la reconstrucción
+original; no añadir un reordenamiento favorable después de conocer respuestas.
+
+Cada kernel tiene carpeta/artefactos independientes; doscompletehashes se fijan
+ANTES de evaluación. Cada final debe enlazar con elhash del merge correspondiente.
+El modelo largo c08d... debe adjuntarse explícitamente; ya falló antes un fallback
+que produjo una comparación inválida. El prior debehashearsecompleto, no una
+porción o su tamaño. No se cambian metadatos deobjetivos paraforzar clase3real.
+
+Los nuevos candidatos de R67B fueron trazados por Engine1. R68 los recalcula:
+no asumir que existan ni sobrevivan porque se vieron en el componente. El gate2
+comprueba el resultado final pareado y daño en controles. Sigan o no presentes,
+es desarrolloNPexpuesto; no prueba novedad para redes, catálogos públicos oLLM.
+
+Archivos revisados, sin nuevaspredicciones:
+experiments/r61_full_base_bridge96/upload/public_adapter.py
+experiments/r61_full_base_contract/PROTOCOL.txt
+experiments/r61_full_base_bridge96/output/r61_runtime_integrity.json
+experiments/r67b_generation_repairs/component_mask.py
+experiments/r67b_generation_repairs/component_runner.py
+experiments/r68_full_mass_repair/PROTOCOL.txt
+experiments/r68_full_mass_repair/pubchem_mask.py

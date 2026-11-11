@@ -1,0 +1,42 @@
+R46 implementation decisions, fixed before fitting any selector.
+
+The candidate cache stores float64 dot products of each candidate fingerprint and
+each actual cached single-view logit vector. Labels are used only to compute ranks;
+no model reads the candidate-cache truth or formula. Same candidates/mass16 for
+every arm. Weight vectors are normalized in float64 for CPU evaluation so the
+initial uniform gate is numerically equivalent for any number of views.
+The fresh uniform control must reproduce R44/R45 within at most one query's metric
+contribution; any difference is reported. No correction using answers is applied.
+
+Context uses2 distinct initialized Transformer layers, no arbitrary view positions.
+Three seeds420,421,422 run sequentially, each with3 models paired on every fitbatch.
+One paired run has2048steps;total6144paired steps/18432optimizer updates. Each best
+checkpoint is chosen separately onA with guards and earliest-epoch tie breaking.
+Architecture is chosen by the equal3seed ensemble MRR onA, guards required, ties
+per_view then context then metadata. If no ensemble passes guards, no winner.
+All3 fixed arms are reported onB, but the primary gate uses only the A-locked winner.
+The3seed nonnegative requirement uses each A-selected seed separately onB.
+
+Training loss uses mean CE including zeros for queries without a rival, .1BCE over
+active fingerprint bits, and .01KL to uniform visible views. Training view-dropout
+mask is shared across arms perstep; if all dropped, a uniformly drawn actual view
+is retained. Metadata selector zeros representation and quality, but still pools
+spectral logits. It is a condition-based reliability control, not a spectrum-free
+structure predictor. No checkpoints from disposable smoke updates are reused.
+
+Before fitting: smoke on fit data, zero-gate exact uniform, view permutation,
+padding invariance, metadata feature ablation, finite gradients, input-role and
+same-formula/identity-alias checks, content hashes. Run3seeds8epochs once. Existing
+receipt/lock prevent duplicate launches. The runner chains selection, B, and audit;
+it does not launch submissions or open sealed confirmation data.
+
+After fitting: replay all81 A epoch/model ranking arrays,12 B arrays and9selected
+models. A/B are reused development, not new molecular generalization evidence.
+
+Preflight canonical-identity check found1 alias negative among165614 pairs, in1
+of32768 fit identities. Different raw keys/fingerprints but same identity_group.
+Remove that one slot (set-1, no replacement) in a dedicated target array; preserve
+the original encoder/view inputs and hashes. Thus165613 valid rivals remain.
+No optimizer training run had begun. This is a pre-fit integrity correction, not
+a result-based change. Retain the initial disposable smoke record and repeat the
+technical smoke with the corrected target loader before freezing.

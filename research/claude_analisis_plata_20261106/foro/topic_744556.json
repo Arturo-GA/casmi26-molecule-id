@@ -1,0 +1,27 @@
+{
+ "retrieved_utc": "2026-11-06T02:05:39.494111+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744556",
+ "topic": {
+  "id": 744556,
+  "title": "Are solution SMILES stereo-stripped like train normalized_smiles?",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744556",
+  "postDate": "2026-09-30T09:13:42.017Z",
+  "authorName": "Yohann Roux",
+  "authorUrl": "https://www.kaggle.com/yohannroux",
+  "votes": 1,
+  "commentCount": 1,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>Hi, a quick question for the organizers: are the reference SMILES in the hidden test set written without stereochemistry, like normalized_smiles in train.parquet?</p>\n<p>I ask because the metric's key (InChIKey14 after RDKit tautomer canonicalization) can differ for the same molecule depending on whether stereochemistry is written or not. Minimal example with RDKit 2026.03.3:</p>\n<pre><code>from rdkit import Chem\nfrom rdkit.Chem.MolStandardize import rdMolStandardize\n\nte = rdMolStandardize.TautomerEnumerator()\nkey = lambda s: Chem.MolToInchiKey(te.Canonicalize(Chem.MolFromSmiles(s)))[:14]\n\nwith_stereo = \"C=C1C[C@@H](OC(=O)[C@@]2(C)O[C@H]2C)[C@H]2C(=C)C(=O)O[C@@H]2[C@H]2C(C)=CC(=O)[C@@H]12\"\nwithout     = \"C=C1CC(OC(=O)C2(C)OC2C)C2C(=C)C(=O)OC2C2C(C)=CC(=O)C12\"\nprint(key(with_stereo), key(without))  # KOJSSZPTECJRNW SRMRLHNLDDQJLJ\n</code></pre>\n<p>Both SMILES share the same standard InChIKey first block (DBYQNZJJUBKANY), but get different metric keys. So a correct structure could be scored as wrong depending on how it is written. Could you confirm how the solution SMILES are normalized, or whether several spellings are accepted in such cases?</p>\n<p>Thanks!</p>"
+ },
+ "comments": [
+  {
+   "id": 3530612,
+   "authorName": "David Healey",
+   "postDate": "2026-09-30T14:59:32.040Z",
+   "content": "<p>Great point!  Yes, solutions are stereo-stripped before canonicalization.</p>"
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

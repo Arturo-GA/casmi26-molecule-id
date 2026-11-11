@@ -1,0 +1,28 @@
+R65-B — transferencia congelada y control de prior deestructuras.
+5noviembre2026. Estimación15–25min total. CPU1,GPUlocal<=6GiB,disco>=20GiB.
+
+Reutilizar todos los endpoints2400deR65-A,sin selección/reentrenamiento/alpha.
+Evaluar las4096consultas exteriores observadasR34/R35 con idénticaventana20ppm,
+catálogo, agrupación métrica y baseR63masa16. No es una reserva nueva.
+Armas:base congelada,lineal,global,local. No ampliar arquitectura por P-Gnulo.
+
+ControlC: mismo headglobal, pero contexto y representación global constantes,
+promedio de las dos vistas en128consultasFIT ya prefijadas. Conservar en cada
+consulta sus logits base correctos, candidatos y scorebase. El residual del
+headC depende solo de la estructura candidata. Congelar centroide antes de
+unir respuestas. No buscar centros ni entrenar un prior para ganar elcontrol.
+Limitación:C no es el mejor modelo candidato-solo entrenado por separado. SiG
+lo supera,no demuestra que cada diferencia proceda de química envez deadquisición.
+Si no lo supera,no afirmar que es equivalente ni que explica exactamente el100%.
+
+Reutilizar scoresR65-Aexternos para variantes sin cambios. Calcular solo elnuevo
+controlCen512R10; verificarreplay scoresbase. Mantener fusiónalpha.10solo como
+referenciahistórica, cuyoslíderes son invariantes. No comparar mejora decomponentes
+conunincrementosobre0.480 ni moveralphas por estosresultados.
+
+Predicciones/centroide/ordenes congelados antes del join deetiquetasobservadas.
+MRR25,Top1,Recall25,IC95pareado por scaffold2000. Principales:Global-base y
+Global-Cenouter4096;Local-Global yLineal-basecomparadores. ExternoGlobal-Ccomo
+diagnóstico de dominio. Informar daños y mejoras, no solo ganancia media.
+Sinreservas,NIST,exploit deids,submission oreminders. Evaluación de un modelo
+ya elegido en desarrollo, sin venderla como confirmación preregistrada nueva.

@@ -1,0 +1,64 @@
+R18 — Diagnóstico ciego de 30 moléculas con elementos poco representados
+Prerregistro inicial 2026-11-01, antes de consultar casos o resultados.
+
+Objetivo: revisar señales y límites para elementos ausentes o escasos en las
+consultas positivas R6 antes de entrenar modelos nuevos. No es una prueba de
+medalla ni una réplica de la distribución R16/R17. No acumular porcentajes como70.
+Tiempo anunciado45–90min. CPU1hilo/1núcleo, GPUlocal solo inferencia congelada,
+cap6GiB. Sin entrenamientos, Kaggle, submissions, automatizaciones ni publicación.
+
+Elementos objetivo en la molécula (no solo en el aducto): P, B, Si, Se, I.
+Inventariar además otros elementos fuera de C/H/N/O/S/F/Cl/Br para documentar
+cobertura. No sustituir objetivos escasos por Br oCl y llamarlos no vistos.
+Fuentes permitidas existentes: GNPS,RIKEN,MassBank,Enveda; sin NIST/datos/pesos.
+Una identidad única es un caso aunque tenga varios espectros o varios elementos.
+
+Custodio automático: puede leer identidades/fórmulas para selección/exclusiones,
+pero solo imprime conteos. No muestra respuestas, filas ni elemento verdadero
+de cada caso al revisor hasta fijar todas las decisiones. El revisor sí conoce
+que el conjunto fue seleccionado por elementos raros: prior de selección explícito.
+
+Novedad: excluir identidades de todos los paneles registrados y los reservorios
+R16(125) y R17(127) completos; excluir fórmulas/esqueletos R6/R13/R16/R17 para el
+estrato principal. Ajuste previo basado SOLO en el inventario agregado: si un
+elemento objetivo no tiene ningún caso estricto pero sí una identidad/fórmula
+nueva, incluir hasta1 caso diagnóstico de ese elemento con esqueleto compartido,
+sin desplazar casos estrictos de otros elementos escasos. Para Se el inventario
+ofrece0 estrictos y1 new_formula; se incluirá ese diagnóstico por separado.
+Los restantes29 casos procederán del estrato estricto. Si no se llega a30,
+reportar el número real. Nunca describir el diagnóstico relajado como
+scaffold-disjunto. Ajuste anterior a selección, espectros, rankings y respuestas.
+No tocar evaluación de R10; sus etiquetas solo se usan automáticamente para excluir.
+
+Usar catálogo y modelos R6+R8+R13 congelados. Masa observada150–600Da, aductos
+H+/H-/Na+/NH4+, hasta4vistas, >=5picos válidos. Pools2–40 por masa +/-10ppm,
+sin usar fórmula verdadera, sin insertar respuesta. Incluir como fallos respuestas
+ausentes del pool. Documentar estructuras no soportadas sin modificarlas.
+
+Selección30: hash reproducibleR18_v1, prioridad al nivel de novedad más estricto,
+equilibrio por elemento objetivo mediante rondas empezando por el menos abundante,
+diversidad de fuente/fórmula/esqueleto si es posible. No usar errores del modelo
+ni etiquetas de corrección para elegir. Si no existen30 identidades elegibles,
+reportar el número real sin duplicar ni fabricar casos. Fijar lista y hashes.
+IDsE01..E30; candidatosC01..Cnn barajados conRNG18101. No revelar el elemento
+de estratificación de cada caso en el expediente ciego.
+
+FaseA: interpretar espectros, adquisición y candidatos barajados, con calculador
+no entrenado de fragmentos. Ordenar prefijo, registrar razón/objeciones/confianza
+alta/media/baja y abstención. Cola hasta25 por media(cobertura1corte+0.6*extra2),
+desempateID barajado. No scores/rankings aprendidos hasta sellarA.
+FaseB: ver tres rankings congelados, registrar cambios y razones, sellarB.
+Solo entonces abrir respuestas. No modificar listas A/B, pools o tolerancias.
+
+Comparadores previos: R13seed8601principal, semillas8602/8603, combinación
+RRFmedia1/(3+rango), cobertura química no entrenada. Sin escoger mejorseedposthoc.
+Métricas top1/top3/MRR25 globales y por elemento, nivel de novedad, fuente y calidad;
+desglosar recuperación frente a ranking. Elementos múltiples cuentan una vez
+globalmente y se advierte solapamiento si se muestran por elemento.
+No confundir elemento aceptado por el software con experiencia de entrenamiento;
+contar exposición como consulta positiva y como candidato cuando sea posible.
+
+Los30casos son diagnóstico exploratorio, no validación final para entrenar sobre
+ellos. Las hipótesis de mecanismo no son etiquetas verdaderas; acertar una
+identidad no demuestra cada explicación. Cegamiento procedimental por archivos
+y hashes, no aislamiento de memoria ni varios expertos independientes.

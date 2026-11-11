@@ -1,0 +1,43 @@
+R43 — Cambiar la puntuacion de candidatas manteniendo congelada la red R34.
+4nov2026. Derivado de R41 (sesgo hacia huellas escasas) y R42 negativo en isomeros.
+R42 control random_bits mejoro recuperacion abierta interna, pero no el diagnostico
+de isomeros: no se reinterpreta como exito de R42 ni se cambia su seleccion.
+
+HIPOTESIS Y PREDICTORES FIJOS
+La suma de logits por bit presente puede perjudicar candidatas con mas bits cuando
+la red esta mal calibrada. Comparar tres lecturas fijas, misma red/espectros/listas:
+1.loglikelihood: suma de logits corregidos R34 por cada bit presente, referencia.
+2.cosine: coseno entre probabilidades sigmoid(logits) y huella binaria candidata.
+3.tanimoto: interseccion probabilistica / union probabilistica (Tanimoto suave).
+Cada lectura sin masa o con la penalizacion de masa16 ya adoptada porR36.
+No ajustar pesos de la red ni usar respuestas/formula/ID como entradas. No comparar
+nuevos checkpoints en este experimento: separa el efecto de lectura del entrenamiento.
+Las lecturas alternativas se escalan a la dispersion IQR del scorer original por
+consulta, antes de aplicar la misma penalizacion de masa y tolerancia de empates.
+Candidatas, representaciones, claves y masas cacheadas R35/R36; no nuevas descargas.
+
+SELECCION Y GATES ANTES DE RESULTADOS
+Reutilizar particion internaR36 por scaffold A2095/B2001. Son desarrollo ya observado,
+no nueva confirmacion. Seleccionar una de6recetas enA por MRR abierta maxima, referencia
+obligatoria R34loglikelihood+masa16 (mas fuerte que R34solo). Minima mejora.005;
+Top1 no baja mas de.01,Recall25 no mas de.005; rareza conN>=20 no bajaMRR mas de.02.
+Congelar seleccion ANTES de medirB. GateB: deltaMRR>=.005 y IC95por scaffold>0;
+mismas guardas Top1/Recall/rareza. Si falla, no evaluar otra receta enB ni reoptimizar:
+cerrar negativo y seleccionar otra hipotesis del ciclo.
+Si pasa, aplicar UN ganador congelado a4096desarrollo observado, con controles
+sin espectros (prior y acquisition-only) y permutacion espectral compatible dentro
+de formula/aducto/instrumento (formula exclusivamente para el control).
+La variante debe superar al R36mas fuerte y no explicar su ganancia solo por masa.
+Reportar cambio de Top1,Recall25,correcciones/danos y estratos ya fijados porR41.
+
+TRANSFERENCIA SI HAY SENAL
+R10/R37 externo ya observado512/384, misma lista expandida; no entrenar ni elegir
+pesos con ello. Fusionalpha.20 offset3 fijada, mismos slots no soportados/protegidos.
+Comparar con base0.479 y con la misma fusion de R34+masa16. Esto NO verifica0.480;
+un resultado util abre el paso siguiente de integracion comparable, no un envio ciego.
+
+CONTROL OPERATIVO
+CPU1, offline, sin GPU ni nuevos entrenamientos. Estimacion30-60min incluyendo
+revision; calcular con caches, no reconstruir catalogo. No reservas R32/R27/R21/R22,
+NIST ni molecule_id predictor. Scripts/inputs/seleccion fijados con hashes. No tocar
+artifactos de experimentos cerrados ni repetir ejecuciones completas sin cambio.

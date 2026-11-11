@@ -1,0 +1,25 @@
+Auditoría de representaciones R31 — 2026-11-02
+Ejecutada en CPU, un hilo; 0,59 s de cálculo. Sin entrenamiento ni nuevas predicciones.
+
+Con la estructura conocida, sus 24 descriptores globales no distinguen al rival
+en 1 528/1 782 consultas difíciles de fit y 122/141 de validación. Top1 esperado
+con descriptores conocidos perfectamente: 56,00% y 55,56%, respectivamente.
+
+La huella Morgan de 1 024 bits sí distingue a la verdadera de todos sus rivales
+en esas listas; cero consultas con huella idéntica a un rival. Mediana de 16 bits
+distintos por rival tanto en fit difícil como en validación. Esto no demuestra
+que esos bits puedan inferirse del espectro ni predice 100% de acierto real.
+
+Conclusión: familias/descriptores gruesos no bastan para la discriminación local;
+una representación de subestructuras tiene capacidad para separarla en este panel.
+Falta demostrar predicción útil de esa representación, dependencia del espectro
+y recuperación/generalización. R31 ya tenía una huella auxiliar, no supervisada
+como programa principal de representación ni evaluada por propiedad.
+
+Presupuesto real de los seis modelos de grafo R31: 2 880–3 072 pasos por modelo,
+46 080–49 152 presentaciones, equivalentes en promedio a 4,62–4,93 recorridos de
+9 974 consultas con muestreo no uniforme. R31 no tuvo preentrenamiento.
+
+No se leyeron las 128 etiquetas de evaluación R31 ni reservas R27/R21/R22.
+Código, fuentes y hashes: audit_representations.py y representation_capacity.json.
+Diseño revisado: docs/DISENO_REPRESENTACION_MULTITAREA_POST_R31.txt.

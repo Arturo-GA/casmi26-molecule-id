@@ -1,0 +1,229 @@
+{
+ "resumen": "1) Hoy el de novo genérico no resuelve la clase 3. En la tabla corregida de MassSpecGym (con la fórmula dada), el mejor top-1 es 9,05 % (FRIGID con MIST 4M-aug); DiffMS da 2,30 %, MADGEN 1,31 % y MS-BART 1,26 %. Las cifras por encima de 10 % venían de fuga o de un bug.\n2) Los generadores aciertan sobre todo editando análogos que ya vieron (fuga del decodificador): solo alcanzan la clase 3 cercana a algo conocido.\n3) Agentes LLM: 52 % en estructuras documentadas frente a 2 % en no documentadas; casi nunca proponen una estructura que su generador no les dio.\n4) Lo publicado que encuentra productos naturales no descritos trabaja por familias o por reglas. MFSA logra 76 % de top-1 en 58 estándares con 1,21 M candidatos combinatorios; MetDNA3 propaga anotaciones a 718 007 metabolitos hipotéticos; NAP baja el rango medio de 14,7 a 10,2.\n5) Foro: la generación por reglas llega a producir la verdad (16,5–46 % en simulación), pero el MRR de clase 3 queda en 0,03–0,08. Nadie muestra en LB más de +0,003–0,004.\n6) La base 0,480 usa 46 reglas y como mucho 6 padres de train. En la corrida ciega R67B, 59 de 120 padres no tenían ninguna combinación compatible con la masa, y hay dos contratos rotos.\n7) Medición propia en enveda-np-examples: 34 % de las moléculas tienen un «hermano» en el mismo conjunto, y el coseno modificado entre hermanos es ≥0,5 en 77 % de los pares frente a 8 % al azar. El anfitrión permite usar relaciones entre espectros del test, así que se pueden usar padres tomados del propio test.\n8) Elegibilidad: quedan fuera SIRIUS/CSI:FingerID, MSNovelist y todo lo entrenado con NIST. Quedan dentro FRIGID (CC BY-NC, permitido por el anfitrión), MIST 4M-aug, ICEBERG/GLACIER con pesos de MassSpecGym, CFM-ID 4, FIORA-OS y modelos de lenguaje químico entrenados con PubChem.\n9) Prioridad: (1) padres tomados del test, junto con R67C; (2) ordenar los regioisómeros generados con modelo directo, ModiFinder y parsimonia, con compuerta calibrada; (3) bibliotecas combinatorias por familia, sin moléculas de PubChem ni de COCONUT; (4) FRIGID con compuerta ([M+H]+, <500 Da); (5) calibración de la inserción.\n10) Ganancia esperable por idea: +0,003 a +0,015 en el privado. Son todas inferencias; ninguna está validada en LB.",
+ "informe_markdown": "# Estado del arte 2019–2026: MS/MS de moléculas fuera de toda base (clase 3) y criterios químicos\n\nMarcas: **[H]** hecho con fuente (archivo:línea o URL); **[I]** inferencia nuestra. Corte: 5‑nov‑2026.\n\n## 1. Lo esencial\n- De novo genérico no resuelve la clase 3 hoy: mejor top‑1 corregido en MassSpecGym 9,05 % (FRIGID, con fórmula dada); casi todo lo demás ≤3 % [H: arxiv.org/html/2606.19624v2, tabla 5].\n- Lo publicado que sí encuentra «nuevos» trabaja cerca de lo conocido: derivados por reglas (MetDNA3, MINE), bibliotecas combinatorias por familia (MFSA, PlantMAT) y propagación en red (NAP) [H].\n- Foro: nadie muestra ganancia clara de clase 3 en LB; el mejor reporte es +0,003–0,004 sin código [H: hilos 751300, 753400, 755089].\n- Nuestro dominio (timsTOF, 10 aductos, ~20 % negativo, 157–1159 Da) queda fuera de casi todos los benchmarks (positivo, casi solo [M+H]+) [H: research/nist_update/ARCHITECTURES.md:99-104].\n\n## 2. Los «3 grupos» y nuestro dominio\n- Clase 3 = ausente de PubChem **y** de COCONUT (D. Healey, hilo 742274); dominio oficial: NP confirmados o hipotéticos, análogos y sintéticos plausibles [H: research/r66_blind_elimination/CLASS3_PRIMARY_REVIEW.txt:14-39]. 16/45/39 % sale de sondear el LB (prvsiyan, hilo 741597), no es oficial; el anfitrión no dará el desglose y dice que las clases no afectan el puntaje y que se pueden usar versiones nuevas de las bases (hilos 745758, 750684).\n- Medición propia en enveda‑np‑examples (mismo instrumento y proceso que el test) [H: scripts del scratchpad]: mediana 354,2 Da (test: 348); >500 Da 18,4 %; >800 Da 4,8 %; 210/250 con algún [M+H]+ y 177/250 con [M+H]+ y <500 Da; 18 solo negativas; 33/250 con anillo tipo piranosa (SMARTS aproximado).\n\n## 3. MassSpecGym de novo (con fórmula), tabla corregida «in the Wild» v2\n\n| Método | top‑1 | top‑10 | Tanimoto@1 |\n|---|---|---|---|\n| FRIGID (MIST 4M‑aug) | 9,05 % | 12,23 % | 0,39 |\n| FRIGID‑base | 8,21 % | 9,82 % | 0,38 |\n| MIST+MolForge (corregido) | 3,29 % | 5,65 % | 0,31 |\n| MSAnchor (AAAI 2026) | 2,68 % | 4,67 % | 0,32 |\n| DiffMS (ICML 2025) | 2,30 % | 4,25 % | 0,28 |\n| FOAM (DiffMS+PubChem) | 1,50 % | 10,28 % | 0,35 |\n| MADGEN (ICLR 2025) | 1,31 % | 1,54 % | 0,20 |\n| MS‑BART | 1,26 % | 1,28 % | 0,23 |\n| Spec2Mol / MIST+MSNovelist / azar | 0 % | 0 % | 0,12 / 0,06 / 0,08 |\n\nExcluidos: MIST+MolForge 31,75 % (bug de máscara) y FRIGID v2 18,29 % (aumentación informada por el test). Con InChIKey completo FRIGID cae a 4,97 %. Fuga del decodificador: reprodujo la verdad editando su vecino de preentrenamiento (Tanimoto 0,98); excluir análogos con Tanimoto ≥0,6 baja 9,56→8,87 % (50 M) y 8,26→6,04 % (2,5 M) [H: misma URL]. [I] Los generadores actuales operan sobre todo como editores de análogos: útiles solo si la clase 3 es cercana a lo conocido.\n\n## 4. De novo: resultado, permiso, coste en Kaggle y aplicabilidad\n- **MSNovelist** (Nat Methods 2022): 25 % top‑1 y 45 % recuperado en 3 863 espectros GNPS. Depende de CSI:FingerID: **prohibido** (anfitrión, hilo 751373) y requiere web. Nula.\n- **Spec2Mol** (Commun Chem 2023): 7,0 % exacto; entrenado con NIST20: **prohibido**.\n- **MassGenie** (2021): 49/93 (53 %) ≤500 Da en prueba pequeña; sin pesos localizados. Baja.\n- **MS2Mol** (Enveda, 2023): 21 % «close match» y 62 % similitud útil en EnvedaDark (226 NP fuera de bases); sin pesos; EnvedaDark «no publicado» (D. Healey, hilo 754732). [I] El propio anfitrión reporta cercanía, no acierto exacto.\n- **DiffMS**: NPLIB1 8,34/15,44 %; 131–160 s/espectro; su encoder MSG arrastra el bug [H: research/nist_update/PAPERS.md:26-28,385-390]. [I] En T4 solo con compuerta (≤50–100 moléculas).\n- **MADGEN**: 10,5 % con andamio correcto, 1,31 % con andamio predicho; pesos NIST23 prohibidos.\n- **MS‑BART**: 7,45 % NPLIB1, ~3 s/espectro, sin [M+Na]+ [H: PAPERS.md:397-402].\n- **FRIGID** (2026): el mejor corregido; 6,58 s/espectro base, 86,49 s con refinamiento ICEBERG [H: PAPERS.md:414-424]. Checkpoints CC BY‑NC **permitidos** (M. Killian, hilo 746430) y MIST Zenodo 23303289 (MIT) permitido (D. Healey, hilo 751373). Falta el predictor NGBoost de longitud (hilo 750401). [I] T4: base ~1–3 h para ~250 moléculas; refinamiento solo para decenas.\n- **MARLIN** (sin fórmula): NPLIB1 16,94 %, 11,4 % >500 Da. **MS‑GPT**: 23,9 % MSG, no auditado. **TTT**: 3,16 % MSG, 0,09 % en sodio, 0 % >800 Da [H: PAPERS.md:404-457].\n- **Agentes LLM** (NeurIPS 2026): 52 % en analitos documentados frente a 2 % en no documentados; con generadores ≤38 %; el agente casi nunca propone algo que el generador no dio [H: neurips.cc/virtual/2026/161226 y /169395]. Un LLM «descartando opciones» no inventa la clase 3.\n\n## 5. Edición de análogos y biotransformaciones\n- **Base 0,480**: 46 reglas, ≤6 padres (similitud ≥0,3, ±200 Da), ≤2 pasos, 60 brutos/padre, 150 aceptados [H: research/r67_class3_generation_audit/CODE_PATH_REVIEW.txt:78-101]; contratos rotos: delta de carboxyl_CH3 y orden de pares (:162-170). Corrida ciega R67B: 59/120 padres sin combinación de masa, mediana 0 productos/padre, 6/20 consultas sin propuestas [H: research/r67b_generation_repairs/RUNTIME_REVIEW.txt:52-60]. Primer cuello: el padre (R67C de Codex).\n- **Foro**: 15 padres × 65 reglas: verdad generada 46 % / 32 % / 16,5 % según límite de análogo, pero MRR de clase 3 0,080/0,056/0,030; coste 0,004–0,011 en moléculas del pool; neto +0,004–0,010 si 20 % fuera clase 3 [H: hilo 753400]. V22: 7/130 primeros puestos con 100/130 alcanzables [H: hilo 750241]. Simular por borrado sobreestima ~3× [H: COMMUNITY_AND_HISTORY.txt:69-71]. Segundo cuello: **ranking** de lo generado.\n- **BioTransformer 3.0**: reglas+ML (mamífero, microbiota, ambiente); LGPL v3 (módulo ambiental con licencia EnviPath); segundos por molécula.\n- **MINE**: 571 000 compuestos, 93 % fuera de PubChem (198 reglas); v2 ~10× más; anotó 98,6 % de 667 espectros MassBank con 46 candidatos de mediana (PubChem: 1 715).\n- **MetDNA3** (Nat Commun 2025): 765 755 metabolitos (718 007 hipotéticos con BioTransformer, 258 reglas); propagación desde semillas de biblioteca; 12 508 anotados (3 098 desconocidos), top‑1 68,0 %; 2 nuevos confirmados con estándar. Usa RT, que aquí no hay.\n- **ModiFinder** (JASMS 2024): sitio de modificación por picos desplazados; mejor que azar en 81 % de pares (0,625 vs techo 0,652) [H: PAPERS.md:353-364].\n- **MFSA** (Sci Adv 2025): 1 420 agliconas × 96 acilos ≈1,21 M dafnanos; top‑1 76 % en 58 estándares (SIRIUS 52 %, MS‑FINDER 67 %, MetFrag 71 %); 105 «no descritos», solo 2 confirmados por RMN. **PlantMAT**: aglicona+azúcar+acilo; 10 confirmados por RMN. **Metabolómica inversa** (Nature 2024): sintetizar conjugados y buscarlos en datos públicos.\n- **Isómeros por MC sin química**: +0,006–0,011 local, 0 en LB; estabilidad GFN2‑xTB no separa (ΔE mediana: generados +1,7, verdad −2,7 kcal/mol) [H: hilo 755089].\n\n## 6. Redes y propagación\n- **NAP**: NIST17 (5 467): rango medio MetFrag 14,7 (mediana 5) → consenso 10,2 (2) → fusión con biblioteca 4,7 (1). Necesita candidatos en base.\n- **MolNetEnhancer**: clase por familia (MS2LDA+ClassyFire), sin cifras de exactitud. **ZODIAC**: −16,2× fórmulas erróneas en extracto vegetal >700 Da; es SIRIUS (no permitido); la idea es reimplementable.\n- **Permiso**: procesamiento no supervisado entre espectros del test permitido (M. Killian, hilo 752297).\n- **Medición propia** [H]: en enveda‑np‑examples 86/250 (34 %) tienen un «hermano» en el conjunto (Δ común ×1–2 y Tanimoto ≥0,4; 67 pares: CH2 18, O 18, OCH2 10, hexosa 7). En [M+H]+ el coseno modificado es ≥0,5 en 77 % de 48 pares hermanos frente a 8 % al azar (±200 Da). [I] Si el test oculto tiene familias, un miembro clase 1/2 identificado sirve de padre del miembro clase 3; hoy el motor solo usa padres de train.\n\n## 7. Fórmula\n- SIRIUS prohibido; en 2026 top‑1 0,284/0,193 (NIST23/MoNA) frente a MIST‑CF reentrenado 0,378/0,744 [H: PAPERS.md:142-149]. BUDDY: −42,8 % de espacio (NIST20), Apache‑2.0, datos del ML sin verificar. FIDDLE: top‑1 88,3 % (preprint), procedencia sin verificar.\n- [I] En edición, padre+Δ fija la fórmula; en de novo la duda crece con la masa (MARLIN evita fijarla).\n\n## 8. Puntuación por fragmentación directa\n- GLACIER (pesos MSG, permitidos): 69,95 % top‑1 por masa y 49,88 % por fórmula, 1,3 ms/espectro; ICEBERG: 40,6 predicciones/s en T4 (su 40,0 % en NIST'20 es con pesos NIST); FraGNNet 46,64 % hit@1 MSG; FIORA coseno 0,65 en MSnLib y 0,29 en CASMI22 (solo la variante OS es permitida); CFM‑ID 4 aprobado, 3,43 s/espectro CPU [H: PAPERS.md:265-340].\n- FOAM: con ICEBERG como juez aparece un señuelo mejor puntuado que la verdad en 95,2 % de búsquedas [H: PAPERS.md:324-336]. [I] Usarlo para ordenar regioisómeros de un mismo padre+Δ, nunca como juez único.\n\n## 9. Criterios químicos\n- Útiles: masa+aducto (ya en la base), subfórmulas por pico (Denoising Search), iones diagnósticos de familia (MFSA; MassQL, Nat Methods 2025; MS2LDA 2.0, solapamiento 0,75–0,93), picos desplazados (ModiFinder), parsimonia de cortes (+0,023 ± 0,007 fuera de muestra, hilo 743254).\n- No separan isómeros: Seven Golden Rules/RDBE, xTB, priors de «parece NP» contra el catálogo (0,94 simulado vs 0,55 honesto; dañan LB) [H: ARCHITECTURES.md:124-127]. Un prior de frecuencia de modelo de lenguaje NP (DeepMet: AUC 0,98) solo debería ordenar entre generados [I].\n\n## 10. Enfoques priorizados para clase 3\n1. **Edición de análogos con mejor padre y mejor ranking**: R67C + padres transductivos del test + regioisómeros ordenados por modelo directo, ModiFinder y parsimonia, con inserción calibrada.\n2. **Bibliotecas combinatorias por familia** (glicósidos O/C, acil‑azúcares, saponinas; conjugados biliares, N‑acil aminoácidos) filtradas a no‑PubChem/no‑COCONUT y puntuadas con iones diagnósticos.\n3. **Consenso dentro del test** (NAP): mismo agrupamiento, también útil en clase 2.\n4. **FRIGID con compuerta** (positivo, <500 Da, pool poco confiable): lotería barata.\n5. **Calibración de inserción**: en puesto 2 cuesta ~0,033 y equilibra con p≈6 % [H: ARCHITECTURES.md:50-67].\n\n**No funciona hoy**: de novo genérico para esqueletos nuevos, >500–800 Da o aductos no [M+H]+; LLM sin generador (2 %); filtros de estabilidad; ampliar el pool sin ordenador de isómeros (R19: MRR 0,766→0,696; PubChem baja clase 2 0,73→0,38); SIRIUS, MSNovelist y cualquier peso de NIST; validar clase 3 borrando respuestas sin descontar ~3×.\n\n## Fuentes\narxiv.org/html/2606.19624v2 · pmc.ncbi.nlm.nih.gov/articles/PMC9262714 (MSNovelist) · pmc.ncbi.nlm.nih.gov/articles/PMC10290119 (Spec2Mol) · pmc.ncbi.nlm.nih.gov/articles/PMC12356265 (MFSA) · pmc.ncbi.nlm.nih.gov/articles/PMC12398597 (MetDNA3) · pmc.ncbi.nlm.nih.gov/articles/PMC5927460 (NAP) · ncbi.nlm.nih.gov/pmc/articles/PMC4550642 (MINE) · biorxiv.org/content/10.1101/842740v1 (ZODIAC) · nature.com/articles/s41592-023-01850-x (BUDDY) · biorxiv.org/content/10.1101/2024.11.25.625316 (FIDDLE) · ojs.aaai.org/index.php/AAAI/article/view/37064 (MSAnchor) · neurips.cc/virtual/2026/161226 · neurips.cc/virtual/2026/169395 · chemrxiv.org/engage/chemrxiv/article-details/6492507524989702c2b082fc (MS2Mol) · pubmed.ncbi.nlm.nih.gov/40355727 (MassQL) · biorxiv.org/content/10.1101/2025.06.19.659491 (MS2LDA 2.0) · pubmed.ncbi.nlm.nih.gov/27934098 (PlantMAT) · Kaggle …/discussion/742274, 741597, 745758, 750684, 750241, 751300, 753400, 755089, 746430, 751373, 752297, 754732.\n",
+ "hallazgos": [
+  {
+   "titulo": "Tabla de novo corregida de MassSpecGym: techo de 9 % en top-1",
+   "detalle": "Con la fórmula dada, top-1/top-10 (Tanimoto@1): FRIGID (MIST 4M-aug) 9,05/12,23 % (0,39); FRIGID-base 8,21/9,82 % (0,38); MIST+MolForge corregido 3,29/5,65 % (0,31); MSAnchor 2,68/4,67 % (0,32); DiffMS 2,30/4,25 % (0,28); FOAM (DiffMS+PubChem) 1,50/10,28 % (0,35); MADGEN 1,31/1,54 % (0,20); MS-BART 1,26/1,28 % (0,23); Spec2Mol y MIST+MSNovelist 0 %. Excluidos: MIST+MolForge 31,75 % (bug de máscara de padding) y FRIGID arXiv v2 18,29 % (aumentación informada por el test). Con InChIKey completo, FRIGID baja a 4,97/6,80 %.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://arxiv.org/html/2606.19624v2 (tablas 5 y 11)"
+   ]
+  },
+  {
+   "titulo": "Los generadores aciertan sobre todo editando análogos ya vistos",
+   "detalle": "En el ejemplo de MassSpecGym in the Wild, la huella predicha era mala (Tanimoto 0,61) y aun así el decodificador reprodujo la verdad modificando su vecino del preentrenamiento (Tanimoto 0,98). Excluir del preentrenamiento los análogos con Tanimoto >=0,6 baja el top-1 de 9,56 a 8,87 % con 50 M estructuras y de 8,26 a 6,04 % con 2,5 M. Lectura: la parte de la clase 3 que hoy se puede alcanzar es la cercana a estructuras conocidas.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://arxiv.org/html/2606.19624v2 (figura 2b, tabla 7)"
+   ]
+  },
+  {
+   "titulo": "Agentes LLM: 2 % en estructuras no documentadas",
+   "detalle": "Dos trabajos de NeurIPS 2026 usan 100 espectros de MassSpecGym (50 documentados y 50 no documentados). Sin herramientas aciertan 52 % frente a 2 % (top-1); con generadores de novo, los no documentados suben como mucho a 38 %. El agente casi nunca devuelve una estructura que su generador no haya propuesto. Los trabajos no nombran el generador y n=50.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://neurips.cc/virtual/2026/161226",
+    "https://neurips.cc/virtual/2026/169395"
+   ]
+  },
+  {
+   "titulo": "Elegibilidad según el anfitrión",
+   "detalle": "No permitidos: SIRIUS/CSI:FingerID (D. Healey, 22-oct), y con ellos MSNovelist y ZODIAC como software. Permitidos: los checkpoints oficiales de FRIGID con licencia CC BY-NC, si se entrega el código y los datos de entrenamiento (M. Killian, 13-oct); MIST de Zenodo 23303289 (MIT, incluye la variante aug con espectros simulados por GLACIER-MSG) (D. Healey, 26-oct); modelos entrenados solo con bibliotecas públicas y con código público, como MS2DeepScore 2.0 o FIORA-OS; modelos de lenguaje químico preentrenados con PubChem; PubChemLite; el procesamiento no supervisado entre espectros del test (M. Killian, 26-oct), y el atlas ICEBERG de PubChem (91,4 M estructuras) como predicciones (M. Killian, 14 y 28-oct). Spec2Mol (NIST20) y GrAFF-MS (NIST-20) quedan prohibidos por la regla de NIST.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751373",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/746430",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/752297",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745134",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744343",
+    "C:/Kaggle/CASMI 2026/research/claude_analisis_plata_20261106/foro/topic_751373.json"
+   ]
+  },
+  {
+   "titulo": "Los tres grupos: definición oficial y proporciones no oficiales",
+   "detalle": "La clase 3 está ausente de PubChem y de COCONUT (D. Healey, hilo 742274, 23-sep). Dominio oficial: productos naturales confirmados o hipotéticos, análogos y sintéticos plausibles; timsTOF; 157–1159 Da. El reparto 16/45/39 % sale de sondear el LB (prvsiyan, resumido por haideptry en el hilo 741597). El anfitrión no dará el desglose (745758) y dice que las clases no afectan el puntaje y que se pueden usar versiones más recientes de las fuentes (750684, 27-oct). k256.dev especula, sin datos, que la clase 3 se concentra en el privado (755039). EnvedaDark (226 productos naturales fuera de bases) no está publicado según D. Healey (754732, 4-nov).",
+   "tipo": "hecho",
+   "fuentes": [
+    "C:/Kaggle/CASMI 2026/research/r66_blind_elimination/CLASS3_PRIMARY_REVIEW.txt:14-39",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741597",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745758",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750684",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754732"
+   ]
+  },
+  {
+   "titulo": "Foro: la generación por reglas produce la verdad pero la ordena mal",
+   "detalle": "blaise yonga (28-oct) usó 15 padres, 65 reglas, 2 pasos y 10 ppm sobre 248 productos naturales con la verdad retirada. La verdad se genera en 46 %, 32 % o 16,5 % según el límite de Tanimoto al análogo, pero el MRR de clase 3 queda en 0,080/0,056/0,030 con penalización 20. Esa penalización cuesta 0,004–0,011 en las moléculas del pool; el neto estimado es +0,004 a +0,010 si 20 % del test fuera clase 3, y el autor no lo usa. Kino Lutor (17-oct): V22 pone la verdad primera en 7 de 130 ausentes, y con análogos adecuados el generador produce 100 de 130. Tra Crew: +0,003–0,004 en LB. Bull y Mansur: mejoras locales que no pasan al LB.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753400",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750241",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751300"
+   ]
+  },
+  {
+   "titulo": "Isómeros por Monte Carlo y filtro de estabilidad xTB: no sirven",
+   "detalle": "Toshiko Miyake (2-nov) generó isómeros reconectando enlaces por Monte Carlo y los eligió por huella tipo FPNet: +0,006–0,011 local y ningún cambio en LB. Con GFN2-xTB, el ΔE mediano es +1,7 kcal/mol en los generados, 0,0 en los registrados y −2,7 en la verdad (DE 19–24); los generados que quedaron por encima de la verdad eran menos estables que ella solo en 55–56 % de los casos. Costó 5,5 h de CPU de Kaggle para 3 689 estructuras.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/755089"
+   ]
+  },
+  {
+   "titulo": "Motor de generación de la base 0,480: el primer cuello es el padre",
+   "detalle": "46 reglas; hasta 6 padres con similitud >=0,3 dentro de ±200 Da; ≤2 pasos; 60 productos brutos por padre y 150 aceptados; tolerancia max(0,004 Da, 10 ppm). Hay dos contratos rotos: el delta de carboxyl_CH3 y el orden único de los pares. En la corrida ciega R67B (20 consultas), 59/120 padres no tenían ninguna combinación de masa compatible, 76/120 no dieron ningún producto bruto, la mediana fue 0 productos por padre y 6/20 consultas no tuvieron propuestas. La similitud mediana de los padres era 0,651. Ningún padre agotó las 800 aplicaciones ni ninguna consulta llegó a 150. Los padres salen solo de train.",
+   "tipo": "hecho",
+   "fuentes": [
+    "C:/Kaggle/CASMI 2026/research/r67_class3_generation_audit/CODE_PATH_REVIEW.txt:63-101",
+    "C:/Kaggle/CASMI 2026/research/r67_class3_generation_audit/CODE_PATH_REVIEW.txt:162-170",
+    "C:/Kaggle/CASMI 2026/research/r67b_generation_repairs/RUNTIME_REVIEW.txt:43-60",
+    "C:/Kaggle/CASMI 2026/research/r67b_generation_repairs/R67C_PARENT_SELECTION_DESIGN.txt"
+   ]
+  },
+  {
+   "titulo": "Proxy del dominio: masa, aductos y glicósidos en enveda-np-examples",
+   "detalle": "250 estructuras y 1 184 espectros (795 positivos, 389 negativos). Masa mediana 354,2 Da (mín. 133,0; máx. 1 108,6); >500 Da 18,4 % (46), >600 Da 11,2 %, >800 Da 4,8 %. 210/250 tienen algún [M+H]+; 177/250 tienen [M+H]+ y <500 Da, la zona donde los generadores y modelos directos de MassSpecGym son plausibles; 18 tienen solo espectros negativos. 33/250 tienen un anillo tipo piranosa (SMARTS propio, aproximado). Las 250 están también en otras bibliotecas, así que no son clase 3.",
+   "tipo": "hecho",
+   "fuentes": [
+    "C:/Users/Arturo/AppData/Local/Temp/claude/eb800354dc7f5661/bb6026ce-3bad-4533-b013-dad300af9a83/scratchpad/np_mass_profile.py",
+    "C:/Kaggle/CASMI 2026/data/train.parquet (ingest_lib=enveda-np-examples)",
+    "C:/Kaggle/CASMI 2026/research/r67_class3_generation_audit/PANEL_FEASIBILITY.txt:22-27"
+   ]
+  },
+  {
+   "titulo": "Familias dentro de un mismo conjunto, detectables por el espectro",
+   "detalle": "En enveda-np-examples, 86/250 moléculas (34 %) tienen otra del mismo conjunto que difiere en 1–2 veces un Δ biosintético común, con Tanimoto Morgan >=0,4. Son 67 pares: CH2 18, O 18, OCH2 10, hexosa 7, acetilo 4, H2 4, desoxihexosa 3, prenilo 2 y glucurónido 1. El vecino más cercano dentro del conjunto tiene Tanimoto mediano 0,437, y 19 % de las moléculas tienen uno >=0,7. Con [M+H]+, el coseno modificado (0,01 Da, 100 picos, raíz de la intensidad, mejor par de espectros) es >=0,5 en 77 % de 48 pares hermanos frente a 8 % de 48 pares al azar dentro de ±200 Da (medianas 0,773 y 0,083).",
+   "tipo": "hecho",
+   "fuentes": [
+    "C:/Users/Arturo/AppData/Local/Temp/claude/eb800354dc7f5661/bb6026ce-3bad-4533-b013-dad300af9a83/scratchpad/np_sibling_profile.py",
+    "C:/Users/Arturo/AppData/Local/Temp/claude/eb800354dc7f5661/bb6026ce-3bad-4533-b013-dad300af9a83/scratchpad/np_sibling_spectra.py"
+   ]
+  },
+  {
+   "titulo": "Padres transductivos: palanca barata si el test oculto tiene familias",
+   "detalle": "El motor solo toma padres de train, así que un hermano de clase 2 dentro del test (que está en PubChem/COCONUT pero no en ninguna biblioteca) nunca le sirve de padre a su hermano de clase 3. Con el permiso del anfitrión, se puede usar como padre el top-1 de las moléculas del test identificadas con alta confianza, aplicando la transformación que explica el Δ observado. La magnitud depende de cómo estén agrupadas las moléculas del test, algo que no se puede medir sin respuestas; enveda-np-examples sugiere que cerca de un tercio tiene hermano.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "C:/Kaggle/CASMI 2026/research/r67_class3_generation_audit/CODE_PATH_REVIEW.txt:63-76",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/752297"
+   ]
+  },
+  {
+   "titulo": "Propagación en red y bases de moléculas hipotéticas publicadas",
+   "detalle": "NAP (NIST17, 5 467 espectros): el rango medio de la estructura correcta pasa de 14,7 (mediana 5) con MetFrag a 10,2 (2) con consenso de red y a 4,7 (1) con fusión de biblioteca; necesita que los candidatos estén en una base. MetDNA3: red de 765 755 metabolitos, de los que 718 007 son hipotéticos generados con BioTransformer (258 reglas, 101 enzimas); anota 12 508 (3 098 desconocidos) con top-1 68,0 % y top-3 84,4 %; confirmó 2 nuevos con estándares sintetizados; usa tiempo de retención. MINE 1.0: 571 000 compuestos, 93 % fuera de PubChem, 198 reglas; anotó 98,6 % de 667 espectros de MassBank con 46 candidatos de mediana (PubChem: 1 715). ZODIAC: 16,2 veces menos fórmulas erróneas en un extracto vegetal >700 Da.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5927460/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12398597/",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4550642/",
+    "https://www.biorxiv.org/content/10.1101/842740v1"
+   ]
+  },
+  {
+   "titulo": "Bibliotecas combinatorias por familia: el único éxito publicado con productos naturales no descritos",
+   "detalle": "MFSA (Sci Adv 2025) define módulos por iones diagnósticos y pérdidas neutras: 1 420 agliconas × 96 acilos dan ≈1,21 M dafnanos. Logra top-1 76 % en 58 estándares (SIRIUS 52 %, MS-FINDER 67 %, MetFrag 71 %), anota 822 compuestos en 56 extractos y 105 no descritos, de los que solo 2 se confirmaron por RMN. La exactitud cae si se reduce el conjunto de módulos. PlantMAT (Anal Chem 2016) combina aglicona, glicosilo y acilo para saponinas y flavonoides glicosilados; 10 confirmados por RMN. Metabolómica inversa (Nature 2024): sintetiza conjugados de ácidos biliares y los busca en datos públicos.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12356265",
+    "https://pubmed.ncbi.nlm.nih.gov/27934098/",
+    "https://pubmed.ncbi.nlm.nih.gov/38052229/"
+   ]
+  },
+  {
+   "titulo": "Modelos directos: buenos para ordenar isómeros, malos como juez único",
+   "detalle": "GLACIER (pesos de MassSpecGym): 69,95 % de top-1 por masa y 49,88 % por fórmula, 1,3 ms por espectro. ICEBERG: 40,6 predicciones/s en T4. FraGNNet: 46,64 % de hit@1 en MassSpecGym, solo [M+H]+. FIORA: coseno 0,65 en MSnLib y 0,29 en CASMI22. CFM-ID 4: aprobado, cubre el modo negativo, 3,43 s por espectro en CPU. FOAM: según ICEBERG, en 95,2 % de las búsquedas un señuelo supera a la verdad; el top-10 llega a 53,4 % cuando la predicción para la verdad supera 0,8.",
+   "tipo": "hecho",
+   "fuentes": [
+    "C:/Kaggle/CASMI 2026/research/nist_update/PAPERS.md:265-340"
+   ]
+  },
+  {
+   "titulo": "Fórmula: no frena al catálogo, sí al de novo",
+   "detalle": "SIRIUS (árboles de fragmentación) está prohibido. En la comparación de 2026, el top-1 de SIRIUS es 0,284/0,193 (NIST23/MoNA) y el de MIST-CF reentrenado 0,378/0,744; con [M+H-H2O]+, MIST-CF da 0,16–0,36 de top-5. BUDDY reduce el espacio de fórmulas un 42,8 % (NIST20) y es Apache-2.0, pero la procedencia de su modelo de ML no está verificada. FIDDLE da 88,3 % de top-1 (preprint) con más de 38 000 moléculas y 1 M de espectros, también de procedencia sin verificar. En la ventana de 10 ppm, el 72 % de los candidatos del pool ya comparte la fórmula verdadera.",
+   "tipo": "hecho",
+   "fuentes": [
+    "C:/Kaggle/CASMI 2026/research/nist_update/PAPERS.md:142-162",
+    "C:/Kaggle/CASMI 2026/research/nist_update/ARCHITECTURES.md:129-132",
+    "https://www.biorxiv.org/content/10.1101/2024.11.25.625316v1"
+   ]
+  },
+  {
+   "titulo": "Lo que daña: ampliar el pool sin un ordenador de isómeros",
+   "detalle": "En R19, ampliar el pool subió la recuperación de 190 a 195 de 200, pero el MRR bajó de 0,766 a 0,696 (IC95 −0,103 a −0,038). Añadir PubChem baja la clase 2 de 0,73 a 0,38 incluso con modelo de huella. Los priors de «parece producto natural» dan 0,94 en simulación frente a 0,55 en una evaluación honesta, y dañan el LB. Simular la clase 3 borrando la respuesta sobreestima el alcance unas 3 veces.",
+   "tipo": "hecho",
+   "fuentes": [
+    "C:/Kaggle/CASMI 2026/research/r67b_generation_repairs/COMMUNITY_AND_HISTORY.txt:69-84",
+    "C:/Kaggle/CASMI 2026/research/nist_update/ARCHITECTURES.md:76-79",
+    "C:/Kaggle/CASMI 2026/research/nist_update/ARCHITECTURES.md:124-127"
+   ]
+  },
+  {
+   "titulo": "La mayoría de los productos naturales nuevos son derivados de esqueletos conocidos",
+   "detalle": "Según el comentario publicado en PNAS sobre Pye et al. 2017, la proporción de productos naturales nuevos con Tanimoto <0,4 a lo ya publicado cayó hasta mediados de los 90 y se mantuvo baja: unos 200 estructuralmente novedosos por año, y más del 75 % del espacio cubierto por menos de 6 500 esqueletos padre (datos microbianos y marinos). Traslado a la competencia: la clase 3 sería sobre todo derivados a 1–3 ediciones de algo conocido, donde la edición de análogos y las bibliotecas combinatorias tienen sentido; la parte con esqueleto nuevo es hoy casi inalcanzable.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/5465886"
+   ]
+  },
+  {
+   "titulo": "Aplicabilidad real de los generadores de MassSpecGym en este test",
+   "detalle": "Están entrenados casi solo con [M+H]+ y [M+Na]+ en positivo: TTT acierta 0,09 % en aductos de sodio y 0 % por encima de 800 Da; MARLIN cae a 11,4 % por encima de 500 Da; GLACIER se apaga fuera de [M+H]+ en los notebooks públicos. En el proxy, 71 % de las moléculas (177/250) tienen [M+H]+ y <500 Da, y ~20 % del test está en modo negativo. Por el cambio de dominio, el top-1 real esperable está bastante por debajo del 9 %: los modelos de huella públicos pasan de ~0,80 en bibliotecas públicas a ~0,49 en productos naturales de timsTOF.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "C:/Kaggle/CASMI 2026/research/nist_update/ARCHITECTURES.md:97-104",
+    "C:/Kaggle/CASMI 2026/research/nist_update/PAPERS.md:404-436"
+   ]
+  }
+ ],
+ "ideas_para_plata": [
+  {
+   "idea": "Padres transductivos y consenso dentro del test (red molecular del propio test)",
+   "mecanismo": "Agrupar los espectros del test por coseno modificado (>=0,5) y por un Δ de masa que la gramática pueda explicar. Para cada molécula, añadir como padres el top-1 de sus vecinos del test identificados con alta confianza (biblioteca de clase 1, o pool con margen alto) y aplicar la transformación que explica el Δ. Además, subir las candidatas que comparten esqueleto con el top-1 confiable del vecino (consenso al estilo NAP). Complementa a R67C, que reordena los padres de train, y no toca el ranker.",
+   "evidencia": "Permitido por el anfitrión (M. Killian, hilo 752297). En enveda-np-examples, 34 % de las moléculas tienen un hermano y el coseno modificado es >=0,5 en 77 % de los pares hermanos frente a 8 % al azar (medición propia). NAP: el rango medio baja de 14,7 a 10,2 con consenso. R67B: 59 de 120 padres de train no tenían ninguna combinación de masa. El motor actual no usa moléculas del test como padres (CODE_PATH_REVIEW.txt:63-76).",
+   "moleculas_afectables": "Clase 3 con un hermano de clase 2 bien identificado en el test y, por consenso, también clase 2 cuyo hermano está identificado. Supuestos: ~105 moléculas de clase 3 en el privado (39 % de ~270); 34 % con hermano (~36); la mitad de esos hermanos son de clase 2 (~18) y la mitad tienen el top-1 correcto (~9 padres nuevos correctos). Si 20–40 % llegan a top-1, son 2–4 moléculas (+0,007 a +0,013 en el privado). Es inferencia: depende de que el test tenga familias.",
+   "coste_y_riesgo": "Minutos de CPU, sin GPU. Riesgos: que el test no tenga familias (ganancia cero); que un padre equivocado propague el error; desplazar líderes correctos si se inserta alto. Hace falta compuerta y medir los daños en clases 1 y 2. Se puede validar sin respuestas del test con el piloto NP20 de R67, retirando los hermanos."
+  },
+  {
+   "idea": "Ordenar los regioisómeros generados con evidencia de conectividad y calibrar su inserción",
+   "mecanismo": "Para cada grupo de productos con el mismo padre y Δ: (a) similitud de entropía con GLACIER/ICEBERG (pesos de MassSpecGym) en positivo y con CFM-ID 4 o FIORA-OS en negativo, normalizada dentro del grupo; (b) consistencia de los picos desplazados y no desplazados con el sitio editado (ModiFinder); (c) parsimonia de cortes; (d) probabilidad calibrada de que la molécula esté fuera del pool, para decidir el puesto de inserción.",
+   "evidencia": "La verdad se genera en 46/32/16,5 % de los casos, pero el MRR es 0,03–0,08 (hilo 753400): el cuello es el orden. 100 de 130 alcanzables frente a 7 de 130 primeros (hilo 750241). ModiFinder supera al azar en 81 % de los pares. Parsimonia: +0,023±0,007 fuera de muestra (hilo 743254). FOAM: el modelo directo solo falla (95,2 %), por eso se usa dentro de grupos pequeños.",
+   "moleculas_afectables": "Clase 3 que es derivado a 1–2 pasos de un padre recuperable y que la gramática ya alcanza. Supuesto: 5–15 % de la clase 3 real (las simulaciones de 16–46 % descontadas ~3 veces), es decir 5–16 moléculas del privado. Si su rango recíproco medio sube de ~0,15 a ~0,4, equivale a 1–4 moléculas (+0,004 a +0,015). Es inferencia.",
+   "coste_y_riesgo": "GPU T4 dentro de la corrida: ICEBERG hace ~40 predicciones/s, así que 150 productos × 3 energías × 400 moléculas ≈ 180 000 predicciones ≈ 75 min. GLACIER es mucho más rápido; CFM-ID solo para los negativos. Riesgos: cambio de dominio timsTOF/aductos; pesos de MassSpecGym débiles fuera de [M+H]+; calibrador ajustado sobre simulaciones optimistas."
+  },
+  {
+   "idea": "Bibliotecas combinatorias por familia que no estén en PubChem ni en COCONUT",
+   "mecanismo": "Fuera de línea, combinar agliconas de COCONUT y train con 1–3 azúcares (hexosa, desoxihexosa, pentosa, ácido urónico; enlaces O y C) y con acilos (acetilo, malonilo, cumaroilo, cafeoilo, feruloilo, galoilo). Añadir conjugados de mamífero y microbio: ácido biliar con aminoácido, N-acil aminoácidos, acilcarnitinas. Quitar las claves que ya estén en PubChem o COCONUT e indexar por masa y aducto. En la corrida, recuperar por masa y puntuar con iones diagnósticos (oxonio de azúcar, Y0 de la aglicona, pérdidas de 162,053/146,058/132,042/176,032, y las pérdidas cruzadas 120/90 de los C-glicósidos) más el modelo directo.",
+   "evidencia": "MFSA: 76 % de top-1 en 58 estándares con 1,21 M candidatos, y 105 compuestos no descritos. PlantMAT: 10 confirmados por RMN. Metabolómica inversa (Nature 2024). En enveda-np-examples, 33/250 tienen anillo tipo piranosa, y la hexosa es el cuarto Δ más frecuente entre hermanos.",
+   "moleculas_afectables": "Clase 3 glicosilada, acilada o conjugada. Si ~13 % del dominio son glicósidos y esa proporción se mantiene, son ~14 moléculas del privado; con 10–25 % de top-1, 1–3 moléculas (+0,004 a +0,011). Es inferencia.",
+   "coste_y_riesgo": "Horas de CPU fuera de línea y un dataset de cientos de MB; la inferencia es barata. Riesgos: explosión combinatoria y dilución del pool (como en R19); posición del azúcar todavía ambigua; cobertura limitada a las familias elegidas. Hay que publicar el código de construcción por la regla de reproducibilidad."
+  },
+  {
+   "idea": "Generador FRIGID (MIST 4M-aug) con compuerta estrecha",
+   "mecanismo": "Solo para moléculas con [M+H]+, menos de 500 Da y un pool poco confiable. Muestrear 100–200 estructuras con la fórmula inferida del precursor (o con MARLIN si la fórmula es dudosa), ordenarlas por frecuencia de muestreo y por modelo directo, e insertarlas en los puestos 3–10 según su probabilidad calibrada.",
+   "evidencia": "A favor: top-1 corregido 9,05 % y top-10 12,23 % en MassSpecGym; los generadores funcionan como editores de análogos (fuga del decodificador); el anfitrión los permite (hilos 746430 y 751373). En contra: ningún participante reporta ganancia en LB con generadores; TTT acierta 0,09 % en sodio y 0 % por encima de 800 Da.",
+   "moleculas_afectables": "Clase 3 pequeña y en positivo: en enveda-np-examples, 177/250 cumplen [M+H]+ y <500 Da, lo que daría ~74 moléculas del privado. Con 1–4 % de top-1 tras el cambio de dominio, 1–3 moléculas (+0,003 a +0,011), menos los daños. Es inferencia.",
+   "coste_y_riesgo": "T4: el modelo base tarda 6,58 s por espectro en el paper, lo que da ~1–3 h para ~250 moléculas (estimado); el refinamiento (86,49 s) solo alcanza para decenas. Falta el predictor NGBoost de longitud. La licencia CC BY-NC está aceptada si se entregan código y datos. Riesgo alto de ganancia cero y de competir con la base por las 9 h."
+  },
+  {
+   "idea": "Compuerta de inserción calibrada y prior biosintético solo entre generadas",
+   "mecanismo": "Estimar P(fuera del pool | molécula) con señales de confianza a nivel de ranking: mejor similitud de biblioteca, margen entre top-1 y top-2 del pool, mejor f·z de PubChem frente al del pool. Ordenar por probabilidad esperada. Entre las candidatas generadas, desempatar con su frecuencia bajo un modelo de lenguaje de productos naturales entrenado con COCONUT (permitido).",
+   "evidencia": "Insertar en el puesto 2 cuesta ~0,033 y compensa con p≈6 %; en el puesto 1 cuesta ~0,32 y compensa con p≈24 % (ARCHITECTURES.md:50-67). Una penalización ingenua cuesta 0,004–0,011 en el pool (hilo 753400). La incertidumbre a nivel de ranking es la mejor señal de confianza (2026). DeepMet: la frecuencia del modelo de lenguaje como prior da AUC 0,98. En contra (P10): los priors de «parece producto natural» frente al catálogo engañan.",
+   "moleculas_afectables": "Todas: protege las clases 1 y 2 (evita perder 0,004–0,011) y habilita las ideas 1–4.",
+   "coste_y_riesgo": "CPU. Un modelo de lenguaje pequeño se entrena fuera de línea (GPU, horas; requiere autorización de Arturo). Riesgos: calibrar con simulaciones que sobreestiman ~3 veces; el LB público (~130 moléculas, error estándar ~0,016) no puede validar cambios de +0,01."
+  }
+ ],
+ "pendientes": [
+  "Verificar con qué datos se entrenaron los modelos de ML de BUDDY/msbuddy y de FIDDLE (posible NIST) antes de usarlos. Para MIST-CF, confirmar la procedencia del modelo del quickstart o reentrenarlo con train.parquet.",
+  "Confirmar si existen pesos de FraGNNet, MS-BART, MADGEN, MARLIN y MSAnchor entrenados solo con MassSpecGym y con código público.",
+  "FRIGID: resolver la falta del predictor NGBoost de longitud (hilo 750401) y medir el tiempo real por molécula en T4 usando la fórmula inferida, no la verdadera.",
+  "Revisar la licencia de BioTransformer 3.0 para una solución con premio (el módulo ambiental de EnviPath es comercial) y la disponibilidad actual de MINE 2.0 y de la red de MetDNA3 (718 007 hipotéticos); medir cuántos siguen fuera de PubChem y COCONUT.",
+  "Medir en el piloto NP20 de R67 el embudo padre → producto → top-25 → rango, con los hermanos retirados, separando el efecto de R67C del de los padres transductivos.",
+  "Repetir el análisis de hermanos con otros umbrales y otros Δ, y con otras moléculas naturales de timsTOF en train (las de enveda-np-examples también están en otras bibliotecas).",
+  "Estimar cuánto de las 9 h consume ya el notebook 0,480, para saber qué modelo directo o generador cabe en la corrida.",
+  "Leer el texto completo de los dos trabajos de NeurIPS 2026 (no nombran el generador; n=50) y buscar cifras corregidas de MS-GPT.",
+  "Validar el SMARTS de glicósidos (33/250) con un clasificador como NPClassifier antes de elegir las familias para las bibliotecas combinatorias.",
+  "Contrastar con el artículo original la cifra de metabolómica inversa (145 encontrados, 139 no descritos); por ahora solo viene de una fuente secundaria.",
+  "Comprobar si una versión más reciente de PubChem o COCONUT (permitida por el anfitrión, hilo 750684) ya contiene alguna estructura útil, sin olvidar el riesgo de diluir la clase 2."
+ ]
+}

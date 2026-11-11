@@ -1,0 +1,32 @@
+R63-C revisado, 5 noviembre2026.
+Se verificaron hashes de logits y fuentes R63-B; replay exacto de2560 listas
+fusionadas y scores R34 archivados. No se entrenó ni reejecutó la GPU.
+
+512 consultas externas R10, contexto fijo de26–90 identidades. Respuesta presente
+en379, soportada en378;340 dentro de25 originales. No es búsqueda PubChem abierta.
+Componente solo, mismo contexto soportado:
+R34 MRR25 .079556; masa16 .079688; mezcla16 .077150.
+Masa menosR34 +.000132, IC95[-.003500,+.004731]. Mezcla -.002406,
+IC95[-.005901,+.001992]. No mejora MRR externa establecida. Masa aumenta
+Recall25 en12/512 pero pierde2Top1; señal de cobertura contextual, no ganancia
+global confirmada. El control vectorial global no es superado por estas armas.
+
+En los25 originales únicamente, masa mejora+.007105 con IC95[.000214,.017035],
+pero solo alcanzaMRR.1313 y14/512Top1; no demuestra que pueda sustituir la base
+(183/512Top1). Este resultado es secundario y desaparece como ventaja clara al
+compararlo con su control global. No seleccionar hiperparámetros por él.
+
+R37alpha.10 conserva el líder por construcción: margen mínimo de base.045 frente
+a ventaja neural máxima menor.025. Replay confirma0líderes cambiados en todas
+las armas. Por ello, Top1 fijo de la fusión no evalúa capacidad de corregir líderes.
+Sin embargo, el diagnóstico sin fusión TAMPOCO demuestra mejora externa: el nulo
+no puede atribuirse exclusivamente a esa restricción de integración.
+
+Masa cambia76líderes propios frente aR34, mezcla79. Cada uno corrige solo2líderes
+equivocados de la base y dañaría176/177correctos si se sustituyera indiscriminadamente
+la base por este componente en todo el contexto. No hacer esa sustitución.
+
+Decisión: completar control de continuación con distribución antigua frente a
+masa, usando igual número efectivo de rivales. No invertir en mayor mezcla/K por
+inercia. Ninguna causa de desajuste queda aislada por comparar paneles timsTOF y
+Orbitrap con exposiciones/dificultades diferentes. Sin reserva ni submission.

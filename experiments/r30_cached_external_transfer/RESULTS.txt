@@ -1,0 +1,72 @@
+R30 — Transferencia de R28 a candidatos abiertos de R10
+2026-11-02. Decisión científica: TRANSFER_NOT_ESTABLISHED; conservar la base.
+
+QUÉ SE EJECUTÓ
+Se reutilizaron las listas de 25 candidatos de la base completa R10 sobre 512
+moléculas externas. No se reejecutó esa base ni se entrenaron modelos nuevos.
+414 consultas tenían espectros [M+H]+ compatibles con el alumno; las otras 98
+conservaron todas sus predicciones originales. Ninguna respuesta se añadió al
+catálogo. Modelos R28 completo, lineal y descriptores, y R27 completo: tres
+semillas por brazo, 12 checkpoints fijos. Controles uniforme y permutado.
+
+La ejecución local duró 558,985 segundos (9 min 19 s): preparación 198,047 s,
+inferencia 30,735 s y evaluación 330,172 s. El cálculo dentro de infer.py tomó
+28,156 s, con pico de 1,250 GiB en la RTX 5070 Ti. CPU a un hilo.
+No hubo notebook nuevo en Kaggle ni submission.
+
+RESULTADO PRINCIPAL: 414 CONSULTAS COMPATIBLES
+Método con fusión fija          MRR@25       Top1     Top3    Recall@25
+Base                           0,471594     165      209     287
+Iones uniformes                0,472121     165      211     287
+R28 lineal, ensemble           0,471246     163      213     287
+R28 descriptores, ensemble     0,474462     166      212     287
+R27 completo, ensemble         0,471278     163      212     287
+R28 completo, ensemble         0,473859     165      213     287
+R28 evidencia permutada        0,458947     157      205     287
+
+R28 completo frente a base: delta MRR +0,002265; IC95 por esqueleto
+[-0,005258; +0,009814]. Cuatro primeros puestos corregidos y cuatro dañados.
+La posición de la respuesta mejoró en 38 consultas y empeoró en 31.
+Dos semillas mejoraron frente a base; la tercera empeoró.
+
+Frente a descriptores: -0,000603; IC95 [-0,005211; +0,004289]. Tampoco se
+establece ventaja sobre R27, lineal o uniforme. Sí supera la evidencia permutada:
++0,014912; IC95 [+0,003294; +0,029274]. Este control muestra dependencia de las
+coincidencias de masas, pero por sí solo no demuestra aporte a la base.
+
+En las 512 consultas: base MRR 0,432815 -> 0,434646; Top1 183 -> 183.
+En las 384 de la antigua confirmación R10: 0,421494 -> 0,422485; Top1 132 -> 132.
+Esas 384 ya estaban observadas y aquí NO constituyen confirmación nueva.
+
+LÍMITES Y DECISIÓN
+Los espectros son principalmente Orbitrap y no tienen energía de colisión
+utilizable. Se promediaron las predicciones de 20/40/60 eV como hipótesis fija
+para energía desconocida, sin inventar energías medidas en los datos. El alumno
+se entrenó en timsTOF de Enveda; este diagnóstico contiene cambio de dominio.
+No permite concluir que R28 sea inútil en timsTOF, ni que mejore el test CASMI.
+
+R10 conserva su estado original DEGRADED por candidatas no soportadas por ICE/GL;
+no se modificaron sus resultados. No hay solapamiento de identidad con fit o
+validación interna del alumno. Eso no garantiza ausencia de exposición de todos
+los componentes públicos de la base. Las 512 moléculas son desarrollo reutilizado.
+
+331 candidatas de consultas compatibles no son soportadas por la química del
+alumno (carga o radical). La regla conserva completo cualquier grupo de fórmula
+con una candidata no soportada. 1.577 pares alcanzan el límite de 512 iones.
+127 de las 414 respuestas están fuera de los 25 candidatos; un reordenador
+limitado a esos candidatos no puede recuperarlas.
+
+No adoptar R28 en la solución de competición a partir de esta prueba, no ajustar
+el peso de fusión con estas respuestas y no abrir reservas para rescatar la señal.
+R27 fold0 y R21/R22 permanecen sin abrir. Ver NEXT_STEPS.txt.
+
+VERIFICACIÓN
+La inferencia comprobó 9.216 logits CPU/GPU; la preparación verificó 298
+coincidencias contra un cálculo denso independiente. La evaluación reconstruyó
+10.752 ordenaciones y conservó los candidatos originales.
+El cierre comprueba pines de código, entradas, checkpoints y predicciones;
+reconstruye características y coincidencias crudas para una muestra fija más los
+casos de cambio de acierto; vuelve a calcular ordenaciones exportadas, métricas,
+los seis intervalos y puntuaciones directas en CPU. Los recuentos y resultados
+exactos se guardan en checks/audit.json y checks/numerical_audit.json.
+El estado final de cierre y hashes se encuentran en closeout_manifest.json.

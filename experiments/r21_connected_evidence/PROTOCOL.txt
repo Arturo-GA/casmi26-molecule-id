@@ -1,0 +1,86 @@
+R21 P1 — evidencia automática de conectividad; piloto de desarrollo
+Preregistro: 2 noviembre 2026 UTC. Autorización: Arturo, GPU local/Kaggle.
+
+PREGUNTA
+¿Relacionar picos mediante subgrafos conectados y pérdidas compatibles añade
+información al ranking, más allá de explicar cada masa de forma independiente?
+R10 no confirmó una contribución específica de R8 sobre la base comunitaria.
+R20 mostró correcciones individuales, pero también errores de isomería e hipótesis
+de agua. No convertir explicaciones individuales plausibles en etiquetas verdaderas.
+
+ALCANCE DE ESTA PRIMERA EJECUCIÓN
+Automatizar y comprobar señales; no entrenar todavía R22 ni lanzar una submission.
+Dos diagnósticos retrospectivos: los 200 casos R20 y las 512 consultas R10.
+R20: listas originales y ampliadas, separadas; primeras 25 del R13 semilla8601.
+R10: las 25 opciones del baseline completo ya calculado. Informar por separado
+sus 128 casos de calibración y 384 de confirmación histórica. Esos 384 dejan de
+ser confirmación ciega para cualquier método diseñado conociendo R10.
+No insertar respuestas ni candidatos elegidos manualmente. Conservar listas vacías.
+Mismos candidatos antes/después: esta prueba no evalúa recuperar moléculas ausentes.
+Reutilizar cachés; no repetir las 3h45 del baseline R10.
+
+SEÑALES FIJADAS ANTES DE ESTA EJECUCIÓN
+Enumerar componentes conectados al cortar hasta dos enlaces; conservar máscara
+de átomos, masa exacta y mínimo número de cortes, sin colapsar subgrafos isobáricos.
+Estructuras neutras, un componente, hasta60 átomos pesados/75 enlaces. Excluir
+radicales y átomos formalmente cargados del nuevo módulo; conservar sus posiciones.
+Usar isótopos explícitos en la masa. No identificar estructura con molecule_id.
+Hasta4 vistas por consulta, selección determinista desde campos de adquisición.
+Hasta24 picos por vista, intensidad>=0.001 del máximo, m/z>10 y <precursor-1.5.
+Normalizar intensidad con todos los picos limpios de esa vista; registrar fracción
+retenida. Fusionar duplicados de m/z por suma, ordenar de forma determinista.
+Aductos explícitos H+, H-, Na+, NH4+; portadores H y aducto cuando corresponda.
+Tolerancia max(0.005Da,5ppm); desplazamientos H -2..+3, hasta32 coincidencias
+por hipótesis y8 asignaciones por pico; medir truncamiento sin esconderlo.
+Calidad = exp(-0.5*(error/tolerancia)^2) * [1 si <=1 corte,0.6 si2]
+          / (1+0.25*abs(desplazamientoH)).
+1. Cobertura independiente y cobertura ponderada por calidad.
+2. Pérdida conectada desde precursor: complemento de la máscara del fragmento
+   también corresponde a un componente conectado enumerado; excluir pérdida vacía.
+3. Enlaces entre picos: subgrafo menor contenido estrictamente en el mayor,
+   diferencia conectada enumerada, mismo portador, diferenciaH<=2, separación>10Da.
+   Calidad del enlace geométrica, penalizaciónH y por intensidad débil del padre.
+   Agregar para cada pico hijo su mejor enlace; no afirmar un mecanismo demostrado.
+4. Consistencia de subgrafos entre vistas: misma máscara y desplazamientoH;
+   solo pares con distinto aducto o energía conocida separada por>=5eV.
+   Energía ausente sigue ausente; no inferir fuerza de enlace de intensidad.
+5. Compatibilidad de masa/aducto directa y con pérdida de agua, calculada con la
+   estructura candidata; nunca usar el error calculado con la identidad correcta.
+6. Ambigüedad, soporte, truncamiento y cobertura por vista como diagnósticos.
+
+COMPARACIONES FIJAS, SIN BÚSQUEDA DE PESOS SOBRE ESTOS RESULTADOS
+Base congelada; cobertura independiente; calidad; pérdida conectada; enlaces
+conectados; coherencia entre vistas; combinación de bloques y ablaciones.
+Combinación: pesos calidad0.4, pérdida0.25, enlaces0.25, coherencia0.10;
+si no hay vistas comparables, renormalizar los otros pesos por0.9.
+Masa como brazo aparte: misma combinación multiplicada por fracción de vistas
+compatibles directamente (10ppm); no adoptar esta puerta sin medir daños.
+Control estructural: permutar máscaras entre fragmentos de cada molécula,
+conservando masa, calidad y número de cortes; mantener molécula completa fija.
+Control de especificidad: permutar la combinación entre candidatos de igual
+fórmula en cada consulta. Semillas fijas 21077/21078.
+Fusionar con base mediante RRF k=3, peso0.20 principal y0.10 sensibilidad.
+Respetar posiciones de candidatos no soportados; R10 conserva protección
+library_max>=0.90. Empates conservan orden de base. Publicar todos los brazos.
+
+TRAZABILIDAD Y DECISIÓN
+Código de extracción/inferencia no lee respuestas. Sellar inputs/código/features
+y rankings antes de evaluación; esta separación no vuelve ciegos datos ya vistos.
+Recalcular Top1, MRR@25, recuperación, correcciones/daños; estratos por fuente,
+misma fórmula, grupos raros y soporte; intervalos exploratorios por esqueleto.
+Comparar contra controles. R21 P1 solo decide qué bloque merece desarrollo.
+No constituye adopción, prueba de mejora en Kaggle ni probabilidad de medalla.
+Si resultados no apoyan conectividad, documentar el fracaso y corregir la hipótesis.
+Confirmación posterior requiere protocolo nuevo, identidades/esqueletos excluidos
+de R19/R20/R10 y evaluación sobre base completa; reservar antes de entrenar R22.
+
+COMPROBACIONES Y PRESUPUESTO
+Prueba independiente CPU/GPU de asignaciones y características, masas/isótopos,
+invariancia de orden de átomos y picos, minibatches y fallbacks; incluir X173/X174
+en informe diagnóstico aunque no mejoren. No alterar archivos congelados antiguos.
+Primer piloto estimado2–4h incluyendo implementación, auditoría y preparación;
+benchmark antes de corrida completa. CPU1 núcleo/hilo, GPU local<=6GiB asignados.
+Límite de cómputo de esta corrida2h tras preparación; reanudar solo por segmentos
+identificados y verificados, sin repetir resultados. GPUKaggle autorizada, utilizarla
+solo si benchmark o tamaño lo justifica y anunciar estimación antes de lanzar.
+Sin NIST, datos/pesos nuevos, internet de inferencia, submissions ni automatizaciones.

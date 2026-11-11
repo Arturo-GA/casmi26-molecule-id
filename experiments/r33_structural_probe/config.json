@@ -1,0 +1,26 @@
+{
+  "arms": [
+    "pretrained",
+    "random",
+    "acquisition",
+    "raw_acquisition"
+  ],
+  "feature_size": 320,
+  "fit_identities": 32768,
+  "selection_identities": 4096,
+  "development_identities": 4096,
+  "epochs": 30,
+  "batch_size": 256,
+  "learning_rate": 0.002,
+  "weight_decay": 0.01,
+  "seed": 33334,
+  "clip": 1.0,
+  "evaluate_every_epochs": 5,
+  "feature_std_floor": 0.001,
+  "source_checkpoint": "R33/models/best_development.pt",
+  "fit_backbones": false,
+  "use_formula_as_input": false,
+  "cpu_threads": 1,
+  "gpu_cap_gib": 6,
+  "local_cap_hours": 2
+}

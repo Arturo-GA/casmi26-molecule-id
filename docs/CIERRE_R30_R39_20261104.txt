@@ -1,0 +1,60 @@
+CIERRE DEL CICLO R30–R39
+2026-11-04T06:21:38.353854+00:00
+
+Objetivo de investigación: identificación molecular generalizable y aporte a una base competitiva.
+Objetivo deportivo: medalla de plata. Completar este ciclo no significa haber logrado ese objetivo.
+R30–R37 estaban concluidos; esta continuación ejecutó y auditó R38 y R39.
+
+QUÉ QUEDÓ DEMOSTRADO Y QUÉ NO
+R30: la evidencia de fragmentos de R28 no estableció una mejora sobre la base fuerte en R10.
+R31: los pequeños modelos espectro/grafo y augmentation no superaron controles; el piloto usaba listas cerradas y carecía de elementos raros.
+R31B: control FP32 y currículo de pares; diagnóstico de aprendizaje, sin nueva evaluación externa.
+R32: datos y modelo jerárquico de espectros preparados y auditados; reserva propia de 1024 intacta.
+R33: preentrenamiento redujo pérdidas de tareas auxiliares; una lectura lineal congelada no demostró ventaja molecular.
+R34: el ajuste supervisado de toda la red sí mostró ventaja frente a la misma arquitectura desde cero en desarrollo observado.
+     MRR cerrado con fórmula verdadera: 0.649 frente a 0.508; no equivale a recuperación abierta ni a 0.649 en Kaggle.
+R35: con búsqueda pública por masa/aducto, la red preentrenada llegó a MRR 0.337 frente a 0.189 desde cero, en 4096 conocidas en catálogo.
+R36: masa de mayor precisión fue la señal útil sobre el componente propio (MRR 0.477). Los conteos predichos no superaron ese control.
+R37: esa ventaja propia no se tradujo en una mejora estable sobre la base fuerte 0.479 en el panel externo observado.
+R38: con los mismos espectros/pesos/candidatas, ocultar energía bajó MRR 0.337→0.227; ocultar ambos metadatos,→0.068.
+R39: POSITIVE_ROBUSTNESS_COMPONENT; transferencia: EXTERNAL_INCREMENT_NOT_ESTABLISHED.
+
+LECTURA DEL ÚLTIMO ENTRENAMIENTO
+Sin ambos metadatos: continuación limpia MRR 0.070972; dropout 0.302251.
+Con los datos originales disponibles: continuación limpia MRR 0.344616; dropout 0.338300; inicial 0.337024.
+Delta principal e IC95: {'delta': 0.23127974191782896, 'ci95': [0.22154590783467137, 0.241092800362828]}
+Cambio sobre base fuerte local: {'delta': 0.00048213486392834217, 'ci95': [-4.5129039420233795e-06, 0.001144253136298376]}
+Hay una pequeña pérdida con metadatos originales frente a continuación limpia; cumple el margen fijado, no es daño cero.
+Red sola en R10, diagnóstico posterior: MRR inicial 0.08110995846438769; dropout 0.08440944128044775.
+Delta e IC95 de ese diagnóstico: {'delta': 0.0032994828160600605, 'ci95': [-0.008458913180683977, 0.017435238273983328]}
+La fusión externa con peso 0.10 conserva por diseño los dos primeros posiciones con soporte del modelo; mide el resto del orden.
+No interpretar Top1 invariante como falta de aprendizaje. La red sola también está evaluada en el JSON externo.
+Todos los números locales anteriores pertenecen a paneles diferentes; no se ordenan como si fueran el mismo leaderboard.
+
+DÓNDE ESTÁ LA DIFICULTAD
+1. Recuperar la identidad: ningún reordenador puede acertar una estructura que no aparece en sus candidatas.
+   En 384 R10, la base contiene 251 respuestas en sus 25 y 279 en el contexto ampliado ; 105 siguen fuera.
+2. Separar isómeros: conocer masa y fórmula elimina posibilidades, pero no determina conectividad ni posición.
+3. Generalizar entre química e instrumentos: ganancias internas amplias pueden desaparecer en otro dominio.
+4. Datos escasos: en el fit R34 hay 15 identidades con B, 15 con Si y 2 con Se. Más épocas no reemplazan ejemplos medidos.
+5. Validación: los pesos públicos tienen exposición parcial y los paneles propios ya se observaron. Hay que declarar ambas cosas.
+
+SIGUIENTE PROGRAMA PROPUESTO — NO INICIADO
+Primero: congelar una única variante candidata y su integración antes de abrir una validación nueva.
+Separar timsTOF/Orbitrap, energía presente/ausente, familias, isómeros y estructuras sin referencia;
+comparar contra la base completa y contra el mismo entrenamiento sin augmentation. Preparación estimada 1–3 h;
+el coste GPU depende del panel y debe medirse antes de lanzar la base completa.
+Segundo: si la ventaja de robustez se confirma, ampliar entrenamiento con presupuesto pareado y varias semillas.
+Si falla el traslado, investigar dominio/exposición/candidatas antes de aumentar parámetros o prolongar entrenamiento.
+En particular, igualar la dificultad y cantidad de isómeros candidatos entre paneles y separar instrumento de novedad química.
+La ausencia de energía/instrumento no explica por sí sola el débil resultado externo; R39 recupera el panel propio sin resolver ese salto.
+Tercero: ampliar elementos escasos con espectros reales, identidad y condiciones verificadas y licencia compatible.
+No usar NIST ni asignar el espectro de una molécula a una modificación química como si fuera una medición verdadera.
+Generación de estructuras ausentes y RL requieren objetivos y evaluadores separados; este ciclo no los entrenó.
+
+ARTEFACTOS
+experiments/r39_condition_dropout/REVIEWED_RESULTS.txt: resultados y límites del último entrenamiento.
+experiments/r39_condition_dropout/models/: dos checkpoints elegidos en interno y estado final recuperable.
+experiments/r38_metadata_robustness/REVIEWED_RESULTS.txt: diagnóstico causal de presencia de metadatos.
+experiments/r30s_cycle_20261104.json: registro de autorización y cierre.
+Las fuentes, código y resultados originales de R30–R38 se conservan. Ninguna submission nueva por esta continuación.

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "checks": [
+    "full_PASS",
+    "differential_PASS",
+    "shuffled_PASS"
+  ],
+  "parameters": {
+    "full": 2637825,
+    "differential": 2637825,
+    "shuffled": 2637825
+  },
+  "invariants": [
+    "candidate_permutation",
+    "peak_permutation",
+    "view_permutation_with_metadata"
+  ],
+  "input_checks": [
+    "hashes",
+    "int64_target",
+    "formula_scaffold_isolation",
+    "finite_backward",
+    "checkpoint_roundtrip",
+    "full_pool_inference",
+    "training_inference_consistency"
+  ]
+}

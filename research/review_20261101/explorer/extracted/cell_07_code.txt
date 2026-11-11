@@ -1,0 +1,40 @@
+PT = Chem.GetPeriodicTable()
+_el = re.compile(r"([A-Z][a-z]?)(\d*)")
+def formula_mass(f):
+    return sum(PT.GetMostCommonIsotopeMass(e) * int(n or 1) for e, n in _el.findall(f))
+
+cat = tr.drop_duplicates(["ingest_lib", "inchikey14"])[["ingest_lib", "inchikey14", "molecular_formula"]]
+if LIBRARIES is not None: cat = cat[cat.ingest_lib.isin(LIBRARIES)]
+if FORMULA_FILTER: cat = cat[cat.molecular_formula == FORMULA_FILTER]
+if MASS_RANGE is not None:
+    fm = {f: formula_mass(f) for f in cat.molecular_formula.unique()}
+    mass = cat.molecular_formula.map(fm)
+    cat = cat[(mass >= MASS_RANGE[0]) & (mass <= MASS_RANGE[1])]
+
+rng = np.random.default_rng(SEED)
+picked = []                                           # (library, inchikey14), np-examples first
+for lib in sorted(cat.ingest_lib.unique(), key=lambda s: (s != "enveda-np-examples", s)):
+    ids = cat.loc[cat.ingest_lib == lib, "inchikey14"].unique()
+    take_all = (lib == "enveda-np-examples" and INCLUDE_ALL_NP_EXAMPLES) or N_PER_LIBRARY is None
+    if not take_all and len(ids) > N_PER_LIBRARY:
+        ids = rng.choice(ids, size=N_PER_LIBRARY, replace=False)
+    picked += [(lib, i) for i in ids]
+seen, order = set(), []
+for lib, ik in picked:
+    if ik not in seen:
+        seen.add(ik); order.append((lib, ik))
+if len(order) > MAX_MOLECULES:
+    print(f"Too many molecules ({len(order)}); keeping the first {MAX_MOLECULES}. Tighten the settings.")
+    order = order[:MAX_MOLECULES]
+print(len(order), "molecules selected")
+
+# per-structure information, computed only for the selected structures
+sel = tr[tr.inchikey14.isin({ik for _, ik in order})]
+g = sel.groupby("inchikey14")
+info = pd.DataFrame({
+    "smiles": g.normalized_smiles.first(),
+    "libs": g.ingest_lib.agg(lambda s: dict(s.value_counts())),
+    "n_spec": g.size(),
+    "adducts": g.adduct.agg(lambda s: ", ".join(s.value_counts().index[:4].astype(str))),
+    "instr": g.instrument_type.agg(lambda s: ", ".join(s.dropna().astype(str).value_counts().index[:3]) or "not recorded"),
+})

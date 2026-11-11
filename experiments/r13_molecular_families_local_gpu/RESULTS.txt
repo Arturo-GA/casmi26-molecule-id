@@ -1,0 +1,63 @@
+R13 MOLECULAR FAMILIES — completed and audited1-Nov2026.
+
+Decision: do not adopt or scale this design on present evidence. It provides a
+small external rank gain but no demonstrated family-specific advantage over
+the matched metadata control. It is not a breakthrough toward silver and was
+not submitted. This rejects immediate adoption of this pilot, not every use
+of families, finer motifs, raw-spectrum learning or conditional interactions.
+
+Runtime131.94s (~2min12s),12heads/3seeds/351epochs,RTX5070Ti.
+Frozen encoders and early stopping made execution much faster than the initial
+estimate and conservative14min benchmark. No redundant Kaggle baseline run.
+Peak allocated2.240GiB,reserved2.344GiB;CPU1core/thread. GPU now idle.
+
+Data:9677external training/2323external validation identities;117hierarchical
+computational family labels. All R6heldout and R10identities/formulas/scaffolds
+excluded. R10labels accessed only for exclusions; no R10results used or changed.
+An earlier352identity R6-label survey stopped before any GPU training.
+
+Calibrated on1000R6validation queries, weights frozen before evaluation:
+families.05,metadata.10,fingerprint.00,permuted.00.
+
+Local MRR@25, average3seeds; NOT Kaggle leaderboard:
+                       External741    Enveda1000
+FrozenR6+R8             .446097        .894926
++families               .446921        .894893
++metadata-familycontrol .447442        .895012
++fingerprintcontrol     .446097        .894926 (calibrator choseweight0)
++permuted-familycontrol .446097        .894926 (calibrator choseweight0)
+
+External families-baseline:+.000824,95%CI[+.000505,+.001205],3positive seeds.
+External families-metadata:-.000521,95%CI[-.001118,+.000082],3negative seeds.
+Enveda families-baseline:-.000033,95%CI[-.000080,0].
+External recall25:.873144 -> .883491. Top1 unchanged(.299595) in all three seeds;
+selected small fusion weight is very conservative at leading ranks. Gains mainly
+affect lower ranks; do not interpret unchanged top1 as architecture-wide inability.
+
+Preregistered primary exploratory gain gate passes; semantic-specific advantage
+gate FAILS. Metadata-only control is numerically stronger globally; its advantage
+over families is not significant on the aggregate external panel at95%.
+Do not promote a fixed-weight sensitivity after inspecting evaluation outcomes.
+Do not infer generic fingerprint supervision is intrinsically useless because
+its calibrated weight was0. Current calibration and dataset are part of design.
+
+Family classifier validation BCE~.1294–.1304 vs metadata~.1492–.1497: spectral
+embeddings do help predict annotations. This did not translate into a distinct
+ranking advantage over metadata in the tested system. Candidate-family predictor
+validation BCE~.0933–.0936; computational labels/candidate mapping remain imperfect.
+
+Audit:CUDA resume exact; real-data finite training for4head types; masked/view
+order invariance; known-outcome calibration/evaluation fixture;26115savedranks
+independently recomputed;31artifact hashes verified after completion. Baseline
+maximum drift againstR11<=.000003338, unchanged candidate pools and paired scores.
+Zero-weight controls equal baseline exactly. No failure.json.
+
+Next research decision: retain R10 as the independent test of physical evidence.
+Before larger family training, diagnose finer discriminative motifs, calibrated
+transfer across sources and candidate-family uncertainty. Any new design needs
+fresh calibration/confirmation; R13evaluation is now reused evidence.
+
+Full artifacts:results/metrics.json,calibration.json,completion.json,
+scores_*.npz,evaluation_*.npz,model_*.pt,history/selectionfiles.
+Protocol:PROTOCOL.txt; input and code pins:input_external/manifest.json and
+build_manifest.json. No submission, GitHub push or automation.

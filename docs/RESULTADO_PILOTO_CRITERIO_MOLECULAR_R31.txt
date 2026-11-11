@@ -1,0 +1,114 @@
+Piloto de criterio molecular R31 y controles R31B — 2026-11-02
+Estado: completado y auditado. Mejora no demostrada; no se adopta el alumno.
+
+PREGUNTA Y PRUEBA REALIZADA
+Probamos si una red que recibe el espectro completo y los átomos/enlaces de una
+candidata puede distinguir isómeros cercanos mejor que los controles. Entrenamos
+desde cero 12 modelos, con 9 974 consultas de entrenamiento, 141 de validación
+y 128 de evaluación. Las familias definidas por scaffold_group se separaron
+entre particiones. La evaluación contiene 62 grupos de esqueleto distintos.
+Todas las consultas son Enveda, timsTOF, [M+H]+, con 20, 40 y 60 eV.
+
+El brazo con augmentation usa perturbaciones instrumentales estimadas de
+registros repetidos de entrenamiento: pequeñas variaciones de masa e intensidad
+y retirada limitada de picos débiles. No inventa moléculas con espectros conocidos.
+Se conservan todos los picos válidos. Los modelos no usan pesos públicos.
+
+RESULTADO EN LAS 128 CONSULTAS
+Las cifras siguientes combinan las puntuaciones de tres semillas antes de
+ordenar las candidatas (ensemble); no promedian los aciertos de tres modelos.
+
+Método                                 Aciertos en primer lugar     MRR
+R28 congelado, referencia anterior       69 / 128                    0,765625
+Espectro completo + grafo               67 / 128                    0,756510
+Proyección lineal                       64 / 128                    0,746094
+Espectro + grafo + augmentation         62 / 128                    0,738281
+Espectro + descriptores                 62 / 128 esperados          0,738281
+Azar dentro de cada lista               62,33 / 128 esperados       0,739149
+
+La respuesta verdadera estaba incluida entre las candidatas por construcción;
+la mayoría de las listas contienen solo dos isómeros. No es una evaluación
+de recuperación abierta ni el resultado de la base comunitaria completa.
+Los empates reparten el crédito: el control de descriptores tiene muchas
+candidatas indistinguibles por sus descriptores globales. Un desempate arbitrario
+le daría 69 aciertos, pero no demostraría que distinguió esas estructuras.
+
+La augmentation no superó al grafo sin perturbaciones ni a R28. Frente a R28,
+delta MRR = -0,027344, IC95 por esqueleto [-0,056011, 0,000000]. El extremo cero
+impide afirmar una inferioridad estadística estricta con ese intervalo; sí
+impide afirmar una mejora. Tampoco apareció ventaja del brazo principal al
+comparar su resultado agregado con el uso del espectro de otro isómero.
+
+DIAGNÓSTICO Y CONTROLES ADICIONALES
+El rendimiento también fue cercano al azar en una muestra fija de 256 consultas
+difíciles de entrenamiento. Por tanto, todavía falta demostrar que el alumno
+aprende esta tarea durante el entrenamiento; no atribuir todo a generalización.
+
+Detectamos pérdida de pequeñas diferencias entre candidatas al usar BF16.
+R31B entrenó seis modelos adicionales con FP32: tres repitieron el currículo
+original y tres usaron pares recíprocos, con ambas moléculas como respuesta
+correcta al recibir cada una su propio espectro real. Los primeros dos periodos
+de entrenamiento fueron idénticos entre ambos brazos y se verificaron.
+
+R31B: promedio de tres semillas, no ensemble.
+                             Aciertos fit / 256    Aciertos validación / 141
+FP32, currículo original     126,00                70,00
+FP32, pares recíprocos        129,67                68,67
+
+Cambiar precisión y balance no resolvió el problema de manera consistente.
+El segundo brazo modifica conjuntamente muestreo y tamaño de lista: no permite
+atribuir su resultado a un solo factor. Los 141 casos eligen checkpoints y son
+desarrollo; no constituyen confirmación. R31B no volvió a puntuar los 128 casos
+de evaluación de R31. No seleccionar nuevas variantes con sus respuestas.
+
+QUÉ SIGNIFICA PARA EL OBJETIVO
+Este piloto no demuestra todavía un criterio molecular transferible. Tampoco
+demuestra que una red más adecuada no pueda aprenderlo: probamos una arquitectura,
+un dominio y un presupuesto limitado de optimización. No permite estimar medalla.
+La preparación, las comprobaciones y los controles distinguen un resultado
+científico negativo de un notebook que falla: los 18 entrenamientos finalizaron
+y sus evaluaciones se reprodujeron. Entrenamiento principal: 610,67 s; controles:
+341,22 s. GPU local, máximo observado inferior a 1 GiB, CPU a un hilo.
+
+No hay ejemplos de P/B/Si/Se/I en este dominio elegible; no podemos afirmar
+generalización a esos elementos. El alumno compara candidatas existentes y
+no genera estructuras ausentes del catálogo. R28 es una referencia con distinto
+entrenamiento, no una ablación causal de arquitectura con datos equivalentes.
+
+SIGUIENTE PASO RECOMENDADO, TODAVÍA NO EJECUTADO
+Antes de una corrida larga, construir una prueba pequeña que obligue a usar
+la relación entre masas y cambios locales de estructura. La hipótesis siguiente
+es añadir correspondencias físicas explícitas como información auxiliar a la red
+que conserva el espectro completo. R21 y R28 ya advierten que enumerar fragmentos
+o añadir conectividad por sí solos no garantiza una mejora; no repetirlos como
+si fueran una idea sin probar.
+
+1. En entrenamiento únicamente, medir cuántos pares reales cercanos tienen
+   diferencias espectrales reproducibles y qué diferencias de estructura podrían
+   explicarlas. Una coincidencia masa-fragmento es una hipótesis, no una etiqueta
+   experimental de mecanismo. Documentar cobertura y ambigüedad de asignaciones.
+2. Con un subconjunto fijo de pares reales, exigir que una variante aprenda ambos
+   sentidos y que al intercambiar el espectro cambie la preferencia de manera
+   correcta. Comparar con preferencias por candidata sin espectro, calidad simple
+   de coincidencia y R28. Un resultado de entrenamiento solo prueba aprendizaje
+   de esa muestra, no generalización.
+3. Solo si ese control funciona, separar desarrollo y confirmación por familias,
+   congelar el diseño y probar transferencia a familias nuevas. El panel R31 de
+   128 ya observado no sirve como nueva confirmación. Mantener cerradas las
+   reservas R27 fold0 y R21/R22 hasta un protocolo específico.
+4. Solo después evaluar aporte a la base completa y recuperación de candidatas
+   fuera de la lista. Las estructuras fuera del catálogo requieren otra etapa
+   de generación y una evaluación independiente. RL no sustituye esa evaluación.
+
+No aumentar épocas o GPU automáticamente ante estos resultados. Primero hace
+falta una señal reproducible y dependencia real del espectro; después tendrá
+sentido invertir en mayor escala y estudiar elementos o enlaces poco comunes.
+
+TRAZABILIDAD
+experiments/r31_spectrum_structure_pilot/RESULTS.txt
+experiments/r31_spectrum_structure_pilot/REPORT_CLARIFICATIONS.txt
+experiments/r31_spectrum_structure_pilot/results/evaluation.json
+experiments/r31_spectrum_structure_pilot/closeout_manifest.json
+experiments/r31b_learning_control/RESULTS.txt
+experiments/r31b_learning_control/audit.json
+experiments/r31b_learning_control/closeout_manifest.json

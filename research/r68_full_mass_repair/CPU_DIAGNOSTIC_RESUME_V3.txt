@@ -1,0 +1,33 @@
+CPU diagnosticv3: continue only query indices18 and19
+
+Source: experiments/r68_full_mass_repair/pubchem_catalogue_preflight_v3.py
+SHAeb55be6cc2b17b9a278dd89dc6c5d1ce5a838051135eb2cc79adf43c2855ef77
+CLI identical to v2: --payload DIR --resume-report PRIOR_JSON
+  --input-root /kaggle/input --output-root /kaggle/working --max-seconds1050
+Prior report must have SHA068578ac5d1dd57676cbda10dcd38a76c7daff8e631daf9c477f296286fdf82b.
+Outputs: r68_pubchem_catalogue_diagnostic_v3.json and
+         r68_pubchem_invalid_candidates_v3.jsonl.
+
+Contract
+- Verify prior source/input hashes and18 committed query windows' catalogue
+  byte hashes without interpreting candidate identities again.
+- Empty window17 has counts={} in v2; it correctly contributes zero rows.
+- Check prior run totals against its own completed_processing_order. Exact
+  prior partial amount:65690 inspected−62476 committed=3214 rows of query18.
+  Do not subtract combined first18 windows from current-run counters.
+- Process18 and19 only, preserving the same inspector and memoization rules.
+- A dedicated ControlledBudgetExhausted exception saves INCOMPLETE and returns
+  normally (exit0). It cannot be confused with an unrelated TimeoutError or
+  other exception. Unexpected exceptions save incomplete state and propagate.
+- COMPLETE requires all20 unique committed indices. Process success alone
+  must never be interpreted as the20-window gate passing.
+
+Tests: checks/PUBCHEM_CATALOGUE_PREFLIGHT_V3_TESTS.json.
+Actual child-process tests on invented fixtures verified: completed20 exit0,
+budget-exhausted18 exit0, and unexpected error18 nonzero. Prior18 hash checks,
+empty-window handling, accurate partial counters and no reclassification of
+completed windows also passed. No real query values or answers used by tests.
+
+No new production masking policy, weights, ranking, GPU or external launch.
+This continuation closes missing catalogue inspection; it is not a model
+experiment or a proof that the full .480 integration now completes.

@@ -1,0 +1,52 @@
+R65-E recomendado después de R65-D; todavía no preparado ni lanzado.
+
+Hipótesis: el objetivo actual aprende diferencias generales y preferencias de
+estructura, pero puede no dedicar suficiente aprendizaje a las diferencias entre
+isómeros cercanos. La señal espectral global existe; en20pares cercanos no superó
+al encoder, con17pares favoreciendo la misma molécula para ambos espectros.
+Esto es motivación de desarrollo, no demostración de una causa única.
+
+1. Censo FIT exclusivo y manifiesto, estimación15-30min.
+   Usar las identidades de entrenamiento supervisado R34/R63, excluyendo todos
+   los grupos de desarrollo/reserva bajo el contrato vigente. Encontrar pares
+   reales de igual fórmula/masa/carga, con huellas diferentes, espectros timsTOF
+   y aducto/energía comparables; estratificar por similitud y mismo esqueleto.
+   Elegir por hashes/estructura, nunca por errores de los20casos observados.
+   Verificar identidades canónicas, alias y firmas espectrales. Registrar cantidad
+   efectiva de fórmulas, identidades y pares: no simular volumen duplicando vistas.
+   El tamaño y duración del entrenamiento se fijan después de medir este soporte.
+
+2. Piloto controlado, preparación20-40min; ejecución orientativa20-40min, a medir.
+   Cada pareja aporta ambos sentidos, con las mismas dos candidatas. Separar
+   aprendizaje de corrección de sesgos de estructura de discriminación espectral.
+   Inicialización común en el endpoint R65-C prefijado65065, sin elegir la mejor
+   semilla del panel. Misma secuencia de parejas y candidatos, pérdida y pasos.
+   BrazoF: encoder congelado, aprende la cabeza.
+   BrazoU: misma cabeza, permite aprender la última capa global del encoder.
+   Mantener un rival de continuación ordinaria y medir su coste antes de decidir
+   el presupuesto; no atribuir mejoras a balanceo sin ese control. Limitar brazos
+   a los que puedan ejecutarse con comparaciones interpretables.
+   Conservar una evaluación amplia de ranking para detectar regresiones, además
+   de los pares. Si se usa conservación de logits/objetivo auxiliar, fijar el peso
+   y la fuente FIT antes del piloto, sin búsqueda en desarrollo.
+
+3. Comprobaciones técnicas y regla de avance.
+   La representación verdadera no debe usarse como filtro de inferencia abierta;
+   los pares con respuesta garantizada son supervisión/diagnóstico únicamente.
+   Verificar flujo de gradientes solo a parámetros permitidos, score inicial
+   idéntico, sensibilidad al espectro, cancelación del prior, memoria, tiempo y
+   convergencia en una prueba FIT descartada. Todos los datos de evaluación quedan
+   fuera de la preparación de parejas, aprendizaje, reponderación y augmentation.
+   Fijar endpoint y comparaciones antes de puntuar. Si no aprende, diagnosticar
+   antes de prolongar; no incrementar epochs/capacidad por inercia.
+
+4. Evaluación posterior,15-30min.
+   Mantener el control de residual intercambiado y prior; informar daño/ganancia
+   en ranking amplio, pares comparables, mismo esqueleto y rareza. R65-D es un
+   panel observado y pequeño en su estrato difícil, no una confirmación nueva.
+   Replicar una señal con semillas y comprobar incremento sobre base pública
+   adecuada antes de cualquier submission. No usar la reserva para explorar.
+
+CPU1, Torch<=6GiB, disco>=20GiB, GPU local/Kaggle según medición. Sin NIST ni
+exploit de molecule_id. Mantener reminders PAUSADOS. No se lanzó un entrenamiento
+por guardar este diseño; no reiniciar runners de R65-C/D ya completados.

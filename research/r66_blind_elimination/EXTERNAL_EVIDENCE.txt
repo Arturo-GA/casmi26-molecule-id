@@ -1,0 +1,172 @@
+R66 — evidencia externa y descarte químico trazable
+5 de noviembre de 2026. Revisión de fuentes, sin consultas individuales,
+sin respuestas, sin reservas, sin entrenamiento ni descargas de catálogos.
+
+Conclusión
+
+La idea de Arturo es científicamente útil como estudio de adquisición de evidencia:
+para cada consulta registrar qué observación excluye una estructura y qué información
+falta para separar las restantes. No demuestra que cada átomo pueda identificarse
+individualmente. Debe distinguirse filtrar fórmulas de distinguir conectividades con
+la misma fórmula. La masa puede resolver lo primero sin resolver lo segundo.
+Un resultado positivo del análisis asistido requiere después demostrar que sus datos
+son accesibles de modo reproducible y que el criterio se traslada a casos nuevos.
+
+1. Masa correcta y tolerancias
+
+PubChem ofrece búsquedas por molecular_weight, exact_mass y monoisotopic_mass.
+MolecularWeight usa pesos atómicos promediados por abundancia natural; no equivale
+a una masa monoisotópica HRMS. Su API distingue además ExactMass y MonoisotopicMass,
+especialmente relevante en composiciones isotópicas. Se debe almacenar el campo
+preciso usado, unidades, versión y procedencia, no una columna genérica 'peso'.
+Fuentes primarias:
+https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
+https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest-tutorial
+
+Para una hipótesis de ion [nM + A]^z, comprobar m/z_teórico =
+(n * masa_neutra + masa_iónica_neta_del_aducto)/abs(z), respetando pérdidas,
+carga formal, masas de protones/electrones y multiplicidad. Error en ppm =
+1e6 * (m/z_observado - m/z_teórico)/m/z_teórico. Es una definición de cálculo,
+no una tolerancia universal. No imponer un umbral ppm nuevo después de ver verdad.
+Múltiples aductos deben dar masas neutras compatibles; una discrepancia identifica
+un problema de representación, asignación o medición antes de descartar química.
+Los átomos del aducto no se pueden atribuir automáticamente a la molécula.
+
+El aducto informado afecta toda la inferencia. La documentación de SIRIUS muestra
+que algunas asignaciones de aducto dan evidencia indistinguible: una pérdida puede
+proceder del aducto o de una parte covalente. Su importador actual tampoco soporta
+dímeros y cargas múltiples. Por tanto, no enchufar SIRIUS sin auditar dominio.
+https://v6.docs.sirius-ms.io/adducts/
+
+2. Lo que permiten —y no permiten— los picos
+
+Inferir varias fórmulas precursoras plausibles y fórmulas de fragmentos con errores
+de masa explícitos. El candidato verdadero no debe inyectarse usando su fórmula.
+Comprobar conteos elementales y valencia bajo cada hipótesis de ion; no excluir
+átomos poco comunes porque el catálogo o una regla de elementos frecuentes los
+ignore. Reglas DBE/valencia dependen de clases de elemento/carga admitidas.
+MIST-CF es antecedente primario de inferencia fórmula/aducto a partir de MS/MS;
+no se evaluaron aquí su código, licencia, datos ni pesos para incorporarlos.
+https://arxiv.org/abs/2307.08240
+
+Las pérdidas de agua, CO, CO2 o NH3 son hipótesis, no identificadores únicos de un
+grupo funcional o de una posición. Las fórmulas tampoco determinan por sí solas
+la estructura del fragmento. MS-FINDER incorpora explícitamente reordenamientos
+de hidrógeno; un estudio de espectroscopia de fragmentos encontró errores de
+asignación estructural en una muestra pequeña de bibliotecas in silico. Es motivo
+para conservar alternativas, no prueba de que todos los simuladores sean inútiles.
+https://pubs.acs.org/doi/10.1021/acs.analchem.6b00770
+https://doi.org/10.1038/s42004-024-01112-7
+
+Preferir evidencia positiva reproducida entre mediciones a 'no vi el pico, descarto'.
+Conservar energía y unidad, instrumento, aducto y ruido. Energía de colisión no es
+energía de un enlace; intensidad tampoco es una medida directa de su fuerza.
+No tratar un pico MS/MS separado por ~1 o ~2 Da como envolvente isotópica MS1
+confirmada. Tampoco inventar tiempo de retención, CCS o MS1 si no están medidos.
+
+Filtro duro propuesto: identidad duplicada bajo métrica, estructura ilegible o
+incompatibilidad de masa bajo un contrato de ion/tolerancia documentado.
+Filtro blando: compatibilidad de fragmentos, pérdidas, dependencia de energía,
+frecuencia bibliográfica, pertenencia a una familia o a un catálogo natural.
+La clasificación duro/blando anterior es recomendación de este análisis, no resultado
+experimental. Registrar también cuántos candidatos elimina cada paso y su motivo.
+
+3. Información externa que se puede investigar sin afirmar que ya es señal nueva
+
+PubChem: estructuras, fórmulas, masas y anotaciones con procedencia. API para rangos
+de masa y fórmula; guardar respuestas crudas, fecha, URL, parámetros y hash. Anotaciones
+dependen del contribuidor: la web oficial advierte condiciones de fuente y excepciones
+a descarga masiva. El número de patentes o sinónimos es prior documental, no evidencia
+espectral. No usarlo para convertir moléculas frecuentes en respuestas garantizadas.
+https://pubchem.ncbi.nlm.nih.gov/docs/data-sources
+https://pubchem.ncbi.nlm.nih.gov/assay/assaydownload.cgi
+
+GNPS: espectros aportados directamente llevan por defecto CC0; las bibliotecas de
+terceros requieren comprobación propia. Las bibliotecas 'suspect' son anotaciones
+propagadas, no equivalentes a estándares medidos. Separar ambos niveles. Una coincidencia
+con un espectro de la misma molécula es recuperación de biblioteca, no deducción de novo;
+registrarla de esa manera, y no ocultar si el espectro de consulta ya está publicado.
+https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/
+https://gnps.ucsd.edu/ProteoSAFe/libraries.jsp
+
+MassBank: la licencia se especifica por registro. El formato admite CC0, CC BY y
+variantes con restricciones; no asumir licencia única para toda una descarga.
+Fuentes útiles de espectros con instrumento/aducto/energía documentados, sujetos a
+auditoría de duplicados y procedencia. El hecho de ser formato MSP no significa
+procedencia NIST; igualmente, ser un espejo público no garantiza ausencia de NIST.
+https://github.com/MassBank/MassBank-documentation/blob/dev/MassBankRecordFormat.md
+
+COCONUT: la página de descargas de noviembre de 2026 declara CC0 y ofrece CSV/SDF
+mensuales y tablas de grupos funcionales/esqueletos. Los términos separan software
+MIT de datos y preservan restricciones de dueños originales. No inferir que una copia
+antigua de Kaggle tenga la licencia de esta versión: fijar release y procedencia.
+No sustituye una biblioteca espectral; puede ampliar candidatos, no demostrar identidad.
+https://coconut.naturalproducts.net/download
+https://coconut.naturalproducts.net/terms-of-service
+
+No se descargó ni utilizó NIST, ni pesos nuevos de origen no auditado.
+
+4. Qué hace YA la base .480: no vender masa/fragmentos como novedad
+
+La fuente archivada del .480 y su comparación establecen que el congelado inferior
+es el mismo del .479 y añade un segundo scorer compatible Sanpier. El hook requiere
+esa arquitectura; NO admite directamente nuestro R34. El punto 4 del antiguo
+submissions/public_base_0480_ensemble/PROTOCOL.txt quedó corregido en STATUS.
+
+Referencias locales inspeccionadas:
+- submissions/public_base_0480_ensemble/PROTOCOL.txt: linaje y ensemble; con corrección arriba.
+- research/review_20261103/alexchilton_0480/casmi26-lb-0-480-neural-ensemble.ipynb: fuente original.
+- experiments/r61_full_base_contract/source/frozen_0465.ipynb: copia adaptada para evaluación;
+  NO confundir su cambio a fold0 con el checkpoint de producción.
+- source/neural_scores.py: encode_spectra incluye precursor, aducto, modo y energía;
+  promedia evidencia de los espectros y compara representaciones candidatas.
+- source/consensus.py: fusión de rangos y mecanismo opcional de rescate de cola.
+- source/outsiders.py: recuperación de candidatas que los motores dejaron fuera.
+
+En frozen_0465.ipynb (índices de celda desde cero):
+cell39:3 calcula chem.neutral_mass(precursor_mz, adduct); 12–16 usa mediana de masas
+neutras, 19–26 conserva espectros/metadatos y llama al motor.
+cell31 describe candidatos COCONUT/ChEBI/LIPID MAPS/train y evidencia de biblioteca,
+análogos, fingerprints y MetFrag-lite.
+cell26:12–14 declara gate de biblioteca 0.9 y cinco slots de PubChem; comentarios
+1–7 documentan top5000, fingerprints y simuladores. Estos límites específicos son
+del linaje archivado; verificar ejecución/versión antes de atribuir un fallo causal.
+cell51 y cell52: fragmentos para huecos sin simulación, GLACIER e ICEBERG, fusión
+y corte a 25. cell26 y39 ya contienen popularidad, fuente natural y literatura.
+
+Oportunidad real a medir: evidencia externa que amplíe candidatos ausentes; soporte
+de aductos/energías que el motor aproxima; contradicciones químicas específicas que
+sus scores ignoran; distinguir incertidumbre real de veto prematuro. Que estos
+huecos existan como posibilidades no demuestra que expliquen nuestros errores.
+
+5. Registro ciego recomendado por cada consulta y decisión
+
+Antes de abrir respuestas: fijar panel y hash, IDs opacos, sin grupo de dificultad,
+sin fuente identificadora, sin rango/acierto de la base. Mezclar controles correctos
+para no asumir que todo líder de la base está mal. Ver solo columnas disponibles en
+test; fórmula/masa derivadas de la respuesta quedan fuera.
+
+Guardar, de manera incremental y con fecha/hash:
+- observación exacta: precursor/aducto/carga/energía/picos y archivo de procedencia;
+- hipótesis química y alternativas compatibles; incertidumbre no calibrada si aplica;
+- pregunta externa, consulta enviada, fuente/versión/licencia y respuesta descargada;
+- qué candidatos añade, excluye o reordena; evidencia positiva y contradictoria;
+- dependencia: medición nueva, dato de catálogo, espectro de referencia, modelo o regla;
+- si la evidencia está ya en la base y si se podría ejecutar offline;
+- lista final hasta25 SMILES sin duplicados de identidad, justificando sobre todo
+  las posiciones que cambian y dejando constancia de empates no resueltos;
+- congelado antes de revelar verdad, después evaluación separada de fallos/controles.
+
+No guardar una supuesta transcripción del pensamiento interno. Guardar una justificación
+verificable: observaciones, fuentes, reglas aplicadas, alternativas y decisión final.
+No generar justificaciones después de conocer la verdad y llamarlas razonamiento ciego.
+
+Kaggle acepta datos externos públicos pero evalúa notebooks con Internet desactivado
+y límite de9h en CPU/GPU; una herramienta online del analista no equivale a un modelo
+desplegable. Para entrenar un alumno, empaquetar evidencia permitida de forma general,
+no respuestas recuperadas caso por caso durante evaluación.
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview
+
+Alcance del informe: inspección de documentación/código y fuentes primarias en web.
+No prueba ejecutada de estas herramientas, no validación de un clasificador nuevo,
+no aprobación legal general de fuentes o pesos, no revisión de moléculas particulares.

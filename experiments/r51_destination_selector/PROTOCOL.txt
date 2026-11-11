@@ -1,0 +1,53 @@
+R51 — Aprender fiabilidad para el scorer destino, 2026-11-04
+
+R49 descarto la transferencia directa de pesos R46 al scorer publico. R50 midio
+31/312consultas rescatables por una vista oracular y techoMRR+.08824, sin afirmar
+que se pueda aprender. R50 auditado; modelos/pools/vistas ya observados.
+
+Hipotesis: el objetivo de entrenamiento del selector debe ser la identificacion
+del scorer destino. No se transfieren embeddings Sanpier entre checkpoints:
+refit y holdout fueron inicializados independientemente y sus coordenadas no son
+comparables. Usamos SIEMPRE las features R34 fijas346, con semantica/encoder iguales.
+
+Datos congelados por R50:2054fit elegibles, retirando171sin negativos validos quedan
+1883(aprox8k espectros),116A/129B. TimsTOF,CE conocida,>=2vistas, identidad retenida
+por Sanpier y fuera de sus1000de seleccion, alias auditados. Fit,A,B,R49 outer312
+disjuntos por identidad/esqueleto. Negativos solo R34fit; max8 de los ya congelados
+R46, sin alias. Pool con verdad inyectada SOLO en entrenamiento supervisado.
+ValidacionA/B conserva TODO el pool abierto R36/internal, sin anadir la verdad.
+No reservas. Todos estos paneles son desarrollo observado; R33 selecciono su
+pretraining en outer. No afirmacion de confirmacion independiente o de rareza.
+
+Experimento pareado: tres semillas510,511,512, cuatro redes con arquitectura y
+presupuesto iguales. Gate pequeno: project346->128, contexto promedio por query,
+concatenar local/contexto256->128->64->1, GELU/dropout.1, salida inicial cero para
+pesos uniformes exactos. Softmax solo entre vistas validas, max6. Permutacion
+equivariante; sin IDs, formula verdadera, fuente o estructura como inputs.
+public_context: CE de candidatos del scorer Sanpier best_validation fijo.
+own_context: CE de candidatos de R34 fijo, como control de objetivo, score/10.
+metadata_public: mismo gate, anular representation320 y quality4, conservar22
+condiciones/aducto/instrumento; CE del scorer publico.
+shuffled_public: mismo gate/supervision publica, barajar asociacion score-vista
+dentro de query y batch; preserva candidatos, respuesta y distribucion.
+Todos: .01*KL(pesos||uniforme), dropoutvistas.20, rescatar1si se vacia; AdamW
+lr3e-4/weight_decay.01, batch64,16epochs,clip1,FP32,warmup5%+cosine floor.1.
+No backprop a R34 ni Sanpier. Las features del query y scores candidatos se
+cachean una vez. Baseline uniforme usa las mismas vistas/candidatos.
+
+Seleccion por semilla/arm SOLO en A: epoch0 elegible; maxMRRcon guardas Top1>=
+uniforme-.01 y Recall25>=uniforme-.005; empate conservar anterior. Ningun alpha
+ni arquitectura elegida usando B/R49. Primario public_context media3semillas.
+Congelar9? NO:12checkpoints (4arms x3semillas) antes de B.
+Filtro de desarrollo B: deltaMRR>=.005,Top1>=-.01,Recall25>=-.005,3semillas delta>=0,
+public_context no inferior a own_context ni shuffled_public en MRR promedio.
+Reportar IC95bootstrap5000scaffolds semilla46046. Por N129 es un filtro de
+desarrollo; la inferencia en outer312 se hace SOLO si pasa, sin reajustar nada.
+Outer exige deltaMRR>=.005 e IC95inferior>0, guardas anteriores, superar control
+pesos barajados IC95>0 y ensemble publicorefit+largo deltaMRR>=0. Si pasa, sigue
+evaluacion fullstack; R51 solo nunca autoriza afirmar mejoraLB o enviar.
+Si B falla, parar sin evaluar nuevo gate en R49; documentar y cambiar hipotesis.
+
+Auditoria: hashes, aliases/roles, controles uniformes, CPU/GPU y permutaciones,
+objetivos distintos pero igual presupuesto, cache de scores reproducible, JSON/NPZ
+sin dtypeobject. No reintento automatico. CPU1,Torch6GiB,disco>=20GiB.
+ETA1-2h total (domina preparacion de estructuras), ajustar con benchmark.

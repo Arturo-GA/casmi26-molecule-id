@@ -1,0 +1,108 @@
+CASMI 2026 — contraste de la revisión externa, 2 de noviembre de 2026
+
+La revisión de Claude es útil y su diagnóstico central está respaldado: aún no hemos demostrado una mejora propia que se transfiera a la base comunitaria completa y a moléculas no expuestas. Las elecciones de R16–R20 no permiten prometer una medalla ni concluir que sabemos reconstruir moléculas nuevas. R23, que sí puso el criterio del asistente encima de una base fuerte, empeoró el resultado. La prioridad debe pasar de aumentar el tamaño del maestro/alumno a medir la información que falta y construir una validación que pueda distinguir mejoras reales.
+
+Este contraste distingue tres cosas: resultados reproducidos, errores documentales corregidos e interpretaciones que todavía requieren evidencia. No selecciona pesos nuevos ni cambia una submission.
+
+1. Estado real del notebook
+
+Kaggle R21→R22, versión 3, terminó con ERROR en 2454,719 s (40 min 55 s). Las 480 listas parciales coincidieron exactamente con v2. Después falló la celda congelada 50: otra comprobación exigía que Engine2 tuviera lista para todas las consultas. Para una consulta ya se había demostrado que los cuatro catálogos no ofrecen candidatos dentro de ±30 ppm. La reparación anterior corrigió la primera comprobación, pero omitió esta segunda y dos accesos posteriores a listas ausentes. Es un error nuestro de adaptación.
+
+No se llegó a calcular el resultado científico de R21 y R22 NO entrenó con datos reales. Por tanto, esto no confirma ni refuta la hipótesis de R21. Se recuperaron las salidas y el checkpoint completo de Engine1. La reparación v4 conserva las 480 consultas, registra 479 listas reales y una abstención, y reutiliza los seis canales. Se exige igualdad exacta de rankings en dos fronteras de ejecución.
+
+Validación de v4: 17 controles negativos del contrato de recuperación, reproducción local del fallo real en la línea 23 de la celda 50 y tres controles adicionales del postflight; todas las celdas compilan. La prueba del postflight verifica las guardas y la exportación; tres campos intermedios son fixtures estructurales, no una reproducción local de toda la inferencia. La igualdad científica completa se exige también en Kaggle antes de continuar.
+
+Estado de lanzamiento: ver experiments/r21_signal_confirmation_gpu_v4/launch_state.json. Al redactar este informe, la subida está bloqueada por revisión automática y se pidió autorización específica para el paquete privado de 25,6 MB. No se lanzó v4. Estimación si se autoriza: 30–90 min para R21 y otros 30–90 min para R22. No es una submission de competición.
+
+2. La ablación de Claude se reproduce
+
+Se archivaron sin cambios siete archivos originales con SHA256. Se ejecutó su script con Python aislado y CPU a un hilo: el JSON resultante coincide exactamente. Después se extrajeron las funciones originales de ranking/consensus del código público y se recomputaron sus órdenes, sin sustituirlas por la fórmula escrita en el informe. También coincidieron.
+
+Sobre las 384 consultas de confirmación de R10:
+
+Variante                              MRR@25      Top1
+Base final atribuida a 0,479           0,421494    132
+Sin prior documental                  0,427920    132
+Fusión V2, pesos 0,25/0,50             0,433306    132
+Fusión V1, pesos 0,25/0,25             0,434284    132
+Congelado atribuido a 0,465            0,432242    132
+Solo scorer neural                    0,171211     25
+Azar en las listas finales            0,099771    10,04 esperados
+Oráculo de orden, mismo conjunto      0,653646    251
+
+Quitar el prior mejora MRR en +0,006426, IC95 por remuestreo de esqueletos [0,001557; 0,009705]. Mejora 52 moléculas y empeora 12; la frase del informe que invierte estos dos grupos es una errata. El congelado supera al resultado final en +0,010748, IC95 [0,004399; 0,018747]. No cambia Top1: las diferencias afectan a la posición de respuestas que ya estaban más abajo.
+
+Es una ablación retrospectiva de reordenación sobre los mismos 25 candidatos finales. No demuestra que ejecutar un motor solo produzca ese mismo conjunto, ni que excluirlo antes de recuperar candidatos tenga ese resultado. El prior se resta a partir del orden final; no se recalculó su tabla original. El panel es GNPS Orbitrap, sin energía de colisión disponible, y las variantes se examinan después de conocer R10. No se pueden elegir estos pesos y presentar después el mismo panel como confirmación nueva. Tampoco se puede extrapolar la dirección del efecto al test de Kaggle o a consultas con coincidencias directas en biblioteca.
+
+Matiz sobre el scorer neural: está muy por debajo del ensemble, pero no es equivalente al azar. Su ventaja sobre el azar es +0,071440 MRR, IC95 [0,051558; 0,095143] en un cálculo separado con 5000 remuestreos de esqueletos. La fila de azar del script muestra Top1=0 porque aplica la comprobación RR==1 al RR esperado; el Top1 esperado correcto es 251/25=10,04. No altera las comparaciones principales.
+
+Otro matiz: el peso w_top=0,25 no impide matemáticamente cambiar al líder. Con líder base en rango neural 25 y segundo base en rango neural 1, la función pública promueve al segundo. Que determinados brazos conserven 132 aciertos no constituye una garantía general de preservar el líder.
+
+3. Qué nos dice R10 sobre dónde falla el sistema
+
+De 384 consultas, 133 no tienen la respuesta en la lista final de 25: ningún reordenador restringido a esa lista puede resolverlas. De esas 133, 28 sí aparecen en la unión de candidatos observada y 105 no. Esto describe los candidatos recuperados en R10; no demuestra ausencia en todos los catálogos disponibles.
+
+De las 251 respuestas presentes, 132 ya están primeras y 119 necesitan mejor orden. En 93 de esos 119 errores (78,2 %) gana una molécula de la misma fórmula; en 78 solo hay isómeros por delante de la respuesta. La mediana de candidatos de la misma fórmula es 23. La dificultad entre isómeros es central, pero no corresponde atribuir a R10 una proporción del 85–95 %: esa cifra procede de otros paneles.
+
+PubChem es la única fuente que contiene la respuesta en 71 de los 251 casos recuperados. Es una razón concreta para estudiar cómo se activa y recorta ese canal. No autoriza ensancharlo indiscriminadamente: R19 ya mostró el daño de añadir distractores sin una señal que permita elegirlos.
+
+Las clases 2 y 3 siguen sin una demostración de mejora nuestra. Desconocemos las proporciones ocultas; no es válido fijar un techo de leaderboard suponiendo que las clases pesan lo mismo. Un conjunto de moléculas ausentes de un catálogo concreto tampoco es automáticamente una evaluación válida de reconstrucción de estructuras nuevas.
+
+4. R16–R23: qué conservar y qué retirar de la interpretación
+
+R16–R20 sirven como desarrollo de hipótesis y ejemplos de decisiones sobre candidatos. No son reconstrucción de novo, ni evaluación sobre la base completa atribuida a 0,479. El catálogo cerrado, la selección de desacuerdos, las reglas sencillas para elementos raros y la disponibilidad de líderes automáticos correctos limitan la interpretación. Las ganancias en fuentes externas no bastan para prometer transferencia a Enveda. Debe mostrarse el aporte por encima del rival automático relevante, no solo contra una semilla más débil.
+
+R23 fue un piloto de 100 consultas, no el plan de 1000–2000. La base acertó 98/100 y el maestro 93/100: una corrección y seis daños, MRR 0,990000→0,961667. No justifica entrenar un imitador ni convertir las explicaciones en etiquetas positivas. Más ejemplos del mismo régimen saturado no resuelven la exposición de los modelos.
+
+Las 100 identidades de R23 estuvieron en el refit final del modelo público, algo ya documentado. Se retiraron coincidencias por la clave de identidad usada por el proyecto, pero ese retiro no borra lo aprendido durante el entrenamiento. Las 14 consultas con similitud de biblioteca ≥0,87 son una alerta para auditar posibles alias, no una prueba de que quedaron las mismas estructuras. Hace falta recuperar las referencias emparejadas y comparar estructura normalizada, sal y esqueleto. Moléculas distintas también pueden tener espectros muy parecidos. El retiro por clave tampoco demuestra por sí solo un enmascarado completo por estructura desalada.
+
+Las auditorías computacionales escritas por el mismo agente verifican consistencia interna; no deben presentarse como una revisión externa independiente. Los archivos *.review.txt son volcados de código para inspección, no certificados de revisión. R14 fue una ejecución de integración en 12 consultas visibles y protegidas; no constituye confirmación científica ni rescata el gate fallido de R13.
+
+5. R21: el survey estaba mal; la selección sí se puede reconstruir
+
+La crítica del conteo imposible es correcta. El survey de v2 conserva 319 para fórmula y esqueleto nuevos, pero ese valor es de v1. El recuento correcto de v2 es 78, dentro de 174 consultas con esqueleto nuevo. También es inconsistente el contador de claves históricas: se reconstruyen 58827, no 59191.
+
+Un script custodio reprodujo desde v1, las exclusiones fijadas y el recálculo de novedad el objeto completo del reservorio v2, incluidos sus campos: 951 identidades, cero registros diferentes, 250 exclusiones. En las 480 consultas seleccionadas hay cero coincidencias con las identidades históricas fijadas y cero errores en las banderas de novedad. Se volvió a ejecutar audit_inputs.py y pasó el gate de selección. R21 conserva 256 consultas, de las cuales 128 tienen esqueleto históricamente nuevo; R22 conserva 224, con subconjunto estricto de 43.
+
+El programa custodio lee los reservorios para computar agregados; no exportó identidades verdaderas, SMILES, respuestas por consulta ni predicciones al asistente. No se evaluaron las reservas R21/R22. Esto permite corregir la documentación sin usarlas para elegir un modelo.
+
+El código archivado de selección estaba incompleto como receta de reproducción de v2. audit_selection_and_feasibility.py documenta y ejecuta ahora la reconstrucción. No se reescribieron los archivos congelados, sus hashes ni el payload ya ejecutado. ERRATA_R21_SURVEY.txt enlaza el recuento y las limitaciones.
+
+Las etiquetas de confirmación y consultas sí comparten dataset privado. El cegamiento actual depende del orden del programa y de congelar predicciones antes de leer respuestas, no de una barrera de permisos. Una evaluación futura debe separar el custodio de respuestas y el proceso que produce predicciones. No debo describir esta separación actual como inaccesibilidad física.
+
+6. El experimento principal propuesto no pasa su propia prueba previa
+
+Hay 250 identidades de np-examples. Las 250 están en el roster de Sanpier, pero solo 18 en su split de validación. Cualquier intersección adicional con el fold held-out de FPNet tendrá como máximo 18. Por tanto, el mínimo propuesto de 50 no se puede cumplir con esa construcción. No deben gastarse dos corridas de 4–5 h en ese panel.
+
+El código de entrenamiento y el roster de splits de Sanpier están disponibles localmente. Es posible auditar el checkpoint de validación frente al refit final. Sin embargo, usar los checkpoints held-out de dos componentes no vuelve automáticamente no expuestos a los restantes motores de la base. Además, el checkpoint elegido por desempeño en validación tiene selección indirecta sobre ese split. Debe elaborarse una matriz de exposición por consulta y por motor, con estado desconocido cuando falte procedencia.
+
+El criterio propuesto C al menos 0,1 por debajo de A mediría exposición o desajuste de checkpoints, pero no basta para validar un instrumento parecido al test. También se requieren tamaño efectivo, dominios comparables y estabilidad de las conclusiones; no conviene elegir después el panel que produce la caída deseada.
+
+7. Siguientes pasos propuestos, con decisiones explícitas
+
+Primero, cerrar R21/R22 con el protocolo congelado, sin nuevas rejillas sobre su reserva. R21 compara calidad contra cobertura y conectividad contra calidad y controles; un resultado inconcluso no autoriza ajustar el mismo panel y llamarlo confirmación. R22 ya tiene brazos lineal, neural y señal mezclada, tres semillas y alfa elegido en validación. Su informe deberá mostrar el alfa por modelo, incluidos los ceros, y los controles, sin ocultar resultados nulos. Si no supera los rivales mínimos, se archiva y no se envía.
+
+Segundo, priorizar la propuesta de información entre isómeros usando espectros reales. Preparación/ejecución CPU estimadas en 2–4 h, pendiente de fijar el protocolo; aún no iniciada. Formar pares de estructuras distintas según la métrica, con igual fórmula, aducto, instrumento y energía comparable, y compararlos con réplicas de la misma molécula. Fijar antes del análisis tolerancia de masa, normalización y criterio de indistinguibilidad. No confundir pares repetidos con observaciones independientes: intervalos por molécula o familia. Separar energías ausentes y no sustituirlas silenciosamente por una energía conocida. Medir qué evidencia mejora al usar varias energías o aductos sobre los mismos pares, y qué información ya captura cada componente de la base.
+
+Ese estudio puede identificar un nicho con información disponible pero mal utilizada: fragmentos que distinguen isómeros, su aparición por energía, pérdidas neutrales o consistencia entre aductos. Si los espectros medidos son indistinguibles, primero estudiar representación, ruido y empates. Un umbral del 50 % no prueba por sí solo que todos los reordenadores sean inútiles; sí limita ese régimen de datos y puede cambiar la prioridad hacia recuperación.
+
+Tercero, diseñar un panel con procedencia por motor y casos realmente no expuestos, o declarar explícitamente que solo mide mejora incremental. Estimación inicial de auditoría CPU: 1–3 h; no prometer cuántas consultas quedarán. Fijar desarrollo y confirmación separados por identidad y esqueleto, y estratos de instrumento/energía. Custodiar las respuestas fuera del entorno de inferencia. Empezar por una prueba pequeña de funcionamiento y solo después autorizar el coste de GPU de las ablaciones completas.
+
+Cuarto, estudiar recuperación condicional: los 28 casos recuperados fuera de los 25 finales son distintos de los 105 que no aparecen en la unión. La activación de PubChem, el recorte de candidatos y el orden dentro de la misma fórmula merecen mediciones separadas. No mezclar una ampliación del catálogo con un nuevo reordenador y atribuir todo el efecto a una sola señal. El objetivo es una mejora complementaria que sobreviva a nuevas bases de la comunidad, no una ganancia retrospectiva sobre R10.
+
+Las propuestas segunda a cuarta no están lanzadas. El objetivo de plata sigue siendo una aspiración; no hay evidencia suficiente para asignarle una probabilidad numérica fiable a partir de estos paneles.
+
+8. Evidencias y reproducción
+
+Dentro de research/review_20261102:
+- external_source_manifest.json: origen y hashes de los archivos de Claude.
+- external/: informe, hipótesis previas y prueba original conservados.
+- replication/: ejecución de exp3_pretest.py, JSON, CSV y texto reproducidos.
+- audit_external_claims.py / independent_claims_audit.json: funciones originales, azar, pesos, isómeros y similitud de R23.
+- audit_selection_and_feasibility.py: reconstrucción custodio y viabilidad del panel propuesto.
+- r21_selection_recount.json / r21_input_gate_rechecked.json: selección, exclusiones y campos obsoletos.
+- proposed_panel_feasibility.json: las 18 identidades NP de validación.
+
+Los scripts se ejecutaron con .venv/Scripts/python.exe -I, CPU a un hilo, sin GPU local ni submissions. El script custodio solo exporta agregados; no ejecutar herramientas que vuelquen sus reservorios. La reproducción del pretest emplea los resultados ya conocidos de R10, nunca las reservas de R21/R22.
+
+Se corrigió docs/ESTRATEGIA_INVESTIGACION.txt: R10 no confirmó R8. CLAUDE.md distingue E9 histórico 0,397 del recálculo archivado el 29-oct: E9 0,393; E10 0,390; E11 0,387. No se hizo una consulta nueva al leaderboard para esos puntajes ni se borraron las entradas históricas de STATUS.

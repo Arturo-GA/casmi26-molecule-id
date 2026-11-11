@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Kaggle\CASMI 2026\experiments\r21_connected_evidence\run.py", line 66, in <module>
+    if args.preflight:preflight(data)
+                      ^^^^^^^^^^^^^^^
+  File "C:\Kaggle\CASMI 2026\experiments\r21_connected_evidence\run.py", line 17, in preflight
+    a,b=score(data,ref['indices'][start:start+8]);got.extend(a);control.extend(b)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\Documents\Codex\2026-10-04\https-github-com-arturo-ga-https\work\rsna-active\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Kaggle\CASMI 2026\experiments\r21_connected_evidence\gpu_features.py", line 115, in score
+    b=data.batch(indices);a=assignments(b)
+                            ^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\Documents\Codex\2026-10-04\https-github-com-arturo-ga-https\work\rsna-active\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Kaggle\CASMI 2026\experiments\r21_connected_evidence\gpu_features.py", line 41, in assignments
+    carriers=carrier_table[b['adduct'].clamp(min=0)]
+             ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: tensors used as indices must be long, int, byte or bool tensors

@@ -1,0 +1,187 @@
+CASMI — revisión del 29 de octubre de 2026
+Alcance: lectura del foro y código; perfilado de metadatos y auditoría de un shard.
+No se ejecutaron modelos, entrenamiento, notebooks de terceros ni submissions.
+CPU local limitada a un hilo para el perfilado. No se usó GPU.
+
+ESTADO ACTUAL VERIFICADO EN KAGGLE
+57450588: 0.456, 20-oct, CASMI 26: The Data Behind Spectra to Structures v1.
+56842042 E9: 0.393. 56860334 E10: 0.390. 56862981 E11: 0.387.
+56840630 E7: 0.228. Controles antiguos: 0.231.
+Los números del cierre del 5-oct son históricos. Kaggle anunció recálculo después
+de cambiar la métrica y el test oculto (hilo 749430). E9 aventaja actualmente a E10
+en 0.003 público; esto no demuestra generalización. La cuenta aparece en puesto
+1240 de 4337 en la lectura de hoy, con 0.456. Público ~31%; privado ~69%.
+
+HILO SOLICITADO 753724: CATÁLOGO DE RISHAV YADAV
+Anuncia 18M+ estructuras de PubChem y COCONUT. Tres campos: smiles, inchikey14,
+exact_mass. No ofrece pares nuevos espectro-estructura. Puede servir como catálogo,
+prior estructural o material de preentrenamiento molecular, pero no enseña por sí
+solo a interpretar fragmentación. El pipeline actual ya busca en 105.875.489 filas
+de PubChem; 18M no implica mayor cobertura. No se midió solapamiento de PubChem.
+
+Se descargó únicamente coconut/coconut_shard_01.parquet (16.224.328 bytes).
+Hallazgos completos del shard, salvo donde se indica muestra:
+- 460762 filas y claves InChIKey14 distintas.
+- Nuestra copia COCONUT original: 738827 filas, 479721 claves planas distintas.
+- Intersección: 460436; claves nuevas: 326; antiguas ausentes: 19285.
+- Son comparaciones de claves almacenadas y catálogo local crudo, NO del pool
+  final V29 ni de la identidad de la métrica ni del test oculto.
+- 2968 SMILES contienen componentes desconectados; la primera fila conserva Na+.
+  Por tanto la afirmación de desalado total no coincide con todo el archivo.
+- No está ordenado por masa, aunque el README lo anuncia; el notebook sí lo ordena.
+- Muestra aleatoria reproducible de 256, semilla 20261029, RDKit 2026.03.3:
+  0 ilegibles, 0 diferencias contra InChIKey14 sin canonicalizar; 31 diferencias
+  contra la clave tras quitar estéreo y canonicalizar tautómeros. No significa que
+  las estructuras sean incorrectas: su clave almacenada no es siempre la del scorer.
+- Máxima diferencia de masa calculada vs almacenada en esa muestra: 1.14e-13 Da.
+Ver candidate_sample_audit.json. La revisión NO valida todos los shards PubChem.
+
+Problemas estáticos del starter rishavae:
+- La consulta binaria y FastCandidateRetriever se construyen con COCONUT; PubChem
+  solo se cuenta con un scan de metadatos. El tiempo anunciado de búsqueda no mide
+  búsqueda/ranking completo de 18M, lectura, fingerprints ni simulación.
+- matched[:top_k] toma los primeros por masa; no ordena por evidencia MS/MS ni por
+  error absoluto. Los isómeros comparten masa y no se distinguen de esta manera.
+- mass_error_ppm usa la misma posición searchsorted(m) para todos los candidatos,
+  en lugar de su propia masa; una consulta por encima del máximo puede dar IndexError.
+- Aducto desconocido se trata silenciosamente como [M+H]+.
+- Tres offsets con pérdidas de agua difieren ~0.00055 Da de la combinación usual
+  proton/water. Revisar constantes antes de reutilizar; no atribuir gran mejora a ello.
+- InChIKey14 identifica conectividad, no una familia o scaffold de Bemis–Murcko.
+
+CÓDIGO ACTUAL REVISADO
+Se descargaron rishavae, busyaprime, alexchilton, romantamrazov, kozykappa,
+la métrica oficial y nuestro notebook privado de 0.456; se extrajeron cadenas de
+código con AST y base64 sin ejecutar las fuentes.
+Los tres primeros notebooks de la línea 0.477 no son tres métodos independientes.
+busyaprime combina una lista V2 con peso neuronal 0.50, movimientos del primer
+puesto propuestos por fragmentación, y orden 2–25 con peso neuronal 0.75.
+alexchilton dice reproducir 0.477 y el código conserva el mismo esquema. Esto es
+evidencia pública declarada por los autores; no lo hemos reproducido en esta cuenta.
+Los movimientos físicos se calculan sobre V2 porque cambiar antes el orden cambia
+qué competidores entran en su ventana. No se puede suponer aditividad de rerankers.
+
+Modelo adicional sanpier/casmi-spectrum-model-v1:
+- Código de preparación, entrenamiento y features publicado; holdout por identidad,
+  retirando también réplicas externas de esas identidades; no holdout por scaffold.
+- Negativos de igual fórmula/masa próxima y pérdida contrastiva + fingerprints.
+- Para inferencia final usa checkpoint refit; best_validation_model para holdout.
+- La validación garantiza la respuesta dentro de un conjunto limitado: no equivale
+  a recuperar candidatos ni al MRR completo de CASMI.
+- Picos: masa, raíz de intensidad, log de intensidad y pérdida precursor-pico;
+  conserva hasta 96 picos. Metadatos: precursor, media CE, indicador CE conocido,
+  polaridad y categoría de aducto. No usa BPI ni instrumento en ese módulo.
+- La estructura se representa por Morgan radio 2 de 2048 bits. Si dos candidatos
+  distintos tienen el mismo fingerprint, ese módulo no puede separarlos. Falta
+  medir frecuencia en nuestros errores antes de proponer otro encoder molecular.
+- Las puntuaciones se promedian por espectro. Los grupos con más adquisiciones
+  pueden pesar más; la desviación se registra pero no equivale a calibración.
+- El vocabulario usa [M+FA-H]- y [M+H-H2O]+; los datos usan [M+CH2O2-H]- y
+  [M-H2O+H]+. En el test visible 31 filas de 17 moléculas van a categoría 0 por
+  formiato. Normalizar exige coherencia entrenamiento/inferencia, no reasignar
+  a ciegas embeddings de pesos ya entrenados.
+
+Parallax, select_spectra:
+- Intenta float(collision_energy_ev); las listas multivalor terminan en 30 eV.
+- En nuestro NumPy 2.5.3 incluso arreglos de un elemento rechazan float: 1213/1213
+  del visible llegan al fallback al reproducir esa conversión. La cifra exacta
+  de Kaggle depende de su NumPy; el fallo multivalor sí es claro estáticamente.
+- Agrupa por aducto y energía redondeada, conserva dos por grupo y hasta 12 total.
+  La agrupación defectuosa puede cambiar los espectros elegidos. No se midió MRR.
+- La fragmentación puntúa intensidad explicada por cortes; no aprende directamente
+  curvas de energía ni la posición espacial de átomos.
+
+DATOS REALES LOCALES: metadata_profile.json
+Train: 2539608 espectros, 18 campos. Visible: 1213 espectros, 12 campos, 400 IDs.
+Visible es un ejemplo de train: no usar sus proporciones como las del test oculto.
+Energía multivalor: train 495502 (19.51%); visible 298 (24.57%);
+enveda-np-examples 411/1184 (34.71%). Energía nula train: 337443 (13.29%).
+BPI nulo: 1163138 (45.80%) de train, 0 visible. Enveda sí tiene BPI; varias
+librerías enteras no lo tienen. La ausencia puede revelar fuente, no química.
+Visible: 345/400 moléculas con varios espectros; 108 con varios aductos;
+97 con ambas polaridades. No extrapolar cobertura al oculto.
+collision_energy_orig_units mezcla eV/NCE/V/unknown. No equiparar escalas crudas.
+
+SEÑALES PRIORITARIAS
+1. Conservar CE como conjunto: min/max/media/cantidad/rango/missing/multivalor;
+   separar adquisiciones simples y mezcladas. Una lista [20,40,60] no permite
+   asignar cada pico a una de esas energías. El hilo 753419 pregunta por rampas
+   PASEF y no tenía respuesta; no inventar semántica más precisa.
+2. Agregación por molécula, polaridad, aducto y CE; evitar contar una mezcla y sus
+   componentes como réplicas independientes. Comparar consistencia de fragmentos,
+   pérdidas y scores entre vistas; una media global pierde desacuerdos útiles.
+3. BPI para calidad/ponderación y umbrales de ruido, no etiqueta de estructura.
+   Intensidad relativa x BPI aproxima la escala original almacenada, no concentra-
+   ción comparable entre máquinas o fuentes. Medir confusión por origen.
+4. adduct + mode: concordancia de masa neutra y portadores de carga de fragmentos;
+   no mezclar m/z de sodio y protonación como si fueran la misma adquisición.
+   El código PubChem revisado también crea una vista fusionada por polaridad con
+   aducto mayoritario. Cambiarla requiere una ablación compatible con entrenamiento.
+5. instrument_type + ingest_lib: adaptación y validación por dominio, normalización
+   de nombres y limpieza. ingest_lib solo existe en train. timsTOF es constante
+   en visible/según descripción del oculto: no identifica moléculas por sí solo.
+6. precursor_error_ppm: solo train. Útil para curar referencias, nunca feature
+   disponible del desconocido. En test sí puede calcularse residual de masa contra
+   CADA candidato, usando precursor y aducto. Prior suave, no poda agresiva.
+7. ms2_mzs/intensities ya son centrales; pérdidas neutras ya están usadas. La
+   oportunidad es picos diagnósticos, picos débiles repetibles, razones de evidencia
+   entre isómeros, evidencia no explicada y correspondencias entre adquisiciones.
+8. molecule_id es para agrupar y escribir; spectrum_id para trazabilidad. No rasgos
+   químicos, ni memorizar respuestas. num_peaks no está en test pero se deriva de
+   arrays. SMILES/fórmula/InChIKey son etiquetas de train; jamás usar fórmula
+   verdadera de la consulta en la evaluación principal.
+
+CUELLOS DE BOTELLA Y PRÓXIMO ORDEN PROPUESTO (NO EJECUTADO)
+Nuestros paneles b0_e01 usan el motor viejo 0.230 histórico, no 0.456/0.477.
+NP C2 0.520; verdad presente en ventana 100%, top1 36%, mediana de 41 candidatos
+de igual fórmula sobre 58. En paneles limpios, 83–94% de errores top1 son con otra
+estructura de igual fórmula. Este diagnóstico respalda isomería, pero debe
+repetirse para el motor actual antes de estimar cuánto rendimiento queda.
+E16 encontró errores >10ppm en 26.3% de riken, 10.3% massbank, 7.5% gnps.
+Filtrar filas/consultas es distinto de demostrar mejora MRR por limpiar librería.
+
+A. Congelar 0.456, versiones/checksums y scorer. Auditar ascendencia de pesos y
+   generación de intermediarios. Un paquete de reproducción de inferencia no
+   prueba reproducción del entrenamiento.
+B. Validar sistema completo fuera de identidad/scaffold/fuente y sin checkpoint
+   que haya visto el panel. Registrar verdad ausente, podada, fuera top25,
+   isómero mal ordenado y fallo técnico. Panel de confirmación nuevo.
+C. Ablaciones baratas con candidatos cacheados: parser CE; agregación equilibrada;
+   calidad BPI; residual de masa; normalización aductos compatible. Una a la vez.
+D. Reordenador de isómeros que use evidencia discriminante entre candidatos,
+   no únicamente porcentaje de intensidad explicado. Negativos de errores reales,
+   evaluación MRR completa y protección de coincidencias fuertes de librería.
+E. Familias/motivos como probabilidades auxiliares multietiqueta. El catálogo nuevo
+   puede dar prior o ejemplos moleculares; no aporta espectros medidos ni distingue
+   por sí solo los isómeros. No podar por una familia predicha incierta.
+F. Generación solo después de medir cobertura y daño al ranking. E7 fue negativo;
+   E8 ayudó dentro del canal generado, no probó mejora del sistema completo.
+   Hilo 753400 reporta límites similares en otro panel; es evidencia ajena.
+
+No elegir por una ganancia pública diminuta: ~31% de unas 400 moléculas equivale
+a ~124; un acierto que pasa de segundo a primero aporta ~0.004 MRR. Los 13 envíos
+de ajuste declarados en busyaprime no reemplazan confirmación independiente.
+No hay probabilidad cuantificable de medalla ni garantía al copiar el notebook.
+
+RESTRICCIONES ACTUALIZADAS
+Hilo oficial 750330 permite datos abiertos con cláusula no comercial. NIST,
+derivados/pesos no redistribuibles siguen prohibidos. La literatura NIST puede
+inspirar hipótesis sin usar sus datos/pesos. Hilo 753900 solicita generación de
+varios intermediarios ampliamente usados; no resuelve por sí solo su elegibilidad.
+
+FUENTES PRINCIPALES
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753724
+https://www.kaggle.com/datasets/rishavae/casmi-2026-candidate-database
+https://www.kaggle.com/code/rishavae/casmi-2026-20m-candidate-retrieval-baseline
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/749430
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753419
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753400
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750330
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753900
+https://www.kaggle.com/code/busyaprime/lb-0-477-two-0-472-fixes-merged-the-right-way
+https://www.kaggle.com/code/alexchilton/casmi26-lb-0-477-0-472-weights-fragment-check
+https://www.kaggle.com/code/romantamrazov/casmi-2026-spectral-parallax
+https://www.kaggle.com/code/kozykappa/lb-0-468-balanced-acquisition-evidence
+https://www.kaggle.com/datasets/sanpier/casmi-spectrum-model-v1
+https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+https://www.kaggle.com/code/metric/casmi-mean-reciprocal-rank

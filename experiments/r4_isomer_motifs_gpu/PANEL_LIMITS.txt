@@ -1,0 +1,21 @@
+Auditoria estructural posterior al lanzamiento, sin consultar scores de test.
+Ver panel_limits.json. No se modificaron protocolos ni notebooks en ejecucion.
+
+No hay candidatos negativos con fingerprint exactamente identico al verdadero
+en estas consultas. Por tanto R4 puede distinguirlos en su representacion;
+en los87casos dificiles de test, la mediana es solo17bits distintos de2048
+frente al candidato mas parecido (min4,max24). Que pueda representarlo NO
+implica que el espectro contenga informacion suficiente para predecir esosbits.
+
+Limitacion relevante: distribucion de pools diferente entre particiones.
+Mediana candidatos: train43, validacion53, test14. La seleccion aislada de
+formulas/scaffolds y exclusion de formulas evaluadas anteriormente deja en
+test formulas menos pobladas en el catalogo. NO comparar MRRtrain/val/test como
+si la dificultad fuera igual. Comparaciones pareadas R4/R5 dentro de test si
+son utiles, pero no demuestran escalabilidad a catalogos mas grandes ni alLB.
+
+Para una futura confirmacion: protocolo independiente con estratos por tamano
+de pool, fuente y similitud estructural; candidatos del recuperador ciego real,
+sin forzar formula correcta ni presencia de respuesta. Primero verificar si
+hay senal pareada en estos experimentos y conservar el resultado negativo si
+no la hay. No escoger test favorable ni ajustar hiperparametros con este test.

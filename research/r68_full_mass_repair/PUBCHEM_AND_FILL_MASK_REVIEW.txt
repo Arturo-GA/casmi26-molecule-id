@@ -1,0 +1,106 @@
+R68 — auditoría e implementación de exclusión en PubChem y DreaMS backfill
+5 noviembre 2026. No se leyeron respuestas/paneles ni se ejecutaron modelos.
+
+Implementación exclusiva de esta subtarea:
+experiments/r68_full_mass_repair/pubchem_mask.py
+experiments/r68_full_mass_repair/test_pubchem_mask.py
+Recibo CPU: experiments/r68_full_mass_repair/checks/PUBCHEM_MASK_TESTS.json.
+No se modificó el adapter del coordinador ni Engine2.
+
+API PARA EL ADAPTER
+
+patch_pubchem_cell(code34) -> str
+patch_backfill_cell(code48) -> str
+Ambas requieren la celda pública exacta por SHA256 y compilan antes de devolver.
+patch_pubchem_sources(CORE,V17_PATCH,RUNNER) -> (core,patch,runner,receipt)
+Alias de la función anterior: patch_sources.
+
+Runtime: R68_PAYLOAD debe identificar el payload local con component_mask.py,
+metric_key.py, reference_mask.json y reference_identity_lookup.parquet. La máscara
+es RetrievalMask existente, la unión global sin mapa consulta→respuesta.
+No se examinan etiquetas. R68_MASK_AUDIT_DIR opcional, default /kaggle/working.
+
+RUTAS QUE CUBRE
+
+1. frozen34 / worker PubChem.
+   El último _window_bundle construye una ventana local concatenada de tier,
+   delta_pc y growth_pc y siete vectores de priors alineados. La envoltura filtra
+   SMILES y TODOS los vectores con una única máscara booleana ANTES de formar E,
+   pass1 top5000, unión por popularidad, segundo fingerprint y top25.
+   Ni reordena ni escanea los105M registros globales, ni toca sus offsets/arrays.
+   También protege _window antiguo, que el _window_bundle actual NO llama.
+
+2. frozen34 / runner best_pool_fz.
+   Originalmente leía pmass/pfp directamente, fuera de P.window: aunque la lista
+   PubChem estuviera limpia, una estructura retirada podía influir en el máximo
+   usado por las puertas de promoción. Ahora lee mass/smiles/key del pool pequeño,
+   filtra sus pids antes de F@z y conserva los índices originales. Si la ventana
+   10ppm queda vacía después de enmascarar, intenta30ppm, como un pool físicamente
+   enmascarado. Si ambos vacíos conserva nan, que es la semántica original de vacío.
+
+3. frozen48 / DreaMS mass-fill.
+   Esta es una recuperación nueva, no solo reordenación: carga dreams_np_mass y
+   dreams_np_smiles, busca10ppm, ordena por diferencia de masa y llena huecos.
+   Filtramos _mass_candidates ANTES de safe_extend. No filtramos _original,
+   _extras ni listas mixtas: pueden contener una reconstrucción legítima generada.
+
+4. Gestión de fallos y recursos.
+   frozen34 original capturaba fallos de pc_runner y continuaba PC vacío. En R68
+   se levanta excepción, evitando degradación silenciosa. Workers4→1 en ambos
+   brazos. probe_one sigue siendo el objeto original de nivel módulo; solo se
+   envuelven funciones de ventana, para preservar serialización multiprocessing.
+
+RECIBOS Y GATES RECOMENDADOS AL COORDINADOR
+
+- r68_pubchem_source_patch.json: hashes exactos de fuentes y worker/runner
+  modificados, workers1, failure_policy=fail_fast, alcance y campos de invariantes.
+- r68_backfill_source_patch.json: hash de celda48 original y cuerpo modificado
+  (excluye el pequeño encabezado que escribe el propio recibo).
+- r68_pubchem_mask_{pid}.jsonl: protocol,process_id,stage,rows_before,removed,
+  rows_after,remaining_forbidden=0,mask_sha256,lookup_sha256,
+  query_mapping_loaded=False, y campos de etapa. No imprime identidades excluidas.
+- stage pubchem_before_pass1: ventana actual union, antes de cualquier selección.
+- stage pubchem_best_pool_fz_before_max: una fila para10ppm y otra si hubo fallback.
+- stage dreams_mass_fill_before_selection: solo aparece si se activa ese fallback;
+  ausencia no significa falta de instalación, que documenta su recibo separado.
+- La rama _window antigua usaría pubchem_legacy_window_before_pass1, que el flujo
+  actual no debería necesitar. Los conteos last_window_counts del worker siguen
+  describiendo ventanas originales; r68_last_filtered_window da before/after.
+
+Para20consultas activas: exigir20entradas PC y al menos20registros
+pubchem_before_pass1, con los hashes de máscara/lookup del payload esperado.
+Verificar que no haya errores de worker ni fallbacks silenciosos. No inferir éxito
+químico de estos contadores: solo comprueban ejecución/exclusión de referencias.
+
+CANALES RESTANTES QUE EL COORDINADOR DEBE PROTEGER/AUDITAR
+
+- Main Engine1: P.window (normal y fallback), key2pid y CSR de biblioteca antes de
+  construir representantes. Ya existe la máscara del componente; conservarla.
+- Engine2: sus bancos train/COCONUT/otras colecciones y bibliotecas deben filtrarse
+  antes de seleccionar candidatos/rankers. No implementado por esta subtarea.
+- frozen43 fusiona BASE/PC; frozen48 consume FUSION_OVERFLOW, BASE_TAIL_CANDIDATES,
+  ENG y PC. Son listas derivadas: su seguridad depende de las exclusiones previas.
+- frozen52 reconstruye candidatos de canales/fusión y puede rellenar usando
+  originales; frozen53 vuelve a insertar el líder de ENG en rango2. Engine2 limpio
+  es esencial; un filtro solo al final de48 no cerraría esa inserción posterior.
+- outsiders.py lee e004_candidate_inputs.json (fusion_overflow, engine2,
+  main_tail, pubchem), con max_checks antes de cortar12. Debe recibir las listas
+  ya limpias. Filtrar después de collect desperdiciaría cupos y no es equivalente.
+- consenso y outer18 final rellenan desde listas derivadas/outsiders. No consultan
+  un catálogo molecular nuevo en ese punto. La tabla documental es lookup para
+  scores, no generador. Mantener pesos/prior constantes entre los brazos.
+- Final: una identidad retirada puede aparecer legítimamente por generación.
+  Auditar su lineage por consulta, nunca borrar todas las claves retiradas de una
+  lista final mixta. A la vez, su presencia en generation_log no vuelve lícita una
+  fuga por otro canal: cada fuente de recuperación debe pasar su propio gate.
+
+PRUEBAS CPU (10 grupos, ~0.3s)
+
+Alias sintéticos; alineación/dtypes de siete priors; arrays intactos; ventana vacía;
+rechazo de identidades no identificables y desalineación; filtro antes de shortlist;
+fallback10→30 tras exclusión; pids originales para huellas; hashes drift; interfaces
+celda completas compiladas; fail-fast y worker1; DreaMS previo a fill sin borrar
+generado legítimo. Además se ejecutó SOLO _window_bundle exacto extraído por AST
+sobre cuatro filas inventadas de tier/delta/growth: no llama _window, conserva
+offsets/buffers y selecciona priors correctos una sola vez. Sin datasets reales,
+105M arrays, pesos, GPU ni inferencia. No sustituye un smoke end-to-end.

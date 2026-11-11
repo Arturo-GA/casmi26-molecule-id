@@ -1,0 +1,26 @@
+{
+ "retrieved_utc": "2026-11-06T01:55:18.398438+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754292",
+ "topic": {
+  "id": 754292,
+  "title": "Clarification: pre-built ranker datasets without generation code (prvsiyan/ranker-features, megayak/simulated-ranker-rows)",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754292",
+  "postDate": "2026-10-30T22:18:55.940Z",
+  "authorName": "blaise yonga",
+  "authorUrl": "https://www.kaggle.com/blaiseyonga",
+  "commentCount": 1,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>Hi David,</p>\n<p>Thank you for your earlier answer on pre-built datasets. I would like to check two specific cases, since the general rule leaves the outcome depending on how each dataset was produced.</p>\n<p>Our best public notebook (LB 0.477) is an unmodified copy of a public notebook. It mounts dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets, which contains byte-identical copies of these two datasets:</p>\n<p>prvsiyan/casmi26-ranker-features (one file, training features for a candidate ranker, CC-BY-NC-SA-4.0)\nmegayak/casmi26-simulated-ranker-rows (simulated ranker training rows, CC0-1.0)\nWe could not find the code that generated either dataset, nor a statement of which models and training data produced them. Three questions:</p>\n<p>Are notebooks that rely on these two datasets eligible for the private leaderboard and for prizes, if the authors cannot supply the generation code?\nIf the authors can document the data they used (competition train.parquet only, or MassSpecGym, PubChem and other open sources), does that document alone satisfy the \"code and permitted data\" requirement?\nIf a dataset cannot be traced, is the expected outcome removal from the leaderboard, or only ineligibility for prizes?\nFor reference, we confirmed that the other components we use are covered by your earlier answers: ICEBERG and GLACIER (MassSpecGym weights), COCONUT, PubChem subsets, and a spectrum model trained from scratch on train.parquet with its training code.</p>\n<p>Thanks for your time.</p>"
+ },
+ "comments": [
+  {
+   "id": 3550245,
+   "authorName": "David Healey",
+   "postDate": "2026-11-05T00:32:05.243Z",
+   "content": "<p>Solutions need to be reproducible.  If a solution is using an intermediate or model that isn't reproducible it would be in violation of that. \nWe reserve the right to remove solutions that are not in accordance with the rules from the leaderboard. </p>"
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

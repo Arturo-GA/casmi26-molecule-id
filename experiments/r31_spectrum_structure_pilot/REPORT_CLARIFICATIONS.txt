@@ -1,0 +1,19 @@
+Aclaración del informe R31 — 2026-11-02
+
+El encabezado «EVALUACION128 — promedios de3semillas» de RESULTS.txt se refiere
+al promedio de las puntuaciones de candidatas ANTES de ordenar (ensemble).
+No son promedios de MRR ni de aciertos calculados por semilla.
+
+Ver infer.py, líneas con arrays[kind+'_ensemble'+suffix] y r28_ensemble;
+evaluate.py usa después las entradas *_ensemble para la tabla y los contrastes.
+Los números del informe y sus auditorías no cambian.
+
+La sección DIAGNOSTICO DE APRENDIZAJE sí presenta promedios de las métricas de
+tres semillas. R31B también presenta promedios de métricas, no ensembles.
+
+Se conserva intacto el informe original, incluido en closeout_manifest.json:
+RESULTS.txt SHA256 60a3ed2d913a656b2cbde6d269096d24fc8ea06787439de61978fe4e90647be9
+
+El diagnóstico adicional R31B está completado y auditado. FP32 y entrenamiento
+recíproco no establecen mejora consistente. El informe consolidado y el próximo
+paso propuesto están en docs/RESULTADO_PILOTO_CRITERIO_MOLECULAR_R31.txt.

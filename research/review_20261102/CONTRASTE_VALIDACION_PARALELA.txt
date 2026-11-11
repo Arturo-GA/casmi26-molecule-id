@@ -1,0 +1,30 @@
+Contraste Codex con Claude paralelo, 2026-11-02
+
+Se leyeron los artefactos de research/claude_parallel_r25_validation sin
+modificarlos. E180-H se reproduce3644/3771/3674/3624/3574identidades. Se verificó
+la receta pública de fold1 de FPNet:55106filas excluidas,265NP,220439entrenadas.
+Los archivos metadata/receta se descargaron y fijaron por SHA; no se descargó
+ni auditó entrenamiento interno del checkpoint. Coincide el holdout fold0.
+
+Adoptamos separar mejora incremental de generalización de todos los pesos.
+El refit Sanpier y FPNet full1 exponen identidades; A+B y LightGBM sin roster
+se declaran desconocidos por identidad, no positivamente expuestos en todas.
+NP250 no sirve como panel nuevo. E180-H sí permite una evaluación parcial
+retenida y compatible en instrumento/energía, con las limitaciones declaradas.
+
+Dos correcciones al diseño propuesto:
+- library_max>=.87 es una alerta que exige auditoría, no exclusión automática:
+  isómeros legítimos pueden producirlo; excluirlos sesga la tarea objetivo.
+- Tanimoto1 no demuestra identidad química. Enmascarar por identidad métrica,
+  normalización/alias verificados, sin quitar isómeros solo por la huella.
+
+Para el piloto R27 se exige [M+H]+,20/40/60eV,neutras compatibles con generador.
+Con esos filtros quedan101/117vecinos Tanimoto>=.65+mismo scaffold en folds1/0.
+La cifra633/631 de Claude corresponde al estrato más amplio, no se contradice:
+mismo scaffold por sí solo no garantiza cercanía. Se fijaron96cercanas por fold.
+
+R27 entrenó nueve modelos y encontró que aprender presencia mejora frente al
+control uniforme pero no demuestra ventaja estructural sobre descriptores.
+Por tanto no se abre confirmación ni se promete transferencia a0,479.
+Ver R27/RESULTS.txt y las auditorías; R28 cambia el objetivo a separar isómeros.
+La validación completa con checkpoints retenidos sigue siendo necesaria.

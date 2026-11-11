@@ -1,0 +1,53 @@
+R10 — terminado y auditado; confirmación NO establecida
+Auditoría posterior: 2 noviembre 2026 UTC (1 noviembre, Perú).
+
+Base comunitaria MIDX del notebook cuyo autor declara 0.479 público.
+No se reprodujo ese puntaje en Kaggle: estas métricas son del panel externo GNPS.
+Kaggle COMPLETE; duración 13.516,08s = 3h45m16s. Baseline: 13.171,43s.
+512 identidades nuevas/875 espectros: 128 calibración y384 confirmación histórica.
+Sin energía disponible en este panel; no se inventó CE. Pesos propios congelados.
+
+CONFIRMACIÓN384, peso0.20 elegido solamente en calibración128:
+                     MRR@25       Top1      Recall25
+Baseline             0.421494     132/384   251/384
+R6                   0.421068     132/384   251/384
+Cobertura            0.425567     132/384   251/384
+Diferencial R8       0.424255     131/384   251/384
+Control barajado     0.425584     132/384   251/384
+
+Diferencial-base: +0.002761, IC95 por esqueleto[-0.001082,+0.006188].
+Diferencial-cobertura: -0.001312, IC95[-0.004686,+0.001100].
+Diferencial-control: -0.001329, IC95[-0.004865,+0.000876].
+Tres semillas positivas frente a base, insuficiente para pasar el criterio conjunto.
+36 rangos mejoraron y25 empeoraron; no confundir con primeras elecciones correctas.
+Top1: cero correcciones y un acierto perjudicado. No adoptar ni enviar esta variante.
+
+RECUPERACIÓN
+251/384 respuestas estaban en la lista final25; 279/384 en la unión de candidatos.
+105 faltaban incluso en esa unión;28 estaban recuperadas pero quedaron fuera25.
+Este reordenador, limitado a25, no podía arreglar ninguno de esos133 casos.
+No atribuir los105 al catálogo completo: la unión consultada no demuestra ausencia
+en todos los catálogos ni imposibilidad de identificación.
+
+INTEGRIDAD Y LÍMITES
+El guard original marcó DEGRADED por diagnósticos de candidatos rechazados de ICE
+y GL (13 y9 mensajes respectivamente). Ambos motores reportan status ok, cero
+fallos de predicción y cero fallos de características. No fue un crash de motores.
+512 salidas, cero placeholders/errores principales, fusión final aplicada.
+Se conserva intacto el criterio conservador preregistrado: no cambiarlo después
+de conocer resultados. La hipótesis tampoco pasa por su evidencia estadística.
+Cero duplicados por identidad métrica dentro de las listas finales.
+Sin garantía de conocer toda exposición histórica del preentrenamiento público.
+
+AUDITORÍA INDEPENDIENTE
+30 archivos de entrada verificados, hashes de código/pesos/selección/predicciones;
+33.646 candidatos normalizados con RDKit2026.03.3;12.288 rankings reconstruidos;
+1.920 métricas por caso y elección de peso128 recalculadas; tres semillas y5000
+remuestreos por fórmula/esqueleto reproducidos. Ver post_run_audit.json.
+Auditoría PASS; hipótesis CONFIRMATION_NOT_ESTABLISHED. No mezclar ambos estados.
+
+SIGUIENTE PASO
+R21 automatizará relaciones entre fragmentos/pérdidas y coherencia de vistas,
+con controles que preserven coincidencias de masas. Reutilizar estos resultados
+para diagnóstico post hoc; cualquier regla nueva requiere confirmación nueva.
+No repetir la base idéntica ni convertir un resultado manual en garantía de mejora.

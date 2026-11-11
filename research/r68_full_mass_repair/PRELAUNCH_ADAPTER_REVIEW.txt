@@ -1,0 +1,77 @@
+R68 independent adapter review — source-only, 2026-11-05
+
+Scope: runner_patch.py, integration.py, build.py, kernel_template.py,
+full_audit.py, Engine2/PubChem hooks, and exact public .480 frozen source.
+No panel rows, labels, private curator files, evaluation results, weights or
+predictions were opened. build.main() was NOT executed. No network or GPU.
+
+Verdict: source composition passes. Two receipt-validation improvements were
+sent to root before freezing; this is not a claim that the full runtime passed.
+
+Required before freeze
+1. full_audit currently checks PubChem receipt counts/arithmetic, not identity
+   binding. For every receipt require protocol R68_RETRIEVAL_MASK_V1,
+   mask_sha256 and lookup_sha256 equal the actual payload hashes, and
+   query_mapping_loaded is False. Require >=20 best_pool_fz window receipts,
+   including exactly20 primary 10ppm windows; 30ppm is conditional.
+2. Validate source-patch receipt hashes/flags against expected pinned source,
+   worker/runner and backfill body, rather than merely requiring files to exist.
+   The final completion file hashes bind actual outputs afterward, but that
+   alone does not assert their contents correspond to the intended hook.
+
+Confirmed contracts
+- Exact frozen cells32,34,48 patch successfully and compile. Runner installs
+  their hooks before execution and checks recovered lists after frozen export.
+- R68 adapter removes the old R61 312-reference gate, preserves strong runtime
+  checks, copies r68_final_0480.csv, then performs full_audit.finish().
+- PubChem stage names exactly match full_audit: pubchem_before_pass1,
+  pubchem_best_pool_fz_before_max, dreams_mass_fill_before_selection.
+- _window_bundle in the pinned public worker directly constructs store union
+  and priors; it does not call dynamically replaced _window. No double-filter
+  row/metadata misalignment is introduced. Exact-source synthetic CPU test
+  already covers this, including original probe_one identity/picklability.
+- PubChem filtering occurs before pass1/popularity selection; main-pool
+  comparisons retain original fingerprint indices and filter before max f.z.
+  No 105M-row store scan, reindexing, or giant new download is introduced.
+- DreaMS candidate source has exactly one append point. Only retrieved
+  _mass_candidates are filtered before safe_extend. Already ranked mixed
+  original/generated extras are intentionally left intact.
+- Outsiders has exactly four existing sources: fusion_overflow, Engine2,
+  main_tail, PubChem. No additional catalogue lookup exists in this module.
+  Main/fusion can carry legitimate generation; the final audit requires a
+  same-query generated lineage for every withdrawn outsider/final identity.
+  Engine2/PubChem independently forbid withdrawn retrieved structures.
+- Integration queries use frozen cell39 scope['mid']; GenerationPatch resets
+  last_audit when query_id changes. Missing generation uses explicit skipped
+  audit; generated proposals carry parent/combo/raw and stage ranks. This
+  distinguishes proposal origin from true class3 novelty.
+- Full trace IDs, final/sample ordering, canonical identity uniqueness and
+  final size1..25 are checked. A trace failure increments public n_err, and
+  final frozen assert n_err==0 prevents degraded completion.
+- All model/prior exposure remains explicitly declared. Prior weights and
+  exact source are unchanged between arms. This development20 panel cannot
+  establish unseen-molecule generalization or justify a submission alone.
+
+Resources / reproducibility
+- Kernel and inherited sitecustomize set BLAS/OMP/Numba/Torch threads to1;
+  Torch later set_num_threads(4) is intercepted to1. Explicit Engine2 and
+  PubChem workers and main LightGBM threads are changed to1 in both arms.
+- Isolated Kaggle arm processes, private payload and internet disabled;
+  exact source/asset pins, fresh working directories, hard120min limit,
+  own process-group cleanup on failure. Local build checks >=20GiB free.
+- Base Engine2 still fits its pre-existing public rankers as the public
+  notebook does. Therefore training=False means no NEW experiment training,
+  not literally no estimator.fit anywhere in the baseline pipeline.
+- build.main reads a previous aggregate gate result intentionally; its
+  answers_read=False describes absence of individual answers, not absence
+  of any prior outcome knowledge. Recommend wording aggregate_gate_read=True
+  if this metadata is shown externally.
+
+Checks
+review_adapter_contracts.py ran successfully in isolated Python, ~0.3s CPU.
+ADAPTER_CONTRACT_REVIEW.json records reviewed file hashes and generated
+adapter/runner/cell hashes. No expensive inference or root file edits.
+
+Remaining validation is runtime only: coverage20 for every channel, finite
+scores, simulators, exact expected mask receipts, final lineage and paired
+outcomes. Fail rather than falling back to an incomplete base.

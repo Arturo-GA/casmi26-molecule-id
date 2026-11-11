@@ -1,0 +1,36 @@
+R41 COMPLETO: diagnostico retrospectivo de representacion y dificultad.
+CPU1;165.61s de calculo;296747 formulas de candidatas cacheadas. No entrenamiento,
+reserva ni envio. review.py reprodujo exactamente8192 rankings propios R34/R39.
+
+La huella verdadera (oraculo NO utilizable para predecir) identifica en Top1 esperado
+99.12% del desarrollo propio, con respuesta en4095/4096listas. Solo49consultas
+tienen alguna otra identidad con huella identica. La representacion no es el limite
+dominante en estas listas: la prediccion de la huella es mucho peor.
+
+Listas propias: mediana179candidatas,37de igual formula. Entre consultas con rival
+isomero, el vecino mas cercano tiene Tanimoto mediano0.357 y43bits diferentes.
+Externo384observado: respuesta en279listas ampliadas; mediana71candidatas,51.5de
+igual formula; vecino0.585 y18bits diferentes. Las listas externas son mas dificiles
+estructuralmente, aun siendo menores. No mezclar este efecto con instrumento/CE.
+
+R34 vence al isomero mas cercano en70.25% de consultas propias con rival; sobre
+externo con respuesta y rival,51.67%. R39 es54.65% en ese estrato externo, pero sigue
+sin probar incremento sobre la base. Exactitud de bits umbralizados cercana a50%
+puede reflejar calibracion: no equivale a que la red carezca de informacion.
+
+Desglose descriptivo externo R34, respuesta presente y rival cercano:
+Respuesta tiene menos bits:105casos,74.29%victorias.
+Igual numero:80casos,52.50%.
+Mas bits:84casos,22.62%.
+Esto identifica un sesgo de puntuacion/calibracion compatible con favorecer
+representaciones escasas; no demuestra una causa unica ni una correccion desplegable.
+24respuestas presentes no tienen huella exacta entre las representaciones externas;
+no confundir igualdad de clave de metrica con igualdad de tautomeria/representacion.
+
+R41 permite mover representaciones no soportadas; R37 las fija. Sus MRR externos
+en solitario NO son brazos comparables entre experimentos. UsarR37/R39 para los
+incrementos operativos. Todos estos datos ya fueron observados; no son confirmacion.
+
+SIGUIENTE: R42, continuar R34 con perdida extra en bits que diferencian isomeros
+reales de fit, control de igual cantidad de bits aleatorios y continuacion ordinaria.
+No elegir pesos por estos resultados, no inyectar respuestas en recuperacion.

@@ -1,0 +1,92 @@
+R61 OUTER CELL 4 START
+R61 OUTER CELL 4 DONE
+R61 OUTER CELL 5 START
+<IPython.core.display.HTML object>
+R61 OUTER CELL 5 DONE
+R61 OUTER CELL 11 START
+8 modules and the pinned pipeline source ready (0.37 MB)
+R61 OUTER CELL 11 DONE
+R61 OUTER CELL 12 START
+R61 OUTER CELL 12 DONE
+R61 OUTER CELL 13 START
+Fragment source: eeacdcf0afb1
+R61 OUTER CELL 13 DONE
+R61 OUTER CELL 14 START
+в–¶ Official RDKit wheel
+Official-metric RDKit: 2026.03.3
+  done in 8 s
+OURS: private model not found under /kaggle/input, keeping the public bundle
+в–¶ Public 0.465 pipeline
+  вњ“    0.3 min   Documentation prior table                       3 s
+  вњ“    0.8 min   Datasets, priors and wheels                    30 s
+      engine lists 12 807s
+      engine lists 12 812s
+  вњ“   14.4 min   Engine 2 В· two rankers                       812 s
+      pubchem lists 12 944s
+  вњ“   16.1 min   PubChem channel                               102 s
+  вњ“   18.0 min   Engine 1 В· library, pool, spectrum cache      118 s
+  вњ“   18.5 min   Engine 1 В· models and rankers                 25 s
+      errors 0 | popularity re-ranked lists 12
+  вњ“   19.5 min   Engine 1 В· candidate lists                    62 s
+  вњ“   21.6 min   GLACIER + ICEBERG forward models              130 s
+      merge stats {'untouched': 2, 'gentle': 10, 'aggressive': 0, 'no_pc': 0, 'promoted': 0}
+  вњ“   21.7 min   Two-engine fusion                               2 s
+  вњ“   21.7 min   Metric audit and safe tail                      4 s
+  вњ“   21.8 min   Metric-identity fusion                          5 s
+  вњ“   21.9 min   Fragment score gap                              2 s
+  вњ“   21.9 min   Window-40 overlay                               5 s
+      RANK2_OVERLAY {"control_sha256": "1467d1c3a4f941ac9d251639e9abacfbe7500374284fb2bd12c581c9cba05d08", "rows": 12, "inserted": 4, "status": "ok", "submission_sha256": "e9d8bca5814dab
+  вњ“   22.5 min   Execution receipt                              34 s
+      EXPORTED FROZEN FINAL25 300 candidate rows
+  done in 22.6 min
+в–¶ Neural scorer В· final lists
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (300, 20) final_model.pt
+  done in 6 s
+в–¶ Neural scorer В· final lists
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (300, 20) final_model.pt
+  done in 6 s
+ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)
+в–¶ Outside candidates В· collect
+      OUTSIDERS 240 candidates for 12 molecules {"fusion_overflow": 123, "pubchem": 103, "engine2": 9, "main_tail": 5} 2s
+  done in 4 s
+в–¶ Neural scorer В· outside candidates
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (240, 14) final_model.pt
+  done in 5 s
+V1 rebuilt exactly: the new code reproduces the public 0.466 file row for row.
+Exact V2 control: 8d705928fe8e67c2
+R61 OUTER CELL 14 DONE
+R61 OUTER CELL 15 START
+PARALLAX REPORT {"control_sha256": "d2bc113cebd661533c1369894561785e8c0810b5f022b5e2ae7a79bfff30a7bd", "submission_sha256": "5db5ce02311bf79a4e8ba96fc2bc8526ba800a902a1f5caf56d3c2351d1df9de", "rows": 12, "changed_rows": 4, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 6, "time_budget_exceeded": false, "elapsed_seconds": 2.77, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+SUBMISSION READY: /kaggle/working/submission.csv rows 12 control CUSTOM
+EXPERIMENT: {"control_sha256": "d2bc113cebd661533c1369894561785e8c0810b5f022b5e2ae7a79bfff30a7bd", "submission_sha256": "5db5ce02311bf79a4e8ba96fc2bc8526ba800a902a1f5caf56d3c2351d1df9de", "rows": 12, "changed_rows": 4, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 6, "time_budget_exceeded": false, "elapsed_seconds": 2.77, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+R61 OUTER CELL 15 DONE
+R61 OUTER CELL 16 START
+Public provenance-aware reranker: /kaggle/working/parallax_public_provenance.py
+R61 OUTER CELL 16 DONE
+R61 OUTER CELL 17 START
+SUBMISSION READY: /kaggle/working/submission.csv molecules 12 provenance {'status': 'disabled in this experiment'}
+R61 OUTER CELL 17 DONE
+R61 OUTER CELL 18 START
+Documentation Prior: loaded 710701 pool records from pool_popularity.csv
+Final layer: outsider fills 0, old leader pinned 0, library-hit molecules 2, POP_W 0.1, NP_W 0.02
+InChIKey14 Deduplication: reclaimed 0 redundant isomer slots!
+Documentation Prior: reordered secondary ranks in 12 / 12 rows.
+SUBMISSION READY: /kaggle/working/submission.csv molecules 12 MERGE {"status": "applied", "rows": 12, "merged": 12, "leader_moves": 0, "ranks_reordered": 12, "dedup_swaps": 0, "output_equals_custom": false, "outsider_fills": 0, "old_leader_pinned": 0, "lib_hit_molecules": 2, "output_sha256": "e84f5b812cd99881bf0441a769e633bf82bb1cafd13c18d8ea77b9ac4003894d"}
+R61 OUTER CELL 18 DONE
+Traceback (most recent call last):
+  File "/kaggle/working/r61_payload/public_adapter.py", line 122, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/kaggle/working/r61_payload/public_adapter.py", line 79, in main
+    assert sha(root/'ours_bundle/final_model.pt')==SECOND_SHA
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/r61_payload/public_adapter.py", line 8, in sha
+    with Path(p).open('rb') as f:
+         ~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/ours_bundle/final_model.pt'

@@ -1,0 +1,201 @@
+R67B — revisión independiente de comunidad e historial
+5 noviembre 2026. Solo fuentes públicas, metadatos y resultados históricos abiertos.
+No se ejecutó GPU, se entrenó, descargaron pesos, abrieron reservas ni usó R66.
+
+DECISIÓN
+
+Primero reparar los dos contratos de software ya verificados y medir dónde se
+pierden propuestas. Después probar selección de padres a presupuesto igual. No
+hay evidencia nueva que justifique otra red global, RL o ajustar el prior
+documental antes de conseguir candidatas complementarias. Esto es una prioridad
+de investigación, no una afirmación de que estas reparaciones aumentarán el LB.
+
+FUENTES PRIMARIAS Y PROCEDENCIA
+
+Se leyeron íntegros estos cuatro hilos mediante KaggleApi.forums_topic_show, que
+sin page_size pagina todos los comentarios. next_page_token quedó vacío en los
+cuatro. Snapshots completos, fecha y SHA256 en primary_snapshots/MANIFEST.json.
+read_public_sources.py reproduce la adquisición de texto/metadatos; solo lectura.
+
+S1 https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750241
+   Kino Lutor, 17 octubre: título sobre predicción de moléculas fuera de bases.
+S2 https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751300
+   Bull, 21 octubre, comentarios hasta 23 octubre: mejora de Class 3.
+S3 https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741659
+   Mahou Lettuce, 16 septiembre: incentivos de MRR@25 al generar candidatas.
+S4 https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254
+   Udam Liyanage, 25 septiembre; discusión/revisión de NeckBeard 29 septiembre.
+
+Son reportes de participantes. No se reprodujeron sus paneles ni scores; no
+convierten nuestras hipótesis en resultados, ni permiten clasificar el test.
+
+QUÉ APORTAN REALMENTE LOS HILOS
+
+S1: el autor dice que V22 obtiene 7 primeros lugares en 130 moléculas ausentes de
+sus bases. Dice que el generador puede producir 100 respuestas si recibe análogos
+adecuados, mientras que el pipeline usa 6 padres. No publica en el hilo selección
+de esos análogos, protocolo ciego, lista de propuestas ni resultados de 12/20/30.
+El 100/130 es alcance condicional, compatible con selección oracular del padre,
+NO recall de un selector automático, top-25, accuracy ni ganancia incremental.
+Justifica separar cuatro fallos: padre no recuperado; transformación no generada;
+propuesta filtrada; propuesta mal ordenada. Su comentario sobre AlphaStar no
+aporta medición CASMI ni sustenta preferir RL.
+
+S2: dos autores reportan mejoras en simulaciones locales sin traslado al LB.
+Otro reporta ganancias de .003-.004 y espera .007-.010, sin código, ablación ni
+resultado que lo confirme. No adoptar la cifra esperada como señal disponible.
+El diagnóstico común es desajuste entre proxy construido desde train y novedad
+real. En particular, eliminar una respuesta del catálogo no elimina exposición
+de los pesos ni cambia automáticamente la dificultad de sus análogos.
+
+S3: la advertencia matemática es correcta: bajar una respuesta de rango 1 a 2
+cuesta .5 de reciprocal rank; rescatar una ausente en rango 5 añade .2. Por tanto,
+ganar recall puede perder MRR. Sus cifras de notebooks son referencias secundarias
+dentro del hilo, no nuevas reproducciones nuestras. La política de proteger líderes
+puede ser un control, pero tampoco garantiza beneficio si las propuestas nunca
+entran en 25: hay que registrar entrada, desplazamiento y costo por consulta.
+
+S4: reporta errores de isómeros, duplicados de tautómeros y mala transferencia de
+priors de bases curadas. La parte más importante es la RECTIFICACIÓN del propio
+intercambio. NeckBeard reconoce que su +.065 MRR por fragmentación fue el máximo de
+una búsqueda de cuatro hiperparámetros sobre el panel que volvió a evaluar. Al
+congelar y probar otros cuatro paneles, reporta +.023 ± .007, con señales
+heterogéneas (GNPS +.031, RIKEN +.020, MoNA/MSDIAL +.039, MassBank +.008), y LB
+.341→.336. No citar el +.065 como generalización. Udam aclara que su umbral .03
+era en escala end-to-end, no del panel de isómeros. Su estimación de error del LB
+es un reporte suyo, no un umbral estadístico universal ni razón para rechazar
+toda señal pequeña bien confirmada.
+
+S4 también reporta que simular novedad borrando la respuesta sobreestimó alcance
+~3x respecto de ausencias reales; que bases NP adicionales no añadieron cobertura
+en su panel; y que reglas manuales de propensión de ruptura no ayudaron donde sí
+lo hizo la parsimonia de cortes. Todo ello debe contrastarse en nuestro dominio.
+Sus observaciones de isótopos no autorizan un filtro duro: el propio autor reporta
+uso limitado de M+1 y supresión fuerte de M+2 en sus espectros.
+
+CONTRASTE CON NUESTROS RESULTADOS ABIERTOS
+
+R19, experiments/r19_mixed_blind200/RESULTS.txt:
+La expansión elevó recuperación de 190 a 195/200 y duplicó candidatas medias de
+69.36 a 140.485. Pero el sistema completo R13 original→expandido+química bajó MRR
+.766167→.695792; Δ−.070375, IC95[−.102979,−.038067]. Ocho de once daños en la
+comparación de cobertura provinieron de alternativas H2O. Todas las respuestas
+estaban por construcción en el catálogo, y R13 no es la base .480. Evidencia
+directa contra ampliar indiscriminadamente; no contra toda recuperación selectiva.
+
+R55, experiments/r55_pubchem_identity_audit/REVIEWED_RESULTS.txt:
+Diagnóstico que conocía respuestas: 111 de 133 ausentes del contexto histórico
+tenían una identidad en PubChem dentro de ventana observada y dominio soportado.
+Es disponibilidad, NO 111 rescates de un método. Los 21 lookup misses no prueban
+clase 3. No utilizar su archivo de coincidencias como entrada de inferencia. La
+generación se debe comparar con recuperación pública query-only, no con un pool
+cerrado artificialmente empobrecido. Compatibilidad de fingerprints importa:
+1464/4096 posiciones disponibles no permiten sustituir la representación entera.
+
+R65-F, experiments/r65_replay_preservation/REVIEWED_RESULTS.txt:
+Replay y conservación recuperan daño de entrenar solo parejas. El mejor candidato
+K queda en MRR .422537 frente a .423191 inicial, Δ−.000653,
+IC95[−.005426,+.004347]; no demuestra mejora ni pasa el margen de no inferioridad.
+En los 20 pares muy cercanos quedan 2 ambos-correctos frente a 3 iniciales. La
+pequeña diferencia externa fusionada tampoco se establece y no mide .480 completa.
+No confundir recuperar rendimiento del maestro con aprender nueva conectividad.
+
+R67, research/r67_class3_generation_audit/OUTPUT_COVERAGE_REVIEW.txt:
+Los exports R10/.479 y R61/.480 carecen de procedencia de generación. No poder
+contar propuestas supervivientes NO significa cero propuestas. También se
+verificaron fuente congelada común y diferencias de wrapper/configuración. Se
+necesita trazabilidad de transformación y deduplicación antes de atribuir un
+fallo a capacidad generativa. pid<0 o '|gen' son procedencia algorítmica; nunca
+demuestran novedad respecto a bases o clase 3 real de la competencia.
+
+REPARACIONES YA VERIFICADAS, FUERA DEL PRESUPUESTO DE TRES HIPÓTESIS
+
+Ver research/r67_class3_generation_audit/REVIEW_PROBE.txt:
+1) carboxyl_CH3: la reacción cambia O2−H2, no O2. La discrepancia persiste tras
+   standardize_smiles/mol_props. El fixture conocido mejora alcanzabilidad, no
+   accuracy de un panel. Debe conservarse una regresión para rutas no afectadas.
+2) Enumerar combinaciones de dos reglas en un solo orden pierde rutas válidas
+   no conmutativas. Deacetyl→methyl funciona en el fixture; el orden contrario no.
+   Añadir ambos órdenes debe auditar caps y duplicados, no solo el fixture.
+No llamar siete bugs a los siete mismatches raw: las otras reglas SMARTS aceptan
+contextos más amplios y algunos productos secundarios que descarta la masa.
+
+TRES HIPÓTESIS COMO MÁXIMO, CON ACTIVADORES Y CONTROLES
+
+H1 — El selector usa padres redundantes; seis diversos aportan más rutas que seis
+cercanos. ACTIVAR solo después de trazar padres y propuestas post-normalización.
+Comparar: A seis nearest; B seis seleccionados por diversidad estructural dentro
+del mismo conjunto elegible; C doce con el MISMO presupuesto total de aplicaciones
+y candidatas únicas que A/B. También puede medirse doce sin recortar presupuesto
+como diagnóstico de costo, pero no llamarlo comparación de política a costo igual.
+Mantener umbral de similitud, fuentes, ranking final y prior. Selección query-only,
+sin respuesta ni etiqueta de rareza. Reportar recall de propuesta y final25,
+duplicados, tiempos, operaciones consumidas, daños a líderes y MRR pareado. Si
+ningún padre query-only llega cerca, el cuello está antes de la química; no añadir
+decenas de reglas por intuición.
+
+H2 — Rutas duplicadas/productos incompatibles gastan el cap antes de explorar
+rutas útiles. ACTIVAR únicamente si la traza demuestra saturación del cap y
+rechazos/duplicados materialmente altos. Control fijo, misma regla y padres:
+normalizar/deduplicar con la identidad del métrico y comprobar la masa final antes
+de gastar el cupo de candidatas puntuadas. Distinguir presupuesto de reacción de
+presupuesto de producto: se puede necesitar un intermedio fuera de la masa final
+para una ruta de dos pasos. Nunca podar ese intermedio solo por distancia a masa.
+Medir rutas/productos únicos válidos y supervivencia sin cambiar sus scores. Si
+no hay saturación, no desarrollar un planificador más complejo por esta hipótesis.
+
+H3 — Existen propuestas complementarias válidas pero su admisión/fusión las
+elimina. ACTIVAR solo si H1/H2 o las reparaciones elevan cobertura de propuestas
+antes del top25; sin cobertura extra, un nuevo ranker no puede rescatar ausencias.
+Congelar propuesta primero; comparar fusión base, admisión conservadora de cola y
+un único criterio de evidencia preinscrito, con control de esa evidencia barajada
+entre consultas compatibles por fórmula/masa. Reportar resultado sobre todos los
+casos, no solo beneficiados. Proteger líderes como brazo de control y contabilizar
+desplazamientos. La nueva evidencia debe mejorar end-to-end sobre .480 a pesos y
+prior congelados; cambiar simultáneamente prior y generación impide atribución.
+
+NOTEBOOKS PÚBLICOS RECIENTES: TRIAGE DE METADATOS, NO RECOMENDACIÓN DE SCORE
+
+KaggleApi.kernels_list devolvió 50 por dateCreated y 50 por scoreDescending.
+Snapshots contienen ref/título/autor/última ejecución/votos; NO scores numéricos,
+versiones, provenance de datasets ni licencias completas. El nombre .482/.500 no
+verifica rendimiento. dateCreated solo ordena; lastRunTime no es fecha de creación.
+No se descargaron notebooks/datasets/pesos y no se afirma revisión de sus códigos.
+
+Prioridad para futura lectura de FUENTE, sin ejecutar:
+- https://www.kaggle.com/code/ayodejiibrahimlateef/casmi26-n480-control-parentfix-v3
+  Título Parentfix V3; última ejecución 3-nov. Especialmente pertinente para
+  averiguar si ya repara padres/rutas y evitar duplicar trabajo; título insuficiente.
+- https://www.kaggle.com/code/heliosli/casmi26-0-482
+  Última ejecución 4-nov. En la primera posición de lista ordenada por score;
+  solo motivo de auditoría, no base .482 validada ni sustituir nuestro artefacto.
+- https://www.kaggle.com/code/yunlong/casmi26-v27-timstof-specialist-inference
+  Última ejecución 5-nov. Relevante para hipótesis de dominio; auditar exposición,
+  entrenamiento, energía/aductos y señal complementaria antes de añadir modelo.
+- https://www.kaggle.com/code/ozertuu/casmi26-0-500-quad-neural-ensemble-extlib
+  Última ejecución 5-nov. Ensemble y biblioteca según título; el .500+ NO está
+  confirmado por la API usada y podría describir aspiración. No priorizarlo sobre
+  trazabilidad solo por el número del título.
+- https://www.kaggle.com/code/alexchilton/casmi26-scorer-train-v80
+  Última ejecución 4-nov. Interesa conocer representación/split; incorporar otro
+  scorer expuesto no demostraría generalización ni resolvería ausencia del pool.
+
+La URL habitual .480 también aparece con última ejecución 4-nov:
+https://www.kaggle.com/code/alexchilton/casmi26-lb-0-480-neural-ensemble
+No asumir que su estado web actual equivale a nuestra fuente exacta pinneada.
+Conservar hash de fuente/datasets/modelos y comparar versiones antes de adoptar.
+
+ADDENDUM POSTERIOR: se descargó después únicamente el código de Parentfix V3 y
+se comparó estáticamente. Ver PARENTFIX_STATIC_REVIEW.txt. Sus 13 celdas base y
+notebook congelado son exactamente .480; el modo activo copia la submission del
+notebook padre sin cambios. No repara padres químicos ni generación. La frase
+anterior sobre no descargar código describe el triage inicial, antes del addendum.
+
+LÍMITES Y SIGUIENTE GATE
+
+Esta revisión respalda instrumentar y probar recuperación/generación de forma
+controlada. No respalda prometer plata, calibrar probabilidades por familia ni
+declarar una solución de clase 3. El próximo resultado útil debe decir cuántas
+candidatas nuevas se generan con padres obtenidos desde observaciones, dónde
+desaparecen y si recuperan más MRR de lo que dañan. Las pruebas de contratos usan
+moléculas conocidas de software; deben preceder una validación preinscrita distinta.

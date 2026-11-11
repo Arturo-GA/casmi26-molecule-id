@@ -1,0 +1,40 @@
+R33 — Preentrenamiento espectral autorizado por Arturo el 3-nov-2026 UTC
+
+Ejecutar el protocolo fijado en R32/R33_PROTOCOL.txt con los datos ya auditados.
+La nueva autorización permite iniciar R33. Los artefactos R32 quedan inmutables.
+No se incorporan nuevas moléculas externas en esta corrida; se investigarán como
+ampliación separada para elementos y esqueletos poco representados.
+
+Implementación de controles, fijada antes de obtener resultados:
+- Prior global de bins de masa: calculado en las dos vistas de la primera época
+  de fit, con el mismo peso por consulta y suavizado 0,01 por bin.
+- Control de adquisición: MLP 22→320→320 y cabezas de masa/residuo/intensidad/
+  embedding. Solo precursor, energía, aducto, polaridad e instrumento; jamás picos.
+  Mismos lotes, máscaras, número de pasos y scheduler que el codificador principal,
+  optimizador independiente. Es un control barato, no una ablación de capacidad
+  idéntica. Sus pérdidas no determinan la selección del checkpoint principal.
+- Validación en las 4.096 identidades de desarrollo con pares y máscaras fijos;
+  evaluación inicial antes de cualquier actualización y al terminar cada época.
+  Pérdidas por consulta, agrupadas por identidad/condición/rareza/cercanía.
+- Normalizar cada término de selección por su media inicial de desarrollo;
+  usar esos coeficientes fijos solo para seleccionar, no cambiar la pérdida fit.
+- Comparar embeddings de vistas reales y vigilar dispersión/colapso. Un contraste
+  fácil entre masas diferentes no prueba discriminación entre isómeros.
+
+Se conserva la arquitectura de 16.417.911 parámetros y la semilla32033. Ocho
+recorridos completos de identidad, dos vistas rotadas por identidad y época,
+1.811.648 presentaciones. No entrenar las cabezas de huellas/propiedades en R33.
+La sonda estructural y su control aleatorio se implementarán y congelarán antes
+de medirlos, después de disponer de checkpoints: no se afirma utilidad química
+solo por reconstruir espectros. Ninguna confirmación o submission en esta fase.
+
+CPU local a un hilo, FP32, cap GPU6GiB, mínimo20GiB de disco libre. Ejecución
+estimada6–8h, más preparación/revisión; reestimar tras100pasos con el control.
+Límite10h de ejecución, guardando el estado completo para reanudar. Guardar last
+cada1000pasos y al final de época, además de mejor desarrollo e inicial aleatorio.
+Un único proceso con lock de sistema operativo; no reinicios automáticos ante
+errores ni modificaciones de código durante una ejecución.
+
+Prueba previa: auditoría de hashes/planes, modelo+control, peor pareja, máscaras,
+reanudar la ejecución con ambos optimizadores y medir100pasos. Estos pesos
+técnicos se descartan. La corrida principal empieza con la semilla original.

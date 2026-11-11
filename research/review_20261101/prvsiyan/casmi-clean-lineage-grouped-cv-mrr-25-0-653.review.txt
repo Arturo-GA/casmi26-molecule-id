@@ -1,0 +1,2130 @@
+
+# CELL 0 markdown
+# CASMI retrieval with fold-specific IDF
+
+This version removes heldout molecule spectra before each cross-validation fold fits inverse-document-frequency (IDF) weights or retrieves references.
+
+## Full-index correction
+
+This version explicitly uses every row group in the mounted training file for references and query selection. The previous public run used groups 20, 0, and 1 only; its partial-index result is not full-index evidence.
+
+## Local validation
+
+| Measure | Result |
+|---|---:|
+| Cohort | 120 fixed identities, three folds of 40 |
+| Reference index | 2,539,608 training spectra across 21 row groups |
+| Candidate pool | 275,810 training structures |
+| Clean local proxy MRR@25 | 0.366666666667 |
+| Precursor-only baseline | 0.244717028571 |
+| Paired delta; 95% interval | +0.121949638096; [0.030834175038, 0.217347855025] |
+
+These are local training-vocabulary proxy results, not an official score or leaderboard result. The fixed cohort, split, and candidate pool are held constant. The train file hash is `9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98`; test data was hash-checked only during this replay, and its rows were not read.
+
+The preserved title contains an earlier 0.653 claim. This update does not revalidate that value. The reported 0.3667 comes from a separate, fold-isolated full-index replay.
+
+## Method
+
+Training spectra are vectorized into fragment and neutral-loss bins. Retrieval uses cosine similarity with IDF weights fitted on reference rows only. Each query's own molecule group is excluded from reference hits. Adduct mass error, fragment coverage, and reference-library priors feed a weighted logistic ranker.
+
+```text
+Training spectra → fold-only IDF and references → candidate features → weighted ranker → top 25
+```
+
+The local replay ran on an Apple M1 Max with two numerical threads. The three folds took 207.0, 201.9, and 249.1 seconds. RDKit 2026.03.3 supplied canonical tautomer identities.
+
+The Kaggle run retains its original competition input and notebook identity. Its own three-fold CV now fits IDF separately for each heldout fold. Final inference fits IDF on the complete training reference, where all training identities are available.
+
+
+# CELL 1 markdown
+## Independent same-cohort re-score
+
+On 2026-11-01, the clean precursor-only baseline and full-index score-W candidate were independently re-scored on the same fixed 120-target, three-fold training proxy using the pinned RDKit 2026.03.3 tautomer identity metric. The baseline measured MRR@25 **0.244717028571** and score-W measured **0.366666666667**. The paired mean gain was **0.121949638096**, with a paired 95% interval of **[0.030834175038, 0.217347855025]**.
+
+For this confirmation, each fold removed its 40 held-out molecule groups before refitting document frequencies and IDF. The fold references excluded 1,114, 279, and 317 held-out spectra, respectively; no held-out group remained in any fold reference. The source index was read-only. This is local training-vocabulary proxy evidence, not a leaderboard score. It remains below the recorded official best of 0.456, so this result does not authorize a submission.
+
+
+# CELL 2 markdown
+## Sodium-dimer support
+
+One [2M+Na]+ scan is an optional retrieval channel. Its fragments add molecule evidence; dimer precursor losses are excluded from monomer loss features. Missing or unusable scans and dimer queries with no reference hit stay on the clean Score-W path.
+
+The local grouped proxy measured **0.44167 vs 0.28750**; an identity-disjoint cohort measured **0.54167 vs 0.44167** (paired gain **+0.100**, 95% CI **[+0.050, +0.158]**). These are local proxies, not official scores.
+
+
+# CELL 3 code
+"""Clean-lineage CASMI retrieval and reranking pipeline embedded in notebook.ipynb."""
+
+from __future__ import annotations
+
+import hashlib
+import itertools
+import json
+import math
+import os
+import re
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+from functools import lru_cache
+
+import numpy as np
+import pandas as pd
+import pyarrow.parquet as pq
+from scipy import sparse
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from threadpoolctl import threadpool_limits
+
+
+ADDUCT_OFFSET = {
+    "[M+H]+": 1.007276466,
+    "[M+NH4]+": 18.033825553,
+    "[M-H2O+H]+": -17.003288218,
+    "[M-2H2O+H]+": -35.013853,
+    "[M+Na]+": 22.989218,
+    "[M+K]+": 38.963158,
+    "[M-H]-": -1.007276466,
+    "[M-H2O-H]-": -19.01784115,
+    "[M+CH2O2-H]-": 44.998202,
+    "[M+Cl]-": 34.969402,
+}
+
+DIMER_ADDUCT = "[2M+Na]+"
+
+ATOM_MASS = {
+    "C": 12.0,
+    "H": 1.00782503223,
+    "N": 14.00307400443,
+    "O": 15.99491461957,
+    "S": 31.9720711744,
+    "P": 30.97376199842,
+    "F": 18.99840316273,
+    "Cl": 34.968852682,
+    "Br": 78.9183376,
+    "I": 126.904468,
+    "Na": 22.989769282,
+    "K": 38.9637064864,
+}
+
+LOSS_TEMPLATES = [
+    (18.010565, ("H", 2, "O", 1)),  # water
+    (27.994915, ("C", 1, "O", 1)),  # carbon monoxide
+    (43.989830, ("C", 1, "O", 2)),  # carbon dioxide
+    (17.026549, ("N", 1, "H", 3)),  # ammonia
+    (27.010899, ("C", 1, "H", 1, "N", 1)),  # HCN
+    (30.010565, ("C", 1, "H", 2, "O", 1)),  # formaldehyde
+    (32.026215, ("C", 1, "H", 4, "O", 1)),  # methanol
+    (79.956815, ("S", 1, "O", 3)),  # sulfur trioxide
+    (63.961901, ("S", 1, "O", 2)),  # sulfur dioxide
+]
+
+FORMULA_TOKEN = re.compile(r"([A-Z][a-z]?)([0-9]*)")
+BIN_WIDTH = 0.05
+MAX_FRAGMENT_MZ = 1200.0
+N_MZ_BINS = int(MAX_FRAGMENT_MZ / BIN_WIDTH) + 1
+N_FEATURES = 2 * N_MZ_BINS
+PEAK_FLOOR = 0.01
+MAX_PEAKS = 64
+QUERY_BATCH = 8
+TOP_REFERENCE_SPECTRA = 100
+MASS_TOLERANCE_PPM = 15.0
+MASS_TOLERANCE_DA = 0.01
+MAX_MASS_CANDIDATES = 300
+MAX_SPECTRAL_CANDIDATES = 200
+MAX_CANDIDATES = 500
+CANDIDATE_VARIANT = os.environ.get("CASMI_CANDIDATE_VARIANT", "formula_union").strip().lower()
+if CANDIDATE_VARIANT not in {"baseline", "masswide", "formula_union"}:
+    raise ValueError("Unknown CASMI_CANDIDATE_VARIANT: " + CANDIDATE_VARIANT)
+
+CATALOG_COLUMNS = ["inchikey14", "normalized_smiles", "molecular_formula"]
+SPECTRUM_COLUMNS = [
+    "inchikey14",
+    "ms2_mzs",
+    "ms2_normalized_intensities",
+    "precursor_mz",
+    "adduct",
+    "ingest_lib",
+]
+TEST_COLUMNS = [
+    "molecule_id",
+    "ms2_mzs",
+    "ms2_normalized_intensities",
+    "precursor_mz",
+    "adduct",
+]
+FEATURE_COLUMNS = [
+    "spectral_max",
+    "spectral_top3_mean",
+    "spectral_support",
+    "spectral_rrf",
+    "source_diversity",
+    "mass_error_ppm",
+    "mass_consistency",
+    "mass_pool_flag",
+    "loss_formula_support",
+    "formula_c",
+    "formula_h",
+    "formula_n",
+    "formula_o",
+    "formula_s",
+    "formula_dbe",
+]
+
+
+@lru_cache(maxsize=100000)
+def parse_formula(formula):
+    if formula is None or not isinstance(formula, str) or not formula:
+        return None
+    counts = {}
+    cursor = 0
+    for match in FORMULA_TOKEN.finditer(formula):
+        if match.start() != cursor:
+            return None
+        element, number = match.groups()
+        if element not in ATOM_MASS:
+            return None
+        counts[element] = counts.get(element, 0) + int(number or "1")
+        cursor = match.end()
+    if cursor != len(formula) or not counts:
+        return None
+    return tuple(sorted(counts.items()))
+
+
+def formula_dict(formula):
+    parsed = parse_formula(str(formula))
+    return dict(parsed) if parsed else {}
+
+
+def formula_mass(formula):
+    parsed = parse_formula(str(formula))
+    if not parsed:
+        return np.nan
+    return sum(ATOM_MASS[element] * count for element, count in parsed)
+
+
+def formula_features(parsed):
+    counts = dict(parsed or ())
+    c = counts.get("C", 0)
+    h = counts.get("H", 0)
+    n = counts.get("N", 0)
+    o = counts.get("O", 0)
+    s = counts.get("S", 0)
+    halogens = counts.get("F", 0) + counts.get("Cl", 0) + counts.get("Br", 0) + counts.get("I", 0)
+    dbe = max(-2.0, min(60.0, (2 * c + 2 + n - h - halogens) / 2.0))
+    return c, h, n, o, s, dbe
+
+
+def stable_hash(value):
+    return int.from_bytes(hashlib.blake2b(str(value).encode("utf-8"), digest_size=8).digest(), "big")
+
+
+def locate_data():
+    data_override = os.environ.get("CASMI_DATA_DIR")
+    if data_override:
+        direct = Path(data_override).expanduser()
+        if all(
+            (direct / name).is_file()
+            for name in ("train.parquet", "test.parquet", "sample_submission.csv")
+        ):
+            return direct.resolve()
+        print("WARNING: CASMI_DATA_DIR does not contain all three competition files.")
+    kaggle_input = Path(os.environ.get("CASMI_INPUT_ROOT", "/kaggle/input"))
+    competition_root = kaggle_input / "competitions" / "enveda-CASMI26-molecule-id-mass-spectra"
+    direct_roots = [
+        competition_root,
+        Path("/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra"),
+        Path("/kaggle/input/enveda-CASMI26-molecule-id-mass-spectra"),
+        Path("local_data"),
+        Path("../local_data"),
+    ]
+    for root in direct_roots:
+        if all((root / name).is_file() for name in ("train.parquet", "test.parquet", "sample_submission.csv")):
+            return root.resolve()
+    if kaggle_input.exists():
+        for train_path in kaggle_input.glob("*/train.parquet"):
+            root = train_path.parent
+            if (root / "test.parquet").is_file() and (root / "sample_submission.csv").is_file():
+                return root.resolve()
+    raise FileNotFoundError("Could not locate the competition train, test, and sample-submission files.")
+
+def output_dir():
+    override = os.environ.get("CASMI_OUTPUT_DIR")
+    if override:
+        target = Path(override).expanduser()
+    else:
+        kaggle_working = Path("/kaggle/working")
+        kaggle_input = Path("/kaggle/input")
+        in_kaggle = bool(os.environ.get("KAGGLE_KERNEL_RUN_TYPE")) or (kaggle_input.is_dir() and kaggle_working.is_dir())
+        target = kaggle_working if in_kaggle else Path.cwd() / "work"
+    target.mkdir(parents=True, exist_ok=True)
+    return target
+
+def load_catalog(train_path):
+    catalog = pd.read_parquet(train_path, columns=CATALOG_COLUMNS)
+    catalog = catalog.dropna(subset=CATALOG_COLUMNS).drop_duplicates("inchikey14", keep="first").reset_index(drop=True)
+    catalog["inchikey14"] = catalog["inchikey14"].astype(str)
+    catalog["normalized_smiles"] = catalog["normalized_smiles"].astype(str)
+    catalog["molecular_formula"] = catalog["molecular_formula"].astype(str)
+    catalog["formula_parsed"] = [parse_formula(value) for value in catalog["molecular_formula"]]
+    catalog["neutral_mass"] = [formula_mass(value) for value in catalog["molecular_formula"]]
+    catalog["formula_features"] = [formula_features(value) for value in catalog["formula_parsed"]]
+    group_to_id = {key: index for index, key in enumerate(catalog["inchikey14"].tolist())}
+    mass_order = np.argsort(catalog["neutral_mass"].to_numpy(dtype=np.float64), kind="stable")
+    sorted_mass = catalog["neutral_mass"].to_numpy(dtype=np.float64)[mass_order]
+    return catalog, group_to_id, mass_order, sorted_mass
+
+
+def selected_row_groups(parquet, subsample):
+    if not subsample:
+        return list(range(parquet.metadata.num_row_groups))
+    # The local smoke path uses the 1,184-row natural-product reference group.
+    return [index for index in (20,) if index < parquet.metadata.num_row_groups]
+
+
+def select_cv_keys(parquet, row_groups, limit):
+    keys = set()
+    for batch in parquet.iter_batches(
+        columns=["inchikey14", "adduct"],
+        row_groups=row_groups,
+        batch_size=150000,
+        use_threads=True,
+    ):
+        frame = batch.to_pandas()
+        frame = frame[frame["adduct"].isin(ADDUCT_OFFSET)]
+        keys.update(frame["inchikey14"].dropna().astype(str).unique().tolist())
+    return sorted(keys, key=stable_hash)[:limit]
+
+
+def vectorize_spectra(mz_rows, intensity_rows, precursor_mzs, adducts=None):
+    data_parts = []
+    index_parts = []
+    indptr = [0]
+    if adducts is None:
+        adduct_rows = [None] * len(mz_rows)
+    else:
+        adduct_rows = list(adducts)
+        if len(adduct_rows) != len(mz_rows):
+            raise ValueError("spectrum adduct count differs from row count")
+    for mz_values, intensity_values, precursor, adduct in zip(
+        mz_rows, intensity_rows, precursor_mzs, adduct_rows
+    ):
+        if mz_values is None or intensity_values is None:
+            indptr.append(indptr[-1])
+            continue
+        mz = np.asarray(mz_values, dtype=np.float32)
+        intensity = np.asarray(intensity_values, dtype=np.float32)
+        if len(mz) == 0 or len(mz) != len(intensity):
+            indptr.append(indptr[-1])
+            continue
+        valid = np.isfinite(mz) & np.isfinite(intensity) & (intensity >= PEAK_FLOOR) & (mz >= 40.0) & (mz <= MAX_FRAGMENT_MZ)
+        if precursor is not None and np.isfinite(precursor):
+            valid &= mz <= float(precursor) + 1.0
+        mz = mz[valid]
+        intensity = intensity[valid]
+        if len(mz) > MAX_PEAKS:
+            chosen = np.argpartition(intensity, -MAX_PEAKS)[-MAX_PEAKS:]
+            mz = mz[chosen]
+            intensity = intensity[chosen]
+        frag_bins = np.floor(mz / BIN_WIDTH).astype(np.int32)
+        tokens = [frag_bins]
+        weights = [np.sqrt(np.maximum(intensity, 0.0))]
+        if adduct != DIMER_ADDUCT and precursor is not None and np.isfinite(precursor):
+            losses = float(precursor) - mz
+            loss_valid = (losses >= 0.0) & (losses <= MAX_FRAGMENT_MZ)
+            if np.any(loss_valid):
+                tokens.append(N_MZ_BINS + np.floor(losses[loss_valid] / BIN_WIDTH).astype(np.int32))
+                weights.append(0.8 * np.sqrt(np.maximum(intensity[loss_valid], 0.0)))
+        row_tokens = np.concatenate(tokens).astype(np.int32, copy=False)
+        row_weights = np.concatenate(weights).astype(np.float32, copy=False)
+        index_parts.append(row_tokens)
+        data_parts.append(row_weights)
+        indptr.append(indptr[-1] + len(row_tokens))
+    if data_parts:
+        data = np.concatenate(data_parts).astype(np.float32, copy=False)
+        indices = np.concatenate(index_parts).astype(np.int32, copy=False)
+    else:
+        data = np.empty(0, dtype=np.float32)
+        indices = np.empty(0, dtype=np.int32)
+    matrix = sparse.csr_matrix((data, indices, np.asarray(indptr, dtype=np.int64)), shape=(len(mz_rows), N_FEATURES), dtype=np.float32)
+    matrix.sum_duplicates()
+    matrix.sort_indices()
+    return matrix
+
+
+def normalize_with_idf(matrix, idf=None, fit=False):
+    if fit:
+        document_frequency = np.asarray(matrix.getnnz(axis=0), dtype=np.float32).reshape(-1)
+        idf = (1.0 + np.log((1.0 + matrix.shape[0]) / (1.0 + document_frequency))).astype(np.float32)
+    matrix.data *= idf[matrix.indices]
+    row_lengths = np.diff(matrix.indptr)
+    data_sq = matrix.data * matrix.data
+    row_sq = np.zeros(matrix.shape[0], dtype=np.float32)
+    nonempty = np.flatnonzero(row_lengths)
+    if len(nonempty):
+        row_sq[nonempty] = np.add.reduceat(data_sq, matrix.indptr[nonempty])
+        inverse_norm = 1.0 / np.sqrt(np.maximum(row_sq, 1e-12))
+        matrix.data *= np.repeat(inverse_norm, row_lengths)
+    return matrix, idf
+
+
+def build_index(train_path, row_groups, group_to_id, cv_keys, batch_size=50000, query_source_groups=None, include_dimer_support=False):
+    parquet = pq.ParquetFile(train_path)
+    cv_group_ids = {group_to_id[key] for key in cv_keys if key in group_to_id}
+    matrices = []
+    group_parts = []
+    source_parts = []
+    source_to_id = {}
+    source_counts = Counter()
+    query_records = defaultdict(list)
+    query_counts = Counter()
+    query_dimer_ids = set()
+    query_source_groups = set(row_groups if query_source_groups is None else query_source_groups)
+    total_rows = 0
+    started = time.perf_counter()
+    for row_group in row_groups:
+        for batch in parquet.iter_batches(columns=SPECTRUM_COLUMNS, row_groups=[row_group], batch_size=batch_size, use_threads=True):
+            columns = batch.to_pydict()
+            keys = columns["inchikey14"]
+            group_ids = np.fromiter((group_to_id.get(str(key), -1) if key is not None else -1 for key in keys), dtype=np.int32, count=len(keys))
+            valid = group_ids >= 0
+            if not np.any(valid):
+                continue
+            keep = np.flatnonzero(valid)
+            mz_rows = [columns["ms2_mzs"][index] for index in keep]
+            intensity_rows = [columns["ms2_normalized_intensities"][index] for index in keep]
+            precursor_values = [columns["precursor_mz"][index] for index in keep]
+            adduct_values = [columns["adduct"][index] for index in keep]
+            matrix = vectorize_spectra(
+                mz_rows, intensity_rows, precursor_values,
+                adducts=adduct_values if include_dimer_support else None,
+            )
+            matrices.append(matrix)
+            kept_group_ids = group_ids[keep]
+            group_parts.append(kept_group_ids)
+            library_names = [str(columns["ingest_lib"][index] or "unknown") for index in keep]
+            batch_source_ids = np.empty(len(keep), dtype=np.int16)
+            for position, name in enumerate(library_names):
+                if name not in source_to_id:
+                    source_to_id[name] = len(source_to_id)
+                batch_source_ids[position] = source_to_id[name]
+                source_counts[name] += 1
+            source_parts.append(batch_source_ids)
+            for local_position, original_position in enumerate(keep):
+                group_id = int(kept_group_ids[local_position])
+                adduct = columns["adduct"][original_position]
+                if row_group not in query_source_groups or group_id not in cv_group_ids:
+                    continue
+                is_standard = adduct in ADDUCT_OFFSET and query_counts[group_id] < 4
+                is_dimer = include_dimer_support and adduct == DIMER_ADDUCT and group_id not in query_dimer_ids
+                if not (is_standard or is_dimer):
+                    continue
+                record = {
+                    "ms2_mzs": columns["ms2_mzs"][original_position],
+                    "intensities": columns["ms2_normalized_intensities"][original_position],
+                    "precursor_mz": columns["precursor_mz"][original_position],
+                    "adduct": adduct,
+                }
+                if is_dimer:
+                    if not _is_usable_dimer_record(record):
+                        print("WARNING: malformed sodium-dimer query; retaining standard scans only.")
+                        continue
+                    query_dimer_ids.add(group_id)
+                else:
+                    query_counts[group_id] += 1
+                query_records[group_id].append(record)
+            total_rows += len(keep)
+    if not matrices:
+        raise RuntimeError("The selected reference rows produced no labeled spectra.")
+    matrix = sparse.vstack(matrices, format="csr", dtype=np.float32)
+    del matrices
+    ref_group_ids = np.concatenate(group_parts).astype(np.int32, copy=False)
+    ref_source_ids = np.concatenate(source_parts).astype(np.int16, copy=False)
+    raw_matrix = matrix.copy()
+    matrix, idf = normalize_with_idf(matrix, fit=True)
+    source_names = [name for name, _ in sorted(source_to_id.items(), key=lambda item: item[1])]
+    index = {
+        "matrix": matrix,
+        "raw_matrix": raw_matrix,
+        "group_ids": ref_group_ids,
+        "source_ids": ref_source_ids,
+        "source_names": source_names,
+        "source_counts": dict(source_counts),
+        "idf": idf,
+        "rows": total_rows,
+        "build_seconds": time.perf_counter() - started,
+    }
+    query_groups = []
+    for group_id, records in query_records.items():
+        if records:
+            query_groups.append({"query_key": str(group_id), "target_gid": int(group_id), "records": records})
+    query_groups.sort(key=lambda item: stable_hash(item["query_key"]))
+    return index, query_groups
+
+
+def group_neutral_mass(records):
+    values = []
+    for record in records:
+        offset = ADDUCT_OFFSET.get(record.get("adduct"))
+        precursor = record.get("precursor_mz")
+        if offset is not None and precursor is not None and np.isfinite(precursor):
+            neutral = float(precursor) - offset
+            if neutral > 0:
+                values.append(neutral)
+    return float(np.median(values)) if values else np.nan
+
+
+def common_loss_evidence(records):
+    evidence = np.zeros(len(LOSS_TEMPLATES), dtype=np.float32)
+    for record in records:
+        if record.get("adduct") == DIMER_ADDUCT:
+            continue
+        mz_values = record.get("ms2_mzs")
+        intensities = record.get("intensities")
+        precursor = record.get("precursor_mz")
+        if mz_values is None or intensities is None or precursor is None:
+            continue
+        for mz, intensity in zip(mz_values, intensities):
+            if not np.isfinite(mz) or not np.isfinite(intensity) or intensity < PEAK_FLOOR:
+                continue
+            loss = float(precursor) - float(mz)
+            matches = [(abs(loss - target), idx) for idx, (target, _) in enumerate(LOSS_TEMPLATES) if abs(loss - target) <= 0.035]
+            if matches:
+                _, idx = min(matches)
+                evidence[idx] += math.sqrt(float(intensity))
+    return evidence
+
+
+def formula_loss_support(parsed_formula, loss_evidence):
+    total = float(loss_evidence.sum())
+    if total <= 0.0 or not parsed_formula:
+        return 0.0
+    counts = dict(parsed_formula)
+    supported = 0.0
+    for evidence, (_, requirement) in zip(loss_evidence, LOSS_TEMPLATES):
+        if evidence <= 0:
+            continue
+        required = dict(zip(requirement[::2], requirement[1::2]))
+        if all(counts.get(element, 0) >= number for element, number in required.items()):
+            supported += float(evidence)
+    return supported / total
+
+
+def mass_candidates(neutral_mass, catalog, mass_order, sorted_mass):
+    if not np.isfinite(neutral_mass) or neutral_mass <= 0:
+        return np.empty(0, dtype=np.int32), np.empty(0, dtype=np.float64)
+    tolerance = max(MASS_TOLERANCE_DA, neutral_mass * MASS_TOLERANCE_PPM / 1e6)
+    left = int(np.searchsorted(sorted_mass, neutral_mass - tolerance, side="left"))
+    right = int(np.searchsorted(sorted_mass, neutral_mass + tolerance, side="right"))
+    ids = mass_order[left:right].astype(np.int32, copy=False)
+    masses = catalog["neutral_mass"].to_numpy(dtype=np.float64)[ids]
+    errors = np.abs(masses - neutral_mass) / neutral_mass * 1e6
+    if len(ids) > MAX_MASS_CANDIDATES:
+        keep = np.argpartition(errors, MAX_MASS_CANDIDATES)[:MAX_MASS_CANDIDATES]
+        ids, errors = ids[keep], errors[keep]
+    order = np.argsort(errors, kind="stable")
+    return ids[order], errors[order]
+
+
+def wide_mass_candidates(neutral_mass, catalog, mass_order, sorted_mass):
+    """Retrieve the nearest full-catalog structures inside a 200 ppm window."""
+    if not np.isfinite(neutral_mass) or neutral_mass <= 0:
+        return np.empty(0, dtype=np.int32), np.empty(0, dtype=np.float64)
+    tolerance = neutral_mass * 200.0 / 1e6
+    left = int(np.searchsorted(sorted_mass, neutral_mass - tolerance, side="left"))
+    right = int(np.searchsorted(sorted_mass, neutral_mass + tolerance, side="right"))
+    ids = mass_order[left:right].astype(np.int32, copy=False)
+    masses = catalog["neutral_mass"].to_numpy(dtype=np.float64)[ids]
+    errors = np.abs(masses - neutral_mass) / neutral_mass * 1e6
+    order = np.argsort(errors, kind="stable")[:MAX_MASS_CANDIDATES]
+    return ids[order], errors[order]
+
+
+def build_group_features(index, groups, catalog, mass_order, sorted_mass, blocked_gids=()):
+    if not groups:
+        return pd.DataFrame(columns=["query_key", "candidate_gid", "target_gid"] + FEATURE_COLUMNS + ["dimer_support_used"])
+    flat_records = []
+    query_group_indices = []
+    query_group_gids = []
+    query_adducts = []
+    for group_index, group in enumerate(groups):
+        for record in group["records"]:
+            flat_records.append(record)
+            query_group_indices.append(group_index)
+            query_group_gids.append(int(group["target_gid"]) if group.get("target_gid") is not None else -1)
+            query_adducts.append(record.get("adduct"))
+    qmat = vectorize_spectra(
+        [record.get("ms2_mzs") for record in flat_records],
+        [record.get("intensities") for record in flat_records],
+        [record.get("precursor_mz") for record in flat_records],
+        adducts=query_adducts,
+    )
+    qmat, _ = normalize_with_idf(qmat, idf=index["idf"], fit=False)
+    query_group_indices = np.asarray(query_group_indices, dtype=np.int32)
+    query_group_gids = np.asarray(query_group_gids, dtype=np.int32)
+    ref_group_ids = index["group_ids"]
+    ref_source_ids = index["source_ids"]
+    group_hits = [defaultdict(list) for _ in groups]
+    group_sources = [defaultdict(set) for _ in groups]
+    group_rrf = [defaultdict(float) for _ in groups]
+    group_dimer_support = [False for _ in groups]
+    blocked = np.asarray(sorted(set(int(value) for value in blocked_gids)), dtype=np.int32)
+    ref_order = np.argsort(ref_group_ids, kind="stable")
+    sorted_ref_groups = ref_group_ids[ref_order]
+
+    def positions_for_group(group_id):
+        left = np.searchsorted(sorted_ref_groups, group_id, side="left")
+        right = np.searchsorted(sorted_ref_groups, group_id, side="right")
+        return ref_order[left:right]
+
+    blocked_positions = np.concatenate([positions_for_group(int(value)) for value in blocked]) if len(blocked) else np.empty(0, dtype=np.int64)
+    group_position_cache = {}
+    for gid in set(query_group_gids.tolist()) - {-1}:
+        group_position_cache[int(gid)] = positions_for_group(int(gid))
+    for start in range(0, qmat.shape[0], QUERY_BATCH):
+        end = min(start + QUERY_BATCH, qmat.shape[0])
+        score_matrix = (qmat[start:end] @ index["matrix"].T).toarray()
+        if len(blocked_positions):
+            score_matrix[:, blocked_positions] = 0.0
+        for local_row, row_scores in enumerate(score_matrix):
+            qrow = start + local_row
+            own_gid = int(query_group_gids[qrow])
+            query_group_index = int(query_group_indices[qrow])
+            if own_gid >= 0:
+                own_positions = group_position_cache.get(own_gid)
+                if own_positions is not None and len(own_positions):
+                    row_scores[own_positions] = 0.0
+            positive_count = int(np.count_nonzero(row_scores > 0.0))
+            if query_adducts[qrow] == DIMER_ADDUCT and positive_count > 0:
+                group_dimer_support[query_group_index] = True
+            if positive_count == 0:
+                continue
+            k = min(TOP_REFERENCE_SPECTRA, positive_count)
+            best = np.argpartition(row_scores, -k)[-k:]
+            best = best[np.argsort(row_scores[best])[::-1]]
+            per_spectrum_score = {}
+            per_spectrum_sources = defaultdict(set)
+            per_spectrum_rank = {}
+            for rank, ref_index in enumerate(best, start=1):
+                score = float(row_scores[ref_index])
+                gid = int(ref_group_ids[ref_index])
+                if gid < 0:
+                    continue
+                if score > per_spectrum_score.get(gid, 0.0):
+                    per_spectrum_score[gid] = score
+                    per_spectrum_rank[gid] = rank
+                per_spectrum_sources[gid].add(int(ref_source_ids[ref_index]))
+            for gid, score in per_spectrum_score.items():
+                group_hits[query_group_index][gid].append(score)
+                group_sources[query_group_index][gid].update(per_spectrum_sources[gid])
+                group_rrf[query_group_index][gid] += 1.0 / (60.0 + per_spectrum_rank[gid])
+    output_rows = []
+    masses = catalog["neutral_mass"].to_numpy(dtype=np.float64)
+    formulas = catalog["formula_parsed"].tolist()
+    formula_features_all = catalog["formula_features"].tolist()
+    for group_index, group in enumerate(groups):
+        records = group["records"]
+        neutral = group_neutral_mass(records)
+        loss_evidence = common_loss_evidence(records)
+        if CANDIDATE_VARIANT == "masswide":
+            mass_ids, mass_errors = wide_mass_candidates(neutral, catalog, mass_order, sorted_mass)
+        else:
+            mass_ids, mass_errors = mass_candidates(neutral, catalog, mass_order, sorted_mass)
+        if CANDIDATE_VARIANT == "formula_union":
+            supported = [
+                index for index, gid in enumerate(mass_ids)
+                if formula_loss_support(formulas[int(gid)], loss_evidence) > 0.0
+            ]
+            mass_ids = mass_ids[supported]
+            mass_errors = mass_errors[supported]
+        mass_error_map = {int(gid): float(error) for gid, error in zip(mass_ids, mass_errors)}
+        hit_scores = group_hits[group_index]
+        spectral_ranked = sorted(hit_scores, key=lambda gid: max(hit_scores[gid]), reverse=True)
+        spectral_ids = []
+        for gid in spectral_ranked:
+            if not np.isfinite(neutral) or not np.isfinite(masses[gid]) or abs(masses[gid] - neutral) / neutral * 1e6 <= 300.0:
+                spectral_ids.append(int(gid))
+            if len(spectral_ids) >= MAX_SPECTRAL_CANDIDATES:
+                break
+        chosen = []
+        seen = set()
+        for gid in list(mass_ids) + spectral_ids:
+            gid = int(gid)
+            if gid not in seen:
+                chosen.append(gid)
+                seen.add(gid)
+            if len(chosen) >= MAX_CANDIDATES:
+                break
+        if not chosen and np.isfinite(neutral):
+            valid_mass_ids = mass_order[np.isfinite(sorted_mass)]
+            nearest = valid_mass_ids[np.argsort(np.abs(masses[valid_mass_ids] - neutral))[:25]]
+            chosen = [int(value) for value in nearest]
+        standard_spectra = sum(record.get("adduct") != DIMER_ADDUCT for record in records)
+        # A dimer scan with no reference hits contributes nothing; keep the clean denominator.
+        n_spectra = max(1, standard_spectra + int(group_dimer_support[group_index]))
+        target_gid = group.get("target_gid")
+        for gid in chosen:
+            scores = hit_scores.get(gid, [])
+            top3 = sorted(scores, reverse=True)[:3]
+            if gid in mass_error_map:
+                error_ppm = mass_error_map[gid]
+            elif np.isfinite(neutral) and neutral > 0 and np.isfinite(masses[gid]):
+                error_ppm = abs(masses[gid] - neutral) / neutral * 1e6
+            else:
+                error_ppm = 1e6
+            tolerance_ppm = max(MASS_TOLERANCE_PPM, MASS_TOLERANCE_DA / max(neutral, 1.0) * 1e6) if np.isfinite(neutral) else 1e6
+            consistent = max(0.0, 1.0 - error_ppm / tolerance_ppm) if np.isfinite(neutral) else 0.0
+            c, h, n, o, s, dbe = formula_features_all[gid]
+            row = {
+                "query_key": group["query_key"],
+                "candidate_gid": gid,
+                "target_gid": int(target_gid) if target_gid is not None else -1,
+                "spectral_max": max(scores) if scores else 0.0,
+                "spectral_top3_mean": float(np.mean(top3)) if top3 else 0.0,
+                "spectral_support": len(scores) / n_spectra,
+                "spectral_rrf": group_rrf[group_index].get(gid, 0.0),
+                "source_diversity": len(group_sources[group_index].get(gid, ())),
+                "mass_error_ppm": error_ppm,
+                "mass_consistency": consistent,
+                "mass_pool_flag": float(gid in mass_error_map),
+                "loss_formula_support": formula_loss_support(formulas[gid], loss_evidence),
+                "formula_c": c,
+                "formula_h": h,
+                "formula_n": n,
+                "formula_o": o,
+                "formula_s": s,
+                "formula_dbe": dbe,
+            }
+            output_rows.append(row)
+    result = pd.DataFrame(output_rows, columns=["query_key", "candidate_gid", "target_gid"] + FEATURE_COLUMNS)
+    support_by_key = {
+        str(group["query_key"]): bool(group_dimer_support[index])
+        for index, group in enumerate(groups)
+    }
+    result["dimer_support_used"] = result["query_key"].astype(str).map(support_by_key).fillna(False).astype(bool)
+    return result
+
+
+def fit_ranker(feature_rows):
+    if feature_rows.empty:
+        return None
+    usable = feature_rows[feature_rows["target_gid"] >= 0].copy()
+    usable["label"] = (usable["candidate_gid"].to_numpy() == usable["target_gid"].to_numpy()).astype(np.int8)
+    positive_groups = set(usable.loc[usable["label"] == 1, "query_key"].tolist())
+    usable = usable[usable["query_key"].isin(positive_groups)]
+    if usable["label"].nunique() < 2 or int(usable["label"].sum()) < 3:
+        return None
+    group_sizes = usable.groupby("query_key")["query_key"].transform("size").to_numpy(dtype=np.float32)
+    y = usable["label"].to_numpy(dtype=np.int8)
+    weights = 1.0 / np.maximum(group_sizes, 1.0)
+    n_positive = max(1, int(y.sum()))
+    n_negative = max(1, int(len(y) - n_positive))
+    weights[y == 1] *= n_negative / n_positive
+    model = make_pipeline(
+        StandardScaler(),
+        LogisticRegression(
+            C=0.5,
+            solver="liblinear",
+            max_iter=400,
+            random_state=37,
+        ),
+    )
+    with threadpool_limits(limits=2):
+        model.fit(
+            usable[FEATURE_COLUMNS].to_numpy(dtype=np.float32),
+            y,
+            logisticregression__sample_weight=weights,
+        )
+    return model
+
+
+def baseline_scores(rows):
+    spectral = rows["spectral_max"].to_numpy(dtype=np.float32)
+    mass = rows["mass_error_ppm"].to_numpy(dtype=np.float32)
+    loss = rows["loss_formula_support"].to_numpy(dtype=np.float32)
+    consistency = rows["mass_consistency"].to_numpy(dtype=np.float32)
+    support = rows["spectral_support"].to_numpy(dtype=np.float32)
+    hybrid = 3.0 * spectral + 0.4 * rows["spectral_top3_mean"].to_numpy(dtype=np.float32) + 0.45 * loss + 0.6 * consistency + 0.15 * support
+    return {
+        "mass_only": -mass,
+        "spectral_only": spectral,
+        "hybrid": hybrid,
+    }
+
+
+def group_mrr(rows, score_values, groups):
+    reciprocal = []
+    covered = []
+    top1 = []
+    for group in groups:
+        subset = rows[rows["query_key"] == group["query_key"]]
+        if subset.empty:
+            reciprocal.append(0.0)
+            covered.append(False)
+            top1.append(False)
+            continue
+        target = int(group.get("target_gid", -1))
+        cids = subset["candidate_gid"].to_numpy(dtype=np.int32)
+        has_target = bool(np.any(cids == target)) if target >= 0 else False
+        order = np.argsort(-score_values[subset.index.to_numpy()], kind="stable")
+        ranked = cids[order]
+        rank = int(np.flatnonzero(ranked == target)[0]) + 1 if has_target else 10**9
+        reciprocal.append(1.0 / rank if rank <= 25 else 0.0)
+        covered.append(has_target)
+        top1.append(rank == 1)
+    return {
+        "mrr_at_25": float(np.mean(reciprocal)) if reciprocal else 0.0,
+        "candidate_coverage": float(np.mean(covered)) if covered else 0.0,
+        "top1_accuracy": float(np.mean(top1)) if top1 else 0.0,
+        "groups": len(groups),
+    }
+
+
+def score_feature_rows(rows, model=None):
+    if rows.empty:
+        return rows.assign(learned_score=np.empty(0, dtype=np.float32))
+    scores = baseline_scores(rows)
+    rows = rows.copy()
+    for name, values in scores.items():
+        rows[name + "_score"] = values
+    if model is not None:
+        rows["learned_score"] = model.predict_proba(rows[FEATURE_COLUMNS].to_numpy(dtype=np.float32))[:, 1]
+    else:
+        rows["learned_score"] = rows["hybrid_score"].to_numpy(dtype=np.float32)
+    return rows
+
+
+def _fold_reference_index(index, heldout_gids):
+    """Refit the retrieval index and IDF using only fold-training spectra."""
+    if "raw_matrix" not in index:
+        raise RuntimeError("fold-specific IDF requires the retained raw feature matrix")
+    heldout = np.asarray(sorted(set(int(value) for value in heldout_gids)), dtype=np.int32)
+    keep = ~np.isin(index["group_ids"], heldout)
+    matrix = index["raw_matrix"][keep].tocsr()
+    group_ids = index["group_ids"][keep]
+    source_ids = index["source_ids"][keep]
+    if len(group_ids) == 0 or np.any(np.isin(group_ids, heldout)):
+        raise RuntimeError("heldout spectra remain in the fold reference index")
+    matrix, idf = normalize_with_idf(matrix, fit=True)
+    return {
+        "matrix": matrix,
+        "group_ids": group_ids,
+        "source_ids": source_ids,
+        "source_names": index["source_names"],
+        "idf": idf,
+        "rows": int(len(group_ids)),
+        "build_seconds": 0.0,
+    }
+
+
+def cross_validate(index, query_groups, catalog, mass_order, sorted_mass):
+    if len(query_groups) < 3:
+        raise RuntimeError(f"Need at least three grouped CV queries; found {len(query_groups)}.")
+    fold_ids = np.array_split(np.arange(len(query_groups)), 3)
+    fold_results = []
+    all_oof_rows = []
+    all_oof_groups = []
+    for fold_number, eval_indices in enumerate(fold_ids, start=1):
+        eval_index_set = set(eval_indices.tolist())
+        eval_groups = [query_groups[int(value)] for value in eval_indices]
+        eval_gids = {int(group["target_gid"]) for group in eval_groups}
+        train_groups = [group for i, group in enumerate(query_groups) if i not in eval_index_set]
+        fold_index = _fold_reference_index(index, eval_gids)
+        features = build_group_features(fold_index, train_groups + eval_groups, catalog, mass_order, sorted_mass, blocked_gids=eval_gids)
+        train_keys = {group["query_key"] for group in train_groups}
+        train_rows = features[features["query_key"].isin(train_keys)].reset_index(drop=True)
+        eval_rows = features[~features["query_key"].isin(train_keys)].reset_index(drop=True)
+        model = fit_ranker(train_rows)
+        eval_scored = score_feature_rows(eval_rows, model)
+        eval_metrics = {}
+        for name in ("mass_only", "spectral_only", "hybrid", "learned"):
+            eval_metrics[name] = group_mrr(eval_scored, eval_scored[name + "_score"].to_numpy(), eval_groups)
+        fold_results.append({"fold": fold_number, "train_groups": len(train_groups), "eval_groups": len(eval_groups), "ranker_fit": model is not None, "metrics": eval_metrics})
+        all_oof_rows.append(eval_scored)
+        all_oof_groups.extend(eval_groups)
+        print(f"CV fold {fold_number}/3: groups={len(eval_groups)} learned MRR@25={eval_metrics['learned']['mrr_at_25']:.6f}, coverage={eval_metrics['learned']['candidate_coverage']:.3f}")
+    oof = pd.concat(all_oof_rows, ignore_index=True) if all_oof_rows else pd.DataFrame()
+    final_model = fit_ranker(oof)
+    final_oof_scored = score_feature_rows(oof, final_model)
+    metrics = {}
+    for name in ("mass_only", "spectral_only", "hybrid", "learned"):
+        metrics[name] = group_mrr(final_oof_scored, final_oof_scored[name + "_score"].to_numpy(), all_oof_groups)
+    return {"folds": fold_results, "metrics": metrics, "model": final_model, "oof_rows": oof, "groups": all_oof_groups}
+
+
+def make_test_groups(test_path, include_dimer_support=False, frame=None):
+    if frame is None:
+        frame = pd.read_parquet(test_path, columns=TEST_COLUMNS)
+    groups = []
+    for molecule_id, subset in frame.groupby("molecule_id", sort=False):
+        records = []
+        standard_count = 0
+        dimer_attempted = False
+        dimer_failed = False
+        for row in subset.itertuples(index=False):
+            record = {
+                "ms2_mzs": row.ms2_mzs,
+                "intensities": row.ms2_normalized_intensities,
+                "precursor_mz": row.precursor_mz,
+                "adduct": row.adduct,
+            }
+            if row.adduct in ADDUCT_OFFSET:
+                if not include_dimer_support or standard_count < 4:
+                    records.append(record)
+                    standard_count += 1
+            elif include_dimer_support and row.adduct == DIMER_ADDUCT and not dimer_attempted:
+                dimer_attempted = True
+                if _is_usable_dimer_record(record):
+                    records.append(record)
+                else:
+                    dimer_failed = True
+                    print("WARNING: malformed sodium-dimer test scan; this target keeps its clean scans.")
+        groups.append({
+            "query_key": str(molecule_id), "target_gid": None, "records": records,
+            "dimer_support_attempted": dimer_attempted, "dimer_support_failed": dimer_failed,
+        })
+    return frame, groups
+
+
+def make_submission(index, test_groups, catalog, mass_order, sorted_mass, model, sample_path, destination):
+    features = build_group_features(index, test_groups, catalog, mass_order, sorted_mass)
+    scored = score_feature_rows(features, model)
+    predictions = []
+    catalog_smiles = catalog["normalized_smiles"].tolist()
+    for group in test_groups:
+        subset = scored[scored["query_key"] == group["query_key"]]
+        if subset.empty:
+            guesses = catalog_smiles[:25]
+        else:
+            ranked = subset.sort_values(["learned_score", "spectral_max", "mass_error_ppm"], ascending=[False, False, True], kind="stable")
+            guesses = []
+            seen = set()
+            for gid in ranked["candidate_gid"].astype(int).tolist():
+                smiles = catalog_smiles[gid]
+                if smiles and smiles not in seen:
+                    guesses.append(smiles)
+                    seen.add(smiles)
+                if len(guesses) == 25:
+                    break
+            if not guesses:
+                guesses = catalog_smiles[:25]
+        predictions.append({"molecule_id": group["query_key"], "smiles": ";".join(guesses[:25])})
+    submission = pd.DataFrame(predictions, columns=["molecule_id", "smiles"])
+    sample = pd.read_csv(sample_path)
+    sample["molecule_id"] = sample["molecule_id"].astype(str)
+    submission["molecule_id"] = submission["molecule_id"].astype(str)
+    submission = submission.set_index("molecule_id").loc[sample["molecule_id"]].reset_index()
+    expected_columns = sample.columns.tolist()
+    if submission.columns.tolist() != expected_columns:
+        raise AssertionError(f"Submission columns {submission.columns.tolist()} != sample columns {expected_columns}")
+    expected_ids = set(sample["molecule_id"].astype(str))
+    actual_ids = set(submission["molecule_id"].astype(str))
+    if expected_ids != actual_ids or len(submission) != len(expected_ids):
+        raise AssertionError(f"Submission ID coverage mismatch: expected={len(expected_ids)}, actual={len(actual_ids)}")
+    if submission.isna().any().any() or submission["molecule_id"].duplicated().any():
+        raise AssertionError("Submission contains nulls or duplicate molecule_id values.")
+    guess_counts = submission["smiles"].astype(str).str.count(";") + 1
+    if (guess_counts < 1).any() or (guess_counts > 25).any():
+        raise AssertionError("Submission must contain between 1 and 25 guesses per molecule.")
+    submission.to_csv(destination, index=False)
+    return submission, {"passed": True, "rows": len(submission), "columns": submission.columns.tolist(), "unique_molecule_ids": int(submission["molecule_id"].nunique()), "max_guesses": int(guess_counts.max())}
+
+
+def plot_results(index, cv_result, inference_groups, submission, runtime_seconds, subsample):
+    import matplotlib.pyplot as plt
+
+    source_counts = index["source_counts"]
+    ordered_sources = sorted(source_counts.items(), key=lambda item: item[1], reverse=True)[:10]
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.bar([name for name, _ in ordered_sources], [count for _, count in ordered_sources], color="#4c78a8")
+    ax.set_title("Reference spectra by source" + (" (local subsample)" if subsample else ""))
+    ax.set_ylabel("Indexed spectra")
+    ax.tick_params(axis="x", rotation=40)
+    fig.tight_layout()
+    plt.show()
+    plt.close(fig)
+
+    fold_names = [f"fold {item['fold']}" for item in cv_result["folds"]]
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for name, label in (("mass_only", "mass only"), ("spectral_only", "spectral only"), ("hybrid", "hand weighted"), ("learned", "learned reranker")):
+        values = [item["metrics"][name]["mrr_at_25"] for item in cv_result["folds"]]
+        ax.plot(fold_names, values, marker="o", label=label)
+    ax.set_title("Grouped InChIKey14 CV MRR@25")
+    ax.set_ylabel("MRR@25")
+    ax.set_ylim(0, max(0.05, ax.get_ylim()[1]))
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    plt.show()
+    plt.close(fig)
+
+    coverage = [item["metrics"]["learned"]["candidate_coverage"] for item in cv_result["folds"]]
+    top1 = [item["metrics"]["learned"]["top1_accuracy"] for item in cv_result["folds"]]
+    fig, ax = plt.subplots(figsize=(7, 4))
+    x = np.arange(len(fold_names))
+    width = 0.36
+    ax.bar(x - width / 2, coverage, width, label="true candidate retrieved", color="#72b7b2")
+    ax.bar(x + width / 2, top1, width, label="rank 1", color="#f58518")
+    ax.set_xticks(x, fold_names)
+    ax.set_ylim(0, 1)
+    ax.set_title("Candidate coverage and top-1 accuracy")
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    plt.show()
+    plt.close(fig)
+
+    candidate_counts = cv_result["oof_rows"].groupby("query_key").size().to_numpy()
+    fig, ax = plt.subplots(figsize=(7, 4))
+    ax.hist(candidate_counts, bins=20, color="#54a24b", edgecolor="white")
+    ax.set_title("Candidate-set size per grouped CV query")
+    ax.set_xlabel("Unique candidates before top-25")
+    ax.set_ylabel("Molecules")
+    fig.tight_layout()
+    plt.show()
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+    ax.bar(["CV groups", "test molecules"], [len(cv_result["groups"]), len(inference_groups)], color=["#4c78a8", "#e45756"])
+    ax.set_title(f"Run scale, {runtime_seconds:.1f}s measured" + (" (subsample)" if subsample else ""))
+    ax.set_ylabel("Molecules")
+    fig.tight_layout()
+    plt.show()
+    plt.close(fig)
+
+
+def main():
+    started = time.perf_counter()
+    subsample = os.environ.get("CASMI_SUBSAMPLE", "0").strip().lower() in {"1", "true", "yes"}
+    data_dir = locate_data()
+    train_path = data_dir / "train.parquet"
+    test_path = data_dir / "test.parquet"
+    sample_path = data_dir / "sample_submission.csv"
+    results_dir = output_dir()
+    print(f"Data directory: {data_dir}")
+    print(f"SUBSAMPLE={subsample}; local test may be the published training-data proxy, so it is format-only.")
+    catalog_started = time.perf_counter()
+    catalog, group_to_id, mass_order, sorted_mass = load_catalog(train_path)
+    print(f"Candidate catalog: {len(catalog):,} InChIKey14 structures; load={time.perf_counter()-catalog_started:.1f}s")
+    parquet = pq.ParquetFile(train_path)
+    row_groups = selected_row_groups(parquet, subsample)
+    cv_limit = 120 if subsample else 600
+    cv_keys = select_cv_keys(parquet, row_groups, cv_limit)
+    index, query_groups = build_index(train_path, row_groups, group_to_id, cv_keys)
+    if len(query_groups) > cv_limit:
+        query_groups = query_groups[:cv_limit]
+    print(f"Reference index: {index['rows']:,} spectra, {index['matrix'].nnz:,} nonzero bins, build={index['build_seconds']:.1f}s")
+    print(f"Grouped CV sample: {len(query_groups)} InChIKey14 groups, each with up to four test-adduct spectra.")
+    cv_result = cross_validate(index, query_groups, catalog, mass_order, sorted_mass)
+    test_frame, inference_groups = make_test_groups(test_path)
+    submission_path = results_dir / "submission.csv"
+    submission, format_check = make_submission(index, inference_groups, catalog, mass_order, sorted_mass, cv_result["model"], sample_path, submission_path)
+    runtime_seconds = time.perf_counter() - started
+    plot_results(index, cv_result, inference_groups, submission, runtime_seconds, subsample)
+    metrics = {
+        "status": "executed",
+        "subsample": subsample,
+        "reference_spectra": int(index["rows"]),
+        "reference_nonzero_bins": int(index["matrix"].nnz),
+        "reference_row_groups": row_groups,
+        "candidate_structures": int(len(catalog)),
+        "cv_grouping": "InChIKey first block (inchikey14); all query spectra for each selected group stay together and that group's reference rows are masked.",
+        "cv_group_count": int(len(cv_result["groups"])),
+        "cv_spectrum_count": int(sum(len(group["records"]) for group in cv_result["groups"])),
+        "cv_folds": cv_result["folds"],
+        "cv_metrics": cv_result["metrics"],
+        "format_check": format_check,
+        "submission_path": str(submission_path),
+        "runtime_seconds": round(runtime_seconds, 3),
+        "local_test_note": "The local test.parquet is described as a training-data proxy and is used only for the output-format execution check; no local test score is reported.",
+        "candidate_scope": "Training-library structures with formula-derived neutral-mass/adduct filtering, fragment and neutral-loss retrieval, and a cross-fitted learned reranker. No external network or PubChem access.",
+    }
+    metrics_path = results_dir / "validation_metrics.json"
+    metrics_path.write_text(json.dumps(metrics, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    learned = cv_result["metrics"]["learned"]
+    print(f"Grouped CV MRR@25: {learned['mrr_at_25']:.6f} over {learned['groups']} InChIKey14 groups; candidate coverage={learned['candidate_coverage']:.3f}; top1={learned['top1_accuracy']:.3f}.")
+    print("Baseline MRR@25:", {name: round(value["mrr_at_25"], 6) for name, value in cv_result["metrics"].items() if name != "learned"})
+    print(f"Format check: PASS; {format_check['rows']} rows, max {format_check['max_guesses']} guesses; local output={submission_path}.")
+    print(f"Measured local execution time: {runtime_seconds:.1f}s; metrics={metrics_path}.")
+    return metrics
+
+
+# CELL 4 code
+# Additive score-w features. Formula-element plausibility is intentionally absent.
+BASE_FEATURE_COLUMNS = list(FEATURE_COLUMNS)
+ADDUCT_FEATURE_COLUMNS = {
+    adduct: "adduct_mass_error_%02d_%s_median_ppm" % (
+        number,
+        re.sub(r"[^a-z0-9]+", "_", adduct.lower()).strip("_"),
+    )
+    for number, adduct in enumerate(ADDUCT_OFFSET)
+}
+MASS_ERROR_COLUMNS = [
+    "adduct_mass_error_min_ppm",
+    "adduct_mass_error_mean_ppm",
+    "adduct_mass_match_fraction",
+    *ADDUCT_FEATURE_COLUMNS.values(),
+]
+FRAGMENT_FEATURE_COLUMNS = [
+    "fragment_intensity_coverage",
+    "fragment_peak_coverage",
+    "fragment_record_coverage",
+    "fragment_explained_count_log1p",
+]
+PRIOR_FEATURE_COLUMNS = [
+    "prior_reference_spectra_log1p",
+    "prior_library_sources_log1p",
+]
+SCORE_W_FEATURE_COLUMNS = (
+    BASE_FEATURE_COLUMNS
+    + MASS_ERROR_COLUMNS
+    + FRAGMENT_FEATURE_COLUMNS
+    + PRIOR_FEATURE_COLUMNS
+)
+SCORE_W_FEATURE_GROUPS = {
+    "precursor_mass_error_by_adduct": MASS_ERROR_COLUMNS,
+    "fragment_explanation_coverage": FRAGMENT_FEATURE_COLUMNS,
+    "retention_independent_priors": PRIOR_FEATURE_COLUMNS,
+}
+
+
+def _w_add_mass_error_features(rows, groups, catalog):
+    masses = catalog["neutral_mass"].to_numpy(dtype=np.float64)
+    for name in MASS_ERROR_COLUMNS:
+        rows[name] = 0.0
+    for group in groups:
+        row_index = rows.index[rows["query_key"].eq(group["query_key"])]
+        if not len(row_index):
+            continue
+        subset = rows.loc[row_index]
+        candidate_masses = masses[subset["candidate_gid"].to_numpy(dtype=np.int32)]
+        valid_candidate_mass = np.isfinite(candidate_masses) & (candidate_masses > 0.0)
+        records_by_adduct = defaultdict(list)
+        all_neutral = []
+        all_tolerance = []
+        for record in group["records"]:
+            adduct = record.get("adduct")
+            precursor = record.get("precursor_mz")
+            if adduct not in ADDUCT_OFFSET or precursor is None or not np.isfinite(precursor):
+                continue
+            neutral = float(precursor) - ADDUCT_OFFSET[adduct]
+            if neutral <= 0.0:
+                continue
+            tolerance = max(
+                MASS_TOLERANCE_PPM,
+                MASS_TOLERANCE_DA / max(neutral, 1.0) * 1e6,
+            )
+            records_by_adduct[adduct].append((neutral, tolerance))
+            all_neutral.append(neutral)
+            all_tolerance.append(tolerance)
+        if not all_neutral:
+            rows.loc[row_index, "adduct_mass_error_min_ppm"] = 1e6
+            rows.loc[row_index, "adduct_mass_error_mean_ppm"] = 1e6
+            rows.loc[row_index, "adduct_mass_match_fraction"] = 0.0
+            for column in ADDUCT_FEATURE_COLUMNS.values():
+                rows.loc[row_index, column] = 1000.0
+            continue
+        neutral_values = np.asarray(all_neutral, dtype=np.float64)
+        errors = (
+            np.abs(candidate_masses[:, None] - neutral_values[None, :])
+            / neutral_values[None, :]
+            * 1e6
+        )
+        errors = np.where(
+            np.isfinite(errors) & valid_candidate_mass[:, None], errors, 1e6
+        )
+        rows.loc[row_index, "adduct_mass_error_min_ppm"] = np.min(errors, axis=1)
+        rows.loc[row_index, "adduct_mass_error_mean_ppm"] = np.mean(errors, axis=1)
+        rows.loc[row_index, "adduct_mass_match_fraction"] = np.mean(
+            errors <= np.asarray(all_tolerance, dtype=np.float64)[None, :], axis=1
+        )
+        for adduct, column in ADDUCT_FEATURE_COLUMNS.items():
+            adduct_records = records_by_adduct.get(adduct)
+            if not adduct_records:
+                rows.loc[row_index, column] = 1000.0
+                continue
+            adduct_neutrals = np.asarray(
+                [item[0] for item in adduct_records], dtype=np.float64
+            )
+            per_record_errors = (
+                np.abs(candidate_masses[:, None] - adduct_neutrals[None, :])
+                / adduct_neutrals[None, :]
+                * 1e6
+            )
+            per_record_errors = np.where(
+                np.isfinite(per_record_errors) & valid_candidate_mass[:, None],
+                per_record_errors,
+                1e6,
+            )
+            rows.loc[row_index, column] = np.median(per_record_errors, axis=1)
+
+
+def _w_possible_loss_masses(parsed_formula):
+    if not parsed_formula:
+        return np.empty(0, dtype=np.float64)
+    formula = dict(parsed_formula)
+    requirements = []
+    masses = []
+    for mass, flat_requirement in LOSS_TEMPLATES:
+        requirement = dict(zip(flat_requirement[::2], flat_requirement[1::2]))
+        if all(formula.get(element, 0) >= count for element, count in requirement.items()):
+            requirements.append(requirement)
+            masses.append(float(mass))
+    combined = list(masses)
+    for left, right in itertools.combinations_with_replacement(
+        range(len(requirements)), 2
+    ):
+        combined_requirement = dict(requirements[left])
+        for element, count in requirements[right].items():
+            combined_requirement[element] = (
+                combined_requirement.get(element, 0) + count
+            )
+        if all(
+            formula.get(element, 0) >= count
+            for element, count in combined_requirement.items()
+        ):
+            combined.append(masses[left] + masses[right])
+    if not combined:
+        return np.empty(0, dtype=np.float64)
+    return np.unique(np.round(np.asarray(combined, dtype=np.float64), 6))
+
+
+def _w_fragment_coverage(candidate_mass, parsed_formula, records):
+    losses = _w_possible_loss_masses(parsed_formula)
+    total_intensity = 0.0
+    covered_intensity = 0.0
+    total_peaks = 0
+    covered_peaks = 0
+    records_with_explanation = 0
+    usable_records = 0
+    for record in records:
+        adduct = record.get("adduct")
+        precursor = record.get("precursor_mz")
+        mz_values = record.get("ms2_mzs")
+        intensity_values = record.get("intensities")
+        if (
+            adduct not in ADDUCT_OFFSET
+            or precursor is None
+            or mz_values is None
+            or intensity_values is None
+        ):
+            continue
+        if not np.isfinite(precursor):
+            continue
+        mz = np.asarray(mz_values, dtype=np.float64)
+        intensity = np.asarray(intensity_values, dtype=np.float64)
+        if len(mz) == 0 or len(mz) != len(intensity):
+            continue
+        valid = (
+            np.isfinite(mz)
+            & np.isfinite(intensity)
+            & (intensity >= PEAK_FLOOR)
+            & (mz >= 40.0)
+            & (mz <= MAX_FRAGMENT_MZ)
+        )
+        valid &= mz <= float(precursor) + 1.0
+        mz, intensity = mz[valid], intensity[valid]
+        if len(mz) > MAX_PEAKS:
+            chosen = np.argpartition(intensity, -MAX_PEAKS)[-MAX_PEAKS:]
+            mz, intensity = mz[chosen], intensity[chosen]
+        if not len(mz):
+            continue
+        usable_records += 1
+        total_peaks += len(mz)
+        total_intensity += float(intensity.sum())
+        matched = np.zeros(len(mz), dtype=bool)
+        if len(losses):
+            candidate_precursor = candidate_mass + ADDUCT_OFFSET[adduct]
+            losses = losses[candidate_precursor - losses >= 40.0]
+            observed_losses = candidate_precursor - mz
+            valid_loss = np.isfinite(observed_losses) & (observed_losses > 0.0)
+            observed_indices = np.flatnonzero(valid_loss)
+            if len(observed_indices):
+                search = np.searchsorted(losses, observed_losses[observed_indices])
+                nearest = np.full(len(search), np.inf, dtype=np.float64)
+                right_ok = search < len(losses)
+                nearest[right_ok] = np.minimum(
+                    nearest[right_ok],
+                    np.abs(
+                        losses[search[right_ok]]
+                        - observed_losses[observed_indices[right_ok]]
+                    ),
+                )
+                left_ok = search > 0
+                nearest[left_ok] = np.minimum(
+                    nearest[left_ok],
+                    np.abs(
+                        losses[search[left_ok] - 1]
+                        - observed_losses[observed_indices[left_ok]]
+                    ),
+                )
+                tolerance = np.maximum(0.02, mz[observed_indices] * 20e-6)
+                matched[observed_indices] = nearest <= tolerance
+        count = int(matched.sum())
+        covered_peaks += count
+        covered_intensity += float(intensity[matched].sum())
+        records_with_explanation += int(count > 0)
+    if total_peaks == 0 or total_intensity <= 0.0:
+        return (0.0, 0.0, 0.0, 0.0)
+    return (
+        covered_intensity / total_intensity,
+        covered_peaks / total_peaks,
+        records_with_explanation / max(usable_records, 1),
+        math.log1p(covered_peaks),
+    )
+
+
+def _w_add_fragment_features(rows, groups, catalog):
+    for name in FRAGMENT_FEATURE_COLUMNS:
+        rows[name] = 0.0
+    parsed = catalog["formula_parsed"].tolist()
+    masses = catalog["neutral_mass"].to_numpy(dtype=np.float64)
+    for group in groups:
+        row_index = rows.index[rows["query_key"].eq(group["query_key"])]
+        if not len(row_index):
+            continue
+        gids = rows.loc[row_index, "candidate_gid"].to_numpy(dtype=np.int32)
+        values = [
+            _w_fragment_coverage(
+                masses[int(gid)], parsed[int(gid)], group["records"]
+            )
+            for gid in gids
+        ]
+        rows.loc[row_index, FRAGMENT_FEATURE_COLUMNS] = np.asarray(
+            values, dtype=np.float32
+        )
+
+
+def _w_add_prior_features(rows, groups, index, catalog_size, blocked_gids):
+    counts = np.bincount(
+        index["group_ids"].astype(np.int64), minlength=catalog_size
+    ).astype(np.int64)
+    sources = defaultdict(set)
+    for gid, source in zip(index["group_ids"], index["source_ids"]):
+        sources[int(gid)].add(int(source))
+    source_counts = np.zeros(catalog_size, dtype=np.int32)
+    for gid, values in sources.items():
+        source_counts[gid] = len(values)
+    blocked = set(int(value) for value in blocked_gids)
+    rows["prior_reference_spectra_log1p"] = 0.0
+    rows["prior_library_sources_log1p"] = 0.0
+    group_by_key = {group["query_key"]: group for group in groups}
+    for query_key, subset in rows.groupby("query_key", sort=False):
+        group = group_by_key[query_key]
+        own_gid = (
+            int(group["target_gid"])
+            if group.get("target_gid") is not None
+            else -1
+        )
+        gids = subset["candidate_gid"].to_numpy(dtype=np.int32)
+        eligible = np.asarray(
+            [(gid not in blocked and gid != own_gid) for gid in gids],
+            dtype=bool,
+        )
+        prior_counts = np.where(eligible, counts[gids], 0)
+        prior_sources = np.where(eligible, source_counts[gids], 0)
+        rows.loc[subset.index, "prior_reference_spectra_log1p"] = np.log1p(
+            prior_counts
+        )
+        rows.loc[subset.index, "prior_library_sources_log1p"] = np.log1p(
+            prior_sources
+        )
+
+
+def build_group_features_score_w(
+    index, groups, catalog, mass_order, sorted_mass, blocked_gids=()
+):
+    rows = build_group_features(
+        index,
+        groups,
+        catalog,
+        mass_order,
+        sorted_mass,
+        blocked_gids=blocked_gids,
+    )
+    _w_add_mass_error_features(rows, groups, catalog)
+    _w_add_fragment_features(rows, groups, catalog)
+    _w_add_prior_features(
+        rows, groups, index, len(catalog), blocked_gids
+    )
+    return rows
+
+
+def fit_ranker_score_w(feature_rows):
+    if feature_rows.empty:
+        return None
+    usable = feature_rows[feature_rows["target_gid"] >= 0].copy()
+    usable["label"] = (
+        usable["candidate_gid"].to_numpy()
+        == usable["target_gid"].to_numpy()
+    ).astype(np.int8)
+    positive_groups = set(
+        usable.loc[usable["label"] == 1, "query_key"].tolist()
+    )
+    usable = usable[usable["query_key"].isin(positive_groups)]
+    if usable["label"].nunique() < 2 or int(usable["label"].sum()) < 3:
+        return None
+    group_sizes = usable.groupby("query_key")["query_key"].transform(
+        "size"
+    ).to_numpy(dtype=np.float32)
+    labels = usable["label"].to_numpy(dtype=np.int8)
+    weights = 1.0 / np.maximum(group_sizes, 1.0)
+    positive_count = max(1, int(labels.sum()))
+    negative_count = max(1, int(len(labels) - positive_count))
+    weights[labels == 1] *= negative_count / positive_count
+    model = make_pipeline(
+        StandardScaler(),
+        LogisticRegression(
+            C=0.5,
+            solver="liblinear",
+            max_iter=400,
+            random_state=37,
+        ),
+    )
+    with threadpool_limits(limits=2):
+        model.fit(
+            usable[SCORE_W_FEATURE_COLUMNS].to_numpy(dtype=np.float32),
+            labels,
+            logisticregression__sample_weight=weights,
+        )
+    return model
+
+
+def score_feature_rows_score_w(rows, model=None):
+    if rows.empty:
+        return rows.assign(learned_score=np.empty(0, dtype=np.float32))
+    scores = baseline_scores(rows)
+    scored = rows.copy()
+    for name, values in scores.items():
+        scored[name + "_score"] = values
+    if model is not None:
+        scored["learned_score"] = model.predict_proba(
+            scored[SCORE_W_FEATURE_COLUMNS].to_numpy(dtype=np.float32)
+        )[:, 1]
+    else:
+        scored["learned_score"] = scored["hybrid_score"].to_numpy(
+            dtype=np.float32
+        )
+    return scored
+
+
+def cross_validate_score_w(index, query_groups, catalog, mass_order, sorted_mass):
+    if len(query_groups) < 3:
+        raise RuntimeError(
+            "Grouped score-w CV needs at least three query identities."
+        )
+    fold_ids = np.array_split(np.arange(len(query_groups)), 3)
+    fold_results = []
+    score_w_folds = []
+    baseline_folds = []
+    out_of_fold_rows = []
+    out_of_fold_groups = []
+    for fold_number, eval_indices in enumerate(fold_ids, start=1):
+        eval_set = set(eval_indices.tolist())
+        eval_groups = [query_groups[int(value)] for value in eval_indices]
+        eval_gids = {
+            int(group["target_gid"])
+            for group in eval_groups
+            if group.get("target_gid") is not None
+        }
+        train_groups = [
+            group
+            for index_value, group in enumerate(query_groups)
+            if index_value not in eval_set
+        ]
+        groups = train_groups + eval_groups
+        fold_index = _fold_reference_index(index, eval_gids)
+        features = build_group_features_score_w(
+            fold_index,
+            groups,
+            catalog,
+            mass_order,
+            sorted_mass,
+            blocked_gids=eval_gids,
+        )
+        train_keys = {group["query_key"] for group in train_groups}
+        train_rows = features[
+            features["query_key"].isin(train_keys)
+        ].reset_index(drop=True)
+        eval_rows = features[
+            ~features["query_key"].isin(train_keys)
+        ].reset_index(drop=True)
+
+        baseline_model = fit_ranker(train_rows)
+        baseline_scored = score_feature_rows(eval_rows, baseline_model)
+        baseline_metric = group_mrr(
+            baseline_scored,
+            baseline_scored["learned_score"].to_numpy(dtype=np.float32),
+            eval_groups,
+        )
+        score_w_model = fit_ranker_score_w(train_rows)
+        score_w_scored = score_feature_rows_score_w(
+            eval_rows, score_w_model
+        )
+        score_w_metric = group_mrr(
+            score_w_scored,
+            score_w_scored["learned_score"].to_numpy(dtype=np.float32),
+            eval_groups,
+        )
+        metrics = {}
+        for name in ("mass_only", "spectral_only", "hybrid", "learned"):
+            metrics[name] = group_mrr(
+                score_w_scored,
+                score_w_scored[name + "_score"].to_numpy(dtype=np.float32),
+                eval_groups,
+            )
+        baseline_folds.append(baseline_metric["mrr_at_25"])
+        score_w_folds.append(score_w_metric["mrr_at_25"])
+        fold_results.append(
+            {
+                "fold": fold_number,
+                "train_groups": len(train_groups),
+                "eval_groups": len(eval_groups),
+                "ranker_fit": score_w_model is not None,
+                "baseline_mrr_at_25": baseline_metric["mrr_at_25"],
+                "score_w_mrr_at_25": score_w_metric["mrr_at_25"],
+                "metrics": metrics,
+            }
+        )
+        out_of_fold_rows.append(score_w_scored)
+        out_of_fold_groups.extend(eval_groups)
+        del fold_index
+        print(
+            "CV fold {}/3: v3={:.6f}; score-w={:.6f}".format(
+                fold_number,
+                baseline_metric["mrr_at_25"],
+                score_w_metric["mrr_at_25"],
+            )
+        )
+    oof_rows = pd.concat(out_of_fold_rows, ignore_index=True)
+    final_model = fit_ranker_score_w(oof_rows)
+    baseline_model = fit_ranker(oof_rows)
+    metrics = {}
+    for name in ("mass_only", "spectral_only", "hybrid", "learned"):
+        metrics[name] = group_mrr(
+            oof_rows,
+            oof_rows[name + "_score"].to_numpy(dtype=np.float32),
+            out_of_fold_groups,
+        )
+    return {
+        "folds": fold_results,
+        "metrics": metrics,
+        "model": final_model,
+        "baseline_model": baseline_model,
+        "oof_rows": oof_rows,
+        "groups": out_of_fold_groups,
+        "score_w_fold_mrr_at_25": score_w_folds,
+        "baseline_fold_mrr_at_25": baseline_folds,
+        "score_w_cv_mrr_at_25": float(np.mean(score_w_folds)),
+        "baseline_cv_mrr_at_25": float(np.mean(baseline_folds)),
+    }
+
+
+def _write_ranked_submission(
+    scored_rows, test_groups, catalog, sample_path, destination, metric=None
+):
+    catalog_smiles = [
+        str(value) if value is not None and str(value) != "nan" else ""
+        for value in catalog["normalized_smiles"].tolist()
+    ]
+    fallback_values = [value for value in catalog_smiles if value]
+    if not fallback_values:
+        fallback_values = ["C"]
+    fallback = ";".join(fallback_values[:25])
+    guesses_by_id = {}
+    audit_queries = []
+    fallback_ids = set()
+    inchikeys = catalog["inchikey14"].astype(str).tolist()
+    for group in test_groups:
+        query_id = str(group["query_key"])
+        subset = scored_rows[scored_rows["query_key"].astype(str) == query_id]
+        guesses = []
+        ranked_gids = []
+        if not subset.empty:
+            ranked = subset.sort_values(
+                ["learned_score", "spectral_max", "mass_error_ppm"],
+                ascending=[False, False, True],
+                kind="stable",
+            )
+            ranked_gids = ranked["candidate_gid"].astype(int).tolist()
+            seen = set()
+            for gid in ranked_gids:
+                if gid < 0 or gid >= len(catalog_smiles):
+                    continue
+                smiles = catalog_smiles[gid]
+                if smiles not in seen:
+                    guesses.append(smiles)
+                    seen.add(smiles)
+                if len(guesses) >= 25:
+                    break
+        fallback_used = not guesses
+        if fallback_used:
+            fallback_ids.add(query_id)
+            audit_keys = inchikeys[:25]
+            guesses = fallback_values[:25]
+        else:
+            audit_keys = []
+            seen_keys = set()
+            for gid in ranked_gids:
+                if 0 <= gid < len(inchikeys) and inchikeys[gid] not in seen_keys:
+                    audit_keys.append(inchikeys[gid])
+                    seen_keys.add(inchikeys[gid])
+        audit_queries.append({
+            "molecule_id": query_id,
+            "ranked_ik14": audit_keys[:500],
+            "candidate_count": len(audit_keys[:500]),
+            "fallback": fallback_used,
+        })
+        guesses_by_id[query_id] = ";".join(guesses[:25]) if guesses else fallback
+
+    sample = pd.read_csv(sample_path, dtype={"molecule_id": str})
+    if "molecule_id" not in sample.columns:
+        sample["molecule_id"] = [str(value) for value in range(len(sample))]
+    if "smiles" not in sample.columns:
+        sample["smiles"] = fallback
+    sample["molecule_id"] = sample["molecule_id"].astype(str)
+    sample["smiles"] = [
+        guesses_by_id.get(query_id, fallback)
+        for query_id in sample["molecule_id"].tolist()
+    ]
+    sample.to_csv(destination, index=False)
+    dimer_attempted = {
+        str(group["query_key"]) for group in test_groups
+        if group.get("dimer_support_attempted")
+    }
+    dimer_supported = set()
+    if "dimer_support_used" in scored_rows.columns and not scored_rows.empty:
+        dimer_supported = set(
+            scored_rows.loc[scored_rows["dimer_support_used"].astype(bool), "query_key"].astype(str)
+        )
+    try:
+        numeric_metric = float(metric)
+        if not math.isfinite(numeric_metric):
+            numeric_metric = None
+    except (TypeError, ValueError):
+        numeric_metric = None
+    fallback_ids.update(dimer_attempted - dimer_supported)
+    check = {
+        "metric": numeric_metric,
+        "rows": int(len(sample)),
+        "fallbacks": int(len(fallback_ids)),
+    }
+    output_dir_path = Path(destination).parent
+    (output_dir_path / "factory_check.json").write_text(
+        json.dumps(check, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    if os.environ.get("CASMI_WRITE_CANDIDATE_AUDIT", "0") == "1":
+        audit = {
+            "variant": CANDIDATE_VARIANT,
+            "catalog_structures": int(len(catalog)),
+            "queries": audit_queries,
+        }
+        (output_dir_path / "candidate_pools.json").write_text(
+            json.dumps(audit, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+    return sample
+
+
+def make_submission_score_w(
+    index,
+    test_groups,
+    catalog,
+    mass_order,
+    sorted_mass,
+    model,
+    sample_path,
+    destination,
+    metric=None,
+    clean_test_groups=None,
+):
+    dimer_features = build_group_features_score_w(
+        index, test_groups, catalog, mass_order, sorted_mass
+    )
+    dimer_scored = score_feature_rows_score_w(dimer_features, model)
+    if clean_test_groups is None:
+        clean_groups = [
+            {
+                **group,
+                "records": [
+                    record for record in group["records"]
+                    if record.get("adduct") != DIMER_ADDUCT
+                ],
+            }
+            for group in test_groups
+        ]
+    else:
+        clean_groups = clean_test_groups
+    clean_features = build_group_features_score_w(
+        index, clean_groups, catalog, mass_order, sorted_mass
+    )
+    clean_scored = score_feature_rows_score_w(clean_features, model)
+    dimer_supported = set()
+    if "dimer_support_used" in dimer_scored.columns and not dimer_scored.empty:
+        dimer_supported = set(
+            dimer_scored.loc[
+                dimer_scored["dimer_support_used"].astype(bool), "query_key"
+            ].astype(str)
+        )
+    if dimer_supported:
+        selected_dimer = dimer_scored[
+            dimer_scored["query_key"].astype(str).isin(dimer_supported)
+        ]
+        selected_clean = clean_scored[
+            ~clean_scored["query_key"].astype(str).isin(dimer_supported)
+        ]
+        scored = pd.concat([selected_dimer, selected_clean], ignore_index=True)
+    else:
+        scored = clean_scored
+    submission = _write_ranked_submission(
+        scored, test_groups, catalog, sample_path, destination, metric=metric
+    )
+    return submission
+
+
+def make_submission_v3_safe(
+    index,
+    test_groups,
+    catalog,
+    mass_order,
+    sorted_mass,
+    model,
+    sample_path,
+    destination,
+):
+    features = build_group_features(
+        index, test_groups, catalog, mass_order, sorted_mass
+    )
+    scored = score_feature_rows(features, model)
+    return _write_ranked_submission(
+        scored, test_groups, catalog, sample_path, destination
+    )
+
+
+def _format_only_submission(catalog, sample_path, destination):
+    sample = pd.read_csv(sample_path, dtype={"molecule_id": str})
+    if "molecule_id" not in sample.columns:
+        sample["molecule_id"] = [str(value) for value in range(len(sample))]
+    if "smiles" not in sample.columns:
+        sample["smiles"] = ""
+    values = []
+    if "normalized_smiles" in catalog.columns:
+        values = [
+            str(value)
+            for value in catalog["normalized_smiles"].tolist()
+            if value is not None and str(value) and str(value) != "nan"
+        ]
+    fallback = ";".join(values[:25]) if values else "C"
+    sample["molecule_id"] = sample["molecule_id"].astype(str)
+    sample["smiles"] = fallback
+    sample.to_csv(destination, index=False)
+    return sample
+
+
+def _check_submission_format(sample_path, submission_path):
+    problems = []
+    try:
+        sample = pd.read_csv(sample_path, dtype={"molecule_id": str})
+        written = pd.read_csv(submission_path, dtype={"molecule_id": str})
+        if written.columns.tolist() != sample.columns.tolist():
+            problems.append("column names or order differ from sample_submission.csv")
+        if len(written) != len(sample):
+            problems.append("row count differs from sample_submission.csv")
+        if "molecule_id" in sample.columns and "molecule_id" in written.columns:
+            if written["molecule_id"].astype(str).tolist() != sample[
+                "molecule_id"
+            ].astype(str).tolist():
+                problems.append("molecule_id order differs from sample_submission.csv")
+            if written["molecule_id"].duplicated().any():
+                problems.append("molecule_id values are duplicated")
+        if written.isna().any().any():
+            problems.append("submission contains null cells")
+        if "smiles" in written.columns:
+            counts = written["smiles"].astype(str).str.count(";") + 1
+            if not counts.between(1, 25).all():
+                problems.append("a row does not contain 1 to 25 guesses")
+            max_guesses = int(counts.max()) if len(counts) else 0
+        else:
+            max_guesses = 0
+            problems.append("submission is missing the smiles column")
+        return {
+            "passed": not problems,
+            "rows": int(len(written)),
+            "columns": written.columns.tolist(),
+            "max_guesses": max_guesses,
+            "problems": problems,
+        }
+    except Exception as error:
+        return {
+            "passed": False,
+            "rows": 0,
+            "columns": [],
+            "max_guesses": 0,
+            "problems": [str(error)],
+        }
+
+
+def plot_score_w_feature_importance(model, output_dir_path):
+    if model is None:
+        print("WARNING: no fitted score-w model; feature-importance figure skipped.")
+        return None
+    try:
+        from html import escape
+        from IPython.display import SVG, display
+
+        coefficients = model.named_steps["logisticregression"].coef_[0]
+        order = np.argsort(np.abs(coefficients))[-20:]
+        maximum = max(float(np.max(np.abs(coefficients[order]))), 1e-12)
+        label_width = 490
+        plot_width = 520
+        center_x = label_width + plot_width / 2
+        top = 72
+        row_height = 26
+        width = 1130
+        height = top + len(order) * row_height + 54
+        parts = [
+            '<svg xmlns="http://www.w3.org/2000/svg" '
+            f'width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
+            '<rect width="100%" height="100%" fill="white"/>',
+            f'<text x="{label_width}" y="30" font-family="sans-serif" font-size="20" '
+            'font-weight="600">Score-w feature importance</text>',
+            f'<text x="{label_width}" y="52" font-family="sans-serif" font-size="12" '
+            'fill="#555">Top 20 signed logistic coefficients after feature scaling</text>',
+            f'<line x1="{center_x:.1f}" y1="{top - 7}" x2="{center_x:.1f}" y2="{top + len(order) * row_height - 2}" '
+            'stroke="#333" stroke-width="1"/>',
+        ]
+        extent = plot_width / 2 - 18
+        for position, feature_index in enumerate(order):
+            coefficient = float(coefficients[int(feature_index)])
+            y = top + position * row_height
+            bar_width = abs(coefficient) / maximum * extent
+            bar_x = center_x if coefficient >= 0 else center_x - bar_width
+            color = "#4c956c" if coefficient >= 0 else "#c45a55"
+            name = escape(SCORE_W_FEATURE_COLUMNS[int(feature_index)])
+            parts.append(
+                '<text x="10" y="%d" font-family="sans-serif" font-size="12" '
+                'dominant-baseline="middle" fill="#222">%s</text>' % (y + 8, name)
+            )
+            parts.append(
+                f'<rect x="{bar_x:.2f}" y="{y}" width="{bar_width:.2f}" height="15" rx="2" '
+                f'fill="{color}"/>'
+            )
+            value_x = bar_x + bar_width + 7 if coefficient >= 0 else bar_x - 7
+            anchor = "start" if coefficient >= 0 else "end"
+            parts.append(
+                f'<text x="{value_x:.2f}" y="{y + 8}" text-anchor="{anchor}" '
+                f'font-family="sans-serif" font-size="11" '
+                f'dominant-baseline="middle" fill="#333">{coefficient:.3f}</text>'
+            )
+        parts.append(
+            f'<text x="{label_width}" y="{height - 15}" font-family="sans-serif" font-size="11" '
+            'fill="#555">Negative coefficients decrease the fitted log-odds; '
+            'positive coefficients increase them.</text>'
+        )
+        parts.append("</svg>")
+        svg = "".join(parts)
+        path = Path(output_dir_path) / "score_w_feature_importance.svg"
+        path.write_text(svg, encoding="utf-8")
+        display(SVG(svg))
+        print("Feature-importance figure:", path)
+        return str(path)
+    except Exception as error:
+        print("WARNING: feature-importance figure failed:", repr(error))
+        return None
+
+
+def _write_run_metrics(path, payload):
+    try:
+        Path(path).write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+    except Exception as error:
+        print("WARNING: run metrics could not be saved:", repr(error))
+
+
+def run_score_w_notebook():
+    started = time.perf_counter()
+    data_dir = locate_data()
+    train_path = data_dir / "train.parquet"
+    test_path = data_dir / "test.parquet"
+    sample_path = data_dir / "sample_submission.csv"
+    results_dir = output_dir()
+    figure_dir = results_dir / "figures"
+    figure_dir.mkdir(parents=True, exist_ok=True)
+    subsample = os.environ.get("CASMI_SUBSAMPLE", "0").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+    }
+    # Full reference is required for a full-index run.
+    parquet = pq.ParquetFile(train_path)
+    reference_groups = list(range(parquet.metadata.num_row_groups))
+    query_source_groups = reference_groups
+
+    catalog_started = time.perf_counter()
+    catalog, group_to_id, mass_order, sorted_mass = load_catalog(train_path)
+    print(
+        f"Candidate catalog: {format(len(catalog), ',')} structures; load {time.perf_counter() - catalog_started:.1f}s"
+    )
+    query_keys = select_cv_keys(parquet, query_source_groups, limit=120)
+    index, query_groups = build_index(
+        train_path,
+        reference_groups,
+        group_to_id,
+        query_keys,
+        query_source_groups=query_source_groups,
+    )
+    query_spectra = sum(len(group["records"]) for group in query_groups)
+    print(
+        "Reference row groups {}: {} spectra; {} query groups, {} spectra.".format(
+            reference_groups,
+            format(index["rows"], ","),
+            len(query_groups),
+            query_spectra,
+        )
+    )
+    test_frame, inference_groups = make_test_groups(test_path)
+    submission_path = results_dir / "submission.csv"
+    forced_failure = os.environ.get(
+        "CASMI_FORCE_SCORE_W_FAILURE", "0"
+    ).strip().lower() in {"1", "true", "yes"}
+    cv_result = None
+    run_mode = "score-w"
+    feature_error = None
+    try:
+        if forced_failure:
+            raise RuntimeError("forced exception to exercise the v3 fallback")
+        cv_result = cross_validate_score_w(
+            index, query_groups, catalog, mass_order, sorted_mass
+        )
+        make_submission_score_w(
+            index,
+            inference_groups,
+            catalog,
+            mass_order,
+            sorted_mass,
+            cv_result["model"],
+            sample_path,
+            submission_path,
+            metric=cv_result.get("score_w_cv_mrr_at_25"),
+        )
+    except Exception as error:
+        feature_error = repr(error)
+        run_mode = "v3-fallback"
+        print(
+            "WARNING: score-w feature path failed; using the v3 ranker:",
+            feature_error,
+        )
+        try:
+            if cv_result is not None and cv_result.get("baseline_model") is not None:
+                baseline_model = cv_result["baseline_model"]
+            else:
+                baseline_result = cross_validate(
+                    index, query_groups, catalog, mass_order, sorted_mass
+                )
+                baseline_model = baseline_result.get("model")
+            make_submission_v3_safe(
+                index,
+                inference_groups,
+                catalog,
+                mass_order,
+                sorted_mass,
+                baseline_model,
+                sample_path,
+                submission_path,
+            )
+        except Exception as fallback_error:
+            print(
+                "WARNING: v3 inference failed; writing a format-only catalogue fallback:",
+                repr(fallback_error),
+            )
+            _format_only_submission(catalog, sample_path, submission_path)
+
+    index.pop("raw_matrix", None)
+    format_check = _check_submission_format(sample_path, submission_path)
+    if format_check["passed"]:
+        print(
+            f"Submission format PASS: {format_check['rows']} rows, at most {format_check['max_guesses']} guesses."
+        )
+    else:
+        print("WARNING: submission format check failed:", format_check["problems"])
+
+    figure_path = None
+    if run_mode == "score-w" and cv_result is not None:
+        figure_path = plot_score_w_feature_importance(
+            cv_result.get("model"), figure_dir
+        )
+
+    runtime_seconds = time.perf_counter() - started
+    payload = {
+        "run_mode": run_mode,
+        "forced_score_w_failure": forced_failure,
+        "feature_error": feature_error,
+        "reference_row_groups": reference_groups,
+        "query_group_count": int(len(query_groups)),
+        "query_spectra": int(query_spectra),
+        "score_w_fold_mrr_at_25": (
+            cv_result.get("score_w_fold_mrr_at_25")
+            if cv_result is not None
+            else None
+        ),
+        "baseline_fold_mrr_at_25": (
+            cv_result.get("baseline_fold_mrr_at_25")
+            if cv_result is not None
+            else None
+        ),
+        "score_w_cv_mrr_at_25": (
+            cv_result.get("score_w_cv_mrr_at_25")
+            if cv_result is not None
+            else None
+        ),
+        "baseline_cv_mrr_at_25": (
+            cv_result.get("baseline_cv_mrr_at_25")
+            if cv_result is not None
+            else None
+        ),
+        "submission_format_check": format_check,
+        "submission_path": str(submission_path),
+        "feature_importance_figure": figure_path,
+        "runtime_s": round(runtime_seconds, 3),
+        "local_test_note": (
+            "Local test.parquet is a training-data proxy used only for format "
+            "execution; no test score is reported."
+        ),
+    }
+    _write_run_metrics(results_dir / "run_metrics.json", payload)
+    print("Run mode:", run_mode)
+    print("Measured local runtime: %.1fs" % runtime_seconds)
+    print("Submission path:", submission_path)
+    return payload
+
+
+def _is_usable_dimer_record(record):
+    if record.get("adduct") != DIMER_ADDUCT:
+        return False
+    mz_values, intensities, precursor = record.get("ms2_mzs"), record.get("intensities"), record.get("precursor_mz")
+    if mz_values is None or intensities is None or precursor is None:
+        return False
+    try:
+        mz = np.asarray(mz_values, dtype=np.float32)
+        intensity = np.asarray(intensities, dtype=np.float32)
+        precursor = float(precursor)
+    except (TypeError, ValueError):
+        return False
+    return (
+        mz.ndim == 1 and intensity.ndim == 1 and len(mz) > 0
+        and len(mz) == len(intensity) and np.isfinite(precursor)
+        and bool(np.any(np.isfinite(mz) & np.isfinite(intensity) & (intensity >= PEAK_FLOOR)))
+    )
+
+
+def plot_sodium_dimer_diagram(destination):
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    fig, ax = plt.subplots(figsize=(12, 4.5))
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 5)
+    ax.axis("off")
+    boxes = [
+        (0.25, 2.7, 2.25, 1.25, "standard MS/MS\nquery scans", "#dbeafe"),
+        (0.25, 0.65, 2.25, 1.25, "optional [2M+Na]+\nquery scan", "#ede9fe"),
+        (3.45, 2.7, 2.5, 1.25, "clean Score-W\nretrieval channel", "#dcfce7"),
+        (3.45, 0.65, 2.5, 1.25, "dimer fragments\n(no precursor losses)", "#fef3c7"),
+        (7.0, 0.65, 2.1, 1.35, "supported\ncandidate ranks", "#ffedd5"),
+        (9.85, 1.75, 1.9, 1.35, "final ranking", "#fee2e2"),
+    ]
+    centers = {}
+    for x, y, w, h, label, color in boxes:
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.06,rounding_size=0.12", fc=color, ec="#334155", lw=1.2))
+        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=10, color="#0f172a")
+        centers[label] = (x, y, w, h)
+    def arrow(source, target, color="#475569", curve=0.0):
+        sx, sy, sw, sh = centers[source]
+        tx, ty, tw, th = centers[target]
+        ax.add_patch(FancyArrowPatch((sx + sw, sy + sh / 2), (tx, ty + th / 2), arrowstyle="-|>", mutation_scale=14, lw=1.5, color=color, connectionstyle=f"arc3,rad={curve}"))
+    arrow("standard MS/MS\nquery scans", "clean Score-W\nretrieval channel", "#15803d")
+    arrow("optional [2M+Na]+\nquery scan", "dimer fragments\n(no precursor losses)", "#7c3aed")
+    arrow("dimer fragments\n(no precursor losses)", "supported\ncandidate ranks", "#a16207")
+    arrow("clean Score-W\nretrieval channel", "final ranking", "#15803d", -0.05)
+    arrow("supported\ncandidate ranks", "final ranking", "#7c3aed")
+    ax.text(10.8, 1.05, "use dimer ranking only with support; else clean Score-W", ha="center", va="center", fontsize=9, color="#7f1d1d")
+    ax.text(6, 4.55, "Sodium-dimer support is an optional spectral channel", ha="center", fontsize=14, weight="bold", color="#0f172a")
+    ax.text(6, 4.18, "grouped local proxy 0.4417 vs 0.2875  |  identity-disjoint 0.5417 vs 0.4417", ha="center", fontsize=9.5, color="#334155")
+    fig.tight_layout()
+    fig.savefig(destination, dpi=170, bbox_inches="tight")
+    plt.show()
+    plt.close(fig)
+    return str(destination)
+
+
+def _run_score_w_dimer_notebook():
+    started = time.perf_counter()
+    data_dir = locate_data()
+    train_path = data_dir / "train.parquet"
+    test_path = data_dir / "test.parquet"
+    sample_path = data_dir / "sample_submission.csv"
+    results_dir = output_dir()
+    figure_dir = results_dir / "figures"
+    figure_dir.mkdir(parents=True, exist_ok=True)
+    parquet = pq.ParquetFile(train_path)
+    reference_groups = list(range(parquet.metadata.num_row_groups))
+    catalog, group_to_id, mass_order, sorted_mass = load_catalog(train_path)
+    print(f"Candidate catalog: {len(catalog):,} structures; sodium-dimer support enabled.")
+    query_keys = select_cv_keys(parquet, reference_groups, limit=120)
+    index, query_groups = build_index(
+        train_path, reference_groups, group_to_id, query_keys,
+        query_source_groups=reference_groups, include_dimer_support=True,
+    )
+    test_frame, inference_groups = make_test_groups(test_path, include_dimer_support=True)
+    _, clean_inference_groups = make_test_groups(test_path, include_dimer_support=False, frame=test_frame)
+    dimer_queries = sum(any(record.get("adduct") == DIMER_ADDUCT for record in group["records"]) for group in inference_groups)
+    print(f"Reference spectra {index['rows']:,}; CV groups {len(query_groups)}; test targets {len(inference_groups)}; dimer queries {dimer_queries}.")
+    cv_result = cross_validate_score_w(index, query_groups, catalog, mass_order, sorted_mass)
+    metric = cv_result.get("score_w_cv_mrr_at_25")
+    if metric is None or not math.isfinite(float(metric)):
+        raise RuntimeError("sodium-dimer Score-W CV produced no finite local MRR@25 proxy")
+    submission_path = results_dir / "submission.csv"
+    make_submission_score_w(
+        index, inference_groups, catalog, mass_order, sorted_mass,
+        cv_result["model"], sample_path, submission_path, metric=metric,
+        clean_test_groups=clean_inference_groups,
+    )
+    format_check = _check_submission_format(sample_path, submission_path)
+    if not format_check["passed"]:
+        raise RuntimeError("sample format check failed: " + repr(format_check["problems"]))
+    feature_path = plot_score_w_feature_importance(cv_result.get("model"), figure_dir)
+    dimer_path = plot_sodium_dimer_diagram(figure_dir / "sodium_dimer_support.png")
+    check = json.loads((Path(submission_path).parent / "factory_check.json").read_text())
+    payload = {
+        "run_mode": "sodium-dimer-score-w", "feature_error": None,
+        "reference_row_groups": reference_groups, "query_group_count": int(len(query_groups)),
+        "query_spectra": int(sum(len(group["records"]) for group in query_groups)),
+        "sodium_dimer_test_groups": int(dimer_queries),
+        "score_w_fold_mrr_at_25": cv_result.get("score_w_fold_mrr_at_25"),
+        "baseline_fold_mrr_at_25": cv_result.get("baseline_fold_mrr_at_25"),
+        "score_w_cv_mrr_at_25": float(metric), "submission_format_check": format_check,
+        "submission_path": str(submission_path), "factory_check": check,
+        "feature_importance_figure": feature_path, "dimer_figure": dimer_path,
+        "runtime_s": round(time.perf_counter() - started, 3),
+        "local_test_note": "No test score is reported; factory_check.metric is the grouped local MRR@25 proxy.",
+    }
+    _write_run_metrics(results_dir / "run_metrics.json", payload)
+    print("Sodium-dimer mode: Score-W with per-target clean fallback.")
+    print("Submission format PASS:", format_check["rows"], "rows; fallbacks", check["fallbacks"])
+    print("Measured local runtime: %.1fs" % payload["runtime_s"])
+    return payload
+
+
+def run_score_w_dimer_notebook():
+    try:
+        return _run_score_w_dimer_notebook()
+    except Exception as error:
+        print("WARNING: sodium-dimer support failed; rerunning clean Score-W:", repr(error))
+        payload = run_score_w_notebook()
+        payload["run_mode"] = "clean-score-w-fallback"
+        payload["feature_error"] = repr(error)
+        _write_run_metrics(Path(payload["submission_path"]).parent / "run_metrics.json", payload)
+        return payload
+
+
+run_metrics = run_score_w_dimer_notebook()

@@ -1,0 +1,77 @@
+R65-D: reciprocal isomer diagnostic on observed development, 5 November 2026.
+No new training, submission, holdout opening, alpha selection or seed selection.
+
+Purpose: determine whether the frozen R65-C heads use query-specific evidence
+to prefer A over B for A's spectrum and B over A for B's spectrum. This is a
+CLOSED, answer-informed pair diagnostic, NOT blind identification or retrieval.
+Known development structures/formulas determine pairs; answers are present by
+construction. Never compare these two-candidate accuracies to Kaggle scores.
+
+Census before predictions: all 2163 distinct, fingerprint-distinguishable pairs
+of equal formula among the already-observed outer4096. Molecular fingerprints
+recomputed exactly from the stored SMILES. Exclude same canonical connectivity,
+identity-group aliases, charge/mass mismatch and identical fingerprints. One
+canonical-alias pair was removed. 4096 metric keys comprise 4095 identity groups.
+No selection by model errors. Retain all enumerated pairs, reporting dependence.
+
+Use one fixed molecular representation per candidate: stored radius2 Morgan4096
+fingerprint of its SMILES, without chirality. Same two fingerprints, same order,
+in both directions; no maximum across tautomers. Thus any trained P residual
+cancels from the sum of the two correctly oriented margins, a numerical invariant.
+
+Three frozen observation settings:
+1. native: existing two views per outer query, unchanged from R65-C (2163 pairs).
+2. matched: one real observation per molecule, chosen deterministically using
+   common known instrument/adduct/CE summaries and precursor difference<=20ppm.
+   Prefer timsTOF, then a fixed hash; no prediction-based selection (1751 pairs).
+3. shared: same peaks/observations as matched, but both receive IDENTICAL metadata
+   vectors (the average of the original six values). Adduct/instrument already
+   equal. This removes tiny precursor differences as a discrimination cue.
+   This pair-informed intervention is diagnostic only, not a deployment method.
+The original spectra are never modified. Only batch condition copies are altered.
+
+Primary population: shared conditions, timsTOF (1728 pairs/538 formulas/1484
+identities). Positive inference here does not mean close positional isomers:
+only37 pairs share a nonempty scaffold and only20 have Tanimoto>=.65. Report
+those fixed strata, rare elements (only4 pairs overall), acyclic pairs, and all
+native/matched cases separately; do not extrapolate from small strata.
+
+Six frozen heads: Q/P65065,65066,65067 from R65-C, Q65065 reused from R65-A.
+Same frozen R63mass16 encoder and score temperature. P only uses structures;
+base scores retain spectra. Also compute Q-swap: swap ONLY the learned residual
+between the pair's queries, keeping the base score of each original query.
+No swapped-base confound. Swap is defined after scoring, not new training.
+
+Metrics: strict correct preferences in BOTH directions (primary); mean direction
+accuracy with half credit for ties; margins in each direction; reciprocal
+evidence (sum of correctly oriented margins). Tie tolerance1e-6. Report pairs
+helped/harmed, same winner for both spectra, and ties. Average per-pair metrics
+over the three seeds; never call that a deployable ensemble. Report each seed.
+Primary weighting gives each formula equal weight, then each pair within formula
+equal weight. Also report pair-weighted summaries. Bootstrap2000, seed65068,
+over connected components joining formula, identity aliases, and shared NONEMPTY
+scaffolds. Empty scaffolds are not falsely treated as one molecular skeleton.
+Show component count and largest formula share; if fewer than2 components or a
+component contains>25% of formulas, intervals are descriptive only. Formula-only
+bootstrap is a dependence sensitivity analysis, not an alternate decision rule.
+
+Diagnostic support requires primary Q-P and Q-Qswap lower CI95>0 for strict
+both-correct, with usable component support and positive Q-P signs for all three
+seeds. Otherwise the result is inconclusive/negative for that claim. No generic
+claim of no information from a null head test. Close-isomer and external domain
+generalization require separate evidence; operational0.480 increment unmeasured.
+
+Freeze census, sources, pair manifests, fingerprints, query views, metadata
+interventions and protocol before GPU scoring. Technical checks: exact hashes,
+original-encoder replay, original endpoint replay, candidate permutation, P
+invariance, model and encoder unchanged, shared metadata equal, no missing peaks.
+Run one locked GPU worker, CPU1, Torch<=6GiB, disk>=20GiB, max45min GPU stage.
+On failure preserve artifacts, inspect and amend; do not automatically rerun.
+Time estimate to Arturo:30-60min preparation, execution and audit combined.
+
+Possible follow-up, not automatic: if spectral-specific evidence exists but
+reciprocal recognition remains weak, build balanced FIT isomer pairs with the
+same comparison and continuation control. If representation/access fails, assess
+partial unfreezing against equal-budget continuation. No new weights selected on
+these observed outcomes. Reminders stay PAUSED.
+

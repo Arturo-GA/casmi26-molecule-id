@@ -1,0 +1,74 @@
+Auditoría breve del proceso R68 — 2026-11-06
+Solo lectura de fuentes, recibos y estado; sin etiquetas, código predictivo nuevo o lanzamientos.
+
+Conclusión
+Las comprobaciones técnicas fueron reales pero insuficientes para autorizar los
+lanzamientos completos. Se confundió «el adaptador compila y pasa fixtures» con
+«el adaptador funciona sobre estos archivos reales en el runtime de Kaggle».
+Los dos errores GPU provinieron de adaptadores nuestros. No aportan evidencia
+negativa sobre la hipótesis científica: Engine1 ni siquiera llegó a ejecutarla.
+
+1. GPU v1: comprobación de fuente incompatible con Python3.13.
+Pruebas locales usaron Python3.12.15 y hashes ast.dump por defecto. Kaggle3.13.16
+omite campos vacíos por defecto y rechazó pool_window sin que la función hubiera
+cambiado. El smoke compilaba las celdas reales pero sustituía su ejecución por
+fixtures; no probaba esa serialización en el runtime objetivo. Mi revisión inicial
+dio un «sin otros bloqueos» demasiado amplio para ese alcance. Responsabilidad:
+fallo de nuestro guard y del gate de revisión, no del notebook comunitario.
+Corrección demostrada: misma cadena B64/frozen/runner en3.12 y3.13, show_empty=True,
+cinco pins originales intactos; una mutación semántica sigue siendo rechazada.
+Evidencia: checks/ENGINE2_CROSS_RUNTIME_312.json y _313.json; REPAIR_AUDIT.json v2.
+
+2. GPU v2: guard de identidad más estricto que el código original.
+Los tests sintéticos y la compilación no recorrieron antes las ventanas reales
+de PubChem. Nuestra máscara abortó ante metric_key=None. A las01:53 UTC se había
+identificado y reproducido un registro público con Br de valencia3: el parser y
+la función de identidad original también lo rechazan. El código público ya
+contempla esas filas; nuestro guard adelantado transformó un rechazo normal en
+un fallo global. Engine2 había consumido84,3min en tratamiento y86,2min en control.
+No basta corregir ese caso y repetir GPU: falta completar las20ventanas y verificar
+que no queden otras categorías de fallo. La solución propuesta debe conservar
+índices/priors y el rechazo nativo, no borrar filas indiscriminadamente.
+Evidencia: output_v2/*/r68_full_base.log; STATUS01:08 y01:53; recibos PubChem.
+
+3. CPU diagnóstico v1: límite de tiempo, no nueva excepción del modelo.
+Terminó INCOMPLETE tras1050s:8/20ventanas,86179SMILES únicos; ninguna anomalía en
+esa parte. Kaggle lo marca ERROR porque el guard de tiempo provoca exit no cero.
+No debe comunicarse como «volvió a fallar el entrenamiento» ni como validación
+completa. ETA5–15min tampoco estaba basada en una medición del coste del barrido.
+El diagnóstico calcula varias identidades por candidato, más trabajo que el guard
+original. La continuación v2 conserva lo ya comprobado y prioriza índice14 por
+14recibos reales de éxito y un trabajador; sin etiquetas. A las01:54 seguía RUNNING
+según el estado proporcionado: aún no autoriza GPU ni éxito científico.
+
+4. Duplicación y estimación de coste.
+Se lanzaron ambos brazos completos antes de comprobar la integración común.
+Engine2 es anterior a la modificación de Engine1 y produjo exactamente los mismos
+727candidatos en ambos brazos. Se pagó dos veces un componente compartido de84–86min.
+El pronóstico30–60min del pipeline completo resultó inferior al coste de ese solo
+componente. El caché ahora está sellado con fuentes, consultas, máscara y hashes;
+reutilizarlo explícitamente conserva el cálculo y evita repetirlo. No presentar
+reutilización como ejecución nueva ni atribuir al tratamiento resultados comunes.
+Evidencia: ENGINE2_CACHE_FREEZE.json; ENGINE2_RESUME_CONTRACT.txt.
+
+Gates concretos antes de otro lanzamiento completo
+A. CPU de entrada: las20ventanas reales cubiertas, checkpoint de diagnóstico
+   COMPLETO, categorías de filas inválidas explicadas y ninguna identidad válida
+   no verificable aceptada silenciosamente. Mantener hashes y procedencia.
+B. Regresión del adaptador: reproducir el registro exacto que falló, más controles
+   válidos/retirados, contra el comportamiento nativo de pass1 y sus priors. Medir
+   igualdad de índices/orden/scores donde la reparación no debe cambiar nada.
+C. Runtime: preflight sobre el paquete congelado y Python objetivo antes de cargar
+   pesos; compilar fuentes y probar ejecución numérica son gates separados.
+D. Integración gradual: validar primero el tramo común o el control completo con
+   caché sellado; no lanzar otro brazo idéntico mientras ese tramo no haya pasado.
+E. Presupuesto: estimar usando tiempos observados por etapa, reutilizar trabajo
+   compartido y distinguir DONE, INCOMPLETE_TIMEOUT y FAILED_EXCEPTION. Un límite
+   de seguridad no sustituye un pronóstico razonable ni un checkpoint reanudable.
+F. Resultado: solo evaluar cuando ambos artefactos finales estén completos y
+   congelados. Hasta entonces no afirmar mejora, deterioro, validación integral
+   ni progreso hacia una medalla a partir de estos fallos técnicos.
+
+Las protecciones sí evitaron aceptar resultados contaminados y no se abrieron
+respuestas. Eso es correcto, pero no compensa haber detectado tan tarde errores
+que podían haberse encontrado con entradas reales en CPU y un gate secuencial.

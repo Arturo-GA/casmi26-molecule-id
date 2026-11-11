@@ -1,0 +1,38 @@
+R6-MULTIVIEW-TRANSFER v1 RUNNING, verificado2026-10-29 22:39UTC.
+https://www.kaggle.com/code/jarturo/casmi26-r6-multiview-transfer-long-gpu
+Dataset privado https://www.kaggle.com/datasets/jarturo/casmi26-r6-multiview-transfer-inputs
+
+DosT4 trabajando efectivamente: GPU0 late8601;GPU1 joint8601. Cola interna
+de9modelos(3brazosx3semillas),15,855,494parametroscadauno. No coordinadorlocal.
+PreflightCUDA PASS para tresbrazos, incluiyendo recuperacionoptimizador/scaler/RNG
+del siguiente paso (diferencias enloss<1e-6). Dataset yCPUpreflightPASSprevios.
+
+Benchmark: max24epocasuniformes/modelo;epoca estimada263..267s conservadora;
+tiempo maximo estimado deentrenamiento32099.9s (~8h55),dosworkers,earlystop.
+Notebooktimeout36000s(10h). Deadlineentrenamiento2026-10-30T08:07:15UTC.
+Parada temprana puede acortar; no forzar10h si validacion deja de mejorar.
+No cambiarhipotesis ni volver a enviar mientras este notebookcorre.
+
+Tresbrazos: media de vistas(late),atencion conjunta(joint),conjunta+consistencia
+contrastiva(consistent). Nuevadatos:42998train,1000val,1000testEnveda nuevo,
+GNPS250/MassBank247/RIKEN244. Primaria:354OODmultivista, ponderacionigualporfuente.
+Catalogo263971; candidatos por masa medida10ppm/aducto, sinformulaoracle ni
+respuesta forzada. Calidad filtrada con estructura conocida, catalogomaspequeno
+que18M: siguen siendo limites delbenchmark, NO estimacion deleaderboard.
+
+Checkpointscompletos cada500pasos ycadaepoca contienen modelo,AdamW,GradScaler,
+RNG yorden/cursor delminibatch. Mismo codigo/config para recuperacionexacta.
+OverflowAMP esperado: skip/backoff, registrar; tras3seguidos o lossnofinita parar.
+Si unworker falla, terminar otro preservando su ultimo checkpointperiodico.
+No hay relanzamientoautomatico. Test solo tras completar losnueve modelos.
+
+No submissions. GPUlocal libre,preparacionlocalCPU1hilo. Sinreanudacion de
+automatizaciones anteriores. R4/R5 acabaron sinmejora yestanarchivadoslocalmente
+con auditorias; R6 no usa suspesos ni prolonga esaspredicciones.
+
+ACTUALIZACIÓN 2026-10-30T14:11:53.555496+00:00
+COMPLETE en Kaggle; nueve modelos y 209 épocas; 6 h 50 min 21 s.
+Auditoría de rankings y checkpoints PASS. Hipótesis primaria NO respaldada.
+Consistent-late OOD multivista: -0.006049 IC95[-0.018862,+0.007221].
+Resultados y diagnóstico en RESULTS.txt, audit.json y checkpoint_audit.json.
+No se lanzaron nuevos entrenamientos ni submissions en esta revisión.

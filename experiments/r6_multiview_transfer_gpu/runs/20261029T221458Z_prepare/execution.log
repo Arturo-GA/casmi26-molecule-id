@@ -1,0 +1,29 @@
+[23.2s] Structures 50000/274195
+[43.2s] Structures 100000/274195
+[65.5s] Structures 150000/274195
+[87.8s] Structures 200000/274195
+[110.5s] Structures 250000/274195
+[146.6s] Acquisition groups 235123; eligible structures 263971
+[159.1s] Metadata panel {'evaluation': 1000, 'ood_gnps': 250, 'ood_massbank': 250, 'ood_riken': 250, 'train': 43008, 'validation': 1000}
+[198.0s] Clean panel {'evaluation': 1000, 'ood_gnps': 250, 'ood_massbank': 247, 'ood_riken': 244, 'train': 42998, 'validation': 1000}
+Traceback (most recent call last):
+  File "C:\Kaggle\CASMI 2026\experiments\r6_multiview_transfer_gpu\prepare.py", line 203, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Kaggle\CASMI 2026\experiments\r6_multiview_transfer_gpu\prepare.py", line 155, in main
+    save(CACHE/'selection_audit.json',dict(counts=dict(counts),ood_multiview=ood_multi,primary_sources=primary_sources,
+  File "C:\Kaggle\CASMI 2026\experiments\r6_multiview_transfer_gpu\prepare.py", line 24, in save
+    def save(path,v):Path(path).write_text(json.dumps(v,separators=(',',':'),allow_nan=False),encoding='utf-8')
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\Arturo\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\json\encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\json\encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable

@@ -1,0 +1,27 @@
+[
+  {
+    "utc": "2026-11-03T22:56:59Z",
+    "kernel": "jarturo/casmi26-public-base-test-context",
+    "version": 2,
+    "kernel_status_before": "COMPLETE (modo muestra: IS_RERUN falso, 12 de 400 moleculas)",
+    "what_is_submitted": "la salida submission.csv que Kaggle generara al reejecutar la version 2 sobre las 400 moleculas",
+    "csv_validated_locally": false,
+    "why": "en esta competencia de codigo el notebook procesa una muestra en la corrida normal y las 400 solo en el rerun del envio, asi que el CSV que se puntua no existe todavia; los contratos (columnas, 400 filas, ids unicos e iguales al sample, sin candidatas vacias, <=25 sin duplicados) los comprueba validate() dentro del propio kernel durante ese rerun, y si fallan el rerun termina en error y no se puntua nada",
+    "content": "base publica 0.479 fijada (public_0479.ipynb sha256 913f882e...), sin cambios de pesos ni de orden; unico parche: volcado del contexto de candidatas",
+    "variants_promoted": "ninguna; base_stack queda como submission.csv",
+    "expected_rerun": "~3 h (referencia R10: 13171 s para 512 moleculas)",
+    "demonstrates_improvement": false,
+    "authorized_by": "Arturo, 2026-11-03: \"Si envia q casmi cuando termine\"",
+    "quota_before": "0/5 usados, 5 restantes",
+    "result": {
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.479",
+      "read_utc": "2026-11-05T13:04:20Z",
+      "submission_ref": 57962347
+    },
+    "quota_after": "1/5 usados, 4 restantes",
+    "submitted_utc": "2026-11-03T22:57:12Z",
+    "submission_ref": 57962347,
+    "status_at_submit": "SubmissionStatus.PENDING (Kaggle reejecuta el notebook sobre las 400)"
+  }
+]

@@ -1,0 +1,146 @@
+R69 — CIERRE DE GENERACIÓN DE LOS DOS ARCHIVOS DEL RANKER
+Revisión de fuentes públicas, 2026-11-06. Sin ejecutar código externo, modelos,
+arrays de entrenamiento, respuestas ni reservas. No se modificó R69 congelado.
+
+CONCLUSIÓN
+Sí existe código público del generador original de rank_train.npz. Por ello no
+es correcto mantener la afirmación absoluta de que ese archivo carece de código.
+El cierre es PARCIAL: faltan vínculos de procedencia de entradas del generador,
+en particular dos cachés de logits. Ejecutar el refit desde el NPZ descargado
+no reconstruye dichas entradas. La ausencia de una reproducción bit a bit NO
+es, por sí sola, el criterio de incumplimiento: importa disponer de código,
+datos permitidos y una receta de generación completa. Aquí la brecha concreta
+es una dependencia histórica no identificada, no solamente no determinismo.
+Para megayak se encontraron funciones públicas de características e inferencia,
+pero no un generador verificado de las filas exactas en las fuentes revisadas.
+Ninguno de los dos queda clasificado como generación completa lista para ejecutar.
+
+1. PRVSIYAN / rank_train.npz — GENERADOR ORIGINAL ENCONTRADO; CIERRE PARCIAL
+
+Archivo exacto utilizado por R69: 9,553,020 bytes; SHA256
+41ccec87fba5f8ab255aaf5a723567f25bd766064265c5cc2b83ba2cf15f57f8.
+La tarjeta actual de la versión 6 reconoce ese mismo hash y matriz 142762x31.
+El listado oficial contiene solamente el NPZ, pero la tarjeta enlaza código
+original en GitHub; no debe confundirse «no viene en el dataset» con «no existe».
+
+Fuentes primarias verificadas:
+https://www.kaggle.com/datasets/prvsiyan/casmi26-ranker-features
+https://github.com/cubres/enveda-casmi-2026/blob/f4b645acffa70809885eb14082fbe83af47a903d/reproduction/legacy-v2/ranker_lineage/RANKER_COMMANDS.txt
+https://github.com/cubres/enveda-casmi-2026/blob/f4b645acffa70809885eb14082fbe83af47a903d/reproduction/legacy-v2/ranker_lineage/original_sources/make_ranker3.py
+
+Se inspeccionó código real, sin importarlo: make_ranker3.py:14–27 carga caches;
+29–49 construye filas mediante rankfeat.rank_features; 91 escribe X,Y,M,G.
+SHA del texto original, 4859 bytes, verificado:
+e94e41a384ee78c027d8c9f3918708aa2d4a94b1eae8fee00c9a7bc5fa427532.
+No es una reconstrucción inferida a partir de comentarios del notebook.
+
+Contrato recuperado: pool_fp.npy/pool_mass.npy/pool_meta.pkl; para A (250 NP),
+c2_np_recs2.pkl, feat2_c1.pkl, feat_c2.pkl, c2_fragscores.pkl; para B (569),
+hard_feats.pkl; y logits A250x6930 + B569x6930. La receta combina brazos C1/C2
+de A y B, conserva grupos y construye 31 columnas. El comando publicado es
+make_ranker3.py --model, pero aún no constituye una reproducción completa.
+
+Brecha demostrada:
+- A: val_model_logits_combo.npy no tiene productor histórico identificado en
+  este paquete. El nombre no establece checkpoint, mezcla ni orden de consultas.
+- B: tres scripts públicos escriben hard_model_logits.npy con recetas distintas:
+  hard_logits_combo.py:13,43 usa M1+S2; hard_logits_m1.py:13,35 usa M1 solo;
+  model_logits_hard.py:13–14,26 usa checkpoints configurables, por defecto
+  fp_model.pt y fp_model_aug.pt. No se puede elegir uno por su nombre o por score.
+- Los otros caches de consultas, biblioteca, fragmentos y candidatos también
+  deben enlazarse a sus generadores, entradas y orden de filas; el script final
+  no los fabrica. La documentación publicada los lista como prerrequisitos.
+- _ens permite archivo ausente incluso con --model; rankfeat.py:41–60 pone en
+  cero 12 columnas (15–20 y25–30). Que el programa termine no acredita igualdad
+  de características. No ejecutamos ni proponemos esa sustitución silenciosa.
+
+También se revisó HEAD 242e4b3cfd2752d44742d57f11e42b3abba5eb1f, posterior al
+commit enlazado por la tarjeta. El README actual mantiene explícitamente esos
+límites. Añade licencia acotada a código fuente, no derechos sobre datos ajenos:
+https://github.com/cubres/enveda-casmi-2026/blob/242e4b3cfd2752d44742d57f11e42b3abba5eb1f/reproduction/legacy-v2/ranker_lineage/README.txt
+
+La preparación pública aporta fuentes de pool, fingerprints, split y trainers,
+pero distingue exportadores reconstruidos de históricos y no afirma cerrar el
+cache del ranker. Sus entradas antiguas de train/COCONUT tampoco deben sustituirse
+silenciosamente por el train actual de R69:
+https://github.com/cubres/enveda-casmi-2026/blob/f4b645acffa70809885eb14082fbe83af47a903d/reproduction/legacy-v2/public_source/README.txt
+
+Para cerrar: identificar productores A/B y checkpoints utilizados, fijar código,
+datos permitidos, caches auxiliares, selección/orden de espectros y columnas;
+generar en un directorio nuevo y auditar contenido/roster antes de entrenar.
+Una reconstrucción nueva explícita puede ser útil, pero no demostraría por sí
+misma el origen histórico del NPZ41ccec. No se requiere prometer igualdad binaria
+de pesos entrenados cuando el procedimiento admite aleatoriedad documentada.
+
+2. MEGAYAK / sim_rank_rows_nofp.npz — CÓDIGO DE COMPONENTES; GENERACIÓN NO CERRADA
+
+Archivo montado y hasheado en R69: 26,872,207 bytes; SHA256
+c19ae76f69c7a3f23e67d2e27441830213eee941aa5658b47b1798872a61a7e9.
+El listado original tiene ese mismo tamaño. No se volvió a descargar el NPZ:
+por tanto esta revisión no afirma una segunda igualdad de hash contra origen.
+
+Fuentes primarias verificadas mediante API oficial:
+https://www.kaggle.com/datasets/megayak/casmi26-simulated-ranker-rows
+https://www.kaggle.com/code/megayak/casmi26-two-rankers-one-engine
+https://www.kaggle.com/code/megayak/casmi26-one-engine-nine-scores
+
+El dataset contiene README, tres NPZ y dos pesos PT; no contiene generador.
+La tarjeta tiene descripción vacía y declara CC0-1.0. La licencia declarada
+no reconstruye por sí misma el proceso ni acredita todas las entradas aguas arriba.
+README,1879 bytes, describe 2250 consultas de siete bibliotecas: np-examples250,
+GNPS400, RIKEN300, MONA300, MSDIAL300, MassBank300 y Pluskal400. Hay dos estados:
+S0 retira la biblioteca de consulta; S1 retira todos los espectros de la identidad
+verdadera conservándola en el pool. Publica pool train+COCONUT a ±10ppm y matriz
+399790x51; no publica allí roster exacto, semilla, comando ni manifiesto de generación.
+
+Los dos notebooks públicos del autor encontrados sí contienen código real de
+canales espectrales, fragmentación y bloques de características. No obstante,
+el código descargado carga los archivos ya existentes para ajustar los rankers:
+Two Rankers source_only.py:947–961 hace np.load/fit; 1034 y1055 los usa.
+One Engine source_only.py:983–999 hace lo mismo para su variante fp16k; no se
+presenta como productor del nofp histórico. No se encontró el escritor del
+archivo ni el bucle histórico de selección/enmascarado de las 2250 consultas
+en esos notebooks. Sus textos describen las simulaciones, no las ejecutan allí.
+
+Para cerrar: código que seleccione las consultas y espectros de cada identidad;
+versiones y hashes de train/COCONUT/pool/fingerprints; alias y máscara por régimen;
+semilla o roster y orden fijados; construcción de bloques y de Y/G/Q/S; comando
+de exportación; recibo de regeneración. Las funciones públicas ofrecen una base
+para un generador NUEVO documentado, pero no bastan para identificar las filas
+del archivo histórico. No se afirma que ese código no exista en otro sitio.
+
+La revisión independiente y sus snapshots se guardaron en
+generation_provenance_megayak/FINDINGS.txt y STATIC_REVIEW.json. El README tiene
+SHA25689757d07af932c35e4d73e505bfc4a0e81655d04a5722903e879b026563336b4.
+No se descargaron ni inspeccionaron arrays o pesos.
+
+DECISIÓN TÉCNICA PROPUESTA (NO ES UNA RESOLUCIÓN DEL ORGANIZADOR)
+Conservar el productor R69 y sus hashes como investigación. No etiquetar la base
+como plenamente reproducible ni elegible solo porque el refit y el cache pasan.
+Antes de la vía submission, cerrar los prerrequisitos históricos o construir una
+cadena nueva con fuentes/datos permitidos y volver a validarla. No sustituir
+archivos dentro del experimento congelado ni elegir productores según resultados.
+No se lanzó ningún entrenamiento, notebook o submission durante esta revisión.
+
+ALCANCE Y TRAZA LOCAL
+Se leyeron tarjetas/listados mediante API oficial de Kaggle y archivos públicos
+mediante GitHub. Se contrastó además código público de reimplementaciones de
+nghianguyen7171/casmi26 y shiferaxa/casmi26; no se encontró en lo inspeccionado
+un vínculo que las convierta en productores exactos de los dos archivos usados.
+Por ejemplo scripts/dump_rank_features.py de shiferaxa construye filas nuevas,
+con roster/selección propios y dependencia de un rank_train previo. Es fuente
+útil para una reconstrucción nueva, no prueba de procedencia del NPZ histórico.
+https://github.com/nghianguyen7171/casmi26
+https://github.com/shiferaxa/casmi26/blob/main/scripts/dump_rank_features.py
+
+Snapshots: generation_source_review/. PRVSIYAN_FETCH_MANIFEST.json registra API;
+SOURCE_SNAPSHOTS.json registra hashes de textos y verificación del generador.
+Las copias de texto creadas por apply_patch tienen un LF final adicional; el
+recibo distingue SHA de snapshot y SHA del texto obtenido, sin ejecutar código.
+La tarjeta prvsiyan guardada tiene SHA256
+99ce9fcf01dfd65f2f9ddaa332b8d56b1b0fa04e6d46b213042b8acec25f7595.
+
+La interpretación normativa permanece en REPRODUCIBILITY_PRIMARY_REVIEW.txt:
+la aclaración del organizador es condicional, no una prohibición nominal de
+todos los datasets citados. Este informe no certifica elegibilidad y una búsqueda
+sin resultado no prueba que no haya código en otro lugar.

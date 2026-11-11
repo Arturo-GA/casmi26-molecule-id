@@ -1,0 +1,35 @@
+R69: revisión de herencia exacta de metadatos y coordinador v2 — PASS
+
+El diagnóstico CPU terminó las 40 consultas. El fallo posterior corresponde a
+los dos hashes omitidos por cada recibo: el filtro recibió la máscara correcta
+como argumento explícito, pero el registrador leyó una variable global no
+inicializada. Los 80 recibos tienen exactamente el mismo perfil null/null.
+El reporte general, el kernel ejecutado y las fuentes fijan por separado la
+misma máscara y lookup. Se reprodujo el defecto con las funciones exactas en
+dos filas sintéticas; selección, orden y priors permanecieron idénticos.
+
+La revisión independiente y la auditoría paralela justifican un certificado
+suplementario para ESTE reporte, completion, kernel, diagnóstico, política y
+payload. No se repitieron las 40 consultas ni se editaron los outputs originales.
+El certificado declara herencia desde la máscara explícita; no afirma que los
+hashes ausentes fueran emitidos originalmente.
+
+Se ejecutaron 24 comprobaciones sobre el reporte real y el certificado final:
+el modo estricto ordinario continúa rechazando null; el caso exacto certificado
+pasa; hashes incorrectos, perfiles mixtos, campos ausentes, cambios del reporte,
+diagnóstico, kernel, máscara, lookup, payload y certificado son rechazados.
+Un perfil mixto tampoco pasa si se altera la declaración de hash canónico.
+
+El coordinador v2 conserva sin cambio las funciones de descarga, validación
+del completion CPU y validación de consumidores. El bucle de espera y el tramo
+de GPU control/variante también conservan su AST. Los cambios de orquestación
+son los nuevos nombres de config/lock/state/exit y las comprobaciones previas
+del coordinador detenido sin GPU, certificado y dos revisiones distintas.
+Ambas revisiones se vinculan al mismo reporte/completion/kernel/fuentes/inputs.
+La versión anterior y su lock permanecen intactos; no se reinicia su proceso.
+
+Esta aprobación no resuelve la procedencia completa del entrenamiento público,
+no valida resultados GPU futuros ni abre la evaluación ciega. Los consumidores
+deben aportar sus propios recibos completos y directos; la excepción solo cubre
+el diagnóstico CPU exacto ya auditado. Sin respuestas, GPU o llamadas de red en
+esta revisión.

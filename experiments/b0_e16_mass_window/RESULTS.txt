@@ -1,0 +1,46 @@
+E16 ventana y sesgo de masa (con la medida de E10 sobre precursores inconsistentes).
+Corrida 20261006T043953Z_base, CPU, 63 s. Numeros en results/metrics.json.
+
+1. Precursores inconsistentes (|masa neutra - masa exacta| > 10 ppm), por fila
+   Total: 4.9 % de las filas con aducto reconocido (referencia ajena 6.9 %, que ademas
+   cuenta dimeros y otros defectos).
+   riken 26.3 %, massbank 10.3 %, gnps 7.5 %, mona 6.6 %, drug_plus 3.5 %;
+   enveda-180 0.0 %, pluskal 0.001 %, spectraverse 0.02 %, msdial 0.16 %, np-examples 0.17 %.
+   Por aducto del test: [M+Na]+ 21.0 %, [M-2H2O+H]+ 18.4 %, [M-H2O-H]- 15.4 %, [M-H2O+H]+ 8.0 %,
+   [M+K]+ 5.9 %, [M+H]+ 4.8 %, [M-H]- 3.5 %, [M+NH4]+ 3.5 %, [M+Cl]- 0.15 %, formiato 0.09 %.
+   [M-2H]- falla en el 100 % (454 filas): la formula de ese aducto en la tabla del kernel
+   esta mal o la etiqueta no significa doble carga; no esta en el test.
+
+2. Sesgo de masa (mediana del error en ppm, filas con |error| < 20)
+   Enveda (timsTOF, el instrumento del test): positivo +1.90 (enveda-180) y +1.89
+   (np-examples); negativo +0.63 y +0.45. IQR ~1.3-1.6 ppm.
+   Las demas librerias estan centradas en 0 (|mediana| < 0.2 ppm) salvo masaryk +0.58.
+   El "+1.4 ppm" ajeno es el promedio de dos sesgos distintos por polaridad.
+
+3. Recall de la ventana de candidatos (consulta = mediana de masa neutra por estructura)
+   enveda-180 (179 693): 5 ppm 0.9997; 7 ppm o mas 1.0000.
+   enveda-np-examples (251): 5 ppm 0.976; 7 y 8.5 ppm 0.992; 10 ppm 1.000.
+     Con correccion de +1.4 ppm: 5 y 7 ppm 0.992; 8.5 ppm 1.000.
+     Con -1.4 ppm empeora (0.948 a 5 ppm): el signo correcto es restar un sesgo positivo.
+   Librerias publicas: no llegan a 1.0 ni a 30 ppm (riken 0.84 a 10 y 0.90 a 30; massbank
+   0.89 y 0.91; mona 0.92 y 0.93; gnps 0.93 y 0.95). No es un problema de ventana sino de
+   anotacion (punto 1): ensanchar no lo arregla.
+
+4. Costo de la ventana (pool train + COCONUT, 727 776; consultas de np-examples)
+   Mediana de candidatos: 5 ppm 48, 7 ppm 51, 8.5 ppm 53, 10 ppm 57, 12 ppm 60, 20 ppm 77,
+   30 ppm 105.
+
+Lectura
+- Se confirma la referencia ajena: 10 ppm es la menor ventana sin perdida en el instrumento
+  del test sin corregir. Con correccion de sesgo, 8.5 ppm ya no pierde en np-examples, pero
+  solo ahorra ~7 % de candidatos (57 -> 53): ganancia marginal, no justifica un envio.
+- Una correccion por polaridad (+1.9 positivo, +0.5 negativo) es mas fiel que +1.4 unico.
+  No se probo como cambio del motor; queda como idea barata para un ranker (el error de
+  masa corregido como feature).
+- Lo importante es el punto 1: en los paneles de librerias publicas hay que filtrar las
+  consultas como hizo el anfitrion con el test, y la limpieza de la libreria (E10) deberia
+  empezar por riken y por [M+Na]+ y las perdidas de agua.
+
+Limites
+- np-examples tiene 251 consultas: un recall de 0.992 son 2 moleculas.
+- No se midio el efecto en MRR; eso lo mide E01 con y sin filtro.

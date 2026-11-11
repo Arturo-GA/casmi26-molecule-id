@@ -1,0 +1,136 @@
+R67C — selección de seis padres compatibles con la masa, diseño prospectivo
+5 noviembre 2026. Diseño y agregados ciegos; no ejecución GPU ni código principal
+modificado. Se prepara mientras se evalúa R67B. Si R67B pasa su gate de integración
+completa, esa integración tiene prioridad. Diversidad y doce padres quedan fuera.
+
+HIPÓTESIS ÚNICA
+
+Los seis análogos con mejor similitud espectral pueden consumir las seis plazas
+aunque ninguna transformación del generador pueda cubrir su diferencia de masa.
+Seleccionar los primeros seis compatibles por masa entre los análogos YA
+recuperados puede mejorar propuestas sin cambiar el número máximo de padres.
+No afirma que compatibilidad de masa implique reacción aplicable o respuesta.
+
+EVIDENCIA CIEGA PREVIA, SIN RESPUESTAS
+
+Fuente única: experiments/r67b_generation_repairs/output/r67b_predictions.jsonl,
+SHA256 b7f84bdf21db427a89867018e5baf32433fdec88c7a47bac1a69e81a89678529.
+No se leyeron evaluación, curator_private, grupos verdaderos ni etiquetas.
+Script independiente: audit_parent_redundancy_blind.py; salida agregada
+PARENT_REDUNDANCY_BLIND.json. Duración CPU menor a un segundo, un hilo.
+
+En el control baseline_observer:
+- 20 consultas × 6 padres = 120 padres visitados.
+- 59/120 no tienen combinaciones de masa y ejecutan cero aplicaciones de reacción.
+- 76/120 no devuelven ningún producto raw.
+- 19/20 consultas tienen al menos un padre sin combinaciones; en 2/20 son los seis.
+- 1771 aplicaciones en total; mediana 1.5/padre, máximo123; nadie agota800.
+- 9/120 padres llegan al límite raw60; ninguna consulta llega a accepted150.
+- Redundancia no generalizada: Morgan2/2048 medio entre padres .370, 7/300 pares
+  con Tanimoto >=.85; 5/20 consultas contienen alguno. Jaccard medio entre conjuntos
+  de productos no vacíos .033. Esto no es el fingerprint seleccionado del modelo,
+  ni una prueba de que diversidad no pueda ayudar.
+La traza actual registra SOLO padres visitados: no permite reconstruir los
+análogos 7–100 ni demostrar que existan otros compatibles. R67C debe exportarlos.
+
+UN BRAZO NUEVO Y CONTROL REUTILIZADO
+
+A: baseline_observer completo R67B ya archivado, mismos20casos.
+B: mass_reachable6 usando la gramática ORIGINAL, sin combinar reparación de masa,
+   orden, prior, fórmulas, ranker, hiperparámetros o cambios de catálogo.
+
+Antes de B, repetir únicamente las dos primeras consultas del orden congelado
+con A y comparar EXACTAMENTE sus snapshots con r67b_parity.json/recibos anteriores:
+candidatas, keys, masas, fingerprints, X/F, scores, nombres y configuración.
+No repetir las20 de control por defecto. Parar si la igualdad falla; investigar
+entorno/inputs antes de comparar brazos, sin relajar tolerancias tras observar.
+Ambos brazos comparten referencias enmascaradas y modelos. Mantener descriptor
+ENGINE1_COMPONENT_NOT_FULL0480. No produce una submission ni verifica incremento
+de la base .480 completa. El panel20 es mecanismo/desarrollo observado, no nueva
+confirmación independiente; cualquier señal necesitará otra validación posterior.
+
+ESPECIFICACIÓN MÍNIMA DEL SELECTOR
+
+1. Tomar la lista original devuelta por E.analogs, con su orden estable original,
+   hasta cfg.n_analog=100. No ampliar la búsqueda espectral ±200Da, no volver a
+   consultar la biblioteca y no recalcular su ranking. No elegir por rareza/fuente.
+2. Para cada análogo con sim >= cfg.gen_min_sim=.3:
+      delta = target_mass_observed - L.struct_mass[sid]
+      tol = max(cfg.gen_tol_da=.004, target_mass_observed*cfg.ppm_win*1e-6)
+   Invocar el matching_transforms ORIGINAL(delta,tol,max_steps=2) del mismo módulo
+   y hash que usa generate_rec. Compatible si la lista no está vacía. No usar
+   fórmula verdadera ni masa de la respuesta. La masa del padre es información
+   pública de biblioteca y target_mass es la misma mediana observada del control.
+3. Escoger los primeros seis compatibles por orden original; si hay menos, usar
+   esos sin completar con incompatibles. No preferir muchos combos, fórmulas
+   especiales ni mayor similitud a una estructura objetivo desconocida.
+4. Pasar esa selección SOLO al generador. Preservar la lista completa para
+   analog propagation, E._last_an, QueryView y todas las familias. No envolver
+   E.analogs devolviendo solo seis: eso cambiaría otras señales y confundiría el
+   contraste. Un wrapper de E.generate puede pasar selected al generate_rec
+   original, manteniendo cfg.gen_n_analog=6; registrar además rango original.
+5. Los padres nuevos usan exactamente SMARTS, orden de combos, filtros químicos,
+   dedup, tolerancia, fingerprints y ranker originales. No tocar pool ni postrank.
+6. Si la lista elegida coincide con los seis originales, comprobar que el wrapper
+   conserva el resultado. Si los seis originales no son compatibles, verificar
+   que el control sigue produciendo su resultado original sin asignarle mérito a B
+   por el simple hecho tautológico de elegir padres con combos.
+
+PRESUPUESTO: MISMOS TECHOS, NO MISMO CÓMPUTO REAL
+
+Mantener exactamente6padres/800aplicaciones por padre/60raw devueltos por padre/
+150generados aceptados por consulta. Son como máximo4800aplicaciones y360raw
+devueltos, además de accepted150, con los límites internos32/16productos por
+aplicación y24intermedios intactos. El control rara vez se acerca a800; llenar una
+plaza antes vacía puede aumentar bastante el cómputo real aunque el techo sea igual.
+No llamarlo coste idéntico ni eficiencia mejorada por construcción. No inflar
+artificialmente el trabajo del control y no truncar B al número de aplicaciones
+observadas en A: cuando A usa cero, ese control impediría toda exploración nueva.
+
+Contar aplicaciones, combos iniciados/completados, productos generados/filtrados,
+latencia del selector, latencia de generación y total. Reutilizar tiempos antiguos
+no controla calentamiento/caches ni cambios de máquina: reportarlos como contexto,
+sin afirmar un speedup causal. El contraste de eficacia usa presupuestos máximos
+iguales; el tradeoff de coste debe mostrarse por separado.
+
+TRAZA ADICIONAL NECESARIA
+
+Por consulta, exportar los hasta100análogos: rango original, sid, SMILES/key del
+padre (no respuesta), similitud, shift, masa, delta, tol, >=umbral, número de combos
+compatibles, seleccionado_A, seleccionado_B y motivo de rechazo. No necesita
+ejecutar SMARTS para seleccionar. Guardar hash de esta lista y de la gramática.
+Para todo padre visitado, registrar rango_original además de rango_generación.
+Mantener lineage raw→normalizado→key→filtro→score→top60→top25 y referencias
+enmascaradas verificadas. El export de100análogos permite auditoría posterior;
+no autoriza escoger mejores padres con respuestas ni relanzar la misma reserva.
+
+MÉTRICAS Y DECISIONES PREDECLARADAS
+
+Antes de respuestas: cuántos compatibles existían fuera del top6, cuántas
+consultas cambian selección, coste adicional, productos únicos válidos y causas
+de descarte. Si no hay nuevos compatibles, el selector no tiene oportunidad y
+se documenta el cuello sin entrenar otro ranker sobre el mismo pool.
+
+Después de congelar las predicciones, curador independiente evalúa:
+- Respuestas nuevas en propuestas aceptadas que A no generaba; respuestas perdidas.
+- Paso del rescate a top60 y top25, y MRR@25/Top1 sobre los20 completos.
+- Retiradas/controles solo como estratos secundarios ya definidos por curador;
+  no se usan para activar el selector o elegir pesos.
+- Identidades y esqueletos de consulta/alias, exposición de pesos y mezcla de
+  fuentes declaradas. Intervalos descriptivos:20no sostiene afirmaciones de plata.
+
+Más candidatas, más combos o eliminar padres sin combos NO es éxito científico.
+Necesitamos nueva cobertura de respuestas y medir el daño de los distractores.
+Si aparecen propuestas correctas que se pierden al rankear, siguiente hipótesis
+es admisión/ranking congelando esas propuestas. Si no aparecen, revisar elegibilidad
+de padres y gramática; no ajustar prior para ocultar ausencia de cobertura.
+
+NO HACER AHORA
+
+No brazos diverse6/nearest12, no unión de las dos reparaciones R67B, no RL, no
+búsqueda de pesos LB ni cambios sobre moléculas escogidas por sus respuestas.
+Para un futuro nearest12,12×400aplicaciones/30raw tendría los mismos techos4800/
+360que6×800/60, pero cambiaría profundidad por padre y orden de saturación. Habría
+que declararlo como política distinta, no una simple expansión gratis. No hace
+falta introducir esa comparación mientras59/120padres actuales ni siquiera tienen
+una ruta compatible por masa y faltan las trazas de los restantes análogos.

@@ -1,0 +1,56 @@
+R69 completed CPU preflight — independent technical audit, 2026-11-06
+
+Conclusion: the real 40-window check completed successfully. The later local
+coordinator stopped on missing receipt provenance, not on a failed candidate filter.
+Accepting this exact completed job does not require repeating the numerical work,
+provided an explicit, content-pinned exception is applied only to the 80 null/null
+receipt bindings. Preserve the original reports and record the inherited provenance
+in a separate acceptance certificate. Do not fill in or rewrite original receipts.
+
+Root cause: pubchem_mask._record reads only the module-global _MASK.report. This
+diagnostic constructs masks.RetrievalMask(payload) as a local object and explicitly
+passes mask=mask to filter_bundle and pool_reference_indices. Neither call goes
+through get_mask(), so global _MASK stays None. The filter still uses the actual
+local mask; only the logger misses its two digest fields. All 80 receipts therefore
+contain mask_sha256=null and lookup_sha256=null. The top-level input bindings pin
+both files correctly. The launched diagnostic, production policy, kernel, producer
+payload, source notebook and receipt/report hashes all match their frozen copies.
+
+Tiny synthetic reproduction with the exact production policy: an explicit mask
+removes the same candidate and preserves the same remaining row order and prior
+bytes with _MASK=None and _MASK bound. Only the two digest fields differ. No source
+or actual run output was edited. Production consumer calls normally use get_mask(),
+which sets the global; this logger mismatch is specific to explicit-mask diagnostics.
+
+Actual completed run:
+-40/40 windows, 137 query spectra; exact PubChem neutral masses and query order
+ independently recomputed from query-only columns and the pinned public helper.
+-453,265 candidate-row visits; reported 411,679 distinct input SMILES.
+-635 catalogue rows withdrawn; 24 main-pool rows withdrawn.
+-24 parser-invalid rows retained for the original parser rejection, with matching
+ per-window deferred records; no parseable-unkeyable, coercion or key discrepancies.
+-40 catalogue receipts +40 main-pool 10-ppm receipts; no 30-ppm fallback needed.
+-Every complete window's counts, priors/shapes, store ordering, retained counts,
+ deferred policy and source-bound receipt checks passed. No partial rows/errors.
+-6,143.6 seconds diagnostic time, roughly102.4 minutes, one CPU/Arrow thread.
+
+Strict acceptance scope:
+report SHA 3f29cddeccb2d38649f2be235abd732ba7e12ba52e42a5457020a36b4bbb0d2a
+kernel SHA c2544d9c50720ca9fd8530453ae889e7d827a980bc095dda4961e88e87d0374e
+diagnostic SHA e08e842b7f66d976fde524c41f8df619f9fbcbf1bbab8b949bfc2ac0809ca70e
+policy SHA 40bb88d743a28bc220ddb6a0e7e70a300c69fd16b9affb8afa26c5d675d4610a
+The JSON audit additionally binds the completion receipt and every input digest.
+Reject changed source/report/inputs, any non-null incorrect hash, mixed null/non-null
+binding, any missing granular check, incomplete run or scientific-policy fault.
+Never generalize this exception to arbitrary future jobs or consumer GPU receipts.
+
+Limits: full public buffers are not mounted locally; executed-source receipts and
+window hashes were audited, not the full catalogue re-read. The separate raw anomaly
+JSONL was not downloaded, so the24 rejected rows were checked through guarded source,
+per-window hashes and counts rather than reparsed locally. No answers or prediction
+outputs were read. This establishes input-validation consistency, not model quality,
+submission eligibility or the missing public ranker-generation provenance.
+
+Reproduce locally, CPU only:
+ .venv\Scripts\python.exe -B experiments\r69_fresh_mass_confirmation\pubchem_preflight\checks\audit_cpu_actual.py
+Evidence: CPU_ACTUAL_AUDIT.json. No GPU, network, launch or remote mutation performed.

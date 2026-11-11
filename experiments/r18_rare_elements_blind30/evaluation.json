@@ -1,0 +1,2542 @@
+{
+  "status": "COMPLETE_AUDITED",
+  "utc": "2026-11-01T22:07:02.177424+00:00",
+  "primary_comparator": "R13_8601; NOT MIDX0.479",
+  "n": 30,
+  "truth_absent_from_pool": [
+    "E08",
+    "E24",
+    "E27"
+  ],
+  "metrics": {
+    "R13_8601": {
+      "n": 30,
+      "correct_top1": 14,
+      "accuracy_top1": 0.4666666666666667,
+      "correct_top3": 21,
+      "accuracy_top3": 0.7,
+      "mrr25": 0.6001626984126983,
+      "top1_wilson95_descriptive": [
+        0.30232388907699753,
+        0.638577003801267
+      ]
+    },
+    "R13_8602": {
+      "n": 30,
+      "correct_top1": 17,
+      "accuracy_top1": 0.5666666666666667,
+      "correct_top3": 23,
+      "accuracy_top3": 0.7666666666666667,
+      "mrr25": 0.6763636363636363,
+      "top1_wilson95_descriptive": [
+        0.3919730700081361,
+        0.7262251442353347
+      ]
+    },
+    "R13_8603": {
+      "n": 30,
+      "correct_top1": 14,
+      "accuracy_top1": 0.4666666666666667,
+      "correct_top3": 20,
+      "accuracy_top3": 0.6666666666666666,
+      "mrr25": 0.5891507936507937,
+      "top1_wilson95_descriptive": [
+        0.30232388907699753,
+        0.638577003801267
+      ]
+    },
+    "A": {
+      "n": 30,
+      "correct_top1": 26,
+      "accuracy_top1": 0.8666666666666667,
+      "correct_top3": 26,
+      "accuracy_top3": 0.8666666666666667,
+      "mrr25": 0.8733333333333333,
+      "top1_wilson95_descriptive": [
+        0.703186733179637,
+        0.9469034451594526
+      ]
+    },
+    "B": {
+      "n": 30,
+      "correct_top1": 26,
+      "accuracy_top1": 0.8666666666666667,
+      "correct_top3": 26,
+      "accuracy_top3": 0.8666666666666667,
+      "mrr25": 0.8722222222222222,
+      "top1_wilson95_descriptive": [
+        0.703186733179637,
+        0.9469034451594526
+      ]
+    },
+    "chemical_coverage": {
+      "n": 30,
+      "correct_top1": 24,
+      "accuracy_top1": 0.8,
+      "correct_top3": 24,
+      "accuracy_top3": 0.8,
+      "mrr25": 0.8105043859649123,
+      "top1_wilson95_descriptive": [
+        0.6269430358685175,
+        0.9049489282271013
+      ]
+    },
+    "three_seed_rrf": {
+      "n": 30,
+      "correct_top1": 16,
+      "accuracy_top1": 0.5333333333333333,
+      "correct_top3": 20,
+      "accuracy_top3": 0.6666666666666666,
+      "mrr25": 0.6374603174603174,
+      "top1_wilson95_descriptive": [
+        0.36142299619873297,
+        0.6976761109230025
+      ]
+    }
+  },
+  "comparisons": {
+    "A_vs_R13_8601": {
+      "corrected": [
+        "E01",
+        "E06",
+        "E07",
+        "E10",
+        "E11",
+        "E13",
+        "E14",
+        "E15",
+        "E22",
+        "E25",
+        "E29",
+        "E30"
+      ],
+      "damaged": [],
+      "net_top1": 12,
+      "mrr25_difference": 0.2731706349206349,
+      "mrr25_paired_bootstrap95_descriptive": [
+        0.15757142857142856,
+        0.39710496031746023
+      ],
+      "mcnemar_exact_descriptive_uncorrected": 0.00048828125
+    },
+    "B_vs_R13_8601": {
+      "corrected": [
+        "E01",
+        "E06",
+        "E07",
+        "E10",
+        "E11",
+        "E13",
+        "E14",
+        "E15",
+        "E22",
+        "E25",
+        "E29",
+        "E30"
+      ],
+      "damaged": [],
+      "net_top1": 12,
+      "mrr25_difference": 0.27205952380952386,
+      "mrr25_paired_bootstrap95_descriptive": [
+        0.15625,
+        0.3964494047619047
+      ],
+      "mcnemar_exact_descriptive_uncorrected": 0.00048828125
+    },
+    "B_vs_A": {
+      "corrected": [],
+      "damaged": [],
+      "net_top1": 0,
+      "mrr25_difference": -0.0011111111111111118,
+      "mrr25_paired_bootstrap95_descriptive": [
+        -0.0033333333333333353,
+        0.0
+      ],
+      "mcnemar_exact_descriptive_uncorrected": 1.0
+    },
+    "A_vs_chemical_coverage": {
+      "corrected": [
+        "E13",
+        "E25"
+      ],
+      "damaged": [],
+      "net_top1": 2,
+      "mrr25_difference": 0.06282894736842105,
+      "mrr25_paired_bootstrap95_descriptive": [
+        0.0,
+        0.15265350877192982
+      ],
+      "mcnemar_exact_descriptive_uncorrected": 0.5
+    },
+    "B_vs_three_seed_rrf": {
+      "corrected": [
+        "E01",
+        "E10",
+        "E11",
+        "E13",
+        "E14",
+        "E15",
+        "E22",
+        "E25",
+        "E29",
+        "E30"
+      ],
+      "damaged": [],
+      "net_top1": 10,
+      "mrr25_difference": 0.23476190476190475,
+      "mrr25_paired_bootstrap95_descriptive": [
+        0.12111111111111113,
+        0.35920634920634925
+      ],
+      "mcnemar_exact_descriptive_uncorrected": 0.001953125
+    }
+  },
+  "confidence_descriptive_not_calibrated": {
+    "A": {
+      "alta": {
+        "n": 23,
+        "correct_top1": 23
+      },
+      "media": {
+        "n": 2,
+        "correct_top1": 2
+      },
+      "baja": {
+        "n": 5,
+        "correct_top1": 1
+      }
+    },
+    "B": {
+      "alta": {
+        "n": 23,
+        "correct_top1": 23
+      },
+      "media": {
+        "n": 2,
+        "correct_top1": 2
+      },
+      "baja": {
+        "n": 5,
+        "correct_top1": 1
+      }
+    }
+  },
+  "source_counts": {
+    "gnps": 19,
+    "massbank": 7,
+    "riken": 4
+  },
+  "limits": [
+    "30 cases stratified by rare elements, not selected by model errors and not a representative hidden-test sample; one scaffold-relaxed Se diagnostic if usable.",
+    "New identity/formula/scaffold exclusions apply to supervised R6/R13 queries; candidate structures are present in the catalogue.",
+    "No comparison against MIDX0.479, no leaderboard estimate, no new training or Kaggle submission.",
+    "A/B are a single assistant run with procedural blinding, not isolated expert replicates.",
+    "Confidence labels are qualitative; intervals and tests are descriptive and selection-conditioned."
+  ],
+  "cases": [
+    {
+      "case_id": "E01",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "CC1=NN(c2nc(-c3ccc(I)cc3)cs2)C(=O)C1",
+      "true_formula": "C13H10IN3OS",
+      "true_key": "AJRDGXWNPVFPFO",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E02",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "massbank",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "O=[PH](c1ccccc1)c1ccccc1",
+      "true_formula": "C12H11OP",
+      "true_key": "ASUOLLHGALPRFK",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E03",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "riken",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "O=P1(NCCCl)OCCCN1CCCl",
+      "true_formula": "C7H15Cl2N2O2P",
+      "true_key": "HOMGKSMUEGBAAB",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E04",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "massbank",
+      "true_candidate_ids": [
+        "C17"
+      ],
+      "true_smiles": "CCOc1ccc([Si](C)(C)CCCc2ccc(F)c(Oc3ccccc3)c2)cc1",
+      "true_formula": "C25H29FO2Si",
+      "true_key": "HPYNBECUCCGGPA",
+      "novelty": "strict",
+      "target_elements": [
+        "Si"
+      ],
+      "assigned_element": "Si",
+      "truth_in_pool": true,
+      "candidate_count": 25,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": 25,
+          "mrr25": 0.04,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": false,
+          "rank": 11,
+          "mrr25": 0.09090909090909091,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": 24,
+          "mrr25": 0.041666666666666664,
+          "prediction": "C08"
+        },
+        "A": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C15"
+        },
+        "B": {
+          "top1": false,
+          "top3": false,
+          "rank": 6,
+          "mrr25": 0.16666666666666666,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": false,
+          "top3": false,
+          "rank": 16,
+          "mrr25": 0.0625,
+          "prediction": "C05"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": 21,
+          "mrr25": 0.047619047619047616,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "baja",
+        "B": "baja"
+      },
+      "abstain": {
+        "A": true,
+        "B": true
+      }
+    },
+    {
+      "case_id": "E05",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "massbank",
+      "true_candidate_ids": [
+        "C27"
+      ],
+      "true_smiles": "CCOP(=S)(Oc1ccc([N+](=O)[O-])cc1)c1ccccc1",
+      "true_formula": "C14H14NO4PS",
+      "true_key": "AIGRXSNSLVJMEA",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 39,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C27"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C27"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C27"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C27"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C27"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C27"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C27"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E06",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C03"
+      ],
+      "true_smiles": "CC1(C)CC(N=C([O-])C[P+](c2ccccc2)(c2ccccc2)c2ccccc2)CC(C)(C)N1[O]",
+      "true_formula": "C29H34N2O2P",
+      "true_key": "OVDPLBMWAOKARA",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 5,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": true,
+          "rank": 3,
+          "mrr25": 0.3333333333333333,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E07",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "CCOC(=O)C(N)CSC1CC(=O)N(c2ccc(I)cc2)C1=O",
+      "true_formula": "C15H17IN2O4S",
+      "true_key": "NEAFLSCIWURVKW",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E08",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "riken",
+      "true_candidate_ids": [],
+      "true_smiles": "Cn1cc2c3c1C(=O)C(N)=C(I)C3=NCC2",
+      "true_formula": "C11H10IN3O",
+      "true_key": "IBRKHXXICIAJHL",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": false,
+      "candidate_count": 3,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        },
+        "A": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        },
+        "chemical_coverage": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        }
+      },
+      "confidence": {
+        "A": "baja",
+        "B": "baja"
+      },
+      "abstain": {
+        "A": true,
+        "B": true
+      }
+    },
+    {
+      "case_id": "E09",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "CC(NC(COP(=O)(O)O)C(=O)O)C1CCC2C3CCC4CC(=O)CCC4(C)C3CCC12C",
+      "true_formula": "C24H40NO7P",
+      "true_key": "WCFMMLNUPDRMMW",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 4,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E10",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "riken",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "O=P(O)(O)OCC1OC(n2cnc3c(=S)nc[nH]c32)C(O)C1O",
+      "true_formula": "C10H13N4O7PS",
+      "true_key": "ZKRFOXLVOKTUTA",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 19,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C08"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C08"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C08"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C08"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E11",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "Cn1c(=O)c(F)c(Nc2ccc(I)cc2F)c2c(=O)n(CC(O)CO)cnc21",
+      "true_formula": "C17H15F2IN4O4",
+      "true_key": "RCLQNICOARASSR",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E12",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "massbank",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "N=c1nc(O)c2ncn(C3CC(O)C(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)O3)c2[nH]1",
+      "true_formula": "C10H16N5O13P3",
+      "true_key": "HAAZLUGHYHWQIW",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "baja",
+        "B": "baja"
+      },
+      "abstain": {
+        "A": true,
+        "B": true
+      }
+    },
+    {
+      "case_id": "E13",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1",
+      "true_formula": "C12H36O6Si6",
+      "true_key": "IUMSDRXLFWAGNT",
+      "novelty": "strict",
+      "target_elements": [
+        "Si"
+      ],
+      "assigned_element": "Si",
+      "truth_in_pool": true,
+      "candidate_count": 7,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": 7,
+          "mrr25": 0.14285714285714285,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C03"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": 7,
+          "mrr25": 0.14285714285714285,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C05"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": 7,
+          "mrr25": 0.14285714285714285,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "media",
+        "B": "media"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E14",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "massbank",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "O=P(O)(OCc1ccccc1)OCc1ccccc1",
+      "true_formula": "C14H15O4P",
+      "true_key": "HDFFVHSMHLDSLO",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 26,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": 7,
+          "mrr25": 0.14285714285714285,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": false,
+          "rank": 6,
+          "mrr25": 0.16666666666666666,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": true,
+          "rank": 3,
+          "mrr25": 0.3333333333333333,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": 6,
+          "mrr25": 0.16666666666666666,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E15",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C13"
+      ],
+      "true_smiles": "O=P(O)(O)OC(Cn1cncn1)(Cn1cncn1)c1ccc(F)cc1F",
+      "true_formula": "C13H13F2N6O4P",
+      "true_key": "GHJWNRRCRIGGIO",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 13,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C05"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": false,
+          "rank": 6,
+          "mrr25": 0.16666666666666666,
+          "prediction": "C05"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C13"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C13"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C13"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C05"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E16",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "NC1CCC(Nc2nc(NCc3cccc(I)c3)c3ncn(C4CCCC4)c3n2)CC1",
+      "true_formula": "C23H30IN7",
+      "true_key": "SCAGLYMBBLMFND",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E17",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "COC(=O)NC(C)CNc1nccc(-c2cn(C(C)C)nc2I)n1",
+      "true_formula": "C15H21IN6O2",
+      "true_key": "VWEMYHDJVJQLKH",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 4,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "media",
+        "B": "media"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E18",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "riken",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "Cc1c(C(=O)NN2CCCCC2)nn(-c2ccc(Cl)cc2Cl)c1-c1ccc(I)cc1",
+      "true_formula": "C22H21Cl2IN4O",
+      "true_key": "BUZAJRPLUGXRAB",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 3,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E19",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "CC(C)NCCCn1c(Sc2cc3c(cc2I)OCO3)nc2c(N)ncnc21",
+      "true_formula": "C18H21IN6O2S",
+      "true_key": "SUPVGFZUWFMATN",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 3,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E20",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "O=C(NOCCO)c1ccc2cncn2c1Nc1ccc(I)cc1F",
+      "true_formula": "C16H14FIN4O3",
+      "true_key": "RFWVETIZUQEJEF",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E21",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "NCC[Se][Se]CCN",
+      "true_formula": "C4H12N2Se2",
+      "true_key": "QNGIKJLVQNCRRC",
+      "novelty": "new_formula",
+      "target_elements": [
+        "Se"
+      ],
+      "assigned_element": "Se",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E22",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "O=C(O)C1Nc2c(I)cccc2C2C=CCC12",
+      "true_formula": "C13H12INO2",
+      "true_key": "CNQHYGCDWZHJEN",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 7,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": true,
+          "rank": 3,
+          "mrr25": 0.3333333333333333,
+          "prediction": "C04"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": true,
+          "rank": 3,
+          "mrr25": 0.3333333333333333,
+          "prediction": "C05"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": 6,
+          "mrr25": 0.16666666666666666,
+          "prediction": "C05"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C05"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E23",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "massbank",
+      "true_candidate_ids": [
+        "C03"
+      ],
+      "true_smiles": "N=c1ccn(C2CC(O)C(COP(=O)(O)O)O2)c(O)n1",
+      "true_formula": "C9H14N3O7P",
+      "true_key": "NCMVOABPESMRCP",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 25,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": 4,
+          "mrr25": 0.25,
+          "prediction": "C21"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C03"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E24",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [],
+      "true_smiles": "Ic1ccc(N2CCN(Cc3c[nH]c4ncccc34)CC2)cc1",
+      "true_formula": "C18H19IN4",
+      "true_key": "OOEUHRGMLFVKQO",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": false,
+      "candidate_count": 8,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C06"
+        },
+        "A": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        },
+        "chemical_coverage": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C03"
+        }
+      },
+      "confidence": {
+        "A": "baja",
+        "B": "baja"
+      },
+      "abstain": {
+        "A": true,
+        "B": true
+      }
+    },
+    {
+      "case_id": "E25",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C18"
+      ],
+      "true_smiles": "C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1",
+      "true_formula": "C10H30O5Si5",
+      "true_key": "XMSXQFUHVRWGNA",
+      "novelty": "strict",
+      "target_elements": [
+        "Si"
+      ],
+      "assigned_element": "Si",
+      "truth_in_pool": true,
+      "candidate_count": 29,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": 16,
+          "mrr25": 0.0625,
+          "prediction": "C08"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C18"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": 25,
+          "mrr25": 0.04,
+          "prediction": "C08"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C18"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C18"
+        },
+        "chemical_coverage": {
+          "top1": false,
+          "top3": false,
+          "rank": 19,
+          "mrr25": 0.05263157894736842,
+          "prediction": "C24"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": 6,
+          "mrr25": 0.16666666666666666,
+          "prediction": "C08"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E26",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C01"
+      ],
+      "true_smiles": "CC(=O)c1nnc(-c2cccs2)n1Nc1ccc(I)cc1",
+      "true_formula": "C14H11IN4OS",
+      "true_key": "MRRHLYOWZIUYQP",
+      "novelty": "strict",
+      "target_elements": [
+        "I"
+      ],
+      "assigned_element": "I",
+      "truth_in_pool": true,
+      "candidate_count": 3,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": true,
+          "rank": 3,
+          "mrr25": 0.3333333333333333,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C01"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E27",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [],
+      "true_smiles": "O=C(O)CC1CCC(NC(=O)Cc2cccs2)B(O)O1",
+      "true_formula": "C12H16BNO5S",
+      "true_key": "IOOWNWLVCOUUEX",
+      "novelty": "strict",
+      "target_elements": [
+        "B"
+      ],
+      "assigned_element": "B",
+      "truth_in_pool": false,
+      "candidate_count": 14,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C08"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C08"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C06"
+        },
+        "A": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C06"
+        },
+        "B": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C06"
+        },
+        "chemical_coverage": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C08"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": null,
+          "mrr25": 0.0,
+          "prediction": "C08"
+        }
+      },
+      "confidence": {
+        "A": "baja",
+        "B": "baja"
+      },
+      "abstain": {
+        "A": true,
+        "B": true
+      }
+    },
+    {
+      "case_id": "E28",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "massbank",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "O=[PH]1Oc2ccccc2-c2ccccc21",
+      "true_formula": "C12H9O2P",
+      "true_key": "VBQRUYIOTHNGOP",
+      "novelty": "strict",
+      "target_elements": [
+        "P"
+      ],
+      "assigned_element": "P",
+      "truth_in_pool": true,
+      "candidate_count": 2,
+      "methods": {
+        "R13_8601": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8602": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E29",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C10"
+      ],
+      "true_smiles": "CCC1(O)C(=O)OCc2c1cc1n(c2=O)Cc2c-1nc1ccccc1c2CC[Si](C)(C)C",
+      "true_formula": "C25H28N2O4Si",
+      "true_key": "POADTFBBIXOWFJ",
+      "novelty": "strict",
+      "target_elements": [
+        "Si"
+      ],
+      "assigned_element": "Si",
+      "truth_in_pool": true,
+      "candidate_count": 11,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": false,
+          "rank": 4,
+          "mrr25": 0.25,
+          "prediction": "C09"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C03"
+        },
+        "R13_8603": {
+          "top1": false,
+          "top3": false,
+          "rank": 6,
+          "mrr25": 0.16666666666666666,
+          "prediction": "C09"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C10"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C10"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C10"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": false,
+          "rank": 5,
+          "mrr25": 0.2,
+          "prediction": "C09"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    },
+    {
+      "case_id": "E30",
+      "selection_stratum": "rare_element_diagnostic",
+      "source": "gnps",
+      "true_candidate_ids": [
+        "C02"
+      ],
+      "true_smiles": "CC1(C)OB(O)c2cc(NC(=O)c3ccc(-n4cccn4)cc3Cl)ccc21",
+      "true_formula": "C19H17BClN3O3",
+      "true_key": "JUSVAUWJLCQPHI",
+      "novelty": "strict",
+      "target_elements": [
+        "B"
+      ],
+      "assigned_element": "B",
+      "truth_in_pool": true,
+      "candidate_count": 17,
+      "methods": {
+        "R13_8601": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C17"
+        },
+        "R13_8602": {
+          "top1": false,
+          "top3": true,
+          "rank": 3,
+          "mrr25": 0.3333333333333333,
+          "prediction": "C17"
+        },
+        "R13_8603": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "A": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "B": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "chemical_coverage": {
+          "top1": true,
+          "top3": true,
+          "rank": 1,
+          "mrr25": 1.0,
+          "prediction": "C02"
+        },
+        "three_seed_rrf": {
+          "top1": false,
+          "top3": true,
+          "rank": 2,
+          "mrr25": 0.5,
+          "prediction": "C17"
+        }
+      },
+      "confidence": {
+        "A": "alta",
+        "B": "alta"
+      },
+      "abstain": {
+        "A": false,
+        "B": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+CLAUDE-CIEGO-C3 — Identificación a ciegas por descarte en fallos reales de la base (énfasis clase 3)
+Escrito ANTES de seleccionar casos, preparar paquetes o predecir. 2026-11-06 ~02:05 UTC.
+Pedido de Arturo (5-nov, 20:4x Perú): tomar moléculas donde la base 0.48 falla y, sin saber si son
+fáciles, difíciles o raras, usar masa, picos y la información disponible (dataset de Kaggle y fuentes
+públicas) para ir descartando opciones hasta armar un top 25; guardar qué información hizo falta;
+enfocarse en la clase 3 discutida en el foro.
+Ejecución: Claude Opus 5.5 (orquestación, curación, analistas, puntuación, análisis). No modifica
+nada de Codex (R66–R68 activos o recientes); no usa sus paneles ni sus archivos de curador.
+
+PREGUNTAS
+1. En moléculas externas donde la base pública falla, ¿un analista ciego que solo ve espectros y
+   metadatos, y usa herramientas y fuentes públicas permitidas, arma un top 25 que contenga la
+   respuesta? ¿En qué puesto?
+2. ¿Qué información fue necesaria en cada paso del descarte? ¿Qué faltó en los fallos?
+3. Para estructuras ausentes de PubChem y COCONUT (como la clase 3): ¿qué tan cerca llega
+   (fórmula, esqueleto, similitud), qué tendría que haber sabido para reconocerlas, y qué parte se
+   puede automatizar offline en un notebook de Kaggle?
+
+DATOS
+Panel R10 ya observado (512 consultas externas, 875 espectros; GNPS/MassBank, casi todo Orbitrap sin
+energía de colisión; aductos [M+H]+, [M+NH4]+, [M-H]-, [M+Na]+). Excluido de train por construcción.
+NO es timsTOF como el test: no se presume generalización al test oculto.
+Base de comparación: la corrida R10 del 0.479 (lista final de 25). El 0.480 comparte el mismo
+conjunto de candidatas y difiere en ~1 líder en R10 (R48). Los fallos se llaman "fallos de la base
+0.479/0.480" con esa salvedad.
+Estratos (de R53 per_query.bottleneck y R55 verified_catalogue, R53 in_catalogue):
+  01 acierto en primer puesto; 02 respuesta en puestos 2–25; 03 respuesta en el contexto ampliado
+  pero fuera del 25; 06 respuesta fuera del catálogo admitido de la base.
+  "Tipo clase 3" = respuesta no verificada en PubChem (R55) Y ausente de COCONUT (R53), confirmada
+  por el curador con PubChem PUG REST: (a) identidad por conectividad del SMILES de la respuesta y
+  (b) búsqueda por fórmula exacta con comparación por clave de la métrica (tautómero canónico,
+  InChIKey14). Si aparece por cualquiera de las dos vías, pasa a "clase 2 por alias" y no entra
+  como tipo clase 3. Ausencia en nuestras consultas no prueba ausencia real; se declara así.
+No se usan reservas selladas (R21/R22, R27 fold0, R32 sealed), ni los paneles de Codex R67B/R68
+(20 NP), ni archivos curator_private de R66. El panel R66-external64 (cancelado sin evaluar) también
+sale de R10; puede haber solapamiento de moléculas, que se declara; no se abren sus respuestas.
+
+SELECCIÓN (determinista, por sha256(sal + molecule_id), sin mirar química ni aciertos de modelos)
+  C3_OUT  tipo clase 3, base no la alcanza (06): 12
+  C3_IN   tipo clase 3 con la respuesta en el 25 de la base (01 o 02): todas (hasta 6)
+  F_PC    06 con respuesta en PubChem (fallo de recuperación): 4
+  F_CTX   03: 2
+  F_RANK  02 sin ser tipo clase 3: 3
+  CTRL    01 sin ser tipo clase 3 (controles): 3
+Máximo 30 casos. Se excluye la consulta con aducto/masa incompatibles (R53) y respuestas fuera de
+elementos orgánicos soportados. Identificadores neutros K01…; orden por hash; el analista no ve
+estrato, resultados de la base, molecule_id ni spectrum_id originales.
+Respuestas, estratos y mapa se guardan FUERA del proyecto (scratchpad de la sesión) hasta congelar.
+
+ANALISTA (un agente independiente por caso; mismas instrucciones para todos)
+Ve: paquete del caso (todos los picos, precursor, aducto, polaridad, instrumento, energía si consta).
+Se le dice que el panel es externo y que la estructura podría no estar en bases públicas (verdad para
+el test real, donde existe la clase 3), igual para todos los casos.
+Puede usar: herramientas del experimento (masa neutra, enumeración de fórmulas con reglas, anotación
+de iones y pérdidas, catálogo local R35 = estructuras de train + COCONUT, búsqueda de análogos
+espectrales en train, puntuación de fragmentación R1, helper de PubChem por fórmula/masa/
+subestructura/similitud), conocimiento químico y literatura general sobre fragmentación.
+No puede: leer otros archivos del proyecto; buscar el espectro, los picos o identificadores en
+internet; usar librerías espectrales en línea (GNPS, MassBank, MoNA, mzCloud); usar NIST; abrir
+respuestas. Puede proponer estructuras nuevas (generadas) si concluye que no están en bases.
+Entrega congelada: top 25 SMILES (sin duplicados por clave), origen de cada uno (PubChem, COCONUT,
+train, generada), hipótesis de fórmula, pasos del descarte con la categoría de información usada y
+cuántas candidatas quedan tras cada paso, consultas externas, evaluación de "posible clase 3",
+confianza y qué dato adicional permitiría separar las alternativas.
+
+MÉTRICAS (después de congelar, score.py)
+Por caso: puesto de la respuesta en el top 25 del analista (MRR@25, Top1, Top3, Recall25) y en el de
+la base; fórmula del top1 correcta; fórmula verdadera entre las hipótesis; Tanimoto Morgan r2 entre
+la respuesta y el top1 y el máximo en el top 25; mismo esqueleto Murcko. Por estrato, descriptivo.
+Complementariedad: respuesta en el 25 del analista y no en el de la base, y al revés; correcciones y
+daños de primer puesto frente a la base. Información: categorías usadas en aciertos y fallos;
+causa del fallo tras abrir (fórmula equivocada / fórmula correcta pero estructura no propuesta /
+propuesta pero mal ordenada).
+Auditoría de ceguera: revisar transcripciones de los analistas por accesos a rutas o cadenas
+prohibidas (r10_, r53_, r55_, r66, labels, curator, ANSWERS, ids originales) y a librerías
+espectrales en línea. Si un caso accedió, se excluye y se informa.
+
+CRITERIOS Y LÍMITES
+Piloto descriptivo, n pequeño, muestra enriquecida en fallos y en tipo clase 3: no estima el test,
+el LB ni una medalla. No se calibra nada con las respuestas ni se repite sobre estos casos después
+de abrirlas. Los analistas son modelos de lenguaje (misma familia), con posible conocimiento previo
+de estructuras publicadas; las del tipo clase 3 no están en PubChem/COCONUT, lo que reduce ese
+riesgo. Un acierto del analista no es un componente automatizable: el producto útil es la tabla de
+qué información decide, para diseñar filtros y generadores que sí corran offline.
+
+PRESUPUESTO
+CPU: un hilo por herramienta; índice de análogos de train construido una vez (≤ 20 min CPU,
+≤ 400 MB en disco; el disco tiene ~24 GB libres y la regla del proyecto exige no bajar de 20 GB).
+PubChem: consultas por fórmula/masa/subestructura con pausas (≤ 5 por segundo en total).
+Sin GPU, sin Kaggle, sin entrenamiento, sin envíos.
+
+ADENDA ANTES DE PREDICCIONES (2026-11-06 ~02:35 UTC)
+Combinaciones descriptivas con la base, fijadas antes de ver predicciones o respuestas:
+  (1) RRF k=60 de la lista de la base y la del analista; (2) "líder de la base protegido": primer
+  puesto de la base, luego la lista del analista, luego el resto de la base, hasta 25.
+Ninguna se adopta como componente: miden si el descarte aporta respuestas que la base no tiene sin
+romper sus aciertos. Medida adicional: juicio del analista "posible clase 3" frente al estrato real
+(¿se puede detectar a ciegas cuándo la respuesta no está en las bases?).
+Herramientas probadas solo con un espectro de train (packets/_TEST1.json, borrado antes de lanzar).

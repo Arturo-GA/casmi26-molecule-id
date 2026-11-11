@@ -1,0 +1,48 @@
+R11 PHYSICAL CONTROLS — completed and reviewed 2026-11-01.
+
+Outcome: exploratory evidence supports candidate-specific spectral matching.
+R8's improvement cannot be explained by the tested structural descriptors and
+acquisition metadata alone. This does NOT confirm a gain over the community
+0.479 baseline or predict leaderboard performance; R10 tests that separately
+on new molecules. R11 reuses the previously inspected R6/R8 held-out panels.
+
+Runtime:385.77s (~6min26s), local RTX5070Ti;6newheads,71epochs total,3seeds.
+Peak Torch allocation1.638GiB, reserved1.785GiB;CPU1core/thread.
+No submissions, additional notebook, automated monitor or GitHub push.
+
+Mean MRR@25 across three seeds; local validation, NOT Kaggle scores:
+                                  External741   Enveda1000
+Frozen R6                         0.247136      0.785652
+Candidate descriptors+metadata    0.247167      0.785222
+All physical features permuted    0.289404      0.797708
+R8 coverage                      0.423233      0.892433
+R8 differential                  0.446097      0.894926
+R8 scrambled differential        0.423744      0.891775
+
+External primary differential-minus-descriptors:
+delta+0.198930; grouped95%CI[+0.167738,+0.222225];all3seedspositive.
+External differential-minus-all-physical-permuted:
+delta+0.156694; grouped95%CI[+0.130435,+0.176213];all3seedspositive.
+Both effects also positive across GNPS250/MassBank247/RIKEN244 and Enveda1000.
+Formula-preserving permutation still outperforms descriptors by+0.042236:
+some useful group-level information survives; singleton groups are unchanged.
+Do not interpret ratios of these gains as causal percentages of the signal.
+
+Integrity: all2,393,255permutation rows audited;query/formula membership retained;
+2,116,217rows reassigned. Masks, invariance and checkpoint resume passed.
+52,230savedranks independently recomputed during run. All paired arm baselines
+exactly equal per seed. Six selections saved before evaluation. Review verified
+27artifactSHA256hashes,6models and absence of failure.json.
+
+Numerical reproducibility: re-evaluated frozen R8 on the same local baseline.
+Relative to old T4 outputs, baseline maxabs score drift0.007218 and9/8/6rank
+changes per1741queries by seed. R8 differential combined ranks changed2/1/5;
+residual maxabs drift<=0.000005126. Effects above use paired local outputs.
+
+Interpretation: prioritize fragment-to-candidate matching and ambiguity among
+isomers over simply adding molecular size/complexity predictors. R8's specific
+differential component versus coverage remains a separate, smaller question.
+Await independent R10 evidence before adopting it over the claimed0.479base.
+
+Full contrasts, confidence intervals, subsets and same-formula diagnostic:
+results/metrics.json. Reproducible protocol:PROTOCOL.txt/build_manifest.json.

@@ -1,0 +1,116 @@
+[{"stream_name":"stdout","time":36.406465163,"data":"R68_PROGRESS mass_delta_only 0.6 R61 OUTER CELL 13 DONE | R61 OUTER CELL 14 START | в–¶ Official RDKit wheel\n"}
+,{"stream_name":"stdout","time":66.406840863,"data":"R68_PROGRESS mass_delta_only 1.1   done in 10 s | OURS BUNDLE READY: ['config.json', 'config_used.json', 'features.py', 'final_model.pt', 'model.py'] from /kaggle/input/datasets/jarturo/casmi26-r68-full-mass-repair-inputs | в–¶ Public 0.465 pipeline\n"}
+,{"stream_name":"stdout","time":96.407189177,"data":"R68_PROGRESS mass_delta_only 1.6 OURS BUNDLE READY: ['config.json', 'config_used.json', 'features.py', 'final_model.pt', 'model.py'] from /kaggle/input/datasets/jarturo/casmi26-r68-full-mass-repair-inputs | в–¶ Public 0.465 pipeline |   вњ“    0.6 min   Datasets, priors and wheels                    24 s\n"}
+,{"stream_name":"stdout","time":5166.457020349,"data":"R68_PROGRESS mass_delta_only 86.1       engine lists 20 5051s |       engine lists 20 5057s |   вњ“   84.9 min   Engine 2 В· two rankers                     5,057 s\n"}
+,{"stream_name":"stdout","time":6137.51351825,"data":"34b | COMP /kaggle/working/r61_comp | ICE_BUDGET 5400\n"}
+,{"stream_name":"stdout","time":6137.513557629,"data":"PIPELINE CELL 30 DONE\n"}
+,{"stream_name":"stdout","time":6137.513561532,"data":"PIPELINE CELL 31 START\n"}
+,{"stream_name":"stdout","time":6137.513564552,"data":"PIPELINE CELL 31 DONE\n"}
+,{"stream_name":"stdout","time":6137.513567442,"data":"PIPELINE CELL 32 START\n"}
+,{"stream_name":"stdout","time":6137.513571203,"data":"engine fp models ['/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-fp-models-v2/fp_merged_m1.pt', '/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-fp-models-v2/fp_single_s2.pt']\n"}
+,{"stream_name":"stdout","time":6137.51357558,"data":"[   102s] library mass index: formula 100.0%, timsTOF rows 45.5%\n"}
+,{"stream_name":"stdout","time":6137.513578528,"data":"[   102s] library 2,539,608 spectra\n"}
+,{"stream_name":"stdout","time":6137.513581407,"data":"[   108s] + ChEBI/LIPID MAPS 98,433 new structures\n"}
+,{"stream_name":"stdout","time":6137.513584397,"data":"[   113s] + PubChemLite CC0 356,820 new structures\n"}
+,{"stream_name":"stdout","time":6137.513587447,"data":"[   114s] COCONUT 891,642; training structures to fingerprint 245,591\n"}
+,{"stream_name":"stdout","time":6137.513590488,"data":"[   633s] pool 1,137,233 structures\n"}
+,{"stream_name":"stdout","time":6137.5135934,"data":"[  1573s] index: 2,536,438 library rows; representatives 275,798\n"}
+,{"stream_name":"stdout","time":6137.51359642,"data":"[  4336s] fp models: 1 single + 1 merged on cuda\n"}
+,{"stream_name":"stdout","time":6137.513599305,"data":"[  4336s] test: 75 spectra / 20 molecules\n"}
+,{"stream_name":"stdout","time":6137.513602204,"data":"[  4364s]   channels 0/20\n"}
+,{"stream_name":"stdout","time":6137.513605078,"data":"[  4661s] MetFrag-lite on 2,396 candidates\n"}
+,{"stream_name":"stdout","time":6137.513608047,"data":"[  4889s] our ranker: 4 GBMs on 399,790 rows x 51 features\n"}
+,{"stream_name":"stdout","time":6137.513610974,"data":"[  4976s] prvsiyan ranker: 8 GBMs on 142,762 rows x 31 features\n"}
+,{"stream_name":"stdout","time":6137.513613979,"data":"[  5026s] submissions ready\n"}
+,{"stream_name":"stdout","time":6137.513616846,"data":"engine lists 20 5051s\n"}
+,{"stream_name":"stdout","time":6137.513619714,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513622499,"data":"\n"}
+,{"stream_name":"stdout","time":6137.51362533,"data":"engine lists 20 5057s\n"}
+,{"stream_name":"stdout","time":6137.513628147,"data":"PIPELINE CELL 32 DONE\n"}
+,{"stream_name":"stdout","time":6137.513630972,"data":"PIPELINE CELL 33 START\n"}
+,{"stream_name":"stdout","time":6137.513644686,"data":"PIPELINE CELL 33 DONE\n"}
+,{"stream_name":"stdout","time":6137.513647164,"data":"PIPELINE CELL 34 START\n"}
+,{"stream_name":"stdout","time":6137.513649424,"data":"v17 patch appended to probe_core2: True\n"}
+,{"stream_name":"stdout","time":6137.513651711,"data":"logits for 20 molecules 37s\n"}
+,{"stream_name":"stdout","time":6137.51365402,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513656201,"data":"multiprocessing.pool.RemoteTraceback: \n"}
+,{"stream_name":"stdout","time":6137.513658499,"data":"\"\"\"\n"}
+,{"stream_name":"stdout","time":6137.513660806,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":6137.513663151,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125, in worker\n"}
+,{"stream_name":"stdout","time":6137.513665648,"data":"    result = (True, func(*args, **kwds))\n"}
+,{"stream_name":"stdout","time":6137.513667974,"data":"                    ~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":6137.513670227,"data":"  File \"/kaggle/working/probe_core2.py\", line 194, in probe_one\n"}
+,{"stream_name":"stdout","time":6137.513672593,"data":"    smis, window_priors = _window_bundle(float(target))\n"}
+,{"stream_name":"stdout","time":6137.513674928,"data":"                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":6137.513677251,"data":"  File \"/kaggle/working/r68_payload/pubchem_mask.py\", line 90, in masked_bundle\n"}
+,{"stream_name":"stdout","time":6137.513679838,"data":"    result = filter_bundle(smiles, priors, mask=mask, sink=sink)\n"}
+,{"stream_name":"stdout","time":6137.513682233,"data":"  File \"/kaggle/working/r68_payload/pubchem_mask.py\", line 65, in filter_bundle\n"}
+,{"stream_name":"stdout","time":6137.513684634,"data":"    keep = np.asarray([not mask.forbidden(str(s)) for s in smiles], dtype=bool)\n"}
+,{"stream_name":"stdout","time":6137.513688204,"data":"                           ~~~~~~~~~~~~~~^^^^^^^^\n"}
+,{"stream_name":"stdout","time":6137.513690539,"data":"  File \"/kaggle/working/r68_payload/component_mask.py\", line 60, in forbidden\n"}
+,{"stream_name":"stdout","time":6137.513692944,"data":"    assert key,'Unidentifiable recovered structure; refusing silent acceptance'\n"}
+,{"stream_name":"stdout","time":6137.51369534,"data":"           ^^^\n"}
+,{"stream_name":"stdout","time":6137.513697593,"data":"AssertionError: Unidentifiable recovered structure; refusing silent acceptance\n"}
+,{"stream_name":"stdout","time":6137.513700046,"data":"\"\"\"\n"}
+,{"stream_name":"stdout","time":6137.513702315,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513704486,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stdout","time":6137.513706842,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513709084,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":6137.513711369,"data":"  File \"/kaggle/working/pc_runner.py\", line 77, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6137.513714159,"data":"    for k, (mid, smis, fzs, keys, d) in enumerate(P.imap_unordered(pc.probe_one, tasks, chunksize=1)):\n"}
+,{"stream_name":"stdout","time":6137.513716955,"data":"                                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":6137.513719491,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 873, in next\n"}
+,{"stream_name":"stdout","time":6137.513721915,"data":"    raise value\n"}
+,{"stream_name":"stdout","time":6137.513724239,"data":"AssertionError: Unidentifiable recovered structure; refusing silent acceptance\n"}
+,{"stream_name":"stdout","time":6137.513729048,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513733674,"data":"PUBCHEM CHANNEL FAILED -\u003e base lists only: CalledProcessError(1, ['/usr/bin/python3', '/kaggle/working/pc_runner.py', '/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/code', '/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models', '/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool', '/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/casmi26-pubchem-tier', '/kaggle/working/r61_comp/test.parquet', '/kaggle/working/pc_lists.json', '1'], 'logits for 20 molecules 37s\\n', 'multiprocessing.pool.RemoteTraceback: \\n\"\"\"\\nTraceback (most recent call last):\\n  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125, in worker\\n    result = (True, func(*args, **kwds))\\n                    ~~~~^^^^^^^^^^^^^^^\\n  File \"/kaggle/working/probe_core2.py\", line 194, in probe_one\\n    smis, window_priors = _window_bundle(float(target))\\n                          ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\\n  File \"/kaggle/working/r68_payload/pubchem_mask.py\", line 90, in masked_bundle\\n    result = filter_bundle(smiles, priors, mask=mask, sink=sink)\\n  File \"/kaggle/working/r68_payload/pubchem_mask.py\", line 65, in filter_bundle\\n    keep = np.asarray([not mask.forbidden(str(s)) for s in smiles], dtype=bool)\\n                           ~~~~~~~~~~~~~~^^^^^^^^\\n  File \"/kaggle/working/r68_payload/component_mask.py\", line 60, in forbidden\\n    assert key,\\'Unidentifiable recovered structure; refusing silent acceptance\\'\\n           ^^^\\nAssertionError: Unidentifiable recovered structure; refusing silent acceptance\\n\"\"\"\\n\\nThe above exception was the direct cause of the following exception:\\n\\nTraceback (most recent call last):\\n  File \"/kaggle/working/pc_runner.py\", line 77, in \u003cmodule\u003e\\n    for k, (mid, smis, fzs, keys, d) in enumerate(P.imap_unordered(pc.probe_one, tasks, chunksize=1)):\\n                                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 873, in next\\n    raise value\\nAssertionError: Unidentifiable recovered structure; refusing silent acceptance\\n')\n"}
+,{"stream_name":"stdout","time":6137.513744264,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":6137.513746579,"data":"  File \"pipeline_cell_34\", line 19, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6137.51374907,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 509, in check_returncode\n"}
+,{"stream_name":"stdout","time":6137.513751546,"data":"    raise CalledProcessError(self.returncode, self.args, self.stdout,\n"}
+,{"stream_name":"stdout","time":6137.513753894,"data":"                             self.stderr)\n"}
+,{"stream_name":"stdout","time":6137.513756262,"data":"subprocess.CalledProcessError: Command '['/usr/bin/python3', '/kaggle/working/pc_runner.py', '/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/code', '/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models', '/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool', '/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/casmi26-pubchem-tier', '/kaggle/working/r61_comp/test.parquet', '/kaggle/working/pc_lists.json', '1']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":6137.51375947,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513761718,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stdout","time":6137.513764073,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513766235,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":6137.513770502,"data":"  File \"/kaggle/working/p2s_code/runner.py\", line 46, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6137.513773427,"data":"    exec(compile(code,f'pipeline_cell_{i}','exec'),scope)\n"}
+,{"stream_name":"stdout","time":6137.513775953,"data":"    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":6137.513778374,"data":"  File \"pipeline_cell_34\", line 23, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6137.513780774,"data":"RuntimeError: R68 masked PubChem channel failed\n"}
+,{"stream_name":"stdout","time":6137.513783138,"data":"\n"}
+,{"stream_name":"stdout","time":6137.513785301,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":6137.513787603,"data":"  File \"/kaggle/working/r68_payload/public_adapter.py\", line 107, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6137.513790072,"data":"    if __name__=='__main__':main()\n"}
+,{"stream_name":"stdout","time":6137.513792389,"data":"                            ~~~~^^\n"}
+,{"stream_name":"stdout","time":6137.513794649,"data":"  File \"/kaggle/working/r68_payload/public_adapter.py\", line 44, in main\n"}
+,{"stream_name":"stdout","time":6137.513796999,"data":"    exec(compile(code,f'public_0480_cell_{i}','exec'),scope)\n"}
+,{"stream_name":"stdout","time":6137.513799319,"data":"    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":6137.513801623,"data":"  File \"public_0480_cell_14\", line 39, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6137.513804013,"data":"  File \"public_0480_cell_12\", line 106, in run_public_pipeline\n"}
+,{"stream_name":"stdout","time":6137.513806386,"data":"  File \"public_0480_cell_12\", line 59, in run_stage\n"}
+,{"stream_name":"stdout","time":6137.513808781,"data":"RuntimeError: Public 0.465 pipeline failed with exit code 1; full log: /kaggle/working/submission_pipeline.log\n"}
+,{"stream_name":"stdout","time":6137.513811263,"data":"\n"}
+,{"stream_name":"stdout","time":6137.515905724,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":6137.515922653,"data":"  File \"/kaggle/src/script.py\", line 58, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6137.515927302,"data":"    try:main()\n"}
+,{"stream_name":"stdout","time":6137.515930708,"data":"        ~~~~^^\n"}
+,{"stream_name":"stdout","time":6137.515934029,"data":"  File \"/kaggle/src/script.py\", line 50, in main\n"}
+,{"stream_name":"stdout","time":6137.515939287,"data":"    raise RuntimeError('Full pipeline exit '+str(code))\n"}
+,{"stream_name":"stdout","time":6137.515977444,"data":"RuntimeError: Full pipeline exit 1\n"}
+,{"stream_name":"stdout","time":6137.515981453,"data":"\n"}
+,{"stream_name":"stderr","time":6137.516324485,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6137.516624804,"data":"  File \"/kaggle/src/script.py\", line 58, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":6137.516633329,"data":"    try:main()\n"}
+,{"stream_name":"stderr","time":6137.51663681,"data":"        ~~~~^^\n"}
+,{"stream_name":"stderr","time":6137.516640045,"data":"  File \"/kaggle/src/script.py\", line 50, in main\n"}
+,{"stream_name":"stderr","time":6137.516643468,"data":"    raise RuntimeError('Full pipeline exit '+str(code))\n"}
+,{"stream_name":"stderr","time":6137.516646933,"data":"RuntimeError: Full pipeline exit 1\n"}
+,{"stream_name":"stderr","time":6139.757786839,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6139.757812082,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6140.045776981,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6140.045801033,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6141.004264301,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6141.688950989,"data":"[NbConvertApp] Writing 293933 bytes to __results__.html\n"}
+]

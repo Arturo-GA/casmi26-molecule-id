@@ -1,0 +1,110 @@
+Orientación propuesta después de R30 — 2026-11-02
+Estado original: revisión de estrategia solicitada por Arturo; propuesta previa.
+Actualización 2026-11-02: piloto R31 y controles R31B completados y auditados,
+sin mejora demostrada. Ver RESULTADO_PILOTO_CRITERIO_MOLECULAR_R31.txt.
+
+OBJETIVO
+Aprender a relacionar espectros y estructura química para identificar moléculas
+no usadas en entrenamiento, distinguir isómeros cercanos y, en una fase posterior,
+proponer estructuras ausentes del catálogo. Medir cada capacidad por separado.
+El objetivo de competición sigue siendo una solución robusta hacia medalla de plata;
+los resultados actuales no permiten asignar una probabilidad defendible de medalla.
+
+QUÉ CAMBIA
+R27/R28 aprendieron puntuaciones de fragmentos teóricos; no constituyen todavía
+un sistema que lea el espectro completo y genere estructuras desconocidas.
+R28 mejoró en el desarrollo cerrado, con la respuesta inyectada entre candidatas.
+Solo94/5373consultas fit tenían un rival con TanimotoMorgan1024>=0,65.
+En los96casos cercanos de desarrollo, completo41Top1 y lineal42.
+R29 quedó saturado12/12; R30 corrigió4ydañó4, sin ventaja demostrada sobre la base.
+La revisión humana/LLM tampoco es oráculo: R23 cambió98aciertos de base a93.
+No usar las elecciones o explicaciones del maestro como verdad sin verificar.
+
+TRES CAPACIDADES DISTINTAS
+1. Molécula sin referencia espectral, estructura presente en el catálogo:
+   recuperación y comparación espectro-estructura sin memorizar identidad.
+2. Estructura ausente de la lista de25, pero recuperable en un catálogo mayor:
+   ampliar recuperación de forma condicionada; medir recall y daños de distracción.
+3. Estructura ausente de todo catálogo accesible:
+   generador o editor molecular, seguido de evaluación de compatibilidad.
+Un reordenador limitado a25no puede resolver2o3si no se añade recuperación/generación.
+La fórmula conocida por un experimento no debe presentarse como dato del test si
+el pipeline tiene que inferirla: medir por separado esa etapa y sus errores.
+
+PRÓXIMO PILOTO PROPUESTO
+Pregunta: ¿comparar el espectro completo con cambios químicos locales permite
+discriminar isómeros cercanos en familias reservadas mejor que nuestros controles?
+
+A. Construir el conjunto difícil antes del modelo.
+Censar pares reales de igual fórmula y estructuras próximas en folds2–4 de
+entrenamiento; incluir los dos sentidos del par cuando ambos tienen espectro.
+Agrupar sales/alias/tautómeros conforme a la identidad de evaluación y evitar
+usarlos como negativos falsos. Separar identidades y familias/esqueletos entre
+ajuste y validación interna. No elegir ejemplos por éxito de predicciones.
+Reportar cobertura de elementos raros y contextos de enlace; no generalizar desde
+un único ejemplo ni desde una regla de presencia de elemento.
+
+B. Alumno espectro-estructura.
+Codificador del espectro completo (masas, intensidades, diferencias de masa,
+aducto y energía cuando conocida) y codificador del grafo molecular. Entrenamiento
+con estructura correcta y rivales muy similares, para aprender diferencias de
+compatibilidad. Comparar contra R28, lineal/descriptores y evidencia permutada,
+con datos y presupuesto comparables. Las representaciones públicas solo se usarían
+tras comprobar procedencia permitida y exposición; ningún dato o peso NIST.
+Los fragmentos teóricos pueden aportar una rama auxiliar; no restringir toda la
+entrada a la enumeración actual, que cubre solo44,37%de los picos de desarrollo.
+
+C. Maestro como generador de hipótesis comprobables.
+Proponer qué cambio local entre dos candidatas podría explicar diferencias del
+espectro; expresar apoyo, contradicción y límites. Verificar compatibilidad de
+masa/fórmula y desempeño empírico en entrenamiento. La estructura experimental
+conocida proporciona la etiqueta de identidad. Una asignación pico-fragmento
+plausible no es por sí sola etiqueta experimental de mecanismo. No forzar al
+alumno a imitar razonamientos o decisiones del maestro que no superan controles.
+
+D. Augmentation con significado físico.
+Perturbaciones instrumentales pequeñas, estimadas de réplicas de entrenamiento;
+retirada limitada de picos y variación de intensidad, con ablation para medir daños.
+SMILES alternativos representan la misma molécula si se usa un codificador textual;
+no crean diversidad química nueva. Isómeros generados y validados pueden ser
+candidatos negativos. No cambiar átomos y conservar el espectro como positivo.
+Los espectros de estructuras nuevas simulados son etiquetas sintéticas, con sesgo
+del simulador: tratarlos como auxiliares y evaluar solo contra medidas reales
+reservadas. Mantener separados los brazos sin augmentation, con perturbaciones
+experimentales y con datos sintéticos para atribuir el efecto.
+
+CRITERIO PARA AVANZAR
+Mejora pareada frente a controles en estructuras/familias reservadas, consistencia
+entre semillas, límites de incertidumbre y recuento de aciertos dañados. Reportar
+moléculas comunes, contextos raros e isómeros cercanos, sin mezclar tareas cerradas
+y recuperación abierta. Comprobar dependencia del espectro frente a priors.
+Generalización del alumno y mejora incremental sobre la base comunitaria son dos
+evaluaciones: declarar qué componentes públicos estuvieron expuestos en la segunda.
+Si no mejora, diagnosticar datos, información física y dominio antes de escalar.
+R27fold0 y R21/R22 se conservan sin abrir hasta protocolo explícito y congelado.
+
+GENERACIÓN Y RL, DESPUÉS DE UN EVALUADOR FIABLE
+Para estructuras fuera del catálogo, comenzar por ediciones químicas pequeñas de
+análogos, sujetas a valencia, masa y fórmulas plausibles. Medir recuperación de la
+estructura correcta sin insertarla artificialmente. La red evaluadora puede ordenar
+esas propuestas; no basta con maximizar similitud contra su propio simulador.
+Aprendizaje supervisado/contrastivo ofrece primero una señal comprobable. RL podría
+explorar secuencias de edición más adelante; una recompensa imperfecta permite
+optimizar errores del evaluador sin aprender estructuras correctas. Validar siempre
+en moléculas y espectros reales no usados para ajustar recompensa ni generador.
+
+REFERENCIAS PRIMARIAS CONSULTADAS (ideas, no adopción de pesos)
+MassSpecGym distingue recuperación, simulación y generación de novo, con evaluación
+de generalización: https://arxiv.org/abs/2410.23326
+DreaMS aprende representaciones de espectros mediante auto-supervisión y adaptación:
+https://github.com/pluskal-lab/DreaMS
+ICEBERG describe predicción de fragmentación y localización de modificaciones; también
+advierte que una explicación de fragmentos no se verifica directamente solo con MS/MS:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12154671/
+Un trabajo generativo reciente combina estructura desde espectro/fórmula y simulación;
+sus resultados no deben trasladarse a CASMI ni a nuestros paneles:
+https://arxiv.org/abs/2510.23746
+
+Estimación de planificación:1–2días para construir y auditar un primer piloto
+espectro-estructura; fijar tiempoGPU tras censo y prueba de rendimiento. Es una
+estimación para el piloto, no una promesa de generalización ni de medalla.

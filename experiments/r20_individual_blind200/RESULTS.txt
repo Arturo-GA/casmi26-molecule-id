@@ -1,0 +1,101 @@
+R20 — 200 decisiones individuales asistidas y fijadas antes de revelar respuestas
+
+Resultado principal: 170/200 primeras elecciones correctas (85.0%).
+184/200 respuestas entre las hasta tres alternativas revisadas individualmente.
+MRR@25 0.888381: este ranking mezcla prefijo individual y cola automática explícita.
+No llamar manual a la cola; no se generaron estructuras fuera del catálogo.
+
+Comparadores registrados, sobre exactamente las mismas 200 consultas:
+R13 original semilla8601 (principal): 137/200, MRR@25 0.774727.
+R13 original semilla8602: 146/200; semilla8603: 139/200.
+Consenso de tres semillas originales: 145/200, MRR@25 0.800800.
+Cobertura física original: 145/200, MRR@25 0.799665.
+Cobertura física ampliada: 134/200, MRR@25 0.765315.
+R13 principal ampliado: 121/200, MRR@25 0.704951.
+La ampliación indiscriminada continúa perjudicando a los modelos automáticos.
+
+Frente al R13 principal:
+50 primeras elecciones distintas; 36 correcciones, 3 daños y 11 casos donde
+ambas elecciones fallaron. Saldo +33/200 = +16.5 puntos porcentuales.
+IC95 pareado por molécula: [+11.0,+22.0] puntos porcentuales.
+IC95 por esqueleto: [+11.0,+22.335] puntos porcentuales;194 esqueletos.
+MRR@25 +0.113654, IC95 moléculas [+0.074069,+0.154654].
+Estos intervalos exploratorios usan 20.000 remuestreos y no estiman Kaggle.
+Frente al consenso:27 correcciones/2 daños; saldo+25.
+Frente a cobertura original:31 correcciones/6 daños; saldo+25.
+31 de las36 correcciones principales estaban ya en el pool original;
+5 fueron respuestas recuperadas por expansión. No es solo mejor recuperación.
+
+Grupos después de abrir etiquetas:
+Comunes (sin P/B/Si/Se/I):115/140 frente a93/140 del modelo principal.
+Raras (con alguno de esos elementos):55/60 frente a44/60.
+P:34/35; I:17/17; B:2/4; Si:1/3; Se:1/1.
+Los tamaños B/Si/Se no permiten certificar generalización por elemento.
+193 casos estrictos de identidad/fórmula/esqueleto nuevos:167/193,
+frente a136/193. Siete diagnósticos B/Si de identidad nueva, con fórmula/esqueleto
+relajados según protocolo:3/7 frente a1/7. No ocultar esta excepción.
+200 fórmulas distintas y194 esqueletos en el conjunto.
+
+Confianza declarada antes de revelar:
+Alta106/109; media41/46; baja23/45.
+45 abstenciones de identidad exacta; sus conjeturas se incluyen en el total.
+No usar estos porcentajes como probabilidades calibradas para nuevos casos.
+Los errores de confianza alta fueron X029,X174,X184.
+
+Recuperación y errores:
+R0 recuperó187/200; R4 recuperó194/200.
+Pools medios38.73→158.765; cap500,27 listas ampliadas truncadas.
+Ocho listas originales vacías; una ampliada vacía(X053).
+30 errores:6 respuestas ausentes y24 de ordenación/elección.
+19/24 errores de elección conservaron la fórmula verdadera pero no conectividad.
+Elegí5 candidatos por hipótesisagua:1 correcto/4 incorrectos.
+Los6 ausentes: X029,X053,X093,X105,X114,X184.
+No se insertaron respuestas ni se eliminaron fallos después de conocerlos.
+
+Revisión individual comprobable:
+200 expedientes examinados;20 lotes de10 con textos específicos escritos
+por el asistente antes de revelar. Se usaron espectros, aductos, energía,
+masas/estructuras de candidatos, modelos congelados y cálculos de fragmentos.
+Revisión enfocada en candidatos destacados y rivales, no en todos los31.753.
+Los3 elegidos que no lideraban ninguno de los12 comparadores fueron
+X039,X066,X140; los3 acertaron. Es descripción posterior, no prueba separada.
+En muchos casos la contribución consistió en elegir qué ayuda automática creer.
+No se reemplazó el análisis individual por un script de selección.
+
+Trazabilidad:
+Primer lote2026-11-01T23:03:30.749489Z.
+Último lote2026-11-01T23:49:52.986051Z.
+Sellado final2026-11-01T23:53:35.048198Z; respuestas abiertas
+2026-11-01T23:57:51.183593Z según unblind_event.json.
+287 archivos congelados intactos,2.400 rankings reconstruidos,
+2.800 métricas por caso recalculadas,481 filas públicas verificadas en10 columnas
+de adquisición,32 archivos de exclusiones históricas comprobados.
+29.044 candidatos únicos y200 respuestas normalizados con RDKit2026.03.3.
+Todos los200 casos nuevos por identidad respecto a los paneles previos y300R19.
+Cegamiento por procedimiento en el mismo entorno, no aislamiento externo.
+Catálogo conocido; posible exposición previa de estructuras como negativos.
+
+Hallazgos que limitan el traslado:
+Enveda80 casos:62/80 vs60/80; GNPS97:88/97 vs63/97;
+RIKEN13:10/13 vs5/13; MassBank10:10/10 vs9/10.
+Gran parte de la mejora está en otras bibliotecas. Fuente no es familia química.
+Anotaciones públicas de algunos fallos presentan grandes discrepancias de masa
+(X029~547.000ppm;X184~22.100ppm). La auditoría confirma las filas originales;
+no determina si la causa es etiqueta, aducto o espectro. Se cuentan como fallos.
+precursor_error_ppm depende de la identidad anotada: no se entregó antes de abrir
+ni se propone como una entrada disponible para una consulta desconocida.
+
+Próximo paso propuesto, NO iniciado:
+Convertir consistencia de masa/aducto, pérdidas conectadas, concordancia de vistas,
+desacuerdo neural/físico y penalización de hipótesisagua débiles en señales
+reproducibles. Comparar un reordenador sencillo con controles sobre los mismos
+candidatos, especialmente isómeros de igual fórmula. Ajustar solo en desarrollo;
+confirmar después en moléculas nuevas y sobre la base comunitaria completa.
+Este resultado no aísla mecanismos individuales ni demuestra una medalla.
+
+GPU local: ayuda congelada completa en163.891s;sin entrenamiento.
+CPU1núcleo/hilo. Sin nuevos notebooks, submissions, automatizaciones,
+datos/pesos NIST externos, publicación ni GitHub en esta prueba.
+Abrir REPORT.html para las200 elecciones originales, alternativas, estructuras,
+espectros y todas las columnas públicas (estas últimas reveladas después).
+Consultar audit.json y report_qa.json para las comprobaciones respectivas.

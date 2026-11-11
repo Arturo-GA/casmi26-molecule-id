@@ -1,0 +1,3250 @@
+{
+  "model": "R13: R6 + R8 + familias",
+  "evaluation_molecules": 1741,
+  "family_annotated_any_level": 451,
+  "family_annotated_this_level": 451,
+  "not_classified_this_level": 1290,
+  "families": [
+    {
+      "name": "Amino acid glycosides",
+      "n": 2,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 1.0,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 6,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "N#CC(OC1OC(CO)C(O)C(O)C1O)c1ccccc1",
+        "predicted": "C=CCC1(S(=O)(=O)NC2CCc3cc(F)ccc32)CC1",
+        "true_formula": "C14H17NO6",
+        "predicted_formula": "C15H18FNO2S",
+        "key": "ZKSZEJFBGODIJW",
+        "rank": 17
+      },
+      "sources": {
+        "riken": 2
+      },
+      "members": [
+        "ZKSZEJFBGODIJW",
+        "QCHGZRADLYPSQB"
+      ],
+      "median_candidates": 26.5
+    },
+    {
+      "name": "Aminosugars and aminoglycosides",
+      "n": 2,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 0.5,
+      "below25": 0.5,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 6,
+      "errors_same_formula": 0,
+      "prediction_family_known": 3,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Tryptophan alkaloids",
+          3
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "COCC1OC(OC2OC(=O)C(C(O)c3ccccc3)=C2c2ccccc2)C(N=C(C)O)C(O)C1O",
+        "predicted": "CCOC(=O)c1c(C)[nH]c(C)c1S(=O)(=O)N1CCC(C(=O)N2CCn3c2nc2ccccc23)CC1",
+        "true_formula": "C26H29NO9",
+        "predicted_formula": "C24H29N5O5S",
+        "key": "UCFGUMMLHWLLKJ",
+        "rank": 3
+      },
+      "sources": {
+        "massbank": 1,
+        "riken": 1
+      },
+      "members": [
+        "YTTRPBWEMMPYSW",
+        "UCFGUMMLHWLLKJ"
+      ],
+      "median_candidates": 78.0
+    },
+    {
+      "name": "Anthranilic acid alkaloids",
+      "n": 25,
+      "accuracy": 0.3333333333333333,
+      "correct_per_run": [
+        10,
+        9,
+        6
+      ],
+      "accuracy_per_run": [
+        0.4,
+        0.36,
+        0.24
+      ],
+      "shortlisted_wrong": 0.5333333333333333,
+      "below25": 0.13333333333333333,
+      "family_recall": 0.013333333333333334,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.04
+      ],
+      "family_top1": 0.05333333333333334,
+      "family_top3": 0.49333333333333335,
+      "explicit_family_output": true,
+      "training_label_examples": 671,
+      "status": "pocos",
+      "errors_total_runs": 50,
+      "errors_same_formula": 37,
+      "prediction_family_known": 9,
+      "errors_same_family": 3,
+      "confusions": [
+        [
+          "Tryptophan alkaloids",
+          4
+        ],
+        [
+          "Coumarins",
+          2
+        ],
+        [
+          "Nicotinic acid alkaloids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CCN(CC)C(=O)CCCNC(=O)Cc1cc2ccccc2c(=O)[nH]1",
+        "predicted": "CN(C)C1(CNC(=O)Cc2cc(-c3ccccc3)on2)CCOCC1",
+        "true_formula": "C19H25N3O3",
+        "predicted_formula": "C19H25N3O3",
+        "key": "NHICTGPJMRCKAC",
+        "rank": 2
+      },
+      "sources": {
+        "gnps": 10,
+        "massbank": 6,
+        "riken": 9
+      },
+      "members": [
+        "IGNWFWXFVXLEAA",
+        "KPWHLUYPAQJXFJ",
+        "NHICTGPJMRCKAC",
+        "AFTLYEDBVFGRNK",
+        "RLFWWDJHLFCNIJ",
+        "DMBNNPWOMYHFOY",
+        "JJQATXZAKGINBM",
+        "XXBDOTXPQDVHIP",
+        "IWKXBHQELWQLHF",
+        "IQHYCZKIFIHTAI",
+        "OSUHJPCHFDQAIT",
+        "PZBQVZFITSVHAW",
+        "FQFJIJMMCVBRBL",
+        "YMJPJAXIYLCCRB",
+        "ZKBBGUJBGLTNEK",
+        "XBHBWNFJWIASRO",
+        "MXGQUMNBFGOVSM",
+        "XUVKSPPGPPFPQN",
+        "ALLQMEDAYDKMIO",
+        "IYAZLDLPUNDVAG",
+        "YLYLCQRQSRDSQR",
+        "KFJDQPJLANOOOB",
+        "CXOXHMZGEKVPMT",
+        "FROBCXTULYFHEJ",
+        "VNQURRWYKFZKJZ"
+      ],
+      "median_candidates": 37.0
+    },
+    {
+      "name": "Aromatic polyketides",
+      "n": 7,
+      "accuracy": 0.38095238095238093,
+      "correct_per_run": [
+        2,
+        3,
+        3
+      ],
+      "accuracy_per_run": [
+        0.2857142857142857,
+        0.42857142857142855,
+        0.42857142857142855
+      ],
+      "shortlisted_wrong": 0.47619047619047616,
+      "below25": 0.14285714285714285,
+      "family_recall": 0.047619047619047616,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.14285714285714285
+      ],
+      "family_top1": 0.19047619047619047,
+      "family_top3": 0.23809523809523808,
+      "explicit_family_output": true,
+      "training_label_examples": 50,
+      "status": "muy_pocos",
+      "errors_total_runs": 13,
+      "errors_same_formula": 4,
+      "prediction_family_known": 4,
+      "errors_same_family": 3,
+      "confusions": [
+        [
+          "Lysine alkaloids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "COc1c(C(O)CC(C)C)ccc2c1C(=O)OCc1cc(C)cc(O)c1O2",
+        "predicted": "CC(C)(C)OCc1cc(CNC(=O)c2c[nH]nc2-c2ccc(F)cc2)no1",
+        "true_formula": "C21H24O6",
+        "predicted_formula": "C19H21FN4O3",
+        "key": "UOWGLBYIKHMCIS",
+        "rank": 9
+      },
+      "sources": {
+        "gnps": 4,
+        "massbank": 1,
+        "riken": 2
+      },
+      "members": [
+        "CFPLLTGKDKZLIH",
+        "UWYSPPABNOPJEU",
+        "VCDQFGPDHMRFJT",
+        "DRVCSLADCFHGDC",
+        "RRPVDZMCSBPRCV",
+        "DFNFONZYWQXTIJ",
+        "UOWGLBYIKHMCIS"
+      ],
+      "median_candidates": 36.0
+    },
+    {
+      "name": "Carotenoids (C40)",
+      "n": 2,
+      "accuracy": 0.5,
+      "correct_per_run": [
+        1,
+        1,
+        1
+      ],
+      "accuracy_per_run": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "shortlisted_wrong": 0.5,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 3,
+      "errors_same_formula": 3,
+      "prediction_family_known": 3,
+      "errors_same_family": 3,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CC(C=CC=C(C)C=CC1=C(C)CCCC1(C)C)=CC=CC=C(C)C=CC=C(C)C=CC1=C(C)C(=O)CCC1(C)C",
+        "predicted": "CC(C=CC=C(C)C=CC1=C(C)C=CCC1(C)C)=CC=CC=C(C)C=CC=C(C)C=CC1=C(C)CC(O)CC1(C)C",
+        "true_formula": "C40H54O",
+        "predicted_formula": "C40H54O",
+        "key": "QXNWZXMBUKUYMD",
+        "rank": 8
+      },
+      "sources": {
+        "massbank": 1,
+        "riken": 1
+      },
+      "members": [
+        "QXNWZXMBUKUYMD",
+        "BIWLELKAFXRPDE"
+      ],
+      "median_candidates": 6.0
+    },
+    {
+      "name": "Chromanes",
+      "n": 4,
+      "accuracy": 0.08333333333333333,
+      "correct_per_run": [
+        0,
+        1,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "shortlisted_wrong": 0.9166666666666666,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 96,
+      "status": "muy_pocos",
+      "errors_total_runs": 11,
+      "errors_same_formula": 6,
+      "prediction_family_known": 5,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Xanthones",
+          2
+        ],
+        [
+          "Small peptides",
+          2
+        ],
+        [
+          "Tryptophan alkaloids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "Cc1ccc(C=NNC(=O)c2ccccc2Oc2ccccc2)o1",
+        "predicted": "COc1ccc(NC(=O)c2ccccc2Oc2ccccc2)cn1",
+        "true_formula": "C19H16N2O3",
+        "predicted_formula": "C19H16N2O3",
+        "key": "JJEDWBQZCRESJL",
+        "rank": 3
+      },
+      "sources": {
+        "gnps": 2,
+        "riken": 2
+      },
+      "members": [
+        "JJEDWBQZCRESJL",
+        "NIGWURVKGDGBRS",
+        "QVUPQEXKTXSMKX",
+        "QTKJPFQTRUDUFR"
+      ],
+      "median_candidates": 32.0
+    },
+    {
+      "name": "Coumarins",
+      "n": 10,
+      "accuracy": 0.4,
+      "correct_per_run": [
+        5,
+        4,
+        3
+      ],
+      "accuracy_per_run": [
+        0.5,
+        0.4,
+        0.3
+      ],
+      "shortlisted_wrong": 0.5333333333333333,
+      "below25": 0.06666666666666667,
+      "family_recall": 0.03333333333333333,
+      "family_recall_per_run": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "family_top1": 0.2,
+      "family_top3": 0.36666666666666664,
+      "explicit_family_output": true,
+      "training_label_examples": 348,
+      "status": "muy_pocos",
+      "errors_total_runs": 18,
+      "errors_same_formula": 13,
+      "prediction_family_known": 13,
+      "errors_same_family": 8,
+      "confusions": [
+        [
+          "Flavonoids",
+          2
+        ],
+        [
+          "Xanthones",
+          2
+        ],
+        [
+          "Phenolic acids (C6-C1)",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "COc1c2occc2c(OCC=C(C)C)c2ccc(=O)oc12",
+        "predicted": "COc1c2ccoc2c(OCC=C(C)C)c2oc(=O)ccc12",
+        "true_formula": "C17H16O5",
+        "predicted_formula": "C17H16O5",
+        "key": "NNDOCYLWULORAM",
+        "rank": 2
+      },
+      "sources": {
+        "gnps": 1,
+        "massbank": 1,
+        "riken": 8
+      },
+      "members": [
+        "JTIQGLKRCIOWFG",
+        "TZFWDZFKRBELIQ",
+        "FIMFRMRZGBUYMV",
+        "JSJIIHRNDMLJGK",
+        "JFIXKFSJCQNGEK",
+        "WXUQMTRHPNOXBV",
+        "KJWFOHVSTFGWGZ",
+        "WNAYNBDAJBVOPW",
+        "WBAVLTNIRYDCPM",
+        "NNDOCYLWULORAM"
+      ],
+      "median_candidates": 16.5
+    },
+    {
+      "name": "Cyclic polyketides",
+      "n": 4,
+      "accuracy": 0.08333333333333333,
+      "correct_per_run": [
+        0,
+        1,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "shortlisted_wrong": 0.6666666666666666,
+      "below25": 0.25,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.08333333333333333,
+      "family_top3": 0.16666666666666666,
+      "explicit_family_output": true,
+      "training_label_examples": 59,
+      "status": "muy_pocos",
+      "errors_total_runs": 11,
+      "errors_same_formula": 3,
+      "prediction_family_known": 3,
+      "errors_same_family": 1,
+      "confusions": [
+        [
+          "Pseudoalkaloids",
+          1
+        ],
+        [
+          "Phloroglucinols",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "Cc1c(O)c2c(oc1=O)C(C)(O)C(C)OC2",
+        "predicted": "COC(=O)C1=COC(O)C2C(CO)=CCC12",
+        "true_formula": "C11H14O5",
+        "predicted_formula": "C11H14O5",
+        "key": "LORTWVPBXJUYJM",
+        "rank": 5
+      },
+      "sources": {
+        "gnps": 1,
+        "riken": 3
+      },
+      "members": [
+        "VAGOJLCWTUPBKD",
+        "QBSZVMLDNVHDKB",
+        "LORTWVPBXJUYJM",
+        "QPRODDKTRBCFPV"
+      ],
+      "median_candidates": 131.0
+    },
+    {
+      "name": "Diarylheptanoids",
+      "n": 4,
+      "accuracy": 0.25,
+      "correct_per_run": [
+        1,
+        1,
+        1
+      ],
+      "accuracy_per_run": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "shortlisted_wrong": 0.75,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 9,
+      "errors_same_formula": 4,
+      "prediction_family_known": 1,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Isoflavonoids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "COc1cc(C=CC(=O)N=CCc2ccc(O)cc2)ccc1O",
+        "predicted": "O=C(NCC(O)(c1ccco1)C1CC1)c1cc2ccccc2o1",
+        "true_formula": "C18H17NO4",
+        "predicted_formula": "C18H17NO4",
+        "key": "RCSKVPGUZBHMBW",
+        "rank": 5
+      },
+      "sources": {
+        "gnps": 1,
+        "massbank": 1,
+        "riken": 2
+      },
+      "members": [
+        "MUYJSOCNDLUHPJ",
+        "RCSKVPGUZBHMBW",
+        "OAGXTVOZBKKJKA",
+        "LSEDQFLRUJOXDX"
+      ],
+      "median_candidates": 82.5
+    },
+    {
+      "name": "Diphenyl ethers (DPEs)",
+      "n": 2,
+      "accuracy": 0.5,
+      "correct_per_run": [
+        1,
+        1,
+        1
+      ],
+      "accuracy_per_run": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "shortlisted_wrong": 0.5,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 3,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "Cc1cccc(OP(=O)(Oc2cccc(C)c2)Oc2cccc(C)c2)c1",
+        "predicted": "O=C(NC1CCCC1OCc1ccccc1)c1ncoc1-c1cccs1",
+        "true_formula": "C21H21O4P",
+        "predicted_formula": "C20H20N2O3S",
+        "key": "RMLPZKRPSQVRAB",
+        "rank": 5
+      },
+      "sources": {
+        "massbank": 1,
+        "riken": 1
+      },
+      "members": [
+        "RMLPZKRPSQVRAB",
+        "SOXXAFVUSIMAGB"
+      ],
+      "median_candidates": 46.5
+    },
+    {
+      "name": "Diterpenoids",
+      "n": 10,
+      "accuracy": 0.3333333333333333,
+      "correct_per_run": [
+        4,
+        3,
+        3
+      ],
+      "accuracy_per_run": [
+        0.4,
+        0.3,
+        0.3
+      ],
+      "shortlisted_wrong": 0.4666666666666667,
+      "below25": 0.2,
+      "family_recall": 0.13333333333333333,
+      "family_recall_per_run": [
+        0.2,
+        0.2,
+        0.0
+      ],
+      "family_top1": 0.5666666666666667,
+      "family_top3": 0.9666666666666667,
+      "explicit_family_output": true,
+      "training_label_examples": 160,
+      "status": "muy_pocos",
+      "errors_total_runs": 20,
+      "errors_same_formula": 6,
+      "prediction_family_known": 4,
+      "errors_same_family": 1,
+      "confusions": [
+        [
+          "Nicotinic acid alkaloids",
+          1
+        ],
+        [
+          "Aromatic polyketides",
+          1
+        ],
+        [
+          "Eicosanoids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "C=CC1(C)CC(=O)C2(O)C(C)(O1)C(OC(C)=O)C(O)C1C(C)(C)CCC(O)C12C",
+        "predicted": "Cc1ccc(OC(C)C(=O)N2CCN(C(=O)C3CCc4[nH]ncc4C3)CC2)c(C)c1",
+        "true_formula": "C22H34O7",
+        "predicted_formula": "C23H30N4O3",
+        "key": "OHCQJHSOBUTRHG",
+        "rank": 18
+      },
+      "sources": {
+        "gnps": 1,
+        "massbank": 1,
+        "riken": 8
+      },
+      "members": [
+        "XEQHVCXFKPCQNM",
+        "FVUGZKDGWGKCFE",
+        "OHCQJHSOBUTRHG",
+        "UJFQJDAESQJXTG",
+        "PEEGIHKIWQFTKW",
+        "GXQZOQHVBGNFHI",
+        "XFCLFWWTDWKJAH",
+        "RPHNSADJHUEKRG",
+        "FAEKWTJYAYMJKF",
+        "FJNCVIHFDLPUHW"
+      ],
+      "median_candidates": 18.5
+    },
+    {
+      "name": "Fatty Acids and Conjugates",
+      "n": 5,
+      "accuracy": 0.13333333333333333,
+      "correct_per_run": [
+        1,
+        1,
+        0
+      ],
+      "accuracy_per_run": [
+        0.2,
+        0.2,
+        0.0
+      ],
+      "shortlisted_wrong": 0.8666666666666667,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 13,
+      "errors_same_formula": 7,
+      "prediction_family_known": 7,
+      "errors_same_family": 3,
+      "confusions": [
+        [
+          "Monoterpenoids",
+          3
+        ],
+        [
+          "Pseudoalkaloids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "O=C(O)CCCCCCC(=O)O",
+        "predicted": "CC(O)(C(=O)O)C1CCOCC1",
+        "true_formula": "C8H14O4",
+        "predicted_formula": "C8H14O4",
+        "key": "TYFQFVWCELRYAO",
+        "rank": 3
+      },
+      "sources": {
+        "massbank": 4,
+        "riken": 1
+      },
+      "members": [
+        "VZCCETWTMQHEPK",
+        "TYFQFVWCELRYAO",
+        "MBNNMBGKEOZFHX",
+        "FBUKVWPVBMHYJY",
+        "GTLYLWQDKQVONL"
+      ],
+      "median_candidates": 6.0
+    },
+    {
+      "name": "Fatty acyl glycosides",
+      "n": 3,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 0.6666666666666666,
+      "below25": 0.3333333333333333,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 9,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CC(CCCCCCC=CC(=O)O)OC1OC(C)C(O)CC1O",
+        "predicted": "Cc1noc(C(C)NC(=O)NC(C)c2ccc(C(C)(C)C)cc2)n1",
+        "true_formula": "C17H30O6",
+        "predicted_formula": "C18H26N4O2",
+        "key": "NEVPBIQTDNVVMK",
+        "rank": 16
+      },
+      "sources": {
+        "riken": 3
+      },
+      "members": [
+        "KSQUXZFVIOCIHF",
+        "HEGSGKPQLMEBJL",
+        "NEVPBIQTDNVVMK"
+      ],
+      "median_candidates": 145.0
+    },
+    {
+      "name": "Fatty acyls",
+      "n": 3,
+      "accuracy": 0.5555555555555556,
+      "correct_per_run": [
+        1,
+        2,
+        2
+      ],
+      "accuracy_per_run": [
+        0.3333333333333333,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "shortlisted_wrong": 0.4444444444444444,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 4,
+      "errors_same_formula": 2,
+      "prediction_family_known": 2,
+      "errors_same_family": 2,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CCCCCCCCCCCCCC[N+](C)(C)[O-]",
+        "predicted": "CCCCCCCCCCCCCNCCCO",
+        "true_formula": "C16H35NO",
+        "predicted_formula": "C16H35NO",
+        "key": "ONHFWHCMZAJCFB",
+        "rank": 2
+      },
+      "sources": {
+        "massbank": 2,
+        "riken": 1
+      },
+      "members": [
+        "LPOAIFBVIQAMFA",
+        "ONHFWHCMZAJCFB",
+        "RXPQRKFMDQNODS"
+      ],
+      "median_candidates": 6.0
+    },
+    {
+      "name": "Fatty amides",
+      "n": 6,
+      "accuracy": 0.5,
+      "correct_per_run": [
+        3,
+        3,
+        3
+      ],
+      "accuracy_per_run": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "shortlisted_wrong": 0.4444444444444444,
+      "below25": 0.05555555555555555,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 9,
+      "errors_same_formula": 6,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CCCCCCCCCCCCCCCCCC(=O)NCCO",
+        "predicted": "CCCCCCCCCCCCCCCC=CC(O)C(N)CO",
+        "true_formula": "C20H41NO2",
+        "predicted_formula": "C20H41NO2",
+        "key": "OTGQIQQTPXJQRG",
+        "rank": 2
+      },
+      "sources": {
+        "gnps": 4,
+        "massbank": 1,
+        "riken": 1
+      },
+      "members": [
+        "NSCBBCHGAKIAOJ",
+        "DGBNCMKQNOJCFB",
+        "AYDOLNITHUCDNG",
+        "QTSVPYZDCGPDJY",
+        "OTGQIQQTPXJQRG",
+        "XCZVBYOXRSFQBH"
+      ],
+      "median_candidates": 12.5
+    },
+    {
+      "name": "Fatty esters",
+      "n": 3,
+      "accuracy": 0.7777777777777778,
+      "correct_per_run": [
+        2,
+        2,
+        3
+      ],
+      "accuracy_per_run": [
+        0.6666666666666666,
+        0.6666666666666666,
+        1.0
+      ],
+      "shortlisted_wrong": 0.2222222222222222,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 2,
+      "errors_same_formula": 2,
+      "prediction_family_known": 2,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Fatty amides",
+          2
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CCCCN(CCC(=O)OCC)C(C)=O",
+        "predicted": "CCCCC(=O)NCCCCCC(=O)O",
+        "true_formula": "C11H21NO3",
+        "predicted_formula": "C11H21NO3",
+        "key": "VZRKEAFHFMSHCD",
+        "rank": 3
+      },
+      "sources": {
+        "massbank": 2,
+        "riken": 1
+      },
+      "members": [
+        "KLGMSAOQDHLCOS",
+        "VZRKEAFHFMSHCD",
+        "NVIPUOMWGQAOIT"
+      ],
+      "median_candidates": 16.0
+    },
+    {
+      "name": "Flavonoids",
+      "n": 33,
+      "accuracy": 0.3434343434343434,
+      "correct_per_run": [
+        9,
+        14,
+        11
+      ],
+      "accuracy_per_run": [
+        0.2727272727272727,
+        0.42424242424242425,
+        0.3333333333333333
+      ],
+      "shortlisted_wrong": 0.6464646464646465,
+      "below25": 0.010101010101010102,
+      "family_recall": 0.010101010101010102,
+      "family_recall_per_run": [
+        0.0,
+        0.030303030303030304,
+        0.0
+      ],
+      "family_top1": 0.09090909090909091,
+      "family_top3": 0.1919191919191919,
+      "explicit_family_output": true,
+      "training_label_examples": 333,
+      "status": "dificil",
+      "errors_total_runs": 65,
+      "errors_same_formula": 45,
+      "prediction_family_known": 30,
+      "errors_same_family": 21,
+      "confusions": [
+        [
+          "Isoflavonoids",
+          4
+        ],
+        [
+          "Pseudoalkaloids",
+          1
+        ],
+        [
+          "Aromatic polyketides",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "O=c1cc(-c2ccccc2)oc2ccc(O)cc12",
+        "predicted": "O=c1c(-c2ccccc2)coc2cc(O)ccc12",
+        "true_formula": "C15H10O3",
+        "predicted_formula": "C15H10O3",
+        "key": "GPZYYYGYCRFPBU",
+        "rank": 3
+      },
+      "sources": {
+        "gnps": 8,
+        "massbank": 15,
+        "riken": 10
+      },
+      "members": [
+        "YLQLFNHURAYJDR",
+        "SQVXWIUVAILQRH",
+        "BKJIXTWSNXCKJH",
+        "ZMRCCOUBQBXXHF",
+        "BIDDLDNGQCUOJQ",
+        "ZGDCPABUZWWEGC",
+        "NOXANQCYEKBZRH",
+        "NMICSFNNFDNGEL",
+        "JCIFZANQIXZLGH",
+        "INBPQAJYHSJVRY",
+        "GPZYYYGYCRFPBU",
+        "TVUGLERLRIQATC",
+        "QXWJDGMLSMFETH",
+        "IYBLVRRCNVHZQJ",
+        "WBDNTJSRHDSPSR",
+        "DDELFAUOHDSZJL",
+        "FPLMIPQZHHQWHN",
+        "LTSJJOKAWSCMBC",
+        "OHOBPOYHROOXEI",
+        "AFAIELJLZYUNPW",
+        "XQVWYOYUZDUNRW",
+        "ICLVCWSZHUZEFT",
+        "RNDGJCZQVKFBPI",
+        "ADRQFDIWPRFKSP",
+        "NAIXCRGIEGDRIQ",
+        "ZSPZNFOLWQEVQJ",
+        "QCLBGWSAIHOGCA",
+        "SHGLJXBLXNNCTE",
+        "BAHHZVVNFAOLAZ",
+        "GGNGEESEARSAMF",
+        "MGRQVBJOBALDKM",
+        "RBTRUVNXLDXHBJ",
+        "PHVVIHXXDVAMST"
+      ],
+      "median_candidates": 19.0
+    },
+    {
+      "name": "Glycerolipids",
+      "n": 3,
+      "accuracy": 0.7777777777777778,
+      "correct_per_run": [
+        3,
+        2,
+        2
+      ],
+      "accuracy_per_run": [
+        1.0,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "shortlisted_wrong": 0.2222222222222222,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 2,
+      "errors_same_formula": 2,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "correct",
+        "true": "OCCOCCOCCOCCOCCOCCO",
+        "true_formula": "C12H26O7",
+        "key": "IIRDTKBZINWQAW"
+      },
+      "sources": {
+        "riken": 3
+      },
+      "members": [
+        "YZUUTMGDONTGTN",
+        "DCBSHORRWZKAKO",
+        "IIRDTKBZINWQAW"
+      ],
+      "median_candidates": 5.0
+    },
+    {
+      "name": "Histidine alkaloids",
+      "n": 4,
+      "accuracy": 0.4166666666666667,
+      "correct_per_run": [
+        2,
+        2,
+        1
+      ],
+      "accuracy_per_run": [
+        0.5,
+        0.5,
+        0.25
+      ],
+      "shortlisted_wrong": 0.5833333333333334,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 182,
+      "status": "muy_pocos",
+      "errors_total_runs": 7,
+      "errors_same_formula": 5,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CC(C)CC1NC(=O)C(C)N(C)C(=O)CNC(=O)C(=Cc2ccccc2)N(C)C1=O",
+        "predicted": "CCC(C)C(NC(C)=O)C(=O)N1CCC(c2noc(-c3ccccc3OC)n2)CC1",
+        "true_formula": "C22H30N4O4",
+        "predicted_formula": "C22H30N4O4",
+        "key": "CCDNQPZNDUPIIC",
+        "rank": 3
+      },
+      "sources": {
+        "gnps": 1,
+        "massbank": 3
+      },
+      "members": [
+        "PCNSTTQWJVIKMC",
+        "HHLNXXASUKFCCX",
+        "PEKHDQCGVPPILP",
+        "CCDNQPZNDUPIIC"
+      ],
+      "median_candidates": 52.5
+    },
+    {
+      "name": "Isoflavonoids",
+      "n": 8,
+      "accuracy": 0.20833333333333334,
+      "correct_per_run": [
+        1,
+        2,
+        2
+      ],
+      "accuracy_per_run": [
+        0.125,
+        0.25,
+        0.25
+      ],
+      "shortlisted_wrong": 0.5416666666666666,
+      "below25": 0.25,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 71,
+      "status": "muy_pocos",
+      "errors_total_runs": 19,
+      "errors_same_formula": 8,
+      "prediction_family_known": 5,
+      "errors_same_family": 3,
+      "confusions": [
+        [
+          "Flavonoids",
+          3
+        ],
+        [
+          "Tyrosine alkaloids",
+          2
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CC(C)=CCc1c(O)cc(O)c2c1OCC(c1ccc(O)cc1O)C2=O",
+        "predicted": "CC(C)=CCc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)cc(O)c1O",
+        "true_formula": "C20H20O6",
+        "predicted_formula": "C20H20O6",
+        "key": "MERHMOCEIBOOMA",
+        "rank": 31
+      },
+      "sources": {
+        "gnps": 1,
+        "massbank": 3,
+        "riken": 4
+      },
+      "members": [
+        "MERHMOCEIBOOMA",
+        "GZAJOEGTZDUSKS",
+        "FIMKKXUVGBDUNE",
+        "ADFCQWZHKCXPAJ",
+        "WSXZMNZWXLNIPA",
+        "QUQMZWZRFQKNFP",
+        "WEJZLJFKUYPPDV",
+        "PYRZRPSTTNKOCS"
+      ],
+      "median_candidates": 41.0
+    },
+    {
+      "name": "Lignans",
+      "n": 4,
+      "accuracy": 0.25,
+      "correct_per_run": [
+        0,
+        2,
+        1
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.5,
+        0.25
+      ],
+      "shortlisted_wrong": 0.75,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.25,
+      "family_top3": 0.3333333333333333,
+      "explicit_family_output": true,
+      "training_label_examples": 86,
+      "status": "muy_pocos",
+      "errors_total_runs": 9,
+      "errors_same_formula": 3,
+      "prediction_family_known": 4,
+      "errors_same_family": 2,
+      "confusions": [
+        [
+          "Pseudoalkaloids",
+          1
+        ],
+        [
+          "Diarylheptanoids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "C=CCc1ccc(OC(C)Cc2ccc(O)c(OC)c2)c(OC)c1",
+        "predicted": "CCNC(=O)N1CCN(C(=O)c2ccc(-n3ccnn3)cc2)CC1",
+        "true_formula": "C20H24O4",
+        "predicted_formula": "C16H20N6O2",
+        "key": "BHPGSJYBVOBTHV",
+        "rank": 15
+      },
+      "sources": {
+        "gnps": 2,
+        "massbank": 1,
+        "riken": 1
+      },
+      "members": [
+        "NMICSFNNFDNGEL",
+        "SMOHLDSEWHACKE",
+        "NISVZEWKUNUGQQ",
+        "BHPGSJYBVOBTHV"
+      ],
+      "median_candidates": 80.5
+    },
+    {
+      "name": "Linear polyketides",
+      "n": 2,
+      "accuracy": 0.16666666666666666,
+      "correct_per_run": [
+        0,
+        1,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "shortlisted_wrong": 0.8333333333333334,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 5,
+      "errors_same_formula": 3,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CC(C)CCC(O)C1CC(CO)OC1=O",
+        "predicted": "O=C(O)C(O)C1CC1CCCCCCO",
+        "true_formula": "C11H20O4",
+        "predicted_formula": "C11H20O4",
+        "key": "OMQVQJDDMZUVNL",
+        "rank": 3
+      },
+      "sources": {
+        "riken": 2
+      },
+      "members": [
+        "JNKVBUQSDAHKDQ",
+        "OMQVQJDDMZUVNL"
+      ],
+      "median_candidates": 162.0
+    },
+    {
+      "name": "Lysine alkaloids",
+      "n": 19,
+      "accuracy": 0.2807017543859649,
+      "correct_per_run": [
+        6,
+        5,
+        5
+      ],
+      "accuracy_per_run": [
+        0.3157894736842105,
+        0.2631578947368421,
+        0.2631578947368421
+      ],
+      "shortlisted_wrong": 0.6491228070175439,
+      "below25": 0.07017543859649122,
+      "family_recall": 0.15789473684210525,
+      "family_recall_per_run": [
+        0.15789473684210525,
+        0.15789473684210525,
+        0.15789473684210525
+      ],
+      "family_top1": 0.3333333333333333,
+      "family_top3": 0.6140350877192983,
+      "explicit_family_output": true,
+      "training_label_examples": 907,
+      "status": "pocos",
+      "errors_total_runs": 41,
+      "errors_same_formula": 31,
+      "prediction_family_known": 3,
+      "errors_same_family": 2,
+      "confusions": [
+        [
+          "Nicotinic acid alkaloids",
+          1
+        ],
+        [
+          "Peptide alkaloids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CC(C)CCOC(CN1CCCC1)c1ccccc1",
+        "predicted": "CCCCCC(O)C=CCNCCc1ccccc1",
+        "true_formula": "C17H27NO",
+        "predicted_formula": "C17H27NO",
+        "key": "ISRODTBNJUAWEJ",
+        "rank": 3
+      },
+      "sources": {
+        "gnps": 10,
+        "massbank": 7,
+        "riken": 2
+      },
+      "members": [
+        "MCGXIZUWHBXSIO",
+        "YZQPCYSXZSKVGS",
+        "ISRODTBNJUAWEJ",
+        "XUJQPPHVXJAUQO",
+        "CIRBOJAYBGZLFM",
+        "CVTYJBXLFJJXOH",
+        "QIWUMBCJMZWYIF",
+        "NPJNFFWJTZMSFB",
+        "CGSOREHXPUWWAO",
+        "SVKLZVIIPWYADX",
+        "YUGZHQHSNYIFLG",
+        "FVNFBBAOMBJTST",
+        "HYDDDNUKNMMWBD",
+        "AADCDMQTJNYOSS",
+        "ZDPINFKDQWCRTF",
+        "FVJPPEWHZCSTAC",
+        "ZTMKADLOSYKWCA",
+        "ANCRUIZRJBSARJ",
+        "NMFLZALSVPWRSX"
+      ],
+      "median_candidates": 113.0
+    },
+    {
+      "name": "Macrolides",
+      "n": 3,
+      "accuracy": 0.1111111111111111,
+      "correct_per_run": [
+        0,
+        1,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.3333333333333333,
+        0.0
+      ],
+      "shortlisted_wrong": 0.4444444444444444,
+      "below25": 0.4444444444444444,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 38,
+      "status": "muy_pocos",
+      "errors_total_runs": 8,
+      "errors_same_formula": 3,
+      "prediction_family_known": 3,
+      "errors_same_family": 3,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CC1CCCC(=O)CCC=CCc2cc(O)cc(O)c2C(=O)O1",
+        "predicted": "CC1CCCC(=O)CCCC=Cc2c(O)cc(O)cc2C(=O)O1",
+        "true_formula": "C18H22O5",
+        "predicted_formula": "C18H22O5",
+        "key": "OBZMXIHZRUNYOT",
+        "rank": 2
+      },
+      "sources": {
+        "massbank": 1,
+        "riken": 2
+      },
+      "members": [
+        "OBZMXIHZRUNYOT",
+        "CMTSHPFXBUQFIX",
+        "QJURWFAEWPOWTR"
+      ],
+      "median_candidates": 153.0
+    },
+    {
+      "name": "Meroterpenoids",
+      "n": 1,
+      "accuracy": 0.6666666666666666,
+      "correct_per_run": [
+        1,
+        1,
+        0
+      ],
+      "accuracy_per_run": [
+        1.0,
+        1.0,
+        0.0
+      ],
+      "shortlisted_wrong": 0.3333333333333333,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 52,
+      "status": "muy_pocos",
+      "errors_total_runs": 1,
+      "errors_same_formula": 1,
+      "prediction_family_known": 1,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Steroids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "correct",
+        "true": "CC(C)=CCC1=C(O)C(C(=O)CC(C)C)=C(O)C(CC=C(C)C)(CC=C(C)C)C1=O",
+        "true_formula": "C26H38O4",
+        "key": "OLHLJBVALXTBSQ"
+      },
+      "sources": {
+        "massbank": 1
+      },
+      "members": [
+        "OLHLJBVALXTBSQ"
+      ],
+      "median_candidates": 7.0
+    },
+    {
+      "name": "Mitomycin derivatives",
+      "n": 1,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 1.0,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 3,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "COC1=C(C)C(=O)C2=C(C1=O)C(COC(N)=O)C1(OC)C3NC3CN21",
+        "predicted": "Cc1c(S(=O)(=O)N2CC3(CCCC3)c3c(F)cccc32)cnn1C",
+        "true_formula": "C16H19N3O6",
+        "predicted_formula": "C17H20FN3O2S",
+        "key": "MWBWMZNDNNJEGN",
+        "rank": 6
+      },
+      "sources": {
+        "massbank": 1
+      },
+      "members": [
+        "MWBWMZNDNNJEGN"
+      ],
+      "median_candidates": 147.0
+    },
+    {
+      "name": "Monoterpenoids",
+      "n": 16,
+      "accuracy": 0.3125,
+      "correct_per_run": [
+        5,
+        5,
+        5
+      ],
+      "accuracy_per_run": [
+        0.3125,
+        0.3125,
+        0.3125
+      ],
+      "shortlisted_wrong": 0.5,
+      "below25": 0.1875,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0625,
+      "family_top3": 0.2708333333333333,
+      "explicit_family_output": true,
+      "training_label_examples": 115,
+      "status": "pocos",
+      "errors_total_runs": 33,
+      "errors_same_formula": 11,
+      "prediction_family_known": 6,
+      "errors_same_family": 2,
+      "confusions": [
+        [
+          "Isoflavonoids",
+          2
+        ],
+        [
+          "Tryptophan alkaloids",
+          1
+        ],
+        [
+          "Small peptides",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "C=CC1C(OC2OC(CO)C(O)C(O)C2O)OC=C(C(=O)OC)C1CC=O",
+        "predicted": "OCC1(O)COC(OCC2OC(Oc3ccccc3)C(O)C(O)C2O)C1O",
+        "true_formula": "C17H24O10",
+        "predicted_formula": "C17H24O10",
+        "key": "CSKKDSFETGLMSB",
+        "rank": 11
+      },
+      "sources": {
+        "gnps": 3,
+        "massbank": 2,
+        "riken": 11
+      },
+      "members": [
+        "AGRYIZUKIKYUFX",
+        "JZSJIASBMOIIKI",
+        "IVUFRBWVXKXZMM",
+        "CSKKDSFETGLMSB",
+        "AUYSPPNVFQBFHX",
+        "KNHGVVIGMKZOJB",
+        "GKQGIQVSMCHAFX",
+        "AEYUKLGVHVHAGC",
+        "DIPALNDKWHCLEA",
+        "RMSKZOXJAHOIER",
+        "QERAXRDNYJPTRN",
+        "HZNCCVUDDGMZDN",
+        "XFPSRAYOBUHKRV",
+        "GOHHRVCULPSXEU",
+        "YTHRBOFHFYZBRJ",
+        "PWYKZGIRJKJYLR"
+      ],
+      "median_candidates": 10.5
+    },
+    {
+      "name": "Naphthalenes",
+      "n": 2,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 0.6666666666666666,
+      "below25": 0.3333333333333333,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.16666666666666666,
+      "explicit_family_output": true,
+      "training_label_examples": 47,
+      "status": "muy_pocos",
+      "errors_total_runs": 6,
+      "errors_same_formula": 1,
+      "prediction_family_known": 1,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Aromatic polyketides",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CC1CC(=O)c2c(OC3OC(C(=O)O)C(O)C(O)C3O)cccc2C1O",
+        "predicted": "CCCn1c(O)nnc1SC(C(=O)Nc1ccccc1Cl)C(C)C",
+        "true_formula": "C17H20O9",
+        "predicted_formula": "C16H21ClN4O2S",
+        "key": "IMMVKJBPVCRVIW",
+        "rank": 41
+      },
+      "sources": {
+        "gnps": 1,
+        "riken": 1
+      },
+      "members": [
+        "IMMVKJBPVCRVIW",
+        "HNMWDXUKPJZOQD"
+      ],
+      "median_candidates": 35.0
+    },
+    {
+      "name": "Nicotinic acid alkaloids",
+      "n": 46,
+      "accuracy": 0.32608695652173914,
+      "correct_per_run": [
+        14,
+        18,
+        13
+      ],
+      "accuracy_per_run": [
+        0.30434782608695654,
+        0.391304347826087,
+        0.2826086956521739
+      ],
+      "shortlisted_wrong": 0.572463768115942,
+      "below25": 0.10144927536231885,
+      "family_recall": 0.2536231884057971,
+      "family_recall_per_run": [
+        0.32608695652173914,
+        0.17391304347826086,
+        0.2608695652173913
+      ],
+      "family_top1": 0.6666666666666666,
+      "family_top3": 0.8985507246376812,
+      "explicit_family_output": true,
+      "training_label_examples": 2332,
+      "status": "dificil",
+      "errors_total_runs": 93,
+      "errors_same_formula": 63,
+      "prediction_family_known": 14,
+      "errors_same_family": 5,
+      "confusions": [
+        [
+          "Anthranilic acid alkaloids",
+          3
+        ],
+        [
+          "Pseudoalkaloids",
+          3
+        ],
+        [
+          "Coumarins",
+          2
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "O=C(O)c1cc2cccnc2s1",
+        "predicted": "O=C(O)c1nc2ccccc2s1",
+        "true_formula": "C8H5NO2S",
+        "predicted_formula": "C8H5NO2S",
+        "key": "XGCSHAYMNOFFNA",
+        "rank": 4
+      },
+      "sources": {
+        "enveda-180": 6,
+        "gnps": 29,
+        "massbank": 6,
+        "riken": 5
+      },
+      "members": [
+        "RLBIJEGRSZZTCE",
+        "NKYOZUQOIZNDKJ",
+        "ZLBFJYBQVYVWMY",
+        "SZAAVSXEMXTHKP",
+        "XBBPMVYFCNVJFT",
+        "IXUMGXSODCHDIG",
+        "SZQKNOWYJSSMDS",
+        "BGMVOROUOUVVRV",
+        "QTOQNLZQVABWHF",
+        "XGCSHAYMNOFFNA",
+        "KLRRGBHZCJLIEL",
+        "WXUHNCBLYCKILM",
+        "DTNQPRPOFDQHKK",
+        "GMVNBKZQJFRFAR",
+        "AHGKWEUISWIJRX",
+        "UVLDZZAYYQKDSL",
+        "MDFXJBQEWLCGHP",
+        "HWJPWWYTGBZDEG",
+        "PNEJESWGOJZLAA",
+        "LYXFSFUUXONLER",
+        "GUIBJJJLGSYNKE",
+        "XOJQHFNZSWWSDF",
+        "LQFLCTIUPZJJSY",
+        "NGOVWGLEDLONRL",
+        "QHHSCLARESIWBH",
+        "VJJZAWIGWXRLLS",
+        "SBJLTQSXXTWUFB",
+        "JGRXMPYUTJLTKT",
+        "BSASMHOWFQEYPP",
+        "XCNHDBDVIVAJHX",
+        "JPLQUMVXDBHHSG",
+        "RQHFFTJESXCIFW",
+        "IBQCJIMAXSKLKT",
+        "QYFSIFHGFLTIFL",
+        "XCFLWTZSJYBCPF",
+        "OBBDJQMNZLQVAZ",
+        "PMHURSZHKKJGBM",
+        "PFDCOZXELJAUTR",
+        "OTGJPAOGHQFBMI",
+        "MOTGVPXRLDDMSK",
+        "XTKDAFGWCDAMPY",
+        "JSXNJGKWSWRIGA",
+        "ANCRUIZRJBSARJ",
+        "AWYOMXWDGWUJHS",
+        "LJKAKWDUZRJNPJ",
+        "COYBRKAVBMYYSF"
+      ],
+      "median_candidates": 90.0
+    },
+    {
+      "name": "Nucleosides",
+      "n": 8,
+      "accuracy": 0.25,
+      "correct_per_run": [
+        2,
+        2,
+        2
+      ],
+      "accuracy_per_run": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "shortlisted_wrong": 0.75,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.125,
+      "family_top3": 0.16666666666666666,
+      "explicit_family_output": true,
+      "training_label_examples": 72,
+      "status": "muy_pocos",
+      "errors_total_runs": 18,
+      "errors_same_formula": 4,
+      "prediction_family_known": 3,
+      "errors_same_family": 3,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "OCC1OC(n2cnc3cncnc32)C(O)C1O",
+        "predicted": "O=c1[nH]cnc2c1ncn2C1CC(O)C(CO)O1",
+        "true_formula": "C10H12N4O4",
+        "predicted_formula": "C10H12N4O4",
+        "key": "MRWXACSTFXYYMV",
+        "rank": 2
+      },
+      "sources": {
+        "massbank": 6,
+        "riken": 2
+      },
+      "members": [
+        "MRWXACSTFXYYMV",
+        "WUUGFSXJNOTRMR",
+        "KMYWVDDIPVNLME",
+        "ZASFNFUJGOZQBW",
+        "PHNGFPPXDJJADG",
+        "WFPZSXYXPSUOPY",
+        "AVNJCDRLZOVEDM",
+        "NIDVTARKFBZMOT"
+      ],
+      "median_candidates": 19.0
+    },
+    {
+      "name": "Octadecanoids",
+      "n": 2,
+      "accuracy": 0.3333333333333333,
+      "correct_per_run": [
+        1,
+        0,
+        1
+      ],
+      "accuracy_per_run": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "shortlisted_wrong": 0.6666666666666666,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 4,
+      "errors_same_formula": 3,
+      "prediction_family_known": 3,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Cyclic polyketides",
+          2
+        ],
+        [
+          "Apocarotenoids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CCCCCC1C(=O)CCC1CC(=O)OC",
+        "predicted": "CCC(C)(O)CCCCCC1C=CC(=O)O1",
+        "true_formula": "C13H22O3",
+        "predicted_formula": "C13H22O3",
+        "key": "KVWWIYGFBYDJQC",
+        "rank": 4
+      },
+      "sources": {
+        "massbank": 1,
+        "riken": 1
+      },
+      "members": [
+        "HNICUWMFWZBIFP",
+        "KVWWIYGFBYDJQC"
+      ],
+      "median_candidates": 5.5
+    },
+    {
+      "name": "Oligopeptides",
+      "n": 0,
+      "accuracy": null,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": null,
+      "shortlisted_wrong": null,
+      "below25": null,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": true,
+      "training_label_examples": 122,
+      "status": "sin_pruebas",
+      "errors_total_runs": 0,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": null,
+      "sources": {},
+      "members": [],
+      "median_candidates": null
+    },
+    {
+      "name": "Ornithine alkaloids",
+      "n": 9,
+      "accuracy": 0.18518518518518517,
+      "correct_per_run": [
+        1,
+        3,
+        1
+      ],
+      "accuracy_per_run": [
+        0.1111111111111111,
+        0.3333333333333333,
+        0.1111111111111111
+      ],
+      "shortlisted_wrong": 0.37037037037037035,
+      "below25": 0.4444444444444444,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.37037037037037035,
+      "explicit_family_output": true,
+      "training_label_examples": 242,
+      "status": "muy_pocos",
+      "errors_total_runs": 22,
+      "errors_same_formula": 5,
+      "prediction_family_known": 1,
+      "errors_same_family": 1,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CC(=O)OC1CCN2CC=C(COC(=O)C(O)(C(C)C)C(C)O)C12",
+        "predicted": "CCOc1nccnc1N1CCC(NC(=O)NCc2ccccc2)C1",
+        "true_formula": "C17H27NO6",
+        "predicted_formula": "C18H23N5O2",
+        "key": "RKDOFSJTBIDAHX",
+        "rank": 159
+      },
+      "sources": {
+        "gnps": 2,
+        "massbank": 3,
+        "riken": 4
+      },
+      "members": [
+        "NCESJNYYKFCKMS",
+        "UKFKCUMNWXQOQS",
+        "COHUFMBRBUPZPA",
+        "LMFKRLGHEKVMNT",
+        "ZWPODSUQWXAZNC",
+        "WTQYWNWRJNXDEG",
+        "LJYFZKKLKJAKAX",
+        "RKDOFSJTBIDAHX",
+        "NKRQJWQYBNTAEV"
+      ],
+      "median_candidates": 149.0
+    },
+    {
+      "name": "Peptide alkaloids",
+      "n": 2,
+      "accuracy": 0.16666666666666666,
+      "correct_per_run": [
+        1,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.5,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 0.8333333333333334,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 107,
+      "status": "muy_pocos",
+      "errors_total_runs": 5,
+      "errors_same_formula": 3,
+      "prediction_family_known": 1,
+      "errors_same_family": 0,
+      "confusions": [
+        [
+          "Isoflavonoids",
+          1
+        ],
+        [
+          "Lignans",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CC(C)CC1NC(=O)C2CC3(O)c4ccccc4NC3N2C1=O",
+        "predicted": "CCC(C)C(NC(=O)Cc1cc(-c2ccccc2)on1)C(N)=O",
+        "true_formula": "C17H21N3O3",
+        "predicted_formula": "C17H21N3O3",
+        "key": "FQWZUBQXMVKRSM",
+        "rank": 20
+      },
+      "sources": {
+        "gnps": 1,
+        "riken": 1
+      },
+      "members": [
+        "WXVXGPPVLCPYJQ",
+        "FQWZUBQXMVKRSM"
+      ],
+      "median_candidates": 215.0
+    },
+    {
+      "name": "Phenolic acids (C6-C1)",
+      "n": 13,
+      "accuracy": 0.5128205128205128,
+      "correct_per_run": [
+        6,
+        7,
+        7
+      ],
+      "accuracy_per_run": [
+        0.46153846153846156,
+        0.5384615384615384,
+        0.5384615384615384
+      ],
+      "shortlisted_wrong": 0.46153846153846156,
+      "below25": 0.02564102564102564,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 46,
+      "status": "muy_pocos",
+      "errors_total_runs": 19,
+      "errors_same_formula": 14,
+      "prediction_family_known": 11,
+      "errors_same_family": 7,
+      "confusions": [
+        [
+          "Cyclic polyketides",
+          4
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "O=C(O)c1cccc(O)c1O",
+        "predicted": "O=C(O)Cc1coccc1=O",
+        "true_formula": "C7H6O4",
+        "predicted_formula": "C7H6O4",
+        "key": "GLDQAMYCGOIJDV",
+        "rank": 2
+      },
+      "sources": {
+        "gnps": 5,
+        "massbank": 7,
+        "riken": 1
+      },
+      "members": [
+        "WFTHOCDLKYPFJX",
+        "IPKKHRVROFYTEK",
+        "SJSOFNCYXJUNBT",
+        "GLDQAMYCGOIJDV",
+        "JMCVYQUHLKARLD",
+        "DWNAQMUDCDVSLT",
+        "NUFNQYOELLVIPL",
+        "RPWFJAMTCNSJKK",
+        "IRIAEXORFWYRCZ",
+        "JAZJVWLGNLCNDD",
+        "SODPIMGUZLOIPE",
+        "GOJCZVPJCKEBQV",
+        "FZUGPQWGEGAKET"
+      ],
+      "median_candidates": 33.0
+    },
+    {
+      "name": "Phenylethanoids (C6-C2)",
+      "n": 2,
+      "accuracy": 0.3333333333333333,
+      "correct_per_run": [
+        0,
+        1,
+        1
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.5,
+        0.5
+      ],
+      "shortlisted_wrong": 0.6666666666666666,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 4,
+      "errors_same_formula": 3,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CC(=O)OC1C(OCCc2ccc(O)c(O)c2)OC(CO)C(OC(=O)C=Cc2ccc(O)c(O)c2)C1OC1OC(C)C(O)C(O)C1O",
+        "predicted": "CC(=O)OC1C(OCCc2ccc(O)c(O)c2)OC(COC(=O)C=Cc2ccc(O)c(O)c2)C(O)C1OC1OC(C)C(O)C(O)C1O",
+        "true_formula": "C31H38O16",
+        "predicted_formula": "C31H38O16",
+        "key": "ALERZNQPBWWLMW",
+        "rank": 2
+      },
+      "sources": {
+        "gnps": 1,
+        "riken": 1
+      },
+      "members": [
+        "YNPOIPFNQJKGQJ",
+        "ALERZNQPBWWLMW"
+      ],
+      "median_candidates": 2.0
+    },
+    {
+      "name": "Phenylpropanoids (C6-C3)",
+      "n": 12,
+      "accuracy": 0.16666666666666666,
+      "correct_per_run": [
+        1,
+        3,
+        2
+      ],
+      "accuracy_per_run": [
+        0.08333333333333333,
+        0.25,
+        0.16666666666666666
+      ],
+      "shortlisted_wrong": 0.75,
+      "below25": 0.08333333333333333,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.05555555555555555,
+      "explicit_family_output": true,
+      "training_label_examples": 50,
+      "status": "muy_pocos",
+      "errors_total_runs": 30,
+      "errors_same_formula": 20,
+      "prediction_family_known": 8,
+      "errors_same_family": 2,
+      "confusions": [
+        [
+          "Phenolic acids (C6-C1)",
+          2
+        ],
+        [
+          "Flavonoids",
+          1
+        ],
+        [
+          "Isoflavonoids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "COc1cc(C=CC(=O)N=CCc2ccc(O)cc2)ccc1O",
+        "predicted": "O=C(NCC(O)(c1ccco1)C1CC1)c1cc2ccccc2o1",
+        "true_formula": "C18H17NO4",
+        "predicted_formula": "C18H17NO4",
+        "key": "RCSKVPGUZBHMBW",
+        "rank": 5
+      },
+      "sources": {
+        "gnps": 3,
+        "massbank": 5,
+        "riken": 4
+      },
+      "members": [
+        "YNPOIPFNQJKGQJ",
+        "FPOHNWQLNRZRFC",
+        "PJOWRUHHQOQDQD",
+        "RCSKVPGUZBHMBW",
+        "ZLYIWYCHNAZAQI",
+        "RURHILYUWQEGOS",
+        "BMRSEYFENKXDIS",
+        "BTNMPGBKDVTSJY",
+        "DAELTTGCCPRYTP",
+        "AFDXODALSZRGIH",
+        "FQWZGEBZILOCET",
+        "ALERZNQPBWWLMW"
+      ],
+      "median_candidates": 16.0
+    },
+    {
+      "name": "Phloroglucinols",
+      "n": 1,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 1.0,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 3,
+      "errors_same_formula": 3,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "O=C(c1ccccc1)c1ccc(O)cc1O",
+        "predicted": "O=C(Oc1ccc(O)cc1)c1ccccc1",
+        "true_formula": "C13H10O3",
+        "predicted_formula": "C13H10O3",
+        "key": "ZXDDPOHVAMWLBH",
+        "rank": 4
+      },
+      "sources": {
+        "massbank": 1
+      },
+      "members": [
+        "ZXDDPOHVAMWLBH"
+      ],
+      "median_candidates": 7.0
+    },
+    {
+      "name": "Polycyclic aromatic polyketides",
+      "n": 5,
+      "accuracy": 0.06666666666666667,
+      "correct_per_run": [
+        0,
+        1,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "shortlisted_wrong": 0.9333333333333333,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 63,
+      "status": "muy_pocos",
+      "errors_total_runs": 14,
+      "errors_same_formula": 6,
+      "prediction_family_known": 4,
+      "errors_same_family": 3,
+      "confusions": [
+        [
+          "Flavonoids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "O=C1c2ccccc2C(=O)c2c(O)cccc21",
+        "predicted": "O=C1c2ccccc2C(=O)c2cc(O)ccc21",
+        "true_formula": "C14H8O3",
+        "predicted_formula": "C14H8O3",
+        "key": "BTLXPCBPYBNQNR",
+        "rank": 2
+      },
+      "sources": {
+        "massbank": 2,
+        "riken": 3
+      },
+      "members": [
+        "ZQNOLGRKZRDRQO",
+        "BTLXPCBPYBNQNR",
+        "HKCWOSWEMAUQEH",
+        "XOGPDSATLSAZEK",
+        "UIKYAUSFWRLFDK"
+      ],
+      "median_candidates": 21.0
+    },
+    {
+      "name": "Polyols",
+      "n": 1,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 1.0,
+      "below25": 0.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 3,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "OCC1OC(OC2C(O)C(O)C(O)C(O)C2O)C(O)C(O)C1O",
+        "predicted": "N#Cc1ccccc1OCC(=O)N1CCN(Cc2cscn2)CC1",
+        "true_formula": "C12H22O11",
+        "predicted_formula": "C17H18N4O2S",
+        "key": "VCWMRQDBPZKXKG",
+        "rank": 8
+      },
+      "sources": {
+        "massbank": 1
+      },
+      "members": [
+        "VCWMRQDBPZKXKG"
+      ],
+      "median_candidates": 174.0
+    },
+    {
+      "name": "Pseudoalkaloids",
+      "n": 18,
+      "accuracy": 0.3888888888888889,
+      "correct_per_run": [
+        7,
+        6,
+        8
+      ],
+      "accuracy_per_run": [
+        0.3888888888888889,
+        0.3333333333333333,
+        0.4444444444444444
+      ],
+      "shortlisted_wrong": 0.5925925925925926,
+      "below25": 0.018518518518518517,
+      "family_recall": 0.018518518518518517,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.05555555555555555
+      ],
+      "family_top1": 0.12962962962962962,
+      "family_top3": 0.5185185185185185,
+      "explicit_family_output": true,
+      "training_label_examples": 417,
+      "status": "pocos",
+      "errors_total_runs": 33,
+      "errors_same_formula": 24,
+      "prediction_family_known": 11,
+      "errors_same_family": 4,
+      "confusions": [
+        [
+          "Fatty amides",
+          3
+        ],
+        [
+          "Lysine alkaloids",
+          2
+        ],
+        [
+          "Steroids",
+          2
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CCNC(C)Cc1ccc2c(c1)OCO2",
+        "predicted": "CCCC(=O)NCCc1ccc(O)cc1",
+        "true_formula": "C12H17NO2",
+        "predicted_formula": "C12H17NO2",
+        "key": "PVXVWWANJIWJOO",
+        "rank": 12
+      },
+      "sources": {
+        "gnps": 2,
+        "massbank": 12,
+        "riken": 4
+      },
+      "members": [
+        "LRROEBKHYOTWON",
+        "CYYQMAWUIRPCNW",
+        "UUFAJPMQSFXDFR",
+        "IXTOWLKEARFCCP",
+        "ZULJGOSFKWFVRX",
+        "HOQADATXFBOEGG",
+        "OUPZKGBUJRBPGC",
+        "PVXVWWANJIWJOO",
+        "QFDRTQONISXGJA",
+        "HYDDDNUKNMMWBD",
+        "SPANOECCGNXGNR",
+        "YOTUXHIWBVZAJQ",
+        "DHNIKYWYTSMDDA",
+        "FVTCRASFADXXNN",
+        "NQGYOUYEGZOZBN",
+        "MCQNPWNREVNWDQ",
+        "DUOHVNSMLSPTMI",
+        "ZSSDQYBHZQJKGP"
+      ],
+      "median_candidates": 5.5
+    },
+    {
+      "name": "Saccharides",
+      "n": 5,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 0.4666666666666667,
+      "below25": 0.5333333333333333,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 15,
+      "errors_same_formula": 4,
+      "prediction_family_known": 1,
+      "errors_same_family": 1,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "OCC1OC(O)CC(O)C1O",
+        "predicted": "OC1CC(O)C(O)C(O)C1O",
+        "true_formula": "C6H12O5",
+        "predicted_formula": "C6H12O5",
+        "key": "PMMURAAUARKVCB",
+        "rank": 6
+      },
+      "sources": {
+        "massbank": 3,
+        "riken": 2
+      },
+      "members": [
+        "GUBGYTABKSRVRQ",
+        "JCQLYHFGKNRPGE",
+        "HIWPGCMGAMJNRG",
+        "PMMURAAUARKVCB",
+        "DLRVVLDZNNYCBX"
+      ],
+      "median_candidates": 191.0
+    },
+    {
+      "name": "Serine alkaloids",
+      "n": 1,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 0.0,
+      "below25": 1.0,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": false,
+      "training_label_examples": null,
+      "status": "muy_pocos",
+      "errors_total_runs": 3,
+      "errors_same_formula": 2,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "CN1C(C(=O)O)CSC1C1CSC(=C2C=CC=CC2=O)N1",
+        "predicted": "CCN(C(=O)c1cscn1)c1ccccc1S(=O)(=O)CC",
+        "true_formula": "C14H16N2O3S2",
+        "predicted_formula": "C14H16N2O3S2",
+        "key": "NYBZAGXTZXPYND",
+        "rank": 40
+      },
+      "sources": {
+        "riken": 1
+      },
+      "members": [
+        "NYBZAGXTZXPYND"
+      ],
+      "median_candidates": 52.0
+    },
+    {
+      "name": "Sesquiterpenoids",
+      "n": 22,
+      "accuracy": 0.015151515151515152,
+      "correct_per_run": [
+        0,
+        0,
+        1
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.045454545454545456
+      ],
+      "shortlisted_wrong": 0.5606060606060606,
+      "below25": 0.42424242424242425,
+      "family_recall": 0.015151515151515152,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.045454545454545456
+      ],
+      "family_top1": 0.19696969696969696,
+      "family_top3": 0.6515151515151515,
+      "explicit_family_output": true,
+      "training_label_examples": 96,
+      "status": "pocos",
+      "errors_total_runs": 65,
+      "errors_same_formula": 22,
+      "prediction_family_known": 14,
+      "errors_same_family": 7,
+      "confusions": [
+        [
+          "Fatty Acids and Conjugates",
+          3
+        ],
+        [
+          "Naphthalenes",
+          3
+        ],
+        [
+          "Small peptides",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "C=C1CC(O)C(O)C(C)C(=O)CC2C1CC2(C)C",
+        "predicted": "C=C(C=CC(CCC(=O)O)C(C)C)CCC(C)=O",
+        "true_formula": "C15H24O3",
+        "predicted_formula": "C15H24O3",
+        "key": "NGQXJSTYWWTPOG",
+        "rank": 4
+      },
+      "sources": {
+        "gnps": 3,
+        "massbank": 6,
+        "riken": 13
+      },
+      "members": [
+        "XWHQCPICYIBGNB",
+        "CRVMDMUWJDBHRG",
+        "TXIMRZYBBVKDIK",
+        "OJPLCPBWIQWABI",
+        "DVFUJWFVDJAVKO",
+        "NGQXJSTYWWTPOG",
+        "NQRGNSMJSDQOED",
+        "GFLMBFRNOPTZDK",
+        "ZAXZBJSXSOISTF",
+        "NIQIMYXBAQAIAT",
+        "ZWIVVTOKXTZAOT",
+        "XIVYFPUTCCJWCJ",
+        "OWPORVMZZJAHEF",
+        "VDBHOHJWUDKDRW",
+        "OLARKEMZPWGFJU",
+        "DUQSSEQKLJQACA",
+        "QNFWPNYXMSTZBB",
+        "FLZGWKBABNBFOA",
+        "WGNDRSIKIXVFLD",
+        "IOYVXXQKVQKQIG",
+        "BJDCWCLMFKKGEE",
+        "QKRNXYDUTFTSBG"
+      ],
+      "median_candidates": 66.5
+    },
+    {
+      "name": "Small peptides",
+      "n": 33,
+      "accuracy": 0.36363636363636365,
+      "correct_per_run": [
+        10,
+        14,
+        12
+      ],
+      "accuracy_per_run": [
+        0.30303030303030304,
+        0.42424242424242425,
+        0.36363636363636365
+      ],
+      "shortlisted_wrong": 0.6363636363636364,
+      "below25": 0.0,
+      "family_recall": 0.020202020202020204,
+      "family_recall_per_run": [
+        0.030303030303030304,
+        0.0,
+        0.030303030303030304
+      ],
+      "family_top1": 0.1717171717171717,
+      "family_top3": 0.36363636363636365,
+      "explicit_family_output": true,
+      "training_label_examples": 359,
+      "status": "dificil",
+      "errors_total_runs": 63,
+      "errors_same_formula": 44,
+      "prediction_family_known": 24,
+      "errors_same_family": 18,
+      "confusions": [
+        [
+          "Nicotinic acid alkaloids",
+          3
+        ],
+        [
+          "Histidine alkaloids",
+          2
+        ],
+        [
+          "Tryptophan alkaloids",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "Nc1ccc(S(=O)(=O)O)cc1",
+        "predicted": "Nc1cccc(S(=O)(=O)O)c1",
+        "true_formula": "C6H7NO3S",
+        "predicted_formula": "C6H7NO3S",
+        "key": "HVBSAKJJOYLTQU",
+        "rank": 2
+      },
+      "sources": {
+        "gnps": 9,
+        "massbank": 12,
+        "riken": 12
+      },
+      "members": [
+        "HZLAWYIBLZNRFZ",
+        "OLNLSTNFRUFTLM",
+        "ZQSVBPZUQXSPSJ",
+        "KBSQOUBWSOTEEC",
+        "QEOHOHDWOLGNLN",
+        "RTCOMQOZOQQHTG",
+        "DIGPZUKDSCFEKB",
+        "SJSSFUMSAFMFNM",
+        "DPPHJIRUFKAAJM",
+        "GBFLZEXEOZUWRN",
+        "GEDTXYBZWNEYAB",
+        "SOHLZANWVLCPHK",
+        "OELFLUMRDSZNSF",
+        "YKAKNMHEIJUKEX",
+        "HVBSAKJJOYLTQU",
+        "ZMCHBSMFKQYNKA",
+        "HPPQENYNPCPJDE",
+        "VGPYEHKOIGNJKV",
+        "HRRYYCWYCMJNGA",
+        "YRKLGWOHYXIKSF",
+        "KFKWRHQBZQICHA",
+        "IDQHRQQSSQDLTR",
+        "GNISQJGXJIDKDJ",
+        "IRZIRGSTEJPVHR",
+        "COESHZUDRKCEPA",
+        "OPVPGKGADVGKTG",
+        "QXLPHJAUIZITEO",
+        "JAQGKXUEKGKTKX",
+        "OMNVYXHOSHNURL",
+        "QZBUWPVZSXDWSB",
+        "JPWNMAPTZSNOOF",
+        "PYUSHNKNPOHWEZ",
+        "IAIWBAHUWORDTI"
+      ],
+      "median_candidates": 12.0
+    },
+    {
+      "name": "Steroids",
+      "n": 11,
+      "accuracy": 0.09090909090909091,
+      "correct_per_run": [
+        1,
+        1,
+        1
+      ],
+      "accuracy_per_run": [
+        0.09090909090909091,
+        0.09090909090909091,
+        0.09090909090909091
+      ],
+      "shortlisted_wrong": 0.8787878787878788,
+      "below25": 0.030303030303030304,
+      "family_recall": 0.1818181818181818,
+      "family_recall_per_run": [
+        0.18181818181818182,
+        0.2727272727272727,
+        0.09090909090909091
+      ],
+      "family_top1": 0.5454545454545454,
+      "family_top3": 0.8787878787878788,
+      "explicit_family_output": true,
+      "training_label_examples": 241,
+      "status": "muy_pocos",
+      "errors_total_runs": 30,
+      "errors_same_formula": 16,
+      "prediction_family_known": 13,
+      "errors_same_family": 3,
+      "confusions": [
+        [
+          "Phenolic acids (C6-C1)",
+          3
+        ],
+        [
+          "Linear polyketides",
+          3
+        ],
+        [
+          "Tryptophan alkaloids",
+          2
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CC(C=CC(=O)O)C1CCC2C3CCC4CC(O)CCC4(C)C3CC(O)C12C",
+        "predicted": "CC(O)(CCCCCCCCCCc1ccccc1)CC1(C)OC(=O)CC1O",
+        "true_formula": "C24H38O4",
+        "predicted_formula": "C24H38O4",
+        "key": "RFZOTNNDUHYGNN",
+        "rank": 14
+      },
+      "sources": {
+        "gnps": 4,
+        "massbank": 3,
+        "riken": 4
+      },
+      "members": [
+        "JERGUCIJOXJXHF",
+        "BHWXBRBFQBOUAF",
+        "DTXXSJZBSTYZKE",
+        "GDNGOAUIUTXUES",
+        "QEEBRPGZBVVINN",
+        "JMMOZGZYGBYHRY",
+        "CHSYXJNUOMUPOG",
+        "CKHSUZOTJQWRKZ",
+        "MRBBYYYXCVLILT",
+        "RFZOTNNDUHYGNN",
+        "WYFHJKKXWBYZIM"
+      ],
+      "median_candidates": 12.0
+    },
+    {
+      "name": "Stilbenoids",
+      "n": 4,
+      "accuracy": 0.4166666666666667,
+      "correct_per_run": [
+        3,
+        0,
+        2
+      ],
+      "accuracy_per_run": [
+        0.75,
+        0.0,
+        0.5
+      ],
+      "shortlisted_wrong": 0.5833333333333334,
+      "below25": 0.0,
+      "family_recall": 0.08333333333333333,
+      "family_recall_per_run": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "family_top1": 0.25,
+      "family_top3": 0.4166666666666667,
+      "explicit_family_output": true,
+      "training_label_examples": 31,
+      "status": "muy_pocos",
+      "errors_total_runs": 7,
+      "errors_same_formula": 5,
+      "prediction_family_known": 5,
+      "errors_same_family": 4,
+      "confusions": [
+        [
+          "Coumarins",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "COc1ccc(C2Oc3ccc(C=Cc4cc(O)cc(O)c4)cc3C2c2cc(O)cc(O)c2)cc1",
+        "predicted": "COc1cc(O)cc(C2c3cc(C=Cc4cc(O)cc(O)c4)ccc3OC2c2ccc(O)cc2)c1",
+        "true_formula": "C29H24O6",
+        "predicted_formula": "C29H24O6",
+        "key": "DIUAVRNYGXYOIE",
+        "rank": 4
+      },
+      "sources": {
+        "gnps": 3,
+        "massbank": 1
+      },
+      "members": [
+        "PHMHDRYYFAYWEG",
+        "QOINYOWYCFCIKF",
+        "DIUAVRNYGXYOIE",
+        "QFAPONVNJTUMHF"
+      ],
+      "median_candidates": 16.0
+    },
+    {
+      "name": "Tetramate alkaloids",
+      "n": 0,
+      "accuracy": null,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": null,
+      "shortlisted_wrong": null,
+      "below25": null,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": true,
+      "training_label_examples": 35,
+      "status": "sin_pruebas",
+      "errors_total_runs": 0,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": null,
+      "sources": {},
+      "members": [],
+      "median_candidates": null
+    },
+    {
+      "name": "Triterpenoids",
+      "n": 7,
+      "accuracy": 0.19047619047619047,
+      "correct_per_run": [
+        0,
+        4,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.5714285714285714,
+        0.0
+      ],
+      "shortlisted_wrong": 0.8095238095238095,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.2857142857142857,
+      "family_top3": 0.5714285714285714,
+      "explicit_family_output": true,
+      "training_label_examples": 123,
+      "status": "muy_pocos",
+      "errors_total_runs": 17,
+      "errors_same_formula": 11,
+      "prediction_family_known": 9,
+      "errors_same_family": 5,
+      "confusions": [
+        [
+          "Lignans",
+          2
+        ],
+        [
+          "Tryptophan alkaloids",
+          1
+        ],
+        [
+          "Coumarins",
+          1
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "CC1(C)CCC2(C(=O)O)C(O)CC3(C)C(=CCC4C5(C)CCC(O)C(C)(C=O)C5CCC43C)C2C1",
+        "predicted": "C#CCCCCOC(=O)CCC(C)C1CCC2C3C(O)CC4CC(O)CCC4(C)C3CC(=O)C12C",
+        "true_formula": "C30H46O5",
+        "predicted_formula": "C30H46O5",
+        "key": "MQUFAARYGOUYEV",
+        "rank": 3
+      },
+      "sources": {
+        "riken": 7
+      },
+      "members": [
+        "KSENPDOZJGRJHR",
+        "PMISPNORJONCHB",
+        "HNOSJVWYGXOFRP",
+        "MQUFAARYGOUYEV",
+        "DUXXSSRWDJUVQP",
+        "CTBHKOAPXBDFPX",
+        "MSHWJYPCLRLDEB"
+      ],
+      "median_candidates": 11.0
+    },
+    {
+      "name": "Tryptophan alkaloids",
+      "n": 49,
+      "accuracy": 0.20408163265306123,
+      "correct_per_run": [
+        10,
+        11,
+        9
+      ],
+      "accuracy_per_run": [
+        0.20408163265306123,
+        0.22448979591836735,
+        0.1836734693877551
+      ],
+      "shortlisted_wrong": 0.5714285714285714,
+      "below25": 0.22448979591836735,
+      "family_recall": 0.16326530612244897,
+      "family_recall_per_run": [
+        0.1836734693877551,
+        0.02040816326530612,
+        0.2857142857142857
+      ],
+      "family_top1": 0.5578231292517006,
+      "family_top3": 0.8707482993197279,
+      "explicit_family_output": true,
+      "training_label_examples": 1554,
+      "status": "dificil",
+      "errors_total_runs": 117,
+      "errors_same_formula": 77,
+      "prediction_family_known": 16,
+      "errors_same_family": 4,
+      "confusions": [
+        [
+          "Coumarins",
+          5
+        ],
+        [
+          "Anthranilic acid alkaloids",
+          3
+        ],
+        [
+          "Tyrosine alkaloids",
+          2
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "COc1ccc2[nH]cc(CCN=C(C)O)c2c1",
+        "predicted": "CC1C(c2ccccc2)CC(=O)N1CC(N)=O",
+        "true_formula": "C13H16N2O2",
+        "predicted_formula": "C13H16N2O2",
+        "key": "DRLFMBDRBRZALE",
+        "rank": 6
+      },
+      "sources": {
+        "gnps": 24,
+        "massbank": 14,
+        "riken": 11
+      },
+      "members": [
+        "DLNMLPGZHDNQEL",
+        "VJDUELIERLHSMS",
+        "YLJZYNYOFYSSNL",
+        "QXRUCDDVUMKOPI",
+        "BEMNJULZEQTDJY",
+        "OGDNVGGZDMABAV",
+        "OGMAILUUBOGDQX",
+        "BXLSCEOVEPCFSC",
+        "AJNMXMZCRHTBEH",
+        "NHICTGPJMRCKAC",
+        "AFTLYEDBVFGRNK",
+        "CVRNRZPPZIARBS",
+        "XQJYZVAEGGUODS",
+        "OGUCZBIQSYYWEF",
+        "VSZBNWQABZFXBX",
+        "JZKSIYFJGCTTET",
+        "JDZNIWUNOASRIK",
+        "NYEGGTZWUMXKRY",
+        "CLTKURJLSGQYAV",
+        "NEBKATBCBQBMFK",
+        "IIVYPXDZSMMASQ",
+        "KSQXIXWKDKFVFO",
+        "SXJCMGWZNMDXFB",
+        "BKRMCDAOAQWNTG",
+        "WYTGDNHDOZPMIW",
+        "QZUDBNBUXVUHMW",
+        "IPKZCLGGYKRDES",
+        "XCWPUUGSGHNIDZ",
+        "DRLFMBDRBRZALE",
+        "WSPOMRSOLSGNFJ",
+        "CZLWGXKWXLVFJU",
+        "JOYGWYISRWPUIM",
+        "KBUZBQVCBVDWKX",
+        "WWZKSWOOWPHMJO",
+        "IQPSEEYGBUAQFF",
+        "NNYBQONXHNTVIJ",
+        "LWAFSWPYPHEXKX",
+        "YREBJGUGKMXPGE",
+        "ALLQMEDAYDKMIO",
+        "SLVMESMUVMCQIY",
+        "RCEFXZXHYFOPIE",
+        "KIMKJIXTIWKABF",
+        "IHHMUBRVTJMLQO",
+        "HKSZLNNOFSGOKW",
+        "RRVQWUQWPISZCH",
+        "NKTORRNHKYVXSU",
+        "QOVZKYWGWRHLIT",
+        "LITYYRLWHAQJQS",
+        "YHMYGUUIMTVXNW"
+      ],
+      "median_candidates": 97.0
+    },
+    {
+      "name": "Tyrosine alkaloids",
+      "n": 20,
+      "accuracy": 0.3333333333333333,
+      "correct_per_run": [
+        7,
+        7,
+        6
+      ],
+      "accuracy_per_run": [
+        0.35,
+        0.35,
+        0.3
+      ],
+      "shortlisted_wrong": 0.5666666666666667,
+      "below25": 0.1,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.05,
+      "family_top3": 0.45,
+      "explicit_family_output": true,
+      "training_label_examples": 519,
+      "status": "pocos",
+      "errors_total_runs": 40,
+      "errors_same_formula": 27,
+      "prediction_family_known": 11,
+      "errors_same_family": 6,
+      "confusions": [
+        [
+          "Anthranilic acid alkaloids",
+          3
+        ],
+        [
+          "Tryptophan alkaloids",
+          3
+        ]
+      ],
+      "example": {
+        "kind": "error",
+        "true": "NCCc1ccc(O)c(O)c1",
+        "predicted": "NCC(O)c1ccc(O)cc1",
+        "true_formula": "C8H11NO2",
+        "predicted_formula": "C8H11NO2",
+        "key": "VYFYYTLLBUKUHU",
+        "rank": 2
+      },
+      "sources": {
+        "gnps": 4,
+        "massbank": 12,
+        "riken": 4
+      },
+      "members": [
+        "SLRYMOUSQMDJPH",
+        "BYJAVTDNIXVSPW",
+        "VYFYYTLLBUKUHU",
+        "DFJSJLGUIXFDJP",
+        "XXPANQJNYNUNES",
+        "YECBIJXISLIIDS",
+        "YYCRAERBSFHMPL",
+        "LBOJYSIDWZQNJS",
+        "RUTYAHFAKWVMNH",
+        "JWJCTZKFYGDABJ",
+        "ZBILSSSEXRZGKS",
+        "WJBLNOPPDWQMCH",
+        "JJGYGPZNTOPXGV",
+        "VZTUIEROBZXUFA",
+        "HRSANNODOVBCST",
+        "KDFKJOFJHSVROC",
+        "GVVXPMORGFYVOO",
+        "HOPAEXGXDXUDED",
+        "HORZNQYQXBFWNZ",
+        "WSVWKHTVFGTTKJ"
+      ],
+      "median_candidates": 84.5
+    },
+    {
+      "name": "Xanthones",
+      "n": 1,
+      "accuracy": 0.0,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shortlisted_wrong": 1.0,
+      "below25": 0.0,
+      "family_recall": 0.0,
+      "family_recall_per_run": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "family_top1": 0.0,
+      "family_top3": 0.0,
+      "explicit_family_output": true,
+      "training_label_examples": 22,
+      "status": "muy_pocos",
+      "errors_total_runs": 3,
+      "errors_same_formula": 1,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": {
+        "kind": "error",
+        "true": "COC(=O)c1cc(O)cc2oc3cc(C)cc(O)c3c(=O)c12",
+        "predicted": "CCC(CS(=O)(=O)Nc1nsc2ccccc12)OC",
+        "true_formula": "C16H12O6",
+        "predicted_formula": "C12H16N2O3S2",
+        "key": "MJOGVUMPZLEYIH",
+        "rank": 11
+      },
+      "sources": {
+        "riken": 1
+      },
+      "members": [
+        "MJOGVUMPZLEYIH"
+      ],
+      "median_candidates": 37.0
+    },
+    {
+      "name": "β-lactams",
+      "n": 0,
+      "accuracy": null,
+      "correct_per_run": [
+        0,
+        0,
+        0
+      ],
+      "accuracy_per_run": null,
+      "shortlisted_wrong": null,
+      "below25": null,
+      "family_recall": null,
+      "family_recall_per_run": null,
+      "family_top1": null,
+      "family_top3": null,
+      "explicit_family_output": true,
+      "training_label_examples": 36,
+      "status": "sin_pruebas",
+      "errors_total_runs": 0,
+      "errors_same_formula": 0,
+      "prediction_family_known": 0,
+      "errors_same_family": 0,
+      "confusions": [],
+      "example": null,
+      "sources": {},
+      "members": [],
+      "median_candidates": null
+    }
+  ],
+  "family_count": 53,
+  "families_with_cases": 50,
+  "family_assignments": "Independent computational annotations from Zenodo 20042904; not human-curated truth",
+  "exact_identity": "Competition identity: stereo removed, canonical tautomer, InChIKey14",
+  "probability": "Observed mean exact-identification rate across three frozen runs; not calibrated future probability",
+  "family_recall_definition": "Among molecules annotated in a family, fraction whose spectral head flags that family at sigmoid>=0.5; multiple labels allowed",
+  "public_midx_base_evaluated": false,
+  "exploratory_reused_panel": true,
+  "membership_can_overlap": true,
+  "training": false,
+  "scoring_data_unchanged": true,
+  "source_hashes": {
+    "molecular_results.json": "dc5321c3c5811310e21d42c50b845884297a2ba32b66003574294bc80819d3f2",
+    "reference_annotations.json": "108b7dadc9abe15f1150a157db1f4b477a0d6f67fcc95013e42aade034daa95c",
+    "family_probabilities.npz": "021e893692402a886c7d037b7e8e49ad60097ca10133da7571fe2a2652ffdd9f"
+  }
+}

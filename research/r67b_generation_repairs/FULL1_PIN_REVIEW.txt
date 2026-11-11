@@ -1,0 +1,34 @@
+R67B — búsqueda de pin previo de FPNet full1 sin descargar pesos
+5 noviembre 2026, solo lectura pública.
+
+No se encontró SHA256 completo previo del peso full1 en las fuentes consultadas.
+No sustituir el hash histórico parcial por una afirmación de integridad completa.
+
+Evidencia:
+- Recibo histórico local R61 output_v1_extra/v43_mounted_input_hashes.json:
+  casmi26-fpnet-full1/fpnet_full1.pt, 198791233 bytes,
+  sha256_head_tail=9f3d11798b4e9051bdc1bff3478fe0a7a81b865a6ba84f3b5194ee0511f44256,
+  full=false.
+- MANIFEST.json público actual: 45195 bytes, 137 entradas, SHA256
+  2593c1e95b989309e9c5057d1c00216c22c75f50d87a960b363d24f99f1bad8f.
+  No tiene una entrada full1.
+- dataset_list_files actual confirma el archivo de 198791233 bytes en la ruta
+  esperada. Metadata expone nombre, fecha y tamaño, no hash de contenido. No se
+  descargó ese peso.
+- README público actual declara cobertura del manifiesto limitada a los primeros
+  134 archivos y los tres del modelo propio. No pretende inventariar todos los
+  recursos actuales. La ausencia de full1 no prueba corrupción.
+
+Procedimiento mínimo honesto: verificar ruta única, bytes y fingerprint head/tail
+con el mismo algoritmo histórico antes de usarlo; calcular y registrar SHA256 del
+archivo montado completo para fijarlo de ahora en adelante. Este SHA completo
+nuevo es una huella de la ejecución actual, NO una igualdad contra un pin previo
+que no tenemos. Si falla el tamaño o la huella parcial previa, detener el uso.
+
+Fuentes/snapshots:
+https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+research/r67b_generation_repairs/current_asset_manifest/MANIFEST.json
+research/r67b_generation_repairs/current_asset_manifest/README.md
+research/r67b_generation_repairs/current_asset_manifest/files_page1.json
+
+No pesos descargados, no predicciones ejecutadas, no panel/etiquetas abiertos.

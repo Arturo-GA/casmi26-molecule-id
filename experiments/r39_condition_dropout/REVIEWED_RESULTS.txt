@@ -1,0 +1,62 @@
+R39 — entrenamiento pareado completo y revisado
+2026-11-04T06:21:38.332201+00:00
+
+PREGUNTA Y EJECUCIÓN
+¿Se puede reducir la dependencia de datos de energía e instrumento sin dañar los casos completos?
+Dos copias idénticas de R34, ajustadas en 32768 identidades fit y 23933 esqueletos.
+Mismos pares reales, negativos y objetivos; 2 épocas, 4169 pasos y 131072 vistas por brazo.
+Una continúa con datos completos; otra recibe, con igual probabilidad, las cuatro condiciones de presencia de metadatos.
+No se inventaron espectros, fórmulas ni etiquetas de energía. Se entrenó toda la red espectral y cabezas estructurales.
+Tiempo de entrenamiento y selección interna: 35.62 minutos; pico GPU 1.041GiB; CPU1.
+Épocas elegidas únicamente con el interno observado de1024 identidades: {'clean_continue': 2, 'condition_dropout': 2}
+
+DESARROLLO OBSERVADO — 4096 consultas, candidatos públicos, ventana20ppm
+MRR pondera la posición de la respuesta; Top1 reparte los empates. Estos valores NO son puntajes Kaggle.
+Original conserva los metadatos disponibles:3755 consultas tienen alguna CE conocida y4081 algún instrumento conocido.
+No todas las consultas originales tienen ambos campos completos. Las ausencias previas se conservan.
+Método / condición | MRR@25 | Top1 | Top3 | Recall@25
+R34 inicial / original | 0.337024 | 18.9414% | 39.3742% | 84.0465%
+clean_continue / original | 0.344616 | 19.8496% | 39.8820% | 84.0465%
+condition_dropout / original | 0.338300 | 19.2832% | 39.3701% | 83.4117%
+R34 inicial / hide_ce | 0.227392 | 10.6122% | 25.3931% | 72.3033%
+clean_continue / hide_ce | 0.227391 | 10.6415% | 25.5469% | 72.2545%
+condition_dropout / hide_ce | 0.323532 | 17.9608% | 37.2827% | 82.4107%
+R34 inicial / hide_instrument | 0.091832 | 3.5462% | 8.7980% | 41.0500%
+clean_continue / hide_instrument | 0.090269 | 3.4685% | 8.7318% | 40.9032%
+condition_dropout / hide_instrument | 0.326103 | 18.1683% | 37.7486% | 82.2705%
+R34 inicial / hide_both | 0.068031 | 2.6917% | 6.1857% | 32.4075%
+clean_continue / hide_both | 0.070972 | 2.8582% | 6.4857% | 33.7010%
+condition_dropout / hide_both | 0.302251 | 16.2843% | 34.7294% | 80.9766%
+
+Contraste principal dropout frente a continuación limpia sin ambos metadatos: {'delta': 0.23127974191782896, 'ci95': [0.22154590783467137, 0.241092800362828]}
+Protección de entradas originales (margen predefinido1 punto porcentual enMRR/Top1): {'initial': {'mrr': True, 'top1': True}, 'clean_continue': {'mrr': True, 'top1': True}}
+Pasar ese margen NO significa ausencia de daño. Dropout frente a continuación limpia en original: {'mrr25': {'delta': -0.0063165546630526755, 'ci95': [-0.009486298520472673, -0.0032232681373065247]}, 'top1': {'delta': -0.0056640625, 'ci95': [-0.010736219206940846, -0.0007254265995573592]}, 'top3': {'delta': -0.005118815104166666, 'ci95': [-0.011078659136733959, 0.0005342016110898744]}, 'recall25': {'delta': -0.00634765625, 'ci95': [-0.010917163055920633, -0.001942113122963918]}}
+Decisión preinscrita de robustez: POSITIVE_ROBUSTNESS_COMPONENT
+
+TRANSFERENCIA A BASE FUERTE — 384 moléculas R10 previamente observadas
+Mismos pools R37, slots protegidos y pesoRRF fijo0.10, sin elegir nuevos pesos con respuestas.
+La columna base es el desempeño local del código de referencia pública0.479, no su puntaje LB.
+Con alfa0.10, los dos primeros slots soportados quedan fijos por álgebra deRRF: Top1 es invariante por diseño.
+Este brazo mide cambios en el resto del orden. La red sola se informa por separado en external_results.json.
+Método | MRR@25 | Top1 | Top3 | Recall@25
+base | 0.421494 | 34.3750% | 45.0521% | 65.3646%
+initial | 0.421718 | 34.3750% | 45.0521% | 65.6250%
+clean_continue | 0.421700 | 34.3750% | 45.0521% | 65.6250%
+condition_dropout | 0.421976 | 34.3750% | 45.0521% | 65.8854%
+Dropout menos base: {'delta': 0.00048213486392834217, 'ci95': [-4.5129039420233795e-06, 0.001144253136298376]}
+Dropout menos R34 al mismo peso: {'delta': 0.00025818864362546647, 'ci95': [-2.7273980070424154e-05, 0.0006822509004401382]}
+Decisión de transferencia: EXTERNAL_INCREMENT_NOT_ESTABLISHED
+Red sola, diagnóstico descriptivo adicional posterior: {'original_R34_solo': {'n': 384, 'mrr25': 0.08110995846438769, 'top1': 0.0234375, 'top3': 0.07552083333333333, 'recall25': 0.4296875}, 'clean_continue_solo': {'n': 384, 'mrr25': 0.08024717620281142, 'top1': 0.020833333333333332, 'top3': 0.07552083333333333, 'recall25': 0.4322916666666667}, 'condition_dropout_solo': {'n': 384, 'mrr25': 0.08440944128044775, 'top1': 0.0234375, 'top3': 0.07552083333333333, 'recall25': 0.4322916666666667}}
+Cambio red sola dropout menos red inicial: {'delta': 0.0032994828160600605, 'ci95': [-0.008458913180683977, 0.017435238273983328]}
+Ese contraste posterior no eligió pesos ni modificó predicciones; no es confirmación nueva.
+
+LÍMITES Y CIERRE
+Desarrollo reutilizado; no es confirmación independiente. El catálogo propio incluye estructuras verdaderas por procedencia.
+Ocultar metadatos conserva la física del espectro y no prueba traslado entre instrumentos.
+R10 tiene energía ausente y limitación histórica de candidatas ICE/GL; casi todas las consultas son Orbitrap.
+Los raros continúan con soporte insuficiente para afirmar generalización universal.
+El experimento no genera moléculas ausentes del catálogo. No demuestra la intuición de un experto ni una medalla.
+Auditoría propia: código/entradas congeladas, selección interna recalculada, scores/rankings/IC95 recalculados,
+inferencia GPU repetida y medias externas reproducidas. No es una revisión de una persona o agente externo.
+Reservas R32/R27fold0/R21/R22 intactas. Sin NIST, nuevos datos, Kaggle, submission o automatización.
+No se promovió ningún cambio a la base pública. R30-R39 cerrado; R40 no iniciado.

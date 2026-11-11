@@ -1,0 +1,47 @@
+R42 — Afinado de bits discriminantes de isomeros, protocolo antes de entrenar.
+
+Hipotesis: las diferencias de subestructura entre rivales de igual formula reciben
+poco peso frente a los bits comunes. Una perdida equilibrada sobre esas diferencias
+puede mejorar el orden, sin modificar las candidatas ni usar su formula en inferencia.
+La exactitud binaria cercana al azar tambien puede ser calibracion; el control con
+bits aleatorios de igual clase/cantidad es necesario para separar ambos efectos.
+
+Tres brazos, misma inicializacion R34pretrained, mismas vistas reales, negativos,
+orden de minibatches y presupuesto: continue (objetivoR34), random_bits (masBCE
+equilibrada de bits aleatorios) y discriminative_bits (masBCE equilibrada en las
+diferencias con el vecino fit de igual formula mas parecido). Peso extra0.25 fijado;
+sin busqueda. La perdida extra usa logits corregidos por positive_weight, promediados
+entre las dos vistas; BCE equilibrada positivos/negativos que existan, luego consulta.
+No usar etiquetas externas para entrenar ni elegir hiperparametros.
+
+Preparar vecinos con solo106531identidades fitR34. Excluir huella identica y propia.
+Seleccionar8192fit con mayor cercania estructural, desempate hash, y8192fit diferentes
+por hash con rival. Negativos de ranking: vecino primero mas los originales R34,
+hasta8; misma lista en los tres brazos. Cuatro epocas con vistas reales R34ep0-3;
+65536presentaciones de identidad y131072vistas por brazo. Sin augmentation inventada,
+sin NIST, sin molecule_id como predictor. No usar ningun SMILES de reserva.
+
+AdamW nuevo lr5e-5,weight_decay.01, warmup5%,coseno a1e-5; FP32,CPU1,GPU6GiB.
+Seleccion:1024internas previamente seleccionadas por hash enR39; maximizar MRR25
+condicional a formula en la lista PUBLICA20ppm, solo consultas con>=2candidatas y
+respuesta presente. Guarda:MRR abierta >= inicial-.01. Epoca0 admisible; empate
+conserva la anterior. La formula aqui es un diagnostico oracular de seleccion, no
+entrada ni filtro del predictor desplegable. Cada brazo elige con el mismo criterio.
+
+Evaluacion final:4096desarrollo observado, listas R35/R36 intactas y todos los
+espectros elegidos antes. Primaria: MRR dentro de formula en listas publicas frente
+a continue y random_bits; gana si delta>=.005 e IC95por scaffold>0 en ambos,
+MRR/Top1abiertas no inferiores en mas de.01 a los dos controles y al inicio.
+Reportar abierto, rivalcercano, cantidad de bits y rareza; no promover por subgrupo.
+Controles espectrales si supera gate: permutar logits entre consultas compatibles
+por formula/aducto/instrumento, reportar cuantos cambios efectivos se pudieron hacer.
+Externo R10/R37 ya observado: diagnostico en solitario y fusion FIJAalpha.20,offset3,
+sin busqueda de pesos, con slots no soportados/protegidos intactos. Reportar que es
+base0.479, no0.480; no llama confirmacion. Alpha.20 puede mover Top1; queda fijado
+antes de nuevos resultados. La adopcion sobre0.480 requiere el siguiente paso.
+
+Antes de correr: verificacion de particiones, objetivos, mascaras igualadas, fuente
+checkpoint, actualizacion de todos los parametros entrenables y ejecucion GPU corta.
+Preservar resultados y codigo una vez congelados. Una ejecucion, sin reintento ciego;
+checkpoint por epoca y cada500pasos, limite4hentrenamiento. Si falla un gate, registrar
+y elegir otra hipotesis del ciclo; no ajustar sobre el desarrollo ya medido.

@@ -1,0 +1,34 @@
+R67-B Engine1: evaluación congelada antes de leer predicciones o respuestas
+
+Alcance: Engine1 V1FE exacto de la base0.480, tres brazos baseline_observer,
+mass_delta_only y reverse_order_only. No es la fusión completa0.480 ni Kaggle.
+PanelNP20,12estructuras retiradas y8controles; grupos ocultos hasta evaluación.
+
+Primaria: número de12retiradas cuya identidad métrica aparece en propuestas
+generadas aceptadas(pid<0), con ruta trazada desde semilla admitida. Secundarias:
+producción antes de filtros/rechazos,Top25,Top1,MRR25 después del rankingEngine1;
+fijados/perjudicados por reparación. En8controles: ranking y daño. Total20 es mezcla
+diseñada, no estima rendimiento competitivo. No elegir pesos/brazo tras evaluar.
+
+Antes de unir verdad: verificar hash explícito del freeze r67b_complete.json y
+todos sus archivos; recibos main_library/external_library/main_pool/analog_seeds,
+contadores coherentes,status=PASS y remaining_forbidden=0. Para main_pool se
+auditan ventanas consultadas y candidate_checks, no se afirma haber filtrado
+globalmente el catálogo entero. Referencias main y external deben estar presentes.
+Veinte consultas por brazo; masaobjetivo y pool
+recuperado idénticos entre brazos. Recalcular identidades desde SMILES. Toda
+propuesta generada debe corresponder a producto aceptado trazado y padre permitido.
+Recuperados y semillas nunca contienen máscara. Top25 debe ser exactamente
+ranked_top60[:25], conservando orden y deduplicación original de Engine1. La
+evaluación NO añade deduplicación canónica: aliases métricos consumen los mismos
+puestos originales y se contabilizan como diagnóstico. Los recibos de referencias son atestaciones runtime;
+los SMILES recuperados y semillas exportados sí se comprueban independientemente.
+
+Escribir LABEL_JOIN_GATE antes de abrir respuestas. Luego verificar hash del
+archivo privado, alineación20 y grupos12/8. Conservar todos los denominadores,
+listas cortas y fallos. Agregados públicos y desglose por caso privado. No ajustar
+alfa, no bootstrap de confirmación ni entrenamiento. N12/N8 es diagnóstico.
+
+No ejecutar sin aviso del root tras freeze; exige --ack-after-root-freeze-notice
+y --freeze-sha256 HASH. El código se prepara ahora, sin leer predicciones ni
+respuestas. Sin GPU, otras reservas, envío o nuevos modelos.

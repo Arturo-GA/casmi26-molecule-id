@@ -1,0 +1,79 @@
+R26 — Incertidumbre suave, con todo el espectro
+2 noviembre 2026. COMPLETE_AUDITED. Hipótesis principal NOT_ESTABLISHED.
+
+DECISIÓN
+La regla de ponderación por incertidumbre no demuestra mejora y no se adopta.
+No entrenar una red ni gastar GPU/submissions para escalar este resultado.
+El control de presencia de masas sugiere otra pregunta, todavía exploratoria:
+si esa señal se conserva con espectros predichos y aporta algo a la base fuerte.
+
+DISEÑO Y DATOS
+Protocolo y selección fijados antes de puntuar. RIKEN:101moléculas,42fórmulas,
+61pares,125condiciones;233registros de consulta,250decisiones dirigidas.
+Las consultas tienen hashes de contenido ausentes de todo registro puntuado
+en R24/R25. No son moléculas nuevas: sus identidades ya eran conocidas.
+Se comparan dos candidatas conocidas con dos referencias espectrales medidas
+por candidata, en la misma fuente/instrumento/aducto/modo/energía.
+Sin IDs de adquisición no se certifica independencia experimental de registros.
+Enveda no ofrece pares de consulta nueva elegibles en esta definición.
+
+Calibración del ruido:3000condiciones;918fórmulas para ajuste,214para diagnóstico,
+disjuntas entre sí y de las42evaluadas. No usar sus resultados para ajustar
+hiperparámetros.17curvas globales/por condición de varianza vs intensidad.
+Regla primaria:75%varianza de la curva,25%varianza de referencias A/B; peso
+inverso de desviación, mediana normalizada y recorte[0,25;4]. Ningún pico eliminado.
+Una calibración de variación no es una probabilidad de identificar correctamente.
+
+RESULTADOS (PROMEDIO POR PAREJA Y DESPUÉS FÓRMULA)
+                              Media     IC95
+L1 completo                   86,95%    [80,36;92,50]
+Coseno lineal                 86,95%    [80,57;92,47]
+Coseno raíz                   87,31%    [80,77;92,80]
+L1 de raíces                  85,60%    [78,50;91,63]
+Peso por intensidad           86,81%    [79,61;93,00]
+Peso por ruido global         84,95%    [77,66;91,31]
+Peso por incertidumbre suave  84,95%    [77,66;91,31]
+Mismos pesos permutados       79,82%    [72,14;86,74]
+Presencia de masas            91,10%    [87,21;94,68]
+
+Primaria suave menos L1: -2,00puntos; IC95[-6,29;+2,71].7decisiones corregidas,
+11dañadas. Por mitades de21fórmulas:+0,55y-4,55puntos, señal inestable.
+Suave menos coseno raíz:-2,36puntos;IC95[-6,64;+2,46].4corregidas,11dañadas.
+Ninguno de los4contrastes principales tiene límite inferior CI98,75>0;
+el criterio previo NO se cumple. No confundir promedio inferior con daño
+estadísticamente demostrado: ambos intervalos anteriores incluyen cero.
+
+PISTA EXPLORATORIA, NO NUEVA BASE
+El control de presencia fue prefijado; sus contrastes específicos se calcularon
+después y no sustituyen a la hipótesis principal. Presencia menos coseno raíz:
++3,80puntos,IC95[+0,23;+8,63];7decisiones corregidas,2dañadas. Presencia menos
+L1:+4,15puntos,IC95[+0,62;+8,93];10corregidas,2dañadas. Los intervalos no corrigen
+la elección posterior de esta observación entre varios resultados.
+Al permutar intensidades y conservar masas, presencia queda idéntica91,10% y
+coseno raíz88,59%. Este control conserva información y NO debe dar azar50%.
+La presencia medida en una referencia verdadera no equivale a poder predecir
+esos fragmentos a partir de un candidato ni a mejorar el ranking comunitario.
+No atribuir estos porcentajes al modelo Kaggle o a identificación abierta.
+Tampoco comparar directamente con R25 porque cambió el panel.
+
+AUDITORÍA
+233consultas nuevas por hash,125condiciones de referencia/consulta,
+3000grupos de calibración y separación de fórmulas verificadas.
+17curvas reconstruidas,303bins de ruido recalculados,4500márgenes recomputados
+independientemente,26resúmenes/intervalos reproducidos. PASS.
+Auditoría mediante código separado del mismo asistente, no revisión externa.
+Control sintético detectó y corrigió antes del cálculo real un conteo booleano
+en la similitud de presencia; todas las predicciones reales usan el conteo numérico.
+
+RECURSOS Y ESTADO
+Solo CPU1hilo; cálculo principal4,891s, auditoría10,094s. Censo persistido11,281s;
+programación, preparación y revisión adicionales. Ver RUN_NOTES.txt.
+Sin GPU, entrenamiento neuronal, notebook, submission, NIST, upload o Git push.
+R21/R22 pausados; no se abrieron sus reservas. No quedó proceso R26 activo.
+Claude Desktop: ventana encontrada y lanzamiento/restauración solicitados;
+interfaz sin campo de texto y error de captura/geometría. No se pudo verificar
+que la vista Code quedara lista para pegar; no se envió el prompt.
+
+Informe autocontenido REPORT.html; protocolo, código, parámetros y hashes
+preservados. evaluation.json mantiene estado/timestamp previos a auditoría;
+state.json y results/audit.json registran el cierre.

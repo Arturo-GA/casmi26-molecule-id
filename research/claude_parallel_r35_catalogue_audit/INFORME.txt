@@ -1,0 +1,461 @@
+AUDITORÍA INDEPENDIENTE DEL CATÁLOGO Y DE LA RECUPERACIÓN POR MASA/ADUCTO (R35)
+Claude, revisor paralelo. 2026-11-03, 19:54–21:00 UTC (14:54–16:00 Perú).
+Encargo: research/CLAUDE_PARALELO_R35_CATALOGO.txt. Hipótesis previas registradas en
+HIPOTESIS_PREVIAS.txt antes de abrir un solo archivo de experiments/r35_open_retrieval/.
+Todo en solo lectura; escribo únicamente en esta carpeta. Un hilo de CPU, sin GPU, sin Kaggle,
+sin red salvo tres páginas públicas de COCONUT (citadas en §3). Reservas no abiertas.
+
+QUÉ LEÍ Y QUÉ NO
+Leí: PROTOCOL.txt, catalogue.py, retrieval.py, preflight.py, freeze.py, run.py, launch.ps1,
+check_pipeline.py, analyze.py, audit_ranking.py, RUN_FREEZE.json, checks/*.json,
+inputs/query_manifest.json, launch_receipt.json y el estado de progreso de R35 (etapa, contadores
+de filas); R34 RESULTS/NEXT_STEPS/PROTOCOL/config/COMPLETED_REVIEW; R32 PROTOCOL, MODEL_AND_DATA,
+PREPARATION_AMENDMENT, census.json, coverage.json, target_contract.json, census.py, prepare.py;
+tools/metric_key.py; docs/VALIDATION.md §1–3; STATUS.txt. No leí RESULTS.json ni RESULTS.txt de
+R35 (no existen aún: sigue construyendo el catálogo), ni ranking/, ni results/, ni predicciones.
+No abrí R32 sealed/, R27 confirmation/fold0, R21/R22 ni ninguna reserva. No descargué datasets.
+
+RESUMEN EN CINCO LÍNEAS
+1. No hay inserción de la respuesta ni filtro por fórmula gold en la recuperación: lo verifiqué por
+   código y recalculando los neutros guardados (coinciden con mi implementación en 1.9e-7 Da).
+2. La cobertura del catálogo unión es 100 % por construcción (4 096/4 096), y la cobertura de
+   ventana que R35 va a informar está preseleccionada por un filtro aguas arriba que usa la
+   fórmula verdadera: predigo 99,98 % a 20 ppm. El gate "cobertura ≥ 0,60" no puede fallar.
+3. Un fallo confirmado y con causa exacta: el filtro de calidad de R32 no comprueba las filas cuya
+   columna precursor_error_ppm es nula; el panel heredó 3 vistas así y son exactamente las 3 vistas
+   cuya masa está fuera de 20 ppm (una a 118 156 ppm), con una consulta irrecuperable a cualquier
+   tolerancia.
+4. La aritmética de masa, aductos, ppm, polaridad y precisión está correcta; el riesgo real no es
+   la conversión sino la anotación, y en el instrumento del test (timsTOF, 100 % de las 1 213 filas
+   visibles) la anotación es limpia: 589 076 filas [M+H]+ timsTOF, todas dentro de 10 ppm.
+5. Abrir la recuperación multiplica el pool por ~5 y el 63 % de las rivales nuevas NO son isómeros
+   de la fórmula verdadera. El siguiente ensayo debe separar esas dos pérdidas antes de construir
+   cualquier especialista en isómeros; se puede hacer con los propios archivos de R35 y cero GPU.
+
+==================================================================================================
+1. ¿ES LA UNIÓN TRAIN PÚBLICO + COCONUT UN CATÁLOGO FIJADO E INDEPENDIENTE DE CADA RESPUESTA?
+==================================================================================================
+
+1.1 HECHOS — independencia del código (verificado leyendo las cuatro rutas)
+- catalogue.sources() lee exactamente dos tablas: metric_keys.parquet (normalized_smiles,
+  metric_key) y coconut_structures.parquet (canonical_smiles, exact_mass). Ningún archivo de
+  consultas, paneles, folds, identidades o predicciones entra en la construcción.
+- catalogue.build() materializa representaciones en SQLite con el SMILES canónico sin estéreo como
+  clave primaria, escribe representations.parquet + fingerprints.npy y fija sus sha256 en
+  manifest.json. No hay ninguna ruta que añada una estructura por consulta ni que compare con una
+  respuesta. La construcción falla si ya existe un manifest (no se re-escribe en silencio).
+- retrieval.prepare_queries() lee de packed_metadata.parquet solo precursor_mz y adduct. No lee
+  fórmula, clave, SMILES, fuente, masa teórica ni precursor_error_ppm.
+- retrieval.score() verifica los sha256 del catálogo antes de puntuar y guarda las listas con
+  status RANKINGS_FROZEN_BEFORE_LABEL_JOIN. analyze.py vuelve a verificar esos hashes y escribe
+  checks/label_join_started.json antes de tocar una etiqueta. audit_ranking.py reconstruye los
+  conjuntos de candidatas por fuerza bruta sobre todas las masas, sin etiquetas.
+- Verificación propia, no del código de R35: recalculé con mi propia tabla monoisotópica los
+  neutros de las 8 192 vistas de cada panel. Coinciden con los guardados en
+  inputs/{panel}_observed.npz con error máximo 1,94e-7 Da; el vector de índices de aducto es
+  idéntico; y las dos vistas de cada consulta pertenecen a la identidad de esa consulta
+  (comprobado contra molecule.npy / molecule_index). Esto valida además el mapeo índice→aducto,
+  que el preflight de R35 no comprueba (solo comprueba las constantes).
+  → NO hay inserción (H2 refutada) y NO hay filtro por fórmula gold en la recuperación (H3,
+    parte de recuperación, refutada).
+
+1.2 HECHOS — la cobertura es por construcción, no un resultado
+- Las 4 096 identidades de desarrollo y las 4 096 internas están en la caché pública de train
+  (E00) y TODAS tienen al menos una representación que sobrevive a los filtros de dominio
+  → cobertura del catálogo unión = 4 096/4 096 en ambos paneles (recuento propio).
+- 913 claves métricas de train se pierden enteras por el dominio (carga/radical, tamaño,
+  elementos). Ninguna es del panel.
+- Diagnóstico "COCONUT solo": 218/4 096 identidades de desarrollo (5,32 %) y 378/4 096 internas
+  (9,23 %) tienen su bloque de conectividad en filas de COCONUT aceptadas. Las 218 son además
+  estructuras de train (las consultas vienen de train), así que ese brazo no mide recuperación de
+  estructuras no vistas: mide ordenación en un pool más pequeño para las identidades que además
+  son productos naturales publicados. El protocolo ya lo dice; conviene que el informe final no lo
+  presente como evidencia de clase 3.
+- Raras: 129 de desarrollo, de las cuales 30 en COCONUT; 57 internas, 14 en COCONUT.
+
+1.3 HECHOS — multiplicidad de alias, tautómeros y representantes
+- La regla del protocolo es máximo sobre las representaciones públicas de una identidad, y favorece
+  a quien tenga más representaciones. Medida: en el panel de desarrollo 4 075 claves tienen 1 sola
+  representación de train y 21 tienen 2 (interno: 4 052/40/4). En todo train, 2 940 claves tienen
+  ≥ 2 (máximo 8). El sesgo por multiplicidad de train en el panel es, por tanto, marginal.
+- COCONUT sí aporta multiplicidad: sus 738 827 filas colapsan en 473 316 representaciones únicas
+  aceptadas (241 973 filas aceptadas son SMILES repetidos dentro de COCONUT) y 24 767
+  representaciones son compartidas con train. Las identidades con muchos estereoisómeros
+  publicados reciben más intentos de máximo. Afecta sobre todo a productos naturales, no al panel.
+- COCONUT no toma alias del train, verificado de dos maneras: (a) por código, solo lee
+  canonical_smiles; (b) la deduplicación usa el SMILES canónico sin estéreo que calcula el mismo
+  RDKit en ambos lados, de modo que una fila "compartida" es literalmente la misma cadena, no una
+  cadena de train importada. (H15 refutada.)
+- La clave almacenada para una fila compartida es la metric_key de E00 (train se procesa primero),
+  que es exactamente lo que metric_key() devolvería. Comprobé que ningún SMILES despojado de train
+  corresponde a dos claves métricas distintas (0 casos), así que el assert de build() es seguro.
+  (H5 refutada.)
+
+1.4 FALLO CONFIRMADO — preselección dependiente de la etiqueta, con un hueco
+- R32 filtró filas por calidad con esta condición (census.py): rechaza si
+  `err is not None and isfinite(err) and abs(err) > 20`, donde err es precursor_error_ppm, columna
+  que solo existe porque se conoce la fórmula verdadera. Es decir: las consultas del panel están
+  preseleccionadas para ser recuperables por masa. Mi predicción independiente de la cobertura de
+  ventana lo confirma: 20 ppm → 4 095/4 096 (99,976 %); 10 ppm → 4 083/4 096 (99,68 %);
+  30 ppm → 4 095/4 096. El gate del protocolo (cobertura de ventana ≥ 0,60) es inalcanzable por
+  abajo: no aporta información sobre la recuperación. (H1 confirmada; H3 confirmada en su parte de
+  preselección.)
+- El hueco: las filas con precursor_error_ppm NULO no se comprueban contra ninguna masa. En train
+  hay 4 286 filas así (0,17 %), ninguna de timsTOF (massbank 3 170, mona 746, pluskal 215,
+  gnps 91, riken 64), y su error real es enorme: mediana 551 ppm, 2 576 por encima de 20 ppm y 560
+  por encima de 1 000 ppm.
+- Consecuencia medida en el panel: el panel de desarrollo heredó 3 vistas con columna nula, y son
+  exactamente las 3 vistas cuya masa implícita está fuera de 20 ppm (máximo 118 156 ppm, es decir
+  11,8 % de error; dos [M-H]- y una [M+H]+, las tres de massbank, instrumentos LC-ESI-ITFT y
+  LC-ESI-QIT). Una consulta queda irrecuperable a cualquier tolerancia. El panel interno heredó 5
+  vistas nulas y tiene 1 vista a 20,55 ppm.
+- Dato adicional sobre la misma columna: declara 117 525 filas por encima de 20 ppm, mientras mi
+  recálculo independiente encuentra 63 276. La columna declarada y una comprobación de masa no son
+  intercambiables; usarla como gate no equivale a verificar la masa.
+- Impacto sobre las conclusiones de R35: 1 consulta de 4 096. No justifica detener la corrida; sí
+  hay que registrarlo y arreglarlo antes de cualquier confirmación (ver §5.3).
+
+==================================================================================================
+2. MASA EXACTA, PRECURSOR, ADUCTO, PPM, POLARIDAD, PRECISIÓN Y "DOS VISTAS"
+==================================================================================================
+
+2.1 HECHOS — la conversión está bien hecha
+- Tabla de desplazamientos de R35 frente a la mía (construida con masas monoisotópicas NIST, no
+  con RDKit): diferencia máxima 1,94e-7 Da sobre los 10 aductos, es decir 0,0004 ppm a 500 m/z.
+  La corrección del electrón está presente en los diez. Olvidarla costaría 5,49e-4 Da = 1,1 ppm a
+  500 m/z y 0,55 ppm a 1 000: tolerable a 20 ppm, no a 2. (H8 refutada.)
+- El preflight de R35 ya compara su tabla con una implementación pública independiente
+  (research/b416/.../casmi/chem.py, sha 99474f23…) con error 5,1e-9 Da. Mi tabla es una tercera
+  implementación y concuerda.
+- La ventana se aplica como ppm del precursor OBSERVADO convertido a Da y centrada en la masa
+  neutra del candidato, que es la convención correcta: para aductos monoméricos de carga 1 no hay
+  ambigüedad entre "ppm sobre el m/z" y "ppm sobre la masa neutra" más allá del propio
+  desplazamiento. (H9 refutada.) El dominio excluye dímeros y multicargas, donde esa ambigüedad sí
+  importaría, y el test visible no contiene ninguno (§2.3).
+- La búsqueda binaria sobre masas ordenadas y la unión de las dos vistas están comprobadas por el
+  preflight contra una admisión exhaustiva, incluidos los bordes, y audit_ranking.py repite 32
+  consultas reales por panel/catálogo/ppm con una implementación distinta. Repliqué la lógica de
+  ventana por mi cuenta en audit_window_recovery.py y obtengo los mismos conjuntos.
+
+2.2 HECHOS — el error que queda es de anotación, no de código
+- Error por vista frente a la masa VERDADERA de la identidad (desarrollo): |p50| 1,76 ppm,
+  p95 3,58, p99 4,74. Hay un sesgo sistemático positivo: [M+H]+ mediana +2,04 ppm. En todo train,
+  las 589 076 filas [M+H]+ de timsTOF tienen mediana +2,21 ppm. Una ventana simétrica de 10 ppm es
+  de hecho −8/+12 ppm; a 5 ppm el sesgo empieza a importar, a 2 ppm es determinante.
+- Precisión: pasar el precursor a float32 mueve el error relativo como máximo 0,059 ppm y no
+  cambia ninguna decisión de admisión a 5, 10, 20 ni 30 ppm; cambia 38 vistas a 1 ppm y 53 a
+  2 ppm. R35 lee float64 del parquet y guarda float64, y su preflight comprueba que el array de
+  condiciones float32 que usó la GPU coincide con el precursor original dentro de 0,001 Da.
+  (H10 refutada para las tolerancias usadas, cuantificada por debajo de 5 ppm.)
+- Pérdidas de agua y formiato/cloruro: las constantes son exactas (agua 18,010565 Da; formiato
+  44,998203 Da; cloruro 34,969401 Da). Lo que falla en el corpus es la anotación de esos aductos,
+  no su aritmética: sobre todo train, el criterio de ventana de R35 admite el 99,94 % de las
+  83 183 filas [M+CH2O2-H]-, el 99,85 % de las 27 511 [M+Cl]-, pero solo el 93,86 % de las 178 092
+  [M+Na]+ (81,0 % a 10 ppm), el 92,25 % de las 21 682 [M-H2O+H]+, el 81,65 % de las 3 439
+  [M-2H2O+H]+ y el 87,37 % de las 285 [M-H2O-H]-.
+- Global sobre las 2 539 558 filas con fórmula legible: 92,58 % dentro de 5 ppm, 95,23 % dentro de
+  10, 97,31 % dentro de 20, 97,79 % dentro de 30. De las 68 231 filas por encima de 20 ppm, solo
+  307 se explican por selección del isótopo 13C. (H11 confirmada como propiedad del corpus.)
+- Polaridad: 6 087 filas de train (0,24 %) tienen el signo del aducto en desacuerdo con
+  ionization_mode (5 258 son [M-H]-; riken 4 951, gnps 555, mona 370, massbank 211). R32 las
+  descarta al empaquetar (contador polarity_disagrees en prepare.py), así que el panel está limpio.
+  En R35 la polaridad no puede dañar la admisión de candidatas, porque las candidatas son
+  estructuras neutras y la polaridad solo entra a través de la cadena del aducto. (H13 refutada
+  como riesgo de recuperación; queda como señal de calidad de la anotación.)
+- "Dos vistas": la ventana es la unión de las dos, ambas se aplican siempre y la condición no
+  depende de ninguna etiqueta (H12 refutada). Efecto medible: una vista mal anotada queda rescatada
+  por la otra. En desarrollo, 1 consulta tiene vistas que discrepan más de 20 ppm entre sí (máximo
+  302 ppm); 509 consultas tienen dos aductos distintos y 398 mezclan polaridades. El test visible
+  trae 1 213 espectros para 400 moléculas (≈3 por molécula), así que disponer de varias vistas no
+  es una ventaja irreal.
+
+2.3 HECHO IMPORTANTE PARA PRIORIZAR — el instrumento del test está limpio
+- test.parquet: 1 213 filas, 400 moléculas, 100 % timsTOF, 7 aductos distintos
+  ([M+H]+ 959, [M-H]- 193, [M+CH2O2-H]- 31, [M+Na]+ 22, [M+NH4]+ 4, [M+K]+ 2, [M+Cl]- 2), TODOS
+  dentro de la tabla de 10 aductos de R35: ninguna fila del test visible queda fuera del dominio.
+  Precursor p50 329, p99 429 (el panel de desarrollo llega a p99 822: es más ancho que el test).
+- Solo filas timsTOF de train, por aducto: [M+H]+ 589 076 filas, 100,0 % dentro de 10 ppm;
+  [M-H]- 185 023, 99,999 %; [M+CH2O2-H]- 24 661, 100 %; [M+Na]+ 16 037, 100 %; [M+NH4]+ 4 800,
+  100 %; [M+Cl]- 2 414, 100 %; [M+K]+ 1 100, 99,91 %. Es decir: la pérdida de recuperación por masa
+  en el instrumento del test es prácticamente nula a 10 ppm. El 2,7 % global de fallos viene de las
+  bibliotecas heterogéneas (Orbitrap, trampas de iones, qTOF ajenos), que el test no usa.
+- Limitación de este hecho: lo mido sobre filas que Enveda ya anotó; si su ingestión exigió acuerdo
+  entre precursor y aducto, el test podría contener casos peores. No puedo descartarlo.
+- Consecuencia para el plan: no invertir esfuerzo en robustez de la ventana de masa. A 20 ppm sobra
+  y a 10 ppm no se pierde nada medible en timsTOF. La tolerancia ancha solo infla el pool (§4).
+
+==================================================================================================
+3. ARCHIVOS, PROCEDENCIA, LICENCIAS Y EXCLUSIONES DE DOMINIO
+==================================================================================================
+
+3.1 HECHOS — la caché de COCONUT representa su versión completa
+- data/external/coconut/coconut_structures.parquet: 43 721 495 B,
+  sha256 6d8bd9206fa576fecd2741c020ba64f5f4e60609f767bd8aad8a6628a5b87bbd (el mismo que fija
+  RUN_FREEZE.json de R35), 738 827 filas, 6 columnas, 91 grupos de filas.
+  0 identificadores nulos y 738 827 distintos; 0 SMILES, InChIKey o masas nulas; 0 masas no finitas
+  o no positivas. InChIKey completo (27 caracteres) en todas las filas; 479 721 bloques de
+  conectividad distintos.
+- La página oficial de estadísticas de COCONUT (https://coconut.naturalproducts.net/stats,
+  consultada el 2026-11-03) declara 738 795 "Unique Molecules". La caché local tiene 738 827 filas:
+  coincide con el tamaño anunciado, así que NO es un subconjunto recortado. (H14 refutada.)
+- Niveles de anotación presentes: 1 → 239 706, 3 → 163 149, 2 → 148 597, 0 → 76 679, 4 → 57 744,
+  5 → 52 952. No hay columna de "revocado"; la página de estadísticas declara 38 869 moléculas
+  revocadas (5 %) sin que se pueda saber desde el parquet si están dentro. Queda como pendiente.
+- Procedencia declarada (COCONUT_ATTRIBUTION.md): CSV Lite de septiembre de 2026, descargado de
+  coconut.s3.uni-jena.de/prod/downloads/2026-09/coconut_csv_lite-09-2026.zip, con la lista de
+  columnas seleccionadas y las exclusiones aplicadas. No pude re-verificar el hash del zip: el
+  listado del bucket responde 403 y no descargo archivos grandes. La página de descargas ya sirve
+  la versión 11-2026, así que el enlace del 09-2026 no es comprobable sin descargarlo.
+
+3.2 HECHOS — exclusiones de dominio, contadas por mi cuenta
+Reimplementé parse_structure() y clasifiqué las 738 827 filas de COCONUT y las 277 566 de la caché
+de train (motivo primario y todos los motivos):
+  COCONUT: aceptadas 715 289 (96,81 %); carga o radical 11 542; fuera de 3–100 átomos pesados
+  7 353; multicomponente 4 247; elementos fuera del conjunto orgánico 392; SMILES ilegible 4.
+  Train: aceptadas 276 510 (99,62 %); carga o radical 635; tamaño 401; elementos 20.
+- Representaciones únicas tras despojar estéreo: COCONUT 473 316 (de 715 289 filas aceptadas),
+  train 276 510. Bloques ik14 aceptados en COCONUT: 464 215. Unión por SMILES: 24 767
+  representaciones compartidas; 25 482 claves métricas de train tienen su ik14 en COCONUT aceptado.
+  Mi reconstrucción de la unión: 991 799 representaciones.
+- Masas: COCONUT aceptada p50 430 Da, p95 975, p99 1 232, 14 filas por encima de 1 500; train
+  p50 333, p95 576, p99 897. El test tiene p50 329 y p99 429: la cola pesada de COCONUT es casi
+  irrelevante para el test, y la distribución de train se le parece mucho más.
+- Consecuencia que sí puede costar respuestas, aunque no se pueda medir en el test oculto: el
+  dominio excluye sales, especies con carga neta y radicales. Si una respuesta del test es una sal
+  o un catión permanente, es inalcanzable. En train 635 estructuras (0,23 %) son de ese tipo.
+  (H6 y H16 parciales.)
+
+3.3 DEFECTOS DEL CATÁLOGO QUE ENCONTRÉ (pequeños, con arreglo de una línea)
+- Masa publicada por COCONUT: 13 de 738 823 filas legibles difieren más de 1 mDa de RDKit, con un
+  máximo de 6,98 Da; 14 difieren más de 1 ppm. R35 recalcula la masa con RDKit, así que es inmune,
+  y las cuenta (published_mass_difference_over_1mDa). Lo registro porque cualquier atajo que use la
+  columna publicada colocaría 13 estructuras en la ventana equivocada. (H7 refutada para R35.)
+- Etiquetas isotópicas: 217 filas de COCONUT llevan isótopo explícito y 189 de ellas pasan los
+  filtros de dominio. Su masa RDKit está desplazada (p. ej. +1,003 Da por cada 13C) mientras su
+  bloque de conectividad es el del compuesto sin marcar, de modo que una identidad puede recibir
+  una representación con masa que no le corresponde y entrar en una ventana ajena. Son 189 de
+  991 799 representaciones: inmaterial para R35, pero el filtro debería incluir "sin isótopos
+  explícitos" en la próxima etapa.
+- Sin huellas de NIST: el catálogo se construye solo con train oficial y COCONUT; no hay nombre de
+  archivo, columna ni fuente NIST en ninguna parte de R35. El censo de R32 además rechaza
+  explícitamente cualquier fuente cuyo nombre contenga "NIST". (H17 conforme.)
+- Licencias: la página de licencia de COCONUT (steinbeck-lab.github.io/coconut/license.html,
+  consultada 2026-11-03) dice datos CC BY 4.0 y código MIT; la página de descargas del mismo
+  proyecto dice CC0 sin atribución requerida. La atribución local adopta la más estricta (CC BY
+  4.0) y conserva el aviso: correcto y conservador. Train oficial se usa bajo las reglas de la
+  competencia. No hay fuentes no comerciales en el catálogo de R35 (sí las hay en el pipeline
+  público 0.479: ver §4.4).
+
+==================================================================================================
+4. ¿HAY UN CATÁLOGO PUBCHEM LOCAL REPRODUCIBLE PARA AMPLIAR COBERTURA DESPUÉS?
+==================================================================================================
+
+4.1 HECHO — en local no hay estructuras de PubChem, solo masas
+Único material local (tres copias idénticas: r21 v2 diagnosis y r21 v3/v4 upload/recovery_cache):
+  pubchemlite_mass.npy   3 086 208 B  385 760 float64  ordenado  100,008–1 299,300 Da
+                         sha256 f107bdf361b75fb2f6115abb2a28eda053b476b6c3694f4b0a2bfdadb248730f
+  coco_mass.npy          3 491 240 B  436 389 float64  ordenado  100,010–1 299,760 Da
+                         sha256 2b2af92c3185fa8cd52a4a3e3e7fd7eda4d94e8b9402662a3a4c55ffb13c6e5c
+  bio_mass.npy             787 592 B   98 433 float64  NO ordenado  11,999–8 842,323 Da
+                         sha256 2407a2ee04bd6bc468db876e7c0569842e7652432386cf1101dc85ef5a5611df
+  training_exact_masses.npy 2 206 608 B 275 810 float64 ordenado 31,042–3 399,573 Da
+                         sha256 40d257d906c1a6470aee4123d256d0856fa91cc5f972aa4b989d8ca761ca068b
+Son arrays de masas: sin SMILES, sin InChIKey, sin CID. Con ellos no se puede nombrar, puntuar ni
+calcular Morgan4096 de un candidato; solo contar cuántos caben en una ventana. Solo el último
+tiene script de construcción local (r21 .../diagnosis/audit_coverage.py lo genera desde train);
+los otros tres provienen de los datasets montados del pipeline público, sin script local.
+→ H18 confirmada: no existe catálogo PubChem local reproducible con estructuras.
+
+4.2 HECHO — qué hay fuera, con su coste (inventarios locales; no descargué nada)
+  ahmedberatozer/casmi26-pubchem-tier        7,21 GB  pc_smiles.npy 5,52 GB + pc_mass 847 MB +
+      pc_off 847 MB; 105 875 489 filas, SMILES sin estéreo → Morgan4096 recomputable.
+  dmitriigluzdov/casmi26-pubchem-popularity-prior  2,76 GB en total, pero su DELTA son
+      36 303 estructuras con SMILES en ~2,3 MB (delta_pc_smiles/off/mass/ik14/cid), con sha256 en
+      MANIFEST_DELTA.json y los dos scripts de construcción ya presentes en local
+      (pubchem_gap.py, build_delta.py), que leen PubChem Compound Extras 2026-09-27 verificando el
+      MD5 publicado. Rango 157,05–1 158,65 Da, mediana de CID 179 102 496 (depósitos recientes).
+  franciscoangulo/casmi26-pubchemlite-cc0-candidate-fingerprints  0,361 GB; 385 760 candidatas
+      PubChemLite ausentes de COCONUT, con masas, metadatos y huellas de 6 930 bits, CC0. Es el
+      origen de pubchemlite_mass.npy. Espejo byte a byte dentro de
+      casmi26-attributed-v4g-reproduction-assets.
+  ahmedberatozer/casmi26-v2-pool  1,68 GB; 710 701 estructuras (train ∪ COCONUT del pipeline
+      público) con huellas y fragmentos.
+  prvsiyan/coconut-casmi26-candidates 0,42 GB y prvsiyan/chebi-lipidmaps-casmi26 0,06 GB; huellas
+      de 6 930 bits, licencia CC-BY-NC-SA-4.0 en los espejos de Kaggle.
+
+4.3 HECHO — compatibilidad con Morgan4096 y coste de rekeying
+- Ninguna de las huellas públicas es Morgan radio 2, 4 096 bits, sin quiralidad: son capas
+  seleccionadas de 6 930 bits o pesos de modelos. Cualquier reutilización tiene que recomputar la
+  huella desde el SMILES. (H19 confirmada en su forma útil: hay SMILES, así que se puede.)
+- Coste real del cuello de botella: la clave de la métrica (canonicalización de tautómeros) cuesta
+  46 ms por estructura en esta máquina (preflight de R35: 23,766 s / 512 filas; E00 midió 17 ms con
+  4 procesos). Clasificar el dominio de las 738 827 filas de COCONUT me costó 374 s con un hilo, es
+  decir que las ~9,5 h proyectadas de R35 son casi todas tautomerización. Extrapolado a las
+  105,9 M filas del tier de PubChem serían ~56 días de CPU: una ampliación a PubChem NO puede
+  keyear el catálogo completo offline. Tiene que keyear solo las candidatas de cada ventana
+  (≈40 filas por consulta a 20 ppm → 400 moléculas × 40 × 46 ms ≈ 12 min), que es exactamente lo
+  que hace el pipeline público 0.479.
+- Coste en distractores, medido: añadir las 385 760 masas de PubChemLite a la ventana de cada
+  consulta de desarrollo suma una mediana de 39 filas a 20 ppm (media 41, máximo 288; 21 a 10 ppm,
+  59 a 30 ppm), o sea ~20 % más candidatas. En ESTE panel no puede aportar cobertura: todas las
+  respuestas son estructuras de train. Su valor solo se mide donde la respuesta está fuera de
+  train ∪ COCONUT, y eso exige otro panel.
+
+4.4 RIESGO DE LICENCIA A VIGILAR (no es parte de R35)
+PubChem y PubChemLite son de reuso libre (CC0 / dominio público). Los espejos de Kaggle de
+ChEBI+LIPID MAPS y de COCONUT de prvsiyan figuran como CC-BY-NC-SA-4.0; docs/RESOURCES.md ya
+marcaba ese riesgo para el premio. Si una ampliación futura usa esas tablas, el riesgo pasa a la
+solución final; la ruta PubChem/PubChemLite no lo tiene.
+
+==================================================================================================
+5. ENSAYO POSTERIOR PROPUESTO
+==================================================================================================
+Objetivo del encargo: separar pérdida de recuperación de errores entre isómeros, y aporte
+incremental sobre 0.479, con un cambio concreto refutable.
+
+5.1 EL HECHO QUE DEFINE EL ENSAYO
+Composición del pool que R35 va a puntuar (mi reconstrucción de la unión, 991 799 representaciones;
+mediana por consulta de desarrollo):
+  tolerancia   representaciones   identidades   de la fórmula verdadera   % de otra fórmula
+     10 ppm         117               102                 37                   44,1 %
+     20 ppm         207               179                 37                   62,8 %
+     30 ppm         307               263                 37                   73,7 %
+(medias a 20 ppm: 238 representaciones, 202 identidades, 75 de la fórmula verdadera; máximos 1 208
+y 759. El panel interno da cifras equivalentes.) Las identidades se cuentan con una etiqueta que es
+cota superior (clave métrica en train, bloque ik14 crudo en COCONUT), así que el número real de
+identidades de R35 será algo menor.
+Lectura: abrir la recuperación multiplica el conjunto de candidatas por ~5 respecto del diagnóstico
+cerrado de R34, y a 20 ppm la mayoría de las rivales nuevas (63 %) NO son isómeros de la fórmula
+verdadera, sino coincidencias de masa con otra composición. Son dos pérdidas distintas y R35, tal
+como está especificado, las informa juntas.
+
+5.2 ETAPA 1 — descomposición de la pérdida (CPU, horas-hombre, cero GPU, cero cómputo nuevo)
+R35 guarda, por consulta/catálogo/tolerancia/brazo, TODAS las identidades puntuadas con su puntaje
+(retrieval.score escribe ids/scores/offsets completos, no un top-1000). Eso permite, sin volver a
+puntuar nada:
+  clasificar cada consulta en (a) respuesta ausente del catálogo, (b) presente pero fuera de
+  ventana, (c) en ventana y superada SOLO por candidatas de su misma fórmula, (d) en ventana y
+  superada por al menos una candidata de otra fórmula;
+  y recalcular el contraste pareado pretrained − scratch dos veces sobre el MISMO conjunto de
+  ventana: (i) completo y (ii) restringido a las candidatas cuya fórmula coincide con la verdadera
+  (la fórmula como partición diagnóstica a posteriori, nunca como entrada ni como filtro de
+  recuperación; analyze.py ya calcula la fórmula del representante de cada clave para su
+  diagnóstico de líderes, así que la pieza existe).
+CAMBIO CONCRETO Y REFUTABLE que esto decide:
+  Hipótesis: la ventaja de R34 vive en la discriminación entre isómeros y se diluye, pero no se
+  anula, al abrir la recuperación.
+  Gate: si ΔMRR@25 (i) tiene IC95 que excluye 0 a favor Y la fracción de pérdidas en ventana
+  atribuibles a (d) es < 20 %, el cuello es el isómero y procede el especialista de isómeros.
+  Si ΔMRR@25 (i) cubre 0 mientras (ii) excluye 0, la señal de R34 no sobrevive a la recuperación
+  abierta: el siguiente cambio no es un reranker de isómeros sino un canal de plausibilidad de
+  composición, y la ruta más corta para construirlo ya está entrenada: las cabezas de 105
+  propiedades de R34 predicen los 12 conteos de elementos, de modo que se puede puntuar la
+  coherencia entre los conteos predichos y la fórmula de cada candidata y usarlo para descartar
+  coincidencias de masa de otra composición. Eso es refutable con el mismo panel y sin GPU.
+  Parada: si (a)+(b) suman más del 5 % en el catálogo unión, revisar primero los datos (§5.3) antes
+  de interpretar cualquier delta; mi predicción es (a)=0 y (b)=1 consulta.
+
+5.3 DOS ARREGLOS DE DATOS ANTES DE CUALQUIER CONFIRMACIÓN (una línea cada uno)
+  - Tratar precursor_error_ppm nulo como rechazo, o recomputar la masa para esas filas: quita las
+    3 vistas rotas del panel de desarrollo y las 4 286 filas no comprobadas del corpus (2 576 de
+    ellas por encima de 20 ppm). Hacerlo en la preparación, no en R35, que está congelado.
+  - Excluir del catálogo los SMILES con etiqueta isotópica explícita (189 filas aceptadas).
+  Ninguno de los dos justifica detener R35: afectan a 1 consulta de 4 096 y a 189 representaciones
+  de 991 799.
+
+5.4 ETAPA 2 — aporte sobre 0.479, solo si la etapa 1 pasa su gate
+Sin esto no hay afirmación de incremento. Diseño mínimo, pareado y con el panel que sí existe
+(E180-H, de mi revisión del 2-nov en research/claude_parallel_r25_validation/): enveda-180 ∩
+validación de Sanpier ∩ fold de identidad k, 3 574–3 771 identidades por fold, todas timsTOF.
+  Misma lista de candidatas para todos los brazos, construida una vez por masa+aducto sobre el
+  catálogo congelado de R35 (hash fijado), con la identidad enmascarada en la biblioteca espectral
+  por clave, inchikey14, identity_group y SMILES; checkpoints públicos retenidos donde existen
+  (best_validation_model.pt de Sanpier y fpnet_fold{k}.pt), exposición declarada para el resto.
+  Brazos: base sola; base + canal R34; base + canal de control de adquisición; base + canal R34 con
+  espectros permutados. IC95 por bootstrap de scaffold_group.
+  Lo que permitiría afirmar: mejora pareada sobre la base 0.479 modificada, en moléculas timsTOF no
+  vistas por dos de sus componentes. Lo que no: generalización a estructuras ausentes del catálogo,
+  ni traslado al leaderboard.
+
+5.5 LO QUE NO RECOMIENDO
+  - No invertir en robustez de la ventana de masa: el instrumento del test es timsTOF y su
+    anotación es limpia a 10 ppm (§2.3). La tolerancia de 20 ppm solo infla el pool un 76 % en
+    identidades respecto de 10 ppm.
+  - No usar el brazo "COCONUT solo" como evidencia de estructuras no vistas: sus 218 identidades de
+    desarrollo están también en train.
+  - No tratar la cobertura de ventana como un resultado: está preseleccionada (§1.4).
+
+==================================================================================================
+6. VEREDICTO DE LAS HIPÓTESIS PREVIAS
+==================================================================================================
+H1  cobertura artificial ....................... CONFIRMADA (4 096/4 096 por construcción)
+H2  inserción de la respuesta .................. REFUTADA (código y replay ciego)
+H3  filtro por fórmula gold ................... PARCIAL: no en la recuperación; sí como
+                                                 preselección de consultas (≤20 ppm declarados)
+H4  multiplicidad de alias ..................... PARCIAL: la regla existe y está declarada; en el
+                                                 panel es marginal (≤2 reps de train); COCONUT
+                                                 aporta 241 973 representaciones duplicadas
+H5  tautómeros/estéreo en la clave ............. REFUTADA (misma función en ambos lados; 0 choques)
+H6  sales y cargas ............................. PARCIAL: excluidas por dominio (635 en train);
+                                                 ninguna clave del panel se pierde
+H7  masa del catálogo .......................... REFUTADA para R35 (recalcula con RDKit);
+                                                 confirmada como defecto latente de COCONUT (13)
+H8  constantes de aducto ....................... REFUTADA (1,94e-7 Da)
+H9  ppm sobre precursor vs masa neutra ......... REFUTADA (convención correcta, sin dímeros)
+H10 precisión float32 .......................... REFUTADA a ≥5 ppm; 38–53 vistas a 1–2 ppm
+H11 precursor medido vs teórico ................ CONFIRMADA en el corpus (2,7 % > 20 ppm), NO en
+                                                 timsTOF (100 % dentro de 10 ppm) + hueco de nulos
+H12 dos vistas ................................. REFUTADA (ambas siempre, sin rama por etiqueta)
+H13 polaridad .................................. REFUTADA como riesgo (candidatas neutras);
+                                                 6 087 filas con anotación incoherente
+H14 COCONUT incompleto ......................... REFUTADA (738 827 vs 738 795 oficiales)
+H15 COCONUT contaminado con alias de train ..... REFUTADA (SMILES canónico idéntico, no importado)
+H16 exclusiones de dominio ..................... PARCIAL: los 10 aductos cubren el 100 % del test
+                                                 visible; cargados/multicomponente sí quedan fuera
+H17 licencias y NIST ........................... CONFORME (con la nota CC0 vs CC BY 4.0)
+H18 PubChem local reproducible ................. CONFIRMADA (solo masas, sin estructuras)
+H19 Morgan4096 no intercambiable ............... CONFIRMADA (huellas de 6 930 bits; hay SMILES)
+P1  recall alto por construcción ............... acertada (99,98 % a 20 ppm, por preselección)
+P2  pool mucho mayor ........................... acertada y cuantificada (×5; 63 % otra fórmula)
+P3/P4 lecturas condicionadas a R35 ............. pendientes: no leí resultados de R35
+
+==================================================================================================
+7. LÍMITES DE ESTA AUDITORÍA
+==================================================================================================
+- No leí ningún resultado, ranking ni predicción de R35: las conclusiones de §5 no están
+  condicionadas por sus números. R35 seguía construyendo el catálogo cuando terminé.
+- Mis recuentos de pool usan la masa publicada de COCONUT (verificada: 13 filas de 738 823 difieren
+  más de 1 mDa) y el bloque ik14 crudo como etiqueta de identidad de COCONUT, que es cota superior:
+  no calculé la clave métrica sobre las 738 827 filas (46 ms cada una ≈ 9,5 h, competiría con R35).
+  Por eso la cobertura de "COCONUT solo" que informo (218 y 378) puede subir ligeramente si la
+  canonicalización de tautómeros fusiona alguna clave más.
+- No verifiqué el hash del zip 09-2026 de COCONUT (no descargo); ni si la caché incluye moléculas
+  revocadas; ni el valor max_mass_spread_per_key que R35 escribirá en su manifest (conviene leerlo
+  cuando exista: debería ser ~0, porque tautómeros y estereoisómeros comparten fórmula).
+- La limpieza de la anotación timsTOF se mide sobre filas que Enveda ya curó; no puedo descartar
+  que el test oculto tenga casos peores.
+- Las comprobaciones de código son lectura, no ejecución de R35: no ejecuté su pipeline ni toqué su
+  estado, bloqueo, catálogo o progreso.
+- Esta es una auditoría de un agente, no una revisión externa independiente.
+
+==================================================================================================
+8. REPRODUCCIÓN
+==================================================================================================
+Todos los scripts están en esta carpeta, se ejecutan con un hilo y no imprimen estructuras, claves
+ni identidades. Desde C:\Kaggle\CASMI 2026:
+  .venv\Scripts\python.exe -I research\claude_parallel_r35_catalogue_audit\audit_coconut_structures.py
+      → counts_coconut_structures.json, coconut_rejected.parquet, train_rejected.parquet   (501 s)
+  .venv\Scripts\python.exe -I research\claude_parallel_r35_catalogue_audit\audit_train_precursor.py
+      → counts_train_precursor.json                                                          (6 s)
+  .venv\Scripts\python.exe -I research\claude_parallel_r35_catalogue_audit\audit_development_coverage.py
+      → counts_development_coverage.json                                                    (12 s)
+  .venv\Scripts\python.exe -I research\claude_parallel_r35_catalogue_audit\audit_window_recovery.py
+      → counts_window_recovery.json                                                         (63 s)
+  .venv\Scripts\python.exe -I research\claude_parallel_r35_catalogue_audit\audit_filter_gaps.py
+      → counts_filter_gaps.json                                                              (5 s)
+  .venv\Scripts\python.exe -I research\claude_parallel_r35_catalogue_audit\audit_pubchem_local.py
+      → counts_pubchem_local.json                                                           (20 s)
+Orden: audit_coconut_structures.py primero (las tablas de rechazos las usan los otros tres).
+Fuentes públicas consultadas el 2026-11-03: coconut.naturalproducts.net/stats,
+coconut.naturalproducts.net/download, steinbeck-lab.github.io/coconut/license.html.
+Hashes de las fuentes y todos los recuentos: EVIDENCIA.json.

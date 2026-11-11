@@ -1,0 +1,86 @@
+R24 — Estudio de información entre isómeros. COMPLETO Y AUDITADO, 2026-11-02.
+
+Conclusión: hay información espectral para distinguir muchas estructuras de igual
+fórmula, pero la dificultad se concentra en vecinos estructurales cercanos. El estudio
+no evalúa nuestro modelo de Kaggle ni demuestra una mejora sobre la base 0,479.
+No es reconstrucción de novo ni una estimación de medalla.
+
+Diseño fijado antes de medir: espectros reales, misma fuente/instrumento/aducto/modo/
+energía eV individual, fórmula igual y claves de métrica distintas. Repeticiones de
+normalized_smiles exacta, eliminando copias por hash. Nueve comparadores matemáticos
+fijos; CPU local 1 hilo, sin pesos entrenados, NIST, GPU, submissions ni reservas R21/R22.
+
+DATOS
+Metadatos revisados: 2.539.608 espectros. Seleccionados para extracción: 125.312.
+Paneles de réplicas/isómeros: 1.636 condiciones en fuentes separadas.
+Primario Enveda: 276 identidades, 120 fórmulas, 350 condiciones, 1.580 consultas dirigidas.
+Grupos de 2–6 candidatas, principalmente 2; no confundir con top25 competitivo.
+Cada comparación tiene una referencia medida de la identidad correcta. Esto no
+estará disponible para todas las moléculas del test. No se certifica independencia
+de adquisiciones: el dataset carece de esos identificadores.
+
+PRIMARIA
+Coseno sqrt de fragmentos: probabilidad de que la referencia correcta supere a un
+isómero, ponderada por fórmula, Enveda = 0,931391; IC95 [0,903134;0,958204].
+Top1 esperado con empates, en los pequeños grupos = 0,923282.
+Esta probabilidad emparejada es entre espectros medidos, NO acierto del modelo.
+
+ESTRATOS ESTRUCTURALES (descriptivos, no confirmación nueva)
+Parecido Morgan <0,35: 151 moléculas/64 fórmulas, victoria 99,707%; IC95 99,219–100%.
+Parecido 0,35–0,65: 114 moléculas/52 fórmulas, 94,322%; IC95 90,727–97,298%.
+Parecido 0,65–0,85: 40 moléculas/18 fórmulas, 64,236%; IC95 54,745–74,074%.
+Los grupos pueden compartir moléculas si tienen rivales de distintas dificultades.
+El último estrato es pequeño; no define todavía una estimación robusta del test.
+
+ENERGÍA Y ADUCTOS
+Mismo pool en 20/40/60eV, [M+H]+, 62 fórmulas Enveda: AUC emparejada 40eV=0,947581;
+media de las tres=0,955645; delta +0,008065, IC95 [-0,012097;+0,028226].
+NO confirma beneficio en Enveda. Cuatro decisiones corregidas/dos dañadas en dos
+orientaciones; no contarlas como seis moléculas independientes.
+RIKEN, 64 fórmulas: delta +0,082961, IC95 [+0,043520;+0,127890]. No extrapolar dominio.
+Enveda, aductos H+/H- a40eV: delta -0,011905; IC95 [-0,035714;0], solo21fórmulas.
+Enveda negativo20/40/60: delta +0,033333, IC95 [0;+0,083333], solo10fórmulas.
+Contrastes secundarios individuales20/60eV y controles están en los JSON.
+
+PANEL AMPLIO
+10.000 pares elegidos por metadatos; 13 pierden >=5picos tras limpieza; quedan9.987,
+6.616 fórmulas. Coseno >=0,95 a20eV:242pares; a40eV:211; a60eV:191; las tres:124(1,242%).
+Sesgo importante:8.983pares tienen parecido estructural<0,35. Las cifras globales
+no representan exclusivamente candidatos difíciles. De los124casiiguales,123comparten
+recuentos de los grupos funcionales definidos y99mismo esqueleto de anillos.
+Pares con parecido0,65–0,85:87/271(32,10%)casiiguales en todasenergías.
+Parecido>=0,85:3/6, muestra insuficiente. Cero pares con B/P/Si/Se/I: no generalización
+a esos átomos. Fórmulas verificadas por RDKit:0discrepancias;18.975estructuras válidas.
+
+RÉPLICAS Y SOLAPAMIENTO
+Umbral Enveda H+0,823922 calibrado en608pares/179fórmulas distintas de evaluación.
+Evaluación73fórmulas:acepta96,309%de comparacionescorrectas y21,632%con isómeros.
+No equivale a21,6%errores irreducibles: la correcta puede superar al rival aunque
+ambas pasen el umbral. ICcondicional al umbral fijado; no incluye su incertidumbre.
+Mediana de similitud de réplicas Enveda0,969134;fracción>=0,9999=0,0393%.
+No hay solapamiento de identidad ni fórmula entre calibración y evaluación.
+
+AUDITORÍA
+71.478 métricas individuales y6.750multivista reconstruidas por otra implementación;
+32filas originales contrastadas;16hashes comprobados;200asignacionesóptimasmuestreadas.
+La diferencia greedy/óptima motivó comprobar las53.327comparaciones completas.
+Asignaciónóptima cambia1Top1Enveda; AUC0,932086. Delta multienergíaEnveda baja a+0,004032;
+sigue sin demostración. Cero cambios en los124pares casiiguales. No se sustituyó el
+método predefinido ni se seleccionaron pesos nuevos. Auditoría por código del mismo
+asistente, no revisor externo. Descripciones de ejemplos posteriores a ver resultados.
+
+RECURSOS Y ESTADO
+Extracción/preparación88,70s; cálculo principal53.327pares17,97s; auditoría73,72s;
+sensibilidadóptima12,33s; caracterización11,59s. Tiempo adicional de implementación,
+interpretación y gráficos; completado antes de las2–4hestimadas. No consumoGPU.
+R21/R22 permanecen en pausa; ninguna subida aKaggle, submission, automatización oGitHub.
+No quedan procesos de R24 en ejecución.
+
+ENTREGABLES
+REPORT.html: informe autocontenido con gráficos, estructuras y ocho ejemplos desplegables.
+r24_hallazgos.png/svg y r24_pares_ambiguos.png: figuras exportables.
+PROTOCOL.txt: reglas fijadas antes del cálculo. SOURCES.txt: fuentes metodológicas.
+results/evaluation.json, audit.json, optimal_sensitivity.json: resultados y verificaciones.
+results/structural_analysis.json, hard_case_analysis.json: estratos y energía.
+results/examples_evidence.json: filas públicas, estructuras y picos por ejemplo.
+NEXT_STEPS.txt: propuestas, no experimentos iniciados.

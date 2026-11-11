@@ -1,0 +1,39 @@
+CLAUDE-CONJ-AA — RESULTADOS (2026-11-06 ~02:30 UTC). Claude Opus 5.5. CPU un hilo, 624 s.
+Productos congelados antes de evaluar: results/products.json, sha256 df8d3c3cda7bbd873c50a59ca621ab6324d01d3c73825a27dc7a5aeca574331b.
+
+QUÉ SE HIZO
+Para cada una de las 512 consultas R10 (sin mirar respuestas): padres de train con ácido carboxílico
+libre (48 851 ácidos de 40 898 identidades, incluidos los obtenidos al cortar un aminoácido terminal);
+se aceptan si M − masa(padre) es un residuo de aminoácido (25 aminoácidos) a ≤10 ppm; se puntúan por
+coseno modificado aproximado contra sus espectros de train; productos por amida, ≤10 ppm, únicos por
+clave. "gated" = 10 mejores padres con coseno ≥0.3 y ≥3 picos; "cualquier" = además hasta 60 padres
+solo por masa. Orden: coseno del padre.
+
+RESULTADO (descriptivo)
+                                   n   dispara  respuesta(gated)  respuesta(cualquier)  1.º(gated)  MRR gated
+Tipo clase 3 (no PubChem/COCONUT)  27      9          4                 11                 2        .089
+  conjugado esteroide–aminoácido   16      5          4                 11                 2        .150
+  otro tipo clase 3                11      4          0                  0                 0        .000
+Conjugados con aminoácido (resto)  61     46         17                 40                10        .199
+Resto (no conjugados)             424     55          4                  7                 2        .007
+Base 0.479 acierta (01)           183     39          8                 11                 7        .041
+Todos                             512    110         25                 58                14        .034
+
+LECTURA
+1. Alcance: una sola regla ("añadir aminoácido por amida", padres de train) produce la respuesta en 11
+   de los 16 conjugados de ácido biliar ausentes de PubChem/COCONUT. La base 0.479 tiene 0/20 primeros
+   puestos en esos conjugados y su generador (fe_v4/derive6.py) no tiene reglas de aminoácidos.
+2. El cuello es elegir el padre y ordenar: con la compuerta espectral simple solo quedan 4/16 (2 en el
+   primer puesto). Coincide con el foro (750241: 100/130 alcanzables con buenos padres, 7/130 en top-1).
+3. Precisión: la regla dispara en 55/424 consultas no conjugadas (13 %, mediana 3 productos): sin
+   compuerta, insertar arriba dañaría. Compuertas candidatas: iones del núcleo (p. ej. serie de
+   deshidrataciones del ácido biliar) y pérdida/ión del aminoácido en el MS/MS; inserción en puestos
+   3–5 sin reordenar la base; o solo cuando ninguna candidata recuperada explica el espectro.
+4. No sabemos cuánto de la clase 3 del test oculto se parece a esto: R10 viene de GNPS, con bibliotecas
+   recientes de conjugados de ácidos biliares. El principio general (moléculas nuevas = bloques conocidos
+   unidos por enlaces habituales; el generador de la base solo conoce ediciones de plantas) sí es
+   aplicable al dominio declarado del test (plantas, mamíferos, microbios; hipotéticos y análogos).
+
+LÍMITES
+R10 ya observado; Orbitrap sin energía; coseno aproximado de 16 picos; padres solo de train; sin
+ranking final ni integración con la base; no es un puntaje de LB.

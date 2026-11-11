@@ -1,0 +1,17 @@
+R45 — Replicar la politica multivista fijada enR44 sobre la particion internaB.
+Mismas mediciones reales, seleccion determinista de condiciones, maximo4adicionales,
+instrumento entre los originales, misma redR34, candidatosR36, masa16 y media uniforme.
+El codigo se copia por hash desdeR44; solo cambian panelA2095->B2001, referencia de
+replay y nombres de estado. No se optimizan energias, pesos, vistas ni checkpoints.
+R44 original: mediaA .486576->.504942 MRR; en1301timsTOFcon extras delta+.029011,
+IC95[.018690,.039174]. No es puntuacion deKaggle ni prueba sobre0.480.
+
+B fue observado en experimentos anteriores, pero no se uso para elegir esta nueva
+politica. Es replicacion dentro de desarrollo, no la reserva de confirmacion.
+Mantener gateR44: targetlike+extras deltaMRR>=.005 y IC95por scaffold>0, global>=-.005.
+Oraculos solo descriptivos; no autorizan adopcion si la politica real falla.
+Si replica, preparar comparacion con base fuerte y un piloto aprendido que deba
+superar la media uniforme usando EXACTAMENTE las mismas vistas. No atribuir al
+aprendizaje una ganancia que solo procede de dar mas mediciones al modelo.
+Si falla, cerrar sin cambiar la regla y seguir otra hipotesis. Sin submission aun.
+CPU1/GPU6GiB; no NIST, nuevas etiquetas, exploitIDs ni reservas. ETA10-20min total.

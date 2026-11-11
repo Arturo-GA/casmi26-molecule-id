@@ -1,0 +1,40 @@
+R55 — ANSWER-AWARE catalogue diagnostic, NOT prediction or model evaluation
+2026-11-04. ETA10–20min,private Kaggle CPU1,noGPU,followed by local RDKit audit.
+
+R54 stopped at its predeclared size gate:6,736,574 unique PubChem source rows in
+512 observed20ppmwindows (8,183,072 query-row pairs; median14,780.5/query). Do not
+silently enlarge that bound or canonicalize millions of structures on local CPU.
+R54 v1 was a separate fixed remote disk preflight bug; v2 correctly reached the
+size gate. Its source hashes and survey are retained. No GPU/submission consumed.
+
+Question: can we establish a lower bound on correct answers available in the
+public PubChem tier, especially among133answers missing R10expandedcontext?
+
+This audit EXPLICITLY USES KNOWN ANSWERS of the512ALREADY OBSERVED R10cases to
+look up their raw and metric InChIKey14 in the public pc_ik14 index. It is an
+oracle catalogue lookup,not a blind prediction,training feature or retrieval
+experiment. Every exported structure must subsequently be canonicalized locally
+and checked against the true metric key before counting a verified match.
+Never reuse these answer-selected structures as candidates in a model test.
+
+Use pc_ik14 aligned to105875489rows of the public PubChem tier. Verify its published
+SHA256 and all three base tier hashes against R54. Scan the whole index in bounded
+chunks; export only matching rows plus32uniformly spaced controls for alignment.
+No frequency prior,NIST,molecule_idfeature,publicLBselection,reserves or new model.
+
+Local evaluation: distinguish verified catalogue identity,inside ANYobserved20ppm
+window,andinside supported neutralorganic domain. Report all512 andmissing133,
+historical splits descriptive,notfreshconfirmation. Primary denominators retain
+the known R10 precursor/adduct-inconsistent record. A lookup miss is UNRESOLVED,
+not proof of chemical novelty: PubChem/metric tautomer or alias keys can differ.
+
+If >=10additional supported answers are verified within observedwindows beyond
+the existing context, justify a genuine query-only broad-retrieval experiment.
+That nextexperiment must independently generate and score candidates without
+these answer-selected files. R55 itself cannot validate a submission or model.
+Assess newly discovered public precomputed fingerprint index as a prospective
+way to avoid millions of RDKit computations; contract compatibility must be
+verified before applying our model,not assumed from similar bit-vector lengths.
+
+Resource policy: localdisk>=20GiB preserved;remoteoutputrequires2GiB for tiny
+diagnosticoutputs;CPU1,GPUoff,internetoff. No label filesfromsealedreserves.

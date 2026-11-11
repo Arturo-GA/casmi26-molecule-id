@@ -1,0 +1,75 @@
+R10 PUBLIC CELL 3 START
+R10 PUBLIC CELL 3 DONE
+R10 PUBLIC CELL 4 START
+<IPython.core.display.HTML object>
+R10 PUBLIC CELL 4 DONE
+R10 PUBLIC CELL 10 START
+8 modules and the pinned pipeline source ready (0.37 MB)
+R10 PUBLIC CELL 10 DONE
+R10 PUBLIC CELL 11 START
+R10 PUBLIC CELL 11 DONE
+R10 PUBLIC CELL 12 START
+Fragment source: eeacdcf0afb1
+R10 PUBLIC CELL 12 DONE
+R10 PUBLIC CELL 13 START
+в–¶ Official RDKit wheel
+Official-metric RDKit: 2026.03.3
+  done in 0 s
+в–¶ Public 0.465 pipeline
+  вњ“    0.1 min   Documentation prior table                       3 s
+  вњ“    0.4 min   Datasets, priors and wheels                    15 s
+      engine lists 100 1778s
+      engine lists 100 1782s
+  вњ“   30.1 min   Engine 2 В· two rankers                     1,782 s
+      pubchem lists 100 2537s
+  вњ“   42.4 min   PubChem channel                               740 s
+  вњ“   44.4 min   Engine 1 В· library, pool, spectrum cache      120 s
+  вњ“   44.9 min   Engine 1 В· models and rankers                 26 s
+      errors 0 | popularity re-ranked lists 100
+  вњ“   52.6 min   Engine 1 В· candidate lists                   464 s
+  вњ“   67.0 min   GLACIER + ICEBERG forward models              865 s
+      merge stats {'untouched': 12, 'gentle': 88, 'aggressive': 0, 'no_pc': 0, 'promoted': 2}
+  вњ“   67.3 min   Two-engine fusion                              16 s
+  вњ“   67.5 min   Metric audit and safe tail                     14 s
+  вњ“   68.2 min   Metric-identity fusion                         43 s
+  вњ“   68.2 min   Fragment score gap                              2 s
+  вњ“   69.0 min   Window-40 overlay                              47 s
+      RANK2_OVERLAY {"control_sha256": "dda6df1de745f4055c876c7bd5376be4729b688a26be35ed14cc3bd8dfd2d2e4", "rows": 100, "inserted": 8, "status": "ok", "submission_sha256": "a54253489b24c
+  вњ“   69.3 min   Execution receipt                              18 s
+      EXPORTED FROZEN FINAL25 2500 candidate rows
+  done in 69.8 min
+в–¶ Neural scorer В· final lists
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (2500, 20) final_model.pt
+  done in 25 s
+в–¶ Outside candidates В· collect
+      OUTSIDERS 1960 candidates for 100 molecules {"fusion_overflow": 1160, "pubchem": 739, "engine2": 39, "main_tail": 22} 13s
+  done in 14 s
+в–¶ Neural scorer В· outside candidates
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (1960, 14) final_model.pt
+  done in 23 s
+V1 rebuilt exactly: the new code reproduces the public 0.466 file row for row.
+Exact V2 control: 11e58a9d537aeda0
+R10 PUBLIC CELL 13 DONE
+R10 PUBLIC CELL 14 START
+PARALLAX 40 / 100 elapsed 4.1 s
+PARALLAX 80 / 100 elapsed 5.8 s
+PARALLAX REPORT {"control_sha256": "e3b56f15ab231027f92324844d3c8cd030ebde4ae07f95594b3525e58bee7ea9", "submission_sha256": "9e8151807dc08343509ea6c56988aa5f90491dc7529660dea0c8b2e7216d1e66", "rows": 100, "changed_rows": 36, "top1_changed": 2, "tail_changed": 0, "adjacent_swaps": 56, "time_budget_exceeded": false, "elapsed_seconds": 6.65, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+SUBMISSION READY: /kaggle/working/submission.csv rows 100 control CUSTOM
+EXPERIMENT: {"control_sha256": "e3b56f15ab231027f92324844d3c8cd030ebde4ae07f95594b3525e58bee7ea9", "submission_sha256": "9e8151807dc08343509ea6c56988aa5f90491dc7529660dea0c8b2e7216d1e66", "rows": 100, "changed_rows": 36, "top1_changed": 2, "tail_changed": 0, "adjacent_swaps": 56, "time_budget_exceeded": false, "elapsed_seconds": 6.65, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+R10 PUBLIC CELL 14 DONE
+R10 PUBLIC CELL 15 START
+Public provenance-aware reranker: /kaggle/working/parallax_public_provenance.py
+R10 PUBLIC CELL 15 DONE
+R10 PUBLIC CELL 16 START
+SUBMISSION READY: /kaggle/working/submission.csv molecules 100 provenance {'status': 'disabled in this experiment'}
+R10 PUBLIC CELL 16 DONE
+R10 PUBLIC CELL 17 START
+Documentation Prior: loaded 710701 pool records from pool_popularity.csv
+Final layer: outsider fills 0, old leader pinned 1, library-hit molecules 14, POP_W 0.1, NP_W 0.02
+InChIKey14 Deduplication: reclaimed 0 redundant isomer slots!
+Documentation Prior: reordered secondary ranks in 100 / 100 rows.
+SUBMISSION READY: /kaggle/working/submission.csv molecules 100 MERGE {"status": "applied", "rows": 100, "merged": 100, "leader_moves": 2, "ranks_reordered": 100, "dedup_swaps": 0, "output_equals_custom": false, "outsider_fills": 0, "old_leader_pinned": 1, "lib_hit_molecules": 14, "output_sha256": "10dc75f43ab51a8110c4f7510235f4abe885bd2e3d2bde7b7cddeaf6e7b494f6"}
+R10 PUBLIC CELL 17 DONE
+R10 BASELINE COMPLETE PASS queries 100 seconds 4260.380824327469

@@ -1,0 +1,72 @@
+R68 independent prelaunch software review
+Reviewer: evidence_review. No query panel, answers, reserves or evaluation files read.
+
+Scope reviewed: integration.py, runner_patch.py, build.py, full_audit.py,
+kernel_template.py, bootstrap.py, pubchem_mask.py, exact frozen cells and R61
+adapter lineage. This is a software/plumbing review, not a scientific result.
+
+ONE ACTIONABLE ISSUE FOUND AND FIX SUPPLIED
+Public Engine2 compute_channels (source_engine2/casmi_engine.py:347) appends one
+record for every query, including a legitimate empty masked mass window. Its
+exported ENG table omits the empty records. Both original cell48 and initially
+integration.finish_frozen demanded an ENG list for every query. That validation
+could reject a fully processed masked query, after expensive inference.
+
+engine2_mask.py now supplies audit_engine2_coverage(scope, receipt_path=...). It
+requires unique receipt records for exactly all te IDs, a valid positive target
+mass, successful final Engine2 audit, no forbidden candidates and ENG exactly
+equal to the subset with nonempty candidate records. It never inserts an ID,
+candidate or filler. Missing/duplicate records and invalid masses stay fatal.
+The runtime record now includes target_mass and neutral_mass_valid from the
+original compute_channels return. No predictions or source functions changed.
+patch_validation_cell48 replaces only the coverage assertion; caller must apply
+it AFTER the PubChem cell48 patch because that patch pins the original source.
+Parent owns wiring this helper into runner_patch and integration.finish_frozen.
+
+TECHNICAL CHECKS
+1. test_runner_contract.py: PASS. Original pinned runner executed with technical
+   fixtures replacing cell execution ONLY AFTER compiling each exact patched
+   original cell. Verified branch anchors, mask_cache -> install_main -> export
+   -> finish_frozen ordering, exported candidate context, 20 technical IDs and
+   execution receipt. No original cell prediction code or model weights executed.
+   Receipt: experiments/r68_full_mass_repair/checks/runner_633be39a/RESULT.json.
+   Runtime 0.85 seconds. CPU1. This deliberately does not emulate GPU libraries.
+2. test_engine2_mask.py: five tests PASS in 0.164 seconds. Actual pinned retrieval
+   helpers exercised on synthetic CSR/pool data: compacted arrays align, pool IDs
+   and fingerprints unchanged, 10ppm -> 30ppm fallback clean, index/analogs clean,
+   wrong hooks/source fail closed, wrappers restore. Added valid-empty versus
+   bad-mass/missing-ID tests and exact PubChem->cell48 validation patch ordering.
+3. build.adapter_source() compiles. No build.main(), GPU, network publication or
+   scientific evaluation was run by this reviewer.
+
+RUNTIME CONTRACT OBSERVATIONS
+- Actual V1FE.run signature matches integration wrapper and exact cell39 calls:
+  V.run(spectra,target) -> C,X,F,names,info. scope['mid'] is the live top-level
+  cell39 loop variable. Only this exact run site is relevant to trace IDs.
+- Main library masking precedes cell37 Library/Engine creation; pool masking and
+  generation hook installation follow V1FE (which installs original hooks).
+  Shared resource pointers retain the same E.L and E.P; no copied retrieval
+  window was found in these consumers.
+- Generation mode is one of baseline_observer/mass_delta_only. No parent selector
+  or reverse-order combination is imported. Original main postranking and all
+  public ranker features remain intact. Context cleanup restores E.generate.
+- Engine2 hook executes after row_p is constructed and before deleting identity
+  metadata/building direct and analog indices. Pool arrays remain indexed as in
+  original. No alternate retrieval channel was found in inspected source.
+- PubChem hook filters the assembled all-store window and all row-aligned priors
+  before pass1. Its separate main-pool reference max uses original filtered pids.
+  DreaMS filter only touches retrieved mass-fill proposals, not generated lists.
+- Final audit distinguishes forbidden retrieval from legitimate same-query
+  generated structures. Prior/weights stay unchanged; existing documentation
+  metadata exposure is explicitly recorded, not claimed absent.
+- Bootstrap checks actual prior R67B Engine1 weight hashes before inference.
+  Parent adapter verifies public .480 source, both neural scorers, prior hash,
+  runtime stages and failures. Kernel has isolated payload/hash, arm, fresh
+  outputs, process-group timeout and no automatic retry.
+
+CONCLUSION
+No further blocking software defect identified in this review, conditional on
+parent applying the supplied Engine2 coverage helper at BOTH validation sites.
+Full GPU execution remains necessary to verify installed dependencies, resource
+use and scientific behavior. This review does not assert leaderboard improvement
+or class3 generalization, and does not justify a submission from the pilot.

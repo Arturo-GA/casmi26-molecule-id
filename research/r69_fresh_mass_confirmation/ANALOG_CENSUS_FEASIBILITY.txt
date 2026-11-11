@@ -1,0 +1,65 @@
+R69 censo de padres7–100: viabilidad local, solo lectura, 6 noviembre 2026
+
+Conclusión: NO están guardados los100 análogos por consulta. Sí se calcularon:
+r68_main_mask.json informa analog_count=100 en las40 consultas. El hook los conserva
+en memoria como E._last_an, pero integration.py exporta solo padres visitados,
+productos/candidatas e info resumida. No puede recuperarse el resto del ranking
+desde los235 padres ni desde los tres parquet de candidatos finales.
+
+No hace falta FPNet ni un caché de fingerprints de consulta para repetir el censo.
+Engine.analogs usa similitud espectral con desplazamiento de masa, no predicciones
+FP. Engine.__init__ solo guarda bank/pool/train_fp y construye _reps; esos tres
+objetos pueden ser None si únicamente se llama analogs. No ejecutar Engine.run,
+V1FE, generate, familias, rankers, PubChem, Engine2, ICEBERG ni GLACIER.
+
+Fuente pública exacta disponible:
+research/r67_class3_generation_audit/public_source/casmi26-v3-models/code/casmi/engine.py
+SHA d914bf9d5eb56cfff434b5d53a4d55881b97697aa834a627d9932a4f8c650d27.
+Coincide con el original V4 registrado por R69 v43_execution_receipt.json. El
+parche e494... cambia desempate de aductos en otra función, no _reps/analogs.
+Funciones: Engine.__init__ línea102; _reps116; analogs127–171. Dependencias:
+Library, merge_spectra, Library.prep y spmod.search_shift; SearchCfg original,
+ventana±200Da, cfg.n_analog=100, orden/argpartition originales.
+
+Mínimo para un futuro censo CPU:
+1. Montar train y train_structs exactos, construir CSR mediante build_spec_cache
+   original, añadir las751 referencias/469estructuras con el bloque exacto de
+   source0480/frozen/cell_36.py y verificar sus pins.
+2. Aplicar la MISMA máscara global R69 a ambas bibliotecas antes de _reps.
+   EsperadosR69:2,533,641referencias base;2,534,392conexternas;132,981,538picos
+   conexternas. No reutilizar una biblioteca enmascarada para otra consulta/panel.
+3. Library sobre la versión extendida y enmascarada; Engine(L,None,None,
+   EngineCfg(generate=True),bank=None). Constructor no carga pesos. No usar
+   _external_reference_engine completo: comprueba train_fp y no se necesita.
+4. Reconstruir consultas exactamente como frozen/cell_39.py, incluida masa mediana
+   float64/orden original. ANTES de analogs aplicar spectra[:cfg.max_query_spectra]
+   (16), como Engine.run; no confundirlo con otro preprocesamiento de FPNet.
+5. Exportar los100 retornados: sid/rango/sim/shift/is_np/masa/delta/tolerancia,
+   matching_transforms(original, max_steps2), elegible>=.3 yselecciónoriginal/nueva.
+   Sin aplicar reacciones, conocer respuestas o elegir por rareza. Preservar hashes.
+6. Comparar prefijo original seleccionado con sid/sim/delta/tol de la trazaR69;
+   los casos que agotaron150pueden tener menos padres visitados que seleccionados.
+   No exigir igualdad entre número de padres trazados y seis en esos casos.
+
+Cachés locales inspeccionadas:
+-consumers/output_v1/baseline_observer/r68_engine1_trace.jsonl: generated,
+ recovered,generation_audit,info; audit.parents son solo visitados.
+-neural_candidate_features.parquet:1000filas, scores/ranks finales, sin vectoresFP.
+-frozen_candidate_evidence.parquet:1000filas; outsider_evidence.parquet:778; sin
+ análogos ni vectors. R67B r67b_predictions.jsonl tampoco exporta E._last_an.
+-consumers/cache/engine2_cache_freeze.json: código/recibos/eng_lists; no biblioteca
+ CSR ni FP deEngine1. No es una vía para obtener sus análogos.
+-No se encontró el conjunto completo spec_meta/off/mz/it +train_structs local en
+ data/.cache/datasets/kaggle/upstream/R69cache/R67. El único restoR23 localizado,
+ output/external_reference_2jmcr0wd/spec_it.npy, tiene0bytes; no es caché utilizable.
+ No se consultaron outputs remotos: la ausencia afirmada es LOCAL/exports revisados.
+
+Tiempos observados (R67B output/r67b_component.log): construir trainCSR95s,
+ cache+extensión132s desdeT0, Library1.4s, representantes0.5s, motorcompleto con
+ pesos/ranker/familias listo173s. El censo evita esos modelos y toda la inferencia
+ final. Estimación preliminar prudente para40:10–20minCPU incluyendo arranque y
+ compilaciónNumba; no es medición del censo. Confirmar con progreso real y dar
+ margen técnico. No repetir la base de horas para exportar una lista espectral.
+
+No se ejecutaron modelos, búsqueda espectral, nuevas consultas, red ni GPU.
+No se leyeron respuestas/reservas. Esta revisión no implementa el nuevo censo.

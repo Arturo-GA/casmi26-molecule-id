@@ -1,0 +1,60 @@
+R69 PUBCHEM CPU PREFLIGHT — prepared 2026-11-06, no launch by this reviewer
+
+Current frozen package: revisions/v2/launch (first remote version is not yet made).
+revisions/v1 and superseded_v2_before_title are retained historical build evidence;
+do not launch those packages. BUILD.json in v2 is authoritative.
+
+Purpose: check all 40 fresh R69 query windows / 137 spectra before the paired full
+research consumers. This is input validation, not predictions or model training.
+It does not resolve incomplete public ranker-generation provenance or establish
+submission eligibility. No answers, reserves, model outputs or private mapping
+are loaded. No new dataset is required; only existing private producer inputs
+plus public catalogue/prior/source assets and official RDKit wheel are mounted.
+
+Runtime: CPU/Arrow CPU/Arrow IO each one thread, no GPU or internet. Estimate
+60–100 minutes; internal 6900 seconds and wrapper hard total 7200 seconds. The
+estimate is uncertain because mass windows have different numbers of structures.
+Official RDKit 2026.03.3 and pinned exact .480 source are checked before data work.
+
+Query grouping, neutral_mass, float64 median and window arithmetic match the public
+PubChem worker. Tiers remain tier -> delta_pc -> growth_pc, 10 ppm. All local mass,
+offset, raw SMILES and prior bytes receive window hashes. The actual corrected
+production filter is applied, checking retained order and every prior value.
+Parser-invalid rows stay intact for the original public parser rejection; the
+embedded preexisting 44-case parity receipt binds the same production policy.
+Parseable-unkeyable, representation coercion and unrelated errors remain blocking.
+Main-pool original pids are checked with actual 10 ppm -> conditional 30 ppm helper.
+No fingerprint/model logits or final rankings are computed. DreaMS source hook is
+compiled/pinned by the source preflight; its real prediction-dependent selection
+is not executed in this CPU stage and remains a consumer runtime audit.
+
+Each complete window is atomically checkpointed to r69_pubchem_preflight.json.
+A controlled budget stop returns exit0 with INCOMPLETE, never a successful gate.
+Unexpected exceptions save an incomplete report then propagate nonzero. Resuming
+requires an explicitly supplied prior JSON hash, the same diagnostic, mask, query,
+source and policy bindings, identical completed window hashes (including priors)
+and a controlled budget stop with no error. Completed windows do not repeat identity
+calculations. An unfinished window can be reread; partial counts remain per-run,
+separate from cumulative committed counts. Cross-run distinct candidates are not
+claimed because caches are deliberately not persisted.
+
+Launch API for root only: revisions/v2/launch/kernel-metadata.json describes
+jarturo/casmi26-r69-pubchem-preflight. No remote action was made in this preparation.
+Resume build, only if a genuine controlled checkpoint is returned:
+  python -B build.py --revision N --resume-report PATH --resume-sha256 SHA256
+This freezes a new revision; it neither uploads nor launches.
+
+Output gate for root: r69_cpu_complete.json status COMPLETE_VALIDATED, matching
+report/kernel/source hashes; r69_pubchem_preflight.json COMPLETE_CPU_DIAGNOSIS,
+validation_gate_passed=true, completed=expected=40, empty remaining_indices,
+error=null and four scientific_policy_faults zero. Check all 40 granular window
+receipts as well as summary counts and exact input/source bindings. Research-only
+continuation does not authorize a competition submission or eligibility claim.
+
+Local focused tests: checks/TEST_RESULTS.json, seven scenarios with synthetic input
+and real official chemistry/policy. Covers controlled stop after8, resume remaining32,
+hash/prior mutations and error checkpoints, per-run partial rows, real bad Br parser
+record vs parseable unkeyable/bytes/errors, and main-pool conditional30ppm. These
+tests do NOT validate the actual 40 public catalogue windows; the remote CPU stage
+must still do that. checks/PACKAGE_REVIEW.json checks exact staged hashes/compilation,
+metadata, source whitelist and correspondence with the tested diagnostic.

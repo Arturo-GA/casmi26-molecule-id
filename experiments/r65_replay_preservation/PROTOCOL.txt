@@ -1,0 +1,74 @@
+R65-F, 2026-11-05. Broad FIT replay and preservation of learned ranking.
+
+Question: can general supervised replay and teacher ranking distillation prevent
+the regression of R65-E while improving reciprocal discrimination? R65-E proved
+regression for its pilot, not its unique cause. All development panels are already
+observed; no blind, fully unseen-pretraining, or operational0.480 claim.
+
+Initial model: original R63mass16 encoder and Q65065 head, before R65-E updates.
+Same 1536 FIT pairs, same 3 passes, exact E train_sequence/bounds, 1152 updates,
+4 pairs/step and both directions. Last global layer and head train; everything
+else frozen. Dropout off, math attention only. Same LR/AdamW/clip/temperature as E.
+
+P pair_only: reuse the finished E pair_unfrozen checkpoint and math-backend scores.
+Do not repeat an identical scientific training. Verify source hashes, initialization,
+schedule and a discarded first-three-update replay against archived E losses.
+Evaluating a zero-weight general loss cannot affect deterministic P updates.
+P has no replay gradient: added supervised examples are deliberately the M-P
+intervention, not a claim of equal effective supervised exposure or equal FLOPs.
+
+M replay: E pair objective plus general supervised mass-candidate ranking.
+K replay_kd: identical to M plus KL(teacher distribution || student distribution)
+on the SAME general FIT candidate sets. Teacher is original Q65065, frozen.
+M and K have identical spectra, candidates, sequence, initialization and budgets.
+Primary architectural/objective contrast K-M; replay contrast M-P secondary.
+
+General replay: 4608 distinct identities selected by fixed SHA256 order from the
+R63 FIT roster, no error/rank selection. Keep original two-view queries and mass16
+candidates. Four queries per step, exactly one pass; fixed shuffle seed65070.
+Record aliases, duplicate views, overlap with pair-training identities, and domain
+support; do not count duplicate observations as independent measurements.
+All candidate and query identities role0; verify no key/identity/scaffold overlap
+with role1/2 development. No sealed reserves are read. Initial encoder pretraining
+exposure remains as previously disclosed.
+
+Loss M =0.1 pair CE(scores/10) +0.1 original active-FP-logit MSE on pair spectra
+       +0.1 general CE(scores/10).
+Loss K =Loss M +0.1 mean-query KL(softmax(teacher_scores/10) || softmax(scores/10)).
+Invalid candidate padding excluded; KL uses normalized distributions, no T^2
+multiplier. Teacher scores include the original learned head, not only FP logits.
+Teacher predictions on FIT are supervision only. No labels from development in
+selection, teacher cache, updates, weighting or augmentation.
+Pair and general forwards separate, preserving E pair arithmetic. General two
+views aggregated exactly as previous inference; no peak truncation.
+
+Reuse immutable E pair-prefix cache. Build/cache lower-layer prefixes and teacher
+features for general FIT spectra. Cache valid tokens only; verify padded replay,
+initial score agreement, KL=0 initially, valid/forbidden gradients, teacher/source
+immutability, and candidate-order invariance. Check external and equal-condition
+query inference paths without labels in technical smoke. Technical updates are
+discarded; fixed final endpoint only, no adaptive epochs, seeds or alpha.
+
+Inference: all arms and controls math backend. Exact E candidate support retained;
+replay baseline and raw scores against E, reuse P/initial scores only after guard
+passes. All 4096 outer queries, historical external512 raw/fixedalpha.10 fusion,
+and D's5665 reciprocal cases. Freeze scores before joining evaluation labels.
+Pair candidates contain answers by construction; no blind/open-retrieval claim.
+Swaps exchange only the NEW correction relative to initial Q65065, as E.
+
+Primary provisional candidate is K, specified before training. Preliminary advance
+requires: broad outer MRR K-initial CI95 lower bound > -0.002 AND primary
+shared-tims both-correct K-initial CI95 lower bound >0. The noninferiority margin
+is0.002 absolute local MRR, chosen as a small practical tolerance (0.2 percentage
+points of the metric), NOT a Kaggle tolerance. Failure to reject a difference is
+not equivalence. Also report K-M and M-P with intervals, harms and wins. M is a
+predeclared secondary arm, not a replacement selected after K fails. Any secondary
+signal requires new replication, not relabeling it a successful primary test.
+An established broad regression (upper CI<0) is explicitly reported. Prior and
+swapped-evidence controls retained; close20 and same-scaffold37 descriptive only.
+Do not tune to their answers. External and full0.480 improvement remain separate.
+No submission from this pilot alone, no reserve opening, no NIST or ID exploit.
+
+CPU numerical libraries1thread; Torch<=6GiB; >=20GiB disk. One coordinator.
+Preparation30-60min, run/inference/review20-40min initially, refine from preflight.
+Reminders PAUSED. Preserve failures and investigate before any technical repair.

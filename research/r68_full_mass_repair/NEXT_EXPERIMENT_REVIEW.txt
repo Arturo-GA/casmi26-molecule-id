@@ -1,0 +1,140 @@
+R68: siguiente experimento condicional, antes de evaluación pareada
+2026-11-06. Revisión de evidence_review; solo protocolos, STATUS y trazas
+agregadas previamente publicadas. Sin respuestas, reservas ni métricas nuevas.
+No cambia fuentes, parámetros, ledger ni autorización de lanzamiento.
+
+DECISIÓN PRINCIPAL
+
+Esperar el gate EXACTO de R68: delta MRR@25 promedio de los 20 positivo y
+ningún control con RR inferior, después de integridad de ambos brazos. No
+sustituir este gate por más propuestas ni por el acierto aislado de R67B.
+R68 sigue siendo desarrollo sobre los mismos 20 casos; no es confirmación.
+
+SI R68 PASA: RÉPLICA NUEVA DE LA MISMA REPARACIÓN
+
+Congelar mass_delta_only sin R67C, sin orden inverso, sin aumentar límites ni
+retocar prior/scorers. Curador prepara 40 identidades NP/timsTOF distintas de
+las 20 de R67B/R68, elegidas por hash entre las elegibles, antes de predicciones.
+Propuesta: 24 retiradas y 16 controles, mezcladas; intentar excluir también los
+esqueletos de las 20 previas si existe capacidad y declarar lo que realmente se
+consiga. No seleccionar por error de baseline, activación de la regla, existencia
+de un padre que reconstruya la respuesta, fórmula única o rareza de elementos.
+No abrir ni reutilizar las reservas históricas R21/R22 para construir este panel.
+
+La frescura es respecto al piloto, no respecto a pesos públicos: NP examples
+fue usado en entrenamiento/selección pública de umbrales. Es una réplica de
+consultas bajo retirada de recuperación, no clase 3 verdaderamente inédita.
+Si el catálogo elegible no da 40 bajo exclusión de esqueletos, informar el
+recuento y congelar un diseño explícito; no cambiar silenciosamente la población.
+
+Mismo cierre de identidad para TODOS los canales de recuperación, mismos
+modelos/metadata y límites de generación. Conservar competidores/análogos;
+no insertar respuesta ni padre correcto. Un cierre global para todo el panel,
+también si se procesa en bloques. La exposición documental del prior se declara.
+
+Primario preinscrito: diferencia pareada de MRR@25 en los 40. Reportar retiradas
+y controles, nuevos aciertos/pérdidas, cobertura de propuestas y supervivencia.
+IC por grupos de esqueleto, sin interpretarlo como prueba de plata. Con efecto
+raro y N=40 puede quedar inconcluso aunque la mecánica sea real. No elegir
+subgrupos favorables ni ampliar la muestra después de mirar resultados para
+forzar significancia. El panel completo se congela/evalúa una sola vez.
+
+Si réplica positiva y sin daño en controles, queda justificado preparar una
+comparación de competencia, aún no prometer +0.020 sobre LB. Si es nula, medir
+primero cuántas consultas activaron efectivamente la regla: cero activaciones
+es ausencia de potencia para esta reparación, no prueba de utilidad general.
+Un panel enriquecido por activación query-only podría medir luego mecanismo,
+pero tendría otro estimando y no estimaría la frecuencia del beneficio en test.
+
+COSTE Y SECUENCIA
+
+Tiempo observado: Engine2 compartido tarda 84–86 min por 20 y el resto del flujo
+completo, reutilizando Engine2, unos 48 min por brazo/control de 20. Para 40,
+estimación central 6 h de ejecución secuencial; reservar aproximadamente 5–8 h
+más preparación/preflight. Depende de ventanas PubChem, candidatos y recursos.
+No repetir ETA 30–60 min para el flujo completo con Engine2 sin caché.
+
+Dos bloques predefinidos de 20 permiten usar los contratos existentes, sin
+evaluación intermedia. Recalcular Engine2 una vez por bloque NUEVO; sus listas
+del panel anterior NO son transferibles. Reutilizar solo el caché exactamente
+vinculado a las nuevas queries, máscara, fuentes/pesos y orden, con procedencia
+explícita en ambos brazos. Preflight CPU de todas las ventanas reales antes de
+GPU. Verificar cuota/disco y límites por etapa antes de congelar el protocolo.
+No sobrepasar a ciegas el límite actual de 120 min con un control fresco que
+incluya 85 min de Engine2 más 48 min posteriores: separar cálculo común o
+preinscribir otro límite técnico justificado. No reducir presupuestos químicos.
+
+SI R68 NO PASA: DIAGNÓSTICO CON ARTEFACTOS YA CONGELADOS
+
+Primero CPU, estimación 15–30 min incluyendo inspección. Unir por query y clave
+métrica el linaje de propuestas con listas de etapas disponibles, evidencia
+congelada, outsiders y top25 final. Distinguir: nunca generado; rechazado en
+normalización/masa; fuera de shortlist Engine1; ausente de fusión; degradado por
+scorer/consenso; eliminado por prior final. No atribuir una pérdida a una celda
+si el export no conserva su entrada y salida: declarar la resolución disponible.
+El curador puede devolver agregados por etapa sin revelar identidades/respuestas.
+No volver a ejecutar GPU para volver a obtener las mismas predicciones.
+
+Si la nueva respuesta de R67B existe como propuesta pero desaparece aguas abajo:
+priorizar un ensayo de admisión/fusión, con propuestas y pesos congelados, sobre
+la primera etapa de pérdida realmente observada. Antes de implementarlo medir
+el techo de mejora de las candidatas nuevas mediante diagnóstico de oráculo
+declarado, solo por curador; ese oráculo NO es una política para inferencia.
+Contrafactual mínimo: resultado original frente a una única política de admisión
+preinscrita que usa evidencia disponible de candidato, más evidencia barajada
+entre consultas compatibles. Contar cada desplazamiento y daños a los controles.
+No reservar automáticamente puestos a generados ni editar líderes a partir de
+la respuesta del caso. Si falta scoring de candidatos expulsados, calcular solo
+esa evidencia necesaria, sin recrear los motores de recuperación ya congelados.
+
+Si la reparación no cambia cobertura relevante o el cuello dominante es que no
+hay propuestas, R67C es la siguiente hipótesis de componente preparada. Si R68
+es positivo pero reducido, dejar R67C estacionado hasta terminar la réplica.
+
+R67C: QUÉ YA ESTÁ LISTO Y QUÉ PROBARÍA
+
+Fuente causal previa, ciega: 59/120 padres originales no tenían combinaciones
+de masa; 19/20 consultas tenían alguno y 2/20 ninguno de los seis era factible.
+No se saturó límite de 800 aplicaciones ni 150 aceptados. No se ha demostrado
+que los padres 7–100 incluyan mejores opciones: exportarlos es el primer gate.
+
+parent_selection.py ya implementa escoger los primeros seis padres con sim>=0.3
+y matching_transforms de 1/2 pasos no vacío, entre los mismos hasta100 análogos.
+Solo usa masa observada y metadata pública del padre. Preserva E._last_an para
+familias/propagación, gramática ORIGINAL y límites 6/60/150/800. El módulo
+rechaza combinarse con mass_delta_only: mantener ese aislamiento para atribución.
+Factibilidad de masa no garantiza que un SMARTS sea aplicable ni una identidad
+correcta. El cómputo efectivo puede subir aunque los techos sean idénticos.
+
+Control: original_top6 y replay exacto de las dos consultas de paridad existentes;
+si coinciden hashes/datos/modelos/features/ranking, reutilizar el control R67B
+congelado y ejecutar solo el brazo nuevo de componente. No comparar su resultado
+con R68 full como si fueran el mismo pipeline. Estimar 30–60 min de preparación
+y 15–30 min GPU (R67B tres brazos tardó 11m54s, pero activar padres añade trabajo).
+Los tiempos antiguos con cachés fríos/calientes no prueban eficiencia relativa.
+
+Gate: nuevos objetivos retirados generados, supervivencia a top25 y daño en todos
+los controles tras congelar salidas. Más productos o seis padres factibles no
+son éxito. Si no hay nuevos padres compatibles, parar antes de expandir modelos.
+Si la cobertura aumenta, integrar luego en el mismo flujo completo y solo después
+confirmar en consultas nuevas. No mezclar selector, masa corregida y nueva fusión
+en un único experimento sin brazos que permitan atribuir cada efecto.
+
+NO PRIORITARIOS CON LA EVIDENCIA ACTUAL
+
+- Repetir reverse_order_only: ya aportó seis propuestas pero cero mejora del
+  endpoint del piloto; no repetir idéntica prueba con otro nombre.
+- Subir 800 o 150: ningún caso del piloto agotó esos límites.
+- Entrenar otro ranker cuando la respuesta no se propone: no resuelve cobertura.
+- Confundir top25 de componente, retirada artificial o un score público en el
+  título de otro notebook con incremento verificado del pipeline competitivo.
+
+FUENTES LEÍDAS
+experiments/r68_full_mass_repair/PROTOCOL.txt
+experiments/STATUS.txt (hasta controlv3 auditado / massv3 iniciado)
+experiments/r67b_generation_repairs/PROTOCOL.txt
+research/r67b_generation_repairs/RUNTIME_REVIEW.txt
+research/r67b_generation_repairs/R67C_PARENT_SELECTION_DESIGN.txt
+experiments/r67c_mass_feasible_parents/{DESIGN_PENDING_GATE.txt,README.txt,parent_selection.py}
+research/r66_blind_elimination/CLASS3_PRIMARY_REVIEW.txt
+research/r67_class3_generation_audit/CODE_PATH_REVIEW.txt

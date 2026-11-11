@@ -1,0 +1,29 @@
+R63-D revisado, 5 noviembre2026.
+Terminó13:43UTC: entrenamiento22.8min, inferencia30.7s, evaluación29.4s;
+aproximadamente24min totales. PicoTorch1.240GiB, sin error operativo.
+
+Control pareado de distribución, igual número efectivo de rivales y pasos:
+outer4096 R34 .337024; continuación fórmula .344270; continuación masa .354262.
+Masa menos fórmula +.009992 MRR25, IC95[.006709,.013271]; Top1 +.005082,
+Recall25 +.011049. Hay incremento de la política de masa en este desarrollo.
+Continuación fórmula por sí sola mejora+.007246 sobreR34. Por ello, parte de la
+ganancia de una continuación puede ocurrir sin cambiar la política.
+
+R63masa16 previo .383231 es comparador contextual, NO una ablación limpia de K:
+además del número, cambia cobertura de ranking en consultas sin isómero rival.
+No atribuir toda su ventaja de .028969 sobre masa8 a dieciséis versus ocho.
+La nueva prueba conservó4769consultas sin rival en ambos brazos y saneó/truncó
+solo5negativos antiguos para igualar cantidad; los auxiliares seguían activos.
+
+Externo512 R10: masa8 menos fórmula8 +.000629, IC95[-.000868,.002183].
+Ninguno superaR34 externamente con evidencia clara; ambos empeoran frente a su
+control vectorial global. Fusiónalpha.10 tampoco establece aporte sobre la base
+histórica0.479; sus líderes siguen fijos por construcción. Sin señal para enviar.
+
+Límite: una semilla, paneles observados, exposición de preentrenamiento/selección.
+Bootstrap por moléculas/esqueletos no sustituye réplicas de entrenamiento.
+
+Siguiente: una alternativa del cronogramaR65. Congelar R63masa16 como política
+de recuperación sencilla y ya auditada, sin declarar superioridad sobremezcla.
+Comparar acceso a representaciones locales de picos frente al mismo resumen
+global, más control de recalibración lineal. No aumentar encoder/K por inercia.

@@ -1,0 +1,72 @@
+R15 — Diagnóstico por familias químicas (2026-11-01)
+
+Solicitud: sustituir la visualización por fuente/confianza por un mapa que explique
+cada familia, sus aciertos, dificultades y siguientes preguntas de investigación.
+No se entrenó un modelo ni se lanzó una ejecución Kaggle. CPU local, un hilo.
+
+Modelo medido: salidas congeladas R13 (R6 + R8 + familias), tres semillas.
+NO son resultados del nuevo MIDX + familias R14 ni del test oculto de Kaggle.
+Las tres semillas repiten las mismas moléculas: no triplican el tamaño de muestra.
+
+Cobertura: 1.741 moléculas evaluadas; 451 tienen anotación familiar utilizable;
+1.290 carecen de esa anotación y no deben contarse como fallos del identificador.
+50 familias observadas más 3 familias del módulo sin ejemplos de evaluación.
+19 familias observadas no tienen salida específica en la cabeza de familias.
+La identificación molecular completa puede acertar aunque esa salida no exista.
+
+Anotaciones NPC/ChemOnt: Zenodo 20042904, CC BY 4.0, fuente local ya disponible.
+Uso posterior a las predicciones, exclusivamente para el diagnóstico.
+Se excluyeron 3.670 registros con metadatos NIST y 43 identidades con conflicto
+de anotaciones entre los objetivos consultados. Etiquetas computacionales,
+no verificación humana. Pueden solaparse; no sumar cantidades por familia.
+
+Identificación exacta: primera propuesta coincide con la clave de competencia.
+Auditoría: 0 discrepancias entre igualdad de clave y rank==1 en 1.741 x 3 casos.
+Se eliminan estereoisómeros según la identidad evaluada; no confundir con
+resolver toda la estereoquímica de una molécula.
+Reconocimiento de familia: argmax y top3 de las 34 salidas NPC específicas,
+comparados con las anotaciones. No es el acierto del identificador molecular.
+No se interpreta la salida sigmoid como una probabilidad calibrada.
+
+Resultados seleccionados (promedio de tres corridas):
+Familia                         Moléculas   Exacta   Familia top1   Familia top3
+Alcaloides del triptófano             49     20.4%       55.8%          87.1%
+Alcaloides del ácido nicotínico       46     32.6%       66.7%          89.9%
+Flavonoides                          33     34.3%        9.1%          19.2%
+Péptidos pequeños                    33     36.4%       17.2%          36.4%
+Sesquiterpenoides                    22      1.5%       19.7%          65.2%
+Esteroides                           11      9.1%       54.5%          87.9%
+
+Prioridades exploratorias, no pruebas de causalidad:
+1. Triptófano: 77/117 errores (tres corridas) conservan la fórmula; probar
+   evidencias para distinguir conexiones y posiciones entre isómeros.
+2. Sesquiterpenoides: exactitud baja con 22 casos; confirmar en más moléculas
+   y revisar recuperación, aductos y fragmentos antes de optimizar pesos finos.
+3. Flavonoides: 45/65 errores conservan fórmula; investigar distinción de
+   isómeros y por qué la cabeza de familias pierde esta etiqueta.
+4. Péptidos pequeños: 44/63 errores conservan fórmula; probar señales que
+   distingan orden/conexión de unidades; revisar clasificación de familia.
+5. Esteroides: familia reconocida mejor que molécula, pero sólo 11 casos.
+   Ampliar muestra antes de decidir un especialista dedicado.
+6. Anotar las 1.290 moléculas restantes y añadir ejemplos de familias raras.
+
+No hay familia con n>=30 y exactitud >=50% en este subconjunto anotado.
+No declarar dominada una familia por resultados de uno a cuatro ejemplos.
+Todas las respuestas estaban en el catálogo: no mide estructuras ausentes.
+Panel reutilizado y selección condicionada por cobertura de anotaciones;
+no extrapolar tasas al conjunto oculto ni a moléculas futuras sin validación.
+
+Reproducción: annotate.py -> family_probabilities.py -> metrics.py ->
+build_view_data.py. Descripciones completas y fuentes en descriptions.py;
+resultados individuales y métricas conservados en JSON/NPZ.
+La inferencia de familias usa CPU y modelos congelados, sin entrenamiento.
+Auditoría de contenido: 53 descripciones, 50 ejemplos de estructura, tasas
+en rango y coincidencia de claves PASS. QA visual en visual_qa.json.
+Mapa final: casmi-familias-quimicas.html en el directorio visual del chat.
+
+R14 ya terminó en Kaggle: inferencia/integración PASS en 12 consultas visibles,
+las 12 protegidas por coincidencia de referencia. Cero filas modificadas.
+388 filas son placeholders de la prueba visible; no se envió a la competencia.
+Esto verifica ejecución, no ganancia ni rendimiento por familias de MIDX.
+
+No se lanzaron entrenamientos, submissions ni automatizaciones en este diagnóstico.

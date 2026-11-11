@@ -1,0 +1,76 @@
+R68 PubChem failure: curator policy and CPU diagnostic review
+Scope: code only; no new R68 outputs, queries, predictions or answers read.
+The frozen scientific evaluator/protocol were not modified.
+
+Decision: a frozen CPU diagnostic is appropriate. Do NOT yet deploy the proposed
+pre-pass1 quarantine as a scientifically neutral repair. Resolve the categories
+below from input-only evidence first.
+
+Concrete blockers for quarantine deployment
+
+1. str(bytes) is not decoding. A valid b'CCO' becomes the different literal
+   "b'CCO'"; metric=None on that text confirms the coercion error, not an invalid
+   public molecule. The exact public _window_bundle and _window already decode
+   their byte slices with ASCII and normally return str. The diagnostic should
+   retain raw type/repr, raw parser outcome, adapter-str outcome and decoded
+   outcome separately. Non-string inputs must fail explicitly or use a declared
+   decoding rule identical to the original reader; never silently quarantine a
+   valid molecule because str() corrupted its representation. This also applies
+   to main-pool astype(str), separately from the public PubChem window reader.
+
+2. Parseable but unkeyable does not mean computationally absent from the public
+   scorer. Public probe_one computes ECFP pass1 for every parseable molecule,
+   selects top PC_N1 plus a popularity union, then raw fingerprints, then score
+   keys. fz mean/std normalization happens on the retained raw-fingerprint rows,
+   including rows rejected later for an unavailable key. Excluding such rows
+   before pass1 changes competition for slots and possibly normalization, even
+   if their own final output is always rejected. Report parser rejection,
+   raw-fingerprint rejection, public key failure, metric failure and disagreement
+   separately. An early exclusion cannot be labelled neutral solely because the
+   final metric key is None. Applying it to both arms controls that difference
+   between arms but also changes the comparator's precise public-base behavior.
+
+3. Public chem.score_key canonicalizes with the original stereochemistry; our
+   metric helper removes stereochemistry first. Usually InChIKey14 agrees, but
+   equality and failure behavior must be observed, not assumed. In particular,
+   public_key!=None with metric_key=None is not an ordinary public parser reject.
+   Keep this as an explicit blocking normalization case until explained.
+
+4. Keep unexpected exceptions fatal. The proposed handler correctly limits its
+   catch to the exact identity-guard assertion and independently recomputes the
+   metric, but recomputation must use the correct representation (point1).
+   A string-matched AssertionError by itself is insufficient provenance.
+
+CPU diagnostic wrapper reviewed
+
+- enable_gpu=False, enable_tpu=False, CUDA_VISIBLE_DEVICES empty; network disabled.
+- CPU numeric thread limits1, subprocess timeouts and immutable payload hash.
+- Copies an allowlist of query-only observations, aggregate unmapped identity
+  mask/lookup, chemistry helpers and pinned source. No answer ledger is packaged.
+- No competition data source; catalogue/source assets may physically contain
+  model files, but this script does not load models, train, references or weights.
+- The only executed public function is the literal extracted _window_bundle;
+  the full notebook and scorers are not executed. Chemistry, mass calculation,
+  parser/canonicalizer and memory-mapped catalogue windows are CPU operations.
+- Runtime checks official RDKit version and exact original source/helper hashes.
+- Anomaly SMILES are public input candidates, not supplied answers. Do not infer
+  query difficulty or true identity from their presence in a mass window.
+- Follow-up wrapper review confirms --max-seconds1050 under external limit1200,
+  bounded20s progress polling and a finally kill/wait guard. The initially read
+  mismatch is resolved. Timeout remains failure/incomplete, never PASS.
+- Optional low-cost addition: raw_fingerprint only on parseable anomalies to
+  document where the original pipeline would reject them. No learned inference.
+
+Next permitted decision after CPU result: distinguish corrupted input transport,
+invalid parser records, key-normalization failures and original late rejection.
+Then choose a narrowly documented policy and re-audit source parity. This review
+does not authorize label evaluation, change the success gate or justify a GPU
+relaunch before the input diagnostic is reconciled.
+
+Reviewed source paths:
+experiments/r68_full_mass_repair/build_cpu_diagnostic.py
+experiments/r68_full_mass_repair/pubchem_catalogue_preflight.py
+experiments/r68_full_mass_repair/pubchem_mask.py
+research/r67_class3_generation_audit/source0480/frozen/cell_02.py
+research/r67_class3_generation_audit/source0480/frozen/cell_34.py (literal AST only)
+research/r67_class3_generation_audit/public_source/casmi26-v3-models/code/casmi/chem.py

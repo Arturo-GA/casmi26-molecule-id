@@ -1,0 +1,36 @@
+Siguientes pasos propuestos tras R29/R30 — 2026-11-02
+Este archivo no inicia una ejecución ni abre una reserva.
+
+1. Cambiar la dificultad del entrenamiento, antes de ampliar su tamaño.
+R28 entrenó mayoritariamente contra isómeros estructuralmente lejanos: solo 94
+consultas de fit tenían un rival con Tanimoto >=0,65. En el desarrollo cercano,
+el modelo completo acertó 41/96 frente a 42/96 del lineal. Contar primero en
+los folds de entrenamiento 2–4 pares de igual fórmula, esqueleto y vecindad
+estructural, con espectros reales timsTOF en condiciones comparables. Incluir
+negativos difíciles sin usar moléculas o espectros de fold0/fold1 para ajuste.
+Separar la validación interna por esqueleto y mantener el control de descriptores.
+El inventario, disponibilidad y coste deben decidir si hay datos para entrenar.
+
+2. Medir qué evidencia física falta.
+La enumeración de dos cortes cubre solo una parte de los picos; algunos pares
+alcanzan el límite de 512 iones. Auditar en entrenamiento cuánto explica cada
+familia de fragmentos y si los picos que distinguen isómeros están representados.
+Separar pérdida por truncamiento, fragmentación no representada y ausencia de
+información en el espectro. La masa de fragmentos ya aporta señal al control;
+no atribuir automáticamente una mejora a la conectividad aprendida.
+
+3. Resolver el instrumento de validación sobre la base completa.
+R29 demuestra ejecución correcta, pero sus 12 consultas quedaron saturadas.
+Cambiar Sanpier y el canal PubChem no retira la exposición del FPNet principal,
+y no hay garantía pública de exposición para todos los otros motores. Antes de
+una corrida grande hay que especificar qué canal sigue expuesto y qué afirmación
+admite la prueba. El régimen timsTOF parcialmente retenido puede medir aporte
+incremental; no llamarlo generalización completa. R30 es un contraste externo
+útil, pero sin energías conocidas no debe elegir la configuración para timsTOF.
+
+4. Preservar recursos y evidencia.
+No relanzar la base R10 ya calculada ni repetir sin cambios las 12 de R29.
+No hacer submission con R28 como si la mejora estuviera confirmada. Congelar
+cualquier futura variante antes de evaluar nuevas consultas. Mantener el resultado
+negativo completo y todas las semillas, incluidos los controles que la superan.
+R27 fold0, R21/R22 y sus reservas continúan sin abrir.

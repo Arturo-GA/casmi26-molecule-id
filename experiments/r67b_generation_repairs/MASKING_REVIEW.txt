@@ -1,0 +1,59 @@
+R67B — REVISIÓN ESTÁTICA DE EXCLUSIONES PARA EL PILOTO ENGINE1
+2026-11-05. Sin consultar identidades/etiquetas del panel.
+
+Fuente: research/r67_class3_generation_audit/public_source; referencias relativas:
+P=casmi26-v3-models/code/casmi; F=casmi26-v4b-models/code/fe_v4.
+
+1. Pool: quitar un key2pid NO oculta candidatos
+P/pool.py:30 construye key2pid pero window(:39-43) únicamente usa searchsorted
+en masa y devuelve todos los pids de la ventana. P/engine.py:212-216 llama window
+en10ppm, fallback30ppm y después drop_pid. drop_pid retira solo UNA fila.
+Para ocultar una identidad con aliases se debe filtrar TODOS sus pids en P.window,
+preservando orden y arrays/indexación originales. Filtrar también fallback30ppm.
+Retirar sus entradas de key2pid es defensa adicional para otros consumidores, pero
+no sustituye ese filtro. No reducir/reindexar arrays sin remapear todas las features.
+
+2. No impedir la regeneración de la estructura ocultada
+P/engine.py:247-251 obtiene el set de claves que excluye la generación mediante
+P.window10ppm. El wrapper filtrado debe actuar también aquí: así la estructura
+ocultada ya no se rechaza como existente en catálogo y puede ser regenerada.
+No añadir luego sus claves al exclude_keys del generador: se destruiría precisamente
+el objetivo de una simulación de ausencia catalogal. Su aparición con pid=-1 es un
+resultado permitido; aparición con pid>=0 es fallo del enmascarado.
+
+3. Biblioteca: usar máscara de TODOS los espectros/SIDs alias
+V1FE.run(...,**sim), F/v1engine.py:144-148, reenvía exclude a E.run. P/engine.py:244
+lo pasa a analogs y :270 a L.window. En analogs(:147-152) se aplica ~exclude[ridx]
+a los representantes seleccionados; L.window(:59-69) aplica ~exclude[c] a la búsqueda
+directa. Por tanto exclude debe ser bool de longitud len(L.sid) DESPUÉS de construir
+la biblioteca externa efectiva, cubriendo todas sus referencias a los SIDs ocultados.
+Excluir solo un espectro o exclude_sid no cubre aliases ni otros SIDs equivalentes.
+El cache externo0.480 añade referencias de estructuras train: incluirlas también.
+
+E.rep existe antes de la llamada, pero la máscara se aplica sobre sus índices durante
+analogs; no es necesario reconstruir reps si se ocultan TODOS los espectros de las
+identidades. Si solo se ocultan algunos, el representante visible alternativo puede
+perderse por la selección previa; ese no debe ser el régimen de ocultación propuesto.
+
+4. Comprobaciones del runner antes de abrir cualquier respuesta
+-Antes: contar pids/SIDs/espectros excluidos, verificar alineación/tipo/tamaño máscaras.
+-Antes: assert P.window(10 y30ppm) no devuelve pids ocultados; key2pid no los expone.
+-Después de V.run: todos C.pid>=0 están fuera del mask de pool.
+-Después: E._last_an y padres de E._last_gen no pertenecen a SIDs ocultados.
+-No prohibir keys ocultadas entre generados: exigir canal generado y procedencia.
+-Guardar hashes de máscara/pool/biblioteca y usar exactamente las mismas máscaras en
+ los tres brazos; no recalcularlas con resultados o con dificultad observada.
+-Conservar aliases definidos por identidad canónica/desalado/tautómero según el
+ protocolo, no confiar en un único inchikey14 crudo. Su construcción pertenece al
+ curador; esta revisión no leyó el listado ni respuestas.
+
+5. Lo que estas comprobaciones NO garantizan
+No retiran exposición de fingerprints, LightGBM, modelos V4 o tablas de priors a las
+identidades. No convierten un holdout artificial en clase3 real del test. Un conteo
+de library_max bajo no demuestra ausencia de aliases. El export de procedencia y las
+comprobaciones de índices son necesarios además de la distribución de scores.
+ctxlib.py no estaba entre las fuentes pequeñas descargadas de R67: no se certificó
+una búsqueda exhaustiva de consumidores de key2pid fuera de este código. Las familias
+derivation y analog_struct revisadas consumen los candidatos/padres de V.run; no
+añaden candidatos al Cands. Si se usa otro canal posteriormente, auditar su máscara
+por separado antes de interpretar el resultado como catálogo abierto.

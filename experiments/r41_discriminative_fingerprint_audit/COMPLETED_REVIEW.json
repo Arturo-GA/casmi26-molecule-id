@@ -1,0 +1,65 @@
+{
+  "status": "PASS_REPRODUCED_CACHED_OWN_METRICS",
+  "own_rank_metrics_replayed": 8192,
+  "external_definition_differs_from_R37_solo": "R41 permits unsupported slots to move and uses expected ties; R37 freezes unsupported slots. Do not compare the raw aggregate MRR as a new variant.",
+  "fingerprint_count_diagnostic": {
+    "own_R34": {
+      "true_fewer_bits": {
+        "n": 1558,
+        "pair_win": 0.8125802310654685
+      },
+      "equal_bits": {
+        "n": 667,
+        "pair_win": 0.6484257871064468
+      },
+      "true_more_bits": {
+        "n": 1635,
+        "pair_win": 0.6195718654434251
+      }
+    },
+    "own_R39": {
+      "true_fewer_bits": {
+        "n": 1558,
+        "pair_win": 0.810012836970475
+      },
+      "equal_bits": {
+        "n": 667,
+        "pair_win": 0.6409295352323838
+      },
+      "true_more_bits": {
+        "n": 1635,
+        "pair_win": 0.6256880733944954
+      }
+    },
+    "external_R34": {
+      "true_fewer_bits": {
+        "n": 105,
+        "pair_win": 0.7428571428571429
+      },
+      "equal_bits": {
+        "n": 80,
+        "pair_win": 0.525
+      },
+      "true_more_bits": {
+        "n": 84,
+        "pair_win": 0.2261904761904762
+      }
+    },
+    "external_R39": {
+      "true_fewer_bits": {
+        "n": 105,
+        "pair_win": 0.8
+      },
+      "equal_bits": {
+        "n": 80,
+        "pair_win": 0.55
+      },
+      "true_more_bits": {
+        "n": 84,
+        "pair_win": 0.2261904761904762
+      }
+    }
+  },
+  "distinction": "Near-50% thresholded discriminative-bit accuracy is also sensitive to calibration; it alone does not prove absence of spectral information.",
+  "next": "Matched targeted-bit loss with random-bit and unchanged-loss controls, evaluated on same pools. No score-fusion weight search."
+}

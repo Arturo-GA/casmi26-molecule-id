@@ -1,0 +1,33 @@
+R68 technical revision audit, before any successful new predictions
+
+Reported failure: both v1 kernels stopped before Engine2. Python3.13 ast.dump
+defaults omit empty lists; Python3.12 emitted them. The reviewed engine2_mask.py
+now requests show_empty=True when supported. Scientific FUNCTION_PINS stay
+unchanged. This is a representation compatibility repair, not a new model or
+selection rule. No R68 outputs or answers were read for this audit.
+
+Prior evaluator assumptions:
+- No hardcoded v1 BUILD path, launch manifest hash or Kaggle version.
+- Source .480, second scorer, prior, Engine1 weight SHAs, panel and mask fixed.
+- Twenty Engine2 records already required; an earlier exported-recovery schema
+  accepted only engine2/pubchem and needed the new engine2_coverage receipt.
+- Runtime code receipts were not yet mandatory and are now required.
+
+Revised validation, with no change to scientific success criteria:
+1. Explicit --launch-manifest and --launch-manifest-sha256 bind the reviewed
+   technical package. No implicit 'latest' or v1 default. Both arms must use
+   that same manifest and identical adapter-source hashes.
+2. Source, weights, prior, exact generation patch, query observations, mask and
+   aliases retain their scientific commitments. Technical compatibility changes
+   can alter adapter hashes only through the explicitly approved package.
+3. Require frozen executed-source and per-cell receipts. Original cell hashes
+   are independently checked against pinned frozen.ipynb; both arms must have
+   the same executed-cell hashes, and unregistered cell modifications fail.
+4. Engine2 must have20 unique valid-mass records. Only audited zero-candidate
+   queries may be absent from exported lists. Missing or failed queries fail.
+5. PubChem union queries and primary10ppm comparison windows must each cover20.
+
+Gate unchanged: full20 mean RR@25 improvement strictly positive, and no one of
+the8 intact controls loses RR@25. Two COMPLETE freezes plus explicit root
+authorization remain mandatory before any label join. No R68 performance
+evaluation, model selection, tuning, or new-reserve access occurred here.

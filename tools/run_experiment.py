@@ -157,6 +157,7 @@ def main():
         for line in proc.stdout:
             sys.stdout.write(line)
             log.write(line)
+            log.flush()
         code = proc.wait()
 
     metrics = None

@@ -1,0 +1,150 @@
+{
+  "utc": "2026-11-05T20:31:26.250476+00:00",
+  "status": "FROZEN_BEFORE_NEW_BASELINE_PREDICTIONS",
+  "artifact_version": 2,
+  "n_queries": 64,
+  "n_spectra": 87,
+  "query_sha256": "02eb117f21a813e87013ef083c402c9e7e86e5482ccfed72655fe478b0b31a3a",
+  "sample_sha256": "a1c4ba6b723730b4fa59f84bce51341fe4eaf9e6bb59554bf82a77043156bdb9",
+  "composition_support_audit_sha256": "5a74fe04cc061220322d079d05546167111d21be83ecf1fa2460f4fb3d7d9434",
+  "alias_audit_sha256": "cb4797661582612f7783b796dc2f4e5dd4828b3fd420dcc6027a1aeca8e4e016",
+  "reference_alias_audit_sha256": "5f92373bb159f7062e1eee263a383782f73a62d75db60d33e9dd8e386fb5a81b",
+  "reference_alias_overlap": 0,
+  "aliases_excluded_before_selection": 0,
+  "disconnected_salt_or_metal_representations_excluded": 3,
+  "query_columns": [
+    "molecule_id",
+    "spectrum_id",
+    "ms2_mzs",
+    "ms2_normalized_intensities",
+    "base_peak_intensity",
+    "adduct",
+    "ionization_mode",
+    "instrument_type",
+    "precursor_mz",
+    "collision_energy_orig",
+    "collision_energy_ev",
+    "collision_energy_orig_units"
+  ],
+  "train_identity_overlap": 0,
+  "neural_manifest_identity_overlap": 0,
+  "msg_identity_overlap": 0,
+  "selection": {
+    "extreme_element_count": 7,
+    "P_or_Br_count": 9,
+    "low_train_similarity_count": 16,
+    "matched_control_count": 32,
+    "extreme_definition": "contains element in <1% of public neural structure manifest",
+    "extreme_elements": [
+      "B",
+      "I",
+      "Si"
+    ],
+    "structural_definition": "lowest maximum Morgan radius2/4096/no-chirality Tanimoto to 276510 admitted official-train representations, remaining fixed hash ties",
+    "controls_definition": "no extreme elements/P/Br, nearest-train Tanimoto in [0.65,0.95); mass/adduct/mode/instrument/views minimum-cost matching",
+    "old_predictions_used": false,
+    "old_failure_selection": false,
+    "all_cases_previously_observed_R10_development": true
+  },
+  "aggregate_enriched": {
+    "n": 32,
+    "observed_neutral_mass_quantiles": [
+      192.16272170232432,
+      238.176797441294,
+      271.59623717347176,
+      308.7984867780079,
+      561.3547230450978
+    ],
+    "nearest_train_tanimoto_quantiles": [
+      0.2558139534883721,
+      0.32043650793650796,
+      0.3333333333333333,
+      0.48304195804195804,
+      0.7924528301886793
+    ],
+    "element_counts": {
+      "I": 3,
+      "C": 32,
+      "O": 23,
+      "H": 32,
+      "N": 31,
+      "B": 3,
+      "Cl": 2,
+      "F": 3,
+      "Si": 1,
+      "Br": 6,
+      "P": 3,
+      "S": 6
+    },
+    "views": 42
+  },
+  "aggregate_controls": {
+    "n": 32,
+    "observed_neutral_mass_quantiles": [
+      189.10072524236338,
+      235.076863323086,
+      266.61949157714844,
+      301.8763742788965,
+      534.2877595390624
+    ],
+    "nearest_train_tanimoto_quantiles": [
+      0.6666666666666666,
+      0.6971688574317493,
+      0.7400153609831029,
+      0.773989898989899,
+      0.8974358974358975
+    ],
+    "element_counts": {
+      "H": 32,
+      "N": 30,
+      "C": 32,
+      "O": 32,
+      "S": 3,
+      "F": 2,
+      "Cl": 1
+    },
+    "views": 45
+  },
+  "matching": {
+    "median_absolute_mass_difference_da": 1.8682441711425781,
+    "max_absolute_mass_difference_da": 82.9639892578125,
+    "median_relative_mass_difference": 0.005686135332833686,
+    "pairs_within10pct_mass": 30,
+    "same_adduct_set": 29,
+    "same_polarity_set": 32,
+    "same_instrument_set": 32
+  },
+  "instrument_spectra_counts": {
+    "Orbitrap": 87
+  },
+  "spectra_with_usable_ev": 0,
+  "private_answers_commitment_sha256": "6dd9feec64856213d5554f94b9e6278bf6b672df7d47413464c45a991cc2b16d",
+  "source_pins": {
+    "experiments/r10_r8_confirmation_0479_gpu/upload/panel_manifest.json": "60f0f8f0b25414421cea713ba859fafad4a7a77ab07c74c98362b2d12a06fd51",
+    "experiments/r10_r8_confirmation_0479_gpu/upload/queries.parquet": "9380d64b25b3229b5d247901679ad3d47da0e512fc16bdb653ec246aecb8ffcb",
+    "experiments/r10_r8_confirmation_0479_gpu/upload/labels.json": "7c46ed8ecba0da45cc8a56554beb7290727d9d2d5722547d4de133e2824f2a5c",
+    "experiments/r10_r8_confirmation_0479_gpu/cache/public_neural/molecules.parquet": "f566b7344cae9299e187f1de4b7a783098e92bbf6b970f5cd5b2f5fe35e53276",
+    "experiments/r10_r8_confirmation_0479_gpu/cache/msg_excluded_keys.json": "908c7a242ee7e7149a95f7db9c48b6c8a1c6cf6e42c37bbfaf0893cc0ac7562d",
+    "research/r66_blind_elimination/curator_private/R10_REFERENCE_ALIAS_AUDIT_INTERNAL.json": "cb4797661582612f7783b796dc2f4e5dd4828b3fd420dcc6027a1aeca8e4e016",
+    "research/r66_blind_elimination/external_panel/COMPOSITION_SUPPORT_AUDIT.json": "5a74fe04cc061220322d079d05546167111d21be83ecf1fa2460f4fb3d7d9434",
+    "research/r66_blind_elimination/external_panel/REFERENCE_ALIAS_AUDIT.json": "5f92373bb159f7062e1eee263a383782f73a62d75db60d33e9dd8e386fb5a81b",
+    "experiments/b0_e00_metric_key/results/metric_keys.parquet": "c522f3a2aeea97065b1b4d74110f8d8c478ce10e73322da5d6e9a5fddef4d028",
+    "research/r66_blind_elimination/curator_private/R10_STRUCTURE_RARITY_INTERNAL.json": "fe9395ea8da83e811a282772fc8f93b66f8daab43f11c4f06dfc532db3529d4a",
+    "research/r66_blind_elimination/curator_private/prepare_external64_v2.py": "907655c736f5f864e3517683d2173bb5c9b71fa3c5a6c58e122f47e47393a0a2"
+  },
+  "limitations": [
+    "Observed external development, not fresh confirmation and not previously evaluated with exact .480.",
+    "Training exclusion is verified for documented identity manifests only, not every opaque public weight.",
+    "No usable collision energies; primarily Orbitrap, not test timsTOF.",
+    "Rarity is descriptive composition/distance, not proof of low model accuracy or molecular novelty.",
+    "Admitted training reference excludes unsupported representations; nearest-neighbor distances are relative to that reference.",
+    "Three disconnectable Na/Mg/Fe representations were removed before prediction; B/I/Si covalent rarity retained.",
+    "Do not condition candidate pools on true structure, formula or curator group.",
+    "Only after exact .480 outcomes may curator select anonymous failures plus controls for manual review; do not reveal answers before frozen top25."
+  ],
+  "sealed_reserves_opened": false,
+  "NIST_used": false,
+  "training": false,
+  "GPU_used": false,
+  "new_baseline_run": false
+}

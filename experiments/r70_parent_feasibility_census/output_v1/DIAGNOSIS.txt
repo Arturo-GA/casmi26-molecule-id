@@ -1,0 +1,23 @@
+R70 v1: fallo técnico de paridad, 2026-11-06
+
+Hechos observados (dos artefactos de la versión1, descargados por ruta exacta):
+- r70_failure.json SHA256 2c725bb0cbed467a3362cbd1b466de71c500ee0fd7440407f4576ddf2f944715.
+- r70_census.log SHA256 268ef348b69359e3b4dadaf7b7a4a602b319753c2bbe280c35f4bfb8a2b5b61a.
+- Biblioteca base construida en103s; extensión751 espectros correcta. Máscara retiró5967 filas de ambas bibliotecas; quedaron2534392 filas/132981538 picos externos y cero identidades prohibidas.
+- Primeras18 consultas y106 registros de padres coinciden exactamente con R69.
+- La consulta19 falló en census_runner.py:115: "Historical parent ordering changed". Fin a259.470s, controlled_budget_stop=False. No fue falta de tiempo, GPU, memoria ni error del parser.
+- El censo no completó40/235. Su gate permaneceFALSE aunque16 consultas del prefijo tengan alternativas compatibles por masa.
+
+Causa inmediata demostrada:
+El comparador exige igualdad posicional SID a SID de los padres históricos. El fallo ocurrió antes de las comparaciones restantes de similitud/masa para ese padre. El log no conserva la lista real que disparó la aserción; por tanto no identifica el SID concreto ni permite certificar que sólo cambió un empate.
+
+Hipótesis concreta, aún no confirmada sobre la lista fallida:
+La consulta19 histórica tiene un empate EXACTO entre los puestos3 y4: similitud0.5402155518531799 y delta-22.02040139336998. Engine.analogs (fuente pública casmi/engine.py:165-171) usa np.argpartition, después inserción en dict y sort sólo por similitud. No define desempate estable porSID. Distintas implementaciones/entornos pueden devolver una permuta de iguales. El censo y R69 mantienen la misma fuente, pero el contrato de igualdad posicional suponía también idéntico desempate de partición; nuestras pruebas no cubrieron ese caso.
+
+Corrección mínima propuesta para revisión, NO DESPLEGADA:
+1. Conservar diagnóstico de ambos prefijos antes de cualquier rechazo.
+2. Mantener igualdad exacta como primera opción. Admitir únicamente una permuta dentro de grupos con puntuación EXACTAMENTE igual, mismos6SID, todos6 padres visitados, sin cap150, sin cambio del conjunto seleccionado ni cruce del corte6. Comparar porSID todos los demás valores exactos. Registrar explícitamente equivalencia por empate, no igualdad posicional.
+3. Cualquier cambio de SID, puntuación, masa, tolerancia, combinaciones, SMILES o grupo de empate continúa siendo fatal. Si la consulta19 no satisface estas condiciones, no se debe proseguir ni presentar la hipótesis de empate como confirmada.
+4. No cambiar Engine.analogs, su orden, candidatos, química ni límites. No reutilizar los106 registros como si fueran un censo completo.
+
+No se relanzó ningún notebook. v1/upload y sus registros se preservaron. Sin respuestas, reservas ni GPU.

@@ -1,0 +1,150 @@
+Representación molecular y recuperación por etapas después de R31
+2026-11-02. Revisión solicitada por Arturo sobre profundidad, deep learning y RL.
+Estado: diseño revisado; solo se ejecutó la auditoría CPU de representación.
+No se inició un entrenamiento largo ni se adoptaron pesos externos.
+
+CORRECCIÓN DE ALCANCE
+R31 sí es deep learning: codificador espectral, red de mensajes sobre grafos y
+atención entre ambas representaciones. Sin embargo, fue un piloto reducido:
+303 977 parámetros en el brazo de grafo, tres capas de mensajes, doce vectores
+de resumen espectral y un máximo de 3 072 pasos de optimización. Los 18 modelos
+eran variantes y semillas, no 18 arquitecturas independientes. Las llamadas
+épocas eran bloques de 192 minibatches, no recorridos completos de los datos.
+El máximo de 49 152 presentaciones equivale en promedio a 4,93 recorridos sobre
+9 974 consultas; el muestreo daba mayor frecuencia a las difíciles. Tampoco hubo
+preentrenamiento del codificador. El resultado solo rechaza esta configuración
+y presupuesto, no la posibilidad de aprender representaciones generalizables.
+
+R31 ya incluía una cabeza de huella Morgan de 1 024 bits con peso auxiliar 0,1.
+Añadir una huella como si fuera una novedad sería incorrecto. Faltó medir por
+separado qué predicciones estructurales aprendía, su calibración, qué información
+aportaban frente a masa/fórmula y cómo cambiaban la recuperación de candidatas.
+R13 probó familias gruesas sobre codificadores congelados sin ventaja específica
+frente a su control de metadatos. R4 probó ponderar bits que distinguían el pool
+y no mejoró. No repetir estas variantes bajo nombres nuevos.
+
+COMPROBACIÓN REALIZADA EN ESTE TURNO
+research/r31_representation_review_20261102/representation_capacity.json
+Solo estructuras y etiquetas de fit/validación ya usadas; cero evaluación nueva.
+En 122 de 141 consultas de validación, los 24 descriptores globales son iguales
+para la molécula verdadera y al menos un rival (tolerancia absoluta 1e-6).
+Aunque se conocieran perfectamente esos descriptores, el acierto esperado bajo
+empates sería 55,56% en estas listas. Las huellas Morgan distinguen la verdadera
+de todos sus rivales en los 141 casos; también lo hacen en los 1 782 difíciles
+de fit. En validación, la mediana de bits distintos por rival es 16 de 1 024.
+Esto no implica que esos bits puedan inferirse del espectro ni un 100% alcanzable
+por un modelo real. Es un diagnóstico de la representación conocida desde la
+estructura. Predicción de estructura desde espectro sigue siendo el problema.
+
+DISEÑO DEL SIGUIENTE ENTRENAMIENTO
+Objetivo principal: aprender una representación del espectro útil para recuperar
+estructuras, con salidas intermedias comprobables. Entrenar y medir cada etapa.
+
+1. Codificador espectral con preentrenamiento y varias energías.
+   Usar un transformer o codificador de conjuntos con interacciones entre picos,
+   masas relativas y pérdidas de masa, manteniendo la energía/aducto/instrumento.
+   Comparar reconstrucción de señales enmascaradas y alineamiento de distintas
+   vistas reales de una misma estructura. No imponer que espectros a 20 y 60 eV
+   sean idénticos: la representación de identidad puede compartirse mientras
+   la predicción espectral permanece condicionada por energía.
+   Usar datos permitidos más amplios que el panel cercano de 9 974, tras censar
+   elegibilidad. Incluso el preentrenamiento sin etiquetas excluye consultas y
+   familias reservadas si la afirmación buscada es generalización a familias.
+   Medir aprendizaje frente a frecuencia de picos y masa/condiciones únicamente;
+   reconstruir espectros por sí solo no demuestra utilidad estructural.
+
+2. Predicción multitarea de estructura y alineamiento con moléculas.
+   Aprender, desde el espectro, una representación continua y probabilidades de:
+   - subestructuras y entornos de enlace, mediante huella y motivos explícitos;
+   - grupos funcionales, heteroátomos en anillos y recuentos de anillos;
+   - relaciones locales entre grupos, cuando existan ejemplos y señal suficiente;
+   - alternativas de fórmula/composición cuando la tarea no suministra fórmula.
+   Derivar etiquetas de las estructuras conocidas del entrenamiento, con código
+   versionado. Las columnas verdaderas de la estructura desconocida no son una
+   entrada válida en evaluación. La salida probabilística necesita calibración.
+   Mantener una representación continua que no exija dar significado humano a
+   cada coordenada. Alinear con un codificador molecular entrenado en el mismo
+   régimen de exclusión, usando negativos fáciles primero y cercanos después.
+   Cuando la evidencia no distinga un isómero, permitir puntuaciones próximas.
+
+3. Recuperación amplia y refinamiento.
+   Precalcular representaciones de estructuras del catálogo. La consulta produce
+   propiedades predichas y un vector con los que recuperar candidatas por masa,
+   compatibilidad y semejanza aprendida. Calcular discrepancias entre propiedades
+   predichas y propiedades reales de cada candidata, con su incertidumbre.
+   Las predicciones de familia son preferencias suaves, no exclusiones rígidas.
+   Mantener canales alternativos cuando la composición sea ambigua y medir la
+   pérdida de la molécula verdadera después de cada reducción del catálogo.
+   El tamaño de la lista intermedia se elige por curvas recall/coste de desarrollo,
+   no prometiendo una reducción arbitraria. Refinar los isómeros restantes con
+   el espectro y todas sus energías. La etiqueta molecular completa no es necesaria
+   para aprender todas las salidas intermedias, pero sí para medir identidad exacta.
+
+4. Integración con la base pública.
+   Separar mejora de recuperación (respuesta ausente del top25) y mejora de orden
+   (respuesta presente). Comparar aporte con la misma base y listas controladas.
+   FPNet y el scorer público ya predicen/usan información molecular: una nueva
+   huella no es automáticamente señal adicional. Medir qué errores distintos
+   corrige y cuáles introduce. Generalización propia y ganancia incremental
+   sobre motores expuestos son dos afirmaciones distintas.
+
+QUÉ CAMBIA FRENTE A SEGUIR CON MICROEXPERIMENTOS
+El programa debe tener un codificador y currículo estables, entrenamiento con
+épocas completas documentadas, evaluación por propiedades y recuperación, y
+curvas de escala de datos/pasos. Una versión mayor se justifica por información
+y objetivos de entrenamiento adecuados, no solo por número de capas o horas.
+El presupuesto se fija después del censo y del benchmark real de paso/VRAM.
+Guardar optimizer/scheduler/estado aleatorio para reanudar sin desperdiciar
+entrenamiento. Un control de aprendizaje se comprueba antes de múltiples semillas.
+Comparar preentrenado frente al mismo modelo desde cero; sin multitarea frente
+al mismo modelo multitarea; masa/metadatos y evidencia permutada como controles.
+No usar las 128 respuestas de R31 para seleccionar la siguiente configuración.
+
+MÉTRICAS Y CRITERIOS PARA CONTINUAR
+- Propiedades: discriminación por etiqueta y grupo, calibración, ejemplos raros
+  con recuentos; comparar con frecuencia y con lo predecible solo por fórmula.
+- Recuperación: recall@K y cuántas verdaderas se pierden al reducir candidatas.
+- Isómeros: MRR/Top1 por pares próximos, incertidumbre por familia y varias semillas.
+- Dependencia del espectro: controles con espectros intercambiados dentro de fórmula
+  y condiciones, frente a priors que prefieran siempre la misma candidata.
+- Generalización: identidades/esqueletos separados en cada fase de aprendizaje,
+  incluida supervisión molecular y preentrenamiento. Declarar exposición de pesos.
+- Competición: mejora incremental sobre la base completa antes de gastar envíos.
+
+PAPEL DEL RL
+Deep learning describe la clase de modelo; RL es una forma de entrenarlo. Pueden
+combinarse. Con moléculas de entrenamiento conocidas se puede definir recompensa
+de identidad/rango correcta, sin depender de un maestro LLM ni de un simulador.
+Por tanto, RL no es imposible. Pero premiar solo el acierto ofrece señal más escasa
+que supervisar huellas, propiedades y preferencias con esas mismas etiquetas.
+No hay evidencia actual de que esa sustitución resuelva nuestra falta de aprendizaje.
+
+Un uso posterior concreto es aprender qué canal ampliar o qué candidatas explorar
+bajo un presupuesto de cómputo; otro es editar estructuras con restricciones
+químicas. Comparar siempre contra búsqueda y aprendizaje supervisado equivalentes.
+Recompensar solo acuerdo con nuestro propio predictor podría explotar sus errores.
+Un buen reward en ejemplos conocidos tampoco prueba generalización a estructuras
+desconocidas. Las mismas reservas y controles deben aplicar al agente RL.
+
+LÍMITES QUE EL MODELO MAYOR NO ELIMINA
+Un embedding no crea información adicional medida: facilita extraer y combinar
+la existente. Familias gruesas no resuelven isómeros con los mismos grupos.
+R31 no contiene P/B/Si/Se/I: una nueva arquitectura no compensa esa ausencia.
+Ampliar primero el censo de datos permitidos y medir transferencia a contextos
+raros; simulaciones son evidencia sintética y se evalúan contra medidas reales.
+Una estructura fuera de todo catálogo requiere generación en otra etapa.
+
+MÉTODOS PÚBLICOS REVISADOS COMO REFERENCIA, NO PESOS ADOPTADOS
+MIST: predicción de huellas mediante transformer de fórmulas y ajuste contrastivo.
+https://www.nature.com/articles/s42256-023-00708-3
+https://github.com/samgoldman97/mist
+Implementación actual del grupo Coley: 72,3 millones de parámetros y recetas de
+entrenamiento completo; su tamaño no constituye una recomendación automática
+para nuestros recursos. El checkpoint concreto y su procedencia deben auditarse.
+https://github.com/coleygroup/MIST
+DreaMS: preentrenamiento autosupervisado de representaciones espectrales; respalda
+la estrategia, no demuestra su ganancia en CASMI ni autoriza cualquier peso.
+https://github.com/pluskal-lab/DreaMS
+https://www.nature.com/articles/s41587-025-02663-3
+Consultar ideas no equivale a incorporar pesos/datos NIST. Toda adopción mantiene
+las restricciones vigentes del proyecto y la auditoría de exposición.

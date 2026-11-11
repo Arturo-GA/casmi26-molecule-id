@@ -1,0 +1,77 @@
+R20 — Análisis individual asistido, 200 moléculas nuevas mezcladas
+Prerregistro 2026-11-01, ANTES de selección, espectros, predicciones y respuestas.
+
+Petición explícita: el asistente analiza individualmente cada uno de200casos,
+apoyándose en modelos, y fija elección y justificación antes de revelar respuestas.
+No sustituir este trabajo por inferencia automática ni por razones generadas
+mediante plantillas a partir del ganador de un algoritmo.
+Estimación inicial2–4horas. CPU1núcleo/hilo; GPUlocal solo inferencia congelada,
+cap6GiB. Sin entrenamiento, Kaggle, submissions, NISTexterno, publicación oGitHub.
+
+Muestreo: inventarioR19 con exclusiones previas de consultasR6/R13, paneles y
+reservorios completosR16/R17/R18. Excluir adicionalmente TODAS las300identidadesR19.
+136809identidades nuevas disponibles. Selección200 por hashR20, sin conocer aciertos,
+errores, recuperación verdadera ni dificultad del modelo. No filtrar por tamaño
+de pool o respuesta presente. Aductos H+/H-/Na+/NH4+,masa observada150–750,
+>=5picos útiles,hasta4vistas. Validar arrays antes de selección definitiva.
+
+Mezcla objetivo140sinP/B/Si/Se/I y60conalguno, sin duplicar identidades.
+Prioridad a estrato históricamente estricto y fórmula/esqueleto nuevos vsR19.
+Inventarioestricto:16485total,77raros(P58,I18,Se1,B0,Si0).
+Excepción preregistrada: hasta4B y3Si de identidad nueva pero fórmula/esqueleto
+relajados, únicos casos disponibles para representar esos elementos. Etiquetarlos
+como diagnóstico separado DESPUÉS de abrir. Resto estricto: P34,I18,Se1,comunes140.
+Si faltan vistas válidas en un estrato, redistribuir raras a estrictas P/I/Se;
+no relajar más ni sustituir por Cl/Br ni cambiar panel tras ver predicciones.
+Dentro de estratos preferir fórmula/esqueleto no repetidos, empatehash.
+Barajar conjunto200 conRNG20101. IDsX001..X200 y candidatosbarajadosRNG20102.
+Custodio puede leer claves/grupos para seleccionar, SOLO imprime conteos yhashes.
+Respuestas/grupos/fuentes/filas originales se guardan en sealed/answer_key.json.
+El revisor NO abre ese archivo ni muestreo etiquetado hasta sellar200decisiones.
+El revisor conoce el diseño global, no el grupo verdadero de cada caso.
+
+Recuperación congelada antes de análisis, sin insertar verdad: catálogo263971.
+R0: masa neutral mediana±10ppm, máximo500.
+Pool de análisis: uniónR0 y masas porvista±25ppm más hipótesis de agua
+(masa observada+18.010564684). Máximo500, preservarR0, luego error de masa directo,
+luego hipótesisagua; empatehash. Cada candidato indica su origen y error.
+La expansión NO se da por válida por defecto: el revisor debe valorar si tiene
+soporte frente a los competidores originales. Pools vacíos/verdad ausente cuentan.
+
+Ayuda: espectros completos, adquisición, masas, estructuras y fórmulas de candidatos,
+cobertura1/2cortes,noexplicado, coincidencias porpico, diferencial, exactitud de
+subcomposición (diagnósticoR19congelado). No es fórmula verdadera ni mecanismo
+confirmado. Señales reordenadas no se aprenden ni calibran con esta muestra.
+R13tressemillas congeladas8601/8602/8603, familiasw.05. Inferencia con poolsoriginal
+yexpandido separados para respetar diferencialesR8dependientesdelpool.
+Comparadores: R13original8601principal, todas3semillas, RRF3original, cobertura
+original/expandida, R13expandido y señal exacta automática diagnosticadaR19.
+No escoger semilla/umbral ganador tras conocer resultados.
+
+Revisión en lotes pequeños para mantener trazabilidad. Cada caso tendrá:
+1) observaciones específicas de masas/picos/energía/aducto;
+2) candidato elegido y hasta4alternativas explícitas, contrastando al menos
+   un rival si existe; explicar acuerdo/desacuerdo con modelos;
+3) objeciones/límites y confianza cualitativa alta/media/baja (NO probabilidad);
+4) abstención de identidad exacta si evidencia insuficiente, aun con conjeturaTop1.
+El asistente escribe cada prefijo y razón individual después de leer expediente.
+No autocompletar decisiones principales faltantes ni copiar ganadores en bucle.
+Cola hasta25 automática, explícita y separada: primeroRRF3original, después
+RRF3expandido; excluir los candidatos ya elegidos. No llamar manual a esa cola.
+Un caso de pool vacío queda con elección vacía y motivo explícito; no inventar.
+Si hace falta ampliar detalles se consulta solo evidencia sin etiquetas y se
+registra. Se puede revisar un caso ANTESdelcierre total, con historial de cambios;
+nunca después de revelar respuestas. Sellar porlote y selladofinal antes de abrir.
+
+Evaluación solo tras validar200registros individuales/hash/entradas/modelos:
+Top1,Top3de prefijo manual, MRR25(mixto, colaauxiliar señalada), respuestas
+recuperadas, correcciones/daños frente R13y cobertura, comunes/raras/elemento,
+estricto/diagnóstico, fuentes solo posteriores, confianza cualitativa vsresultado.
+Intervalos pareados20kbootstrap por molécula y esqueleto; exploratorios.
+Decisiones con igualdad de evidencia se marcan inciertas; acierto no confirma
+un mecanismo propuesto. Analizar alternativas indistinguibles por MS/MS.
+
+No acumular porcentajesR16–R19 ni extrapolar a MIDX0.479completo/leaderboard/medalla.
+Catálogo conocido y posible exposición pasada como negativos; no generación de
+estructuras ausentes. Cegamiento procedimental de un asistente, no aislamiento
+externo ni expertos independientes. Si no mejora, reportar tal cual y no reajustar.

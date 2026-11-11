@@ -1,0 +1,94 @@
+R32 — Implementación y contrato de datos, 2–3 de noviembre de 2026 UTC
+
+PROPÓSITO
+Aprender una representación del espectro que pueda predecir subestructuras y
+ayudar a recuperar y distinguir moléculas. R32 entrega infraestructura y pruebas
+técnicas; no entrega una mejora de MRR, una solución de clase 3 ni una medalla.
+Los pesos del preflight y del benchmark no se reutilizarán como inicialización
+científica. No codifican un supuesto criterio infalible de un LLM.
+
+MODELO CONSTRUIDO
+16 417 911 parámetros. Anchura320,8cabezas de atención,6capas locales y4globales.
+Picos en bloques de128, resumen por bloque y atención entre esos resúmenes.
+Se conserva cada pico positivo finito: no se selecciona por intensidad top-k.
+Esto no significa atención directa entre todas las parejas de picos: el resumen
+de bloques es un cuello de información que habrá que evaluar científicamente.
+Los lotes largos se procesan por16bloques con recomputación de activaciones.
+Se probó forward/backward con el mayor espectro de fit:56400picos/441bloques.
+
+Entradas al modelo:
+- ms2_mzs y ms2_normalized_intensities: todos los picos válidos; masas repetidas
+  exactas se suman, intensidad normalizada al máximo del espectro.
+- precursor_mz: normalizado por1500; también diferencia precursor_mz−masa de pico.
+  Esa diferencia es una característica observada, no una asignación química
+  demostrada del fragmento o de su fórmula.
+- adduct: categoría entre10aductos monoméricos admitidos, no dímeros/multicargas.
+- collision_energy_ev: media, amplitud, número de valores e indicador de conocido.
+  Se usan los eV del archivo oficial, no se convierten NCE arbitrariamente a eV.
+  Energía faltante mantiene indicador; no se imputa una energía física conocida.
+- instrument_type: timsTOF,Orbitrap/Q Exactive,otroTOF,otro declarado,faltante.
+- ionization_mode: coherencia validada con aducto; polaridad codificada ±1.
+
+Columnas solo de custodia, filtros y etiquetas:
+- normalized_smiles: identidad canónica, etiquetas estructurales y exclusiones.
+- molecular_formula: auditoría/selección de pares cercanos; no entrada del modelo.
+- ingest_lib: procedencia/cobertura; no entrada y no atajo de identidad.
+- precursor_error_ppm: control de calidad de train (si existe,|ppm|≤20), no input.
+  Es un filtro de datos históricos; no supone conocer la fórmula real del test.
+- num_peaks: filtro inicial≥5 y auditoría frente a picos limpiados.
+- scorer_key,identity_group,scaffold_group,fold,row_id,molecule_index: partición,
+  emparejamiento y trazabilidad. Solo la identidad de fit define pares positivos
+  en la función de entrenamiento; nunca se proporciona al codificador.
+- collision_energy_orig_units se leyó para contexto de procedencia, sin usarlo
+  como predictor ni realizar conversiones adicionales.
+
+SALIDAS Y OBJETIVOS
+1. Vector de256dimensiones, normalizado, para aprendizaje entre vistas/recuperación.
+2. Huella Morgan4096bits,radio2,sin quiralidad; representa entornos locales.
+   Es una huella con hash, no una codificación molecular necesariamente inyectiva.
+3.105objetivos:12conteos de elementos,8propiedades de anillos/enlaces/donantes/
+   aceptores/fracciónsp3,85conteos de motivos RDKit. Catálogo en target_contract.json.
+   Transformación log1p y normalización ajustadas exclusivamente con identidades
+   fit, sin ponderarlas por número de espectros. Objetivos constantes no se
+   incluyen en la pérdida de regresión; se reportan como no aprendibles aquí.
+4. Cabezas auxiliares para masa de un pico oculto (1500bins de1Da+residuo) e
+   intensidadlog. Picos≥1500Da siguen siendo inputs, pero no targets de esa cabeza.
+   El contrato de rango debe ampliarse explícitamente antes de otro dominio.
+
+EVITAR ATAJOS EN PREENTRENAMIENTO
+Al ocultar masa se ocultan también pérdidas de masa y todas sus transformaciones.
+El orden y pertenencia a bloques de los picos ocultos no dependen de su masa real.
+La prueba cambia valores ocultos, recompone bloques y exige inputs visibles y
+representación idénticos. Los targets quedan fuera del forward del codificador.
+No se generan espectros ficticios para nuevas estructuras asignándoles la etiqueta
+del padre. Las dos vistas son registros reales de la misma identidad; cuando solo
+existe un registro, se usan dos enmascarados distintos y se declara esa limitación.
+
+PARTICIONES Y ALCANCE
+Identidades y scaffold_group disjuntos entre fit/desarrollo/confirmación propios.
+Se excluyeron identidades de folds0/1, todos los alias de np-examples, estructuras
+fuera del dominio, repeticiones y contenidos idénticos entre particiones.
+No se leyeron respuestas reservadas R27/R21/R22. Excluir folds0/1 por identidad
+no afirma excluir todos sus esqueletos relacionados; no usar esas reservas como
+prueba de generalización por scaffold de R32.
+Scaffolds ya observados como desarrollo/evaluación R31 solo pueden ser desarrollo.
+Se congelaron1024identidades nuevas para confirmación,257con isómero cercano y
+129con alguno de B/Si/P/Se/I. Cifras de composición, no resultados de predicción.
+Sus respuestas no entran a entrenamiento. El custodio procesó espectros de toda
+la partición de confirmación únicamente para hashes de duplicados; ver enmienda.
+
+El preentrenamiento parte de pesos nuevos. Las fuentes públicas existentes pueden
+haber visto estas moléculas: una posterior comparación incremental con0.479 no
+hereda automáticamente la afirmación de generalización del modelo propio.
+Mayoría de raras=P. B/Si/Se tienen muy poco soporte; no agruparlos para afirmar
+robustez en cualquier elemento raro. Metales, radicales, cargas netas, dímeros,
+multicomponentes y otras masas quedan fuera de este primer dominio.
+Nada de NIST, ni molecule_id, ni puntuaciones del test como etiquetas.
+
+REPRODUCIBILIDAD
+prepared_manifest.json fija archivos/código de preparación; input_audit.json
+verifica hashes, coincidencias con datos originales y separación de particiones.
+preflight.json prueba contrato de entrada, aprendizaje controlado, gradientes,
+precisión FP32 y reanudación exacta de pesos/optimizer/scheduler/RNG/sampler.
+coverage.json describe únicamente los archivos finales, no el censo previo.
+No hay cambios en entornos compartidos, notebooks o submissions durante R32.

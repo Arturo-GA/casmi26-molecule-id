@@ -1,0 +1,63 @@
+R65-G recomendado después de R65-F — diseño, NO lanzado
+
+Pregunta: ¿aprender a extraer evidencia de picos/fragmentos antes de la compresión
+global ayuda a distinguir isómeros que el ajuste de la última capa global no separa?
+Hipótesis, no conclusión: la representación global puede haber perdido diferencias
+locales relevantes. R65-A no mostró ventaja de acceder a tokens locales congelados;
+este ensayo permitiría aprender su extracción y es una intervención diferente.
+
+Evidencia que motiva la prueba
+
+R65-F conserva mucho mejor el rendimiento general: MRR0.422537 frente a0.423191
+inicial y0.401523del ajuste de parejas. M-P y K-M positivos en desarrollo; no pasa
+la no inferioridad de0.002 ni mejora pareada. Cercanos2/20 frente a3/20iniciales.
+No hay evidencia para prolongar idénticamente el ajuste global o enviar a Kaggle.
+
+Diseño limitado, sin búsqueda de arquitectura/pesos
+
+G: reutilizar K de R65-F como control de última capa GLOBAL entrenable, si se
+verifica compatibilidad exacta de todo el contrato; no repetir la corrida.
+L: misma inicialización ORIGINAL Q65065/R63mass16, mismas parejas y replay,
+secuencia,1152actualizaciones, LR y objetivo K; entrenar última capa LOCAL en
+lugar de última capa global, además de la misma cabeza. Mantener las otras capas,
+proyecciones y normalizaciones congeladas. El gradiente debe atravesar las capas
+globales congeladas hasta la capa local; congelar pesos no significa detach.
+Verificar recuento de parámetros y, si difiere, declarar la diferencia antes de
+ejecutar. Se igualan actualizaciones/datos; no se afirma igualdad de FLOPs.
+No inicializar L con los pesos ajustados K: eso cambiaría más de un factor.
+
+Paso1 — viabilidad y contratos,30-60min inicialmente.
+Inspeccionar la arquitectura real, máscaras, bloques, pooling y rutas de metadatos.
+Cachear únicamente el prefijo de capas locales congeladas para FIT, en FP32;
+no eliminar picos ni cuantizar una sola rama. Tokens válidos y límites de bloques
+deben reconstruir la entrada original y su máscara. Confrontar score/representación
+iniciales con G y Q65065 en FIT, externo y condición igualada sin unir respuestas.
+La estimación CPU existente para11787espectros/3263538picos/32178bloques es4.22GB
+de prefijo compacto FP32, frente a5.31GBpadded; dejaría unos23.15GiB libres antes
+de otros outputs. Es estimación, no garantía ni cache ya construido.
+Parar/reducir preparación de forma predeclarada si disco completo proyectado baja
+de20GiB; no borrar evidencia antigua. Límite Torch6GiB, CPU1. Probar el batch peor,
+fragmentación en bloques y backward real. Ajustar microbatch sin cambiar pérdida,
+secuencia o número efectivo de ejemplos; demostrar equivalencia si es necesario.
+
+Paso2 — piloto técnico, luego entrenamiento fijo.
+Verificar parámetros/gradientes autorizados, maestro inmutable, todos los picos,
+igualdad de inicio, sensibilidad al espectro y descenso de una prueba FIT descartada.
+Guardar protocolo, hashes, endpoint, métricas y regla de avance antes de entrenar.
+Reestimar duración con mediciones: orientación ejecución/evaluación30-60min después
+de preparar; no comprometer una corrida larga sin verificar memoria y velocidad.
+No usar los20casos cercanos para escoger ejemplos, pesos, capas ni checkpoints.
+
+Paso3 — evaluación del endpoint, sin nuevo alfa.
+Ranking general4096, diagnóstico completo de parejas y estratos pequeños declarados;
+L-G primario y L-modelo inicial para medir avance real. Mantener margen práctico
+de0.002MRR para no inferioridad, exigir señal pareada y reportar incertidumbre;
+'no significativo' no equivale a preservar. Validar exposición/alias y condiciones.
+Controles de corrección intercambiada y baseline matemáticamente reproducido.
+Panel externo512/fusión fija para transferencia; no confundir con0.480operativa.
+Si hay señal, replicar y evaluar integración; si no, documentar futilidad de esta
+comparación y revisar datos/objetivo antes de aumentar más capas. No reabrir reservas
+ni reiniciar la búsqueda con los mismos casos hasta conseguir un intervalo positivo.
+
+No se construyó ni entrenó L al guardar esta propuesta. No submission. No NIST,
+exploit de molecule_id o cambio de catálogo. Reminders permanecen PAUSADOS.

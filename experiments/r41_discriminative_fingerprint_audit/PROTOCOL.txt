@@ -1,0 +1,11 @@
+R41 — Diagnostico de candidatas y bits discriminantes, sin entrenamiento.
+Antes de medir: usar las listas abiertas cacheadas R35/R36 y R37/R10, sin inyectar
+la respuesta ni retirar rivales. Modelos congelados R34pretrained y R39dropout.
+Panel propio:4096 desarrollo observado; externo:512 observado y resumen384historico.
+Separar verdadero ausente, no soportado, huella empatada, masa/formula y ranking.
+Techo con huella verdadera SOLO diagnostico: no se promueve ni se usa en inference.
+Medir vecino estructural mas cercano, rival mejor puntuado y probabilidad de ganar
+entre isomeros con diferencia Morgan; no escoger pesos ni checkpoints con resultados.
+La unidad es consulta, no cada candidato como muestra independiente. No reservas.
+Comparar dificultad de listas cerradas antiguas con lista abierta. Objetivo: escoger
+una hipotesis entrenable para R42, no confirmar una mejora ni un score Kaggle.

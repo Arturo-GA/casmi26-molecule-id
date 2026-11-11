@@ -1,0 +1,35 @@
+R73 | ¿Se puede reconocer una amina usando sólo espectros de moléculas emparentadas?
+11 de noviembre de 2026
+
+Se identificaron a ciegas 64 aminas con 167 espectros reales de consulta en el train público almacenado localmente. Cada molécula tenía un núcleo distinto y entre 4 y 26 candidatas de igual fórmula y masa (mediana 10). Un acierto top 3 significa que una de las tres estructuras elegidas tiene la conectividad correcta según CASMI. El catálogo siempre contiene la respuesta. Las consultas quedaron fuera de los catálogos evaluados en R72 y de las identidades excluidas en el protocolo.
+
+Resultados pareados
+
+Grupo                Moléculas   Masa top 3   Análogos de otra biblioteca    Análogos de cualquier biblioteca
+N-óxido de amina         32          8                    10                              15
+OH en carbono            32         15                    15                              19
+Total                    64         23                    25                              34
+Porcentaje                         35,9 %                39,1 %                          53,1 %
+
+Prueba definida antes de medir. Se exigió un origen de biblioteca distinto. Sólo 24 consultas tuvieron dos o más análogos con espectros admisibles, 23 N-óxidos y un OH en carbono. En esas 24 hubo 6 aciertos por masa y 8 por análogos. En las 64 hubo 5 entradas y 3 salidas del top 3. El control que intercambió las similitudes espectrales de los análogos produjo 24,76 aciertos de media en 500 permutaciones, muy próximos a los 25 reales. El cambio frente a masa fue +3,1 puntos porcentuales, con IC95 por esqueleto Murcko de −6,5 a +12,7. Aciertos en primer lugar en el panel completo, 6 por masa y 9 por análogos.
+
+Comprobación exploratoria. Tras observar la escasa cobertura del grupo OH, se permitió que el análogo procediera también de la misma biblioteca que la consulta. Se congelaron por separado código y nuevos rankings. El panel, los catálogos, los análogos preseleccionados por estructura, los pesos y los filtros de identidad, masa y duplicados se conservaron. La cobertura subió a 47 moléculas, 28 N-óxidos y 19 OH. En las 47 cubiertas hubo 14 aciertos por masa y 25 por análogos. En las 64 hubo 15 entradas y 4 salidas del top 3. El control barajado obtuvo 26,96 aciertos de media frente a los 34 reales; 9 de 500 permutaciones alcanzaron o superaron 34. El cambio frente a masa fue +17,2 puntos porcentuales, con IC95 descriptivo por esqueleto de +3,8 a +28,9. Esta segunda condición se estudió después de ver el primer resultado y necesita confirmación en moléculas independientes.
+
+De dónde vino el cambio al admitir la misma biblioteca
+
+Subgrupo                           N       Masa       Otra biblioteca       Cualquier biblioteca
+Ya cubiertas en el primer ensayo   24        6               8                        11
+Con cobertura recién disponible    23        8               8                        14
+Sin dos referencias admisibles     17        9               9                         9
+
+Condiciones químicas y controles
+
+Cada consulta se obtuvo de un N-óxido o de una hidroxilación alifática. Las candidatas se generaron colocando un oxígeno sobre los sitios válidos del mismo núcleo desoxigenado. Se excluyeron por completo los estándares de todas las candidatas de los 64 catálogos, usando la conectividad oficial, la clave InChIKey14 original y el grupo de identidad del índice público. La intersección auditada fue cero. Se exigió además que todo análogo tuviera una masa distinta entre 2 y 100 Da, parentesco por huella Morgan con todas las candidatas y al menos una comparación de Tanimoto ≥0,50. Se rechazaron coincidencias y posibles copias de espectros, incluidas versiones recortadas o reescaladas. Un análogo procedente de la misma biblioteca es otra estructura química.
+
+Se compararon picos de la consulta con los de cada análogo, admitiendo fragmentos de igual masa y fragmentos desplazados por la diferencia de masa del precursor. Todas las candidatas de una consulta usaron la misma lista de análogos. La ponderación dio más peso a los espectros de los análogos cuya estructura se parecía más a cada candidata. El método quedó congelado antes de puntuar. Cuando faltaban dos análogos se retuvo el orden por masa. Dado que la masa empata a todos los isómeros, el desempate fue por hash fijo. Al desempatar al azar se esperaban 21,05 aciertos top 3 en total.
+
+La fuente de consulta y el tipo de oxidación están correlacionados. 29 de las 32 aminas OH procedían de Enveda-180; ninguno de los 32 N-óxidos procedía de esa biblioteca. El panel abarcó 51 esqueletos Murcko. La señal exploratoria puede aprovechar condiciones de medición compartidas y no establece rendimiento entre laboratorios, recuperación de una estructura fuera del catálogo ni una mejora en Kaggle.
+
+Seguimiento propuesto. Fijar como prueba principal los análogos de cualquier biblioteca en otro panel de aminas. Equilibrar ambas ubicaciones de oxígeno dentro de cada fuente cuando haya material y reportar cobertura y efecto por instrumento y biblioteca. Probar transferencia entre bibliotecas en un estrato que cuente de antemano con suficientes análogos para ambas ubicaciones.
+
+Archivos. PROTOCOL.txt contiene el diseño primario. run/freeze.json y run/rank_lock.json sellan entradas y rankings primarios. run/all_sources_plan.json y run/all_sources_lock.json hacen lo propio para la sensibilidad. run/per_molecule.csv y run/all_sources_per_molecule.csv contienen las elecciones y rangos de cada consulta, unidos por la columna id. Los resultados agregados están en run/summary.json y run/all_sources_summary.json. Del protocolo escrito a la segunda evaluación transcurrieron unos siete minutos. Se usó CPU local a un hilo, sin entrenamiento ni acceso a internet.

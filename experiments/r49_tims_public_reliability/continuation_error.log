@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Kaggle\CASMI 2026\experiments\r49_tims_public_reliability\continue_run.py", line 11, in <module>
+    with (HERE/('phase_'+script[:-3]+'.log')).open('wb') as output:subprocess.run([str(exe),'-I','-B',str(HERE/script)],cwd=ROOT,check=True,creationflags=subprocess.CREATE_NO_WINDOW,stdout=output,stderr=subprocess.STDOUT,env=dict(os.environ,PYTHONIOENCODING='utf-8',PYTHONUNBUFFERED='1'))
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Kaggle\\CASMI 2026\\.venv\\Scripts\\python.exe', '-I', '-B', 'C:\\Kaggle\\CASMI 2026\\experiments\\r49_tims_public_reliability\\audit.py']' returned non-zero exit status 1.

@@ -1,0 +1,15 @@
+{
+  "utc": "2026-11-04T16:36:53.426402+00:00",
+  "cause": "NumPy boolean in A epoch-selection log was not JSON serializable",
+  "change": "Convert selection flag to native bool; scores, losses, decisions and random seeds unchanged",
+  "completed_prefix": {
+    "seed": 510,
+    "epochs": 1,
+    "paired_steps": 30,
+    "optimizer_updates": 120
+  },
+  "optimizer_state_not_saved_before_failure": true,
+  "repair": "Deterministically replay only the 30-step prefix; compare all available archived selected tensors and selected A predictions before continuing",
+  "B_evaluated": false,
+  "prep_and_public_scores_repeated": false
+}

@@ -1,0 +1,35 @@
+R50 — Diagnostico de utilidad de mediciones por modelo, 2026-11-04
+R49 termino: pesos R46 no mejoran el scorer retenido timsTOF; no reajustarlos
+en ese panel. Esta prueba usa exclusivamente caches ya observadas, CPU1.
+
+Pregunta: existe complementariedad de vistas para el scorer publico retenido,
+y difiere de la utilidad de esas mismas vistas para el encoder R34? Medir
+antes de entrenar un selector especifico del scorer. No ensayo de leaderboard.
+
+Datos:312consultas R49,1393vistas, mismos67210candidatos de R36. Modelos:
+Sanpier retenido, Sanpier refit expuesto, largo expuesto y R34+masa16. Cada
+vista se puntua por separado, agrupando aliases por clave y usando los empates
+esperados R46. R34 usa exactos fingerprints4096 y logits R47 ya calculados.
+Comparar media uniforme con mejor vista oracular y max(media,mejor vista).
+Los oraculos leen respuesta solo para medir un techo: nunca son predictores
+ni artefactos de submission. No presentar su exactitud como alcanzable.
+Medir casos rescatables de Top1, discordancia de mejores vistas entre modelos,
+y correlacion por consulta de pesos R46 con margen verdad-rival de cada vista.
+Reportar global y con variacion entre vistas. Las formulas/verdad no son inputs
+de selector. Sin ajuste de reglas ni nuevos pesos sobre R49.
+
+Factibilidad de entrenamiento posterior: partir de32768fit R46 ya cacheado,
+intersectar timsTOF/CE conocida/multivista con Sanpier validacion, excluir sus
+1000identidades de checkpoint selection y aliases. Auditar contraR49,internalA/B
+por key/identity_group/scaffold. A/B anteriores son desarrollo, no confirmacion.
+Contar al menos1024fit elegibles y100en cadaA/B antes de proponer GPU.
+
+Gate para justificar entrenamiento del selector destinado al scorer:
+techo max(media,mejor vista)-media MRR>=.02 y al menos20consultas cuyo Top1
+puede rescatar una vista real; factibilidad de paneles suficiente. Es solo una
+condicion necesaria, no prueba de que la red pueda aprender a elegirla.
+Si no pasa, no entrenar este selector: cambiar de hipotesis. Si pasa, congelar
+plan de un modelo pequeno que aprenda utilidad del scorer destino con rival
+uniforme, controles de metadatos y supervisiones barajadas; no finetune enR49.
+
+CPU1, sin nueva inferencia GPU, sin reservas/submission, ETA10-20min con revision.

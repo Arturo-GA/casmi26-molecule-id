@@ -1,0 +1,40 @@
+R40: auditoria retrospectiva completada. No es un entrenamiento ni una evaluacion nueva.
+
+Calculo reproducible audit.py: 106531 identidades fit, 4096 internas y 4096 de
+desarrollo, separadas por key, identity_group, scaffold_group y SMILES. Cero
+intersecciones de cada campo. 638973 firmas espectrales usadas por estos roles:
+cero cruces. Esto confirma el control implementado, no una independencia universal
+respecto de pesos publicos ni la independencia de adquisiciones instrumentales.
+
+Hay 161 grupos con huella Morgan identica entre roles (1917 identidades). En 158
+grupos difiere la formula: una huella binaria de subestructuras puede representar
+igual, por ejemplo, cadenas con distinta longitud. Esto no es por si solo una fuga.
+R41 medira el techo dentro de listas de isomeros y de ventanas de masa reales.
+
+RIESGOS Y QUE HACER CON ELLOS
+1. R32 precursor_error_ppm: el filtro de calidad depende de la respuesta conocida.
+   La cobertura de R35/R36 no estima la cobertura incondicional del test. Mantener
+   el resultado descriptivo y no seleccionar nuevas consultas por error verdadero.
+2. R33 eligio checkpoint de preentrenamiento usando el desarrollo luego reutilizado.
+   R34-R39 no son confirmacion independiente aunque los gradientes no usen esas
+   identidades. Elegir futuras decisiones en interno y congelar antes de confirmar.
+3. R16-R20 y R27-R31: listas cerradas con respuesta presente; en varios casos la
+   formula es oraculo. Los aciertos altos no se trasladan a recuperacion abierta.
+4. R23: enmascarar una clave no borra alias ni entrenamiento de pesos publicos.
+   Exposicion parcial debe declararse; consultar auditorias de identidad y scorer.
+5. R10/R30/R37: panel externo ya observado, Orbitrap casi siempre sin CE. Distinguir
+   fallo por dominio, recuperacion, discriminacion e integracion. No reoptimizar una
+   rejilla y llamarla confirmacion. La referencia local es0.479; la actual LB es0.480.
+6. R39 alpha0.10 bloquea matematicamente los primeros dos huecos soportados. No
+   usar Top1 inalterado como prueba contra aprendizaje. La puntuacion en solitario
+   sigue siendo debil: el bloqueo tampoco explica todo el fallo de transferencia.
+7. R24-R25: referencias reales distinguen isomeros en grupos pequenos; no implica
+   que podamos simular esas referencias para una estructura sin espectro medido.
+8. R28 positivo propio pero R30 no incremento; R34/R35 positivo propio pero R37
+   no incremento. Siguiente entrenamiento debe responder a un fallo medido, no
+   aumentar capas/epocas ni cambiar pesos de fusion como unica justificacion.
+
+ACCION
+Continuar R41 con caches, incluyendo un techo oracular rotulado, diferencias de
+huella entre isomeros, margenes de puntuacion y dificultad de candidatas. No se
+ha modificado ningun modelo, abierto reserva ni enviado una submission.

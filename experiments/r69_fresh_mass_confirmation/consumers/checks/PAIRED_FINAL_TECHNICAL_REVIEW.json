@@ -1,0 +1,95 @@
+{
+  "status": "PASS_PAIRED_R69_FINAL_TECHNICAL_REVIEW",
+  "utc": "2026-11-06T18:04:07.013414+00:00",
+  "manifest_sha256": "71b164e1a7ba3f05b186cba3b9573e4f31e98f1c84eabffa976fbbd71f1031dc",
+  "arms": {
+    "baseline_observer": {
+      "complete_sha256": "9920d73de00ab977e658c1180bee7203dc5ec0f0d370b3dbf6339ac183571fe8",
+      "output_freeze_sha256": "5c669cfa49e172e3a8a86d6a86b012fc849accac3302f754bb49c0abfd00b007",
+      "hashed_output_files": 49,
+      "queries": 40,
+      "spectra": 137,
+      "all_declared_hashes_verified": true,
+      "recovered_candidates_independently_checked": 3877,
+      "parents_independently_checked": 235,
+      "generated_proposals": 1175,
+      "engine2_candidates": 1387,
+      "forbidden_retrieved_found": 0,
+      "final_forbidden_with_same_query_valid_generated_lineage": 8,
+      "final_length_histogram": {
+        "25": 40
+      },
+      "generation_origins": {
+        "original_path": 1483
+      },
+      "generation_caps": {
+        "queries_accepted_cap_reached": 2,
+        "parents_raw_cap_reached": 10,
+        "parents_reaction_budget_exhausted": 0
+      },
+      "elapsed_seconds": 4423.320369595999,
+      "runtime_gate": "PASS",
+      "final_csv_sha256": "851c6719909473dfa7231009b7d4b8b58404572b3787664c7728922734229af7"
+    },
+    "mass_delta_only": {
+      "complete_sha256": "408783de9add09bb2d44e9847927b015ee8170750af5e6d0fd82f30ca01d5d93",
+      "output_freeze_sha256": "55b61c0694b47a8bafce620eeb8f3b0f817ff987440640297e6ae159067b8956",
+      "hashed_output_files": 49,
+      "queries": 40,
+      "spectra": 137,
+      "all_declared_hashes_verified": true,
+      "recovered_candidates_independently_checked": 3877,
+      "parents_independently_checked": 235,
+      "generated_proposals": 1178,
+      "engine2_candidates": 1387,
+      "forbidden_retrieved_found": 0,
+      "final_forbidden_with_same_query_valid_generated_lineage": 8,
+      "final_length_histogram": {
+        "25": 40
+      },
+      "generation_origins": {
+        "original_path": 1483,
+        "corrected_carboxyl_CH3_mass": 3
+      },
+      "generation_caps": {
+        "queries_accepted_cap_reached": 2,
+        "parents_raw_cap_reached": 10,
+        "parents_reaction_budget_exhausted": 0
+      },
+      "elapsed_seconds": 4320.289223406,
+      "runtime_gate": "PASS",
+      "final_csv_sha256": "4f0ad34e4b81a657f3ffbae76658ad674ffd9aacc6b0462e89b0c54f8321d080"
+    }
+  },
+  "queries": 40,
+  "spectra": 137,
+  "withdrawn_groups": 24,
+  "identical_origin_artifacts": 21,
+  "identical_critical_files": [
+    "eng_lists.json",
+    "r68_engine2_mask.json",
+    "r68_executed_frozen_cells.json",
+    "r68_source_preflight.json",
+    "r68_pubchem_source_patch.json",
+    "r68_backfill_source_patch.json"
+  ],
+  "identical_retrieved_candidate_lists": 40,
+  "source_assets_masks_parent_selection_equal": true,
+  "changed_final_lists": 2,
+  "changed_leaders": 0,
+  "scientific_intervention": "Only mass_delta_only subtracts 2H per carboxyl_CH3 occurrence in matching; no reverse-order branch, source/rules/caps/ranking/weights fixed",
+  "generation_patch_sha256": "2da6c1d804127652286107c799870fe54850119486b1a3d802567ebda7004c0a",
+  "labels_loaded": false,
+  "query_truth_mapping_loaded": false,
+  "scientific_evaluation_done": false,
+  "accuracy_metrics_computed": false,
+  "rdkit": "2026.03.3",
+  "cpu_threads": 1,
+  "gpu_used": false,
+  "network_used": false,
+  "research_only": true,
+  "submission_eligibility_established": false,
+  "upstream_provenance_resolved": false,
+  "elapsed_seconds": 86.54699999999139,
+  "audit_script_sha256": "0a90e04c09618f40b5cb1ba707903570c1665b364600482ed14688c948a03f8d"
+}

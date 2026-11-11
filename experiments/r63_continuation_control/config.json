@@ -1,0 +1,47 @@
+{
+  "model": {
+    "properties": 105,
+    "width": 320,
+    "block_size": 128,
+    "local_layers": 6,
+    "global_layers": 4,
+    "dropout": 0.1,
+    "block_chunk": 16
+  },
+  "seed": 63063,
+  "arms": [
+    "legacy8",
+    "mass8"
+  ],
+  "identity_epochs": 8,
+  "optimizer": {
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "foreach": false
+  },
+  "warmup_fraction": 0.05,
+  "min_lr": 2e-05,
+  "gradient_clip": 1.0,
+  "ranking_weight": 0.1,
+  "ranking_temperature": 10.0,
+  "ranking_negatives": 8,
+  "head_initialization": "shared_R34_zero_final_layer_plus_fit_prior",
+  "max_identities_per_batch": 16,
+  "max_blocks": 128,
+  "cpu_threads": 1,
+  "gpu_cap_gib": 6,
+  "dtype": "float32",
+  "tf32": false,
+  "checkpoint_every_steps": 1000,
+  "initial_execution_cap_hours": 16,
+  "selection": "fixed_step2400_no_selection",
+  "external_development_evaluation": "once_after_training",
+  "confirmation_access": false,
+  "total_steps": 2400,
+  "check_steps": [
+    0,
+    1200,
+    2400
+  ],
+  "training_policy": "matched_legacy8_vs_mass8"
+}

@@ -1,0 +1,44 @@
+def instrument_family(s):
+    x = str(s).lower()
+    if "tims" in x: return "timsTOF"
+    if "orbitrap" in x or "qft" in x or "itft" in x or x.endswith("ft"): return "Orbitrap / FT"
+    if "qtof" in x or x == "tof": return "(Q)TOF"
+    if "qq" in x: return "triple quad"
+    return "other"
+
+fam_map = {k: instrument_family(k) for k in tr.instrument_type.dropna().unique()}
+tr["inst_family"] = tr.instrument_type.map(fam_map).fillna("not recorded")
+
+lib_tab = tr.groupby("ingest_lib").agg(spectra=("inchikey14", "size"), structures=("inchikey14", "nunique"))
+lib_tab = lib_tab.join(pd.crosstab(tr.ingest_lib, tr.inst_family)).sort_values("spectra", ascending=False)
+lib_tab.loc["ALL (structures are not additive)"] = [len(tr), tr.inchikey14.nunique()] + [int((tr.inst_family == c).sum()) for c in lib_tab.columns[2:]]
+print("Spectra and structures per library, and spectra per instrument family")
+display(lib_tab.map("{:,}".format))
+
+INK, MUT, POS, NEG, ACC = "#24222b", "#625d6e", "#2a78d6", "#eb6834", "#3b2a7a"
+fig, axs = plt.subplots(1, 3, figsize=(16, 4.4))
+ad = tr.groupby(["adduct", "ionization_mode"]).size().reset_index(name="n").sort_values("n", ascending=False).head(12).iloc[::-1]
+axs[0].barh(ad.adduct, ad.n, color=[POS if m == "positive" else NEG for m in ad.ionization_mode])
+axs[0].set_title("Most common adducts (spectra)", loc="left", fontsize=11, fontweight="bold", color=INK)
+axs[0].legend(handles=[plt.Rectangle((0, 0), 1, 1, color=POS), plt.Rectangle((0, 0), 1, 1, color=NEG)],
+              labels=["positive mode", "negative mode"], frameon=False, loc="lower right")
+
+spm = tr.groupby("inchikey14").size()
+axs[1].hist(np.log10(spm.values), bins=40, color=ACC)
+axs[1].set_xticks(range(0, int(np.log10(spm.max())) + 1)); axs[1].set_xticklabels([f"{10**k:,}" for k in range(0, int(np.log10(spm.max())) + 1)])
+axs[1].set_yscale("log")
+axs[1].set_title("Spectra per structure", loc="left", fontsize=11, fontweight="bold", color=INK)
+axs[1].set_xlabel("spectra per structure (log scale)", color=MUT); axs[1].set_ylabel("number of structures (log scale)", color=MUT)
+
+iso = tr.drop_duplicates("inchikey14").groupby("molecular_formula").size()
+axs[2].hist(np.log10(iso.values), bins=30, color=ACC)
+axs[2].set_xticks(range(0, int(np.log10(iso.max())) + 1)); axs[2].set_xticklabels([f"{10**k:,}" for k in range(0, int(np.log10(iso.max())) + 1)])
+axs[2].set_yscale("log")
+axs[2].set_title("Isomers: structures per molecular formula", loc="left", fontsize=11, fontweight="bold", color=INK)
+axs[2].set_xlabel("structures sharing one formula (log scale)", color=MUT); axs[2].set_ylabel("number of formulas (log scale)", color=MUT)
+for a in axs:
+    for k in ("top", "right"): a.spines[k].set_visible(False)
+    a.tick_params(colors=MUT)
+plt.tight_layout(); plt.show()
+print(f"Median {int(iso.median())} structure(s) per formula; {int((iso >= 2).sum()):,} of {len(iso):,} formulas have 2 or more; "
+      f"the busiest formula {iso.idxmax()} has {int(iso.max())} different structures.")

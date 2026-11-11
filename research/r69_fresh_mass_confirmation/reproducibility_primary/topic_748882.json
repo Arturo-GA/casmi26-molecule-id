@@ -1,0 +1,169 @@
+{
+  "topic": {
+    "id": 748882,
+    "title": "Consolidated open questions before final selection: reproducibility of official checkpoints, TabPFN / FRIGID, PubChem counts, scorer behaviour (yes/no is enough)",
+    "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882",
+    "author_name": "WEI ZIHE12",
+    "author_url": "https://www.kaggle.com/weizihe12",
+    "post_date": "2026-10-13 13:02:08.662000",
+    "last_comment_date": null,
+    "comment_count": 20,
+    "forum_name": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+    "content": "<p>Hello hosts,</p>\n<p>Thank you for the detailed answers so far (748065, 745841, 742991). Below is a consolidated list of points that are still open across several threads, ordered by how much they affect solution design. A short yes/no on each is enough.</p>\n<p><strong>A. Reproducibility and compliance</strong></p>\n<ol>\n<li><p>Officially released checkpoints. You confirmed that the MassSpecGym-trained GLACIER/ICEBERG checkpoints (coleygroup/ms-pred) and DreaMS are fine. For these, is it sufficient for a winning team to deliver the exact released checkpoint, a pointer to the authors' public training code and data, and our own complete fine-tuning and inference code? Or must the team also re-run the pretraining itself? For DreaMS, does the approval refer to the self-supervised backbone (ssl_model.ckpt)?</p></li>\n<li><p>Retraining a shared architecture. Following 748065 (1): if a team retrains a participant-shared model architecture itself on allowed data, with code it delivers, and its two selected submissions use only those retrained weights, is that sufficient? And can you confirm that the compliance review covers only the two selected submissions?</p></li>\n</ol>\n<p><strong>B. Specific models and data</strong></p>\n<ol>\n<li><p>TabPFN. Is TabPFN v2 (Prior Labs License: Apache 2.0 with an attribution requirement; pretrained on synthetic tabular tasks only) eligible as a ranking component? Separately, are TabPFN 2.5 and later eligible, given that their weights carry a non-commercial license?</p></li>\n<li><p>FRIGID (746430, still open). Can the official FRIGID checkpoints on Zenodo (record 19685145, CC BY-NC 4.0; diffusion decoder plus MIST encoders) be used as released, or must they be retrained with the Apache-2.0 code on allowed data?</p></li>\n<li><p>PubChem-derived counts and natural-product databases. Does the PubChem approval (741857) also cover public CID-PMID, CID-Patent and CID-SID counts used as ranking priors, not only structure subsets? Are LOTUS and NPAtlas fine as structure sources under their own open licenses, without separate approval by name?</p></li>\n</ol>\n<p><strong>C. Data and scoring</strong></p>\n<ol>\n<li><p>Scorer behaviour (748029, still open). Under first-match MRR, appending valid, distinct guesses after an unchanged rank-1 guess should never lower a row's score. Is that guaranteed in the live scorer, or are there row-level timeouts, limits or validation steps that could make a longer list score lower?</p></li>\n<li><p>Electron-mass correction (746954). Was the correction applied to the hidden test also applied to train.parquet and to the public Enveda-180 Zenodo release, or only to the rerun test? Which ion modes and fields were affected, so that teams do not apply it twice?</p></li>\n<li><p>Public/private split. Without disclosing class proportions: is the 31% / 69% public/private split stratified in any way, for example by novelty class?</p></li>\n</ol>\n<p>Thank you!</p>"
+  },
+  "comments": [
+    {
+      "id": 3550454,
+      "author_name": "yesterdays_rebel",
+      "author_url": "",
+      "post_date": "2026-11-05 10:33:58.677000",
+      "content": "<p>Hi <a href=\"/mariekillian\" target=\"_blank\">@mariekillian</a> , thank you for the rulings in this thread. To make sure our selected submissions are reproducible under them, could you confirm three specific cases?</p>\n<p>ahmedberatozer/casmi26-training-code (<a href=\"https://www.kaggle.com/datasets/ahmedberatozer/casmi26-training-code\" target=\"_blank\">https://www.kaggle.com/datasets/ahmedberatozer/casmi26-training-code</a>, published 2026-10-19, MIT licence). It contains the training and build scripts for the public weights and tables in casmi26-v4b-models (fpnet_0 / fe_A / fe_B / fe_D, ranker_v4b, the fe_v4 feature tables), casmi26-v3-models (FPNet A+B), casmi26-fpnet-full1, casmi26-v2-pool and casmi26-pubchem-tier, trained on train.parquet and COCONUT. Its README lists known gaps: two random seeds were not recorded, some launch commands were reconstructed from recorded arguments, and a few scripts were edited after their runs, so a retrain is not bit-exact. Under your 10-27 answer (\"Yes, that is sufficient\"), are these weights and tables allowed in a selected submission when we use them unchanged and cite this package? (We ask because an earlier reply in 745072 described fpnet-full1 as having no published training code; this package includes 06_train_fpnet.py for it.)</p>\n<p>dmitriigluzdov/casmi26-fold-safe-fpnet (five FPNet checkpoints). The dataset ships the training scripts (train_fpnet.py, train_fivefold.py, make_split.py, Apache-2.0) and logs; the models were trained only on the competition training spectra, using the FPNet architecture and data-access code from case 1. Are these allowed on the same basis?</p>\n<p>One detail inside case 1: fe_D.pt is a fine-tune of the official DreaMS SSL checkpoint. That checkpoint's config names a NIST20 + MoNA set as an SSL probing set (used for monitoring, not as a training target, as far as we can read). You approved DreaMS backbones that are not NIST-derived on 10-13; does this case count as allowed?</p>"
+    },
+    {
+      "id": 3543987,
+      "author_name": "LeeDongHyuk",
+      "author_url": "",
+      "post_date": "2026-10-24 14:07:47.850000",
+      "content": "<p>Hi <a href=\"/mariekillian\" target=\"_blank\">@mariekillian</a>, adding to the question above, since it affects how many teams prepare their final selections (most top public notebooks load the same participant-shared FPNet / ranker artifacts). A yes/no per item is enough:</p>\n<ol>\n<li>If a team's two selected submissions contain third-party weights or intermediates whose original training/generation code is not available at the end of the competition, does that cost only prize eligibility, or can the team also lose its final leaderboard position and medal?</li>\n<li>Is it sufficient that the original author has published the training/generation code (for example as a public Kaggle notebook), even if the team did not re-run it and re-trained weights would not be bit-identical (seeds / GPU nondeterminism)?</li>\n<li>Does the \"code that generates the intermediates\" requirement (751373) also cover candidate tables built from approved sources (e.g. COCONUT / PubChem candidate pools shipped as public datasets)?</li>\n<li>If teams are removed after the final compliance check, will the final private leaderboard be re-ranked, so that the remaining teams move up and medals are recomputed accordingly?</li>\n</ol>\n<p>Thank you!</p>",
+      "replies": [
+        {
+          "id": 3545819,
+          "author_name": "Marie Killian",
+          "author_url": "",
+          "post_date": "2026-10-27 21:28:56.473000",
+          "content": "<ol>\n<li>We reserve the right to remove submissions that are not reproducible from the leaderboard, regardless of ranking, which would affect the final leaderboard and medal eligibility.</li>\n<li>Yes, that is sufficient.</li>\n<li>If the candidate tables are modified in any way from the original download, you should provide code to document the steps taken.</li>\n<li>Yes, the leaderboard would be updated accordingly.</li>\n</ol>",
+          "replies": [
+            {
+              "id": 3550350,
+              "author_name": "Ashot Mirzoyan",
+              "author_url": "",
+              "post_date": "2026-11-05 05:47:44.990000",
+              "content": "<p>Question about the v4b artifacts from ahmedberatozer/casmi26-training-code (MIT) and the weights trained with it.</p>\n<p>The training scripts for the Engine-1 stack are public: the DreaMS fine-tune (fe_D), the LightGBM LambdaRank ranker (ranker_v4b), the fragnet stages and the prior tables. The weights were produced earlier. After the fits, some of the scripts were edited (a helper that re-wraps an EMA checkpoint was written afterwards; the training log of the ranker is not published; some scripts were changed after the runs). The training data are only train.parquet, the public pool and public libraries, and the DreaMS starting checkpoint is the official one.</p>\n<p>You wrote on 27.10 that published author code is enough even if nobody reruns it (answer to Q2 in 748882). Does this also cover weights whose code was edited after the run, so that the published code is no longer byte-identical to what produced the weights? If a team retrains those components itself from the published code and gets slightly different weights, is that the preferred route, or is using the author's original weights also fine?</p>\n<p>A second question that is open in 753502 and 748065: if a team has two final submissions and only one of them meets the reproducibility requirement, does the team still count for prizes and medals?</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3538425,
+      "author_name": "Jusamonix",
+      "author_url": "",
+      "post_date": "2026-10-14 07:00:10.583000",
+      "content": "<p>Hi Marie or David,</p>\n<p>Thank you for the clarifications in 748065, 748882 and 745615. Four short follow-ups for teams that are NOT claiming a prize (leaderboard and medals only). A yes/no per item is enough.</p>\n<ol>\n<li><p>Reproducibility and medals. 748065 (1) and 748882 (A-2) say a winning solution must be reproducible, so third-party weights need the original training code and permitted training data. For a team that does not claim a prize, will its final leaderboard position or medal be affected if a selected submission uses third-party weights whose training code is not public?</p></li>\n<li><p>Scope of the final check. Does the compliance check cover only the two selected submissions (as you indicated in 748065 (3)), or all submissions? If only the selected ones, can non-selected submissions affect a team's standing?</p></li>\n<li><p>Fine-tuned DreaMS. Is a model fine-tuned on train.parquet from the self-supervised DreaMS backbone (ssl_model.ckpt, pretrained on GeMS/MassIVE only) covered by the approval in 748882 (A-1), even if the participant who shared it has not published the fine-tuning code?</p></li>\n<li><p>Code inside Datasets. Does Foundational Rule 6.b (public code sharing) also apply to code files inside a public Kaggle Dataset whose licence field says \"Other\"?</p></li>\n</ol>\n<p>Thank you!</p>",
+      "replies": [
+        {
+          "id": 3538755,
+          "author_name": "Marie Killian",
+          "author_url": "",
+          "post_date": "2026-10-14 18:59:49.600000",
+          "content": "<p>Hi <a href=\"/jusaburohtohyama\" target=\"_blank\">@jusaburohtohyama</a> ! Thank you for asking for clarification.</p>\n<ol>\n<li>Third party weights that cannot be reproduced with the original training code and permitted training data are not allowed. All solutions must be reproducible to ensure fairness. We reserve the right to check all submissions and potentially remove from the competition those that do not abide by this rule.</li>\n<li>We reserve the right to check any and all submissions. </li>\n<li>No, a team cannot use the fine-tuned weights unless they can provide the original training code and access to the permitted data needed to reproduce them. </li>\n<li>Use of public competition datasets and code shared by other competitors (including code files inside public Kaggle Datasets) is allowed, provided they come from permissible sources and comply with applicable licensing requirements. For pretrained model weights, the original training code and access to the permitted training data needed to reproduce them must also be available.</li>\n</ol>",
+          "replies": [
+            {
+              "id": 3540182,
+              "author_name": "Jusamonix",
+              "author_url": "",
+              "post_date": "2026-10-17 09:02:31.523000",
+              "content": "<p>Hi <a href=\"/mariekillian\" target=\"_blank\">@mariekillian</a>,</p>\n<p>Thank you for the clear answers. Three short follow-ups on how this will be applied at the end of the competition:</p>\n<ol>\n<li><p>If both of a team's two selected final submissions are reproducible, can the team's earlier, non-selected submissions that used non-reproducible weights still lead to the team being removed?</p></li>\n<li><p>If one selected submission is reproducible and the other is not, would only the non-compliant submission be disregarded, or would the whole team be removed?</p></li>\n<li><p>If the author of shared weights later publishes the original training code (trained only on permitted data), would those weights then be allowed?</p></li>\n</ol>\n<p>Thank you!</p>"
+            },
+            {
+              "id": 3542226,
+              "author_name": "Marie Killian",
+              "author_url": "",
+              "post_date": "2026-10-21 16:00:57.930000",
+              "content": "<p>Hi <a href=\"/jusaburohtohyama\" target=\"_blank\">@jusaburohtohyama</a>! Hope these answers help:\n1, 2. At this point in the competition, prior submissions that are not fully reproducible will not be eligible to win but will not disqualify your future submissions, provided those submissions are fully reproducible and eligible. However we reserve the right to check any and all submissions. If there is evidence that a team is knowingly using ineligible data and/or weights on unselected submissions, this may impact their eligibility.</p>\n<ol>\n<li>If the original training code and permissible training data is available for full reproducibility by the end of the competition, yes, those weights would be allowed.</li>\n</ol>"
+            },
+            {
+              "id": 3543311,
+              "author_name": "Jusamonix",
+              "author_url": "",
+              "post_date": "2026-10-23 07:06:55.280000",
+              "content": "<p>Hi <a href=\"/mariekillian\" target=\"_blank\">@mariekillian</a>,</p>\n<p>Thank you for the clarification. </p>\n<p>One follow-up: if a team's two final selected submissions are not fully reproducible, does this affect only prize eligibility, or also the team's final leaderboard ranking and medals?</p>"
+            },
+            {
+              "id": 3545820,
+              "author_name": "Marie Killian",
+              "author_url": "",
+              "post_date": "2026-10-27 21:29:10.933000",
+              "content": "<p>We reserve the right to remove submissions that are not reproducible from the leaderboard, regardless of ranking, which would affect the final leaderboard and medal eligibility.</p>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3538202,
+      "author_name": "Marie Killian",
+      "author_url": "",
+      "post_date": "2026-10-13 20:48:38.123000",
+      "content": "<p>Thank you for asking for clarification! Here are answers to your questions:</p>\n<p>A. Reproducibility and compliance</p>\n<ol>\n<li>For the approved MassSpecGym, GLACIER/ICEBERG, and DreaMS checkpoints, it is sufficient to deliver the released checkpoint, a reference to the authors’ original training code and permitted training data, and your own complete fine-tuning and inference code because this provides the full resources to reproduce the weights if necessary. You do not need to re-run the pretraining. \nFor DreaMS, the approval includes the self-supervised backbone provided the weights are not derived from NIST or other prohibited data.</li>\n<li>Yes, retraining a participant-shared model architecture on permitted data and providing the training code is sufficient. Alternatively, existing third-party weights may be used if the original training code and permitted training data needed to reproduce them are provided.\nPlease note that we reserve the right to check any and all submissions.</li>\n</ol>\n<p>B. Specific models and data</p>\n<ol>\n<li>Yes, weights from TabPFN v2 and TabPFN 2.5 and later are eligible under their non-commercial licenses provided you include a reference to the authors’ original training code and permitted training data.</li>\n<li>Yes, the official FRIGID checkpoints are allowed with a reference to the authors’ public training code and data.</li>\n<li>Yes, the PubChem approval extends to publicly available CID-PMID, CID-Patent, and CID-SID counts used as ranking features, subject to any applicable source  licensing requirements. LOTUS and NPAtlas are also acceptable as structure sources under their respective open licenses.</li>\n</ol>\n<p>C. Data and scoring</p>\n<ol>\n<li>The live scorer uses first-match MRR and is identical to the published scorer (casmi-mean-reciprocal-rank v13). Adding valid, distinct guesses after an unchanged rank-1 guess will not lower that row’s MRR score, provided the submission passes validation and is scored successfully.</li>\n<li>The electron-mass correction was applied only to the hidden test set (not the Enveda-180 data in train.parquet or the Enveda-180 Zenodo release). To apply the same correction to those datasets, subtract 0.000548 Da from positive-mode m/z values. </li>\n<li>We are not revealing details of the public/private split, but participants should expect members of all three classes in both sets.</li>\n</ol>",
+      "replies": [
+        {
+          "id": 3538427,
+          "author_name": "WEI ZIHE12",
+          "author_url": "",
+          "post_date": "2026-10-14 07:02:24.673000",
+          "content": "<p>Many thanks!!!</p>"
+        },
+        {
+          "id": 3538446,
+          "author_name": "WEI ZIHE12",
+          "author_url": "",
+          "post_date": "2026-10-14 08:03:06.837000",
+          "content": "<p>Follow-up on the PubChem counts approval in this thread. Thank you for confirming that CID-PMID, CID-Patent and CID-SID counts are allowed as ranking features. To make sure we stay within \"applicable source licensing requirements\": the CID-PMID and CID-Patent files aggregate links from several upstream sources (PubChem depositors, MeSH, publishers, Google Patents under CC BY 4.0, and other depositors whose terms are not stated individually). We plan to use only per-compound counts (the number of linked PMIDs or patents per CID), computed once from the public PubChem FTP files, and to include only a table of these counts in a private Kaggle dataset read by our notebook. The table would contain no PMIDs, no patent numbers and no article or patent content, and our write-up would credit PubChem/NCBI and Google Patents. Is this acceptable for prize eligibility, or should we restrict the counts to particular link sources?</p>",
+          "replies": [
+            {
+              "id": 3538734,
+              "author_name": "Marie Killian",
+              "author_url": "",
+              "post_date": "2026-10-14 18:32:37.870000",
+              "content": "<p>Per compound counts calculated from publicly available PubChem data are permitted. Any information gathered by following references in PubChem would depend on the licensing of that particular source.</p>"
+            },
+            {
+              "id": 3538940,
+              "author_name": "",
+              "author_url": "",
+              "post_date": "2026-10-15 02:41:41.013000",
+              "content": ""
+            },
+            {
+              "id": 3538941,
+              "author_name": "WEI ZIHE12",
+              "author_url": "",
+              "post_date": "2026-10-15 02:42:22.440000",
+              "content": "<p>Thank you!!!</p>"
+            }
+          ]
+        },
+        {
+          "id": 3538447,
+          "author_name": "WEI ZIHE12",
+          "author_url": "",
+          "post_date": "2026-10-14 08:09:10.143000",
+          "content": "<p>Also, are public leaderboard scores rounded or truncated to three decimals?</p>"
+        },
+        {
+          "id": 3547211,
+          "author_name": "WEI ZIHE12",
+          "author_url": "",
+          "post_date": "2026-10-30 14:06:23.950000",
+          "content": "<p>Hi, thank you again for the clarifications in this thread. A few more questions:</p>\n<ol>\n<li><p>Test-time adaptation. R-3544964 (thread 752297) allows automated, unsupervised processing across test spectra at inference time. Does this also cover updating embeddings or model weights at inference time using only the test spectra themselves, with no labels and no external information about the test set?</p></li>\n<li><p>Final selections. We have the same question as thread 753502, which has no answer yet: if only one of a team's two selected submissions is reproducible, is the team ranked by its best compliant selection, or is the whole entry removed?</p></li>\n<li><p>BMDMS-NP. BMDMS-NP is a public MS/MS library of 2,739 commercially available plant natural products, about 289,000 spectra (<a href=\"https://github.com/chalbori/bmdms-np\" target=\"_blank\">https://github.com/chalbori/bmdms-np</a> ; Phytochemistry 2020, <a href=\"https://doi.org/10.1016/j.phytochem.2020.112427)\" target=\"_blank\">https://doi.org/10.1016/j.phytochem.2020.112427)</a>. The repository's code is AGPL-3.0, but no licence is stated for the spectral data. May it be used as external training or reference data, with citation?</p></li>\n<li><p>Retraining with another competitor's public training code. Another competitor has published MIT-licensed training code as a public Kaggle Dataset. If we retrain all weights ourselves with that code, run only on permitted data, keep the complete training logs, seeds and configs, and publish our modified version of the code with the original MIT notice, does this satisfy R-3538174 (\"the training code actually used\") and R-3545813 (\"retrain equivalent models with your own published code and permitted data\")?</p></li>\n</ol>\n<p>Thank you!</p>"
+        }
+      ]
+    },
+    {
+      "id": 3550345,
+      "author_name": "",
+      "author_url": "",
+      "post_date": "2026-11-05 05:45:46.797000",
+      "content": ""
+    },
+    {
+      "id": 3548672,
+      "author_name": "",
+      "author_url": "",
+      "post_date": "2026-11-02 15:48:22.380000",
+      "content": ""
+    }
+  ],
+  "next_page_token": ""
+}

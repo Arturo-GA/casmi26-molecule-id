@@ -1,0 +1,187 @@
+CASMI — revisión del 1 de noviembre de 2026
+Consulta de Kaggle/Zenodo y auditoría estática; no ejecución de código ajeno,
+entrenamientos, GPU, notebooks ni submissions. No push GitHub.
+
+ESTADO PROPIO VERIFICADO
+La API de submissions sigue dando0.456 para57450588, del20-octubre.
+No hay un nuevo puntaje público porR8/R9. Ambos terminaron y fueron auditados
+el30-octubre. R8: evidencia diferencial prometedora fuera de Enveda, pero
+gate primario completo fallido por una semilla negativa en Enveda. R9: sin
+mejora. No se ha ejecutado aún confirmación nueva ni integración comunitaria.
+No confundir MRR externoR8 .446099 con LB .456: son evaluaciones distintas.
+
+ALCANCE Y PROCEDENCIA
+Se consultaron100notebooks por ejecución reciente,30por orden scoreDescending,
+y dos páginas de20temas de actividad reciente. Listas solapadas, no censo total.
+Se leyeron16hilos completos y8notebooks seleccionados. La API genérica permite
+leer cuerpos y respuestas completos; la salida JSON del CLI omite el cuerpo y
+la salida de texto trunca comentarios. fetch_topics.py evita ambas pérdidas.
+extract_static.py usa AST/base64 para extraer texto, sin ejecutar notebooks.
+Se conservaron código, metadatos, discusiones, fechas y hashes en esta carpeta.
+El orden por score no devuelve el score numérico de cada notebook: los0.479,
+0.478etc siguientes son declaraciones de autores, no reproducción nuestra.
+
+1. BASE0.479 Y CLOSING THE EVIDENCE GAP
+alexchilton/casmi26-lb-0-479-midx-exact-dedup-fill, actualizado31-oct:
+el autor declara0.479 frente a0.477previo. Reproduce una variante de Baidalin
+sobre MID/busyaprime/Parallax. Conserva líder físico, pondera modelo neuronal
+en puestos2–25, incorpora documentaciónPubChem, indicadores de bibliotecas y
+productos naturales; deduplica identidades de métrica y rellena huecos.
+
+No son modelos nuevos independientes. SHA del frozen embebido compartido por
+alexchilton/flexonafft/kunaldesale2408:
+d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88
+También comparten literalmente ranking.py,consensus.py y fragmentador/post.
+Sirven como base fuerte para comprobar aporte marginal deR8; combinar forks
+como si fueran evidencia independiente exageraría su diversidad.
+
+Hallazgo de código: el relleno final de alexchilton, cell17, comprueba solo
+SMILES textual; después de deduplicar puede reintroducir equivalentes de la
+métrica si no alcanza25. No demuestra daño en su ejecución ni tamaño del
+efecto, pero contradice una garantía absoluta de deduplicación final.
+
+flexonafft/casmi26-closing-the-evidence-gap, iterationv4,31-oct:
+misma base, final layer separado.40outsiders y150comprobaciones de identidad
+por molécula; abre puestos21–25 a candidatos externos puntuados. Mantiene1–20
+respecto a suv1. Conserva conjunto seen de identidad durante relleno y rescate,
+evitando aquel fallback. PriorsPOP.10,SPEC.05,NP.02; SPEC se activa con
+library_max>=.87. No demuestra por sí mismo mejor generalización ni Class3.
+Outsiders son candidatos ya considerados por el pipeline, no necesariamente
+estructuras nuevas generadas fuera de catálogos.
+
+Reproducibilidad numérica y de ejecución: time guards omiten etapas opcionales.
+Alex informa variaciones públicas~.002con mismo código. El commit smoke usa12
+moléculas; el rerun oculto usa todo. Hay que registrar porcentaje de consultas
+procesadas/omitidas por cada etapa, datos y pesos exactos, no solo notebookCOMPLETE.
+No hemos comprobado que todos los pesos puedan reentrenarse con su generación
+original. Reproducir inferencia no es demostrar origen completo del entrenamiento.
+
+El parserCE del post físico sigue haciendofloat(collision_energy_ev), default30.
+Las listas multivalor caen al default; el comportamiento para arrays unitarios
+depende de NumPy. El módulo físico _post es idéntico entre las tres variantes.
+La pregunta oficial753419 sobre rampas/mezclas sigue sin respuesta.
+
+2. HELIOSLI: COINCIDENCIA DIRECTA CON NUESTRA LÍNEA
+heliosli/happy-to-make-the-dataset-public-if-it-helps,31-oct:
+overlayrr3: matching de picos con fragmentos de1–2cortes, grafo+Transformer,
+reordenación de isómeros, protege library_max>=.9por defecto. El autor dice
+que su modelo penaliza candidatos del train respecto a otros; modoFREEZE
+conserva sus posiciones. Importante paraR8: nuestros paneles disjuntos no miden
+el daño que un reranker podría hacer a moléculas conocidas con biblioteca fiable.
+
+Disponibilidad NO confirmada: metadata contiene una entrada vacía de dataset;
+el overlay exige rr3_config.json,rr_deploy.py,rr_v3.py y checkpoints. Si falta
+config, retorna sin aplicar nada. La consulta de datasets visibles de heliosli
+no mostró un paqueteCASMI. No afirmar que nunca exista o que el autor incumpla:
+solo que no pude localizar los inputs necesarios en esta revisión.
+No gastar GPU reproduciendo esa variante esperando su score de portada.
+
+3. FAMILIAS MOLECULARES: NUEVO RECURSO CONCRETO
+Hilo754574,31-oct, apunta a https://zenodo.org/records/20042904.
+La ficha primaria (v3publicada5-mayo, NO nueva publicación de noviembre):
+443905espectros,45007SMILES,GNPS+MassSpecGym,top128picos. Incluye etiquetas
+NPClassifier:7pathways,75superclasses,503classes; tambiénChemOnt/ClassyFire.
+Son anotaciones computacionales, no etiquetas experimentales curadas.
+El participante declaraCCBY4; la ficha web consultada no renderizó el valor
+del apartadoLicense. Verificar metadata/licencia antes de incorporarlo.
+
+Es diferente del catálogo18M de Rishav: aquí hay espectros asociados a
+estructuras y clases. No significa45007moléculas nuevas para nosotros: proviene
+de fuentes ya presentes en train. Cuantificar solapamiento con identidad de
+métrica, fórmula y scaffold; cualquier nueva supervisión debe excluir nuestras
+consultas de validación/confirmación, aunque aparezcan en otra biblioteca.
+
+Uso propuesto: predictor espectro->probabilidades de familias/motivos, después
+comparar con anotaciones de cada estructura candidata. Una señal suave para
+R8, no filtro que descarte familias con certeza falsa. Las etiquetas de una
+estructura verdadera solo se usan para entrenar; nunca están disponibles como
+rasgo de una consulta desconocida. Separar utilidad de etiquetas y utilidad
+de nuevos espectros, y calibrar fuera de fuente. No ejecutado.
+
+4. CANALES POCO USADOS Y VALIDACIÓN HONESTA
+prvsiyan/casmi-clean-lineage-grouped-cv-mrr-25-0-653,1-nov:
+el texto ACTUAL retira la interpretación del0.653del título. Reporta0.366667
+en120identidades/3folds, versus0.244717precursor; catálogo de estructurastrain.
+RecalculaIDF sin consultasheldout. No es LB ni evidencia de recuperación de
+moléculas ausentes del vocabulario. Su modificación[2M+Na]+ añade un espectro
+auxiliar, sin tratar sus pérdidas de precursor como las de un monómero; si no
+hay soporte, conserva ruta limpia. Reporta proxies+.100en otrocohorte, aún ajenos.
+Perfil local29-oct:190033filastrain[2M+Na]+(~7.48%); ninguna en visible1213.
+Prioridad: útil para entrenamiento/transferencia, sin evidencia de cobertura
+en oculto. Formiato sí aparece en visible31filas/17moléculas. R6–R9 admiten
+solo4aductos; ampliar de forma compatible es un experimento posible, secundario
+a confirmarR8. No tratar2McomoMni usarmasa neutra incorrecta.
+
+youyouwou/casmi26-fpproto,1-nov: MLP de espectro binneado->fingerprint, dos
+épocas, compara una estructura verdadera contra un decoy de mismafórmula.
+No es ranker completo ni nuevo resultadoLB. Split/decoys usanSMILES textual;
+no prueban separación por identidad de métrica/tautómeros/scaffold. bin_spec
+filtra índices por m/z<1000pero usa prefijo de intensidades: puede desalinear
+si hay picos descartados enmedio; no medí frecuencia de esa condición.
+Útil como piloto barato, no como evidencia para sustituir nuestro encoder.
+
+shawncsx/casmi26-v56m-myneural,1-nov: cambia checkpoint a model6.pt si aparece
+en inputs; metadata kernel_sources contiene entrada vacía. Copia la arquitectura
+yconfigde sanpier, carga strict=False y solo imprime missing/unexpected.
+Si no encuentra peso vuelve a base. Si falla tras asignarBUNDLE, el catch dice
+conservar sanpier pero no restaura explícitamenteBUNDLE. No asumir aporte de
+un modelo nuevo solo por título o ejecución que acaba. No ejecutado.
+
+5. EXPLORADOR PARA DIAGNÓSTICOS COMPRENSIBLES
+Hilo754140 y norimasayamamoto/casmi26-training-molecule-explorer,30-oct:
+catálogo2D/3D de train, comparaciones de misma molécula entre instrumentos,
+misma fórmula con estructuras distintas y distintas energías. Incluye ejemplo
+C15H10O5 con familias diferentes. Podemos usar el enfoque de visualización para
+mostrar nuestros erroresR8: qué pico apoya cada candidato y dónde contradice.
+Las figuras3Dson conformeros ilustrativos; no reconstruyen posiciones durante
+colisión ni añaden por sí mismas evidencia para la métrica de conectividad.
+
+6. DISCUSIÓN Y REGLAS: DISTINGUIR RESPUESTAS DE PREGUNTAS
+753662, DavidHealey30-oct: acepta pre-built datasets abiertos/libres, siempre
+que no provengan de datos prohibidos. La réplica31-oct sobre datasets que
+contienen pesos sigue sin respuesta. No equivale a aprobar todos los bundles.
+748882, MarieKillian27-oct: reproducibilidad puede afectar LB/medallas; basta
+que autor haya publicado código/datos para reproducir pesos, no exige que cada
+equipo vuelva a preentrenar. Parte de la información es anterior, ahora releída.
+754732EnvedaDark(1-nov): pregunta nueva, la única respuesta es del mismoautor;
+no hay respuesta organizadora aprobando entrenamiento/validación a esta hora.
+753724catálogo18M: sigue sin comentarios; no nuevo método espectral allí.
+745134atlasICEBERG: sí hay autorización explícita Marie28-oct para usar atlas
+como predicciones/membresía con código de descarga/procesamiento. No ocultar esa
+excepción al resumir la regla generalNIST. Nov1pregunta sobre consistencia con
+regla30-oct pendiente; distilación/entrenamiento con atlas también preguntado,
+sinrespuesta. Nuestra restricción de no usar NIST/derivados se mantiene; esta
+revisión no descarga ni usa ese atlas.
+
+RECOMENDACIÓN PARA NUESTRO PRÓXIMO TRABAJO, NO LANZADO
+A. Congelar una base comunitaria trazable y conservar predicciones por etapa.
+   Separar recuperación, duplicados/puestos desperdiciados, ordenamiento y
+   etapas omitidas por presupuesto. No perseguir+.002enpublico por sí mismo.
+B. ConfirmarR8en consultas nuevas y probar aporte marginal sobre esa base,
+   junto a controlsoloestadísticas,coverage,differential. Añadir casos con
+   biblioteca confiable para medir aciertos destruidos; seleccionar protección
+   con validación, no labels ocultos. Criterio definido antes de evaluar.
+C. Si sigue aportando, familias/motivos probabilísticos es la línea nueva más
+   alineada con la estrategia de Arturo. Usar clases calculadas para supervisión
+   auxiliar y calibrar transferencia. Adducts/vistas/CE deben modelarse sin
+   inventar energía de cada pico ni descartar candidatos por clase incierta.
+D. No repetirR9sin hipótesis nueva; no lanzar forks idénticos para reproducir
+   cifras ya declaradas. No hay nueva evidencia suficiente para cuantificar
+   probabilidad de medalla, pero sí una dirección de investigación más concreta.
+
+FUENTES
+https://www.kaggle.com/code/alexchilton/casmi26-lb-0-479-midx-exact-dedup-fill
+https://www.kaggle.com/code/flexonafft/casmi26-closing-the-evidence-gap
+https://www.kaggle.com/code/heliosli/happy-to-make-the-dataset-public-if-it-helps
+https://www.kaggle.com/code/kunaldesale2408/enveda-casmi-2026-mid
+https://www.kaggle.com/code/prvsiyan/casmi-clean-lineage-grouped-cv-mrr-25-0-653
+https://www.kaggle.com/code/youyouwou/casmi26-fpproto
+https://www.kaggle.com/code/shawncsx/casmi26-v56m-myneural
+https://www.kaggle.com/code/norimasayamamoto/casmi26-training-molecule-explorer
+https://zenodo.org/records/20042904
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754574
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753662
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754732
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745134
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753419

@@ -1,0 +1,93 @@
+{
+ "retrieved_utc": "2026-11-06T01:55:06.983049+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741359",
+ "topic": {
+  "id": 741359,
+  "title": "Welcome to CASMI 2026!",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741359",
+  "postDate": "2026-09-14T19:17:02.470Z",
+  "authorName": "David Healey",
+  "authorUrl": "https://www.kaggle.com/davidhealeyenveda",
+  "votes": 28,
+  "commentCount": 11,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>Welcome to CASMI 2026! Identifying molecules from their mass spectra is one of the most important challenges in life sciences, but the number of machine learning scientists who have worked on mass spectra is very small relative to the size and importance of the scientific problem. This creates a great opportunity to have a large impact in a short amount of time. Hence this competition!  </p>\n<p>The kinds of methods that have been developed in recent years against standing benchmarks like MassSpecGym span a wide variety of approaches that resemble those used across technology and life sciences. We are very excited to see the approaches this community comes up with to tackle this problem. We are especially excited to be providing spectra for many molecules whose structures have not been previously described. </p>\n<p><strong>A note on external data and licensing</strong></p>\n<p>We want everyone to have a fair and enjoyable competition, so a quick reminder on the use of external data and models.</p>\n<p>Per the competition rules, the winning solution cannot include any licenses that would otherwise prohibit (EDIT)   redistribution. When you submit a winning solution, you grant us, the Competition Sponsor, a license to that solution and represent that you have the unrestricted right to grant it. Any external data, models, or tools you rely on must be compatible with that license.</p>\n<p>We're aware that datasets exist which carry licenses that fall into this category, i.e. terms that (EDIT) restrict  redistribution. These should be avoided. Solutions built on data or tools that (EDIT) are not open source  will not be eligible to win, and we reserve the right to disqualify any submission that does not comply or can’t be reproduced with allowed data and tools.</p>\n<p>As always, any external data used must be <em>free to use</em>, publicly available and equally accessible to all participants.</p>\n<p>Special thanks to the Kaggle team Ashley, Walter, and Addison for all their support!</p>\n<p>Happy modeling! </p>\n<p>EDIT 17 Oct 2026 please see the discussion topic here.  Open source external data with noncommercial provisions are acceptable\n<a href=\"https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750330\" target=\"_blank\">https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750330</a></p>"
+ },
+ "comments": [
+  {
+   "id": 3535796,
+   "authorName": "kenneth uchegbu",
+   "postDate": "2026-10-09T08:28:44.667Z",
+   "content": "<p>please who can help me with the reson why code has been saying submission error for like 4 submissions now?</p>",
+   "replies": [
+    {
+     "id": 3540217,
+     "authorName": "Oktavianus Misro Adrianto",
+     "postDate": "2026-10-17T11:30:08.997Z",
+     "content": "<p>Maybe check your internet connection.</p>"
+    }
+   ]
+  },
+  {
+   "id": 3532401,
+   "authorName": "Amirah Alimi",
+   "postDate": "2026-10-03T12:41:53.387Z",
+   "content": "<p>Looking to form or join a team for CASMI 2026 - need two more people.</p>\n<p>Where I'm at: I've completed a thorough EDA pass on the training data molecule-level train/validation splitting (to avoid spectra from the same structure leaking across both sets), rebalancing the heavy spectra-per-molecule skew, checking precursor mass and adduct coverage against the test set's documented ranges, and isolating a systematic adduct-mislabeling bug that was corrupting ~40k rows (traced to an adduct-standardization error, fixed rather than discarded). Background: final-year Biochemistry student, currently a Machine Learning Engineering intern, comfortable in Python and ML fundamentals, with real domain chemistry knowledge to bring to structure elucidation. Worth noting this is my first Kaggle competition specifically, though not my first serious ML project.</p>\n<p>What I need: two teammates who'll engage seriously and contribute real work I'm not filtering by experience level, just looking for genuine commitment. Complementary skills that would help a lot: cheminformatics/RDKit experience, deep learning or generative modeling (spectrum-to-structure especially), or bandwidth to help split up retrieval-baseline and modeling work.</p>\n<p>Comment or DM if you're interested, or if you've got a team with a spot open.</p>\n<p>— Dara</p>",
+   "replies": [
+    {
+     "id": 3532461,
+     "authorName": "kenneth uchegbu",
+     "postDate": "2026-10-03T16:25:20.467Z",
+     "content": "<p>i already responded to your message. can you hmu on Linkedin for further discussion. Username: Kenneth Uchegbu</p>"
+    },
+    {
+     "id": 3532600,
+     "authorName": "Luis Angel Urdez Rojas",
+     "postDate": "2026-10-04T05:43:48.873Z",
+     "content": "<p>Please contact me <a href=\"https://www.linkedin.com/in/luis-%C3%A1ngel-urdez-rojas-203253301\" target=\"_blank\">Angel Urdez</a></p>"
+    },
+    {
+     "id": 3533443,
+     "authorName": "TICY",
+     "postDate": "2026-10-06T04:56:43.757Z",
+     "content": "<p>Hi Amin,</p>\n<p>I saw your team-up post. I work on text-based person search (TBPS) — cross-modal retrieval, embedding learning, and re-ranking, so analysing retrieval baselines is squarely in my area, and it's what you said you're looking for help with.</p>\n<p>The part of your post that stuck with me most was the ~40k-row systematic adduct mislabeling you traced back to the adduct-standardization step. Bugs like that quietly destroy a retrieval pipeline, and I've spent a lot of my own time guarding against the equivalent failure on the retrieval side.</p>\n<p>On time — I want to be concrete rather than vague about this:​</p>\n<p>I can commit weekday evenings plus most weekends from now until the Dec 7 merge deadline, and through the Dec 14 final submission.\nI'd rather show up steadily than in occasional heroics. In a competition like this, consistency compounds more than intensity.\nI don't expect to be the strongest person on the team. I just want to actually deliver my part and not leave anyone waiting on me.\nWhat I'd bring:​</p>\n<p>Retrieval-side modelling — candidate scoring, cross-modal embedding alignment, re-ranking, and ensemble selection under a submission runtime budget.\nValidation infrastructure — this is my strongest area. Leakage in a validation split is the most common way retrieval pipelines lose quietly, so I've put a lot of work into split design and leakage self-checks. I'd like to build a harness that can actually tell configurations apart, rather than just report one number.\nPipeline and kernel iteration offline, so experiments don't eat into submit-time budget.\nOn division of labour:​ the chemistry side — molecular formula inference, isomer disambiguation, adduct standardisation — is where I'm weakest and where you're strongest. I'd want you leading that, and me handling retrieval and validation.</p>\n<p>One more thing: there's a thread on hard-coded molecule_id → SMILES mappings (discussion 745715) that a couple dozen teams appear to be using. I don't want any ambiguity around our submission, so I'd exclude that line entirely. Happy to compare notes on how to handle it if you've seen that discussion too.</p>\n<p>You mentioned you're looking for two more people. If you have someone in mind, I'd be glad to talk with them too.</p>",
+     "replies": [
+      {
+       "id": 3533509,
+       "authorName": "Amirah Alimi",
+       "postDate": "2026-10-06T09:10:22.687Z",
+       "content": "<p><a href=\"www.linkedin.com/in/amirah-alimi-11947b288\" target=\"_blank\">Amirah Alimi</a> contact</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3531498,
+   "authorName": "Naseem Akhtar",
+   "postDate": "2026-10-02T00:18:40.510Z",
+   "content": "<p>What if I learn every concept from Gemini?? Means of python , data science and every skill needed?? Is it that reliable or I should use some different app?? Please guide me.</p>",
+   "replies": [
+    {
+     "id": 3531932,
+     "authorName": "kenneth uchegbu",
+     "postDate": "2026-10-02T20:45:35.200Z",
+     "content": "<p>Using gemini is very reliable. Also, you will need to watch youtube tutorials or register for a course that will be guiding you on how to go about learning. Lastly, practice with previous competitions from kaggle</p>"
+    }
+   ]
+  },
+  {
+   "id": 3531395,
+   "authorName": "kenneth uchegbu",
+   "postDate": "2026-10-01T19:28:33.437Z",
+   "content": "<p>please what technique do i use to Concatenate key spectral metadata as tabular features: precursor_mz, ionization_mode, adduct (one-hot encoded), collision_energy_ev, and instrument_type.</p>"
+  },
+  {
+   "id": 3525285,
+   "postDate": "2026-09-17T11:37:04.610Z"
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

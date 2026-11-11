@@ -1,0 +1,60 @@
+{
+  "status": "POST_PREDICTION_DIAGNOSTIC_COMPLETE",
+  "utc": "2026-11-04T19:44:57.442547+00:00",
+  "seconds": 8.546999999991385,
+  "all": {
+    "queries": 512,
+    "index_window_lower_bound": 480,
+    "index_beam_lower_bound": 331,
+    "index_truth_lost_at_coarse": 149,
+    "known_in_beam_but_not_final25": 252,
+    "final_top25": 79,
+    "final_top100": 170,
+    "correct_leaders": 9,
+    "wrong_leader_right_formula": 348,
+    "primary_prefix_raw_rows": 63409,
+    "primary_prefix_alias_duplicates": 12223,
+    "primary_prefix_failed_keys": 0,
+    "supported_proposal_size_quantiles": [
+      99.0,
+      2116.0,
+      2153.0,
+      2171.0,
+      2263.0
+    ]
+  },
+  "outside_old_context": {
+    "queries": 133,
+    "index_window_lower_bound": 111,
+    "index_beam_lower_bound": 39,
+    "index_truth_lost_at_coarse": 72,
+    "known_in_beam_but_not_final25": 34,
+    "final_top25": 5,
+    "final_top100": 19,
+    "correct_leaders": 0,
+    "wrong_leader_right_formula": 100,
+    "primary_prefix_raw_rows": 17485,
+    "primary_prefix_alias_duplicates": 4185,
+    "primary_prefix_failed_keys": 0,
+    "supported_proposal_size_quantiles": [
+      480.0,
+      2123.0,
+      2156.0,
+      2171.0,
+      2263.0
+    ]
+  },
+  "source_domain_counts": {
+    "charge_or_radical": 1256,
+    "supported": 955480
+  },
+  "oracle_source_lookup_only_after_prediction_freeze": true,
+  "predictions_changed": false,
+  "sealed_reserves_opened": false,
+  "limits": [
+    "Raw index matches are a verified lower bound, not exhaustive metric-alias coverage",
+    "No weights or proposal policy selected from this diagnostic",
+    "All R10 cases are observed development"
+  ],
+  "free_disk_gib": 30.992916107177734
+}

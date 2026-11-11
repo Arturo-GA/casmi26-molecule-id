@@ -1,0 +1,81 @@
+R35 — evaluacion completada y metricas auditadas; resultado positivo en desarrollo
+
+La ventaja del preentrenamiento R33 se conserva al buscar por masa/aducto sin
+proporcionar la formula de la consulta. No hubo entrenamiento nuevo en R35.
+Se reutilizaron logits GPU R34, se normalizo un catalogo publico y se evaluaron
+rankings. Ejecucion:3-nov14:30 a22:29Peru,7h59m; catalogo7h49m, resto~10min.
+
+Catalogo:725059 representaciones,707716 identidades de metrica;273282 identidades
+de train publico y460120 de COCONUT, con solapamiento. Publico train + COCONUT,
+ventana principal20ppm del precursor observado, dos vistas por consulta.
+Panel4096identidades de desarrollo ya observado; mediana179candidatas por consulta.
+
+Resultados primarios incondicionales, con esperanza uniforme en empates:
+                         MRR25    Top1       Top3       Recall25
+R34 preentrenado          0.33702  18.9414%   39.3742%   84.0465%
+R34 desde cero           0.18916   8.1857%   20.8277%   67.1519%
+Solo adquisicion         0.07993   3.3734%    7.8931%   35.3893%
+Solo distancia de masa   0.15260   7.3513%   15.6751%   55.5744%
+Prior de huellas         0.05318   2.1305%    4.8272%   26.3011%
+
+DeltaMRR preentrenado-desde cero:+0.14786,IC95[+0.13913,+0.15654],bootstrap5000
+por scaffold. Mismo presupuesto supervisado R34; R33 agrega4h29preentrenamiento,
+por tanto no es comparacion de igual computo total. Desempate operativo por clave:
+780/4096 Top1 preentrenado (19.04297%) frente338/4096 (8.25195%) desde cero.
+No confundir esa cuenta entera con las metricas primarias ajustadas por empates.
+
+Controles: en342intercambios de espectros, MRRpreentrenado0.32309->0.04075;
+el control de adquisicion no cambia. Respalda uso del contenido espectral.
+Raros129:preentrenadoMRR0.56676 frente0.51437scratch y0.53288adquisicion.
+Delta frente adquisicion:+0.03389,IC95[-0.02802,+0.09563]: NO demuestra mejora
+especifica robusta en raros. Cercanos258:MRR0.27633 vs0.15410scratch;
+no es el mismo subconjunto de56del informe cerrado R34.
+
+Sensibilidad predefinida, sin adoptar el mejor peso:10ppm MRR0.40253 y
+Top1 24.5750%;30ppm MRR0.29364. A10ppm quedan13respuestas fuera de ventana,
+a20/30ppm una. Es indicio de perdida por rivales adicionales, no motivo para
+cambiar silenciosamente el protocolo ni seleccionar tolerancia con desarrollo.
+
+COBERTURA Y LIMITES
+El catalogo union contiene las4096respuestas porque son estructuras del train
+publico; no se insertaron por consulta ni se uso formula gold en el buscador.
+R32 ya habia preseleccionado consultas usando error de masa derivado de formula;
+la cobertura4095/4096 no demuestra una recuperacion generalizable. Una consulta
+con precursor problematico permanece contada como fallo. El gate>=0.60 es trivial
+en este panel y no se usara como evidencia a favor de la recuperacion.
+COCONUT solo contiene222/4096respuestas (5.42%), todas tambien de train. Por
+ello no es confirmacion en estructuras ausentes de train. Auditoria externa
+preliminar estimaba218; el catalogo final por clave canonica da222. El conteo
+directo por inchikey14 publicado da208; la causa precisa de la diferencia218/222
+no se establecio, no atribuirla automaticamente a un unico mecanismo.
+Calibracion:ECE10preentrenado1.10puntos; solo52consultas superanconfianza0.5,
+42correctas. El80.8%seleccionado no es la precision global ni evidencia de
+precision alta a cobertura amplia. Desarrollo ya observado, no confirmacion.
+
+DIAGNOSTICO POSTERIOR, NO PREDICCION CON FORMULA
+Con los mismos scores y ventana, se uso la formula verdadera SOLO despues para
+explicar errores, sin ajuste de parametros. De4096:780primeras,1fuera de ventana,
+856superadas solo por predecesoras de igual formula y2459superadas por al menos
+una de otra formula. Asi,74.18%de los3315errores con respuesta en ventana tienen
+alguna rival de otra composicion por encima. No significa que corregir formula
+resuelva todos: el oraculo recupera802primeros puestos adicionales.
+Si se proporcionara formula perfecta, MRRseria0.53672 yTop1 38.4910%, frente
+0.40993 y27.1005%desde cero. Esto es un diagnostico privilegiado, NO otro modelo
+ni un resultado desplegable. La diferencia entre los dos modelos sigue positiva.
+Se detectaron42representaciones isotopicas entre candidatas evaluadas en61consultas;
+ninguna clave admitida mezclo formulas distintas dentro de la misma ventana.
+No se cambiaron filtros para mejorar esta corrida; auditar isotopos en siguiente fase.
+
+VERIFICACION
+Reproduccion independiente propia:108pins,258048rankings,3570agregaciones,
+27intervalos por cluster y10calibradores. PASS. Auditoria previa sin respuestas:
+1920rankings reales con filtrado exhaustivo y suma independiente de bits, PASS.
+No equivale a revision externa de las metricas; Claude audito catalogo/metodo
+sin leer resultados. Un primer intento del auditor posterior se detuvo tras
+detectar descompresion repetida innecesaria; se corrigio solo el auditor y se
+conservo el intento. Ningun resultado cientifico ni protocolo congelado cambio.
+
+Estado final: no hay entrenamiento activo, submission, nuevo experimento ni
+automatizacion. ReservasR32/R27fold0/R21R22 sin abrir. GPU libre.
+Falta medir incremento sobre la base publica fuerte0.479; estos numeros no son
+un score Kaggle ni evidencia suficiente de medalla.

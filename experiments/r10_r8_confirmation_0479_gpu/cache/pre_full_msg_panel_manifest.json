@@ -1,0 +1,37 @@
+{
+  "status": "FROZEN",
+  "counts": {
+    "records": 443905,
+    "known_identity_spectra": 381991,
+    "unsupported_structure": 4202,
+    "no_explicit_supported_adduct": 502,
+    "too_few_clean_peaks": 1,
+    "nist_provenance_rejected": 1,
+    "eligible_identity_after_MSG_exclusion": 1713,
+    "calibration_available": 456,
+    "confirmation_available": 1257
+  },
+  "selected": {
+    "confirmation": 384,
+    "calibration": 128
+  },
+  "spectra": 875,
+  "excluded_official_and_neural_identities": 274195,
+  "excluded_MSG_identities": 8308,
+  "source_url": "https://zenodo.org/records/20042904",
+  "license": "CC-BY-4.0",
+  "creator": "Luca Cappelletti",
+  "source_sha256": "aee5a595960ef1284fe9977b6560a1ff771c07bb28c4a8e2e2ef47020b35724e",
+  "files": {
+    "queries.parquet": "75d2ec4f1452f09ff24a74aa74a9d02ea4a531a60c7da2fda876df0435551185",
+    "labels.json": "bb6527c15019390540b7f96724e051d0ffbc47548f83e88e64b9545d90bfa726",
+    "sample.csv": "f8fc59ea8ff313422a1ae9f6d839f814875c9ab9616fb8ce3842f6b537c07655"
+  },
+  "selection": "hash sample; calibration/confirmation scaffold-disjoint; supported neutral structures 150..750 Da and <=65 bonds; explicit adduct only; no precursor error or target retrieval filter",
+  "limitations": [
+    "External GNPS assay, not hidden timsTOF distribution",
+    "All official train and neural manifest identities excluded; unknown provenance of any unlisted public pretraining cannot be guaranteed",
+    "MassSpecGym identities excluded for records in this release; not a proof of exclusion from every simulator training version"
+  ],
+  "elapsed_seconds": 135.07800000000043
+}

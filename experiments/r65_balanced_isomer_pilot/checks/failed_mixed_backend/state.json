@@ -1,0 +1,9 @@
+{
+  "experiment": "R65-E",
+  "utc": "2026-11-05T17:45:06.435814+00:00",
+  "stage": "FAILED_INSPECT_NO_AUTORETRY",
+  "active_process": false,
+  "pid": 17136,
+  "error": "AssertionError((0.007549285888671875, 0.007929205894470215, 0.0))",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Kaggle\\CASMI 2026\\experiments\\r65_balanced_isomer_pilot\\rune.py\", line 49, in <module>\n    try:main()\n        ^^^^^^\n  File \"C:\\Kaggle\\CASMI 2026\\experiments\\r65_balanced_isomer_pilot\\rune.py\", line 43, in main\n    infer(spectra,contract,encoder,heads,tail)\n  File \"C:\\Users\\Arturo\\Documents\\Codex\\2026-10-04\\https-github-com-arturo-ga-https\\work\\rsna-active\\.venv\\Lib\\site-packages\\torch\\utils\\_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Kaggle\\CASMI 2026\\experiments\\r65_balanced_isomer_pilot\\infere.py\", line 117, in infer\n    assert encoder_error<2e-4 and head_error<.002 and base_error<1e-8,(encoder_error,head_error,base_error)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (0.007549285888671875, 0.007929205894470215, 0.0)\n"
+}

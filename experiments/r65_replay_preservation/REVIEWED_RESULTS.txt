@@ -1,0 +1,135 @@
+R65-F — resultado revisado, 5 de noviembre de2026
+
+Conclusión: replay general y conservación del maestro recuperan gran parte de la
+regresión de R65-E en este desarrollo, pero no demuestran una mejora sobre el
+modelo inicial ni resuelven los isómeros cercanos. No promover pesos ni enviar
+submission. Mantener Q65065 como referencia propia y0.480 como base operativa
+pública, cuyo incremento no se ha probado aquí.
+
+Qué se probó
+
+P: control de parejas R65-E U, reutilizado sin repetir entrenamiento.
+M: misma inicialización original, parejas y1152pasos; añade ranking supervisado
+   sobre consultas generales de entrenamiento.
+K: igual a M, añade KL para conservar la distribución de puntuaciones del maestro
+   Q65065 sobre esas mismas consultas y candidatas FIT. K es el candidato primario
+   declarado antes de entrenar; M es secundario.
+
+Se mantienen última capa global y cabeza como parámetros entrenables; no se
+reutilizan los pesos deteriorados E para inicializar M/K. Mantener la cabeza
+maestra y proyección de huellas congeladas no impide el gradiente a la nueva capa.
+Cachear las capas inferiores congeladas es reutilización exacta de cómputo.
+
+Datos:1536pares/2773identidades/3pasadas;4608identidades generales elegidas por hash
+del FIT R63, con dos vistas originales.345identidades coinciden con las parejas;
+la unión tiene7036identidades.8969espectros únicos en replay;247consultas repiten
+la misma observación como ambas vistas y se declaran así.178espectros ya estaban
+en el cache E. Unión total11787espectros FIT y3263538picos. Cada nuevo brazo recibe
+9216presentaciones de parejas y9216de replay; no son18432espectros únicos.
+64identidades generales tienen la marca de rareza vigente. No prueba capacidad
+especializada en isómeros de átomos raros: no había esos pares en la selección E.
+Consultas y candidatas FIT disjuntas del desarrollo supervisado por clave,
+identity_group y scaffold_group; exposición de preentrenamiento R33 permanece.
+
+P no recibe gradiente de replay; añadir ejemplos supervisados es precisamente la
+intervención M-P. No se afirma igual exposición efectiva ni igual FLOPs que P.
+El replay descartado de sus primeros3pasos reprodujo los registros E con error0.
+M/K sí comparten datos, orden, número de pasos e inicialización exactos.
+
+Resultados principales, panel observado de4096moléculas
+
+                             MRR@25    Top1       Recall@25
+Inicial Q65065               0.423191  26.2209%   88.9456%
+P parejas solamente          0.401523  24.8476%   87.3071%
+M parejas + general          0.413010  25.3294%   88.5549%
+K general + conservación     0.422537  26.1005%   89.0676%
+
+M-P: +0.011488 MRR, IC95 por esqueleto[+0.004719,+0.018062].
+K-M: +0.009527 MRR, IC95[+0.005475,+0.013812].
+Estos contrastes apoyan que ambas intervenciones reducen el daño en este piloto.
+M-inicial:-0.010180, IC95[-0.016309,-0.004209]: todavía regresa.
+K-inicial:-0.000653, IC95[-0.005426,+0.004347]. No se establece mejora ni regresión.
+Tampoco pasa la no inferioridad predeclarada de0.002MRR: el límite inferior del
+intervalo cruza -0.002. 'No significativo' no demuestra igualdad o conservación
+completa. No se relaja ese margen después de ver resultados.
+
+Isómeros con condiciones igualadas
+
+1728pares, ambas candidatas verdaderas suministradas al diagnóstico. Media que da
+el mismo peso a cada fórmula: inicial79.1615% ambos-correctos; P77.6120%;
+M80.0236%; K79.5630%.
+K-inicial:+0.4015puntos porcentuales, IC95[-1.0683,+1.9159]: incremento no establecido.
+Sin ponderar por fórmula: inicial1458/1728; P1445; M1456; K1459. K corrige32pares
+y perjudica31. Diferencias entre medias ponderadas y conteos no son contradicción.
+
+20pares muy cercanos: inicial3/20, P2/20, M2/20, K2/20. K corrige uno y pierde dos
+del inicial; no mejora el total.37pares de mismo esqueleto: inicial6/37,
+P7/37, M6/37, K5/37. Ambos estratos son pequeños y descriptivos.
+El control que intercambia la nueva corrección entre espectros empeora frente a K:
+K-swap +3.5946puntos en ambos-correctos, IC95[+2.0431,+5.2482]. Existe dependencia
+útil del espectro frente a ese control, pero no implica superar al modelo inicial.
+
+Transferencia externa histórica,512consultas
+
+Componente raw: inicial0.082817; M0.084959; K0.084630.
+K-inicial:+0.001813, IC95[-0.003335,+0.008993], no establecido.
+Fusión fija alfa0.10: pública histórica0.432815; inicial0.433226;
+M0.433346; K0.433272. K-pública +0.000458,
+IC95[-0.000050,+0.000894], no establecido. K-inicial +0.000046,
+IC95[-0.000223,+0.000393]. Top1 permanece igual porque la fusión protege al líder.
+No buscar otro alfa, no interpretar esto como una prueba de la base0.480 completa.
+Todos estos valores son MRR locales; no son puntajes de Kaggle.
+
+Entrenamiento y verificaciones
+
+La pérdida de parejas media primeros/últimos100pasos: M0.3692/0.2854,
+K0.3684/0.2923. Divergencia del maestro en los últimos100pasos: M0.07859,
+K0.03857, medida antes de cada actualización sobre las mismas consultas de replay.
+Conservar puntuaciones tuvo efecto; no se deduce aprendizaje general solo de una
+pérdida FIT. Las consultas de replay cambian entre pasos, por lo que comparar su
+pérdida inicial/final no es una curva sobre un conjunto fijo.
+
+Preflight: replay de cache5.72e-6, scores iniciales8.26e-6, KL inicial1.21e-14;
+maestro/fuente intactos, gradientes solo autorizados, pruebas técnicas descartadas.
+Smoke8consultas sin unir respuestas, con rutas general/externa/condición igualada:
+reproducción y permutación exactas. Inferencia completa: error0 tanto del control
+aprendido inicial como de los scores raw. Un único backend math, sin reparar
+inferencias ni repetir entrenamiento.
+
+Auditoría CPU de pesos: cambiaron12tensores de última capa y18de cabeza por brazo;
+normalización y proyección originales intactas; control P sin cambios.
+Auditoría de26112filas de ranking y50985filas de pares, error aritmético máximo
+1.11e-16, hashes y cronología correctos. El mismo agente hizo estas verificaciones
+con cálculos separados; no presentarlas como revisión externa independiente.
+
+Preparación paró inicialmente por una aserción incorrecta sobre row_id. Se verificó
+el contrato R32 antes de cualquier GPU: row_id es un identificador de origen,
+no una posición contigua. Datos y selección seguían correctos; se comprobó su
+correspondencia exacta con row_id.npy y molecule_index. Evidencia preservada en
+checks/preparation_row_contract. No hubo entrenamiento fallido por este control.
+
+Entrenamiento79.125s, inferencia446.343s, más cache/preflight191.343s y revisión.
+La rapidez se debe a reutilizar capas congeladas; no se entrenó todo el encoder.
+Torch máximo0.270GiB; bibliotecas numéricas1hilo, disco libre>20GiB.
+Proceso finalizado. No nuevo notebook, submission, reserva abierta ni NIST.
+Reminders PAUSADOS. KaggleR61 anterior COMPLETE verificado al inicio del turno.
+
+Decisión siguiente
+
+No seguir aumentando épocas/pesos de este ajuste global para perseguir el panel.
+La conservación resulta útil para la ingeniería del entrenamiento, pero aún
+falta evidencia que separe isómeros cercanos. Proponer R65-G: comparar aprender
+la última capa que procesa picos/fragmentos locales frente al control global K,
+con objetivo, datos, presupuesto de actualizaciones e inicialización fijados.
+Es distinto de R65-A, que daba acceso a tokens locales con encoder congelado.
+No se ha demostrado todavía que esa representación local sea el cuello de botella.
+Plan en docs/SIGUIENTE_PILOTO_R65G_20261105.txt, no lanzado.
+
+Limitaciones: desarrollo observado reiteradamente, una inicialización, intervalos
+descriptivos del piloto y preentrenamiento expuesto. Los pares incluyen respuestas
+por construcción; no identificación ciega ni descubrimiento de moléculas nuevas.
+No sustituye replicación, validación adecuada e integración con la base completa.
+
+Evidencia: PROTOCOL.txt, PREPARED.json, CACHE_FREEZE.json, PREFLIGHT.json,
+INFERENCE_SMOKE.json, RUN_FREEZE.json, TRAINING_COMPLETE.json, SCORE_FREEZE.json,
+WEIGHT_AUDIT.json, RESULTS.json, REVIEW_AUDIT.json y POSTREVIEW.json.

@@ -1,0 +1,72 @@
+R13 — Probabilistic molecular families complementary to physical matching.
+Preregistered1-Nov2026 before GPU training or downstream evaluation.
+
+Question: can spectrum-derived family probabilities improve frozen R6+R8 ranking
+beyond metadata, extra spectral training, and a query-permutation control?
+Families are a soft compatibility signal; no candidate is removed by family.
+
+Data: Zenodo20042904, Luca Cappelletti, CC-BY4.0, pinnedSHA256.
+NPC pathways/superclasses and ChemOnt superclasses/classes are COMPUTATIONAL
+annotations. First survey found only352annotated R6train identities: no GPU run;
+superseded by explicit external-training design, not by lowering that data gate.
+Sample at most12000eligible identities by fixed hash, supported neutral structures,
+4views maximum, valid explicit adduct and peaks. Drop any NIST provenance marker
+and conflicting identity annotations. No NIST data, weights, or atlas.
+Exclude identity, formula AND scaffold of ALL R6heldout2741 and R10all512 queries.
+R10 labels may be read ONLY to construct those exclusion sets; no R10 spectrum,
+prediction, result or calibration weight is read. R10 execution is unaffected.
+Family train/early-stop validation split by connected scaffold/formula groups.
+Retain labels with>=20positives and>=20negatives in family train only. Missing
+annotation levels are masked, not treated as negative labels.
+
+Fixed R6 late backbones seeds8601/8602/8603 encode spectra. No encoder retraining.
+For each seed train FOUR MLP heads, same selected molecules, at most60epochs:
+1) spectrum+metadata -> family probabilities;
+2) metadata only -> families (same zeroed-spectrum architecture/control);
+3) spectrum+metadata ->2048Morgan bits (additional-data generic supervision control);
+4) structure2048Morgan bits -> families (uniform candidate annotation predictor).
+No query's true family, true fingerprint, or matched reference label enters
+inference. Candidate families are predicted uniformly from its own structure,
+including structures with no external annotation. No source-membership feature.
+MLP: inputLayerNorm,256GELU/dropout.1,128GELU,outputlogits. AdamW.001/wd.01,
+FP32,batch256,clip1,unweighted BCE averaged by available taxonomy level; fingerprint
+uses mean bitBCE. Early stop on external family-validation BCE,patience8,min10epochs.
+Three independent seeds; report actual model parameters and epochs, not only caps.
+
+Family score: cosine similarity of centered probabilities, scaled by train-only
+Bernoulli variance plus.02 and inverse taxonomy-group size. Same score for metadata
+and permuted-query controls. Fingerprint control: probabilistic Tanimoto against
+candidate's actual Morgan bits. Permute query predictions within50Da neutral-mass
+bins and dominant adduct, separately in calibration/evaluation, fixed seed13103;
+report unchanged singleton queries. No label used to form bins or permutations.
+
+Baseline: exactly frozen R6+R8 differential on original R6 candidate pools, paired
+with the same local arithmetic as R11. Check base against saved R11scores.
+No public0.479pipeline rerun and no claim of gain over it in this pilot.
+Calibrate rank fusion separately for each arm on original R6validation1000 only:
+(1-w)/(3+base_rank)+w/(3+aux_rank),w={0,.05,.10,.20,.35,.50}.
+Choose by average three-seed MRR@25; tie chooses smallerw. w0 returns exact baseline.
+Freeze all weights/model hashes before computing evaluation outcomes. Also report
+fixedw.20 as sensitivity only; do not switch to it based on test performance.
+Original R6Enveda1000/external741 panels already inspected: exploratory transfer,
+NOT independent confirmation. Generic-control and family heads see SAME extra data.
+
+Primary: mean three-seed MRR@25 difference families minus frozen baseline on741
+external queries. Secondary: families minus metadata/fingerprint/permuted controls,
+Enveda and each source, top1 corrections/damage, recall25, family-confidence slices.
+Paired2000Poisson bootstrap by connected formula/scaffold, same routine as R8/R11.
+Promising only if primary lower95%CI>0,all3seedspositive; semantic-specific advantage
+also requires positive lowerCI versus metadata and fingerprint. A failed pilot
+does not refute every family architecture; it rejects adoption of this design.
+Do not select model size/weights on evaluation. Follow-up confirmation needs new data.
+
+Integrity: input/weight hashes; no held-out training overlap; candidate order and
+masked-view invariance; checkpoint exact next-step resume; finite losses/gradients;
+weight0 invariance; unchanged candidate sets; independent rank recomputation.
+Save raw auxiliary scores, predictions, calibration grid, selections, controls,
+baseline drift, vocabulary, manifests and checkpoints for review.
+
+Resources: local RTX5070Ti16GB,CPU1core/thread,6GiB allocator cap. Installed Torch
+environment read-only; no RSNA modifications. Initial45–90min including preparation,
+benchmark revises estimate before full training. Hard3h runtime; no automatic retry,
+no coordinator, extra Kaggle notebook, submission, GitHub push or recurring schedule.

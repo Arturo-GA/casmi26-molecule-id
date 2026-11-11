@@ -1,0 +1,40 @@
+R63 revisión, 5 noviembre2026, después del cierre automático03:02UTC.
+2400 pasos por brazo, 37821 identidades fit, 75642 vistas por brazo.
+Entrenamiento21.78min; evaluación13.75s. PicoTorch reservado1.252GiB.
+Sin errores finales; sin procesos activos al revisar09:37UTC. Reminders pausados.
+
+Desarrollo interno512 (ya usado en preentrenamiento R33 y selección R34):
+R34 congelado: MRR25 .369900; Top1 .228876; Recall25 .847656.
+A masa:        MRR25 .411745; Top1 .267939; Recall25 .882813.
+B mezcla:      MRR25 .412316; Top1 .267939; Recall25 .882813.
+Mejora A .041845 [IC95 .029736,.054766]; B .042416 [.030811,.054997].
+B-A .000571 [-.006062,.007086]: NO se estableció superioridad de la mezcla.
+La etiqueta automática MIXTURE_EXPLORATORY_SIGNAL significa solo cruce del
+screen puntual prefijado. No debe citarse como confirmación de su hipótesis.
+Ambos recibieron entrenamiento adicional; falta control de continuación con
+objetivo antiguo para atribuir toda ganancia al cambio de negativos.
+
+Diagnóstico posterior preespecificado antes de calcular sus controles:
+- Entre candidatas de fórmula verdadera, solo diagnóstico oráculo:
+  MRR25 .568553 -> .585814(A), .587870(B). No se dio fórmula al predictor.
+- Corrección media vectorial aprendida solo de128 casos fit, común a todas
+  las consultas: MRR .394088(A), .389830(B). Explica parte de la ganancia;
+  los modelos completos superan ese control en .017657 y .022485.
+  No interpretar la razón de cambios como una descomposición causal exacta.
+- Una corrección escalar común no mejora, MRR .3666–.3670.
+- Control más exigente: conservar R34 correcto y intercambiar solo la
+  corrección R63-R34 entre29 consultas con igual fórmula/adquisición.
+  A menos control .044773, IC95[-.029392,.130139]; B -.009884,
+  IC95[-.045324,.021234]. INCONCLUSO para señal individual específica.
+  El control anterior de espectros completos mostraba dependencia espectral
+  del modelo completo, no aislaba lo nuevo. No confundir ambas afirmaciones.
+
+La incertidumbre por semillas no está medida; IC por esqueleto de una sola
+corrida no la sustituye. Resultados internos observados, no reserva intacta.
+No se demostró incremento sobre0.480 ni se justifica una submission.
+
+Decisión: conservar AMBOS endpoints2400, no escoger por .000571 ni por el
+subgrupo29. Antes de escalar arquitectura/épocas, prueba congelada R63-B en
+4096 de desarrollo exterior y512 R10 observados (Orbitrap, CE desconocida).
+Comparador adicional de corrección global; sin nuevos pesos o búsqueda de alpha.
+R10 sigue siendo histórico/observado y0.479, no reemplaza la base completa0.480.

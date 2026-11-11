@@ -1,0 +1,6 @@
+Technical test failure before GPU initialization: exact decimal equality was
+incorrect for a floating-point weighted mean with 30 repeated values. Expected
+4.5, float32 reductions differ by rounding. Preserve the failed test/log here.
+The scientific objective was not changed. Independent expected mean now uses
+rtol=1e-6,atol=1e-6; total query gradients still independently required to be0.5.
+No scientific labels evaluated; GPU session time for this attempt0seconds.

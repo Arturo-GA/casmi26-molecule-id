@@ -1,0 +1,55 @@
+R47 — frozen transfer of R46 learned measurement weights to observed outer4096.
+Created before new outer predictions/evaluation. Autonomous R40+ authorization.
+ETA15-30min including preparation, inference, CPU analysis, and audit.
+
+R46 learned pooling beat uniform on identical real views in internalB2001:
+context deltaMRR+.012701 CI[.007450,.018044],Top1 .330050->.344043. All3 seeds
+positive. Context versus per-view and metadata controls remains inconclusive.
+The encoder remains R34 pretrained. R46 selects9 checkpoints onA only; its A-locked
+winner context remains the R47 primary model. No checkpoint, architecture, weight,
+mass penalty, or view-selection changes based on outer answers are permitted.
+
+DATA
+Exactly existing R34development_ids4096 and their original paired spectra. Same
+policy as R44-R46: deduplicate original2, add up to4 real measurements from the same
+identity, restricted to instruments present in originals, diverse acquisition
+conditions first, sha256('R44|'+signature) order. Maximum6 total. A CE array is one
+record, not invented measurements. No NIST or sealed R32/R27fold0/R21/R22 access.
+This outer panel was previously observed and influenced upstream pretraining
+selection; it is additional development evidence, NOT untouched confirmation.
+
+PREDICTIONS
+Frozen R34 -> corrected fingerprint logits4096 and features346 per measured spectrum.
+R46 exact feature contract,9 A-selected selectors, equal mean of3 seed weight
+vectors per arm. No fitting. No query answer/formula/source/id is a model input.
+Score same R36development candidate representations, max over aliases after dot
+product, fixed penalty16*R36scale*(ppm/20)^2. Primary control uniform over the EXACT
+same views. Original-pair R36 control also reported; only learned-minus-uniform
+counts as a learned improvement. Float64 normalization for evaluation, same ties.
+
+CONTROLS AND PREDECLARED GATE
+Frozen context ensemble primary; per_view and metadata ensembles diagnostic rivals.
+Report each seed without selecting a seed. Shuffle the learned context weights
+among the actual views of each query with5 fixed independent RNG seeds47000..47004;
+evaluate each and average their metrics. No spectra/candidates are changed in this
+control. Inference must be invariant to jointly reordering views/masks (32queries).
+Primary: context-uniform MRR>=.005 with scaffold-bootstrap CI95 lower>0, Top1 guard
+>=-.01 and Recall25>=-.005, each context seed MRR delta>=0; timsTOF deltaMRR>=0;
+rare deltaMRR>=-.02 when n>=20. Correct assignment control: context minus mean of5
+shuffles MRR CI95 lower>0. Use5000 scaffold resamples,seed46046 (same R46 routine).
+Passing authorizes matched public0.480 comparison, not a submission or a medal claim.
+Failure does not authorize extra epochs or tuning weights on these answers.
+
+STRATA
+timsTOF,rare,number of views,queries with extra measurements. View-count reweighted
+metrics use public test histogram collapsed at6:1:55,2:97,3:99,4:106,5:24,6:19 out400.
+This is a descriptive estimate only; data source/chemical domain mismatch remains.
+Within-true-formula ranks may be reported only as labeled diagnostics, never used
+for primary ranking or gating. No need to add that diagnostic in this minimal run.
+
+AUDIT
+Pin code/source/models/input hashes; verify fit/internal/outer key, identity_group,
+scaffold disjointness. Reproduce old pair logits<.002 and R36old metrics within one
+query contribution. Freeze model weights before joining development truths. Replay
+all saved rankings and32 candidate score groups directly from fingerprints/logits,
+and selected-model outputs. Keep >=20GiB free,CPU1,Torch6GiB. One runner/receipt/lock.

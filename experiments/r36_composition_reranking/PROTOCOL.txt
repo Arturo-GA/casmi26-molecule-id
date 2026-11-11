@@ -1,0 +1,95 @@
+R36 — compatibilidad de composicion para reordenar candidatas R35
+Autorizado por Arturo despues de revisar R35, 4-nov-2026 UTC /3-nov Peru.
+Protocolo anterior a calcular scores R36. Estimacion inicial1-3h de trabajo,
+primer benchmark20-30min. CPU1; GPU no necesaria; ejecucion sin internet.
+
+HIPOTESIS Y LIMITES
+Las cabezas de conteos atomicos ya entrenadas R34 pueden distinguir rivales de
+otra composicion que superan a la respuesta en R35. Es un ensayo de combinacion
+de scores, sin entrenamiento nuevo de la red. No se proporciona formula gold.
+Un score de composicion no puede distinguir isomeros de la misma formula; eso
+requiere otra señal. Desarrollo sigue siendo observado, nunca confirmacion nueva.
+
+FUENTES FIJAS
+Reutilizar catalogo R35, sus representaciones, fingerprints y ventanas20ppm,
+dos vistas R34 y logits/properties GPU auditados. Mantener todas las candidatas,
+sin cambiar isotopos, alias ni dominio. Catalogo publico incluye las respuestas
+del panel por procedencia; su cobertura no demuestra generalizacion.
+No leer reservas R32/R27fold0/R21/R22. No tocar entrenamientos o submissions de
+otros chats; las corridas publicas0.479/0.480 registradas en STATUS son aparte.
+
+Conteos de candidatas: numero de atomos B,C,N,O,F,Si,P,S,Cl,Se,Br,I desde el SMILES
+publico, orden identico al contrato R32. Log1p y estandarizacion con media/std del
+fit R34 exclusivamente. Predicciones: properties nativas R34, promediadas sobre
+las mismas dos vistas; limitar solo por abajo al valor fisico correspondiente a
+cero atomos. No redondear ni usar umbrales de presencia como eliminacion.
+Dimensiones fiables: property_active y al menos100positivos en fit R34, criterio
+fijado sin resultados R36. Quedan C,N,O,F,P,S,Cl,Br,I; B15,Si15,Se2positivos no
+justifican penalizar su presencia por una prediccion baja. No se predice H.
+
+SCORES Y CONTROLES
+Score por representacion = fp_R34 - lambda * escala_query * penalizacion.
+fp_R34 es el logit-dot-fingerprint preentrenado ya usado por R35.
+escala_query = max(1,IQR de scores fp por identidad de metrica en la ventana).
+Penalizacion de composicion: promedio Huber(delta1) de la diferencia entre
+conteos transformados de candidata y prediccion, solo dimensiones fiables.
+Deduplicar por clave de metrica mediante maximo del score COMBINADO entre las
+representaciones admitidas, nunca maximos incompatibles de componentes separados.
+Lambda=0 debe reproducir exactamente el ranking R35, salvo tolerancia numerica
+absoluta1e-8 en scores; empates de metrica1e-6 como R35.
+
+Brazos con EL MISMO fp_R34: spectral_counts(pretrained), acquisition_counts,
+scratch_counts y mass_distance. Este ultimo penaliza (error_ppm_minimo/20)^2
+sin usar conteos; es un rival barato que podria explicar una ganancia.
+Rejilla lambda fija:0,0.125,0.25,0.5,1,2,4,8,16. Sin otras ventanas ni formulas.
+Control placebo: conteos pretrained rotados de forma determinista entre consultas
+del mismo bin de masa neutra observada2Da y multiconjunto (aducto,instrumento)
+de las dos vistas; sin usar formula, identidad o respuestas para agrupar.
+Grupos singleton no cambian. Usar lambda seleccionado para spectral_counts,
+sin optimizar el placebo. Reportar cobertura de permutacion y resultados sobre
+consultas efectivamente cambiadas; no confundirlo con intercambio dentro de la
+misma formula, que no es un control negativo adecuado para composicion.
+
+SELECCION Y EVALUACION SECUENCIALES
+Dividir interno4096 por scaffold con hash SHA256('R36-A-B|'+scaffold)%2: A para
+seleccionar peso/metodo, B para comprobar la decision congelada. Mantener grupos
+completos, publicar manifiesto y conteos antes de puntuar. R34 uso todo interno
+para checkpoint y R33 lo vio en preentrenamiento: B no es reserva independiente.
+No usar desarrollo4096 para escoger peso, variante o metodo.
+
+En A seleccionar lambda por MRR25 con guardas: Recall25 no cae mas0.005 y
+MRR de raros no cae mas0.02 si hay al menos20raros. Entre pesos empatados a1e-8,
+preferir menor lambda. Si la mejora en MRR25 es <0.002, elegir0.
+Seleccionar tambien un unico candidato global por MRR25_A entre los cuatro
+brazos ya elegidos. Empates: baseline0, mass_distance, acquisition_counts,
+scratch_counts, spectral_counts, en ese orden. Esto puede seleccionar un control;
+si ocurre, no atribuir la mejora a nuestra señal espectral de composicion.
+Guardar selecciones y hashes antes de evaluar B. No cambiar ganador despues de B.
+
+Gate B para avanzar: candidato global con lambda>0, IC95 de deltaMRR25 frente
+R35 excluye0 a favor, Recall25 no cae mas0.005 y MRRraros no cae mas0.02 cuando
+n>=20. Si no pasa, cerrar R36 como no establecido y NO evaluar desarrollo ni
+probar otro peso a partir de B. No reintentos automaticos.
+Si pasa: congelar todos los pesos, construir/guardar rankings de desarrollo SIN
+sus respuestas y luego unir etiquetas para evaluar una vez. Comparar ganador,
+baseline y cuatro brazos congelados; placebo con el lambda de spectral_counts.
+Metricas incondicionales MRR25,Top1,Top3,Recall25/100/1000, empates esperados y
+top1 operativo. IC95 por scaffold5000,semilla36036. Ausencias se cuentan como0.
+Estratos diagnosticos: raros, cercanos, pertenencia a COCONUT, fuente, tamaño del
+pool; no cambiar decisiones ni atribuir generalizacion por subconjuntos favorables.
+
+ADOPCION E INTERPRETACION
+Solo considerar candidato para el siguiente paso si el ganador congelado pasa
+las mismas guardas en desarrollo y su deltaMRR tiene IC95positivo. Para atribuir
+al espectro una ganancia de composicion, spectral_counts ademas debe superar al
+control acquisition_counts y mass_distance; si no, reconocer el control ganador.
+Esto no prueba incremento sobre base publica0.479/0.480: esa prueba sigue pendiente.
+No reutilizar como probabilidades calibradas las confianzas R35 tras reordenar.
+
+VERIFICACION Y RECURSOS
+Preflight: unidades/counts frente a targets R32 permitidos, invariancia de mismo
+conteo, lambda0, signo/escala Huber, max por alias, fuentes/pesos, permutacion sin
+fuga y evaluacion de ausencias/empates. Auditar resultados por calculo separado.
+CPU1,disco libre>=20GiB; no GPU nueva, instalaciones, datos externos o NIST.
+Un proceso con bloqueo/recibo, estados persistentes. No modificar fuentes R32-R35
+ni lanzar Kaggle/submission/automatizacion. Guardar fallos sin repetir a ciegas.

@@ -1,0 +1,102 @@
+R35 — Recuperacion por espectro sin formula verdadera
+Autorizado por Arturo el 3-nov-2026. Protocolo previo a calcular resultados R35.
+
+PREGUNTA
+¿La ventaja de R34 se mantiene cuando las candidatas se recuperan por masa del
+precursor y aducto observados, sin filtrar por la formula correcta ni insertar
+por consulta su respuesta? Esta etapa evalua recuperacion, no reentrena la red.
+Reutilizar logits GPU auditados evita repetir R34. No evaluar el test ni enviar
+a Kaggle. No usar la reserva para convertir desarrollo en confirmacion.
+
+CATALOGOS Y EXPOSICION
+Congelar los archivos locales antes de puntuar: todas las estructuras publicas
+del train oficial (cache completo E00 de claves, cotejado con SMILES de train)
+y COCONUT September2026 CSV Lite, 738827 filas originales. COCONUT es una fuente
+de estructuras; no se usa una biblioteca de espectros ni pesos externos.
+Catalogo principal: union train publico + COCONUT. Diagnostico fijo: COCONUT solo.
+El train publico contiene estructuras de las consultas por su propia procedencia.
+Esto NO prueba identificacion de una estructura ausente de todos los catalogos.
+No usar el panel R32 para completar el catalogo ni seleccionar representantes.
+No se conoce aun la cobertura canonica ni se ha visto un resultado de R35.
+PubChem y la base publica0.479 quedan fuera de esta primera etapa; su aporte
+incremental y la generacion de estructuras ausentes son preguntas posteriores.
+
+Normalizar quitando estereoquimica. Mantener representaciones tautomeras publicas
+distintas, deduplicar SMILES sin estereo; agrupar la lista final por clave de
+metrica (tautomero canonico -> InChIKey14, tools/metric_key.py). Si hay varios
+alias de una identidad, usar el maximo score de sus representaciones publicas.
+Informar multiplicidad: este maximo puede beneficiar identidades con mas alias.
+COCONUT solo usa representaciones publicadas en COCONUT, sin tomar las del train.
+Dominio: monocomponente, neutra, sin radicales, 3..100 atomos pesados, carbono y
+elementos H/B/C/N/O/F/Si/P/S/Cl/Se/Br/I. No usar formula como filtro de consulta.
+Calcular masa exacta y Morgan4096 radio2 sin quiralidad desde cada estructura.
+Registrar rechazos; no eliminar filas por fallos de un modelo o por su resultado.
+
+CONSULTAS Y SEPARACION DE RESPUESTAS
+4096 identidades de desarrollo YA observado R34, mismas dos vistas y logits.
+4096 identidades internas R34, solo para calibrar confianza despues del ranking.
+No leer sealed/, confirmation_reserved, R27 fold0, R21/R22 ni asociar espectros
+de reservas a sus estructuras. Un catalogo publico de estructuras no equivale a
+abrir los pares consulta-respuesta de una reserva; nunca cargar esos pares.
+Constructor de consultas lee solo precursor_mz y adduct de packed_metadata
+en las filas congeladas de R34, precision original float64. No formula, masa
+teorica de la respuesta, SMILES, clave, fuente ni precursor_error_ppm como input.
+R32 ya preselecciono espectros con error de precursor <=20ppm y dominio limitado:
+esta seleccion previa es una limitacion; no prueba robustez a errores de masa.
+Las dos vistas pertenecen a la misma consulta segun la agrupacion ya congelada.
+R33 vio internamente las identidades de seleccion en preentrenamiento; el panel
+de desarrollo no se entreno, pero ya se utilizo en analisis/seleccion anteriores.
+
+RECUPERACION Y BRAZOS FIJOS
+Para cada vista convertir el aducto monomerico a masa neutra. Recuperar union
+de ventanas equivalentes a +/-20ppm del precursor OBSERVADO; usar las dos vistas.
+Sensibilidades descriptivas predefinidas10 y30ppm; no elegir tolerancia por score.
+No imponer formula, numero de candidatos, identidad conocida ni respuesta.
+Puntuar todos los candidatos de cada ventana; nunca truncar por masa antes del
+scorer. Retener lista hasta1000 y estadisticas suficientes para ranking exacto.
+Scorers: R34 pretrained, R34 scratch, R34 acquisition-only; frecuencia marginal
+de bits del fit R34 y distancia de masa solamente como controles sin espectros.
+Score estructural = suma de logits corregidos R34 para bits Morgan presentes;
+equivale al orden de log-verosimilitud Bernoulli. No ajustar pesos ni fusionar.
+Sustituir logits por los de otra consulta solo en control permutado ya fijado
+de R33 (342 pares comparables); conservar candidatos y adquisicion originales.
+Evaluar empates con expectativa uniforme, tolerancia absoluta1e-6, y guardar
+tambien ranking operativo con desempate por clave independiente de la respuesta.
+
+METRICAS Y CONFIDENCIA
+Primarias: cobertura de catalogo; cobertura de ventana; recall@25/@100/@1000,
+MRR@25, Top1/Top3 INCONDICIONALES, contando ausencias como cero. Desglosar
+respuesta ausente, fuera de ventana y mal ordenada. Reportar condicionales con
+su denominador sin sustituir primarias. No confundir Top3 con reconstruccion.
+Estratos descriptivos: raros, vecinos cercanos R32, origen, formula/isomeros
+(solo al evaluar), tamanos del pool. IC95 pareados por scaffold,5000 remuestreos,
+semilla35035. No optimizar variantes ni elegir subconjuntos por sus resultados.
+Confianza: regresion logistica C=1 con estandarizacion ajustada exclusivamente
+en interno, por brazo/catalogo a20ppm; features margen top1-top2,
+log1p(numero de identidades), media log-verosimilitud de la mejor candidata
+(para el control solo-masa, la calidad es menos el error ppm). Un pool vacio
+recibe confianza0; no puede producir un top1 correcto. El target de calibracion
+es el acierto operativo con desempate por clave, separado del Top1 esperado.
+No interpretar softmax del pool como probabilidad de que la respuesta exista.
+Reportar Brier/ECE y exactitud/cobertura en umbrales0.5,0.7,0.9 de desarrollo,
+incluyendo ausentes. Si no hay ambas clases en interno, no ajustar calibrador.
+Esta calibracion tampoco constituye confirmacion independiente.
+
+LECTURA Y PARADAS
+Confirmar ventaja de inicializacion SOLO en desarrollo si IC95 de deltaMRR25
+pretrained-scratch excluye0 a favor, cobertura de ventana>=0.60 y supera control
+de adquisicion. La medicion no demuestra aporte sobre0.479 ni medalla.
+Parar por hashes distintos, catalogo vacio, resultados no finitos, discrepancia
+de alineacion, acceso a reserva, fallo de clave/canonicalizacion no controlado,
+o disco libre<20GiB. No relanzar automaticamente ni entrenar sobre este panel.
+Auditar ranking y filtros mediante casos sinteticos y calculo independiente,
+confirmar ausencia de insercion y de dependencias de labels en el recuperador.
+
+RECURSOS
+CPU1; arrays/caches locales. GPU libre mientras se aprovechan logits existentes.
+No instalar paquetes ni modificar entornos, checkpoints o protocolos R32-R34.
+Un proceso coordinador, un bloqueo; recibo de lanzamiento y etapas persistentes.
+Estimacion inicial4-8h de trabajo; smoke512porfuente: train0.343s y COCONUT23.766s,
+proyeccion bruta9.58h sin ahorro por duplicados. Estimacion revisada8-12h;
+duplicados compartidos pueden reducirla. Catalogo SQLite incremental reutilizable.
+No nuevas automatizaciones ni submissions. R35 no es otro entrenamiento de8h.

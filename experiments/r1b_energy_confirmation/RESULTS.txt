@@ -1,0 +1,75 @@
+R1B-CE-ISO. Confirmacion terminada 2026-10-29.
+Run: runs/20261029T201734Z_frozen_confirmation. Modelos congelados de R1.
+
+RESULTADO
+La direccion declarada de energia aporta evidencia adicional para distinguir
+isomeros en este panel. La ganancia de R1 se replica en nuevas estructuras sin
+reentrenar, cambiar C, modificar pesos ni consultar el leaderboard.
+
+Panel                     N    Sin orden   Con orden   Delta MRR@25
+Enveda confirmacion      1000   0.867275    0.881548    +0.014273
+RIKEN confirmacion        82   0.445775    0.503019    +0.057243
+
+IC95bootstrap por scaffold,2000replicas:
+Enveda [0.005196,0.022979],970scaffolds,810formulas.
+RIKEN [0.020204,0.101421],74scaffolds,76formulas. Resultado secundario, N pequeno.
+Los tres controles con direccion aleatoria congelados: Enveda
+0.865296/0.863768/0.870813; RIKEN 0.433529/0.452361/0.450775.
+Primaria y criterio previo de confirmacion PASS.
+
+Enveda top1:777/1000 ->796/1000. Corrige42 y perjudica23 consultas: +19netos.
+Mejora posicion en78, empeora39, queda igual883. No mejora universalmente.
+RIKEN top1:21/82 ->27/82. Corrige6 y no pierde aciertos top1; aun empeora
+posicion en11consultas y mejora24. No confundir top1 con todo el ranking.
+
+AUDITORIA POSTERIOR (sin ajuste del modelo)
+Se recalcularon rangos desde scores guardados: PASS. Ademas del IC predefinido,
+se agruparon consultas que comparten formula O scaffold para cubrir dependencia
+por candidatos comunes: Enveda IC95 [0.005815,0.023259],782grupos;
+RIKEN [0.021367,0.102211],69grupos. La replica conserva signo positivo.
+El piloto R1 original era mas fragil: ese control adicional incluia cero.
+Ver AUDIT.json y audit_results.py; analisis posthoc, no nueva metrica primaria.
+
+QUE SE COMPROBO
+Identidades, formulas y scaffolds nuevos respecto de TODAS las consultas R1
+(incluidos entrenamiento, validacion, evaluacion y transferencia). Se excluyen
+identidades E1/E01. Mismos modelos, representacion, candidatos y evaluacion.
+Guarda hashes de modelos/codigo/entradas, predicciones y limites de hilos.
+Fuente Enveda/instrumento timsTOF compartidos con R1: no es otro laboratorio.
+RIKEN incluye LC-ESI-ITFT,LC-ESI-QTOF,QTOF, pero no demuestra cada instrumento
+por separado. No se usaron datos/pesos NIST ni pistas de identidad en features.
+
+LIMITES Y ALCANCE
+Formula verdadera suministrada y respuesta incluida entre8..32candidatos.
+Promedio23.9Enveda y16.6RIKEN. Negativos muestreados, no todos los isomeros ni
+los candidatos mas dificiles del baseline. 0.8815 NO es resultado Kaggle.
+Solo [M+H]+, pares de energia unica con >=15eV de separacion, precursor<=10ppm,
+>=5picos utiles. RIKEN: se seleccionaron150por metadatos y68no pasaron el minimo
+de picos despues de quitar precursor. No rellenamos ni ocultamos esas perdidas.
+No prueba cobertura total, aductos negativos, energia mezclada, generacion de
+estructuras ni equivalencia entre energia anotada y energia fisica de colision.
+Naturales no se repitio: sus45casos de R1 siguen siendo un diagnostico pequeno.
+Un modelo entrenado una vez; IC remuestrea consultas/grupos, no entrenamiento.
+
+DECISION Y SIGUIENTES EXPERIMENTOS
+Mantener esta linea como modulo candidato propio. Aun no enviar submission.
+1. Congelar una prueba con candidatos dificiles: pools completos de la misma
+   formula y candidatos recuperados por un baseline, sin inclusion forzada.
+   Separar cobertura de recuperacion, ranking condicionado y MRR total; contar
+   tambien consultas donde no aplica y aciertos destruidos.
+2. Controlar si energia declarada supera ordenar por propiedades observables
+   del espectro (masa mediana/numero de picos). Permite separar valor de metadatos
+   de una simple preferencia por espectros mas o menos fragmentados.
+3. Medir aporte adicional sobre neural+fisica actual y sobre una segunda base,
+   con mezclas/criterios fijados en validacion, sin ajustes al leaderboard.
+4. Solo despues ampliar a otros aductos/polaridades y energias multivalor con
+   semantica validada. Familias/motivos como condicion auxiliar, no filtro duro.
+No se lanzo ninguno de estos pasos todavia. No quedaron procesos del piloto
+corriendo ni se reactivaron automatizaciones.
+
+COSTE Y REPRODUCCION
+R1B74.0s de ejecucion; R1+R1B200.7s en total (sin contar desarrollo/revision).
+CPU local1hilo, sinGPU,0notebooksKaggle,0submissions.
+.venv/Scripts/python.exe tools/run_experiment.py r1b_energy_confirmation --script run.py --seed 20261030 --threads 1 --tag frozen_confirmation
+Requiere datos, metric_keys y modelosR1 disponibles. Se niega a sobrescribir
+un panel de confirmacion existente. Los resultados y auditoria quedan en disco.

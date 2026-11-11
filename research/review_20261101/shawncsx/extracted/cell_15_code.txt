@@ -1,0 +1,24 @@
+# Stage 0 · write pinned sources, find bundle, install RDKit; then swap neural model to self-trained model6
+BUNDLE = materialise_sources()
+
+# ---- v56m: swap neural reranker to model6 (tautomer-fp, emb192). WRAP checkpoint for neural_scores.py compat ----
+try:
+    import shutil as _sh, torch as _t, sys as _sys
+    _m6 = next(iter(Path('/kaggle/input').rglob('model6.pt')), None)
+    if _m6 is not None:
+        _bd = ROOT/'my_bundle'; _bd.mkdir(exist_ok=True)
+        for _f in ['features.py','model.py','config.json']:
+            _sh.copyfile(Path(BUNDLE)/_f, _bd/_f)
+        _raw = _t.load(_m6, map_location='cpu')
+        _sd = _raw.get('state_dict', _raw) if isinstance(_raw, dict) else _raw
+        _t.save({'state_dict': _sd}, _bd/'final_model.pt')   # WRAP: neural_scores.py does ck['state_dict']
+        BUNDLE = str(_bd)
+        _cfg = json.loads((_bd/'config.json').read_text())
+        _sys.path.insert(0, str(_bd)); from model import SpectrumCandidateModel as _SCM
+        _mm = _SCM(_cfg); _ck = _t.load(_bd/'final_model.pt', map_location='cpu')
+        _miss,_unexp = _mm.load_state_dict(_ck['state_dict'], strict=False)   # mimic neural_scores.load_model
+        print('V56M my-model6 WRAPPED+loaded: missing=%d unexpected=%d keys=%s' % (len(_miss), len(_unexp), list(_ck.keys())))
+    else:
+        print('V56M: model6.pt not found, keep sanpier')
+except Exception as _e:
+    print('V56M swap failed, keep sanpier:', type(_e).__name__, str(_e)[:200])

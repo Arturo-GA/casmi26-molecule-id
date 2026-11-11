@@ -1,0 +1,32 @@
+E00 clave de la metrica. Corrida completa 20261006T030421Z_completo, 2026-10-05 (Peru).
+CPU, 4 procesos, 1183 s de canonicalizacion (17 ms por estructura y proceso).
+Numeros en results/metrics.json; claves en results/metric_keys.parquet (fuera de Git).
+
+Resultado
+- 277 566 SMILES unicos en train -> 275 810 inchikey14 de train -> 274 195 claves de metrica.
+- Ninguna estructura fallo al leer o canonicalizar (0 de 277 566). Criterio < 0.1 %: cumplido.
+- Calculo completo en ~20 min con 4 procesos: precalculable. Criterio < 1 h: cumplido.
+- La clave de la metrica difiere del inchikey14 de train en 4 467 estructuras (1.61 %).
+  Toda la diferencia viene del tautomero canonico: quitar la estereoquimica sin canonicalizar
+  reproduce el inchikey14 de train en el 100 % de los casos (train ya viene sin estereo).
+- Por libreria la diferencia es muy desigual: enveda-180 0.5 %, spectraverse 0.04 %,
+  pluskal 2.8 %, gnps 4.5 %, massbank 4.7 %, enveda-np-examples 6.4 %, mona 6.5 %,
+  msdial 7.0 %, drug_plus 7.5 %, riken 7.7 %. Es decir, pesa mas justo en productos naturales.
+- 1 626 claves inchikey14 de train (0.59 %) colapsan con otra bajo la clave de la metrica,
+  en 1 541 grupos (el mayor, de 6). La referencia ajena de "8 % de duplicados tautomericos"
+  no se reproduce dentro de train; puede referirse a pools con COCONUT/PubChem, no medido aqui.
+- Listas reales (control 0.230 y E7 0.227, 400 listas de 25): 14 candidatos duplicados bajo
+  la clave de la metrica, en 10 listas (0.035 puestos por lista; maximo 4 en una lista).
+
+Lectura
+- Para el envio no cambia nada por si solo: el scorer canonicaliza ambos lados.
+- Para evaluar en local si importa: comparar por inchikey14 de train clasifica mal hasta un
+  6-8 % de las estructuras en las librerias de productos naturales. Todos los paneles deben
+  usar tools/metric_key.py (E01 ya lo hace).
+- Liberar puestos deduplicando las listas del motor base vale poco: 14 de 10 000 puestos.
+  Concuerda con la advertencia ajena de que deduplicar temprano por tautomero no ayuda.
+
+No medido
+- Duplicados tautomericos dentro de COCONUT o entre COCONUT y train (canonicalizar 739 k
+  estructuras: ~1 h con 4 procesos). E01 identifica COCONUT por InChIKey14 plano.
+- El ejemplo del foro (hilo 744556) no se pudo comprobar: no tenemos su SMILES.

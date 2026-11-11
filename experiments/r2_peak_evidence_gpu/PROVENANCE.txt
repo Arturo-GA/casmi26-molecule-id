@@ -1,0 +1,13 @@
+Datos derivados de train.parquet CASMI de la cuenta del usuario. Se suben solo a
+un dataset PRIVADO del mismo usuario para la ejecucion GPU autorizada. No se
+publican espectros/datos de competencia, no se usan NIST ni pesos preentrenados.
+
+La enumeracion local de fragmentos reutiliza r1_energy_isomers/fragment_engine.py;
+su procedencia y hash constan en R1/PROVENANCE.txt y upload/input_manifest.json.
+Solo los arrays derivados viajan a Kaggle; el kernel no necesita RDKit ni instalar
+paquetes. Kernel nuevo de este proyecto, sin codigo/archivos de otros proyectos.
+
+Preflight CPU usa un interprete existente con PyTorch (CUDA oculta, un hilo).
+No instala ni modifica dependencias/procesos de otros proyectos.
+Uso AMP sigue API oficial: https://docs.pytorch.org/docs/stable/notes/amp_examples.html
+GPU0 de Kaggle; no entrenamiento en la GPU local.

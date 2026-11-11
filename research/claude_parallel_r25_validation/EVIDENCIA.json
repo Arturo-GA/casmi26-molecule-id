@@ -1,0 +1,2877 @@
+{
+  "generated_utc": "2026-11-02T17:53:52.619620+00:00",
+  "author": "Claude (revision paralela R25)",
+  "scope": "solo lectura; sin GPU/notebooks/submissions; R24/R25/R26 y reservas selladas no leidos",
+  "sources_local": {
+    "data/train.parquet": {
+      "role": "espectros y metadatos de entrenamiento (solo metadatos leidos)",
+      "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+      "bytes": 3033286496
+    },
+    "experiments/b0_e00_metric_key/results/metric_keys.parquet": {
+      "role": "clave metrica por SMILES (E00)",
+      "sha256": "c522f3a2aeea97065b1b4d74110f8d8c478ce10e73322da5d6e9a5fddef4d028",
+      "bytes": 17331045
+    },
+    "experiments/r10_r8_confirmation_0479_gpu/cache/public_neural/molecules.parquet": {
+      "role": "roster y split de Sanpier",
+      "sha256": "f566b7344cae9299e187f1de4b7a783098e92bbf6b970f5cd5b2f5fe35e53276",
+      "bytes": 12176141
+    },
+    "experiments/r10_r8_confirmation_0479_gpu/cache/msg_excluded_keys.json": {
+      "role": "identidades MassSpecGym (exclusion)",
+      "sha256": "908c7a242ee7e7149a95f7db9c48b6c8a1c6cf6e42c37bbfaf0893cc0ac7562d",
+      "bytes": 664794
+    },
+    "experiments/r10_r8_confirmation_0479_gpu/upload/queries.parquet": {
+      "role": "panel externo R10 (instrumentos)",
+      "sha256": "9380d64b25b3229b5d247901679ad3d47da0e512fc16bdb653ec246aecb8ffcb",
+      "bytes": 628934
+    },
+    "experiments/r23_teacher_student_enveda/public_training_audit/data_audit.json": {
+      "role": "auditoria de datos del bundle Sanpier (copia)",
+      "sha256": "b6cbfbfd3d936066ad53b6846f09433827b4180718e99ccb2f352ae568624fed",
+      "bytes": 1256
+    },
+    "experiments/r23_teacher_student_enveda/public_training_audit/train.py": {
+      "role": "entrenamiento Sanpier (copia)",
+      "sha256": "6204c62462be4f686fa2e1d46d7d42b994c0087ee8e51fc84208e299d72081d2",
+      "bytes": 11003
+    },
+    "experiments/r23_teacher_student_enveda/public_training_audit/config.json": {
+      "role": "config Sanpier (copia)",
+      "sha256": "563fb2a2a81ca48ea094f9ab78c157a48a6e9a5503e85e6ce8f0fb3615c1cc03",
+      "bytes": 804
+    },
+    "experiments/r21_signal_confirmation_gpu_v2/diagnosis/public_modules/consensus.py": {
+      "role": "consenso leader-safe (modulo publico)",
+      "sha256": "cb76df6c2c6705df61eab55c3e5d3a3b771c89cbfb5d9436a93d60e98519e44e",
+      "bytes": 8237
+    },
+    "experiments/r21_signal_confirmation_gpu_v2/diagnosis/public_modules/ranking.py": {
+      "role": "rrf_order (modulo publico)",
+      "sha256": "9c0e1676c3d7fe0f985531af14bcdac519e4dc1f00e7345ea001da59f4c6b616",
+      "bytes": 4205
+    },
+    "data/external/coconut/coconut_structures.parquet": {
+      "role": "COCONUT local",
+      "sha256": "6d8bd9206fa576fecd2741c020ba64f5f4e60609f767bd8aad8a6628a5b87bbd",
+      "bytes": 43721495
+    }
+  },
+  "sources_public": [
+    {
+      "dataset": "ahmedberatozer/casmi26-glacier",
+      "file": "MANIFEST.json",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-glacier",
+      "accessed_utc": "2026-11-02",
+      "bytes": 6286,
+      "sha256": "53bf3f8724cb0d8ddbb104254deda88b0a90502e3ab031aa42cbbf010b38634d"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-glacier",
+      "file": "README.md",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-glacier",
+      "accessed_utc": "2026-11-02",
+      "bytes": 2423,
+      "sha256": "430b17c774e84f76204aa83b2672d39d31de9f1479eff8a2a3663bcc8ce000ac"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-iceberg",
+      "file": "MANIFEST.json",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-iceberg",
+      "accessed_utc": "2026-11-02",
+      "bytes": 6163,
+      "sha256": "78ab2dff112b1e9a043a8025bf8b57839be3f4b94f2e87fc61becbef4c804f8b"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-iceberg",
+      "file": "README.md",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-iceberg",
+      "accessed_utc": "2026-11-02",
+      "bytes": 3879,
+      "sha256": "1a36864cb19161b84742f9cb8f323f795b5b3e8e1d739474b7b205acd2d8601f"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-spectrum-model-long",
+      "file": "README.txt",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-spectrum-model-long",
+      "accessed_utc": "2026-11-02",
+      "bytes": 2085,
+      "sha256": "cda880069b996d87e634a86aa365d636d0de62783b347003d65eeb9ba8e75219"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-spectrum-model-long",
+      "file": "training_result.json",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-spectrum-model-long",
+      "accessed_utc": "2026-11-02",
+      "bytes": 389,
+      "sha256": "683265bde12e2eee57008f8584b7b1c83dba4ac3db9a35d0b559229c5b5c722e"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-v3-models",
+      "file": "library.py",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-v3-models",
+      "accessed_utc": "2026-11-02",
+      "bytes": 7577,
+      "sha256": "21ee24dee9f39123da518fb17802a394e6dc46b147d5dbdf276210b60185f831"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-v3-models",
+      "file": "pool.py",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-v3-models",
+      "accessed_utc": "2026-11-02",
+      "bytes": 2370,
+      "sha256": "279444f6c03834adbbfc0fad321e24187585d7cd5afdc363eff083dc263a0286"
+    },
+    {
+      "dataset": "ahmedberatozer/casmi26-v3-models",
+      "file": "traindata.py",
+      "url": "https://www.kaggle.com/datasets/ahmedberatozer/casmi26-v3-models",
+      "accessed_utc": "2026-11-02",
+      "bytes": 9425,
+      "sha256": "cecb329d96362f11d16b40a26f1888f092610ff6202812408c13e2c293c6a2bc"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "FIVEFOLD_VALIDATION.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "accessed_utc": "2026-11-02",
+      "bytes": 11755,
+      "sha256": "37b5794a1edf1508e2251a51f50e83f55763f98a2938f52f6a7292d4e3284220"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "MODEL_INPUTS.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "accessed_utc": "2026-11-02",
+      "bytes": 910,
+      "sha256": "672a9a9c9a00c191c84faba8a1c8e2555969644e09d70844851de04f7889b6ef"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "README.md",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "accessed_utc": "2026-11-02",
+      "bytes": 6597,
+      "sha256": "8767f5c201c499cbac9b20630c12ccfbb877fb9a1665c3338cfb0b3358eb320c"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "SOURCE_CHECK_20261019.md",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1351,
+      "sha256": "aace993777bd139fb0faa5ba5f536b761ed59379c0e918e6602d462f2a44401e"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "split.parquet",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "accessed_utc": "2026-11-02",
+      "bytes": 2204455,
+      "sha256": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "SPLIT_AUDIT.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1337,
+      "sha256": "d4b994b663a7ddd944603b5a2f025c0a76a4d1648fa6deccf402b5c026137661"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "file": "VALIDATION_20261019.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "accessed_utc": "2026-11-02",
+      "bytes": 2245,
+      "sha256": "ba95c885ec552b84c3122f5f427abe3d4856c1cee0a4a5d23d56c0d21b4868e6"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-identity-disjoint-validation-folds",
+      "file": "split_categories.csv",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-identity-disjoint-validation-folds",
+      "accessed_utc": "2026-11-02",
+      "bytes": 4223,
+      "sha256": "16d801c4aa3ff7d3a217df37bfebfcb29334aee57310dfa14f471351f1bbbaf0"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-identity-disjoint-validation-folds",
+      "file": "structures.parquet",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-identity-disjoint-validation-folds",
+      "accessed_utc": "2026-11-02",
+      "bytes": 23795229,
+      "sha256": "7c16c4968a15956e94eba58e3ff94d4a6c2f6899b10a2f2824047601a46bd6c8"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "file": "README.md",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "accessed_utc": "2026-11-02",
+      "bytes": 5396,
+      "sha256": "d551ed2066812b1c00188f06a44148dd5fdcbe46cd0420b3264a49044ad6dee3"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "file": "SPLIT_METHOD.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1415,
+      "sha256": "058952c7968cde06ae3906bbd46778a2bbce53e2533456eca6c41a6455591f08"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "file": "SUMMARY.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1299,
+      "sha256": "d01e89f166e9daef483262f9f05d74d3b94138f6842437ac72c3e08933e2b057"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "file": "DIFFICULTY_METHOD.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1848,
+      "sha256": "25e531e821b9721366640146add4d020a5c5d6c8afab5081d21b5b491b3e4737"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "file": "README.md",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "accessed_utc": "2026-11-02",
+      "bytes": 8808,
+      "sha256": "079418d44abee11eb9b71391cc9541934f84cbd0cadd624baf12d0eb711259ce"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "file": "SUMMARY.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "accessed_utc": "2026-11-02",
+      "bytes": 188,
+      "sha256": "d6db82749b9e71a00066313e756d388ffbc1a61fafeeb766449cabc37715f63b"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "file": "VALIDATION_20261020.json",
+      "url": "https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "accessed_utc": "2026-11-02",
+      "bytes": 11387,
+      "sha256": "62310f65b7ce0cdd56dd90a3affd8a3aabc300fa626d35ce43b2e914538f9ff2"
+    },
+    {
+      "dataset": "megayak/casmi26-simulated-ranker-rows",
+      "file": "README.md",
+      "url": "https://www.kaggle.com/datasets/megayak/casmi26-simulated-ranker-rows",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1879,
+      "sha256": "89757d07af932c35e4d73e505bfc4a0e81655d04a5722903e879b026563336b4"
+    },
+    {
+      "dataset": "sanpier/casmi-spectrum-model-v1",
+      "file": "data_audit.json",
+      "url": "https://www.kaggle.com/datasets/sanpier/casmi-spectrum-model-v1",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1256,
+      "sha256": "b6cbfbfd3d936066ad53b6846f09433827b4180718e99ccb2f352ae568624fed"
+    },
+    {
+      "dataset": "sanpier/casmi-spectrum-model-v1",
+      "file": "README.txt",
+      "url": "https://www.kaggle.com/datasets/sanpier/casmi-spectrum-model-v1",
+      "accessed_utc": "2026-11-02",
+      "bytes": 902,
+      "sha256": "77aeeb5d1a08d6269c8c8454053e665ff5eee5eb74fac4939838c0f2fdd7397f"
+    },
+    {
+      "dataset": "sanpier/casmi-spectrum-model-v1",
+      "file": "sha256.json",
+      "url": "https://www.kaggle.com/datasets/sanpier/casmi-spectrum-model-v1",
+      "accessed_utc": "2026-11-02",
+      "bytes": 1818,
+      "sha256": "99b2a7ef0e39cb4fb1bd3104f340b51255cb830640c8a9c00595920be7b05eb1"
+    }
+  ],
+  "matrix": [
+    {
+      "component": "Engine 1 FPNet A+B (casmi26-v3-models fpnet_0/1.pt)",
+      "training_data": [
+        "train.parquet con holdouts nombrados ('np','nplib','syn','plusk','twin')",
+        "documentado: nombres; desconocido: composicion"
+      ],
+      "weight_selection": [
+        "panel np-examples y leaderboard",
+        "documentado"
+      ],
+      "reference_library": [
+        "todo train.parquet + 751 espectros externos (v15)",
+        "documentado"
+      ],
+      "identity": [
+        "inchikey14 crudo en pool; clave tautomero-canonica en lista final",
+        "documentado"
+      ],
+      "alias": [
+        "4467 alias, 1541 claves que agrupan >=2 inchikey14; sin desalado/neutralizacion",
+        "verificado"
+      ],
+      "remedy": "ninguno publico"
+    },
+    {
+      "component": "Engine 1 FPNet full1 (casmi26-fpnet-full1)",
+      "training_data": [
+        "todos los folds de train",
+        "documentado (texto del congelado); roster desconocido"
+      ],
+      "weight_selection": [
+        "panel np-examples y LB",
+        "documentado"
+      ],
+      "reference_library": [
+        "idem",
+        "documentado"
+      ],
+      "identity": [
+        "idem",
+        "documentado"
+      ],
+      "alias": [
+        "idem",
+        "verificado"
+      ],
+      "remedy": "ninguno"
+    },
+    {
+      "component": "Engine 1 LightGBM x4 (casmi26-v4b-models)",
+      "training_data": [
+        "simulacion sim1x del motor v1",
+        "documentado el nombre; filas e identidades desconocidas"
+      ],
+      "weight_selection": [
+        "desconocido",
+        "desconocido"
+      ],
+      "reference_library": [
+        "idem",
+        "documentado"
+      ],
+      "identity": [
+        "idem",
+        "documentado"
+      ],
+      "alias": [
+        "idem",
+        "verificado"
+      ],
+      "remedy": "ninguno"
+    },
+    {
+      "component": "Engine 1 FPNet fold-safe fold0 (canal PubChem, z_AB + 0.5 z_fold0)",
+      "training_data": [
+        "train sin fold identidad 0 (55102 filas) ni 250 np-examples (265 filas); 219155 identidades",
+        "documentado SPLIT_AUDIT.json"
+      ],
+      "weight_selection": [
+        "fraccion 1/3 fijada en panel NP replay",
+        "documentado"
+      ],
+      "reference_library": [
+        "PubChem 105875489 filas, ±10 ppm, excluye pool",
+        "documentado"
+      ],
+      "identity": [
+        "clave tautomero-canonica",
+        "documentado"
+      ],
+      "alias": [
+        "exclusion por clave y por inchikey14 (split.parquet trae ambas)",
+        "verificado"
+      ],
+      "remedy": "folds 1-4 disponibles"
+    },
+    {
+      "component": "Engine 2 rankers HistGB (rank_train.npz prvsiyan; sim_rank_rows_nofp.npz megayak)",
+      "training_data": [
+        "prvsiyan: desconocido; megayak: 2250 moleculas de 7 bibliotecas incl. 250 np-examples, clase 1 y 2 simuladas, pool COCONUT+train",
+        "megayak documentado; prvsiyan desconocido"
+      ],
+      "weight_selection": [
+        "priors 0.30/0.60, semillas 0-3, w_pv 0.88 fijos en codigo",
+        "documentado; origen desconocido"
+      ],
+      "reference_library": [
+        "train + COCONUT + ChEBI/LMSD + PubChemLite",
+        "documentado"
+      ],
+      "identity": [
+        "inchikey14 crudo en meta; clave canonica en lista",
+        "documentado"
+      ],
+      "alias": [
+        "idem",
+        "verificado"
+      ],
+      "remedy": "ninguno (versiones leak-free de megayak no usadas por el congelado)"
+    },
+    {
+      "component": "ICEBERG 2.1 (casmi26-iceberg)",
+      "training_data": [
+        "MassSpecGym msg_all checkpoint",
+        "documentado MANIFEST/README"
+      ],
+      "weight_selection": [
+        "lam 0.5, top_n 60, cubos 5 eV en paneles syn/np del autor",
+        "documentado; paneles desconocidos"
+      ],
+      "reference_library": [
+        "n/a (modelo directo)",
+        "documentado"
+      ],
+      "identity": [
+        "SMILES->InChI round trip propio; RDKit 2025.03.6",
+        "documentado"
+      ],
+      "alias": [
+        "rechaza elementos raros; 13 SMILES rechazados en R10",
+        "verificado"
+      ],
+      "remedy": "exposicion = 28897 claves MSG"
+    },
+    {
+      "component": "GLACIER (casmi26-glacier)",
+      "training_data": [
+        "MassSpecGym checkpoint",
+        "documentado"
+      ],
+      "weight_selection": [
+        "idem ICEBERG",
+        "documentado"
+      ],
+      "reference_library": [
+        "n/a",
+        "documentado"
+      ],
+      "identity": [
+        "idem",
+        "documentado"
+      ],
+      "alias": [
+        "idem",
+        "verificado"
+      ],
+      "remedy": "exposicion = MSG"
+    },
+    {
+      "component": "Scorer neural Sanpier (final_model.pt sha 44436b2d)",
+      "training_data": [
+        "train.parquet; 2430327 espectros; 273833 moleculas; refit final con TODO",
+        "documentado data_audit/training_result"
+      ],
+      "weight_selection": [
+        "epoca por MRR diagnostico en validacion aleatoria 10% (27383); pesos de fusion en LB",
+        "documentado"
+      ],
+      "reference_library": [
+        "n/a",
+        "documentado"
+      ],
+      "identity": [
+        "stereo-stripped tautomer-canonical InChIKey14; no salt stripping or uncharging",
+        "documentado"
+      ],
+      "alias": [
+        "273833/273833 claves en el universo metrico",
+        "verificado"
+      ],
+      "remedy": "best_validation_model.pt (sha 969d1344)"
+    },
+    {
+      "component": "Consenso / fragment check / prior documental / outsiders",
+      "training_data": [
+        "sin entrenamiento (frag_rescore sin entrenar; prior = conteos PubChem/LOTUS)",
+        "documentado"
+      ],
+      "weight_selection": [
+        "leaderboard publico (~125 moleculas); umbrales de promocion PubChem en np-examples",
+        "documentado"
+      ],
+      "reference_library": [
+        "pool_popularity.csv",
+        "documentado"
+      ],
+      "identity": [
+        "clave canonica",
+        "documentado"
+      ],
+      "alias": [
+        "n/a",
+        "n/a"
+      ],
+      "remedy": "efecto medido 2-nov: -0.011 MRR en R10"
+    },
+    {
+      "component": "DreaMS (hengck23)",
+      "training_data": [
+        "codificador preentrenado en GeMS; embeddings Enveda-180 y MSG",
+        "documentado listado"
+      ],
+      "weight_selection": [
+        "n/a",
+        "n/a"
+      ],
+      "reference_library": [
+        "candidatos para rangos vacios por masa",
+        "documentado ROLE"
+      ],
+      "identity": [
+        "n/a",
+        "n/a"
+      ],
+      "alias": [
+        "n/a",
+        "n/a"
+      ],
+      "remedy": "no puntua"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "np-examples ∩ validacion Sanpier = 18 identidades; 17 en MassSpecGym; 0 pares de igual formula",
+      "status": "verificado",
+      "evidence": "counts_panels.json sets.np_examples_x_sanpier_val"
+    },
+    {
+      "claim": "Las 250 np-examples fueron panel de desarrollo del congelado y consultas del ranker megayak",
+      "status": "verificado",
+      "evidence": "congelado seccion 3 ('thresholds ... chosen on these molecules'); README megayak"
+    },
+    {
+      "claim": "enveda-180 ∩ validacion Sanpier = 18287 identidades, 53873 pares de igual formula, 2 en MSG",
+      "status": "verificado",
+      "evidence": "counts_panels.json / counts_holdout_folds.json"
+    },
+    {
+      "claim": "fold identidad 0 de Gluzdov ∩ ese conjunto = 3644 = exclusion exacta de fpnet_fold0 (split.parquet)",
+      "status": "verificado",
+      "evidence": "counts_holdout_folds.json; sha de split.parquet = SPLIT_AUDIT"
+    },
+    {
+      "claim": "El 0.479 usa final_model.pt de Sanpier (refit con validacion incluida)",
+      "status": "verificado",
+      "evidence": "notebook 0.479 lineas 392, 507, 531; training_result.json"
+    },
+    {
+      "claim": "ICEBERG/GLACIER son checkpoints MassSpecGym",
+      "status": "verificado",
+      "evidence": "MANIFEST.json de ambos paquetes"
+    },
+    {
+      "claim": "Copias locales del bundle Sanpier en R23 = bundle publico",
+      "status": "verificado",
+      "evidence": "sha256.json del bundle vs sha256sum local"
+    },
+    {
+      "claim": "Solo 1 identidad timsTOF en validacion de Sanpier fuera de enveda-180 y de MSG",
+      "status": "verificado",
+      "evidence": "counts_panels.json sets.tims_any_x_sanpier_val_x_notMSG_notE180"
+    },
+    {
+      "claim": "Panel externo R10: 871/875 espectros Orbitrap",
+      "status": "verificado",
+      "evidence": "upload/queries.parquet instrument_type"
+    },
+    {
+      "claim": "FPNet A+B vieron casi todo train",
+      "status": "inferido",
+      "evidence": "traindata.py holdout_folds nombrados; README fold-safe: 'public FPNet trained on all of them'"
+    },
+    {
+      "claim": "Variante larga de Sanpier comparte holdout",
+      "status": "inferido",
+      "evidence": "mismo prepare.py y seed 20261023"
+    },
+    {
+      "claim": "Rosters de full1, LightGBM, rank_train.npz, fp_single/merged",
+      "status": "desconocido",
+      "evidence": "no publicados"
+    },
+    {
+      "claim": "Listas de exclusion de fpnet_fold1..4",
+      "status": "pendiente",
+      "evidence": "no descargadas; README dice que existen"
+    },
+    {
+      "claim": "Ninguna de las 3644 esta entre las 469 estructuras de los 751 espectros externos",
+      "status": "pendiente",
+      "evidence": "archivo en casmi26-natural-product-knowledge-table, no local"
+    }
+  ],
+  "stop_rules": [
+    "Antes de GPU: A < 300 identidades con isomero en el fold tras exclusiones -> parar.",
+    "Antes de GPU: alguna consulta enmascarada con library_max >= 0.87 en smoke de 12 -> parar y auditar alias.",
+    "Antes de GPU: fpnet_fold1.pt o su lista de exclusion no verificable -> usar solo fold 0 como calibracion y pedir decision.",
+    "Despues de GPU: B0 >= 0.95 MRR@25 en calibracion -> panel saturado; reportar B0x-B0 y cerrar E180-H para P2.",
+    "Despues de GPU: recall@25 de B0 < 0.6 -> revisar emulacion de clase 2 antes de seguir.",
+    "Despues de GPU: C1 (barajado) >= B1 -> mecanismo refutado; no adoptar.",
+    "Despues de GPU: IC95 de B1-B0 incluye 0 en confirmacion -> sin mejora demostrada; no re-ajustar."
+  ],
+  "counts": {
+    "panels": {
+      "generated_utc": "2026-11-02T17:36:54.163821+00:00",
+      "seconds": 80.7,
+      "train": {
+        "spectra": 2539608,
+        "identities": 274195,
+        "libraries": {
+          "drug_plus": {
+            "spectra": 2545,
+            "identities": 2534,
+            "inchikey14": 2539,
+            "instrument_types": {
+              "NaN": 2544,
+              "nan": 1
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.0,
+            "adducts": {
+              "[M+H]+": 2012,
+              "[M+Na]+": 225,
+              "[M+K]+": 164,
+              "[M+NH4]+": 71,
+              "[M]+": 65,
+              "[M+2H]2+": 8
+            },
+            "negative_fraction": 0.0,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.05029469548133595
+          },
+          "enveda-180": {
+            "spectra": 1153785,
+            "identities": 182941,
+            "inchikey14": 182941,
+            "instrument_types": {
+              "timsTOF": 1153785
+            },
+            "tims_fraction": 1.0,
+            "ce_fraction": 1.0,
+            "adducts": {
+              "[M+H]+": 588507,
+              "[2M+Na]+": 188158,
+              "[M-H]-": 184747,
+              "[2M+H]+": 89487,
+              "[2M-H]-": 52933,
+              "[M+CH2O2-H]-": 24556,
+              "[M+Na]+": 15957,
+              "[M+NH4]+": 4702
+            },
+            "negative_fraction": 0.23045021386133466,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.00676295843679715
+          },
+          "enveda-np-examples": {
+            "spectra": 1184,
+            "identities": 250,
+            "inchikey14": 250,
+            "instrument_types": {
+              "timsTOF": 1184
+            },
+            "tims_fraction": 1.0,
+            "ce_fraction": 1.0,
+            "adducts": {
+              "[M+H]+": 569,
+              "[M-H]-": 276,
+              "[M+CH2O2-H]-": 105,
+              "[M+NH4]+": 98,
+              "[M+Na]+": 80,
+              "[M-H2O+H]+": 24,
+              "[M+K]+": 16,
+              "[M-2H2O+H]+": 8
+            },
+            "negative_fraction": 0.3285472972972973,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.008445945945945946
+          },
+          "gnps": {
+            "spectra": 220849,
+            "identities": 45647,
+            "inchikey14": 45750,
+            "instrument_types": {
+              "Orbitrap": 118223,
+              "qTof": 29328,
+              "ToF": 26534,
+              "ESI-QFT": 21164,
+              "Hybrid FT": 9038,
+              "Flow-injection QqQ/MS": 3165
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.0,
+            "adducts": {
+              "[M+H]+": 134815,
+              "[M-H]-": 32385,
+              "[M+Na]+": 20039,
+              "[M+NH4]+": 6898,
+              "[M+K]+": 6334,
+              "[M-H2O+H]+": 6105,
+              "[M+CH2O2-H]-": 3321,
+              "[2M-H]-": 2339
+            },
+            "negative_fraction": 0.18513554510095132,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.0336700641614859
+          },
+          "masaryk": {
+            "spectra": 652,
+            "identities": 415,
+            "inchikey14": 416,
+            "instrument_types": {
+              "LC-Orbitrap MS": 347,
+              "": 297,
+              "LC-Orbitrap MSLC-Orbitrap MS": 8
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.0,
+            "adducts": {
+              "[M+H]+": 652
+            },
+            "negative_fraction": 0.0,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.03374233128834356
+          },
+          "massbank": {
+            "spectra": 101727,
+            "identities": 9151,
+            "inchikey14": 9180,
+            "instrument_types": {
+              "LC-ESI-QTOF": 46569,
+              "LC-ESI-QFT": 21066,
+              "LC-ESI-ITFT": 20080,
+              "LC-ESI-QQ": 7879,
+              "ESI-QTOF": 3423,
+              "ESI-TOF": 1149
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.9812045966164342,
+            "adducts": {
+              "[M+H]+": 64370,
+              "[M-H]-": 30231,
+              "[M]+": 2378,
+              "[M+CH2O2-H]-": 1095,
+              "[M+C2H4O2-H]-": 992,
+              "[M+Na]+": 876,
+              "[M-H2O+H]+": 332,
+              "[M+NH4]+": 317
+            },
+            "negative_fraction": 0.32708130584800493,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.08489388264669163
+          },
+          "mona": {
+            "spectra": 92416,
+            "identities": 11620,
+            "inchikey14": 11681,
+            "instrument_types": {
+              "ESI-QFT": 27555,
+              "LC-ESI-QTOF": 22407,
+              "LC-ESI-QFT": 15327,
+              "LC-ESI-ITFT": 8458,
+              "Maxis II HD Q-TOF Bruker": 6022,
+              "qTof": 3092
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.8296290685595568,
+            "adducts": {
+              "[M+H]+": 46268,
+              "[M-H]-": 22192,
+              "[M+Na]+": 8922,
+              "[M+NH4]+": 6576,
+              "[M+K]+": 4976,
+              "[M-H2O+H]+": 1007,
+              "[M+CH2O2-H]-": 700,
+              "[M+C2H4O2-H]-": 367
+            },
+            "negative_fraction": 0.25339768005540164,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.0380237188365651
+          },
+          "msdial": {
+            "spectra": 40765,
+            "identities": 9101,
+            "inchikey14": 9127,
+            "instrument_types": {
+              "NaN": 13448,
+              "LC-ESI-QTOF": 7890,
+              "LC-ESI-QQ": 4635,
+              "Flow-injection QqQ/MS": 3479,
+              "Linear Ion Trap": 3122,
+              "LC-ESI-ITFT": 2892
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.5833435545198087,
+            "adducts": {
+              "[M+H]+": 15335,
+              "[M-H]-": 14494,
+              "[M+Na]+": 3401,
+              "[M+NH4]+": 2052,
+              "[M-H2O+H]+": 1115,
+              "[M+C2H4O2-H]-": 861,
+              "[M+2H]2+": 716,
+              "[2M-H]-": 620
+            },
+            "negative_fraction": 0.41849625904575005,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.041187293020973875
+          },
+          "pluskal_ms2": {
+            "spectra": 527581,
+            "identities": 46810,
+            "inchikey14": 46821,
+            "instrument_types": {
+              "Orbitrap": 527581
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 1.0,
+            "adducts": {
+              "[M+H]+": 288671,
+              "[M-H]-": 133911,
+              "[M+CH2O2-H]-": 50785,
+              "[M+Cl]-": 23021,
+              "[M-H2O+H]+": 11406,
+              "[M+NH4]+": 8645,
+              "[M+Na]+": 5332,
+              "[M]+": 3598
+            },
+            "negative_fraction": 0.3941650665964089,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.012849211779802533
+          },
+          "riken": {
+            "spectra": 347171,
+            "identities": 15846,
+            "inchikey14": 15892,
+            "instrument_types": {
+              "QTOF": 125936,
+              "Orbitrap": 97824,
+              "ESI-QFT": 28254,
+              "LC-ESI-QTOF": 27357,
+              "NaN": 16483,
+              "LC-ESI-QFT": 16186
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.9087481385253953,
+            "adducts": {
+              "[M+H]+": 169287,
+              "[M+Na]+": 121677,
+              "[M-H]-": 34755,
+              "[M+NH4]+": 7283,
+              "[M+K]+": 5439,
+              "[M-H2O+H]+": 1693,
+              "[M+CH2O2-H]-": 1556,
+              "[M]+": 1134
+            },
+            "negative_fraction": 0.09702135258993407,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.029610768180521992
+          },
+          "spectraverse": {
+            "spectra": 50933,
+            "identities": 9631,
+            "inchikey14": 9631,
+            "instrument_types": {
+              "qtof": 26030,
+              "orbitrap": 15337,
+              "iontrap": 8595,
+              "nan": 971
+            },
+            "tims_fraction": 0.0,
+            "ce_fraction": 0.07574656902204857,
+            "adducts": {
+              "[M+NH4]+": 16810,
+              "[M+H]+": 14099,
+              "[M-H]-": 12697,
+              "[M+C2H4O2-H]-": 3778,
+              "[M+Na]+": 1583,
+              "[M+CH2O2-H]-": 813,
+              "[M+K]+": 729,
+              "[M]+": 298
+            },
+            "negative_fraction": 0.3419001433255453,
+            "multi_fragment_smiles_fraction": 0.0,
+            "charged_smiles_fraction": 0.1465258280486129
+          }
+        }
+      },
+      "sanpier": {
+        "molecules": 273833,
+        "validation": 27383,
+        "train": 246450,
+        "keys_in_metric_universe": 273833,
+        "keys_not_in_metric_universe": 0,
+        "train_keys_missing_from_sanpier": 362,
+        "validation_in_train_split": 0
+      },
+      "massspecgym": {
+        "keys": 28897,
+        "keys14": 28897
+      },
+      "coconut": {
+        "columns": [
+          "identifier",
+          "canonical_smiles",
+          "exact_mass",
+          "inchikey",
+          "formula",
+          "annotation_level"
+        ],
+        "formula_column": "formula",
+        "key_column": "inchikey",
+        "formulas": 97783,
+        "keys": 479721
+      },
+      "alias": {
+        "train_inchikey14": 275810,
+        "metric_keys": 274195,
+        "metric_keys_merging_2plus_inchikey14": 1541,
+        "smiles_multi_fragment": 0,
+        "smiles_charged": 4826,
+        "np_examples_identities_also_in_other_libs": 250,
+        "np_examples_in_massspecgym": 236,
+        "enveda180_in_massspecgym": 26,
+        "enveda180_identities_also_in_other_libs": 2289
+      },
+      "sets": {
+        "np_examples": {
+          "name": "enveda-np-examples (250 NP timsTOF)",
+          "note": "",
+          "identities": 250,
+          "formulas": 240,
+          "formulas_with_2plus_in_set": 8,
+          "identities_in_shared_formulas": 18,
+          "same_formula_pairs_in_set": 13,
+          "scaffolds": 180,
+          "scaffold_failures": 0,
+          "acyclic": 9,
+          "in_sanpier_validation": 18,
+          "in_sanpier_train": 232,
+          "in_massspecgym": 236,
+          "in_coconut": 236,
+          "tims_any": 250,
+          "ce_any": 250,
+          "negative_any": 224,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "3": 11,
+            "4": 7,
+            "5": 7,
+            "6": 24,
+            "7": 74,
+            "8": 70,
+            "9": 57
+          },
+          "train_same_formula_competitors": {
+            "median": 5.0,
+            "p25": 2.0,
+            "p75": 13.75,
+            "zero": 32,
+            "ge5": 132
+          },
+          "coconut_same_formula": {
+            "median": 33.0,
+            "p25": 12.25,
+            "p75": 89.25,
+            "zero": 1,
+            "ge5": 216
+          }
+        },
+        "np_examples_x_sanpier_val": {
+          "name": "np-examples ∩ validacion Sanpier",
+          "note": "candidato a panel NP no visto por Sanpier",
+          "identities": 18,
+          "formulas": 18,
+          "formulas_with_2plus_in_set": 0,
+          "identities_in_shared_formulas": 0,
+          "same_formula_pairs_in_set": 0,
+          "scaffolds": 17,
+          "scaffold_failures": 0,
+          "acyclic": 0,
+          "in_sanpier_validation": 18,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 17,
+          "in_coconut": 18,
+          "tims_any": 18,
+          "ce_any": 18,
+          "negative_any": 17,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "3": 2,
+            "6": 1,
+            "7": 6,
+            "8": 6,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 2.0,
+            "p25": 1.0,
+            "p75": 4.75,
+            "zero": 3,
+            "ge5": 5
+          },
+          "coconut_same_formula": {
+            "median": 16.0,
+            "p25": 5.0,
+            "p75": 62.25,
+            "zero": 0,
+            "ge5": 13
+          }
+        },
+        "np_examples_x_sanpier_val_x_notMSG": {
+          "name": "np-examples ∩ validacion Sanpier, fuera de MassSpecGym",
+          "note": "",
+          "identities": 1,
+          "formulas": 1,
+          "formulas_with_2plus_in_set": 0,
+          "identities_in_shared_formulas": 0,
+          "same_formula_pairs_in_set": 0,
+          "scaffolds": 1,
+          "scaffold_failures": 0,
+          "acyclic": 0,
+          "in_sanpier_validation": 1,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 0,
+          "in_coconut": 1,
+          "tims_any": 1,
+          "ce_any": 1,
+          "negative_any": 1,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "3": 1
+          },
+          "train_same_formula_competitors": {
+            "median": 4.0,
+            "p25": 4.0,
+            "p75": 4.0,
+            "zero": 0,
+            "ge5": 0
+          },
+          "coconut_same_formula": {
+            "median": 45.0,
+            "p25": 45.0,
+            "p75": 45.0,
+            "zero": 0,
+            "ge5": 1
+          }
+        },
+        "enveda180_x_sanpier_val": {
+          "name": "enveda-180 ∩ validacion Sanpier",
+          "note": "drug-like timsTOF held-out de Sanpier; expuesto a biblioteca y a FPNet/LightGBM",
+          "identities": 18287,
+          "formulas": 7494,
+          "formulas_with_2plus_in_set": 3089,
+          "identities_in_shared_formulas": 13882,
+          "same_formula_pairs_in_set": 53873,
+          "scaffolds": 14391,
+          "scaffold_failures": 0,
+          "acyclic": 1,
+          "in_sanpier_validation": 18287,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 2,
+          "in_coconut": 2,
+          "tims_any": 18287,
+          "ce_any": 18287,
+          "negative_any": 7558,
+          "only_in_enveda180": 18045,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 18045,
+            "2": 167,
+            "3": 75
+          },
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "p25": 10.0,
+            "p75": 94.0,
+            "zero": 649,
+            "ge5": 15562
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 18.0,
+            "zero": 6157,
+            "ge5": 8760
+          }
+        },
+        "enveda180_only_x_sanpier_val": {
+          "name": "solo enveda-180 ∩ validacion Sanpier",
+          "note": "no aparece en ninguna otra biblioteca de train",
+          "identities": 18045,
+          "formulas": 7450,
+          "formulas_with_2plus_in_set": 3053,
+          "identities_in_shared_formulas": 13648,
+          "same_formula_pairs_in_set": 52361,
+          "scaffolds": 14210,
+          "scaffold_failures": 0,
+          "acyclic": 1,
+          "in_sanpier_validation": 18045,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 0,
+          "in_coconut": 2,
+          "tims_any": 18045,
+          "ce_any": 18045,
+          "negative_any": 7423,
+          "only_in_enveda180": 18045,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 18045
+          },
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "p25": 10.0,
+            "p75": 94.0,
+            "zero": 642,
+            "ge5": 15347
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 18.0,
+            "zero": 6092,
+            "ge5": 8623
+          }
+        },
+        "enveda180_x_sanpier_val_x_notMSG": {
+          "name": "enveda-180 ∩ validacion Sanpier, fuera de MassSpecGym",
+          "note": "",
+          "identities": 18285,
+          "formulas": 7493,
+          "formulas_with_2plus_in_set": 3089,
+          "identities_in_shared_formulas": 13881,
+          "same_formula_pairs_in_set": 53863,
+          "scaffolds": 14391,
+          "scaffold_failures": 0,
+          "acyclic": 1,
+          "in_sanpier_validation": 18285,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 0,
+          "in_coconut": 2,
+          "tims_any": 18285,
+          "ce_any": 18285,
+          "negative_any": 7558,
+          "only_in_enveda180": 18045,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 18045,
+            "2": 167,
+            "3": 73
+          },
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "p25": 10.0,
+            "p75": 94.0,
+            "zero": 649,
+            "ge5": 15560
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 18.0,
+            "zero": 6157,
+            "ge5": 8758
+          }
+        },
+        "tims_any_x_sanpier_val": {
+          "name": "cualquier timsTOF ∩ validacion Sanpier",
+          "note": "",
+          "identities": 18305,
+          "formulas": 7509,
+          "formulas_with_2plus_in_set": 3090,
+          "identities_in_shared_formulas": 13886,
+          "same_formula_pairs_in_set": 53892,
+          "scaffolds": 14405,
+          "scaffold_failures": 0,
+          "acyclic": 1,
+          "in_sanpier_validation": 18305,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 19,
+          "in_coconut": 20,
+          "tims_any": 18305,
+          "ce_any": 18305,
+          "negative_any": 7575,
+          "only_in_enveda180": 18045,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 18045,
+            "2": 167,
+            "3": 77,
+            "6": 1,
+            "7": 6,
+            "8": 6,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "p25": 10.0,
+            "p75": 94.0,
+            "zero": 652,
+            "ge5": 15567
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 18.0,
+            "zero": 6157,
+            "ge5": 8773
+          }
+        },
+        "tims_any_x_sanpier_val_x_notMSG_notE180": {
+          "name": "timsTOF no Enveda-180, validacion Sanpier, fuera de MSG",
+          "note": "",
+          "identities": 1,
+          "formulas": 1,
+          "formulas_with_2plus_in_set": 0,
+          "identities_in_shared_formulas": 0,
+          "same_formula_pairs_in_set": 0,
+          "scaffolds": 1,
+          "scaffold_failures": 0,
+          "acyclic": 0,
+          "in_sanpier_validation": 1,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 0,
+          "in_coconut": 1,
+          "tims_any": 1,
+          "ce_any": 1,
+          "negative_any": 1,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "3": 1
+          },
+          "train_same_formula_competitors": {
+            "median": 4.0,
+            "p25": 4.0,
+            "p75": 4.0,
+            "zero": 0,
+            "ge5": 0
+          },
+          "coconut_same_formula": {
+            "median": 45.0,
+            "p25": 45.0,
+            "p75": 45.0,
+            "zero": 0,
+            "ge5": 1
+          }
+        },
+        "sanpier_val_all": {
+          "name": "validacion Sanpier completa",
+          "note": "",
+          "identities": 27383,
+          "formulas": 13258,
+          "formulas_with_2plus_in_set": 4310,
+          "identities_in_shared_formulas": 18435,
+          "same_formula_pairs_in_set": 70955,
+          "scaffolds": 19524,
+          "scaffold_failures": 0,
+          "acyclic": 1433,
+          "in_sanpier_validation": 27383,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 2980,
+          "in_coconut": 2464,
+          "tims_any": 18305,
+          "ce_any": 23839,
+          "negative_any": 11300,
+          "only_in_enveda180": 18045,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 24485,
+            "2": 1478,
+            "3": 507,
+            "4": 387,
+            "5": 283,
+            "6": 138,
+            "7": 83,
+            "8": 19,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 19.0,
+            "p25": 4.0,
+            "p75": 68.0,
+            "zero": 2568,
+            "ge5": 20189
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 19.0,
+            "zero": 8460,
+            "ge5": 13484
+          }
+        },
+        "sanpier_val_notMSG": {
+          "name": "validacion Sanpier fuera de MassSpecGym",
+          "note": "",
+          "identities": 24403,
+          "formulas": 11272,
+          "formulas_with_2plus_in_set": 3880,
+          "identities_in_shared_formulas": 17011,
+          "same_formula_pairs_in_set": 67173,
+          "scaffolds": 17711,
+          "scaffold_failures": 0,
+          "acyclic": 1124,
+          "in_sanpier_validation": 24403,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 0,
+          "in_coconut": 955,
+          "tims_any": 18286,
+          "ce_any": 21752,
+          "negative_any": 9867,
+          "only_in_enveda180": 18045,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 23180,
+            "2": 762,
+            "3": 259,
+            "4": 127,
+            "5": 53,
+            "6": 13,
+            "7": 9
+          },
+          "train_same_formula_competitors": {
+            "median": 24.0,
+            "p25": 5.0,
+            "p75": 76.0,
+            "zero": 1782,
+            "ge5": 18916
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 19.0,
+            "zero": 7900,
+            "ge5": 11768
+          }
+        },
+        "lib_drug_plus_x_sanpier_val": {
+          "name": "drug_plus ∩ validacion Sanpier",
+          "note": "",
+          "identities": 288,
+          "formulas": 283,
+          "formulas_with_2plus_in_set": 5,
+          "identities_in_shared_formulas": 10,
+          "same_formula_pairs_in_set": 5,
+          "scaffolds": 218,
+          "scaffold_failures": 0,
+          "acyclic": 34,
+          "in_sanpier_validation": 288,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 238,
+          "in_coconut": 200,
+          "tims_any": 11,
+          "ce_any": 257,
+          "negative_any": 175,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 22,
+            "2": 15,
+            "3": 37,
+            "4": 14,
+            "5": 35,
+            "6": 67,
+            "7": 77,
+            "8": 18,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 2.0,
+            "p25": 0.0,
+            "p75": 8.0,
+            "zero": 97,
+            "ge5": 108
+          },
+          "coconut_same_formula": {
+            "median": 6.0,
+            "p25": 1.0,
+            "p75": 22.0,
+            "zero": 41,
+            "ge5": 163
+          }
+        },
+        "lib_enveda-180_x_sanpier_val": {
+          "name": "enveda-180 ∩ validacion Sanpier",
+          "note": "",
+          "identities": 18287,
+          "formulas": 7494,
+          "formulas_with_2plus_in_set": 3089,
+          "identities_in_shared_formulas": 13882,
+          "same_formula_pairs_in_set": 53873,
+          "scaffolds": 14391,
+          "scaffold_failures": 0,
+          "acyclic": 1,
+          "in_sanpier_validation": 18287,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 2,
+          "in_coconut": 2,
+          "tims_any": 18287,
+          "ce_any": 18287,
+          "negative_any": 7558,
+          "only_in_enveda180": 18045,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 18045,
+            "2": 167,
+            "3": 75
+          },
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "p25": 10.0,
+            "p75": 94.0,
+            "zero": 649,
+            "ge5": 15562
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 18.0,
+            "zero": 6157,
+            "ge5": 8760
+          }
+        },
+        "lib_enveda-np-examples_x_sanpier_val": {
+          "name": "enveda-np-examples ∩ validacion Sanpier",
+          "note": "",
+          "identities": 18,
+          "formulas": 18,
+          "formulas_with_2plus_in_set": 0,
+          "identities_in_shared_formulas": 0,
+          "same_formula_pairs_in_set": 0,
+          "scaffolds": 17,
+          "scaffold_failures": 0,
+          "acyclic": 0,
+          "in_sanpier_validation": 18,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 17,
+          "in_coconut": 18,
+          "tims_any": 18,
+          "ce_any": 18,
+          "negative_any": 17,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "3": 2,
+            "6": 1,
+            "7": 6,
+            "8": 6,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 2.0,
+            "p25": 1.0,
+            "p75": 4.75,
+            "zero": 3,
+            "ge5": 5
+          },
+          "coconut_same_formula": {
+            "median": 16.0,
+            "p25": 5.0,
+            "p75": 62.25,
+            "zero": 0,
+            "ge5": 13
+          }
+        },
+        "lib_gnps_x_sanpier_val": {
+          "name": "gnps ∩ validacion Sanpier",
+          "note": "",
+          "identities": 4583,
+          "formulas": 3959,
+          "formulas_with_2plus_in_set": 486,
+          "identities_in_shared_formulas": 1110,
+          "same_formula_pairs_in_set": 803,
+          "scaffolds": 2606,
+          "scaffold_failures": 0,
+          "acyclic": 675,
+          "in_sanpier_validation": 4583,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 2065,
+          "in_coconut": 1624,
+          "tims_any": 91,
+          "ce_any": 2035,
+          "negative_any": 1726,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 2410,
+            "2": 1101,
+            "3": 283,
+            "4": 272,
+            "5": 276,
+            "6": 136,
+            "7": 83,
+            "8": 19,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 4.0,
+            "p25": 1.0,
+            "p75": 14.0,
+            "zero": 1066,
+            "ge5": 2177
+          },
+          "coconut_same_formula": {
+            "median": 6.0,
+            "p25": 1.0,
+            "p75": 28.0,
+            "zero": 934,
+            "ge5": 2550
+          }
+        },
+        "lib_masaryk_x_sanpier_val": {
+          "name": "masaryk ∩ validacion Sanpier",
+          "note": "",
+          "identities": 42,
+          "formulas": 42,
+          "formulas_with_2plus_in_set": 0,
+          "identities_in_shared_formulas": 0,
+          "same_formula_pairs_in_set": 0,
+          "scaffolds": 31,
+          "scaffold_failures": 0,
+          "acyclic": 6,
+          "in_sanpier_validation": 42,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 39,
+          "in_coconut": 32,
+          "tims_any": 4,
+          "ce_any": 40,
+          "negative_any": 26,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 1,
+            "3": 1,
+            "4": 1,
+            "5": 8,
+            "6": 8,
+            "7": 12,
+            "8": 8,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 1.0,
+            "p25": 0.0,
+            "p75": 6.5,
+            "zero": 19,
+            "ge5": 17
+          },
+          "coconut_same_formula": {
+            "median": 6.5,
+            "p25": 1.0,
+            "p75": 16.0,
+            "zero": 8,
+            "ge5": 22
+          }
+        },
+        "lib_massbank_x_sanpier_val": {
+          "name": "massbank ∩ validacion Sanpier",
+          "note": "",
+          "identities": 929,
+          "formulas": 856,
+          "formulas_with_2plus_in_set": 61,
+          "identities_in_shared_formulas": 134,
+          "same_formula_pairs_in_set": 87,
+          "scaffolds": 442,
+          "scaffold_failures": 0,
+          "acyclic": 227,
+          "in_sanpier_validation": 929,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 575,
+          "in_coconut": 558,
+          "tims_any": 15,
+          "ce_any": 923,
+          "negative_any": 598,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 177,
+            "2": 67,
+            "3": 146,
+            "4": 209,
+            "5": 107,
+            "6": 119,
+            "7": 82,
+            "8": 19,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 3.0,
+            "p25": 0.0,
+            "p75": 10.0,
+            "zero": 245,
+            "ge5": 393
+          },
+          "coconut_same_formula": {
+            "median": 8.0,
+            "p25": 1.0,
+            "p75": 30.0,
+            "zero": 157,
+            "ge5": 527
+          }
+        },
+        "lib_mona_x_sanpier_val": {
+          "name": "mona ∩ validacion Sanpier",
+          "note": "",
+          "identities": 1196,
+          "formulas": 1096,
+          "formulas_with_2plus_in_set": 85,
+          "identities_in_shared_formulas": 185,
+          "same_formula_pairs_in_set": 117,
+          "scaffolds": 743,
+          "scaffold_failures": 0,
+          "acyclic": 176,
+          "in_sanpier_validation": 1196,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 870,
+          "in_coconut": 898,
+          "tims_any": 16,
+          "ce_any": 998,
+          "negative_any": 794,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 14,
+            "2": 105,
+            "3": 221,
+            "4": 342,
+            "5": 273,
+            "6": 136,
+            "7": 83,
+            "8": 19,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 3.0,
+            "p25": 1.0,
+            "p75": 9.0,
+            "zero": 287,
+            "ge5": 512
+          },
+          "coconut_same_formula": {
+            "median": 16.0,
+            "p25": 3.0,
+            "p75": 55.0,
+            "zero": 96,
+            "ge5": 826
+          }
+        },
+        "lib_msdial_x_sanpier_val": {
+          "name": "msdial ∩ validacion Sanpier",
+          "note": "",
+          "identities": 911,
+          "formulas": 835,
+          "formulas_with_2plus_in_set": 60,
+          "identities_in_shared_formulas": 136,
+          "same_formula_pairs_in_set": 96,
+          "scaffolds": 526,
+          "scaffold_failures": 0,
+          "acyclic": 152,
+          "in_sanpier_validation": 911,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 570,
+          "in_coconut": 691,
+          "tims_any": 17,
+          "ce_any": 748,
+          "negative_any": 640,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 57,
+            "2": 33,
+            "3": 168,
+            "4": 224,
+            "5": 225,
+            "6": 107,
+            "7": 76,
+            "8": 18,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 3.0,
+            "p25": 1.0,
+            "p75": 9.0,
+            "zero": 224,
+            "ge5": 388
+          },
+          "coconut_same_formula": {
+            "median": 16.0,
+            "p25": 3.0,
+            "p75": 65.0,
+            "zero": 88,
+            "ge5": 628
+          }
+        },
+        "lib_pluskal_ms2_x_sanpier_val": {
+          "name": "pluskal_ms2 ∩ validacion Sanpier",
+          "note": "",
+          "identities": 4720,
+          "formulas": 3829,
+          "formulas_with_2plus_in_set": 604,
+          "identities_in_shared_formulas": 1495,
+          "same_formula_pairs_in_set": 1387,
+          "scaffolds": 4105,
+          "scaffold_failures": 0,
+          "acyclic": 48,
+          "in_sanpier_validation": 4720,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 1493,
+          "in_coconut": 804,
+          "tims_any": 255,
+          "ce_any": 4720,
+          "negative_any": 2588,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 2828,
+            "2": 1208,
+            "3": 205,
+            "4": 92,
+            "5": 195,
+            "6": 97,
+            "7": 73,
+            "8": 19,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 8.0,
+            "p25": 1.0,
+            "p75": 38.0,
+            "zero": 827,
+            "ge5": 2866
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "p25": 0.0,
+            "p75": 20.0,
+            "zero": 1418,
+            "ge5": 2316
+          }
+        },
+        "lib_riken_x_sanpier_val": {
+          "name": "riken ∩ validacion Sanpier",
+          "note": "",
+          "identities": 1585,
+          "formulas": 1401,
+          "formulas_with_2plus_in_set": 147,
+          "identities_in_shared_formulas": 331,
+          "same_formula_pairs_in_set": 233,
+          "scaffolds": 975,
+          "scaffold_failures": 0,
+          "acyclic": 232,
+          "in_sanpier_validation": 1585,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 1091,
+          "in_coconut": 1157,
+          "tims_any": 19,
+          "ce_any": 1309,
+          "negative_any": 949,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 130,
+            "2": 198,
+            "3": 359,
+            "4": 374,
+            "5": 281,
+            "6": 138,
+            "7": 83,
+            "8": 19,
+            "9": 3
+          },
+          "train_same_formula_competitors": {
+            "median": 3.0,
+            "p25": 1.0,
+            "p75": 10.0,
+            "zero": 387,
+            "ge5": 688
+          },
+          "coconut_same_formula": {
+            "median": 16.0,
+            "p25": 3.0,
+            "p75": 55.0,
+            "zero": 154,
+            "ge5": 1090
+          }
+        },
+        "lib_spectraverse_x_sanpier_val": {
+          "name": "spectraverse ∩ validacion Sanpier",
+          "note": "",
+          "identities": 954,
+          "formulas": 844,
+          "formulas_with_2plus_in_set": 92,
+          "identities_in_shared_formulas": 202,
+          "same_formula_pairs_in_set": 132,
+          "scaffolds": 209,
+          "scaffold_failures": 0,
+          "acyclic": 608,
+          "in_sanpier_validation": 954,
+          "in_sanpier_train": 0,
+          "in_massspecgym": 158,
+          "in_coconut": 200,
+          "tims_any": 0,
+          "ce_any": 113,
+          "negative_any": 479,
+          "only_in_enveda180": 0,
+          "only_in_np_examples": 0,
+          "libraries_per_identity": {
+            "1": 801,
+            "2": 62,
+            "3": 24,
+            "4": 20,
+            "5": 15,
+            "6": 19,
+            "7": 6,
+            "8": 7
+          },
+          "train_same_formula_competitors": {
+            "median": 3.0,
+            "p25": 1.0,
+            "p75": 8.0,
+            "zero": 189,
+            "ge5": 383
+          },
+          "coconut_same_formula": {
+            "median": 5.0,
+            "p25": 0.0,
+            "p75": 21.0,
+            "zero": 254,
+            "ge5": 495
+          }
+        }
+      }
+    },
+    "holdout_folds": {
+      "generated_utc": "2026-11-02T17:42:34.741238+00:00",
+      "seconds": 20.0,
+      "inputs": {
+        "structures_parquet": "C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\C--Kaggle-CASMI-2026\\bb6026ce-3bad-4533-b013-dad300af9a83\\scratchpad\\kaggle_docs\\dmitriigluzdov__casmi26-identity-disjoint-validation-folds__structures.parquet\\structures.parquet",
+        "split_parquet": "C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\C--Kaggle-CASMI-2026\\bb6026ce-3bad-4533-b013-dad300af9a83\\scratchpad\\kaggle_docs\\dmitriigluzdov__casmi26-fold-safe-fpnet__split.parquet\\split.parquet",
+        "folds_columns": [
+          "inchikey14",
+          "scorer_key",
+          "alias",
+          "smiles",
+          "formula",
+          "mono_mass",
+          "n_heavy",
+          "scaffold",
+          "identity_group",
+          "scaffold_group",
+          "fold_identity",
+          "fold_scaffold",
+          "n_spectra",
+          "n_enveda_spectra",
+          "n_pos",
+          "libs"
+        ],
+        "split_columns": [
+          "sid",
+          "inchikey14",
+          "key",
+          "fold"
+        ],
+        "split_reasons": null,
+        "excluded_fold0_keys": 55031,
+        "base_fold_coverage": {
+          "1": 3771,
+          "2": 3674,
+          "0": 3644,
+          "3": 3624,
+          "4": 3574
+        }
+      },
+      "sets": {
+        "enveda180_x_sanpier_val": {
+          "name": "enveda-180 ∩ validacion Sanpier",
+          "note": "",
+          "identities": 18287,
+          "formulas": 7494,
+          "formulas_with_2plus_in_set": 3089,
+          "identities_in_shared_formulas": 13882,
+          "same_formula_pairs_in_set": 53873,
+          "in_massspecgym": 2,
+          "only_in_enveda180": 18045,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 649,
+            "ge5": 15562,
+            "ge20": 11413
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 6157,
+            "ge5": 8760,
+            "ge20": 4267
+          },
+          "scaffold_fold_distribution": {
+            "0": 3490,
+            "1": 3739,
+            "2": 3739,
+            "3": 3758,
+            "4": 3561
+          },
+          "spectra": {
+            "spectra": 115678,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 11153,
+            "identities_with_both_polarities": 6771,
+            "identities_with_3plus_energies": 13496,
+            "identities_with_2plus_energies": 18091,
+            "adducts": {
+              "[M+H]+": 58955,
+              "[2M+Na]+": 18945,
+              "[M-H]-": 18552,
+              "[2M+H]+": 9078,
+              "[2M-H]-": 5206,
+              "[M+CH2O2-H]-": 2498
+            },
+            "ce_values_top": {
+              "40.0": 63434,
+              "60.0": 29878,
+              "20.0": 22173,
+              "30.0": 186,
+              "50.0": 7
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_idfold0": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 0",
+          "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+          "identities": 3644,
+          "formulas": 2538,
+          "formulas_with_2plus_in_set": 619,
+          "identities_in_shared_formulas": 1725,
+          "same_formula_pairs_in_set": 2143,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3611,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 136,
+            "ge5": 3074,
+            "ge20": 2249
+          },
+          "coconut_same_formula": {
+            "median": 3.0,
+            "zero": 1249,
+            "ge5": 1714,
+            "ge20": 839
+          },
+          "scaffold_fold_distribution": {
+            "0": 705,
+            "1": 732,
+            "2": 751,
+            "3": 762,
+            "4": 694
+          },
+          "spectra": {
+            "spectra": 23395,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2239,
+            "identities_with_both_polarities": 1365,
+            "identities_with_3plus_energies": 2724,
+            "identities_with_2plus_energies": 3601,
+            "adducts": {
+              "[M+H]+": 11846,
+              "[2M+Na]+": 3839,
+              "[M-H]-": 3691,
+              "[2M+H]+": 1886,
+              "[2M-H]-": 1112,
+              "[M+CH2O2-H]-": 536
+            },
+            "ce_values_top": {
+              "40.0": 12822,
+              "60.0": 6041,
+              "20.0": 4484,
+              "30.0": 47,
+              "50.0": 1
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_idfold1": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 1",
+          "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+          "identities": 3771,
+          "formulas": 2577,
+          "formulas_with_2plus_in_set": 656,
+          "identities_in_shared_formulas": 1850,
+          "same_formula_pairs_in_set": 2357,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3717,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 137,
+            "ge5": 3220,
+            "ge20": 2376
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1288,
+            "ge5": 1794,
+            "ge20": 896
+          },
+          "scaffold_fold_distribution": {
+            "0": 744,
+            "1": 774,
+            "2": 769,
+            "3": 743,
+            "4": 741
+          },
+          "spectra": {
+            "spectra": 23560,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2296,
+            "identities_with_both_polarities": 1405,
+            "identities_with_3plus_energies": 2718,
+            "identities_with_2plus_energies": 3742,
+            "adducts": {
+              "[M+H]+": 12070,
+              "[M-H]-": 3871,
+              "[2M+Na]+": 3761,
+              "[2M+H]+": 1859,
+              "[2M-H]-": 1014,
+              "[M+CH2O2-H]-": 507
+            },
+            "ce_values_top": {
+              "40.0": 12938,
+              "60.0": 6142,
+              "20.0": 4438,
+              "30.0": 40,
+              "50.0": 2
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_idfold2": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 2",
+          "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+          "identities": 3674,
+          "formulas": 2543,
+          "formulas_with_2plus_in_set": 625,
+          "identities_in_shared_formulas": 1756,
+          "same_formula_pairs_in_set": 2162,
+          "in_massspecgym": 1,
+          "only_in_enveda180": 3628,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 129,
+            "ge5": 3125,
+            "ge20": 2286
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1239,
+            "ge5": 1749,
+            "ge20": 856
+          },
+          "scaffold_fold_distribution": {
+            "0": 719,
+            "1": 757,
+            "2": 717,
+            "3": 763,
+            "4": 718
+          },
+          "spectra": {
+            "spectra": 23254,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2245,
+            "identities_with_both_polarities": 1377,
+            "identities_with_3plus_energies": 2727,
+            "identities_with_2plus_energies": 3621,
+            "adducts": {
+              "[M+H]+": 11825,
+              "[2M+Na]+": 3782,
+              "[M-H]-": 3659,
+              "[2M+H]+": 1853,
+              "[2M-H]-": 1016,
+              "[M+CH2O2-H]-": 582
+            },
+            "ce_values_top": {
+              "40.0": 12735,
+              "60.0": 5967,
+              "20.0": 4516,
+              "30.0": 35,
+              "50.0": 1
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_idfold3": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 3",
+          "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+          "identities": 3624,
+          "formulas": 2525,
+          "formulas_with_2plus_in_set": 591,
+          "identities_in_shared_formulas": 1690,
+          "same_formula_pairs_in_set": 2197,
+          "in_massspecgym": 1,
+          "only_in_enveda180": 3560,
+          "train_same_formula_competitors": {
+            "median": 36.0,
+            "zero": 135,
+            "ge5": 3081,
+            "ge20": 2284
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1180,
+            "ge5": 1776,
+            "ge20": 863
+          },
+          "scaffold_fold_distribution": {
+            "0": 623,
+            "1": 747,
+            "2": 744,
+            "3": 787,
+            "4": 723
+          },
+          "spectra": {
+            "spectra": 23118,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2219,
+            "identities_with_both_polarities": 1346,
+            "identities_with_3plus_energies": 2681,
+            "identities_with_2plus_energies": 3584,
+            "adducts": {
+              "[M+H]+": 11672,
+              "[2M+Na]+": 3856,
+              "[M-H]-": 3726,
+              "[2M+H]+": 1827,
+              "[2M-H]-": 1051,
+              "[M+CH2O2-H]-": 482
+            },
+            "ce_values_top": {
+              "40.0": 12670,
+              "60.0": 5975,
+              "20.0": 4437,
+              "30.0": 34,
+              "50.0": 2
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_idfold4": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold identidad 4",
+          "note": "no visto por best_validation_model de Sanpier ni por el FPNet fold-safe k; si visto por FPNet A/B/full1 y la biblioteca",
+          "identities": 3574,
+          "formulas": 2512,
+          "formulas_with_2plus_in_set": 609,
+          "identities_in_shared_formulas": 1671,
+          "same_formula_pairs_in_set": 1903,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3529,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 112,
+            "ge5": 3062,
+            "ge20": 2218
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1201,
+            "ge5": 1727,
+            "ge20": 813
+          },
+          "scaffold_fold_distribution": {
+            "0": 699,
+            "1": 729,
+            "2": 758,
+            "3": 703,
+            "4": 685
+          },
+          "spectra": {
+            "spectra": 22351,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2154,
+            "identities_with_both_polarities": 1278,
+            "identities_with_3plus_energies": 2646,
+            "identities_with_2plus_energies": 3543,
+            "adducts": {
+              "[M+H]+": 11542,
+              "[2M+Na]+": 3707,
+              "[M-H]-": 3605,
+              "[2M+H]+": 1653,
+              "[2M-H]-": 1013,
+              "[M+CH2O2-H]-": 391
+            },
+            "ce_values_top": {
+              "40.0": 12269,
+              "60.0": 5753,
+              "20.0": 4298,
+              "30.0": 30,
+              "50.0": 1
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_foldsafe0_excluded": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ exclusion real del fpnet_fold0",
+          "note": "exclusion publicada split.parquet del checkpoint fpnet_fold0.pt",
+          "identities": 3644,
+          "formulas": 2538,
+          "formulas_with_2plus_in_set": 619,
+          "identities_in_shared_formulas": 1725,
+          "same_formula_pairs_in_set": 2143,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3611,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 136,
+            "ge5": 3074,
+            "ge20": 2249
+          },
+          "coconut_same_formula": {
+            "median": 3.0,
+            "zero": 1249,
+            "ge5": 1714,
+            "ge20": 839
+          },
+          "scaffold_fold_distribution": {
+            "0": 705,
+            "1": 732,
+            "2": 751,
+            "3": 762,
+            "4": 694
+          },
+          "spectra": {
+            "spectra": 23395,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2239,
+            "identities_with_both_polarities": 1365,
+            "identities_with_3plus_energies": 2724,
+            "identities_with_2plus_energies": 3601,
+            "adducts": {
+              "[M+H]+": 11846,
+              "[2M+Na]+": 3839,
+              "[M-H]-": 3691,
+              "[2M+H]+": 1886,
+              "[2M-H]-": 1112,
+              "[M+CH2O2-H]-": 536
+            },
+            "ce_values_top": {
+              "40.0": 12822,
+              "60.0": 6041,
+              "20.0": 4484,
+              "30.0": 47,
+              "50.0": 1
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_foldsafe0_excluded_notMSG": {
+          "name": "... y fuera de MassSpecGym",
+          "note": "",
+          "identities": 3644,
+          "formulas": 2538,
+          "formulas_with_2plus_in_set": 619,
+          "identities_in_shared_formulas": 1725,
+          "same_formula_pairs_in_set": 2143,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3611,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 136,
+            "ge5": 3074,
+            "ge20": 2249
+          },
+          "coconut_same_formula": {
+            "median": 3.0,
+            "zero": 1249,
+            "ge5": 1714,
+            "ge20": 839
+          },
+          "scaffold_fold_distribution": {
+            "0": 705,
+            "1": 732,
+            "2": 751,
+            "3": 762,
+            "4": 694
+          },
+          "spectra": {
+            "spectra": 23395,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2239,
+            "identities_with_both_polarities": 1365,
+            "identities_with_3plus_energies": 2724,
+            "identities_with_2plus_energies": 3601,
+            "adducts": {
+              "[M+H]+": 11846,
+              "[2M+Na]+": 3839,
+              "[M-H]-": 3691,
+              "[2M+H]+": 1886,
+              "[2M-H]-": 1112,
+              "[M+CH2O2-H]-": 536
+            },
+            "ce_values_top": {
+              "40.0": 12822,
+              "60.0": 6041,
+              "20.0": 4484,
+              "30.0": 47,
+              "50.0": 1
+            }
+          }
+        },
+        "np_examples_x_foldsafe0_excluded": {
+          "name": "np-examples ∩ exclusion fpnet_fold0",
+          "note": "",
+          "identities": 250,
+          "formulas": 240,
+          "formulas_with_2plus_in_set": 8,
+          "identities_in_shared_formulas": 18,
+          "same_formula_pairs_in_set": 13,
+          "in_massspecgym": 236,
+          "only_in_enveda180": 0,
+          "train_same_formula_competitors": {
+            "median": 5.0,
+            "zero": 32,
+            "ge5": 132,
+            "ge20": 45
+          },
+          "coconut_same_formula": {
+            "median": 33.0,
+            "zero": 1,
+            "ge5": 216,
+            "ge20": 157
+          },
+          "scaffold_fold_distribution": {
+            "0": 44,
+            "1": 54,
+            "2": 39,
+            "3": 61,
+            "4": 52
+          },
+          "spectra": {
+            "spectra": 0,
+            "spectra_per_identity_median": NaN,
+            "identities_with_2plus_adducts": 0,
+            "identities_with_both_polarities": 0,
+            "identities_with_3plus_energies": 0,
+            "identities_with_2plus_energies": 0,
+            "adducts": {},
+            "ce_values_top": {}
+          }
+        },
+        "np_examples_x_sanpier_val_x_foldsafe0_excluded": {
+          "name": "np-examples ∩ validacion Sanpier ∩ exclusion fpnet_fold0",
+          "note": "",
+          "identities": 18,
+          "formulas": 18,
+          "formulas_with_2plus_in_set": 0,
+          "identities_in_shared_formulas": 0,
+          "same_formula_pairs_in_set": 0,
+          "in_massspecgym": 17,
+          "only_in_enveda180": 0,
+          "train_same_formula_competitors": {
+            "median": 2.0,
+            "zero": 3,
+            "ge5": 5,
+            "ge20": 2
+          },
+          "coconut_same_formula": {
+            "median": 16.0,
+            "zero": 0,
+            "ge5": 13,
+            "ge20": 8
+          },
+          "scaffold_fold_distribution": {
+            "0": 3,
+            "1": 3,
+            "2": 7,
+            "3": 2,
+            "4": 3
+          },
+          "spectra": {
+            "spectra": 0,
+            "spectra_per_identity_median": NaN,
+            "identities_with_2plus_adducts": 0,
+            "identities_with_both_polarities": 0,
+            "identities_with_3plus_energies": 0,
+            "identities_with_2plus_energies": 0,
+            "adducts": {},
+            "ce_values_top": {}
+          }
+        },
+        "enveda180_x_sanpier_val_x_scaffoldfold0": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 0",
+          "note": "",
+          "identities": 3490,
+          "formulas": 2416,
+          "formulas_with_2plus_in_set": 594,
+          "identities_in_shared_formulas": 1668,
+          "same_formula_pairs_in_set": 2079,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3444,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 131,
+            "ge5": 2959,
+            "ge20": 2171
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1158,
+            "ge5": 1702,
+            "ge20": 812
+          },
+          "scaffold_fold_distribution": {
+            "0": 3490
+          },
+          "spectra": {
+            "spectra": 21988,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2129,
+            "identities_with_both_polarities": 1295,
+            "identities_with_3plus_energies": 2575,
+            "identities_with_2plus_energies": 3450,
+            "adducts": {
+              "[M+H]+": 11153,
+              "[2M+Na]+": 3582,
+              "[M-H]-": 3541,
+              "[2M+H]+": 1754,
+              "[2M-H]-": 1016,
+              "[M+CH2O2-H]-": 521
+            },
+            "ce_values_top": {
+              "40.0": 12048,
+              "60.0": 5696,
+              "20.0": 4209,
+              "30.0": 35
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_scaffoldfold1": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 1",
+          "note": "",
+          "identities": 3739,
+          "formulas": 2451,
+          "formulas_with_2plus_in_set": 667,
+          "identities_in_shared_formulas": 1955,
+          "same_formula_pairs_in_set": 2613,
+          "in_massspecgym": 1,
+          "only_in_enveda180": 3689,
+          "train_same_formula_competitors": {
+            "median": 38.0,
+            "zero": 112,
+            "ge5": 3237,
+            "ge20": 2425
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1223,
+            "ge5": 1862,
+            "ge20": 916
+          },
+          "scaffold_fold_distribution": {
+            "1": 3739
+          },
+          "spectra": {
+            "spectra": 23524,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2259,
+            "identities_with_both_polarities": 1368,
+            "identities_with_3plus_energies": 2779,
+            "identities_with_2plus_energies": 3703,
+            "adducts": {
+              "[M+H]+": 12219,
+              "[2M+Na]+": 3836,
+              "[M-H]-": 3692,
+              "[2M+H]+": 1769,
+              "[2M-H]-": 998,
+              "[M+CH2O2-H]-": 507
+            },
+            "ce_values_top": {
+              "40.0": 12912,
+              "60.0": 6040,
+              "20.0": 4525,
+              "30.0": 45,
+              "50.0": 2
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_scaffoldfold2": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 2",
+          "note": "",
+          "identities": 3739,
+          "formulas": 2585,
+          "formulas_with_2plus_in_set": 642,
+          "identities_in_shared_formulas": 1796,
+          "same_formula_pairs_in_set": 2181,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3695,
+          "train_same_formula_competitors": {
+            "median": 33.0,
+            "zero": 134,
+            "ge5": 3179,
+            "ge20": 2297
+          },
+          "coconut_same_formula": {
+            "median": 3.0,
+            "zero": 1296,
+            "ge5": 1735,
+            "ge20": 871
+          },
+          "scaffold_fold_distribution": {
+            "2": 3739
+          },
+          "spectra": {
+            "spectra": 24093,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2346,
+            "identities_with_both_polarities": 1439,
+            "identities_with_3plus_energies": 2774,
+            "identities_with_2plus_energies": 3702,
+            "adducts": {
+              "[M+H]+": 12068,
+              "[2M+Na]+": 3978,
+              "[M-H]-": 3859,
+              "[2M+H]+": 1974,
+              "[2M-H]-": 1141,
+              "[M+CH2O2-H]-": 514
+            },
+            "ce_values_top": {
+              "40.0": 13215,
+              "60.0": 6251,
+              "20.0": 4593,
+              "30.0": 32,
+              "50.0": 2
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_scaffoldfold3": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 3",
+          "note": "",
+          "identities": 3758,
+          "formulas": 2590,
+          "formulas_with_2plus_in_set": 657,
+          "identities_in_shared_formulas": 1825,
+          "same_formula_pairs_in_set": 2154,
+          "in_massspecgym": 0,
+          "only_in_enveda180": 3708,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 147,
+            "ge5": 3161,
+            "ge20": 2333
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1289,
+            "ge5": 1777,
+            "ge20": 831
+          },
+          "scaffold_fold_distribution": {
+            "3": 3758
+          },
+          "spectra": {
+            "spectra": 23451,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2239,
+            "identities_with_both_polarities": 1348,
+            "identities_with_3plus_energies": 2730,
+            "identities_with_2plus_energies": 3717,
+            "adducts": {
+              "[M+H]+": 12062,
+              "[M-H]-": 3809,
+              "[2M+Na]+": 3797,
+              "[2M+H]+": 1844,
+              "[2M-H]-": 1019,
+              "[M+CH2O2-H]-": 437
+            },
+            "ce_values_top": {
+              "40.0": 12840,
+              "60.0": 6060,
+              "20.0": 4510,
+              "30.0": 38,
+              "50.0": 3
+            }
+          }
+        },
+        "enveda180_x_sanpier_val_x_scaffoldfold4": {
+          "name": "enveda-180 ∩ validacion Sanpier ∩ fold esqueleto 4",
+          "note": "",
+          "identities": 3561,
+          "formulas": 2462,
+          "formulas_with_2plus_in_set": 607,
+          "identities_in_shared_formulas": 1706,
+          "same_formula_pairs_in_set": 2120,
+          "in_massspecgym": 1,
+          "only_in_enveda180": 3509,
+          "train_same_formula_competitors": {
+            "median": 34.0,
+            "zero": 125,
+            "ge5": 3026,
+            "ge20": 2187
+          },
+          "coconut_same_formula": {
+            "median": 4.0,
+            "zero": 1191,
+            "ge5": 1684,
+            "ge20": 837
+          },
+          "scaffold_fold_distribution": {
+            "4": 3561
+          },
+          "spectra": {
+            "spectra": 22622,
+            "spectra_per_identity_median": 6.0,
+            "identities_with_2plus_adducts": 2180,
+            "identities_with_both_polarities": 1321,
+            "identities_with_3plus_energies": 2638,
+            "identities_with_2plus_energies": 3519,
+            "adducts": {
+              "[M+H]+": 11453,
+              "[2M+Na]+": 3752,
+              "[M-H]-": 3651,
+              "[2M+H]+": 1737,
+              "[2M-H]-": 1032,
+              "[M+CH2O2-H]-": 519
+            },
+            "ce_values_top": {
+              "40.0": 12419,
+              "60.0": 5831,
+              "20.0": 4336,
+              "30.0": 36
+            }
+          }
+        }
+      }
+    },
+    "external_instruments": {
+      "records": 443905,
+      "file": "combined-gnps-mass-spec-gym-npc-faithful.harmonized-subset.top128.mgf.zst",
+      "seconds": 24.4,
+      "identity_note": "INCHIKEY[:14] crudo del registro; aproximacion a la clave metrica",
+      "records_by_family_train_msg": {
+        "lowres | in_train | in_msg": 6428,
+        "lowres | in_train | not_in_msg": 2016,
+        "lowres | not_in_train | in_msg": 1,
+        "lowres | not_in_train | not_in_msg": 61,
+        "orbitrap | in_train | in_msg": 235072,
+        "orbitrap | in_train | not_in_msg": 127993,
+        "orbitrap | not_in_train | in_msg": 4679,
+        "orbitrap | not_in_train | not_in_msg": 7699,
+        "otro | in_train | in_msg": 21347,
+        "otro | in_train | not_in_msg": 328,
+        "otro | not_in_train | in_msg": 132,
+        "otro | not_in_train | not_in_msg": 56,
+        "otro_o_vacio | in_train | in_msg": 233,
+        "otro_o_vacio | in_train | not_in_msg": 324,
+        "otro_o_vacio | not_in_train | in_msg": 1,
+        "otro_o_vacio | not_in_train | not_in_msg": 12,
+        "qtof_other | in_train | in_msg": 24999,
+        "qtof_other | in_train | not_in_msg": 11351,
+        "qtof_other | not_in_train | in_msg": 13,
+        "qtof_other | not_in_train | not_in_msg": 1160
+      },
+      "identities_by_family_train_msg": {
+        "lowres | not_in_train | not_in_msg": 42,
+        "lowres | not_in_train | in_msg": 1,
+        "lowres | in_train | not_in_msg": 752,
+        "lowres | in_train | in_msg": 1457,
+        "orbitrap | not_in_train | not_in_msg": 2191,
+        "orbitrap | not_in_train | in_msg": 218,
+        "orbitrap | in_train | not_in_msg": 15389,
+        "orbitrap | in_train | in_msg": 15738,
+        "otro | not_in_train | not_in_msg": 27,
+        "otro | not_in_train | in_msg": 42,
+        "otro | in_train | not_in_msg": 197,
+        "otro | in_train | in_msg": 5399,
+        "otro_o_vacio | not_in_train | not_in_msg": 12,
+        "otro_o_vacio | not_in_train | in_msg": 1,
+        "otro_o_vacio | in_train | not_in_msg": 324,
+        "otro_o_vacio | in_train | in_msg": 219,
+        "qtof_other | not_in_train | not_in_msg": 678,
+        "qtof_other | not_in_train | in_msg": 8,
+        "qtof_other | in_train | not_in_msg": 5756,
+        "qtof_other | in_train | in_msg": 6969
+      },
+      "timstof_raw_instrument_strings": {},
+      "source_by_family": {
+        " | lowres": 8506,
+        " | orbitrap": 375443,
+        " | otro": 21863,
+        " | otro_o_vacio": 570,
+        " | qtof_other": 37523
+      },
+      "unexposed_identities_by_raw_instrument": {
+        "Orbitrap": {
+          "records": 7699,
+          "identities": 2191
+        },
+        "TOF": {
+          "records": 1160,
+          "identities": 678
+        },
+        "Ion trap": {
+          "records": 37,
+          "identities": 32
+        },
+        "Quadrupole": {
+          "records": 24,
+          "identities": 11
+        },
+        "Other": {
+          "records": 22,
+          "identities": 4
+        },
+        "Fourier transform": {
+          "records": 17,
+          "identities": 6
+        },
+        "Magnetic sector": {
+          "records": 17,
+          "identities": 17
+        },
+        "": {
+          "records": 12,
+          "identities": 12
+        }
+      }
+    },
+    "scaffolds": {
+      "base": {
+        "identities": 18287,
+        "scaffold_groups": 14411,
+        "identity_groups": 18287,
+        "largest_scaffold_group": 240,
+        "singleton_scaffold_groups": 12725
+      },
+      "fold_identity_0": {
+        "identities": 3644,
+        "scaffold_groups": 3290,
+        "largest_scaffold_group": 48,
+        "identities_with_formula_sibling": 1725,
+        "scaffold_groups_among_siblings": 1638,
+        "sibling_pairs_same_scaffold_group": 15,
+        "library_siblings_same_formula": {
+          "identities_with_1plus": 3508,
+          "identities_with_5plus": 3070,
+          "median": 34.0
+        },
+        "library_siblings_same_formula_timstof": {
+          "identities_with_1plus": 3467,
+          "identities_with_5plus": 2980
+        },
+        "library_siblings_same_formula_same_scaffold": {
+          "identities_with_1plus": 651,
+          "identities_with_3plus": 94
+        },
+        "library_siblings_same_formula_same_scaffold_timstof": {
+          "identities_with_1plus": 633,
+          "identities_with_3plus": 89
+        }
+      },
+      "fold_identity_1": {
+        "identities": 3771,
+        "scaffold_groups": 3399,
+        "largest_scaffold_group": 50,
+        "identities_with_formula_sibling": 1850,
+        "scaffold_groups_among_siblings": 1754,
+        "sibling_pairs_same_scaffold_group": 10,
+        "library_siblings_same_formula": {
+          "identities_with_1plus": 3634,
+          "identities_with_5plus": 3216,
+          "median": 33.0
+        },
+        "library_siblings_same_formula_timstof": {
+          "identities_with_1plus": 3597,
+          "identities_with_5plus": 3112
+        },
+        "library_siblings_same_formula_same_scaffold": {
+          "identities_with_1plus": 647,
+          "identities_with_3plus": 101
+        },
+        "library_siblings_same_formula_same_scaffold_timstof": {
+          "identities_with_1plus": 631,
+          "identities_with_3plus": 92
+        }
+      },
+      "fold_identity_2": {
+        "identities": 3674,
+        "scaffold_groups": 3274,
+        "largest_scaffold_group": 57,
+        "identities_with_formula_sibling": 1756,
+        "scaffold_groups_among_siblings": 1642,
+        "sibling_pairs_same_scaffold_group": 15,
+        "library_siblings_same_formula": {
+          "identities_with_1plus": 3545,
+          "identities_with_5plus": 3117,
+          "median": 34.0
+        },
+        "library_siblings_same_formula_timstof": {
+          "identities_with_1plus": 3508,
+          "identities_with_5plus": 3024
+        },
+        "library_siblings_same_formula_same_scaffold": {
+          "identities_with_1plus": 631,
+          "identities_with_3plus": 94
+        },
+        "library_siblings_same_formula_same_scaffold_timstof": {
+          "identities_with_1plus": 614,
+          "identities_with_3plus": 89
+        }
+      },
+      "fold_identity_3": {
+        "identities": 3624,
+        "scaffold_groups": 3266,
+        "largest_scaffold_group": 41,
+        "identities_with_formula_sibling": 1690,
+        "scaffold_groups_among_siblings": 1587,
+        "sibling_pairs_same_scaffold_group": 14,
+        "library_siblings_same_formula": {
+          "identities_with_1plus": 3485,
+          "identities_with_5plus": 3075,
+          "median": 35.0
+        },
+        "library_siblings_same_formula_timstof": {
+          "identities_with_1plus": 3447,
+          "identities_with_5plus": 2998
+        },
+        "library_siblings_same_formula_same_scaffold": {
+          "identities_with_1plus": 637,
+          "identities_with_3plus": 85
+        },
+        "library_siblings_same_formula_same_scaffold_timstof": {
+          "identities_with_1plus": 629,
+          "identities_with_3plus": 82
+        }
+      },
+      "fold_identity_4": {
+        "identities": 3574,
+        "scaffold_groups": 3221,
+        "largest_scaffold_group": 44,
+        "identities_with_formula_sibling": 1671,
+        "scaffold_groups_among_siblings": 1594,
+        "sibling_pairs_same_scaffold_group": 9,
+        "library_siblings_same_formula": {
+          "identities_with_1plus": 3452,
+          "identities_with_5plus": 3048,
+          "median": 33.0
+        },
+        "library_siblings_same_formula_timstof": {
+          "identities_with_1plus": 3419,
+          "identities_with_5plus": 2949
+        },
+        "library_siblings_same_formula_same_scaffold": {
+          "identities_with_1plus": 624,
+          "identities_with_3plus": 84
+        },
+        "library_siblings_same_formula_same_scaffold_timstof": {
+          "identities_with_1plus": 611,
+          "identities_with_3plus": 80
+        }
+      }
+    }
+  },
+  "reproduction": [
+    "count_panels.py",
+    "count_holdout_folds.py <dir con structures.parquet y split.parquet>",
+    "count_external_instruments.py",
+    "count_scaffolds.py",
+    "build_evidencia.py"
+  ]
+}

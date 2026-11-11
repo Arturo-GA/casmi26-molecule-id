@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-04T16:37:52.754797+00:00",
+  "status": "DESTINATION_SELECTOR_B_SCREEN_FAILED",
+  "gate_passed": false,
+  "outer_evaluated": false,
+  "B_result_sha256": "a39fc132ec2e090c3d278b0c5258239faac90e1f11767be587e7d9a73f2ac685",
+  "primary": {
+    "mrr25": {
+      "delta": -0.0031978142443258727,
+      "ci95": [
+        -0.012851762894316086,
+        0.0035484855906367505
+      ]
+    },
+    "top1": {
+      "delta": -0.007751937984496124,
+      "ci95": [
+        -0.023076923076923078,
+        0.0
+      ]
+    },
+    "top3": {
+      "delta": 0.007751937984496124,
+      "ci95": [
+        0.0,
+        0.024193548387096774
+      ]
+    },
+    "recall25": {
+      "delta": 0.007751937984496124,
+      "ci95": [
+        0.0,
+        0.024193548387096774
+      ]
+    }
+  },
+  "guards": {
+    "mrr_effect": false,
+    "top1": true,
+    "recall25": true,
+    "all_seeds_nonnegative": false,
+    "own_objective_not_better": false,
+    "shuffled_supervision_not_better": false
+  },
+  "selections_frozen": true,
+  "sealed_read": false,
+  "competition_submission": false,
+  "next_action": "REVIEW_FAILED_TARGET_OBJECTIVE;NO_OUTER_GATE_RETEST_OR_WEIGHT_GRID"
+}

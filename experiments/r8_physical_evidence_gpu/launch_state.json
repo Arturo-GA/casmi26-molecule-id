@@ -1,0 +1,99 @@
+{
+  "state": "COMPLETE_AUDITED_PROMISING_SECONDARY_PRIMARY_GATE_FAILED",
+  "kernel": "jarturo/casmi26-r8-physical-evidence-gpu",
+  "private": true,
+  "models": 9,
+  "kernel_sha256": "1982e97f9bb1d938abc2f969c01fd5301caf4a0e8cc6ccc30310fc910fdc8799",
+  "local_cuda_preflight": "PASS",
+  "real_input_preflight": "PASS",
+  "physical_matching_gpu_cpu": "PASS",
+  "dataset_status": "ready",
+  "local_gpu": "RTX5070Ti",
+  "estimated_minutes": [
+    30,
+    90
+  ],
+  "timeout_seconds": 10800,
+  "competition_submission": false,
+  "created_utc": "2026-10-30T10:53:11.6389873-06:00",
+  "kernel_version": 1,
+  "status_checked_utc": "2026-10-30T17:43:58.103657+00:00",
+  "gpu_preflight": "PASS",
+  "actual_workers": 2,
+  "gpu": "Tesla T4 x2",
+  "resource_plan": {
+    "status": "PASS",
+    "workers": 2,
+    "measurements": {
+      "coverage": {
+        "step_seconds": 0.004331342833324925,
+        "validation_seconds": 0.05645615899999257,
+        "epoch_seconds": 2.040912923846176
+      },
+      "differential": {
+        "step_seconds": 0.00446802616666749,
+        "validation_seconds": 0.05490559399999029,
+        "epoch_seconds": 2.1008192211003607
+      },
+      "scrambled": {
+        "step_seconds": 0.004202912499996121,
+        "validation_seconds": 0.057166617000007136,
+        "epoch_seconds": 1.9836160429482506
+      }
+    },
+    "max_epochs": 24,
+    "models": 9,
+    "estimated_upper_remaining_seconds": 776.2764534604519,
+    "hard_timeout_seconds": 10800,
+    "deadline_unix": 1793388246.2959447
+  },
+  "revised_remaining_minutes": [
+    10,
+    15
+  ],
+  "training_deadline_utc": "2026-10-30T13:24:06-06:00",
+  "local_log_reader_closed": true,
+  "status_after_reader_closed": "RUNNING",
+  "remote_status": "COMPLETE",
+  "audit_status": "PASS",
+  "elapsed_seconds": 334.62602084099996,
+  "primary": {
+    "delta_mrr25": 0.0021594525796588657,
+    "ci95": [
+      0.00013049966788404393,
+      0.004154567170532613
+    ],
+    "per_seed_delta": [
+      -0.0003228915090757197,
+      0.004546562676453981,
+      0.002254686571598336
+    ],
+    "per_source_delta": {
+      "all": 0.0021594525796588657
+    },
+    "n": 1000,
+    "dependency_groups": 826,
+    "bootstrap": "Poisson grouped",
+    "top1_fixed_per_seed": [
+      2,
+      12,
+      7
+    ],
+    "top1_lost_per_seed": [
+      4,
+      6,
+      4
+    ]
+  },
+  "gate": {
+    "primary_ci_positive": true,
+    "three_seeds_positive": false,
+    "frozen_ci_positive": true,
+    "exceeds_scrambled": true,
+    "other_sources_nondegrading": true,
+    "prioritize_for_fresh_confirmation": false
+  },
+  "verified_ranks": 15669,
+  "verified_scores": 1133307,
+  "models_complete": 9
+}

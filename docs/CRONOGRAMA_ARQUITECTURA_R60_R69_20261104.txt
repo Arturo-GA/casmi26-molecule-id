@@ -1,0 +1,425 @@
+CASMI: plan de investigación después de R59
+Fecha: 4 de noviembre de 2026
+Estado: PROPUESTO, NO INICIADO. Recordatorios, experimentos nuevos y submissions pausados.
+
+Actualización documental: la segunda revisión solicitada por Arturo está en
+docs/REVISION_CRITICA_ARQUITECTURA_Y_CRONOGRAMA_20261104.txt y prevalece en prioridades,
+cronograma y criterios. Este documento conserva la primera propuesta como antecedente.
+
+Recomendación
+
+Desarrollar una recuperación más completa y un comparador entrenado para distinguir
+candidatas difíciles; conservar la base pública como referencia. No hay evidencia
+suficiente para atribuir todos los fallos a falta de profundidad de la red. La
+arquitectura, el objetivo de entrenamiento, los datos y la formación de candidatas
+deben compararse por separado. El objetivo sigue siendo una solución robusta que
+pueda competir por plata; ningún resultado actual permite prometer esa medalla.
+
+Este plan propone un ciclo principal de 10–14 días desde la reanudación, con una
+primera decisión en 48–72 horas. Las etapas posteriores dependen de resultados:
+no es una orden para ejecutar diez entrenamientos aunque los controles fallen.
+Los nombres R60–R69 son propuestas; no se han creado ni lanzado sus ejecutores.
+
+Situación verificada
+
+- Base pública presentada: 0.480. Sus métricas de leaderboard no son directamente
+  comparables con nuestros MRR en paneles locales.
+- El listado autenticado de Kaggle consultado durante esta revisión indica cierre
+  el 14 de diciembre de 2026 a las 23:59 UTC. Quedan aproximadamente 40 días.
+- GPU Kaggle: 18.53 horas disponibles de 30, con renovación indicada para
+  2026-11-07T00:00:00. Verificar de nuevo al reanudar; no asumir 30 horas libres.
+- GPU local RTX 5070 Ti, 16 GiB físicos; mantener inicialmente el límite de Torch
+  de 6 GiB. CPU a un hilo y al menos 20 GiB de disco libre. Última lectura: unos
+  31 GiB libres. No modificar el entorno de RSNA ni bajar un índice local de 69 GB.
+- R59 terminó FAILED a las 20:00:19 UTC, durante prepare.py, antes de inferencia
+  GPU. Una clave química recalculada no coincidió con la clave del conjunto de
+  candidatas. No está identificada aún la causa exacta; no atribuirla sin evidencia
+  a tautomería, RDKit o una fuente concreta. No hay resultado científico de R59.
+- La automatización CASMI está PAUSED. No se reactivará por guardar este plan.
+
+Lo que la evidencia permite concluir
+
+1. La recuperación pierde respuestas antes de que el modelo final pueda verlas.
+   En R58, de 480 respuestas verificadas en la ventana de masa del catálogo,
+   331 entraron en la preselección y 79 llegaron al top 25. Se perdieron 149 en
+   preselección y 252 al ordenar la lista que sí las contenía. Son diagnósticos
+   retrospectivos, con respuestas conocidas únicamente después de predecir.
+   No se pueden usar los índices de respuesta de R55 para construir predicciones.
+
+2. R58 aporta diversidad, pero no es una base mejor.
+   Recuperó 5 respuestas fuera del contexto ampliado anterior. Su top 25 acertó
+   79/512, frente a 115/512 del control de masa y 340/512 de la lista pública
+   anterior usada en esa comparación. MRR propio 0.0412 frente a 0.0816 del control
+   de masa. El criterio estrecho aprobado por R58 no prueba mejora de la solución
+   completa. La discrepancia de claves descubierta por R59 exige revisar también
+   esas cinco recuperaciones y sus alias antes de promoverlas.
+
+3. La representación actual no está demostrada como el principal límite.
+   R41 obtuvo 99.12% de top 1 esperado usando la huella verdadera en las listas
+   internas observadas. Eso es un techo con información inaccesible, no capacidad
+   predictiva. Demuestra que aquellas listas podían distinguirse con esa huella;
+   no demuestra lo mismo sobre millones de estructuras ni todos los isómeros.
+   R34 vencía al isómero más cercano en 70.25% del estrato propio y 51.67% del
+   externo. Cambian tanto la dificultad de candidatas como el dominio instrumental.
+
+4. Nuestro modelo ya es una red profunda.
+   R32/R34 usa un Transformer jerárquico, masas de picos y pérdidas respecto al
+   precursor, intensidades y condiciones de adquisición. Produce una huella de
+   4096 posiciones, 105 propiedades y una representación para recuperación.
+   En las estadísticas de R34 hay 104 propiedades activas y 4096 posiciones activas;
+   los objetivos B/Si/Se están activos, pero eso no implica suficiente aprendizaje.
+   R34 entrenó el término de ranking con 8 negativas y peso 0.1. R58 termina
+   puntuando huellas con una lectura aditiva y masa; no compara explícitamente
+   cada subestructura de cada candidata con el conjunto de picos.
+
+5. Los elementos raros necesitan datos, además de arquitectura.
+   El soporte de entrenamiento registrado para B/Si/Se es 15/15/2; para P/I,
+   1906/148. Tener una salida de la red para un elemento no prueba generalización.
+   R36 no adoptó los conteos como mejora robusta; no basta con añadir esas
+   propiedades como nuevos pesos a la puntuación y asumir que habrá señal.
+
+6. Ya hay hipótesis negativas que no debemos repetir sin un cambio sustancial.
+   R25: seleccionar picos exclusivos fiables empeoró frente a usar intensidades.
+   R28: señal de aprendizaje contrastivo en catálogo cerrado, sin demostrar aporte
+   sobre la base fuerte. R31/R31B: grafo y augmentation no aprendieron una dependencia
+   útil del espectro; corregir precisión numérica no lo resolvió.
+   R42: énfasis en bits discriminativos no confirmó incremento; R43: cambio de
+   lectura de huella tampoco. R48/R49/R51: mejores pesos de vistas en nuestro
+   modelo no trasladaron una mejora al componente público. No repetir una rejilla
+   de pesos, un grafo sin preentrenamiento o filtros duros con otros nombres.
+
+Arquitectura que merece probarse, por componentes
+
+Mediciones disponibles de una molécula
+  -> codificador de picos condicionado por energía, aducto e instrumento
+  -> probabilidades de composición, grupos químicos y representación aprendida
+  -> recuperación amplia con masa, diversidad química y varias hipótesis
+  -> comparador de cada candidata: grafo/subestructuras frente a todos los picos
+  -> ordenación y estimación de incertidumbre
+  -> incorporación medida a la base pública.
+
+Las primeras salidas orientan la búsqueda con probabilidades. No eliminan de forma
+irreversible una familia porque el clasificador se equivocó. Una molécula puede
+tener varios grupos funcionales; las familias no deben ser casillas excluyentes.
+La representación del grafo puede codificar elemento, carga, enlaces y entorno
+atómico, pero un atributo químico no sustituye ejemplos de fragmentación reales.
+Atención o una explicación verbal no demuestran causalidad: las decisiones deben
+cambiar de manera útil al intercambiar o retirar evidencia espectral.
+
+Información utilizable y límites
+
+El test público contiene ms2_mzs, ms2_normalized_intensities, precursor_mz, adduct,
+ionization_mode, instrument_type, collision_energy_ev, collision_energy_orig,
+collision_energy_orig_units y base_peak_intensity, además de identificadores.
+Podemos derivar cantidad de picos, diferencias de masas y coherencia entre vistas.
+
+La fórmula, SMILES, claves químicas, ingest_lib y precursor_error_ppm del train NO
+son entradas disponibles en test. Se permiten como etiquetas de entrenamiento,
+metadatos de auditoría o atributos de las candidatas, nunca como verdad conocida
+de la consulta. No hay columnas de envolvente isotópica MS1, tiempo de retención
+o CCS para diseñar una solución que dependa de ellas. La intensidad absoluta puede
+reflejar equipo o preparación y necesita controles. Los identificadores sirven
+para agrupar/alinear registros; no para explotar molecule_id.
+
+Opciones y orden recomendado
+
+A. Identidad química, alias y definición de huella: prioridad inmediata.
+   Garantizar que una misma estructura no cambia de identidad entre recuperación,
+   generación de features y métrica. Preservar representaciones originales y
+   normalizadas; no borrar casos incómodos ni equiparar silenciosamente tautómeros.
+
+B. Recuperación de candidatas: prioridad alta.
+   Comparar diversidad por identidad, varias propuestas de composición/aducto y
+   preselección entrenada para las 1464 posiciones realmente disponibles. Después
+   evaluar si ampliar selectivamente la lista justifica tiempo/disco. Control de
+   masa al mismo tamaño y coste. No comparar un método con diez veces más candidatas
+   contra un control reducido y atribuir la diferencia a aprendizaje químico.
+
+C. Objetivo de entrenamiento y rivales difíciles: prioridad alta.
+   Aprender a distinguir el verdadero de isómeros de igual fórmula y masa, con
+   negativos obtenidos SOLO del entrenamiento. Comparar 32–64 rivales difíciles
+   con la misma cantidad de rivales aleatorios y la continuación original. Empezar
+   reutilizando el codificador; esto aísla objetivo frente a arquitectura.
+
+D. Transferencia de un codificador espectral mayor: prioridad media-alta.
+   DreaMS ofrece representaciones preentrenadas y ajuste para tareas específicas.
+   Probar primero un adaptador pequeño frente al codificador propio, con el mismo
+   conjunto de candidatos, objetivo y presupuesto. No preentrenar millones de
+   espectros desde cero ni dar por admisible un checkpoint sin revisar procedencia.
+   Fuente: https://github.com/pluskal-lab/DreaMS/blob/main/README.md
+
+E. Comparador espectro-grafo con interacción explícita: prioridad alta, tras C.
+   En cada candidata, comparar picos/pérdidas con subestructuras y contexto químico,
+   mediante atención cruzada o compatibilidad aprendida. Empezar con 50–100
+   candidatas para contener coste. Rival mínimo: modelo lineal/MLP sobre las mismas
+   entradas, además del ranking de huellas. Diferencia respecto de R31: codificador
+   ya entrenado, negativos realmente difíciles y prueba de aprendizaje previa.
+   La superioridad de una arquitectura concreta sigue siendo una hipótesis.
+
+F. Relaciones entre energías, polaridades y aductos: prioridad media y condicional.
+   Probar una representación conjunta dependiente de la candidata, que detecte
+   aparición/desaparición de fragmentos entre condiciones. Esto es diferente de
+   aprender otro promedio global de espectros, ya probado sin traslado público.
+   No interpretar mayor energía o intensidad como fuerza de enlace directamente.
+   Comparar contra agregar vistas uniformemente y contra energías permutadas.
+
+G. Familias, subestructuras y composición como tareas auxiliares: prioridad media.
+   Usar etiquetas químicas calculadas a partir de estructuras de entrenamiento,
+   probabilidades calibradas y varias familias por molécula. Medir si ayudan a
+   recuperar o comparar candidatas después de la masa; acertar una familia por sí
+   solo no identifica un isómero. Comprobar primero las cabezas existentes, porque
+   R34 ya aprende propiedades y R36 no obtuvo una mejora robusta con los conteos.
+
+H. Datos externos y elementos poco representados: alta prioridad de auditoría.
+   Buscar espectros reales en fuentes públicas compatibles, por ejemplo MassBank,
+   y comprobar procedencia, permiso de uso, instrumentos y duplicados/alias con
+   nuestros paneles. No usar datos ni pesos NIST, incluidos espejos inadvertidos.
+   Las estructuras sin espectros pueden ayudar al codificador químico y catálogo;
+   no enseñan por sí mismas cómo fragmenta una molécula con selenio.
+   Fuente de registros públicos: https://github.com/MassBank/MassBank-data
+
+I. Augmentation física moderada: prioridad media, después de H y C.
+   Primero ruido, resolución y variaciones de intensidad estimados de réplicas de
+   entrenamiento. Después espectros simulados por modelos de procedencia admitida,
+   con confirmación en espectros reales. Nunca cambiar un átomo y conservar como
+   etiqueta correcta el mismo espectro. Los ejemplos sintéticos no crean evidencia
+   independiente y pueden trasladar el sesgo del simulador. R31 ya mostró que añadir
+   augmentation sin un comparador que aprenda no resuelve el problema.
+
+J. Generación de estructuras ausentes: prioridad estratégica, segunda fase.
+   Primero editar análogos/subgrafos con restricciones de valencia y masa; después
+   considerar generación por difusión. DiffMS condiciona la generación por fórmula
+   conocida; en CASMI debemos medir el sistema con fórmulas PREDICHAS y separar el
+   techo con fórmula verdadera. FRIGID combina generación y revisión con un modelo
+   de fragmentación, pero exige auditar checkpoints y no importar sus métricas de
+   benchmark como expectativa de CASMI. No entrenar su gran generador desde cero.
+   Fuentes: https://arxiv.org/abs/2502.09571
+   https://github.com/coleygroup/FRIGID
+
+K. Maestro-alumno y RL: opciones condicionales, no primer entrenamiento.
+   Antes de destilar al asistente, comparar 30–50 casos nuevos con idénticas
+   entradas/candidatas frente al modelo fuerte y fijar elecciones antes de revelar
+   respuestas. Etiquetas supervisadas: evidencia verificable, restricciones y
+   preferencias entre candidatas, no explicaciones asumidas como verdad.
+   Sin ventaja reproducida no se justifica convertir esas preferencias en premio.
+   RL solo después de un generador/comparador competente y recompensa fiable sobre
+   entrenamiento: acertar identidad, validez y consistencia, con control supervisado
+   al mismo coste. Coincidir con el simulador no basta como recompensa. Un ranking
+   supervisado o aprendizaje de preferencias es más sencillo de auditar primero.
+
+L. Incertidumbre, especialistas y combinación: prioridad transversal.
+   Calibrar cuándo conviene el componente propio y cuándo conservar la base. Usar
+   predictores observables de dificultad, nunca el grupo verdadero del test.
+   Medir fallos por isómeros, recuperación, elementos, instrumento y masa. Un
+   especialista requiere suficientes ejemplos independientes; con 2 casos no hay
+   base para afirmar una probabilidad fiable de reconocer selenio.
+
+Cronograma principal: tiempo de trabajo, no cuenta regresiva ya iniciada
+
+R60 — Identidad y recuperación del trabajo de R59. Día 1; 4–8 h de trabajo.
+  CPU: localizar el primer desacuerdo, contrastar reglas y versiones, incluir casos
+  límite en una prueba pequeña. Auditar las cinco recuperaciones de R58 y los alias
+  que afectan a la métrica. Congelar una continuación corregida separada de R59
+  original, si la causa puede resolverse sin cambiar la hipótesis. Entonces concluir
+  su comparación congelada con 0.5–1.5 h estimadas de GPU local como máximo inicial.
+  Resultado: claves consistentes y un resultado interpretable, positivo o negativo.
+  Parada: cualquier incompatibilidad no explicada; nada de desactivar la aserción.
+  Se conservan todos los casos y se informa por separado de los no soportados.
+
+R61 — Validación y estratos. Días 1–2; 4–8 h de preparación, 2–4 h GPU piloto.
+  Separar: no visto por nuestro entrenamiento; no visto por componentes públicos
+  verificables; y exposición pública desconocida. La base completa no se puede
+  declarar independiente de train retirando solamente la biblioteca.
+  Desarrollo timsTOF y prueba de cambio de dominio Orbitrap, separados. Incluir
+  isómeros cercanos, candidatas ausentes y comunes/raras; conservar casos fáciles.
+  Metadatos y agrupación química fijados antes de predicciones. No abrir reservas
+  para diseñar el método. Objetivo inicial: 300–500 identidades para desarrollo;
+  tamaño final de confirmación decidido con variabilidad/potencia en desarrollo,
+  disponibilidad real y cómputo. No garantizar que 200 o 500 casos basten para 0.005.
+  Resultado: manifiesto, exposición por componente y controles comparables.
+
+R62 — Mejor preselección. Días 2–3; 1 día, 1–3 h GPU y 2–4 h CPU.
+  Probar primero diversidad de identidades a coste igual; después ampliar de forma
+  adaptativa según incertidumbre. Recuperación con la representación parcial debe
+  evaluarse antes de reconstruir toda la base de huellas. R55 queda aislado como
+  diagnóstico, sin acceso por el predictor. Listas sin respuesta cuentan como fallo.
+  Resultado: recall antes/después de cada filtro, nuevos aciertos y coste por caso.
+  Continuar solo con mejora frente al control de masa comparable y sin perder los
+  aciertos que protegemos de la base. Si solo hay diversidad complementaria, probar
+  la unión limitada; no sustituir la base por un recuperador globalmente peor.
+
+R63 — Aprender a distinguir isómeros. Días 3–5; 1–2 días, 8–12 h GPU local.
+  Primero 20–40 min de prueba en 64–128 pares de entrenamiento: memorizar ejemplos
+  fáciles y depender del espectro. Después contrastar negativos difíciles, aleatorios
+  y objetivo original a presupuesto igual. Evitar falsos negativos por alias.
+  Medir pares cercanos, lista abierta, sesgo por densidad de bits y recuperación.
+  Parada: no aprende ni entrenamiento, o permutar espectros conserva resultados.
+  Un resultado cerrado con la fórmula/verdadero impuestos solo será diagnóstico.
+
+R64 — Transferencia espectral. Días 3–5; 1–2 días de preparación, 2–4 h GPU.
+  Auditar versión/datos/exposición de DreaMS; probar embeddings congelados más un
+  adaptador, antes de afinar el modelo completo. Comparar con R63 al mismo coste.
+  Si no aporta o no cumple procedencia, cerrar esta rama; mantener R63.
+  No poner en marcha dos trabajos sobre la misma GPU local por el paralelismo de
+  calendario. La preparación puede solaparse; el cómputo usa colas separadas.
+
+R65 — Comparador explícito de estructura y espectro. Días 5–8; 2–3 días,
+  12–18 h GPU local, condicionado a R63 o R64 con aprendizaje verificable.
+  Primera versión pequeña con interacción picos/subestructuras, sin generador.
+  Comparar con MLP/lineal sobre las mismas features y candidatos. Pruebas de
+  espectros intercambiados, eliminación de evidencia y pares de igual fórmula.
+  Solo tras señal, probar integración conjunta de energías/aductos como un brazo
+  adicional de presupuesto corto. No atribuir automáticamente la ganancia al grafo.
+
+R66 — Datos raros y robustez. Auditoría en días 2–6; piloto en días 6–8.
+  1–2 días de curación, 3–6 h GPU local SOLO si hay datos reales suficientes.
+  Inventario por elemento y familia; separar adquisición, composición y estructura.
+  Reservar ejemplos reales por identidad/esqueleto antes de simular. Metas prácticas
+  de soporte, a comprobar: unas 100 identidades para entrenar y 30 para exploración
+  por estrato raro; no equivalen a precisión estadística garantizada. Si no hay ese
+  soporte, mantener la conclusión de evidencia insuficiente y no fabricar una
+  confirmación con réplicas o simulaciones del mismo compuesto.
+  Comparar entrenamiento sin augmentation, variación experimental y simulación.
+  Solo avanzar al especialista si mejora además de un modelo compartido comparable.
+
+R67 — Integración con la base pública completa. Días 8–10; 1–2 días,
+  4–8 h GPU Kaggle estimadas, ajustadas tras medir 12 consultas.
+  Fijar versión exacta de la base 0.480 y todos sus motores; si aparece una nueva
+  base pública reproducible, evaluarla como comparación adicional, sin cambiar
+  retrospectivamente los pesos elegidos. R59 solo estudia una integración parcial.
+  Comparar base sola, base+componente y controles de masa/evidencia permutada.
+  No basta con superar nuestro R34 ni un scorer aislado. Revisar errores corregidos
+  frente a aciertos destruidos, especialmente líderes protegidos.
+
+R68 — Una confirmación y preparación de envío. Días 10–14; 2–4 días,
+  6–10 h GPU Kaggle orientativas, solo después de verificar cuota renovada.
+  Seleccionar en desarrollo UNA política/modelo y congelar datos permitidos, código,
+  pesos, umbrales y formato. Tres semillas para comprobar estabilidad del candidato
+  ganador cuando corresponda, antes de confirmar; no reentrenar todas las ramas.
+  Abrir una reserva preinscrita solo en esta fase y con acceso separado del desarrollo.
+  Si es inconclusa, informar; no escoger otra semilla o alfa sobre la misma reserva.
+  Envío únicamente si aporta sobre la base completa y pasa ejecución sin internet,
+  validación de CSV/identidades/tipos/deduplicación, duración, cuota y hashes.
+
+R69 — Estructuras fuera del catálogo. Semana 3, condicionado a evidencia.
+  Piloto de 3–5 días, 8–16 h GPU después de revalidar recursos y procedencia.
+  Comparar edición de análogos con un generador preentrenado permitido; definir
+  desaparición de identidad/alias del catálogo para evaluación antes de las
+  predicciones. Distinguir ese ensayo artificial de verdadera novedad química.
+  Fórmula predicha frente a verdadera solo como techo separado; medir validez,
+  identidad exacta recuperada, diversidad y mejora final, no similitud visual.
+  No inferir que los 31 casos sin coincidencia en R55 sean realmente inéditos.
+  La comparación maestro-alumno de K puede preceder a esta rama si hay presupuesto;
+  RL queda para semana 4 y solo si supera todos sus requisitos, no como obligación.
+
+Presupuesto y decisiones
+
+Hasta la próxima renovación, planificar como máximo 16 de las 18.53 horas Kaggle:
+4 para validación, 2 para recuperación, 4 para transferencia y 6 reservadas para
+reproducción/integración. Quedan 2.53 h sin comprometer. Son límites de asignación,
+no permiso para consumir cada bloque: una prueba negativa corta libera su resto.
+Una necesidad superior espera renovación o usa GPU local dentro de su límite.
+R62 dispone de hasta 3 h en su estimación, pero solo 2 h Kaggle iniciales: la
+tercera se ejecutaría localmente o después de revisar la cuota, nunca por sobrepasarla.
+La integración completa y confirmación se programan después de verificar la nueva
+cuota; la suma de todos los máximos de las ramas NO cabe en la cuota actual.
+
+GPU local: alrededor de 25–38 h para las ramas principales durante 10–14 días,
+en secuencia; detener una rama mala temprano. CPU1 también obliga a escalonar
+extracciones. Los tiempos de calendario incluyen desarrollo, datos y auditoría,
+no solo GPU. Ajustar estimación después del piloto corto, antes del trabajo largo.
+Un único coordinador, recibo por lanzamiento, puntos de reanudación y verificación
+de estados reales antes de reintentar. No reactivar reminders durante esta pausa.
+
+Al terminar las primeras 48–72 h debe existir una decisión documentada:
+- Si R59 y R62 no muestran incremento, no insistir en una mezcla de puntuaciones;
+  pasar al aprendizaje de candidatos difíciles, manteniendo la base pública.
+- Si el modelo no distingue sus propios pares de entrenamiento, resolver la
+  implementación/objetivo antes de comprar más capacidad.
+- Si mejora entrenamiento pero no desarrollo nuevo, investigar exposición,
+  dificultad y cambio de dominio antes de multiplicar parámetros.
+- Si no hay soporte real de un elemento, dejar esa afirmación como no demostrada.
+
+Criterios de evaluación y de abandono
+
+Registrar por separado cobertura del catálogo, recall de preselección, recall@25,
+MRR@25, top 1, nuevos aciertos y pérdidas. MRR puntúa mejor cuanto más arriba está
+la respuesta; una respuesta fuera de la lista puntúa cero. Nunca retirar del
+denominador las consultas cuya respuesta no se recupera.
+
+Para comparar dos ordenadores, usar exactamente las mismas candidatas. Para
+comparar recuperadores, igualar tamaño/coste y evaluar sus propias listas reales.
+Mantener ejemplos, aductos y réplicas de una identidad en el mismo grupo; informar
+solapamiento por esqueleto y exposición de pesos públicos. Enmascarar alias por
+identidad, no solo clave cruda. Una similitud de biblioteca alta no prueba por sí
+sola que sea un alias: revisar estructuras antes de borrar un isómero legítimo.
+
+Controles mínimos: masa/prior sin espectro, modelo lineal/MLP, negativos aleatorios
+al mismo presupuesto, espectros permutados dentro de masa/aducto compatibles,
+oráculo únicamente para diagnosticar el techo. El positivo verdadero no se añade
+de forma oculta a las listas de evaluación abierta.
+
+Para el candidato final, estimación pareada e IC95 por grupos de esqueleto. Propuesta
+de efecto mínimo para preinscribir ANTES de confirmar: mejora MRR@25 >= 0.005 sobre
+la base completa con límite inferior del IC95 > 0; estudiar potencia antes de fijar
+el tamaño. Si se permite mover líderes, margen de no inferioridad de top 1 propuesto
+de 0.005 absoluto, también comprobado con incertidumbre. Son criterios operativos,
+no umbrales de medalla. Resultados positivos solo en nuestra base o en un estrato
+elegido después de ver respuestas no satisfacen la confirmación. Una ganancia que
+no supere la incertidumbre es inconclusa, no una garantía ni una refutación universal.
+
+No insistir en: más capas sin control de objetivo; otra rejilla de mezcla sobre R10;
+filtros duros de picos del tipo R25; pesos globales de energía del tipo R48/R49/R51;
+descartar una familia por una predicción poco calibrada; aprender rareza con copias
+de dos moléculas; usar fórmula verdadera como entrada de test; estereoquímica que
+la métrica no distingue; reconstrucción exacta garantizada donde el espectro es
+ambiguo. Se puede mejorar el orden o representar incertidumbre sin prometer que
+siempre exista información suficiente para elegir un único isómero.
+
+Relación con nuevos aportes públicos
+
+Durante el trabajo reanudado, revisar códigos y discusiones aproximadamente dos
+veces por semana, dentro de las sesiones de investigación; no crear otro reminder.
+Exigir entrada reproducible, pesos accesibles, procedencia y versión fijada.
+Un componente propio modular podrá probarse sobre una base nueva con el mismo
+panel. No adoptar un aumento de leaderboard como prueba de generalización.
+
+La revisión de fuentes también encontró ejemplos útiles de por qué auditar:
+MIST documenta un dataset csi2022 que incluye NIST; no usar sus pesos por defecto
+sin distinguirlos de variantes permitidas. FRIGID corrigió encoders cuya selección
+de datos sintéticos usaba fórmulas del test: exigir la versión corregida y auditar
+su procedencia. SpecBridge fue retirado por problemas de preprocesamiento/evaluación;
+no usar sus cifras como fundamento para invertir recursos.
+Fuentes: https://github.com/samgoldman97/mist
+https://github.com/coleygroup/FRIGID
+https://arxiv.org/abs/2601.17204
+
+Referencias de evidencia local, sin abrir reservas para este plan
+
+experiments/r24_isomer_information/RESULTS.txt
+experiments/r25_discriminative_peak_reliability/RESULTS.txt
+experiments/r28_isomer_contrastive/RESULTS.txt
+experiments/r31_spectrum_structure_pilot/RESULTS.txt
+experiments/r31b_learning_control/RESULTS.txt
+experiments/r32_representation_foundation/foundation_model.py
+experiments/r32_representation_foundation/target_contract.json
+experiments/r34_structural_finetuning/config.json
+experiments/r34_structural_finetuning/inputs/target_statistics.json
+experiments/r41_discriminative_fingerprint_audit/REVIEWED_RESULTS.txt
+experiments/r48_public_base_transfer/REVIEWED_RESULTS.txt
+experiments/r49_tims_public_reliability/REVIEWED_RESULTS.txt
+experiments/r51_destination_selector/RESULTS.json
+experiments/r58_two_stage_pubchem/RESULTS.json
+experiments/r58_two_stage_pubchem/POST_AUDIT.json
+experiments/r58_two_stage_pubchem/MASS_CONTROL_REVIEW.json
+experiments/r59_public_retrieval_integration/state.json
+experiments/r59_public_retrieval_integration/phase_prepare.log
+experiments/architecture_review_pause_20261104.json
+docs/AUDITORIA_ARQUITECTURA_PRELIMINAR_20261104.txt
+
+Esquemas de data/train.parquet y data/test.parquet: lectura de metadatos únicamente.
+Estado de competencia y recursos: CLI autenticada Kaggle, consultada el 2026-11-04.
+Competencia: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra
+
+No se realizó entrenamiento, reparación de R59, apertura de reserva, publicación,
+submission ni reactivación de automatización durante la elaboración de este plan.

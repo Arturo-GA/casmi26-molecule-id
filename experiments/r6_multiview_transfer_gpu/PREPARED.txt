@@ -1,0 +1,22 @@
+R6 preparado 2026-10-29; solicitud de Arturo: notebooks de alrededor de10h.
+42998identidadestrainEnveda,1000validacion,1000testnuevoEnveda;
+OOD: GNPS250/MassBank247/RIKEN244; multivista78/139/137(354total).
+Catalogo263971estructuras;2393255filas consulta-candidato. Sin formulaoracle,
+pool por masa10ppm/aducto, ninguna respuesta forzada y cobertura100%trasfiltros
+de precursor cuya calidad se conoce en este benchmark offline.
+Excluir44866identidades de consultas anteriores en la seleccion deltest.
+Hasta4vistas porconsulta,4aductos,energia mezclada/desconocida explicita.
+
+Tresarquitecturas x3semillas,15,855,494parametros cadauna. Dosworkers usando
+dosGPUdistintas dentro de UN notebook si Kaggle asigna2T4. Hasta10hconjuntas,
+9h30deadline entrenamiento,benchmarkelige epocasuniformes,earlystop.
+No fijar10h como objetivo artificial: si earlystop termina antes, conservarcupo.
+Modelosycomparacion se fijaron antes de consultar los resultados finalesR4/R5.
+R4/R5 resultaron negativos; no se prolongan ni se usan suspesos.
+
+PreflightCPU PASS: hashes,aislamiento,invariancias,gradientes yscoring;
+restaurar modelo+optimizer+scaler+RNG reproduce EXACTAMENTE el siguientepaso
+en los tresbrazos. GPUlocal oculta, CPU1hilo. OverflowAMP manejado conbackoff;
+checkpoint completo cada500pasos/cadaepoca. Si unworker falla, se detiene el
+resto preservando su ultimo checkpoint periodico; no hay reinicioautomatico.
+Sin GPUpreflightaun: confirmar remoto antes de afirmar que la tanda arrancó.

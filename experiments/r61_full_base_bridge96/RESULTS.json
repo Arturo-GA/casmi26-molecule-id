@@ -1,0 +1,143 @@
+{
+  "utc": "2026-11-05T01:47:44.098245+00:00",
+  "status": "COMPLETE_AUDITED_DEVELOPMENT_DIAGNOSTIC",
+  "decision": "SATURATED_PANEL_DO_NOT_TRAIN_RESIDUAL_ON_FEW_ERRORS",
+  "queries": 96,
+  "raw": {
+    "mrr25": 0.9765625,
+    "top1": 0.9583333333333334,
+    "recall25": 1.0,
+    "context_present": 1.0
+  },
+  "weighted": {
+    "mrr25": 0.9759375,
+    "top1": 0.9572916666666667,
+    "recall25": 1.0,
+    "context_present": 1.0
+  },
+  "counts": {
+    "top1": 92,
+    "recall25": 96,
+    "context_present": 96,
+    "reachable_ranking_error": 4,
+    "same_formula_wrong_leader": 4,
+    "same_formula_reachable_error": 4
+  },
+  "strata": {
+    "both": {
+      "queries": 32,
+      "raw": {
+        "mrr25": 0.984375,
+        "top1": 0.96875,
+        "recall25": 1.0,
+        "context_present": 1.0
+      },
+      "weighted": {
+        "mrr25": 0.9843749999999999,
+        "top1": 0.96875,
+        "recall25": 1.0,
+        "context_present": 1.0
+      },
+      "counts": {
+        "top1": 31,
+        "recall25": 32,
+        "context_present": 32,
+        "reachable_ranking_error": 1,
+        "same_formula_wrong_leader": 1,
+        "same_formula_reachable_error": 1
+      }
+    },
+    "negative": {
+      "queries": 4,
+      "raw": {
+        "mrr25": 1.0,
+        "top1": 1.0,
+        "recall25": 1.0,
+        "context_present": 1.0
+      },
+      "weighted": {
+        "mrr25": 1.0,
+        "top1": 1.0,
+        "recall25": 1.0,
+        "context_present": 1.0
+      },
+      "counts": {
+        "top1": 4,
+        "recall25": 4,
+        "context_present": 4,
+        "reachable_ranking_error": 0,
+        "same_formula_wrong_leader": 0,
+        "same_formula_reachable_error": 0
+      }
+    },
+    "positive": {
+      "queries": 60,
+      "raw": {
+        "mrr25": 0.9708333333333333,
+        "top1": 0.95,
+        "recall25": 1.0,
+        "context_present": 1.0
+      },
+      "weighted": {
+        "mrr25": 0.9708333333333332,
+        "top1": 0.9499999999999998,
+        "recall25": 1.0,
+        "context_present": 1.0
+      },
+      "counts": {
+        "top1": 57,
+        "recall25": 60,
+        "context_present": 60,
+        "reachable_ranking_error": 3,
+        "same_formula_wrong_leader": 3,
+        "same_formula_reachable_error": 3
+      }
+    }
+  },
+  "scaffold_groups": 96,
+  "exploratory_weighted_ci95": {
+    "mrr25": [
+      0.951440121916943,
+      0.9948863250452147
+    ],
+    "top1": [
+      0.9141884509517875,
+      0.9897726500904275
+    ],
+    "recall25": [
+      1.0000000000000013,
+      1.000000000000002
+    ]
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 61096,
+  "ranking_errors_below20": true,
+  "library_similarity_ge087": 10,
+  "high_similarity_needs_identity_review": true,
+  "simulator_coverage": {
+    "ice": {
+      "messages": [],
+      "n_bad_smiles": 0,
+      "scored_queries": 92,
+      "candidate_rows": 8505,
+      "scored_candidates": 8142
+    },
+    "gl": {
+      "messages": [],
+      "n_bad_smiles": 0,
+      "scored_queries": 92,
+      "candidate_rows": 8142,
+      "scored_candidates": 8142
+    }
+  },
+  "seconds": 55.71899999998277,
+  "limitations": [
+    "Observed timsTOF development; exposed public final weights; no unseen-all-models claim",
+    "No rare-element queries; restricted mass and inherited at-most6 views",
+    "Bounded exported context is not catalogue coverage",
+    "Diagnostic allocation thresholds and CIs are not confirmation of an added model"
+  ],
+  "new_model_trained": false,
+  "sealed_reserves_opened": false,
+  "competition_submission": false
+}

@@ -1,0 +1,58 @@
+R61 — preparación del diseño durante el día1 de R60
+2026-11-04. Solo contrato de datos/exposición. Ninguna reserva abierta ni modelo nuevo.
+
+Separar tres informes: discriminación controlada, recuperación abierta del modelo
+propio e incremento operativo sobre la base pública completa. R59 y su continuación
+solo prueban una integración parcial de scorers: no sustituirán al puente completo.
+
+Precisión encontrada al contrastar documentación y código
+
+La revisión crítica advirtió correctamente que el holdout de un checkpoint puede
+participar en su selección. Sin embargo, no debe extenderse esa advertencia sin
+comprobar las filas concretas. R49 YA excluyó las primeras1000identidades que el
+scorer Sanpier utilizó para elegir checkpoint, así como aliases de esos ejemplos.
+
+Evidencia:
+- public_training_audit/train.py: validation_candidates toma data.val[:max_validation_molecules].
+- r49_tims_public_reliability/select_panel.py construye ese conjunto y excluye sus
+  identity_groups, además de los de entrenamiento.
+- PANEL_FREEZE.json:312consultas,310scaffolds,0overlap de entrenamiento Sanpier,
+  0overlap de selección Sanpier,0overlap de scaffold supervisado R34.
+
+R49 sigue siendo desarrollo observado: R33 seleccionó preentrenamiento con el
+development exterior y R47/R49 ya observaron resultados. Tiene0consultas marcadas
+como raras, según su manifiesto. No utilizarlo para afirmar confirmación general
+ni eficacia sobre elementos poco frecuentes. La matriz definitiva debe asignar
+exposición POR COMPONENTE Y PANEL, no etiquetas globales como limpio/contaminado.
+
+Campos obligatorios por componente y panel:
+  versión/hash; datos de gradientes; preentrenamiento; selección de checkpoint;
+  calibración/umbrales; biblioteca; generación sintética; estructuras como negativas;
+  identidad y alias; similitud/esqueletos; fuente; estado conocido/desconocido.
+
+Paneles disponibles cuyo uso de desarrollo se puede estudiar sin abrir reservas:
+  R10 observado:512consultas; principalmente Orbitrap/energía desconocida; referencia
+  pública local0.479 con degradación de soporte ICE/GL previamente documentada.
+  R49 observado:312consultas timsTOF/CE conocida; utilidad de componente, pool propio
+  abierto, sin representatividad de rarezas. No equivale a la base pública completa.
+  Nueva selección de desarrollo: solo con metadatos permitidos y sin seleccionar
+  errores/aciertos. Construcción y tamaño quedan pendientes del diagnóstico de R60.
+
+La base0.480 enviada permanece fijada por su notebook/checkpoints. El puente R67-A
+deberá demostrar que carga todos sus componentes en el dominio elegido y medir
+saturación, coverage, coste e incremento pareado antes de un entrenamiento largo.
+Doce consultas son un smoke técnico; la decisión científica exige un desarrollo
+representativo cuya precisión se estime. No sustituir ninguna respuesta faltante
+por una candidata elegida con etiquetas verdaderas.
+
+R60 determina la identidad exacta y separa representación de métrica. R61 no debe
+crear nuevos folds ni enmascarar bibliotecas con una clave incompatible. Mantener
+los datos ya reservados fuera de selección/negativos/preentrenamiento y auditorías
+de respuestas; una eventual confirmación será independiente y preinscrita.
+
+Fuentes leídas en esta preparación:
+experiments/r49_tims_public_reliability/PROTOCOL.txt
+experiments/r49_tims_public_reliability/select_panel.py
+experiments/r49_tims_public_reliability/PANEL_FREEZE.json
+experiments/r23_teacher_student_enveda/public_training_audit/train.py
+research/claude_parallel_r25_validation/VALIDACION_PROPUESTA.txt

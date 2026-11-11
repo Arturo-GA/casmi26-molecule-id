@@ -1,0 +1,279 @@
+Cronograma de representaciones moleculares, R32–R37
+Preparado el 2 de noviembre de 2026. Estado: PLAN; ningún entrenamiento iniciado.
+T0 será el momento en que Arturo indique comenzar. Las fechas son relativas a T0;
+para comunicar horas de reloj se usará Perú (UTC−5), no la zona del PC.
+
+OBJETIVO Y DOS HITOS
+Desarrollar un modelo que extraiga propiedades estructurales y una representación
+útil del espectro, recupere candidatas y distinga isómeros. El objetivo de competición
+sigue siendo plata; este calendario entrega evidencia y un candidato evaluado,
+no garantiza mejora, una submission ni medalla.
+
+Hito 1: primera versión con propiedades y recuperación medidas, aproximadamente
+48–72 horas después de T0. Es desarrollo, todavía no confirmación.
+Hito 2: conclusión de la campaña con controles, repeticiones y evaluación reservada,
+planificar 5–7 días calendario si las etapas anteriores justifican continuar.
+Si solo hay GPU local disponible o aparecen problemas de datos, prever 6–9 días.
+Una ejecución que termine antes se comunica al terminar; no se alarga para llenar
+el calendario. Una ejecución sin converger se informa como insuficiente, no como
+una refutación de deep learning.
+
+Estas son estimaciones de planificación, no un benchmark del modelo futuro.
+Al terminar R32 se sustituyen por tiempos medidos por dispositivo y lote.
+Kaggle y RTX 5070 Ti no se consideran intercambiables en velocidad.
+
+EVIDENCIA Y RECURSOS VERIFICADOS AL PLANIFICAR
+- RTX 5070 Ti local, 16 303 MiB; uso observado 452 MiB y 0% de utilización.
+  No había procesos Python activos al consultar. Empezar con límite de 6 GiB
+  para el trabajo; comprobar memoria con lotes largos antes de cualquier corrida.
+- CPU local: un hilo. No instalar ni modificar el entorno de RSNA.
+- Disco C: 47,7 GiB libres. Presupuesto de archivos nuevos: hasta 15 GiB,
+  manteniendo al menos 20 GiB libres. Reutilizar train y cachés por hash;
+  almacenamiento ragged/memmap, sin expandir los picos a miles de columnas en disco.
+- train.parquet local: 3 033 286 496 bytes. La auditoría previa de Sanpier contó
+  2 539 608 filas originales y 273 833 identidades aceptadas bajo su criterio.
+  Es un censo histórico de esa preparación, NO el tamaño del nuevo entrenamiento.
+- R31 había identificado 57 915 estructuras compatibles en su dominio reducido
+  de folds 2–4, pero entrenó con 9 974. El censo R32 determinará cuánto puede usarse
+  tras excluir reservas, alias, duplicados y familias de evaluación.
+- La cuota actual de Kaggle no se verificó: las 30 horas mencionadas en otro momento
+  no se presuponen vigentes. Se consulta al comenzar R32 y antes de cada notebook.
+  Las páginas públicas de reglas/overview consultadas en este turno no devolvieron
+  texto legible; no se deduce de ellas una nueva cuota, fecha o límite de ejecución.
+- Sin datos/pesos NIST, sin molecule_id como señal, sin abrir reservas R27/R21/R22.
+  No se activaron automatizaciones, notebooks, entrenamientos o submissions.
+
+CRONOGRAMA OPERATIVO
+Ventana      Etapa                            Duración de trabajo/ejecución prevista
+Día 1       R32: datos, diseño y preflight    8–16 h
+Días 1–2    R33: preentrenamiento            12–24 h, incluidas preparación y revisión
+Días 2–3    R34: propiedades y contraste     8–16 h, incluidas comparaciones
+Día 3       R35: recuperación progresiva    6–10 h
+Días 4–5    R36: dos repeticiones completas  24–36 h, con revisión por semilla
+Días 5–6    R37: confirmación e integración  16–24 h
+Hasta día 7 Margen de datos/colas/reparación No es una corrida adicional
+
+Las ventanas se solapan solo cuando las tareas son independientes. Los rangos de
+etapa incluyen implementación, preparación, inferencia y auditoría; no son todos
+tiempo de GPU. El hito de 5–7 días es conservador e incluye margen. Si se incumple
+una dependencia, se registra el cambio de fecha; no se simula que otra etapa empezó.
+
+R32 — DATOS, DISEÑO Y PRUEBA TÉCNICA (8–16 H)
+1. Reconciliar actividad local/Kaggle, cuota y versiones de datos/código.
+2. Crear particiones por identidad canónica y scaffold_group antes de entrenar.
+   Excluir las reservas existentes mediante sus listas de exclusión autorizadas,
+   sin abrir respuestas. No reciclar las 128 respuestas observadas de R31 como
+   confirmación. El preentrenamiento sin etiquetas respeta las mismas exclusiones.
+3. Censar todos los datos públicos permitidos disponibles, empezando por Enveda y
+   ampliando fuentes/aductos solo con unidades, condiciones y procedencia verificadas.
+   ingest_lib sirve para auditoría y balance, no para adivinar la respuesta.
+   Reportar tamaño después de filtros, alias, familias, energías y elementos raros.
+   No se garantiza de antemano que haya ejemplos suficientes de P/B/Si/Se/I.
+4. Derivar objetivos estructurales de SMILES: huella completa y motivos químicos
+   explícitos; fijar su código y frecuencia. Evitar elegir motivos por resultados
+   de evaluación. Los targets verdaderos no se entregan como entradas al predictor.
+5. Preparar entrenamiento amplio, validación de desarrollo y confirmación separada.
+   Objetivo de planificación: 500–1 000 consultas de confirmación propia, con un
+   estrato cercano de al menos 200 si el censo lo permite. Son objetivos de tamaño,
+   no recuentos verificados. Si faltan ejemplos/familias, recalcular incertidumbre
+   y alcance antes de lanzar GPU; no cambiar el estrato después de ver aciertos.
+6. Implementar y medir una configuración estable, inicialmente de unos 8–20 millones
+   de parámetros (tamaño provisional, no se ha construido/contado todavía). Codificador
+   espectral con interacciones entre picos y condiciones; procesamiento por bloques
+   para preservar picos débiles y manejar listas largas. Si alguna aproximación
+   descarta información, medir la pérdida antes de adoptar esa aproximación.
+7. Prueba técnica de hasta 30 minutos GPU: lotes largos, precisión, señales sintéticas
+   conocidas, pequeño conjunto real, intercambio de espectros, guardar/reanudar
+   optimizer/scheduler/RNG y comparar resultados. FP32 para métricas; cualquier
+   precisión reducida debe preservar diferencias relevantes entre candidatas.
+
+Entrega: manifiesto de datos y particiones, contrato de inputs/targets, configuración,
+tabla de cobertura y benchmark por dispositivo. Congelar protocolo antes de R33.
+Actualizar aquí tiempos, tamaño de lote, pasos, épocas completas y uso de disco.
+Si no pasa la prueba técnica, reparar antes de la corrida principal.
+
+R33 — PREENTRENAMIENTO ESPECTRAL (12–24 H DE ETAPA; 6–10 H GPU PRINCIPAL)
+Aprender relaciones entre masas, pérdidas de masa y energías; tareas prefijadas de
+señales enmascaradas y alineamiento de vistas reales. Mantener diferencias físicas
+de energía en las tareas de reconstrucción. No forzar que dos espectros a distinta
+energía sean idénticos. No reconstruir solo a partir del precursor por un atajo.
+Comparar con frecuencia de picos, masa/aducto y controles de correspondencia.
+
+Entrenar primero una semilla. Usar épocas reales y contabilizar exposiciones por
+identidad, además de pasos; el tamaño final lo determina R32. Medir curvas de
+validación y pequeñas pruebas de predicción estructural. Reconstruir bien no
+basta para afirmar que la representación reconoce estructuras.
+
+Mientras corre, preparar el control desde cero con la misma arquitectura/datos y
+presupuesto total comparable, y el código de extracción de propiedades. Puede
+ejecutarse en la segunda GPU cuando el protocolo y el benchmark estén cerrados.
+No lanzar varias arquitecturas grandes a ciegas ni multiplicar semillas todavía.
+
+Entrega: checkpoint reanudable, curvas, coste y evidencia de representación útil.
+Si termina el presupuesto sin estabilizar, registrar entrenamiento insuficiente y
+reestimar antes de concluir; no seleccionar por el resultado de la reserva.
+
+R34 — PROPIEDADES E IDENTIDAD (8–16 H DE ETAPA; 3–5 H GPU PRINCIPAL)
+Entrenar una representación continua y varias salidas estructurales simultáneas:
+huella de subestructuras, grupos funcionales, anillos y entornos locales. Las
+relaciones finas entre grupos se incluyen solo si tienen etiquetas bien definidas
+y soporte suficiente. Calibrar probabilidades en desarrollo.
+
+Usar estructuras correctas y rivales, progresando desde fáciles a isómeros cercanos.
+Entrenar ambos sentidos de pares reales cuando existan. Separar el efecto de:
+A. Preentrenamiento + multitarea + contraste (principal).
+B. Misma arquitectura desde cero con presupuesto comparable (control).
+C. Mismo preentrenamiento sin las tareas estructurales auxiliares (ablación).
+D. Masa/metadatos y evidencia intercambiada (controles baratos).
+R28 se conserva como referencia histórica, declarando su distinta exposición.
+No llamar tres inicializaciones de una cabeza tres preentrenamientos independientes.
+
+Medir por propiedad: discriminación, calibración y mejora frente a frecuencias y
+fórmula/masa. Una BCE global baja dominada por propiedades ausentes no prueba éxito.
+Medir también ranking entre candidatas reales; las salidas intermedias deben servir
+para recuperación. Si falla, diagnosticar qué tarea aprendió y cuál no antes de
+descartar el programa completo o ampliar por inercia el mismo entrenamiento.
+
+Entrega: primera tabla interpretable de qué rasgos reconoce, con recuentos y errores.
+
+R35 — RECUPERACIÓN PROGRESIVA (6–10 H DE ETAPA; 1–2 H GPU)
+Precalcular representaciones del catálogo permitido, aprovechando datos ya existentes.
+Mantener bibliotecas grandes en Kaggle si no caben en el presupuesto local.
+Inferir representación y propiedades solo a partir de inputs permitidos de consulta.
+Usarlas como compatibilidad probabilística; evitar descartar por una familia incierta.
+
+Medir recall@K y coste a varios tamaños de lista, incluyendo top25. Contabilizar:
+- respuesta fuera del catálogo;
+- respuesta en catálogo pero perdida en recuperación;
+- respuesta recuperada pero mal ordenada;
+- ambigüedad entre isómeros cercanos.
+No insertar la respuesta para hacer parecer buena la recuperación abierta.
+Comparar fórmula suministrada como diagnóstico y fórmula inferida como tarea real;
+reportar ambas por separado. Un objetivo con fórmula conocida no reemplaza CASMI.
+Fijar tamaños de lista, fusión, umbrales y política de abstención en desarrollo.
+
+Entrega al hito 48–72 h: pipeline evaluable de propiedades + recuperación + ranking,
+curvas recall/coste y decisión de continuar. Una mejora de componente que no ayuda
+a recuperar o ordenar se conserva como hallazgo, no se presenta como progreso LB.
+
+R36 — DOS REPETICIONES INDEPENDIENTES (24–36 H DE ETAPA; 18–30 H GPU SUMADAS)
+Solo ejecutar si R33–R35 justifican la configuración. Repetir todo el aprendizaje
+principal con dos semillas adicionales, incluido preentrenamiento. Misma partición,
+arquitectura, presupuesto y selección por desarrollo; no escoger la semilla ganadora.
+Con dos GPUs, las repeticiones son trabajos independientes; con solo local se
+serializan y se actualiza el calendario. Comparar dispersión y errores por familia.
+Congelar modelo/ensemble, fusión y todas las decisiones antes de R37.
+
+Entrega: tres aprendizajes completos, variabilidad entre semillas y paquete congelado.
+
+R37 — CONFIRMACIÓN E INTEGRACIÓN (16–24 H DE ETAPA; 3–6 H GPU ESTIMADAS)
+1. Evaluar una vez el panel propio reservado con modelos congelados y controles.
+   IC95 pareados por familia/esqueleto; resultados comunes, raros y cercanos.
+   Reportar también ausencia de soporte y posibles alias, sin retirar casos porque
+   el resultado molesta. La confirmación observada pasa a ser desarrollo después.
+2. Probar integración offline con la base comunitaria fijada por versión y hashes.
+   Usar un smoke pequeño solo para contrato técnico, no como prueba de ganancia.
+   Objetivo de planificación: 300–500 consultas para comparación de la base completa,
+   censadas antes de puntuar. R10 tardó unos 26 s/consulta en T4; sirve como referencia
+   histórica de orden de magnitud, no como benchmark de la nueva integración.
+3. Reutilizar exactamente los mismos candidatos/puntuaciones de motores costosos
+   para comparar fusiones cuando los inputs coincidan; no repetir la base por variante.
+   Un checkpoint público expuesto obliga a llamar a esa prueba mejora incremental,
+   no generalización de todos los motores. Auditar alias y biblioteca; una similitud
+   alta con un isómero legítimo no permite excluir automáticamente el caso.
+4. Verificar ejecución sin internet, input/output, tipos, memoria y tiempo permitidos
+   actuales de Kaggle. Contrastar formato con un envío válido y sample_submission.
+5. Preparar submission solo si el efecto se sostiene; no hay submission automática
+   por terminar el entrenamiento ni uso del LB para elegir pesos repetidamente.
+
+Entrega final: modelo adoptable o resultado negativo explicable, comparación con la
+base, informe, manifiestos y recomendación del siguiente bloque. El calendario no
+compromete enviar un modelo sin mejora demostrada.
+
+CRITERIOS DE DECISIÓN
+Antes de entrenar: procedencia/exclusión correctas, reanudación fiable y aprendizaje
+de una tarea controlada con dependencia del espectro. Ningún dato reservado participa
+en preentrenamiento, ajuste de objetivos, calibración o selección de checkpoint.
+
+Para repetir el modelo grande: señal estructural útil sobre priors, dependencia del
+espectro frente a controles y mejor recuperación/ranking en desarrollo. Examinar
+incertidumbre y no solo una cifra global. Objetivo práctico inicial: +0,01 MRR@25
+o recuperar moléculas adicionales con mejoras verificables en recall; es un objetivo
+de diseño, no una ganancia esperada ni una condición que se ajuste al resultado.
+La métrica primaria y márgenes finales se fijan en R32 con el censo, antes de puntuar.
+
+Para afirmar confirmación: contraste primario prefijado con IC95 favorable, efecto
+consistente entre semillas y reporte completo de daños/beneficios. Si el intervalo
+incluye cero, informar inconcluso y no rescatarlo cambiando panel o métrica.
+Para adoptar: además debe aportar sobre la base completa dentro del coste operativo.
+Una propiedad muy bien predicha pero ya explotada por FPNet puede no añadir señal.
+
+PRESUPUESTO DE GPU (NO ES CUOTA VIGENTE DE KAGGLE)
+Prueba técnica:                    hasta 0,5 h
+Principal preentrenamiento:       6–10 h
+Principal ajuste multitarea:      3–5 h
+Control completo desde cero:      9–15 h
+Ablación de tareas auxiliares:    3–5 h
+Dos repeticiones principales:     18–30 h
+Recuperación/inferencia:          1–2 h
+Confirmación/base completa:       3–6 h
+Total orientativo:               43,5–73,5 h; reservar aproximadamente 45–75 h
+
+Son horas acumuladas de trabajos con una GPU, no horas de calendario. Dos trabajos
+en paralelo suman sus consumos. Primero se compromete un modelo principal y sus
+controles; las repeticiones no se gastan si no hay señal. Cada dispositivo se mide
+por separado. Si el benchmark contradice este rango, actualizar el plan antes de
+los trabajos largos, conservando el objetivo de aprendizaje y declarando cualquier
+cambio de tamaño, datos o pasos.
+
+Asignación preferida: local para preparar, depurar, ajuste e inferencia; Kaggle para
+preentrenamiento largo o una repetición independiente. Si la cuota no alcanza,
+continuar local con checkpoints y nuevo ETA. Un único registro de lanzamientos por
+trabajo, sin coordinadores duplicados, reenvíos automáticos ni reinicios desde cero.
+
+COMUNICACIÓN Y REANUDACIÓN
+Antes de cada lanzamiento: hipótesis, variante, datos, recurso, ETA y presupuesto.
+Al terminar: estado real, resultado, decisión y siguiente dependencia. Avisar ante
+fallo o cambio material de ETA. En corridas largas, reportar hitos de entrenamiento
+con métricas y tiempos medidos; no crear mensajes periódicos ni automatizaciones
+sin una petición específica. Guardar checkpoints recuperables y artefactos auditables.
+
+RL Y AMPLIACIONES POSTERIORES
+RL no forma parte de las 45–75 horas iniciales. Después de disponer de una
+representación útil, un piloto de política de búsqueda puede presupuestarse aparte
+en 1–2 días, con recompensa de identidad/rango conocida y control supervisado.
+No lanzar RL como reacción automática a un resultado negativo. Generación de
+estructuras ausentes del catálogo es otra etapa, todavía sin tiempo comprometido.
+Datos sintéticos para elementos raros necesitan procedencia y evaluación real;
+no atribuirles propiedades espectrales sin justificar el simulador.
+
+ANTECEDENTES QUE JUSTIFICAN ESTE PLAN
+R10: recuperación y orden son cuellos diferentes; reordenar 25 no recupera ausentes.
+R13/R4: familias gruesas o bits diferenciales no garantizan señal adicional.
+R23: el maestro LLM no es una etiqueta fiable por defecto.
+R24–R26: isómeros cercanos y estabilidad entre registros requieren controles reales.
+R28: mejora cerrada no aseguró aporte sobre una base fuerte (R29/R30).
+R31/R31B: piloto pequeño sin aprendizaje útil; precisión/balance no bastaron.
+Auditoría posterior: descriptores globales indistinguibles en 122/141 consultas;
+huellas estructurales diferentes no equivalen a huellas inferibles del espectro.
+
+Lecturas de diseño ya revisadas: MIST y DreaMS, como métodos; ningún peso adoptado.
+https://www.nature.com/articles/s42256-023-00708-3
+https://github.com/coleygroup/MIST
+https://github.com/pluskal-lab/DreaMS
+Diseño conceptual: docs/DISENO_REPRESENTACION_MULTITAREA_POST_R31.txt.
+
+
+ACTUALIZACIÓN TRAS R32 — 2026-11-03T00:07:28.410676+00:00
+Día 1 completado y auditado; ver experiments/r32_representation_foundation/RESULTS.txt.
+Preparación terminada antes del rango inicial de 8–16 h. No se prolongó artificialmente.
+Datos: 113.228 moléculas fit / 631.801 espectros; 4.096 desarrollo; 1.024 reservadas.
+Modelo implementado: 16.417.911 parámetros. Pruebas GPU: 3 min 23 s acumulados.
+R33 local: 6–8 h de ejecución previstas, más implementación/revisión de controles;
+benchmark proyecta 4,59 h de cálculo en 8 épocas de identidad con dos vistas.
+Planificar 8–12 h para la etapa completa R33; antes se habían previsto 12–24 h.
+Cada época recorre todas las identidades; no todos los registros. Ocho épocas: 1.811.648 vistas.
+Ver protocolo congelado y rotación de vistas; no reutilizar pesos del smoke.
+Cuota Kaggle verificada: 20,50 h al inventario. No hay medición T4/P100 del nuevo modelo.
+Las estimaciones de R34–R37 se mantienen provisionales; no se infieren de este benchmark.
+R33 no iniciado. Ningún notebook o submission lanzado durante R32.

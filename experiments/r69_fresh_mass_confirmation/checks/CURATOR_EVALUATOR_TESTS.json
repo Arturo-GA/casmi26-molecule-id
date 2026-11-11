@@ -1,0 +1,24 @@
+{
+  "status": "PASS_SYNTHETIC_R69_EVALUATOR_CHECKS",
+  "utc": "2026-11-06T18:01:28.426584+00:00",
+  "evaluator_sha256": "ebf3d1a86c71be1cb4c8bddc5e4b8eed0e76000a0968e2ba49b8e19af63b616e",
+  "tests": [
+    "Identical40: zero gain, no positive gate, degenerate CI",
+    "One withdrawn gain: exact RR1/80, no stable claim, deterministic bootstrap",
+    "Positive overall but one damaged control: gate rejects",
+    "Missing target in Top25: exact zero RR and negative delta",
+    "Incomplete or duplicated pairs rejected",
+    "Independent technical gate bound to both exact freezes",
+    "Pinned scientific lineage audit adapted only N20 to40"
+  ],
+  "prediction_audit_adaptation": {
+    "original_sha256": "f60b78d3ee846fa8d198c65a18b0b04b261c29ba87c9ce9e4c9e56cf2681305c",
+    "adapted_sha256": "8ecf992853ec3d927cdb4cebd936e0725b1b095e2226ee7e848e727c1c97380d",
+    "sole_change": "prediction/trace count20 -> len(qids), asserted40 by R69 panel gate"
+  },
+  "real_predictions_read": false,
+  "labels_read": false,
+  "other_reserves_read": false,
+  "GPU": false,
+  "network": false
+}

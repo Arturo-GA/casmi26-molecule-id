@@ -1,0 +1,156 @@
+{
+  "status": "CATALOGUE_COVERAGE_DIAGNOSTIC_COMPLETE",
+  "utc": "2026-11-04T16:57:51.940487+00:00",
+  "seconds": 16.546999999991385,
+  "all": {
+    "queries": 512,
+    "top1": 183,
+    "top25": 340,
+    "expanded_pool": 379,
+    "admitted_catalogue": 82,
+    "train_catalogue": 0,
+    "coconut_catalogue": 82,
+    "catalogue_windows": {
+      "10": 82,
+      "20": 82,
+      "30": 82
+    },
+    "window20_identity_count": {
+      "min": 0,
+      "median": 45.0,
+      "max": 474
+    },
+    "added_to_public25_by_full_window": 1,
+    "added_to_expanded_context_by_full_window": 0,
+    "categories": {
+      "01_correct_first": 183,
+      "02_rerank_within_25": 157,
+      "03_expand_existing_context": 39,
+      "06_outside_admitted_catalogue": 133
+    },
+    "truth_support": {
+      "supported": 509,
+      "outside_organic_elements": 3
+    },
+    "outside_catalogue_raw_train_matches": 0,
+    "outside_catalogue_raw_coconut_direct_matches": 3,
+    "truth_mass_outside20": 1
+  },
+  "historical_splits": {
+    "calibration": {
+      "queries": 128,
+      "top1": 51,
+      "top25": 89,
+      "expanded_pool": 100,
+      "admitted_catalogue": 20,
+      "train_catalogue": 0,
+      "coconut_catalogue": 20,
+      "catalogue_windows": {
+        "10": 20,
+        "20": 20,
+        "30": 20
+      },
+      "window20_identity_count": {
+        "min": 0,
+        "median": 42.5,
+        "max": 464
+      },
+      "added_to_public25_by_full_window": 1,
+      "added_to_expanded_context_by_full_window": 0,
+      "categories": {
+        "01_correct_first": 51,
+        "02_rerank_within_25": 38,
+        "03_expand_existing_context": 11,
+        "06_outside_admitted_catalogue": 28
+      },
+      "truth_support": {
+        "supported": 128
+      },
+      "outside_catalogue_raw_train_matches": 0,
+      "outside_catalogue_raw_coconut_direct_matches": 0,
+      "truth_mass_outside20": 0
+    },
+    "confirmation": {
+      "queries": 384,
+      "top1": 132,
+      "top25": 251,
+      "expanded_pool": 279,
+      "admitted_catalogue": 62,
+      "train_catalogue": 0,
+      "coconut_catalogue": 62,
+      "catalogue_windows": {
+        "10": 62,
+        "20": 62,
+        "30": 62
+      },
+      "window20_identity_count": {
+        "min": 0,
+        "median": 50.0,
+        "max": 474
+      },
+      "added_to_public25_by_full_window": 0,
+      "added_to_expanded_context_by_full_window": 0,
+      "categories": {
+        "01_correct_first": 132,
+        "02_rerank_within_25": 119,
+        "03_expand_existing_context": 28,
+        "06_outside_admitted_catalogue": 105
+      },
+      "truth_support": {
+        "supported": 381,
+        "outside_organic_elements": 3
+      },
+      "outside_catalogue_raw_train_matches": 0,
+      "outside_catalogue_raw_coconut_direct_matches": 3,
+      "truth_mass_outside20": 1
+    }
+  },
+  "cross_table": [
+    {
+      "bottleneck": "01_correct_first",
+      "catalogue_source": 0,
+      "queries": 129
+    },
+    {
+      "bottleneck": "01_correct_first",
+      "catalogue_source": 2,
+      "queries": 54
+    },
+    {
+      "bottleneck": "02_rerank_within_25",
+      "catalogue_source": 0,
+      "queries": 130
+    },
+    {
+      "bottleneck": "02_rerank_within_25",
+      "catalogue_source": 2,
+      "queries": 27
+    },
+    {
+      "bottleneck": "03_expand_existing_context",
+      "catalogue_source": 0,
+      "queries": 38
+    },
+    {
+      "bottleneck": "03_expand_existing_context",
+      "catalogue_source": 2,
+      "queries": 1
+    },
+    {
+      "bottleneck": "06_outside_admitted_catalogue",
+      "catalogue_source": 0,
+      "queries": 133
+    }
+  ],
+  "limits": [
+    "All R10 labels already observed; no new confirmation",
+    "R10 Orbitrap and unknown collision energies, not timsTOF test",
+    "Catalogue absence is only admitted train+COCONUT, not all PubChem or unseen chemistry",
+    "Expanded context is shortlist union, not exhaustive search",
+    "Coverage and oracle headroom are not model accuracy",
+    "R10 optional ICE/GL candidate support recorded as degraded"
+  ],
+  "sealed_reserves_opened": false,
+  "training_performed": false,
+  "new_submission": false
+}

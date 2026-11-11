@@ -1,0 +1,81 @@
+{
+  "state": "COMPLETE_AUDITED_HYPOTHESIS_NOT_SUPPORTED",
+  "kernel": "jarturo/casmi26-r7-peak-motif-residual-gpu",
+  "dataset": "jarturo/casmi26-r7-peak-motif-inputs",
+  "dataset_ready": true,
+  "private": true,
+  "authorized_gpu": true,
+  "cpu_preflight": "PASS",
+  "real_training_input_preflight": "PASS",
+  "kernel_sha256": "af953457ebd1980ffafe7352f8defbcc9167fceba046f04ffb37795be00db8b0",
+  "timeout_seconds": 21600,
+  "estimated_hours": [
+    2,
+    4
+  ],
+  "requested_workers": 2,
+  "models": 6,
+  "competition_submission": false,
+  "reported_gpu_hours_remaining": 21.87,
+  "created_utc": "2026-10-30T14:39:36.512258+00:00",
+  "preparation_note": "Local JSON int64 serialization corrected before upload; no GPU used by preparation failure",
+  "kernel_version": 1,
+  "push_confirmed_utc": "2026-10-30T14:40:13.654056+00:00",
+  "gpu_preflight": "PASS",
+  "actual_workers": 2,
+  "gpu": "Tesla T4 x2",
+  "max_epochs_per_model": 16,
+  "benchmark_remaining_seconds": 3774.3813657661885,
+  "updated_estimated_total_minutes": [
+    45,
+    70
+  ],
+  "training_deadline_utc": "2026-10-30T20:09:57.731750+00:00",
+  "status_checked_utc": "2026-10-30T16:19:55.906010+00:00",
+  "two_training_seeds_observed": [
+    8601,
+    8602
+  ],
+  "observed_epoch_seconds_range": [
+    27,
+    29
+  ],
+  "local_log_reader_stopped": true,
+  "audit": "PASS",
+  "primary": {
+    "delta_mrr25": 0.003569352090193051,
+    "ci95": [
+      -0.0006105386628265362,
+      0.007520090648786439
+    ],
+    "per_seed_delta": [
+      -0.0006626212238054342,
+      0.007438158829474619,
+      0.003932518664909969
+    ],
+    "per_source_delta": {
+      "all": 0.003569352090193051
+    },
+    "n": 1000,
+    "dependency_groups": 826,
+    "bootstrap": "Poisson grouped",
+    "top1_fixed_per_seed": [
+      15,
+      31,
+      23
+    ],
+    "top1_lost_per_seed": [
+      17,
+      19,
+      18
+    ]
+  },
+  "gate": {
+    "primary_ci_positive": false,
+    "three_seeds_positive": false,
+    "frozen_ci_positive": false,
+    "other_sources_nondegrading": false,
+    "prioritize_for_fresh_confirmation": false
+  },
+  "elapsed_seconds": 1415.2058975920002
+}

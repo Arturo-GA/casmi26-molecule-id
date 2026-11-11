@@ -1,0 +1,53 @@
+R17 — Segunda prueba ciega de 20 moléculas, réplica prospectiva de R16
+Prerregistrada 2026-11-01 antes de preparar casos y ver rankings o respuestas.
+
+Objetivo: comprobar si la revisión química de R16 se reproduce en otras moléculas.
+Se mantienen los tres modelos R13 congelados, peso familiar0.05, fragmentador,
+ventana de masa ±10ppm, criterios de selección y reglas de puntuación de R16.
+No entrenamiento, submission ni consulta de identidades por internet.
+
+Muestra NUEVA: preparar otro reservorio hasta128 moléculas con hash R17_v1.
+Aplicar las exclusiones originales R16 y excluir además TODAS las125 identidades,
+fórmulas y esqueletos de su reservorio. Un programa custodio puede leer su clave
+de respuestas únicamente para excluir/auditar, sin imprimir moléculas o filas.
+La comparación concierne consultas supervisadas; candidatos ya existen en catálogo.
+Fuentes, aductos, masa150–600Da, pools4–40 y hasta4 vistas como en R16.
+No insertar respuesta ni filtrar según acierto. No tocar evaluación de R10.
+
+Selección: veinte por desacuerdo entre las tres semillas y menor margen normalizado
+R6+R8; hasta5 por cada estrato, mismo orden: varios aductos; varias energías eV;
+energía desconocida/vista pobre; otros. Vacantes por ambigüedad global.
+No sustituir ningún caso después de observar sus respuestas.
+RNG17101 para ordenar casos y candidatos. IDs B21..B40 y C01..Cnn por caso.
+
+Fase A: espectros, adquisición y catálogo completo barajado; sin rankings R13 ni
+etiquetas. Se permite el calculador no entrenado de masas/fragmentos. Registrar
+prefijo manual, evidencia, objeciones y confianza cualitativa alta/media/baja.
+Completar hasta25 con media(cobertura1corte+0.6*coberturaextra2cortes), desempate
+por ID barajado, exactamente como R16. Guardar predicciones y hash.
+Fase B: revelar rankings de las tres semillas, aún sin etiquetas; revisar y guardar
+ranking completo, razón de cambios y confianza. Guardar segundo hash.
+Sólo entonces desbloquear respuestas. No modificar decisiones A/B tras desbloqueo.
+El asistente conoce lecciones de R16: esto es replicación prospectiva del flujo,
+no un segundo revisor independiente ni garantía de idéntico razonamiento interno.
+
+Comparador principal R13 semilla8601 fijado igual que R16, sin elegir a posteriori
+la mejor semilla. Publicar también8602/8603, fusión RRF media1/(3+rango) y control
+de cobertura de fragmentos (la misma regla de la cola). Estos controles quedan
+prerregistrados AHORA, antes de las predicciones y del desbloqueo.
+
+Métricas: aciertos top1, top3, MRR@25; errores corregidos/aciertos dañados;
+verdad ausente del pool como fallo; confianza y todos los casos incluidos.
+Las veinte moléculas son veinte unidades, no sesenta por las tres semillas.
+Informar esta tanda por separado; acumulado40 descriptivo sin ocultar diferencias.
+No modificar el método para mejorar esta tanda tras conocer las etiquetas.
+Un resultado nulo/negativo se reporta; no se buscará otra tanda para reemplazarlo.
+
+Interpretación: muestra elegida por ambigüedad, pequeña; no es una estimación
+del leaderboard ni prueba de mejora sobre MIDX0.479. No generación de novo.
+Los aciertos del calculador no se atribuyen automáticamente al razonamiento.
+Confianza verbal no equivale a probabilidad calibrada; mecanismos son hipótesis.
+El cegamiento es procedimental por archivos/hashes, no aislamiento de memoria.
+
+CPU1hilo/1núcleo; GPUlocal autorizada, sólo inferencia ligera (cap6GiB).
+Tiempo anunciado:45–90min. No automatización ni ejecución Kaggle nueva.

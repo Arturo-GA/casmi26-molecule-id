@@ -1,0 +1,87 @@
+ACTUALIZACION 2026-11-05T20:41:44.875793+00:00 — R66 CANCELADO por cambio de objetivo aclarado por Arturo.
+Clase 3 requiere estructuras fuera de PubChem y COCONUT; rareza elemental no es un sustituto.
+El panel Orbitrap sin CE no se evaluo ni se usara como ensayo principal de clase 3.
+Kaggle muestra Cancelled; recibo: experiments/r66_rare_external_baseline/stop_receipt.json.
+Esta decision reemplaza el plan de ejecucion que sigue, conservado como historial.
+Fuentes y diseno corregido: research/r66_blind_elimination/CLASS3_PRIMARY_REVIEW.txt.
+
+CASMI — evidencia acumulada y corrección del estudio de descarte
+5 de noviembre de2026. Estado: preparando panel externo; no nuevos resultados.
+
+El error que Arturo señaló es correcto: bridge96 tenía92/96Top1 yMRR0.97656.
+Aunque ejecutó el pipeline público0.480 completo, sus identidades estaban
+expuestas a los pesos finales. No representa la dificultad que queremos resolver.
+Usar sus cuatro errores produce un diagnóstico de reglas sobre un panel saturado,
+no una prueba convincente de capacidad para moléculas poco representadas.
+El piloto de ocho casos quedó suspendido sin revelar respuestas ni puntuarlo.
+
+Análisis del historial, resumido por problema
+
+1. Representación de estructuras: las huellas verdaderas sí distinguen gran parte
+de las candidatas. El cuello de botella es inferirlas del espectro y transferir
+entre dominios. Una red mayor no garantiza que exista información suficiente.
+
+2. Recuperación: disponer de respuesta enPubChem no implica que el buscador la
+encuentre. R55 encontró retrospectivamente cobertura adicional; R58 recuperó
+algunas candidatas de modo ciego, sin incremento integrado establecido enR59B.
+Aquí se puede mejorar búsqueda condicionada, contrato de identidad y cobertura,
+pero ampliar ventanas indiscriminadamente ya dañó el orden enR19.
+
+3. Descarte por masa/composición: tiene utilidad fuerte en nuestro modelo propio,
+pero ya forma parte de la base. Masa exacta identifica compatibilidad elemental;
+dos isómeros de misma fórmula tienen la misma masa. No descartar una estructura
+porque un elemento es raro ni confundir átomos de aductos con los de la molécula.
+
+4. Fragmentación y energía: cobertura, cortes, relaciones, diferencias entre
+energías y vistas ya se probaron. Hubo ganancias propias que no se confirmaron
+sobre bases comunitarias. Una pérdida compatible no es identificación exclusiva
+de grupo funcional. La energía de colisión no mide directamente fuerza de enlace.
+
+5. Maestro/alumno: elegir entre pocos líderes con verdad dentro del catálogo
+produjo resultados prometedores, pero R23 sobre base expuesta fue perjudicial.
+Un texto químico convincente no reemplaza predicciones congeladas y controladas.
+R65F conservó rendimiento perdido; no añadió conocimiento competitivo probado.
+
+6. Integración: el modelo propio puede duplicar señales ya presentes en la base.
+Debe medirse aporte marginal, recuperaciones y daños, manteniendo constante el
+catálogo. No atribuir el fracaso sólo al peso de mezcla: ya hubo varios controles.
+
+Nuevo estudio autorizado
+
+Curador separado selecciona64 casos de los512externos ya observados enR10:
+32 enriquecidos por elementos/estructuras poco representados y32controles.
+La selección final y sus definiciones se fijan antes de nuevas predicciones.
+No elegirlos porque un modelo anterior falló. No abrir reservasR21/R22.
+No tienen coincidencia de identidad con train oficial, manifiesto neural público
+auditado oMassSpecGym; entrenamiento de componentes opacos sigue desconocido.
+Son principalmenteOrbitrap sinCE utilizable. No tratarlos como timsTOF deltest.
+
+Primero ejecutar el pipeline0.480 exacto, conservando pesos, catálogos y reglas.
+La ejecución anteriorR10fue0.479: sus fallos no se renombrarán como0.480.
+Después el curador elegirá fallos reales y controles mezclados para el analista.
+El analista verá espectros y metadatos, no respuestas, resultados base ni grupos.
+Congelará top25 y evidencias antes de evaluación. Catálogo no recibe la respuesta
+por construcción; búsquedas externas se registran por masa/fórmula/estructura.
+
+Para cada decisión guardar:
+- datos observados y ausentes, conversiones de aducto/carga y tolerancias;
+- universo recuperado, duplicados y representaciones excluidas;
+- fórmula/fragmento como hipótesis, alternativas y contradicciones;
+- fuente externa consultada y contenido que efectivamente cambió la elección;
+- estructura y rango elegido, grado de ambigüedad y origen manual/automático;
+- qué observación adicional permitiría separar las alternativas.
+
+Información accesible para un futuro notebook: estructuras/catálogos públicos,
+masas monoisotópicas, reglas y anotaciones de fragmentos con procedencia auditada,
+predictores compatibles y referencias permitidas. Debe poder adjuntarse offline.
+Datos deseables pero ausentes no se inventan: fórmula verdadera, MS1isotópico,
+retención, CCS o nueva energía no medida. Obtenerlos exigiría otras mediciones;
+no es una mejora de arquitectura que podamos aplicar altestactual.
+
+El producto útil es una tabla de evidencia incremental y errores concretos.
+Si una señal sólo reproduce lo que ya usa la base, no merece un nuevo alumno.
+Si mejora decisiones sin dañar controles, se diseña ablacón de esa señal y luego
+confirmación independiente; esta muestra enriquecida no estima una medalla.
+
+Revisión extensa: HISTORY_REVIEW.txt (su opción de piloto8está superada).
+Fuentes primarias/reglas: EXTERNAL_EVIDENCE.txt. Corrección: PANEL_CORRECTION.txt.

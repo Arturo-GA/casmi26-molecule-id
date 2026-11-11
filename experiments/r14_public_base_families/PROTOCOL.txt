@@ -1,0 +1,79 @@
+R14: base publica MIDX 0.479 + modulo congelado de familias
+Fecha: 1 de noviembre de 2026. Solicitado expresamente por Arturo tras R13.
+
+OBJETIVO
+Establecer una base de trabajo reproducible con familias como modulo opcional.
+Esta integracion no revierte el resultado cientifico de R13: mejora pequena
+externa frente a R8, sin superar el control de metadatos. El aporte de familias
+a MIDX no esta validado y 0.479 es el puntaje reportado por el autor publico.
+
+BASE
+https://www.kaggle.com/code/alexchilton/casmi26-lb-0-479-midx-exact-dedup-fill
+Fuente local SHA256 913f882eff939fe4d63021eb314155279e26a2f1734882545e3d9bcd089cc3e2.
+Todas sus celdas conservan el codigo original. Se agregan limites de hilos
+antes de ejecutar y una etapa de familias al final. Metadatos nuevos propios;
+el id numerico del autor NO se hereda. Notebook privado, GPU, sin internet.
+
+MODULO
+Tres encoders espectrales R6 late y seis cabezas R13 congeladas: tres para
+espectro->familia y tres para estructura->familia. 117 etiquetas jerarquicas
+solapadas: 6 vias NPC,34 superclases NPC,13 superclases ChemOnt,64 clases ChemOnt.
+No son 117 tipos excluyentes de moleculas. Ninguna cabeza aprende durante R14.
+Cada candidato se describe por su propia estructura Morgan2048; no se consulta
+su etiqueta taxonomica real. Identificadores solo alinean filas, no predicen.
+Entrada espectral: hasta4vistas,128picos,aductos H+/H-/Na+/NH4+,energia con unidad
+conocida o marca explicita de desconocida. Inferencia encoder por lotes de32;
+ultimo lote se rellena sin interaccion entre consultas. Cabezas en FP32.
+
+RANKING
+Promedio de similitud familiar de tres semillas. Fusion reciproca de rangos
+con k=3 y peso fijo .05; no se optimiza mirando resultados R10 o test oculto.
+El .05 se selecciono sobre validacion R13; su traslado a MIDX es exploratorio.
+Se opera SOLO sobre los candidatos finales de la base (hasta25). No aumenta
+cobertura del pool ni Recall@25 de MIDX. Con este peso conservador no cambia
+el primer lugar; sirve para comprobar y mejorar el orden de posiciones bajas.
+library_max>=.90 protege toda la lista. Consultas fuera de soporte conservan
+la base; candidatos fuera de soporte mantienen exactamente sus posiciones.
+No se eliminan candidatos por pertenecer a una familia distinta.
+
+ARCHIVOS
+submission_base.csv preserva el resultado del notebook publico.
+submission.csv agrega la variante experimental. r14_families/integration_audit.json
+registra cambios, protecciones, hashes y peso. run_scope.json distingue las12
+consultas de prueba visible de la ejecucion completa de evaluacion oculta.
+En smoke, las filas no procesadas por la base quedan intactas y NO cuentan
+como predicciones validadas. En rerun completo se prohiben placeholders.
+
+VALIDACION LOCAL
+checks/functional_checks.json: fusion no trivial, ties, candidatos y protecciones.
+checks/io_checks.json: esquema real de competition test, formato string de IDs,
+proteccion por referencia, consulta/aducto fuera de soporte y slots fijos.
+checks/gpu_equivalence.json: 8 consultas reales,1509 scores,3 semillas; encoder
+exacto frente a R13, deriva cabezas <5e-7, ranking final identico.
+Se detecto deriva con lote variable8 y se corrigio fijando32. No se relajaron
+los controles para ocultar cambios de ranking.
+Payload explicito16archivos (~8.9MB): solo codigo/pesos/vocabulario/prior/fuentes.
+Sin labels ni consultas ni predicciones de R10; sus datos privados no se montan.
+CPUlocal1hilo, GPUlocal cap6GiB (pico real<.2GiB en inferencia); sin cambios RSNA.
+
+GRAFICO Y PROBABILIDADES
+molecule_coverage_data.json y molecule_diagnostics.json provienen de R13 ya
+terminado:1741identidades nuevas para R6,1000Enveda y741externas. Las respuestas
+estan presentes en el catalogo y ventana de masa; no estima cobertura del
+universo quimico ni de los400casos ocultos. Paneles reutilizados exploratorios.
+Se puede seleccionar cada una de3semillas. Cuatro grupos excluyentes por rango
+verdadero:1,2..5,6..25,>25. No se presentan medias fraccionales como moleculas.
+Acuerdo entre3modelos es un indicador observable. Se muestra la tasa real de
+acierto del modelo seleccionado dentro de cada grupo, con IC95bootstrap1000
+por scaffold. Es una frecuencia del panel, NO probabilidad calibrada en Kaggle.
+Los casos con espectro exacto de referencia y fuera del catalogo se marcan
+sin medir con la nueva base. 0.479 NO significa47.9%de acierto exacto.
+
+OPERACION
+R14: https://www.kaggle.com/code/jarturo/casmi26-r14-midx-0479-frozen-families-gpu
+Estimacion comunicada1-3h,timeout4h. Se comprueba integracion, no se manda una
+submission a la competencia automaticamente. R10 permanece separado e intacto.
+Antes de una futura submission: auditar recibos/componentes y filas cambiadas;
+registrar control real comparable y confirmar transferencia en un panel nuevo.
+Para plata, siguiente cuello de botella: distinguir isomeros y soportar cambios
+de fuente/instrumento. El orden familiar por si solo no demuestra esa capacidad.

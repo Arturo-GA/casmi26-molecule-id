@@ -1,0 +1,42 @@
+R5-JOINT-VIEWS. Preregistro 2026-10-29; antes de resultados de R3/R4/R5.
+Pregunta: interacciones entre fragmentos de dos adquisiciones aportan mas que
+promediar representaciones separadas? R2 indica que el orden de energia se puede
+inferir casi siempre del espectro; no presumir que la etiquetaCE sea informacion
+exclusiva. Aprender evidencia compartida/desaparicion/aparicion de fragmentos.
+
+Dataset privado R3: 29998train/500val/1000test (87dificiles), pools8..256 con
+formula verdadera. Dos vistas single-eV, mismo aducto/instrumento, gap>=15eV,
+96picos/vista. Sin leakage formula/scaffold/identidad. Sin nuevos espectros/pesos.
+Test compartido R3/R4, NO replica independiente. Solo Enveda180,timsTOF,H+;
+sin transferencia RIKEN/NP. Diagnostico ORACLE, NO puntaje Kaggle.
+
+Tres modelos con parametros iguales, mismos datos y negativos cercanos:
+late: cuatro capas Transformer compartidas procesan cada vista por separado;
+promedio de dos CLS. MetadatosCE/precursor/npicos incorporados a TODOS los tokens.
+joint: mismas primeras dos capas por vista, ultimas dos capas atienden ambos
+espectros conjuntamente; promedio de sus CLS. No posicion absoluta de pico/vista;
+el modelo debe ser invariante a intercambiar vistas junto con sus metadatos.
+joint_no_energy: mismo joint, pero CE numerica se fija a cero en train e inferencia;
+conserva m/z,intensidad,perdida neutra,precursor y numero de picos. Control para
+no atribuir a CE una mejora explicada por el propio estado de fragmentacion.
+
+Todos: dim256,8cabezas,FF512,dropout.1; candidatosMorgan2048->1024->256, coseno/.07
+mas R1fisico congelado normalizado por consulta con coeficiente positivo aprendido.
+Loss ranking con hasta16negativos de misma formula +.1BCEprediccionFP, pesos de
+bits solo de train. Dos semillas8501/8502, batch32, AdamW.0003/wd.01,clip1,AMP.
+Hasta24epocas uniformes por modelo segun benchmark del brazo mas lento y limite
+3h. Earlystop paciencia4 tras4epocas por MRRval, pool completo. Test al acabar
+los seis modelos; no elegir arquitectura por test. Guardar componentes y rangos.
+
+PRIMARIA: joint-late MRR@25 test1000, promedio de semillas, IC95bootstrap2000 por
+componentes que comparten formula O scaffold. Gate: ICinferior>0, ambas semillas
+positivas, no degradar87dificiles, superar R1global. Secundarias joint_no_energy,
+Top1,Recall25. Inferencia: si joint_no_energy funciona igual, evidencia de interaccion
+entre vistas, NO prueba de informacion exclusiva en etiquetas de energia.
+Si se adopta, siguiente paso multiaducto/polaridad con aislamiento de identidad y
+fuente independiente; no afirmar esa transferencia con este panel.
+
+Notebook privado GPU Kaggle max10800s (3h), estimado1.5-3h. GPUlocal libre,
+CPUlocal1hilo, no submissions, NIST, molecule_id ni automatizaciones. Preflight
+CPU/CUDA de datos, gradientes, checkpoints, parametros iguales, invariancias,
+scoring train/inferencia y que joint_no_energy ignore realmente la etiquetaCE.

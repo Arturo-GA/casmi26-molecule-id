@@ -1,0 +1,165 @@
+R67 — Resultado de la auditoría del canal de clase 3 de la base 0.480
+5 de noviembre de 2026. Auditoría técnica completada; ningún entrenamiento o envío.
+
+CONCLUSIÓN
+La base sí tiene generación, pero consiste en editar análogos conocidos con una
+gramática limitada. Identificamos y reprodujimos dos problemas concretos de esa
+gramática: un cambio de masa declarado incorrectamente y rutas que requieren el
+orden de operaciones que el código no enumera. Aún no sabemos cuántas moléculas
+reales pierden esos mecanismos ni cuánto mejoraría el top25 al corregirlos.
+
+La prioridad justificada es auditar cobertura de propuestas y su supervivencia
+antes de entrenar otra red. Las salidas guardadas hasta ahora no permiten atribuir
+fallos a generación frente a ranking: perdieron la procedencia de cada candidata.
+
+1. QUÉ HACE REALMENTE EL MODELO
+Entradas: espectros, masa del precursor, aducto, polaridad y energía observada.
+No recibe la fórmula verdadera. Calcula masa neutra y busca espectros de análogos
+en una ventana de ±200 Da. Entre los mejores análogos usa hasta seis con similitud
+>=0.3. Aplica 46 reglas de edición, como añadir/quitar grupos funcionales y azúcares,
+con un máximo de dos operaciones. Las 71 reglas de otro módulo calculan features;
+no son la gramática que genera nuevas candidatas en esta ruta.
+
+Recorrido simplificado:
+  espectros -> análogos -> hasta6 padres -> reglas compatibles con diferencia de
+  masa -> productos brutos -> normalización/masa/deduplicación -> ranker -> top60
+  -> recorte/mezcla PubChem/fusión de motores -> top25 -> scorers y reglas finales.
+
+Límites activos:60 productos brutos por padre,150 aceptados en total;800 aplicaciones
+de reacción por padre y límites adicionales de intermedios/sitios. La tolerancia de
+masa es max(0.004 Da,10ppm de la masa objetivo). Una propuesta tardía puede perderse
+por orden de enumeración; ampliar todo indiscriminadamente puede añadir distractores.
+
+Un pid=-1 significa que el motor generó esa candidata, no que sea clase3 real. Para
+esa categoría su estructura debe faltar tanto de PubChem como de COCONUT. Esta
+auditoría no confundió origen generado, novedad de catálogo y ausencia en entrenamiento.
+
+2. DOS PROBLEMAS REPRODUCIDOS CON CONTROLES
+Prueba local CPU1, RDKit2026.03.3, sin GPU/pesos/modelos. Se ejercitaron las46reglas
+en37 estructuras técnicas y173 aplicaciones. Esta suite es una comprobación de
+software con objetivos conocidos; NO es una prueba ciega de reconocimiento ni un
+panel representativo del leaderboard. Freeze, código y resultados quedan archivados.
+
+A. Cambio de masa de carboxyl_CH3.
+La regla convierte un grupo CH3 en COOH. Declara añadir O2, pero el cambio real es
+O2-H2. En un ejemplo técnico (tolueno -> ácido benzoico):
+  diferencia declarada:31.989829Da; diferencia real:29.974179Da;
+  desviación:2.015650Da, muy superior a la tolerancia0.004Da de ese ejemplo.
+El original devuelve0 productos para esa masa; corregir sólo ese delta en un
+namespace aislado produce1 y alcanza el objetivo. Revisión independiente confirmó
+que pasa los helpers exactos de normalización, clave, masa y fingerprint del motor.
+No se cambió la fuente ni el notebook de envío.
+
+B. Orden de las transformaciones.
+Los pares se enumeran como combinaciones con reemplazo en el orden de la tabla;
+no se prueban automáticamente los dos órdenes. Las reacciones no son conmutativas.
+Ejemplo técnico: acetato de fenilo -> anisol requiere primero quitar acetilo del
+oxígeno y después metilar ese oxígeno. Al revés no existe el sitio libre inicial.
+Original:3 propuestas compatibles, ninguna es el objetivo. Con ambos órdenes,
+manteniendo presupuesto60:4 propuestas, incluida la estructura buscada. El camino
+de dos pasos y sus helpers químicos también fueron comprobados independientemente.
+Esto prueba un hueco de cobertura, no que duplicar toda enumeración sea óptimo.
+
+La prueba marcó discrepancias de masa en productos de otras seis reglas, pero NO
+son seis fallos equivalentes adicionales: los patrones SMARTS también coinciden
+con contextos más amplios y algunas aplicaciones producen subproductos rechazados
+por el filtro. Dehexose sobre un glucurónido y agua generada por una coincidencia
+del oxígeno ácido son ejemplos. Pueden gastar presupuesto; su impacto no se midió.
+
+3. QUÉ OCURRE DESPUÉS DE GENERAR
+La regla inicial de popularidad mantiene temporalmente las posiciones generadas.
+Esa protección termina al fusionar con otros canales y recortar listas.
+
+Los dos scorers de0.480 puntúan principalmente el top25 que ya produjo el congelado.
+No pueden rescatar una estructura que nunca se propuso. En R61, los96 conjuntos de
+25 SMILES del congelado y del0.480 final fueron iguales; las posiciones sí pueden
+cambiar. Esto es observación de ese panel expuesto, no una propiedad universal.
+
+Comprobaciones simbólicas de las funciones exactas, sin moléculas ni exactitud:
+- Una candidata líder exclusiva del motor1 pasa del puesto1 al3 cuando otras reciben
+  votos de ambos motores. Es una consecuencia del consenso, no prueba de error.
+- Una candidata sin documentación pasa del4al5 al dar a otra el bono documental
+  del código, dejando iguales los rangos espectrales/neuronales. La regla favorece
+  evidencia de moléculas conocidas; falta medir si perjudica candidatas nuevas.
+- CUSTOM tiene rescue=0. El relleno final de outsiders sólo usa plazas vacantes;
+  puntuar fuera de la lista no garantiza poder entrar en una lista completa.
+
+Una feature llamada gen_steps lleva1 incluso para rutas de dos pasos. No debe
+corregirse en inferencia a ciegas: el ranker fue entrenado con la semántica anterior
+y otra familia sí recibe la longitud del combo. Registrar longitud real en trazas
+es seguro; alterar la feature requiere validación separada.
+
+4. QUÉ NO PODEMOS MEDIR CON LAS SALIDAS ANTIGUAS
+R10/.479 y R61/.480 guardan listas, scores y rangos por canal, pero no pid, padre,
+transformaciones o motivos completos de rechazo. No sabemos cuántas generadas se
+produjeron o murieron antes del top60. Ausencia de registro no equivale a cero.
+R10 no es idéntico al0.480 final; ambos comparten el congelado inferior, pero R61
+usa dos scorers y otro panel/máscara. No se compararon sus métricas como efecto causal.
+
+El código ya ofrece want_record=True y registros de padre/combo/productos aceptados;
+los rechazos por masa, carga o fingerprint necesitan trazas adicionales. Todas las
+generadas comparten pid=-1: usar query+clave métrica para identidad y una tabla aparte
+con TODOS los orígenes padre+edición, en lugar de atribuir sólo el primer origen.
+
+5. SIGUIENTE PRUEBA CONCRETA: R67-B, TODAVÍA NO LANZADA
+Primero instrumentar observación sin cambiar resultados. En dos fixtures técnicos
+comprobar igualdad exacta de candidatas, features, scores y orden con/sin registro.
+Guardar por consulta padres propuestos/seleccionados, reglas, productos brutos,
+motivo de cada rechazo y rangos en cada etapa. La fórmula verdadera no viaja al
+analista. Congelar hashes, máscara y presupuesto antes de ejecutar el panel.
+
+Después, piloto pequeño de20 consultas relevantes, con espectros NP timsTOF y
+energías conocidas. Hay99 identidades locales con al menos tres energías positivas
+distintas, medidas en registros individuales [M+H]+ con >=5picos limpios. Eso acredita
+disponibilidad técnica, no selección final ni20 estructuras ya preparadas. No confundir
+una lista de energías en un único espectro con tres mediciones independientes.
+
+El custodio seleccionará por hash sin mirar aciertos ni cercanía favorable de edición;
+el alcance inicial [M+H]+/multienergía se declara. Mezclar casos con estructura retirada
+de recuperación y controles conservados; el analista no verá el grupo. Eliminar alias
+de TODOS los pools/referencias/semillas de recuperación, pero permitir una reconstrucción
+legítima y registrada de la estructura retirada. No introducir ni filtrar respuestas
+en el top25 para fabricar el escenario. Separar brazo de recuperación externa si existe.
+
+Brazos mínimos, preinscritos antes de resultados:
+  A generador y ranking originales, instrumentados;
+  B corrección puntual del delta de masa, mismo presupuesto;
+  C orden inverso de pares con presupuesto igualado y trazabilidad de límites;
+  controles de daño en casos con estructura disponible y condición sin propuestas nuevas.
+No cambiar a la vez ranker, priors, número de padres ni modelos. Una ablacIón por
+componente permite saber qué arreglo añade cobertura y qué coste introduce.
+
+Medidas: respuesta propuesta antes del ranking; respuesta aceptada; recall@60 y@25;
+posición; recuperaciones y daños; tiempo y número de distractores. Para análisis
+individual guardar top25 y razones antes de la apertura del custodio. Clasificar el
+fallo después, no suministrarle al decisor etiquetas de facilidad/rareza.
+
+LIMITACIÓN DECISIVA
+NP250 está expuesto a pesos, rankers y elección de umbrales públicos. Este piloto sólo
+auditaría reconstrucción con estructura retirada: clase3 SIMULADA. No demostraría
+generalización a la clase3 inédita del test. Antes de una afirmación competitiva se
+necesita una confirmación independiente con exposición y dominio mejor controlados;
+no sustituir esa carencia por química exótica ni Orbitrap sin energía.
+
+Costes orientativos para el siguiente paso, no ejecución anunciada ni iniciada:
+instrumentación/preparación45–90min; perfil primero2consultas; si es viable, pipeline
+completo20consultas aprox30–60minGPU más análisis individual1.5–3h. Estas estimaciones
+requieren el perfil y la prueba de equivalencia; no se reservó ni lanzó GPU.
+
+6. EVIDENCIA Y ESTADO
+Código/hash/linaje: research/r67_class3_generation_audit/CODE_PATH_REVIEW.txt,
+STATIC_SOURCE_PINS.json y source0480/MANIFEST.json.
+Resultados técnicos: checks/PROBE_FREEZE.json, checks/PROBE_RESULTS.json,
+checks/mass_checks.json y probe_contracts.py.
+Revisión independiente: research/r67_class3_generation_audit/REVIEW_PROBE.txt y JSON.
+Cobertura de exports: OUTPUT_COVERAGE_REVIEW.txt y CANDIDATE_FLOW_COUNTS.json.
+Viabilidad de panel: PANEL_FEASIBILITY.txt.
+
+Fuentes públicas:
+https://www.kaggle.com/code/alexchilton/casmi26-lb-0-480-neural-ensemble
+https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742274
+
+R66 permanece cancelado (API:CANCEL_ACKNOWLEDGED). No entrenamientos, nueva GPU,
+submission, reservas abiertas ni cambios en base/checkpoints. Recordatorios pausados.
+Las correcciones sólo existieron en namespaces aislados de las pruebas técnicas.

@@ -1,0 +1,46 @@
+{
+ "retrieved_utc": "2026-11-06T02:07:01.698464+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742265",
+ "topic": {
+  "id": 742265,
+  "title": "Clarifications: eligibility of public model weights, live grader version, accepted GPUs",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742265",
+  "postDate": "2026-09-21T03:16:44.801Z",
+  "authorName": "Fernando Faria",
+  "authorUrl": "https://www.kaggle.com/fernandoadefaria",
+  "commentCount": 4,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>Three questions for the hosts/staff, so teams don't find out late.</p>\n<p><strong>1. Public artifacts derived from train.parquet.</strong> Some public Kaggle datasets contain model weights or ranker-training rows that were produced from <code>train.parquet</code> (CC BY-NC 4.0) and are labelled CC0 by their uploader. Given thread 741844 and the MIT winner license: may a prize-eligible solution use such third-party artifacts as published, or must the weights be trained by the submitting team from <code>train.parquet</code>? Does the answer change for weights a team trained itself on <code>train.parquet</code>?</p>\n<p><strong>2. Grader version.</strong> Is the live scorer identical to the published <code>metric/casmi-mean-reciprocal-rank</code> (v13)? In v13, an unparseable guess only consumes a rank position, and I checked locally with RDKit 2026.03.3 that filler after the correct answer does not change the score. One forum post (thread 742088) reports a submission padded with filler SMILES scoring 0.000, so I'd like to be sure the live grader treats invalid SMILES the same way.</p>\n<p><strong>3. Accelerators.</strong> The Overview says \"GPU Notebook &lt;= 9 hours\" without naming a GPU. Are P100 sessions accepted for submissions, or only T4? (Some earlier Kaggle code competitions refused P100.)</p>\n<p>Thanks!</p>"
+ },
+ "comments": [
+  {
+   "id": 3532624,
+   "authorName": "Abhinav Kumar",
+   "postDate": "2026-10-04T08:01:02.583Z",
+   "content": "<p>Thanks, David, that's very helpful on pretrained weights. One follow-up on code, so teams don't find out late:\nsome public models are loaded through small Python files (a model definition and a featurization module) that\ncarry no licence header, and the dataset licence field says \"Other\". For a prize-eligible solution, do such\nfiles need an explicit OSI-approved licence (rule 3.6.c), or is attaching them to a public competition notebook\nenough (3.6.b)? And for winners (2.8), is citing and linking public weights sufficient, or must the winner's\npackage include training code that reproduces them?</p>",
+   "replies": [
+    {
+     "id": 3538804,
+     "authorName": "Marie Killian",
+     "postDate": "2026-10-14T19:59:50.950Z",
+     "content": "<p>Hi <a href=\"/abhinavkumar93\" target=\"_blank\">@abhinavkumar93</a> ! </p>\n<p>Use of public competition datasets and code shared by other competitors (including code files inside public models) is allowed, provided they come from permissible sources and comply with applicable licensing requirements. </p>\n<p>For pretrained model weights, citing or linking the weights alone is not sufficient. The original training code and access to the permitted training data needed to reproduce them must also be available.</p>"
+    }
+   ]
+  },
+  {
+   "id": 3529574,
+   "authorName": "Marie Killian",
+   "postDate": "2026-09-28T14:46:55.437Z",
+   "content": "<p>We've clarified 2 and 3:</p>\n<p>2: The live scorer is identical to the published casmi-mean-reciprocal-rank v13. It has not changed. We are investigating the concerns raised in the thread you referenced.</p>\n<p>3: The P100s have been sunsetted. Here's a post with the announcement and suggestions of alternative options. (<a href=\"https://www.kaggle.com/discussions/product-announcements/735239\" target=\"_blank\">https://www.kaggle.com/discussions/product-announcements/735239</a>)</p>"
+  },
+  {
+   "id": 3527952,
+   "authorName": "David Healey",
+   "postDate": "2026-09-25T04:15:57.890Z",
+   "content": "<p>I will address #1, and we'll double check with the Kaggle hosts on #2 and #3.</p>\n<p>Yes, any open source models trained on train.parquet are fair game.  train.parquet is compiled from open source libraries and we are essentially just redistributing them with some minor touching up and normalization.  </p>"
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

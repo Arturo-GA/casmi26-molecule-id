@@ -1,0 +1,15 @@
+Referencias metodológicas, consultadas 2026-11-02:
+
+matchms, documentación oficial CosineGreedy:
+https://matchms.readthedocs.io/en/latest/api/matchms.similarity.CosineGreedy.html
+Describe emparejamiento de picos greedy por tolerancia y su diferencia con asignación
+óptima. R24 implementa una tolerancia ppm+Da explícita y parámetros propios fijados.
+
+Li et al., Nature Methods (2021), definición de similitud de entropía:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11492813/
+Se usa únicamente la expresión matemática de divergencia Jensen-Shannon sin
+ponderación entrenada. No se descargan ni utilizan los datos NIST del artículo,
+sus resultados como etiquetas, pesos entrenados ni búsqueda de hiperparámetros.
+
+Datos del estudio: train.parquet oficial presente en el proyecto, con procedencia
+por ingest_lib. Clave de métrica: tools/metric_key.py y tabla E00 precomputada.

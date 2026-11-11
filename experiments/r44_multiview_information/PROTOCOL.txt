@@ -1,0 +1,44 @@
+R44 — Informacion complementaria entre espectros reales de una misma molecula.
+Piloto antes de entrenar un combinador profundo. La red R34 queda congelada.
+No es un nuevo submission ni reconstruccion de novo.
+
+PANEL
+Solo las2095consultas de calibracion internaA deR36, ya observadas. B2001 y las
+reservas permanecen fuera de este piloto. Mantener EXACTAMENTE las listas abiertas
+R36 y la misma penalizacion de masa16. Los espectros originales del par siempre
+entran. Anadir hasta4mediciones reales adicionales de la MISMA identidad, distintas
+por registro; restringir instrumento a los presentes en el par original. Elegir
+primero condiciones distintas (aducto/instrumento/CE), luego otras replicas, con
+desempate por hash de firma espectral. Ninguna calidad basada en respuesta nueva.
+Si un par repite un registro, su promedio original se reproduce, pero la lista
+ampliada lo contiene una sola vez. Maximo6mediciones unicas por consulta.
+
+PREDICCIONES Y COMPARADORES
+Inferir R34 por espectro, sin respuestas; guardar logits, representacion320 y
+propiedades105. Original: promedio del par viejo. Real: promedio de hasta6vistas.
+Conservar el promedio original cacheado para evitar que diferencias numericas de
+batch se confundan con ganancia: ponderarlo por sus registros unicos y sumar solo
+las vistas nuevas. Recalcular el par para auditar concordancia de logits <.002.
+Ambos usan mismos candidatos/masa. Diagnosticos oraculares: mejor espectro original
+y mejor espectro entre todas las mediciones, ELEGIDOS CON RESPUESTA SOLO DESPUES
+de congelar predicciones. No se presentan como modelos ni se pueden enviar.
+Control individual uniforme: esperanza del acierto de una vista elegida al azar.
+Reportar tambien consultas cuyo par es timsTOF y dispone de vistas adicionales.
+
+DECISION FIJADA ANTES DE RESULTADOS
+Hay senal real de promedio multivista si deltaMRR>=.005 e IC95por scaffold>0 en
+el estrato timsTOF con vistas adicionales y MRRglobal no cae mas de.005.
+Si no, un oraculo mejor espectro ampliado menos oraculo mejor original>=.02 con
+al menos500consultas multivista justifica UN piloto de combinacion aprendida,
+no demuestra inferibilidad de la eleccion ni autoriza por si solo una submission.
+Si ambos fallan, cambiar de hipotesis y no extraer un cache gigante para entrenar.
+No buscar pesos, energias ganadoras ni subgrupos adicionales en base a resultados.
+
+LIMITES
+El panel y pesos ya tienen exposicion de desarrollo; la seleccion de R32 por
+precursor_error_ppm limita cobertura. No es incremento sobre0.480. No simulamos
+nuevas colisiones ni asignamos espectros a estructuras generadas. Los IDs solo
+agrupan mediciones, nunca entran como predictores.
+CPU1/GPUlocal hasta6GiB, disco>=20GiB. Una inferencia corta; sin nuevos pesos,
+NIST ni reservas. ETA20-40min incluida revision. Auditar promedio original contra
+cache antes de interpretar resultados.

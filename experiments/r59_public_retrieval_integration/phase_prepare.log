@@ -1,0 +1,51 @@
+POOLS 1 /512 new_keys 104
+POOLS 17 /512 new_keys 1568
+POOLS 33 /512 new_keys 3022
+POOLS 49 /512 new_keys 4346
+POOLS 65 /512 new_keys 5763
+POOLS 81 /512 new_keys 7109
+POOLS 97 /512 new_keys 8493
+POOLS 113 /512 new_keys 10032
+POOLS 129 /512 new_keys 11522
+POOLS 145 /512 new_keys 12728
+POOLS 161 /512 new_keys 14291
+POOLS 177 /512 new_keys 15623
+POOLS 193 /512 new_keys 17154
+POOLS 209 /512 new_keys 18566
+POOLS 225 /512 new_keys 19721
+POOLS 241 /512 new_keys 20956
+POOLS 257 /512 new_keys 22264
+POOLS 273 /512 new_keys 23707
+POOLS 289 /512 new_keys 25037
+POOLS 305 /512 new_keys 26274
+POOLS 321 /512 new_keys 27458
+POOLS 337 /512 new_keys 28992
+POOLS 353 /512 new_keys 30245
+POOLS 369 /512 new_keys 31502
+POOLS 385 /512 new_keys 32661
+POOLS 401 /512 new_keys 33821
+POOLS 417 /512 new_keys 35162
+POOLS 433 /512 new_keys 36276
+POOLS 449 /512 new_keys 37752
+POOLS 465 /512 new_keys 38778
+POOLS 481 /512 new_keys 40042
+POOLS 497 /512 new_keys 41239
+POOLS 512 /512 new_keys 42271
+PUBLIC_FP 1 / 113217 seconds 0.0
+PUBLIC_FP 501 / 113217 seconds 20.8
+PUBLIC_FP 1001 / 113217 seconds 25.0
+PUBLIC_FP 1501 / 113217 seconds 34.1
+PUBLIC_FP 2001 / 113217 seconds 45.1
+PUBLIC_FP 2501 / 113217 seconds 59.1
+PUBLIC_FP 3001 / 113217 seconds 64.2
+PUBLIC_FP 3501 / 113217 seconds 69.9
+PUBLIC_FP 4001 / 113217 seconds 78.0
+PUBLIC_FP 4501 / 113217 seconds 83.4
+Traceback (most recent call last):
+  File "C:\Kaggle\CASMI 2026\experiments\r59_public_retrieval_integration\prepare.py", line 99, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Kaggle\CASMI 2026\experiments\r59_public_retrieval_integration\prepare.py", line 72, in main
+    result=features.structure(smiles,cfg['fp_bits']);assert result[0]==key_by_smiles[smiles]
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

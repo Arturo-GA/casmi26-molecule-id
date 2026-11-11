@@ -1,0 +1,3 @@
+### Stage 2 · neural spectrum&nbsp;&harr;&nbsp;structure scores
+
+The scorer of the 0.466 notebooks embeds every query spectrum of a molecule and every candidate structure in a shared space, adds a predicted-fingerprint match, and averages over the molecule's spectra. It runs after the pipeline process has exited, so it has the GPU to itself, and it scores exactly the candidates of the exported lists. When the chosen variant uses the tail rescue (and in the commit run, for the figures), the same scorer also rates up to 12 candidates per molecule that the pipeline had ranked just outside its list: the fusion overflow, Engine 2, the Engine 1 tail and the PubChem channel, de-duplicated with the pipeline's copy of the official metric identity.

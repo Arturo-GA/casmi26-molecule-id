@@ -1,0 +1,28 @@
+{
+  "seed": 65069,
+  "head_seed": 65065,
+  "arms": [
+    "ordinary",
+    "pair_frozen",
+    "pair_unfrozen"
+  ],
+  "epochs": 3,
+  "steps": 1152,
+  "pairs_per_batch": 4,
+  "head_lr": 0.0002,
+  "encoder_lr": 2e-05,
+  "weight_decay": 0.01,
+  "foreach": false,
+  "ranking_weight": 0.1,
+  "temperature": 10.0,
+  "distillation_weight": 0.1,
+  "clip_norm": 1.0,
+  "encoder_sha256": "819be4da19b01203f7a39b24743c32f636b7c406877dc96820d3186a528fa0e9",
+  "head_sha256": "111a909d6d2b4b4ffc936a625424d107f3848f2c383fd6b00cd96a07081d0f68",
+  "max_runtime_seconds": 7200,
+  "encoder_eval_mode": true,
+  "trainable_encoder_prefix": "global_.layers.3.",
+  "selection": "fixed_final_endpoint",
+  "max_gpu_gib": 6,
+  "min_free_disk_gib": 20
+}

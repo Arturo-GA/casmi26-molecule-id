@@ -1,0 +1,24 @@
+{
+  "case_id": "Z050",
+  "ranked_prefix": [
+    "C02",
+    "C01",
+    "C03"
+  ],
+  "individual_review": true,
+  "labels_seen": false,
+  "confidence": 0.57,
+  "evidence_summary": "328.166 to 298.156 is formaldehyde-sized loss, favoring an accessible hydroxymethyl group. The 230.093 to 213.067 ammonia loss fixes the common heteroaryl benzamide half.",
+  "rival_comparison": "C02 has a direct hydroxymethyl substituent on cyclobutane, while C01 has a hydroxyethyl substituent on cyclopropane; C03 embeds the hydroxyl in the ring. C02 also modestly improves both simulated scores and the neural score.",
+  "counterevidence": "C01's hydroxyethyl chain can also undergo formaldehyde loss, and the base engines prefer C01. This is a weakly discriminating correction, not a unique structural deduction.",
+  "uncertainty": "Promote C02 cautiously; C01 remains a very close alternative and this example should not become a high-confidence training target.",
+  "observations": [
+    {
+      "candidate_id": "C02",
+      "view_id": "V1",
+      "observation": "At 20 eV, 298.1562 has 0.30 relative intensity from precursor 328.1663, a 30.0101 Da loss."
+    }
+  ],
+  "recorded_utc": "2026-11-02T04:49:33.849294+00:00",
+  "authored_batch_sha256": "d43f0902225445036284f5ca19e14c438e432804be3f94f51418d583cc124e39"
+}

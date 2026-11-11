@@ -1,0 +1,36 @@
+FINALIZADO Y AUDITADO 2026-10-30T17:43:58.103657+00:00. Ver RESULTS.txt.
+Registro historico del lanzamiento:
+
+R8 PHYSICAL EVIDENCE — lanzado 2026-10-30, version 1 privada.
+https://www.kaggle.com/code/jarturo/casmi26-r8-physical-evidence-gpu
+
+Estado remoto confirmado RUNNING. Preflight local y Kaggle CUDA PASS,
+incluyendo reanudacion exacta e invariantes candidato/vista/mascaras.
+Nueve cabezas previstas: tres semillas x cobertura / diferencial / barajado.
+Se anaden scores residuales acotados a los tres checkpoints R6 congelados.
+
+Objetivo: comprobar si la evidencia que distingue candidatos, incluidas
+contradicciones y corroboracion entre adquisiciones, aporta mas que contar
+picos explicados. La enumeracion de fragmentos no predice un espectro real.
+Control barajado dentro de formula evita atribuir ganancia solo a capacidad.
+
+RTX 5070 Ti local autorizada: calculo de matching y empaquetado 245.75 s,
+memoria GPU de tensores pico 0.604 GiB. 8192 coincidencias comparadas con CPU
+exactamente iguales. 212083 estructuras soportadas, sin fallos de masa;
+45739 consultas y 2393255 filas candidatas. Extraccion sin usar etiquetas.
+Primer intento local fallo por resta de bool; corregido y validado antes
+de lanzar Kaggle. No hubo corrida Kaggle fallida por ese error.
+
+Estimacion anunciada: 30–90 minutos. Timeout 3 horas, entrenamiento 2 h 30.
+Benchmark y progreso real se guardan en resource_plan_remote.json y logs.
+Tres brazos y tres semillas, seleccion de epoca solo con validacion.
+
+Primaria diferencial - cobertura en Enveda1000. Se exige superar R6 y el
+control barajado, estabilidad entre semillas y no deterioro externo741.
+Panel R6 reutilizado: exploratorio, no confirmacion independiente.
+Ver PROTOCOL.txt y feature_audit.json. Sin submissions, NIST ni predictor
+molecule_id. Sin push GitHub ni automatizacion recurrente. No duplicar push.
+
+Benchmark remoto PASS: dos workers,24epocasmax,9cabezas;776.3srestantes
+conservadores (~13min). Estimacion revisada comunicada:10–15min restantes.
+La cache inicial de R6 tomo86.88s. Los tres brazos usan la misma capacidad.

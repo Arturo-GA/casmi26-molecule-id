@@ -1,0 +1,150 @@
+R69 ENGINE2 PRODUCER — INDEPENDENT TECHNICAL REVIEW
+2026-11-06 UTC; source inspection and synthetic CPU tests only.
+Status: PASS_INDEPENDENT_FROZEN_PACKAGE_REVIEW.
+Actual producer implementation/source pins, safe panel and frozen package bound.
+No labels, reserves, scientific predictions or private panel ledger read.
+
+Exact source
+public_0480.ipynb dd60e6df82856ddb055d8ad8c8a6399d6e7d318fe242a83a0b196a9574c6be64
+frozen source d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88
+Minimum self-contained frozen sequence: [2,5,26,28,30,32].
+2 installs/verifies official RDKit;5 defines FOLD/POP;26 imports the parent names
+and verifies public setup/assets;28 verifies runtime;30 decides full-vs-smoke;
+32 emits and executes the four standalone public Engine2 sources.
+Cells3/4 and display-only6..20 are unnecessary;21..25/29/31 are comments.
+27 patches ONLY the later main Engine1 code tree, unused by Engine2.
+No train/query response table needs to be read by the parent for these cells.
+
+Routing/bootstrap requirements
+Override COMP immediately after26, BEFORE28; change28's allowed path assertion
+to the exact fresh working competition path. Require IS_RERUN=true and unchanged
+COMP after30, otherwise its public smoke switch silently selects12 queries.
+Keep exact train source symlink and fresh query/sample bytes pinned.
+Before32 verify all actual Engine2 assets, especially the FP model glob (the
+public eng_runner does not explicitly reject an empty fp_models list), the two
+ranker training archives and catalogue arrays/metadata. Cell26's V4 manifest
+does not by itself establish all independent Engine2 assets.
+Cell26 also checks fold0/PubChem priors and simulator wheel though this producer
+does not score those channels. Keep the necessary public attachments or record
+and test any setup-only extraction; do not let a missing simulator dependency
+stop the run after an expensive computation.
+Official RDKit must be installed before importing any chemistry implementation;
+source preflight itself must not initialize CUDA. Parent sitecustomize can import
+Torch but must not allocate/init CUDA. CPU1 variables and payload PYTHONPATH must
+propagate to the source subprocess. Original R68_PAYLOAD variable is still needed
+if the exact pinned mask hook uses that name.
+
+Identity/candidate contracts
+The new component_mask changes only20/12 to40/24; keep its alias/global identity
+closure and no per-query identity mapping. Its delegated legacy CSR helpers do
+not execute legacy query_count312 configuration because blocked_smiles and
+expected_count are overridden. Engine2 removes the global closure before index,
+direct/analog lookup and pool selection, preserving original pool indices.
+Fresh caches cannot use R68 input hashes. Predesignate one producer, then record
+single shared computation, complete actual source/asset/input/receipt hashes and
+load the exact same output in both arms. Do not claim two-run equivalence.
+Empty mass windows are legitimate: forty audited records can produce fewer than
+forty exported ENG lists. Preserve all source record checks and require ENG IDs
+equal exactly the records with candidates. No invented lists. Public temporary
+make_submissions pads CCO internally, while eng_lists omits empty scored records;
+the existing mask checks that filler too. Do not confuse these two artifacts.
+Record the unchanged public ranker refit as executed; it is not new experimental
+training, but a blanket 'no training executed' would be false.
+
+Tests completed
+experiments/r69_fresh_mass_confirmation/checks/reviewer_source_dependencies.py
+  Stdlib-only, pinned notebook/B64 extraction, compilation of all six cells and
+  four embedded scripts; no unresolved module-level global dependencies.
+  It does not execute bootstrap, nested functions, models or mounted assets.
+checks/reviewer_empty_window_contract.py
+  Actual unchanged engine2_mask coverage guard on40 synthetic identities/60 rows,
+  37 nonempty exports and3 empty records: PASS. Missing/duplicate record, invalid
+  mass on empty record, forbidden recovery, invented empty export and omitted
+  nonempty export all fail closed. No model or real queries.
+  Module SHA65f2cf55bbd2646bfd69d097fa4a08b7da691d3ca9c1827b95296196a8e6046e.
+JSON receipts adjacent to both scripts. No production code changed by reviewer.
+
+Remaining before producer release
+Review actual implementation and frozen payload, rerun its technical tests and
+source checks on both supported Python AST runtimes when practical. Verify exact
+40 fresh IDs/spectrum count, matching sample/order, new mask24 and source receipts
+through safe schemas/manifests; no response values. Confirm single-origin output
+contract handles empties, subprocess nonzero/error cannot be swallowed, sources
+recorded after patches, no stale output reuse, sufficient deadline and CPU1.
+GPU execution, capacity and new data chemistry cannot be proven by AST tests.
+
+IMPLEMENTATION REVIEW UPDATE (before package freeze)
+Reviewed engine2_producer.py, producer_preflight.py and kernel_template.py.
+Actual implementation follows the minimal chain, overrides COMP at the correct
+point and rejects smoke12, keeps official chemistry installation before Engine2,
+propagates CPU1/PYTHONPATH, requires new output directories, stops exactly after32
+and reports a new single origin/public ranker refit. Child nonzero status now
+fails despite the public source's try/except. It also verifies PubChemLite was
+actually included, complete40 mask records and all emitted child source hashes.
+Complete feature-schema/peak-array validation was added before expensive work.
+Known placeholder outputs never satisfy the final coverage guard.
+
+Independent checks/reviewer_producer_preflight.py PASS on3.12.15 and3.13.15:
+all FOUR emitted child computation files equal the actual R68v2 emitted bytes.
+The changed outer32 contains validation/routing only. Receipts are
+reviewer_producer_preflight_py312.json and reviewer_producer_preflight_py313.json.
+3.13 uses an explicit NumPy import stub which fails on numerical access; this
+proves source portability only, not numerical execution on that interpreter.
+Implementer's six CPU fixture tests inspected: actual outer28/30/32 executed with
+model subprocess stub, real40 coverage including all-empty, missing-record and
+smoke rejection, plus schema/peak-array mutations. Bootstrap2/5/26 are explicitly
+stubbed, so real attached asset/runtime checks remain mandatory.
+
+Historical asset contract was reviewed with root: only train and the two ranker
+archives have prior full Engine2 hashes available. Verify that partial mapping
+explicitly and record historical_full_roster_verified=false. All other Engine2
+assets get fresh full observed hashes, shared by future paired consumers; do
+not invent a historical equality test. V3 fpnet0/1 are separate main/PubChem
+models and do not substitute for Engine2's fp_*.pt asset roster.
+This partial-pin implementation/test and final package/curator safe manifest
+remain pending at this update. No producer execution or network use by reviewer.
+
+FINAL SOURCE / INPUT CONTRACT UPDATE
+Partial historical pins now have an explicit argument/schema. Independent
+reviewer_partial_asset_contract.py uses15 tiny synthetic files only; verifies
+train and the two rank archives, while historical_full_roster_verified=false.
+Bad hash, unknown historical key and a partial map passed as full roster all
+fail closed. Current producer SHA:
+5ea1a8af786443665808c5784940dc5ca66855513d4f27af555c4fa2b0e19015.
+Reviewer source-preflight tests repeated on3.12/3.13 after the changes; all four
+emitted computation sources still equal the original R68v2 runtime files.
+
+Neutral-mass check now extracts only the exact public constants/function from
+pinned pv.py, no model imports. It preserves finite-subset/median behavior and
+rejects unsupported-only queries before expensive setup. Reviewed the updated
+seven-test owner suite/receipt and REAL_QUERY_INPUT_PREFLIGHT.json:40 queries,
+137 spectra,137 recognized records. No prediction or answer access involved.
+Safe manifest aggregate/schema reviewed:40/137,24 withdrawal groups,16 controls,
+zero R67/R68 identity/scaffold overlap, no query-to-identity mapping. Full public
+weight/ranker exposure is explicitly declared and must remain in conclusions.
+Safe query SHA1d702283330e81846661ee46b0f3b47fad69b594e394f94fbedd018f345041fa;
+safe sample SHA4c3f9760e90230b240f87a6a969ea801da10239c2b652e9481010c5fa785b610.
+Only the custodian contract exists for the actual mask at this point; runtime
+must verify all24 groups and all40 records. The review has not proven GPU/runtime
+asset availability; prelaunch manifest checks and mandatory runtime pins remain.
+No identified source blocker. Do not modify these sources after package binding
+without recomputing affected hashes/tests. No production edits/launch by reviewer.
+
+FINAL FROZEN PACKAGE BINDING PASS
+Reviewer checks/reviewer_frozen_package.py completed on the actual upload/launch.
+Manifest05d8b54d7a0309401ec08b73400dbc47c9c43d2bdc934f54ce72ecc02245b72d.
+Kernelde07c0a1d66473417568086a9c0711c19d92e2162fbaffa4095493cb78944706.
+All15 allowlisted payload files exactly match manifest and reviewed source;
+metadata is private/GPU enabled/internet disabled. Safe-manifest90af75dd...,
+preparation-auditf6649247... and PANEL_FREEZE589b1f3a... bindings verified.
+The frozen wrapper additionally requires exactly fp_merged_m1.pt and fp_single_s2.pt
+BEFORE spawning the producer; no extra checkpoint can silently expand the bank.
+Pinned historical comparison remains only the three explicit full-hash assets.
+Source preflight on the actual payload equals the builder's receipt exactly.
+Root removed the sole unmanifested upload/__pycache__ directory; final strict
+check confirms no unlisted payload entries. Manifested files stayed unchanged.
+Receipt: experiments/r69_fresh_mass_confirmation/checks/reviewer_frozen_package.json.
+
+This is a technical prelaunch review, not evidence of completed GPU inference.
+Runtime asset pins, numerical execution,40 query receipts and24 withdrawal groups
+remain mandatory. No local/global claim of truly unseen molecular generalization.

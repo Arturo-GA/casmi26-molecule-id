@@ -1,0 +1,91 @@
+R67B — revisión independiente de runtime, sin respuestas
+2026-11-05. Solo OUTPUT_FREEZE y sus cuatro outputs, recibo y predicciones ciegas.
+No se leyó evaluación, answers ni archivos privados. No se ejecutó GPU.
+
+Integridad
+El SHA del recibo coincide con OUTPUT_FREEZE:
+9e83da62d1c964efafa06e6f8f9c140a6c0a41e2a19dee4131fbb6fb9a8d7ec9.
+Los cuatro hashes de outputs coinciden.20consultas x3brazos=60filas únicas.
+Duración713.55s(11min54s), menor que5400s. Dos replays originales/observador con
+paridad exacta. Todas las trazas audit_complete=True; ninguna generación omitida.
+Máscara PASS_ENGINE1_ONLY:3170espectros retirados tanto de main como de extensión;
+62chequeos de semillas(60brazos+2replays),124ventanas;0identidades prohibidas.
+
+Efectos observados, sin atribuir aciertos
+                       original    masa corregida    orden inverso
+Generados aceptados       670             677              676
+Consultas con generados    14              15               14
+Generados en top25         187             194              188
+SMILES brutos devueltos    979             948             1000
+Rechazados por masa        110              72              124
+Aplicaciones de reacción 1771            1748             2410
+
+Las tres variantes usaron exactamente los mismos120padres, seis por consulta,
+en idéntico orden y similitudes, y recuperaron los mismos1733candidatos de catálogo.
+Por tanto la comparación aisló las reparaciones preinscritas, no otros padres.
+
+mass_delta_only:7claves generadas nuevas en una consulta, ninguna perdida. Las7
+llegan a top25 de componente y ninguna desplaza a un miembro anterior porque había
+espacio; cambia el primer lugar en esa consulta. NO sabemos aquí si mejora o empeora
+exactitud. Las7se identifican como corrected_carboxyl_CH3_mass. Los38rechazos por
+masa eliminados pertenecían a combinaciones con carboxyl_CH3; no cambió otra regla.
+
+reverse_order_only:6claves generadas nuevas en4consultas, ninguna perdida.2nuevas
+llegan a top25 y2candidatos anteriores salen. Cambia el orden top25 en5consultas,
+sin cambiar ningún top1. Hay7aceptaciones por rutas inversas, pero solo6claves
+nuevas: una estructura antes aceptada desde otro padre pasa a aceptarse antes por
+una ruta inversa, cambiando procedencia/features. Esto explica por qué las features
+y el ranking pueden variar sin cambio de conjunto; no es prueba de un bug.
+El coste de aplicaciones sube639(+36.1%) para6claves nuevas. No comparar latencias
+de brazos como benchmark justo: el primer brazo paga caches/JIT fríos compartidos.
+
+Qué límites importaron
+Límite60brutos/padre alcanzado9/8/9veces(original/masa/inverso), en5/4/5consultas.
+Los productos únicos acumulados antes del corte fueron1319/1284/1340; el corte dejó
+fuera340/336/340SMILES brutos ya construidos. No sabemos si esos descartes cumplen
+masa/clave ni si contienen respuestas; no llamarlos moléculas correctas perdidas.
+Ningún padre agotó800aplicaciones(max123original,169inverso).
+Ninguna consulta alcanzó150aceptados(max128original,129inverso).
+Por ello subir800o150no está motivado por esta corrida. El presupuesto60 sí es una
+hipótesis real, pero cambiarlo no resolvería consultas cuyos padres no producen nada.
+
+Dónde faltan propuestas
+Original:59/120padres no tienen ninguna combinación cuya masa declarada sea
+compatible;17tienen combinaciones pero0SMILES brutos; solo44devuelven productos.
+La mediana de productos por padre es0. La similitud mínima de los padres elegidos
+fue0.328, mediana0.651: no se trata simplemente de padres por debajo del umbral0.3.
+Seis consultas no generan nada: en2no hay combinaciones de masa en ninguno de sus
+seis padres; en4sí hay combinaciones pero ninguna reacción da producto bruto.
+Masa corregida resuelve únicamente una de esas cuatro situaciones; orden inverso
+no reduce el número de consultas sin propuestas.
+
+Tras corregir carboxyl_CH3 quedan72rechazos de masa.57incluyen dedeoxyhexose,
+8malonyl_O+demalonyl,6depentose+demethoxy,1prenyl_O+deprenyl. Son pistas para
+contratos químicos por contexto; no autoriza modificar en bloque los deltas ni
+asumir que los72corresponden a estructuras correctas.
+
+Siguiente experimento justificado antes de ampliar modelos
+Seleccionar padres con factibilidad de masa antes del corte de seis: entre los
+mismos100análogos espectrales, tomar los primeros6 con sim>=0.3 y al menos una
+combinación de1/2pasos compatible con masa observada. Mantener la gramática ORIGINAL,
+los límites60/150/800 y el ranker; no combinar con R67Bfix para atribución clara.
+Mantener E._last_an completo para familias/propagación: solo cambia la semilla de
+generación, no el canal de análogos. Registrar los100para cuantificar reemplazos.
+Esta prueba tiene una causa observable(59padres improductivos por masa), usa datos
+de consulta y del padre, y no requiere conocer respuestas ni dificultad del grupo.
+
+Alternativa posterior separada: comparar selección de60productos después de filtros
+contra60brutos, con mismo presupuesto de reacción y contador de desplazamientos.
+No mezclarlo ahora con cambio de padres, reparaciones de masa y orden inverso.
+
+Decisión científica pendiente del evaluador autorizado
+Este informe ciego no puede aplicar el gate de «respuesta retirada nueva». El
+evaluador debe medirlo contra las predicciones YA congeladas, sin retocar brazos.
+Solo si lo cumple se justifica integración completa emparejada. Ni número de
+propuestas ni presencia en top25demuestran incremento sobre0.480 o avance a0.500.
+
+Reproducción y evidencia
+research/r67b_generation_repairs/review_runtime_blind.py
+research/r67b_generation_repairs/RUNTIME_REVIEW_COUNTS.json
+El JSON contiene histogramas, combos y conteos por IDopaco; ningún resultado de
+acierto ni dato de evaluación fue cargado por este análisis.

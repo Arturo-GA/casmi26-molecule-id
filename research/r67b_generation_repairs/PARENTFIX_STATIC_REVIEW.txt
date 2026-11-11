@@ -1,0 +1,53 @@
+R67B — auditoría estática de Parentfix V3, 5 noviembre 2026
+
+Resultado: NO es una reparación del generador de análogos. 'Parent' se refiere
+al notebook padre y a conservar exactamente su submission. No aporta correcciones
+para carboxyl_CH3, orden de transformaciones, selección de padres químicos o caps.
+
+Fuente pública leída:
+https://www.kaggle.com/code/ayodejiibrahimlateef/casmi26-n480-control-parentfix-v3
+
+Adquisición: KaggleApi.kernels_pull con metadata=True. Solo 782532 bytes de
+notebook y 1157 de metadatos; no datasets, pesos, outputs ni ejecución de celdas.
+Cache: research/r67b_generation_repairs/parentfix_v3/.
+Notebook SHA256:
+a9187d6b5e46b71334cc4d3c77b993cc9010330f0d4796930ab184f22f701511
+
+VERIFICACIÓN ESTÁTICA
+
+inspect_static.py analiza el AST y extrae únicamente literales de código fuente,
+sin exec/eval de programas. STATIC_CHECKS.json registra hashes y equivalencias.
+
+- 13/13 celdas encapsuladas _n480_parent_source coinciden byte a byte con las
+  celdas operativas de nuestra fuente .480 pinneada.
+- El notebook congelado B64 es idéntico, SHA256
+  d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88.
+- En celda 15 el argumento activo es --mode n50_control.
+- decoded/helper.py:338-342 devuelve base.copy() sin cambiar candidatos/rangos.
+- decoded/helper.py:419-421 copia parent_path a output_path con shutil.copyfile;
+  preserva bytes, no solo equivalencia de filas.
+- En caso de excepción de la política, la celda 15 restaura _parent_bytes.
+- El scorer compacto está tras if False; las variantes neural/publiclean,
+  retrainedlean y políticas de cola existen como código pero NO están activas.
+
+Lo distinto del wrapper es ingeniería de transporte/verificación:
+selección del directorio de competencia, comprobación de formato/orden/IDs,
+hashes del código padre, modo de archivo visible sin inferencia completa,
+recibos de política, conservación del primer candidato y fallback al padre.
+Esto puede ser útil como ejemplo de binding por identidad y de trazabilidad,
+pero no añade evidencia molecular ni capacidad generativa en su modo activo.
+
+LIMITACIONES Y DECISIÓN
+
+Las fuentes embebidas iguales no garantizan inputs iguales. El notebook adjunta
+datasets cuyos contenidos/versiones no se descargaron aquí. Los metadatos también
+incluyen kernel_sources ['deleted/142141665']; no se verificó acceso/resolución.
+Por tanto no se certifica reproducibilidad end-to-end ni su score. '0.480' en el
+recibo es una cadena declarada por el autor, no una medición de esta auditoría.
+
+No se encontró parche de generación en el código público inspeccionado. Cualquier
+cambio hipotético de módulos dentro de datasets sería una afirmación adicional
+que exigiría comparar esos módulos; no hay evidencia de ello en este wrapper.
+Nuestro piloto puede continuar con las dos reparaciones verificadas sin asumir
+que duplica una mejora publicada en Parentfix V3. No gastar GPU replicando este
+control sin otro objetivo: su política activa conserva exactamente al padre.

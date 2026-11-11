@@ -1,0 +1,333 @@
+{
+  "status": "PASS_REVIEW_KNOWN_SOFTWARE_FIXTURES",
+  "rdkit": "2026.03.3",
+  "cpu_threads": 1,
+  "gpu": false,
+  "probe_results_sha256": "bf71a27269cb39d000707f98eae53734b89b923c7eed50e6fe93706b867817af",
+  "cases": {
+    "mass_case": [
+      {
+        "variant": "original",
+        "raw_count": 0,
+        "mass_passing_count": 0,
+        "target_survives": false,
+        "rows": [],
+        "excluded_catalogue_keys": "not tested; deliberately no catalogue/analogue retrieval"
+      },
+      {
+        "variant": "mass_delta_only",
+        "raw_count": 1,
+        "mass_passing_count": 1,
+        "target_survives": true,
+        "rows": [
+          {
+            "raw": "O=C(O)c1ccccc1",
+            "standardized": "O=C(O)c1ccccc1",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": true
+          }
+        ],
+        "excluded_catalogue_keys": "not tested; deliberately no catalogue/analogue retrieval"
+      }
+    ],
+    "order_case": [
+      {
+        "variant": "original",
+        "raw_count": 3,
+        "mass_passing_count": 3,
+        "target_survives": false,
+        "rows": [
+          {
+            "raw": "Cc1ccccc1O",
+            "standardized": "Cc1ccccc1O",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": false
+          },
+          {
+            "raw": "Cc1cccc(O)c1",
+            "standardized": "Cc1cccc(O)c1",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": false
+          },
+          {
+            "raw": "Cc1ccc(O)cc1",
+            "standardized": "Cc1ccc(O)cc1",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": false
+          }
+        ],
+        "excluded_catalogue_keys": "not tested; deliberately no catalogue/analogue retrieval"
+      },
+      {
+        "variant": "both_orders_only",
+        "raw_count": 4,
+        "mass_passing_count": 4,
+        "target_survives": true,
+        "rows": [
+          {
+            "raw": "Cc1ccccc1O",
+            "standardized": "Cc1ccccc1O",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": false
+          },
+          {
+            "raw": "Cc1cccc(O)c1",
+            "standardized": "Cc1cccc(O)c1",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": false
+          },
+          {
+            "raw": "Cc1ccc(O)cc1",
+            "standardized": "Cc1ccc(O)cc1",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": false
+          },
+          {
+            "raw": "COc1ccccc1",
+            "standardized": "COc1ccccc1",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": true
+          }
+        ],
+        "excluded_catalogue_keys": "not tested; deliberately no catalogue/analogue retrieval"
+      }
+    ],
+    "control": [
+      {
+        "variant": "original",
+        "raw_count": 1,
+        "mass_passing_count": 1,
+        "target_survives": true,
+        "rows": [
+          {
+            "raw": "Oc1ccccc1",
+            "standardized": "Oc1ccccc1",
+            "key_valid": true,
+            "mass_pass": true,
+            "raw_fingerprint_available": true,
+            "target_after_actual_helpers": true
+          }
+        ],
+        "excluded_catalogue_keys": "not tested; deliberately no catalogue/analogue retrieval"
+      }
+    ]
+  },
+  "mismatches_after_standardization": [
+    {
+      "rule": "carboxyl_CH3",
+      "parent": "Cc1ccccc1",
+      "raw_product": "O=C(O)c1ccccc1",
+      "standardized_product": "O=C(O)c1ccccc1",
+      "standardized_mass_error_da": -2.015650063199992,
+      "still_mismatch": true
+    },
+    {
+      "rule": "carboxyl_CH3",
+      "parent": "COc1ccccc1",
+      "raw_product": "O=C(O)Oc1ccccc1",
+      "standardized_product": "O=C(O)Oc1ccccc1",
+      "standardized_mass_error_da": -2.0156500632000203,
+      "still_mismatch": true
+    },
+    {
+      "rule": "carboxyl_CH3",
+      "parent": "CNc1ccccc1",
+      "raw_product": "O=C(O)Nc1ccccc1",
+      "standardized_product": "O=C(O)Nc1ccccc1",
+      "standardized_mass_error_da": -2.015650063199992,
+      "still_mismatch": true
+    },
+    {
+      "rule": "dehexose",
+      "parent": "O=C(O)C1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_product": "Oc1ccccc1",
+      "standardized_product": "Oc1ccccc1",
+      "standardized_mass_error_da": -13.979264557300041,
+      "still_mismatch": true
+    },
+    {
+      "rule": "dehexose2",
+      "parent": "O=C(O)C1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_product": "Oc1ccccc1",
+      "standardized_product": "Oc1ccccc1",
+      "standardized_mass_error_da": -13.979264557300041,
+      "still_mismatch": true
+    },
+    {
+      "rule": "depentose",
+      "parent": "OCC1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_product": "Oc1ccccc1",
+      "standardized_product": "Oc1ccccc1",
+      "standardized_mass_error_da": -30.01056468504001,
+      "still_mismatch": true
+    },
+    {
+      "rule": "depentose",
+      "parent": "CC1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_product": "Oc1ccccc1",
+      "standardized_product": "Oc1ccccc1",
+      "standardized_mass_error_da": -14.015650065040006,
+      "still_mismatch": true
+    },
+    {
+      "rule": "dedeoxyhexose",
+      "parent": "OCC1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_product": "Oc1ccccc1",
+      "standardized_product": "Oc1ccccc1",
+      "standardized_mass_error_da": -15.994914620900005,
+      "still_mismatch": true
+    },
+    {
+      "rule": "dedeoxyhexose",
+      "parent": "O=C(O)C1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_product": "Oc1ccccc1",
+      "standardized_product": "Oc1ccccc1",
+      "standardized_mass_error_da": -29.974179176900037,
+      "still_mismatch": true
+    },
+    {
+      "rule": "demalonyl",
+      "parent": "O=C(O)CC(=O)Oc1ccccc1",
+      "raw_product": "O",
+      "standardized_product": "O",
+      "standardized_mass_error_da": -76.03130012906,
+      "still_mismatch": true
+    },
+    {
+      "rule": "desulfate",
+      "parent": "O=S(=O)(O)Oc1ccccc1",
+      "raw_product": "O",
+      "standardized_product": "O",
+      "standardized_mass_error_da": -76.0313001292,
+      "still_mismatch": true
+    }
+  ],
+  "all_products_in_flagged_contexts": [
+    {
+      "rule": "carboxyl_CH3",
+      "parent": "Cc1ccccc1",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "O=C(O)c1ccccc1"
+      ]
+    },
+    {
+      "rule": "carboxyl_CH3",
+      "parent": "COc1ccccc1",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "O=C(O)Oc1ccccc1"
+      ]
+    },
+    {
+      "rule": "carboxyl_CH3",
+      "parent": "CNc1ccccc1",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "O=C(O)Nc1ccccc1"
+      ]
+    },
+    {
+      "rule": "dehexose",
+      "parent": "O=C(O)C1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "Oc1ccccc1"
+      ]
+    },
+    {
+      "rule": "dehexose2",
+      "parent": "O=C(O)C1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "Oc1ccccc1"
+      ]
+    },
+    {
+      "rule": "depentose",
+      "parent": "OCC1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "Oc1ccccc1"
+      ]
+    },
+    {
+      "rule": "depentose",
+      "parent": "CC1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "Oc1ccccc1"
+      ]
+    },
+    {
+      "rule": "dedeoxyhexose",
+      "parent": "OCC1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "Oc1ccccc1"
+      ]
+    },
+    {
+      "rule": "dedeoxyhexose",
+      "parent": "O=C(O)C1OC(Oc2ccccc2)C(O)C(O)C1O",
+      "raw_products": 1,
+      "declared_delta_passing": [],
+      "declared_delta_failing": [
+        "Oc1ccccc1"
+      ]
+    },
+    {
+      "rule": "demalonyl",
+      "parent": "O=C(O)CC(=O)Oc1ccccc1",
+      "raw_products": 2,
+      "declared_delta_passing": [
+        "Oc1ccccc1"
+      ],
+      "declared_delta_failing": [
+        "O"
+      ]
+    },
+    {
+      "rule": "desulfate",
+      "parent": "O=S(=O)(O)Oc1ccccc1",
+      "raw_products": 2,
+      "declared_delta_passing": [
+        "Oc1ccccc1"
+      ],
+      "declared_delta_failing": [
+        "O"
+      ]
+    }
+  ],
+  "source_files_modified": false,
+  "original_probe_modified": false,
+  "no_dataset_labels": true,
+  "limits": [
+    "Known targets, not blind prediction.",
+    "No parent retrieval, seen-key/catalogue exclusion, graph fragments, ranker, consensus or top25 tested."
+  ]
+}

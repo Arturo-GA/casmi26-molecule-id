@@ -1,0 +1,36 @@
+R53 COMPLETE_AUDITED_DIAGNOSTIC — 4 noviembre 2026
+
+512 consultas externas R10 ya observadas; no nueva confirmacion.
+183 respuestas en primer lugar;157 en lugares2–25;39 fuera del25 pero dentro
+de las listas ampliadas;133 fuera de esas listas y del catalogo admitido R35.
+Top25=340/512;contexto ampliado=379/512. Esto es cobertura, no exactitud nueva.
+
+El catalogo train+COCONUT tiene707716identidades,pero solo82respuestas del panel:
+todas enCOCONUT yninguna entrain. R10 excluye train POR CONSTRUCCION; el resultado
+no permite decir que train sea inutil eneltest. Las82estan dentro de10/20/30ppm.
+Solo1esta fuera deltop25 yYAesta enelcontexto; ampliar nuestra busqueda a todo
+R35 no recuperaria ninguna de las133ausentes. No lanzar otro ranking/entrenamiento
+con el mismo catalogo para intentar corregir esta ausencia.
+
+La categoria133es 'ausente de este catalogo admitido', NO 'molecula desconocida',
+NO 'ausente dePubChem' yNO evidencia sobre clase3deltest. R10 es principalmente
+Orbitrap sinenergias yla competencia test es timsTOF. R10 tiene soporte opcional
+ICE/GL degradado; estos resultados no representan una corrida completa0.480.
+
+Auditoria PASS:19inputsconhash;512membresias;72ventanas comprobadas por fuerza
+bruta;se reproduce historico384con132Top1y251Top25. Tres claves ausentes deR35
+se encuentran enCOCONUTcrudo mediante coincidencia directa,conrepresentaciones
+rechazadas por elementos/componentes/carga;solo2estan entrelas133inalcanzables.
+No equivaler ausencia deInChIKeycrudo a ausencia declave metrica canonica.
+
+Incidencia de datos: R10Q_76f0c11a2af61ca79ee5 tiene etiqueta de420.371579Da,
+precursor212.201004yaducto[M+H]+: incompatible. SuLibrary_max=1.0no prueba que
+la respuesta anotada sea correcta. Se mantieneen las512ycontadores originales;
+no se elimina para inflar metricas. No corregir identidad/carga a partir de una
+suposicion. Una futura cohorte necesita controles de anotacion independientes.
+
+Decision siguiente: R54 extraera candidatos de TODO el tierPubChempublico solo
+por masa/aducto observados,sinpuerta de biblioteca ni limite5000ni5huecos;
+primero medir cobertura ycoste,antes de puntuar oentrenar. No convertir un
+aumento de cobertura oracular en una supuesta mejora de score.
+SinGPU,sinNIST,sinreservas,sinsubmission.

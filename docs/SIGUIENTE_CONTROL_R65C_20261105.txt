@@ -1,0 +1,28 @@
+Siguiente decisión R65-C — pendiente de ejecución, preparación conceptual.
+5noviembre2026. Continúa autorización de experimentos; reminders PAUSADOS.
+
+Por qué: la cabeza global mejoró sobre R63masa16 en4096, pero su control
+decontexto constante obtuvo .4184 frente a .4232. Es necesario aislar aprendizaje
+depreferencias deestructura deuncomparador condicionado aconsulta. El nulo
+externo persiste. No escalar picos/grafos ni elegir alpha sobre esos resultados.
+
+Diseño propuesto para congelar antes de ejecutar:
+- Encoder ybaseR63masa16 fijos; mismas37821consultas/candidatasmasa16/2400pasos.
+- Dos políticas de entrada deuna MISMA cabeza: G ve sus globales reales; C ve
+  siempre elcentroideFIT128, conservando logitsbase correctos. Ambas se entrenan.
+- Tres inicializaciones emparejadas. Reutilizar G65065 ya completado exactamente;
+  no repetirlo. C65065, G/C65066 yG/C65067 son los5entrenamientos nuevos.
+  Verificar fuente/config/inicialización y que el modelo candidato-solo no recibe
+  variables deconsulta en la corrección; la base sí conserva su espectro.
+- Primario diferencia media G-C por consulta enouter4096;bootstrap deesqueleto
+  sobre medias porconsulta. Reportar cada semilla: no tratar semillas como nuevas
+  moléculas. ExternalR10desarrollo igual, sin ajuste dehyperparámetros/alpha.
+- R65-A/B cuentan como selección observada, nunca comoconfirmación nueva.
+- Puerta aafinar encoder: evidencia de dependencia útil deconsulta más allá
+  deC, odiagnóstico de falta deaprendizaje en pares recíprocos que justifique una
+  intervención concreta. No aumentar capas por nulos sin cambiar información.
+
+Estimación inicial para este control:20–40min preparación/preflight y15–30min
+entrenamiento+evaluación. Recalcular con el piloto rápidoR65-A antes de lanzar.
+SinNIST, exploit deids o reservas. No submission hasta demostrar incremento
+operativo sobre el sistema público adecuado, con formato/cuota/ejecución auditados.

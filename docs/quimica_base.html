@@ -1,0 +1,586 @@
+<title>Química base para CASMI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuaderno de estudio. Indice lateral con progreso + una columna de lectura de ~68 caracteres. */
+:root {
+  --bg: #f3f6f7; --surface: #ffffff; --ink: #14262e; --muted: #56707a; --line: #d3dee2;
+  --accent: #5b3fd6; --accent-soft: #ece8fb; --casmi: #0b7a6a; --casmi-soft: #e2f3ef;
+  --try: #a35a00; --try-soft: #fbf0df;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f191d; --surface: #17242a; --ink: #e4eef1; --muted: #93aab3; --line: #2b3d45;
+  --accent: #a995ff; --accent-soft: #261f4a; --casmi: #4fd0b8; --casmi-soft: #11332e;
+  --try: #f0b45a; --try-soft: #33260f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f191d; --surface: #17242a; --ink: #e4eef1; --muted: #93aab3; --line: #2b3d45;
+  --accent: #a995ff; --accent-soft: #261f4a; --casmi: #4fd0b8; --casmi-soft: #11332e;
+  --try: #f0b45a; --try-soft: #33260f; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65 }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); font-size: 14.5px; line-height: 1.35 }
+nav.toc .brand { font-family: var(--display); font-weight: 700; font-size: 19px; margin-bottom: 4px }
+nav.toc .count { color: var(--muted); font-family: var(--mono); font-size: 12.5px; margin-bottom: 14px }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px }
+nav.toc a { display: flex; gap: 10px; padding: 6px 8px; border-radius: 6px; color: var(--ink); text-decoration: none }
+nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); outline: none }
+nav.toc .n { font-family: var(--mono); color: var(--muted); min-width: 1.4em }
+nav.toc li.done .n { color: var(--casmi) }
+nav.toc li.done .n::after { content: " ✓" }
+main { min-width: 0; max-width: 70ch }
+header.top h1 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; margin: 0 0 14px; text-wrap: balance }
+header.top p { color: var(--muted); margin: 0 0 10px }
+section.step { border-top: 1px solid var(--line); padding-top: 34px; margin-top: 44px }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }
+h2 { font-family: var(--display); font-weight: 700; font-size: 29px; line-height: 1.15; margin: 6px 0 14px; text-wrap: balance }
+h3 { font-family: var(--display); font-weight: 500; font-size: 20px; margin: 28px 0 8px }
+p { margin: 0 0 14px }
+ul, ol.plain { margin: 0 0 14px; padding-left: 22px }
+li { margin-bottom: 6px }
+code, .m { font-family: var(--mono); font-size: .92em; font-variant-numeric: tabular-nums }
+code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px }
+.key { font-size: 19px; line-height: 1.5; font-weight: 500; margin-bottom: 18px }
+.casmi, .try { padding: 14px 18px; border-radius: 8px; margin: 20px 0 }
+.casmi { background: var(--casmi-soft) }
+.try { background: var(--try-soft) }
+.casmi > b:first-child, .try > b:first-child { display: block; font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px }
+.casmi > b:first-child { color: var(--casmi) }
+.try > b:first-child { color: var(--try) }
+.casmi p:last-child, .try p:last-child, .try details:last-child { margin-bottom: 0 }
+details { margin-top: 8px }
+summary { cursor: pointer; color: var(--try); font-weight: 600 }
+summary:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.tablewrap { overflow-x: auto; margin: 16px 0 20px }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.4 }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500 }
+td.m, th.r { white-space: nowrap }
+figure { margin: 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px }
+figure .scroll { overflow-x: auto }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; line-height: 1.45 }
+svg { display: block; max-width: 100%; height: auto }
+svg text { font-family: var(--mono); fill: var(--ink) }
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; font-size: 14px; line-height: 1.35 }
+.flow div { flex: 1 1 130px; min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; background: var(--bg) }
+.flow div b { display: block; font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 3px }
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 20px 0 }
+.calc h4 { margin: 0 0 10px; font-family: var(--display); font-weight: 500; font-size: 17px }
+.calc .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end }
+.calc label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); flex: 1 1 150px; min-width: 0 }
+.calc input { font-family: var(--mono); font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); width: 100% }
+.calc .out { margin-top: 12px; font-family: var(--mono); font-size: 14.5px; line-height: 1.6; font-variant-numeric: tabular-nums; overflow-x: auto }
+.calc .out table { font-size: 14px }
+.donebar { margin-top: 26px }
+button.done { font-family: var(--body); font-size: 15px; font-weight: 600; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer }
+button.done[aria-pressed="true"] { background: var(--casmi); border-color: var(--casmi); color: var(--surface) }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px }
+  nav.toc { position: static; border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--surface) }
+  body { font-size: 16px }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <div class="brand">Química base para CASMI</div>
+  <div class="count" id="count">0 de 9 pasos completados</div>
+  <ol id="toc">
+    <li data-step="1"><a href="#p1"><span class="n">1</span><span>Átomos, enlaces y fórmula</span></a></li>
+    <li data-step="2"><a href="#p2"><span class="n">2</span><span>Leer una estructura y un SMILES</span></a></li>
+    <li data-step="3"><a href="#p3"><span class="n">3</span><span>Masa exacta y ppm</span></a></li>
+    <li data-step="4"><a href="#p4"><span class="n">4</span><span>Isómeros y tautómeros</span></a></li>
+    <li data-step="5"><a href="#p5"><span class="n">5</span><span>Grupos funcionales</span></a></li>
+    <li data-step="6"><a href="#p6"><span class="n">6</span><span>El espectrómetro y los aductos</span></a></li>
+    <li data-step="7"><a href="#p7"><span class="n">7</span><span>Fragmentación</span></a></li>
+    <li data-step="8"><a href="#p8"><span class="n">8</span><span>Familias de productos naturales</span></a></li>
+    <li data-step="9"><a href="#p9"><span class="n">9</span><span>De la química a tus hipótesis</span></a></li>
+    <li><a href="#glosario"><span class="n">·</span><span>Glosario</span></a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <h1>Química base para CASMI</h1>
+  <p>Nueve pasos, en orden, para entender qué mide un espectro de masas y por qué dos moléculas se confunden. No hace falta base previa de química. Cada paso tiene una idea central, un ejemplo con números reales, su relación con la competencia y un ejercicio corto.</p>
+  <p>Ritmo sugerido: un paso por sesión de 20 a 30 minutos. Marca cada paso al terminarlo; el avance se guarda en este navegador.</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="step" id="p1">
+  <div class="eyebrow">Paso 1</div>
+  <h2>Átomos, enlaces y fórmula molecular</h2>
+  <p class="key">Una molécula orgánica es un conjunto de átomos unidos por enlaces, y cada tipo de átomo forma un número fijo de enlaces.</p>
+  <p>Casi todo lo que verás en la competencia está hecho de seis elementos: carbono, hidrógeno, nitrógeno, oxígeno, azufre y fósforo, más algún halógeno (cloro, bromo, flúor). El número de enlaces que forma cada uno se llama <b>valencia</b>.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Elemento</th><th>Símbolo</th><th>Enlaces habituales</th><th>Qué aporta</th></tr>
+    <tr><td>Carbono</td><td class="m">C</td><td class="m">4</td><td>El esqueleto: cadenas y anillos</td></tr>
+    <tr><td>Hidrógeno</td><td class="m">H</td><td class="m">1</td><td>Rellena los enlaces libres del carbono</td></tr>
+    <tr><td>Oxígeno</td><td class="m">O</td><td class="m">2</td><td>Alcoholes, ácidos, azúcares</td></tr>
+    <tr><td>Nitrógeno</td><td class="m">N</td><td class="m">3</td><td>Aminas, amidas, alcaloides</td></tr>
+    <tr><td>Azufre</td><td class="m">S</td><td class="m">2 (a veces 4 o 6)</td><td>Tioles, sulfatos</td></tr>
+    <tr><td>Fósforo</td><td class="m">P</td><td class="m">3 o 5</td><td>Fosfatos, lípidos</td></tr>
+    <tr><td>Halógenos</td><td class="m">F, Cl, Br, I</td><td class="m">1</td><td>Ocupan el lugar de un hidrógeno</td></tr>
+  </table></div>
+  <p>Un enlace puede ser simple, doble o triple. Un doble enlace gasta dos de los enlaces disponibles de cada átomo.</p>
+  <p>La <b>fórmula molecular</b> solo cuenta átomos: la cafeína es C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>. No dice cómo están conectados.</p>
+
+  <h3>Grado de insaturación</h3>
+  <p>Con la fórmula puedes saber cuántos anillos y dobles enlaces tiene la molécula en total, sin verla. Es el <b>grado de insaturación</b> (en inglés DBE o RDBE):</p>
+  <p class="m">DBE = C − H/2 − X/2 + N/2 + 1 &nbsp; (X = halógenos; el oxígeno y el azufre no cuentan)</p>
+  <p>Para la cafeína: 8 − 10/2 + 4/2 + 1 = <b>6</b>. En efecto tiene 2 anillos y 4 dobles enlaces.</p>
+
+  <div class="calc">
+    <h4>Calculadora: fórmula, masa y grado de insaturación</h4>
+    <div class="row"><label for="f1">Fórmula molecular<input id="f1" value="C8H10N4O2" autocomplete="off" spellcheck="false"></label></div>
+    <div class="out" id="f1out"></div>
+  </div>
+
+  <div class="casmi"><b>En CASMI</b>
+    <p>Una fórmula no identifica una molécula: muchas estructuras distintas la comparten. En tus paneles, cuando el motor base falla el primer puesto, el ganador tiene la misma fórmula que la respuesta en 83 a 94 % de los casos. El problema casi nunca es acertar la fórmula, sino elegir entre las estructuras que la comparten.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>La quercetina es C<sub>15</sub>H<sub>10</sub>O<sub>7</sub>. Calcula su grado de insaturación a mano y luego compruébalo en la calculadora.</p>
+    <details><summary>Ver respuesta</summary><p>15 − 10/2 + 0 + 1 = 11. Son 3 anillos y 8 dobles enlaces. Un valor alto como este, con pocos hidrógenos, delata anillos aromáticos.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="1" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="step" id="p2">
+  <div class="eyebrow">Paso 2</div>
+  <h2>Leer una estructura y un SMILES</h2>
+  <p class="key">Los químicos dibujan solo el esqueleto, y los programas escriben ese mismo dibujo como una línea de texto llamada SMILES.</p>
+  <h3>La notación de esqueleto</h3>
+  <ul>
+    <li>Cada vértice y cada extremo de línea es un carbono.</li>
+    <li>Los hidrógenos unidos a carbono no se dibujan: se sobreentienden hasta completar 4 enlaces.</li>
+    <li>Los demás átomos (O, N, S…) sí se escriben, con sus hidrógenos.</li>
+    <li>Una línea doble es un doble enlace.</li>
+  </ul>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 520 120" width="520" role="img" aria-label="Butanol y benceno en notación de esqueleto">
+      <g stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
+        <polyline points="30,70 62,48 94,70 126,48 158,70"/>
+        <polygon points="350,24 380,41 380,75 350,92 320,75 320,41"/>
+        <line x1="350" y1="31" x2="374" y2="45"/><line x1="374" y1="71" x2="350" y2="85"/><line x1="326" y1="71" x2="326" y2="45"/>
+      </g>
+      <text x="162" y="76" font-size="15">OH</text>
+      <text x="30" y="108" font-size="12">1-butanol  C4H10O  CCCCO</text>
+      <text x="300" y="112" font-size="12">benceno  C6H6  c1ccccc1</text>
+    </svg>
+    </div>
+    <figcaption>El zigzag del butanol tiene cuatro vértices, es decir, cuatro carbonos. El hexágono del benceno tiene seis carbonos y tres dobles enlaces alternados; ese patrón se llama anillo aromático y es muy estable.</figcaption>
+  </figure>
+  <h3>SMILES en cinco reglas</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Regla</th><th>Ejemplo</th><th>Molécula</th></tr>
+    <tr><td>Los átomos se escriben seguidos; los H se omiten</td><td class="m">CCO</td><td>etanol</td></tr>
+    <tr><td><span class="m">=</span> es doble enlace, <span class="m">#</span> es triple</td><td class="m">CC(=O)O</td><td>ácido acético</td></tr>
+    <tr><td>Los paréntesis abren una rama</td><td class="m">CC(C)O</td><td>isopropanol</td></tr>
+    <tr><td>Un número abre un anillo y el mismo número lo cierra</td><td class="m">C1CCCCC1</td><td>ciclohexano</td></tr>
+    <tr><td>Minúsculas indican átomos aromáticos</td><td class="m">Oc1ccccc1</td><td>fenol</td></tr>
+  </table></div>
+  <p>Los símbolos <span class="m">@</span>, <span class="m">/</span> y <span class="m">\</span> describen la orientación en el espacio (estereoquímica). Puedes ignorarlos: la métrica de la competencia también los ignora.</p>
+  <p>Una misma molécula admite muchos SMILES válidos (<span class="m">CCO</span>, <span class="m">OCC</span> y <span class="m">C(O)C</span> son etanol). Por eso nunca se comparan SMILES como texto; se compara una clave calculada a partir de la estructura.</p>
+  <div class="casmi"><b>En CASMI</b>
+    <p>Tu envío son hasta 25 SMILES por molécula. El evaluador convierte cada uno a una clave llamada InChIKey y compara solo su primer bloque de 14 letras, que describe qué átomo está unido a cuál. Tu función <code>tools/metric_key.py</code> hace exactamente eso.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>¿Qué fórmula molecular tiene <span class="m">CC(=O)Oc1ccccc1C(=O)O</span>? Cuenta carbonos y oxígenos, y deduce los hidrógenos completando 4 enlaces por carbono.</p>
+    <details><summary>Ver respuesta</summary><p>C<sub>9</sub>H<sub>8</sub>O<sub>4</sub>. Es la aspirina: un anillo aromático (6 C, 4 H), un grupo acetilo (2 C, 3 H) y un ácido (1 C, 1 H).</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="2" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="step" id="p3">
+  <div class="eyebrow">Paso 3</div>
+  <h2>Masa exacta y ppm</h2>
+  <p class="key">El espectrómetro mide masas con cuatro decimales, y esos decimales bastan para distinguir fórmulas que a simple vista pesan lo mismo.</p>
+  <h3>Masa monoisotópica</h3>
+  <p>Cada elemento existe en varias versiones llamadas isótopos (el carbono es casi todo <sup>12</sup>C, con 1.1 % de <sup>13</sup>C). El instrumento ve moléculas individuales, así que la masa que importa es la <b>monoisotópica</b>: la suma de los isótopos más ligeros y abundantes. No es la masa promedio de la tabla periódica.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Elemento</th><th class="r">Masa monoisotópica</th><th class="r">Masa promedio</th></tr>
+    <tr><td class="m">H</td><td class="m">1.007825</td><td class="m">1.008</td></tr>
+    <tr><td class="m">C</td><td class="m">12.000000</td><td class="m">12.011</td></tr>
+    <tr><td class="m">N</td><td class="m">14.003074</td><td class="m">14.007</td></tr>
+    <tr><td class="m">O</td><td class="m">15.994915</td><td class="m">15.999</td></tr>
+    <tr><td class="m">S</td><td class="m">31.972071</td><td class="m">32.06</td></tr>
+    <tr><td class="m">Cl</td><td class="m">34.968853</td><td class="m">35.45</td></tr>
+  </table></div>
+  <h3>El defecto de masa</h3>
+  <p>Ninguna masa es un número entero, salvo el carbono por definición. El hidrógeno pesa un poco más que 1 y el oxígeno un poco menos que 16. Esa diferencia se llama <b>defecto de masa</b> y es lo que permite separar fórmulas con la misma masa nominal:</p>
+  <div class="tablewrap"><table>
+    <tr><th>Fragmento</th><th class="r">Masa nominal</th><th class="r">Masa exacta</th></tr>
+    <tr><td class="m">CO</td><td class="m">28</td><td class="m">27.9949</td></tr>
+    <tr><td class="m">N<sub>2</sub></td><td class="m">28</td><td class="m">28.0061</td></tr>
+    <tr><td class="m">C<sub>2</sub>H<sub>4</sub></td><td class="m">28</td><td class="m">28.0313</td></tr>
+  </table></div>
+  <p>Regla práctica: muchos hidrógenos empujan la parte decimal hacia arriba; muchos oxígenos la empujan hacia abajo.</p>
+  <h3>Error en ppm</h3>
+  <p>El error de una medida de masa se expresa en partes por millón:</p>
+  <p class="m">ppm = (masa medida − masa teórica) / masa teórica × 1 000 000</p>
+  <p>Si la cafeína protonada debería medirse en 195.0877 y el instrumento da 195.0881, el error es +2.1 ppm. A una masa de 350, una ventana de ±10 ppm equivale a ±0.0035 unidades.</p>
+  <div class="calc">
+    <h4>Calculadora: error en ppm</h4>
+    <div class="row">
+      <label for="pm">Masa medida<input id="pm" value="195.0881" inputmode="decimal"></label>
+      <label for="pt">Masa teórica<input id="pt" value="195.0877" inputmode="decimal"></label>
+    </div>
+    <div class="out" id="pout"></div>
+  </div>
+  <div class="casmi"><b>En CASMI</b>
+    <p>El primer filtro del pipeline es una ventana de masa: solo son candidatas las estructuras a ±10 ppm de la masa medida. En tu experimento E16, el instrumento del test (timsTOF) mostró un sesgo de +1.9 ppm en modo positivo y +0.5 en negativo, y 10 ppm resultó la menor ventana que no pierde respuestas en enveda-np-examples.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>Dos fórmulas tienen masa nominal 180: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucosa) y C<sub>9</sub>H<sub>8</sub>O<sub>4</sub> (aspirina). Sin calcular, ¿cuál tiene la parte decimal más alta? Compruébalo con la calculadora del paso 1.</p>
+    <details><summary>Ver respuesta</summary><p>La glucosa (180.0634 frente a 180.0423). Aunque tiene más oxígenos, que bajan el decimal, sus 12 hidrógenos pesan más en el balance que los 8 de la aspirina. Están a 117 ppm de distancia: el instrumento las separa sin dificultad.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="3" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="step" id="p4">
+  <div class="eyebrow">Paso 4</div>
+  <h2>Isómeros y tautómeros</h2>
+  <p class="key">Los isómeros son moléculas distintas con la misma fórmula y, por tanto, exactamente la misma masa: el espectrómetro no los separa por peso.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Tipo</th><th>Qué cambia</th><th>Ejemplo</th><th>Para la métrica</th></tr>
+    <tr><td><b>Constitucionales</b></td><td>Qué átomo está unido a cuál</td><td>etanol <span class="m">CCO</span> y éter dimetílico <span class="m">COC</span></td><td>Son respuestas distintas</td></tr>
+    <tr><td><b>De posición</b> (un caso de los anteriores)</td><td>El mismo grupo en otro sitio del esqueleto</td><td>quercetina y morina: un OH cambia de lugar en un anillo</td><td>Son respuestas distintas, y las más difíciles</td></tr>
+    <tr><td><b>Estereoisómeros</b></td><td>Solo la orientación en el espacio</td><td>glucosa y galactosa</td><td>Cuentan como la misma</td></tr>
+    <tr><td><b>Tautómeros</b></td><td>Un hidrógeno y un doble enlace se mueven; se interconvierten solos</td><td>2-hidroxipiridina <span class="m">Oc1ccccn1</span> y 2-piridona <span class="m">O=c1cccc[nH]1</span></td><td>Cuentan como la misma</td></tr>
+  </table></div>
+  <p>La glucosa y la galactosa comparten el primer bloque del InChIKey (<span class="m">WQZGKKKJIJFFOK</span>) porque sus átomos están conectados igual. La fructosa tiene la misma fórmula pero otra conectividad, y su clave es distinta.</p>
+  <p>Los isómeros de posición son el caso duro. Tienen la misma masa, casi los mismos fragmentos y a menudo solo se distinguen por la intensidad relativa de dos o tres picos.</p>
+  <div class="casmi"><b>En CASMI</b>
+    <p>La métrica quita la estereoquímica y unifica los tautómeros antes de comparar. En tu experimento E00, esa unificación cambia la clave del 1.6 % de las estructuras de train, pero del 6.4 % en enveda-np-examples: en productos naturales los tautómeros son más frecuentes. Y el panel ISO de E01 mide justo esto: en qué puesto queda la respuesta entre sus isómeros de la misma fórmula.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>Para la fórmula C<sub>3</sub>H<sub>8</sub>O, escribe los SMILES de todos los isómeros constitucionales que puedas.</p>
+    <details><summary>Ver respuesta</summary><p>Hay tres: <span class="m">CCCO</span> (1-propanol), <span class="m">CC(C)O</span> (2-propanol) y <span class="m">CCOC</span> (éter etil metílico). Con solo 12 átomos ya hay tres; con 40 átomos puede haber miles.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="4" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="step" id="p5">
+  <div class="eyebrow">Paso 5</div>
+  <h2>Grupos funcionales</h2>
+  <p class="key">Un grupo funcional es un pequeño conjunto de átomos que se comporta igual en cualquier molécula, y cada uno deja una huella reconocible en el espectro.</p>
+  <p>No hace falta memorizar la lista. Lo útil es reconocerlos en un SMILES y saber qué trozo suelen perder cuando la molécula se rompe.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Grupo</th><th>En SMILES</th><th>Pérdida típica al romperse</th><th>Se ioniza mejor en</th></tr>
+    <tr><td>Alcohol</td><td class="m">CO</td><td>agua, <span class="m">18.0106</span></td><td>ambos modos</td></tr>
+    <tr><td>Fenol (OH en anillo aromático)</td><td class="m">c1ccccc1O</td><td>CO, <span class="m">27.9949</span></td><td>negativo</td></tr>
+    <tr><td>Ácido carboxílico</td><td class="m">C(=O)O</td><td>CO<sub>2</sub>, <span class="m">43.9898</span>; agua</td><td>negativo</td></tr>
+    <tr><td>Éster</td><td class="m">C(=O)OC</td><td>el alcohol o el ácido completo</td><td>positivo</td></tr>
+    <tr><td>Metoxilo</td><td class="m">cOC</td><td>radical metilo, <span class="m">15.0235</span>; metanol, <span class="m">32.0262</span></td><td>positivo</td></tr>
+    <tr><td>Amina</td><td class="m">CN</td><td>amoníaco, <span class="m">17.0265</span></td><td>positivo</td></tr>
+    <tr><td>Amida</td><td class="m">C(=O)N</td><td>rotura del enlace C–N</td><td>positivo</td></tr>
+    <tr><td>Cetona o aldehído</td><td class="m">C(=O)C</td><td>CO, <span class="m">27.9949</span></td><td>positivo</td></tr>
+    <tr><td>Azúcar unido (glicósido)</td><td class="m">OC1OC(CO)C(O)C(O)C1O</td><td>el azúcar entero, <span class="m">162.0528</span></td><td>ambos modos</td></tr>
+    <tr><td>Sulfato</td><td class="m">OS(=O)(=O)O</td><td>SO<sub>3</sub>, <span class="m">79.9568</span></td><td>negativo</td></tr>
+  </table></div>
+  <p>Regla general de ionización: los grupos con nitrógeno básico aceptan un protón y se ven bien en modo positivo; los ácidos y fenoles lo ceden y se ven bien en negativo.</p>
+  <div class="casmi"><b>En CASMI</b>
+    <p>Los modelos de huella del pipeline público (FPNet) predicen, a partir del espectro, la presencia de subestructuras como estas. Cada pérdida de la tabla es evidencia de un grupo: un pico a 162.0528 por debajo del precursor casi garantiza una hexosa unida.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>Un espectro en modo negativo muestra un pico fuerte a 43.9898 por debajo del precursor. ¿Qué grupo sospechas y qué candidatos descartarías?</p>
+    <details><summary>Ver respuesta</summary><p>Un ácido carboxílico, que pierde CO<sub>2</sub>. Los candidatos sin grupo <span class="m">C(=O)O</span> libre pasan a ser menos probables, aunque no imposibles: algunas lactonas y carbonatos también pierden CO<sub>2</sub>.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="5" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="step" id="p6">
+  <div class="eyebrow">Paso 6</div>
+  <h2>El espectrómetro y los aductos</h2>
+  <p class="key">El instrumento no pesa moléculas neutras: pesa iones, y para convertir una molécula en ion le pega o le quita algo pequeño.</p>
+  <figure>
+    <div class="flow">
+      <div><b>1 · Ionizar</b>La molécula M gana o pierde una carga (electrospray, ESI). Nace el ion precursor.</div>
+      <div><b>2 · Seleccionar</b>El instrumento aísla los iones de una sola masa: el <span class="m">precursor_mz</span>.</div>
+      <div><b>3 · Colisionar</b>Los hace chocar con un gas a una energía dada (<span class="m">collision_energy_ev</span>). El ion se rompe.</div>
+      <div><b>4 · Medir</b>Registra la masa y la cantidad de cada trozo cargado: el espectro MS/MS.</div>
+    </div>
+    <figcaption>Lo que llega a tus datos es el resultado del paso 4: dos listas alineadas, masas (<span class="m">ms2_mzs</span>) e intensidades.</figcaption>
+  </figure>
+  <p>El eje del espectro es <b>m/z</b>: masa dividida por carga. Casi todos los iones del test tienen carga 1, así que m/z es prácticamente la masa del ion.</p>
+  <h3>Aductos</h3>
+  <p>Un <b>aducto</b> es la forma concreta en que la molécula quedó cargada. El más común es <span class="m">[M+H]+</span>: la molécula más un protón. Para recuperar la masa de la molécula neutra hay que saber qué aducto es y restarlo.</p>
+  <div class="calc">
+    <h4>Calculadora: los 10 aductos del test</h4>
+    <div class="row"><label for="am">Masa neutra de la molécula (o una fórmula)<input id="am" value="C15H10O7" autocomplete="off" spellcheck="false"></label></div>
+    <div class="out" id="aout"></div>
+  </div>
+  <ul>
+    <li><b>Modo positivo</b>: <span class="m">[M+H]+</span>, <span class="m">[M+NH4]+</span>, <span class="m">[M+Na]+</span>, <span class="m">[M+K]+</span>.</li>
+    <li><b>Modo negativo</b>: <span class="m">[M-H]-</span>, <span class="m">[M+Cl]-</span>, <span class="m">[M+CH2O2-H]-</span> (formiato).</li>
+    <li><b>Con pérdida de agua</b>: <span class="m">[M-H2O+H]+</span>, <span class="m">[M-2H2O+H]+</span>, <span class="m">[M-H2O-H]-</span>. La molécula ya perdió agua antes de ser seleccionada; es frecuente en alcoholes.</li>
+  </ul>
+  <p>El aducto cambia el espectro. Un ion con sodio suele romperse poco y dar pocos fragmentos útiles, porque el sodio se queda agarrado; el protonado se rompe con más facilidad y es más informativo.</p>
+  <div class="casmi"><b>En CASMI</b>
+    <p>Si el aducto está mal anotado, la masa neutra calculada es errónea y la respuesta queda fuera de la ventana. En E16, el 21 % de las filas <span class="m">[M+Na]+</span> y el 18 % de las <span class="m">[M-2H2O+H]+</span> de train tienen el precursor a más de 10 ppm de la masa de su estructura. Los modelos públicos de simulación rinden mejor en <span class="m">[M+H]+</span> que en el resto.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>Un espectro en modo positivo tiene precursor 325.0319 y el aducto anotado es <span class="m">[M+H]+</span>. Ninguna estructura candidata encaja. ¿Qué otra hipótesis probarías? Usa la calculadora con la quercetina.</p>
+    <details><summary>Ver respuesta</summary><p>Que en realidad sea <span class="m">[M+Na]+</span> de una molécula de masa 302.0427, como la quercetina. La diferencia entre un aducto de sodio y uno protonado es siempre 21.9819. Tu backlog descarta re-hipotetizar aductos en el test (0 de 250 fallos en datos de Enveda), pero en las librerías públicas de train sí ocurre.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="6" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="step" id="p7">
+  <div class="eyebrow">Paso 7</div>
+  <h2>Fragmentación</h2>
+  <p class="key">Al chocar, el ion se rompe por sus enlaces más débiles; un trozo conserva la carga y aparece como pico, y el otro se va neutro y solo se deduce por la diferencia de masa.</p>
+  <h3>Cuatro reglas que explican casi todo</h3>
+  <ol class="plain">
+    <li><b>Se rompen primero los enlaces débiles.</b> Los enlaces de un carbono con oxígeno o nitrógeno ceden antes que los carbono–carbono, y los anillos aromáticos casi no se rompen.</li>
+    <li><b>Se pierden moléculas pequeñas y estables.</b> Agua, CO, CO<sub>2</sub>, amoníaco. Reconocerlas es la habilidad más rentable.</li>
+    <li><b>Sobreviven los fragmentos estables.</b> Los picos altos son trozos que reparten bien la carga, a menudo con anillos aromáticos o nitrógeno.</li>
+    <li><b>La energía decide cuánto se rompe.</b> A baja energía sobrevive el precursor y salen pocos fragmentos grandes; a alta energía, muchos fragmentos pequeños.</li>
+  </ol>
+  <h3>Pérdidas neutras que conviene reconocer</h3>
+  <div class="tablewrap"><table>
+    <tr><th class="r">Diferencia</th><th>Pérdida</th><th>Sugiere</th></tr>
+    <tr><td class="m">15.0235</td><td>CH<sub>3</sub> (radical)</td><td>metoxilo en un anillo aromático</td></tr>
+    <tr><td class="m">17.0265</td><td>NH<sub>3</sub></td><td>amina primaria</td></tr>
+    <tr><td class="m">18.0106</td><td>H<sub>2</sub>O</td><td>alcohol, ácido; varias seguidas indican varios OH</td></tr>
+    <tr><td class="m">27.9949</td><td>CO</td><td>fenol, cetona, anillo con oxígeno</td></tr>
+    <tr><td class="m">43.9898</td><td>CO<sub>2</sub></td><td>ácido carboxílico</td></tr>
+    <tr><td class="m">46.0055</td><td>HCOOH</td><td>ácido, o aducto de formiato</td></tr>
+    <tr><td class="m">132.0423</td><td>C<sub>5</sub>H<sub>8</sub>O<sub>4</sub></td><td>pentosa unida (xilosa, arabinosa)</td></tr>
+    <tr><td class="m">146.0579</td><td>C<sub>6</sub>H<sub>10</sub>O<sub>4</sub></td><td>desoxihexosa unida (ramnosa)</td></tr>
+    <tr><td class="m">162.0528</td><td>C<sub>6</sub>H<sub>10</sub>O<sub>5</sub></td><td>hexosa unida (glucosa, galactosa)</td></tr>
+    <tr><td class="m">176.0321</td><td>C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></td><td>ácido glucurónico unido</td></tr>
+  </table></div>
+  <h3>Un espectro leído paso a paso: cafeína</h3>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 520 236" width="520" role="img" aria-label="Espectro esquemático de la cafeína protonada con picos en 110.07, 138.07 y 195.09">
+      <g stroke="var(--line)" stroke-width="1"><line x1="40" y1="180" x2="500" y2="180"/><line x1="40" y1="30" x2="40" y2="180"/></g>
+      <g stroke="var(--accent)" stroke-width="5">
+        <line x1="86" y1="180" x2="86" y2="117"/><line x1="215" y1="180" x2="215" y2="40"/><line x1="477" y1="180" x2="477" y2="138"/>
+      </g>
+      <text x="86" y="110" font-size="12" text-anchor="middle">110.0713</text>
+      <text x="215" y="33" font-size="12" text-anchor="middle">138.0662</text>
+      <text x="470" y="131" font-size="12" text-anchor="middle">195.0877</text>
+      <text x="470" y="116" font-size="11" text-anchor="middle" style="fill:var(--muted)">precursor</text>
+      <g font-size="11" style="fill:var(--muted)">
+        <text x="40" y="196" text-anchor="middle">100</text><text x="270" y="196" text-anchor="middle">150</text><text x="500" y="196" text-anchor="middle">200</text>
+        <text x="270" y="210" text-anchor="middle">m/z</text>
+      </g>
+      <g stroke="var(--casmi)" stroke-width="1.5" fill="none"><path d="M477 216 H215"/><path d="M215 228 H86"/></g>
+      <g font-size="11"><text x="346" y="212" text-anchor="middle" style="fill:var(--casmi)">− 57.0215  (CH3NCO)</text><text x="150" y="224" text-anchor="middle" style="fill:var(--casmi)">− 27.9949  (CO)</text></g>
+    </svg>
+    </div>
+    <figcaption>Esquema: las posiciones son las reales de la cafeína <span class="m">[M+H]+</span>; las alturas son ilustrativas.</figcaption>
+  </figure>
+  <ol class="plain">
+    <li>El pico más a la derecha, 195.0877, es el precursor: la cafeína (194.0804) más un protón (1.0073).</li>
+    <li>De 195.0877 a 138.0662 hay 57.0215. Esa diferencia corresponde a C<sub>2</sub>H<sub>3</sub>NO: se abre uno de los anillos y se va un trozo con un carbonilo y un N-metilo.</li>
+    <li>De 138.0662 a 110.0713 hay 27.9949: el segundo carbonilo sale como CO.</li>
+  </ol>
+  <p>Fíjate en el método: no hizo falta conocer la molécula. Se restan masas, se busca la diferencia en la tabla y cada pérdida propone un grupo funcional.</p>
+  <div class="casmi"><b>En CASMI</b>
+    <p>Dos isómeros de posición dan casi los mismos picos, pero no las mismas intensidades. Los simuladores del pipeline público (ICEBERG, CFM-ID) predicen el espectro de cada candidato y lo comparan con el medido. Tu experimento E9 puntuaba candidatos por cuántos picos explican con una o dos roturas; quedó en 0.397, igual que su control.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>Un espectro <span class="m">[M+H]+</span> tiene precursor 465.1028 y un pico dominante en 303.0499. ¿Qué pérdida es y qué te dice de la molécula?</p>
+    <details><summary>Ver respuesta</summary><p>465.1028 − 303.0499 = 162.0529: una hexosa. Y 303.0499 es la quercetina protonada. La molécula es un glucósido o galactósido de quercetina (C<sub>21</sub>H<sub>20</sub>O<sub>12</sub>). El espectro dice qué azúcar y qué núcleo, pero no en cuál de los cinco OH está unido el azúcar: ese es exactamente el problema de isómeros de posición.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="7" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="step" id="p8">
+  <div class="eyebrow">Paso 8</div>
+  <h2>Familias de productos naturales</h2>
+  <p class="key">Los seres vivos fabrican moléculas con unas pocas rutas, así que los productos naturales caen en familias con esqueleto, fórmula y espectro característicos.</p>
+  <p>El test de la competencia es de productos naturales. Saber a qué familia pertenece una molécula reduce mucho los candidatos plausibles.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Familia</th><th>Cómo reconocerla en la fórmula</th><th>Cómo se ve en el espectro</th></tr>
+    <tr><td><b>Terpenoides</b><br>bloques de 5 carbonos (isopreno)</td><td>Carbonos en múltiplos de 5 (C10, C15, C20, C30); mucho H, poco O, sin N</td><td>Pérdidas de agua en cadena; muchos picos pequeños poco específicos. Son los más difíciles: abundan los isómeros</td></tr>
+    <tr><td><b>Alcaloides</b><br>contienen nitrógeno básico</td><td>Uno o más N; con un solo N, masa nominal impar</td><td>Se ven muy bien en positivo; fragmentos intensos que conservan el N</td></tr>
+    <tr><td><b>Flavonoides y otros polifenoles</b><br>dos anillos aromáticos unidos por tres carbonos</td><td>Núcleo C15; muchos O, pocos H; grado de insaturación alto (10 o más)</td><td>Se ven bien en negativo; el anillo central se parte de forma característica; pérdidas de CO</td></tr>
+    <tr><td><b>Glicósidos</b><br>cualquier núcleo con azúcares unidos</td><td>Muchos O; la fórmula crece en C<sub>6</sub>H<sub>10</sub>O<sub>5</sub> por cada hexosa</td><td>Pérdidas de 162.0528, 146.0579 o 132.0423; queda el núcleo (aglicona) como pico fuerte</td></tr>
+    <tr><td><b>Policétidos y macrólidos</b><br>cadenas largas con oxígenos alternados</td><td>Muchos O repartidos; anillos grandes</td><td>Varias pérdidas de agua; espectros complejos</td></tr>
+    <tr><td><b>Péptidos</b><br>aminoácidos encadenados</td><td>N y O en proporción parecida; un N por cada 3 a 5 carbonos</td><td>Roturas en cada enlace amida; series regulares de picos</td></tr>
+    <tr><td><b>Lípidos y ácidos grasos</b></td><td>Cadena larga de CH<sub>2</sub>; muy pocos O</td><td>Se ven en negativo como <span class="m">[M-H]-</span>; pérdida de CO<sub>2</sub> y agua</td></tr>
+  </table></div>
+  <p>La <b>regla del nitrógeno</b> es un atajo útil: una molécula neutra con masa nominal impar tiene un número impar de nitrógenos. La cafeína pesa 194 (par) y tiene 4 N; la nicotina pesa 162 (par) y tiene 2 N; la cocaína pesa 303 (impar) y tiene 1 N.</p>
+  <div class="casmi"><b>En CASMI</b>
+    <p>El pool de candidatos mezcla estructuras de train con COCONUT, una base de productos naturales. La librería enveda-180 es del mismo instrumento que el test pero de química tipo fármaco; enveda-np-examples es la única con el instrumento y la química del test, y solo tiene 250 estructuras. Por eso es el panel de evaluación que no se usa para ajustar nada.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>Una molécula desconocida tiene fórmula C<sub>30</sub>H<sub>48</sub>O<sub>3</sub>. ¿De qué familia sospechas y cuántos anillos o dobles enlaces tiene?</p>
+    <details><summary>Ver respuesta</summary><p>Un triterpenoide: 30 carbonos (6 bloques de isopreno), mucho hidrógeno, poco oxígeno y sin nitrógeno. Su grado de insaturación es 30 − 24 + 1 = 7; típicamente 5 anillos, un doble enlace y un ácido, como el ácido ursólico o el oleanólico. Esos dos son isómeros entre sí y casi indistinguibles por MS/MS.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="8" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="step" id="p9">
+  <div class="eyebrow">Paso 9</div>
+  <h2>De la química a tus hipótesis</h2>
+  <p class="key">Con lo anterior ya puedes leer un caso fallido del pipeline y proponer por qué falló; eso es una hipótesis que se puede medir.</p>
+  <h3>Qué concepto alimenta cada experimento de tu backlog</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Concepto</th><th>Paso</th><th>Experimentos de <span class="m">docs/BACKLOG.md</span></th></tr>
+    <tr><td>Clave de conectividad, tautómeros</td><td>2 y 4</td><td>E00 (hecho)</td></tr>
+    <tr><td>Masa exacta, ppm, sesgo del instrumento</td><td>3</td><td>E16 (hecho)</td></tr>
+    <tr><td>Aductos mal anotados</td><td>6</td><td>E10 limpieza de la librería</td></tr>
+    <tr><td>Qué picos puede explicar un candidato</td><td>7</td><td>E13 fragmentación con parsimonia; E27 limpieza guiada por la fórmula</td></tr>
+    <tr><td>Isómeros de posición</td><td>4 y 7</td><td>E25 especialista en isómeros; E26 consistencia con el análogo</td></tr>
+    <tr><td>Pérdidas neutras como evidencia de grupos</td><td>5 y 7</td><td>E15 canal de huella; features para el ranker E14</td></tr>
+    <tr><td>Familias y plausibilidad biológica</td><td>8</td><td>E34 prior de popularidad; E50 derivados de análogos</td></tr>
+  </table></div>
+  <h3>Rutina para sacar una hipótesis de un error</h3>
+  <ol class="plain">
+    <li>Abre un caso de <span class="m">experiments/b0_e01_panels/results/per_query.json</span> donde la respuesta quedó en el puesto 2 o 3.</li>
+    <li>Compara la respuesta con la estructura que le ganó. ¿Son isómeros de posición? ¿Difieren en un grupo funcional?</li>
+    <li>Pregunta qué pico <em>debería</em> diferenciarlas: una pérdida que una puede hacer y la otra no.</li>
+    <li>Mira si ese pico está en el espectro. Si está y el motor lo ignoró, tienes una feature. Si no está, ese par no se separa con MS/MS y no vale la pena insistir.</li>
+    <li>Escribe la hipótesis como algo medible en un panel: «añadir X sube el MRR del panel ISO».</li>
+  </ol>
+  <div class="casmi"><b>En CASMI</b>
+    <p>Recuerda el límite de la medida: con unas 130 moléculas en el leaderboard público, una mejora real menor a 0.03 puede no verse. Una hipótesis química bien fundada se valida primero en los paneles locales, de forma pareada, y solo después con un envío.</p>
+  </div>
+  <div class="try"><b>Pruébalo</b>
+    <p>Dos candidatos tienen la misma fórmula. Uno tiene un ácido carboxílico libre; el otro tiene ese mismo ácido formando un éster metílico con un OH menos en otra parte. El espectro en negativo muestra una pérdida clara de 43.9898. ¿Cuál sube en tu ranking y con qué feature lo medirías?</p>
+    <details><summary>Ver respuesta</summary><p>Sube el del ácido libre: puede perder CO<sub>2</sub> directamente, mientras que el éster metílico tendería a perder metanol (32.0262). La feature sería binaria por candidato: «tiene un grupo capaz de explicar la pérdida neutra más intensa del espectro». Es una versión mínima de E13 y E27.</p></details>
+  </div>
+  <div class="donebar"><button class="done" data-step="9" aria-pressed="false">Marcar paso como completado</button></div>
+</section>
+
+<!-- ============ glosario ============ -->
+<section class="step" id="glosario">
+  <div class="eyebrow">Referencia</div>
+  <h2>Glosario</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Término</th><th>Significado</th></tr>
+    <tr><td>Aducto</td><td>Forma en que la molécula quedó cargada: con un protón, con sodio, sin un protón, etc.</td></tr>
+    <tr><td>Aglicona</td><td>El núcleo de un glicósido cuando se le quitan los azúcares.</td></tr>
+    <tr><td>Análogo</td><td>Molécula con el mismo esqueleto y un sustituyente distinto; fragmenta parecido, con picos desplazados.</td></tr>
+    <tr><td>Aromático</td><td>Anillo plano con dobles enlaces alternados, muy estable.</td></tr>
+    <tr><td>DBE</td><td>Grado de insaturación: anillos más dobles enlaces.</td></tr>
+    <tr><td>Energía de colisión</td><td>Fuerza del choque que rompe el ion, en eV.</td></tr>
+    <tr><td>ESI</td><td>Electrospray: la técnica de ionización suave de estos datos.</td></tr>
+    <tr><td>InChIKey</td><td>Clave de texto calculada desde la estructura. Su primer bloque de 14 letras codifica la conectividad.</td></tr>
+    <tr><td>Isómero</td><td>Molécula distinta con la misma fórmula.</td></tr>
+    <tr><td>m/z</td><td>Masa del ion dividida por su carga; el eje del espectro.</td></tr>
+    <tr><td>Masa monoisotópica</td><td>Masa calculada con el isótopo más abundante de cada elemento.</td></tr>
+    <tr><td>MS/MS o MS2</td><td>Espectro de los fragmentos de un ion seleccionado.</td></tr>
+    <tr><td>Pérdida neutra</td><td>Trozo sin carga que se desprende; se deduce por la diferencia de masa entre dos picos.</td></tr>
+    <tr><td>ppm</td><td>Partes por millón: unidad del error relativo de masa.</td></tr>
+    <tr><td>Precursor</td><td>El ion intacto que se selecciona antes de romperlo.</td></tr>
+    <tr><td>SMILES</td><td>Estructura escrita como una línea de texto.</td></tr>
+    <tr><td>Tautómeros</td><td>Dos formas de la misma molécula que difieren en la posición de un H y un doble enlace.</td></tr>
+  </table></div>
+  <h3>Después de esta guía</h3>
+  <p>Con esta base ya son legibles la revisión de Demarque y colaboradores sobre fragmentación en electrospray de productos naturales (2016) y el artículo de MassSpecGym (2024). En tu repositorio, <span class="m">docs/PAPERS.md</span> resume unos 45 trabajos por etapa del pipeline.</p>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+  var MASS = { H: 1.00782503207, C: 12, N: 14.0030740048, O: 15.9949146196, P: 30.97376163, S: 31.972071,
+    F: 18.99840322, Cl: 34.96885268, Br: 78.9183371, I: 126.904473, Na: 22.9897692809, K: 38.96370668, Si: 27.9769265325 };
+  var E = 0.0005485799, H2O = 2 * MASS.H + MASS.O, PROTON = MASS.H - E;
+  var ADDUCTS = [
+    ['[M+H]+', PROTON, 'positivo'], ['[M+NH4]+', MASS.N + 4 * MASS.H - E, 'positivo'],
+    ['[M+Na]+', MASS.Na - E, 'positivo'], ['[M+K]+', MASS.K - E, 'positivo'],
+    ['[M-H2O+H]+', PROTON - H2O, 'positivo'], ['[M-2H2O+H]+', PROTON - 2 * H2O, 'positivo'],
+    ['[M-H]-', -PROTON, 'negativo'], ['[M-H2O-H]-', -PROTON - H2O, 'negativo'],
+    ['[M+CH2O2-H]-', MASS.C + 2 * MASS.H + 2 * MASS.O - PROTON, 'negativo'], ['[M+Cl]-', MASS.Cl + E, 'negativo']
+  ];
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  function parseFormula(text) {
+    var s = text.replace(/\s+/g, ''), re = /([A-Z][a-z]?)(\d*)/g, m, used = 0, counts = {};
+    if (!s) return { error: 'Escribe una fórmula, por ejemplo C8H10N4O2.' };
+    while ((m = re.exec(s)) !== null) {
+      if (m[0] === '') { re.lastIndex++; continue; }
+      if (!(m[1] in MASS)) return { error: 'No reconozco el elemento «' + esc(m[1]) + '». Elementos admitidos: ' + Object.keys(MASS).join(', ') + '.' };
+      counts[m[1]] = (counts[m[1]] || 0) + (m[2] === '' ? 1 : parseInt(m[2], 10));
+      used += m[0].length;
+    }
+    if (used !== s.length) return { error: 'No puedo leer esa fórmula. Usa mayúscula inicial en cada elemento y números sin paréntesis, como C6H12O6.' };
+    var mass = 0, nominal = 0;
+    Object.keys(counts).forEach(function (el) { mass += MASS[el] * counts[el]; nominal += Math.round(MASS[el]) * counts[el]; });
+    var c = function (el) { return counts[el] || 0; };
+    var dbe = c('C') + c('Si') - (c('H') + c('F') + c('Cl') + c('Br') + c('I') + c('Na') + c('K')) / 2 + (c('N') + c('P')) / 2 + 1;
+    return { counts: counts, mass: mass, nominal: nominal, dbe: dbe };
+  }
+
+  function showFormula() {
+    var r = parseFormula($('f1').value), out = $('f1out');
+    if (r.error) { out.textContent = r.error; return; }
+    var note = '';
+    if (r.dbe < 0 || r.dbe % 1 !== 0) note = '<br>Un valor negativo o con medio punto indica que la fórmula no corresponde a una molécula neutra normal: revisa los hidrógenos.';
+    out.innerHTML = 'Masa monoisotópica: <b>' + r.mass.toFixed(4) + '</b><br>Masa nominal: ' + r.nominal +
+      '<br>Grado de insaturación (anillos + dobles enlaces): <b>' + r.dbe + '</b>' + note;
+  }
+
+  function showPpm() {
+    var a = parseFloat($('pm').value.replace(',', '.')), b = parseFloat($('pt').value.replace(',', '.')), out = $('pout');
+    if (!isFinite(a) || !isFinite(b) || b <= 0) { out.textContent = 'Escribe dos masas, por ejemplo 195.0881 y 195.0877.'; return; }
+    var ppm = (a - b) / b * 1e6;
+    out.innerHTML = 'Error: <b>' + (ppm >= 0 ? '+' : '') + ppm.toFixed(2) + ' ppm</b> (' + (a - b >= 0 ? '+' : '') + (a - b).toFixed(4) + ' unidades de masa)' +
+      '<br>Ventana de ±10 ppm a esta masa: ±' + (b * 10e-6).toFixed(4) + '  →  ' + (Math.abs(ppm) <= 10 ? 'dentro' : 'fuera');
+  }
+
+  function showAdducts() {
+    var raw = $('am').value.trim(), out = $('aout'), mass = parseFloat(raw.replace(',', '.')), label = '';
+    if (!/^[\d.,]+$/.test(raw)) {
+      var r = parseFormula(raw);
+      if (r.error) { out.textContent = 'Escribe una masa neutra (302.0427) o una fórmula (C15H10O7).'; return; }
+      mass = r.mass; label = 'Masa neutra de ' + esc(raw.replace(/\s+/g, '')) + ': <b>' + mass.toFixed(4) + '</b>';
+    } else if (!isFinite(mass) || mass <= 0) { out.textContent = 'Escribe una masa neutra (302.0427) o una fórmula (C15H10O7).'; return; }
+    else label = 'Masa neutra: <b>' + mass.toFixed(4) + '</b>';
+    var rows = ADDUCTS.map(function (a) {
+      return '<tr><td>' + esc(a[0]) + '</td><td>' + (mass + a[1]).toFixed(4) + '</td><td>' + a[2] + '</td></tr>';
+    }).join('');
+    out.innerHTML = label + '<table><tr><th>Aducto</th><th>m/z del precursor</th><th>Modo</th></tr>' + rows + '</table>';
+  }
+
+  $('f1').addEventListener('input', showFormula);
+  $('pm').addEventListener('input', showPpm); $('pt').addEventListener('input', showPpm);
+  $('am').addEventListener('input', showAdducts);
+  showFormula(); showPpm(); showAdducts();
+
+  // progreso: se guarda en este navegador
+  var KEY = 'quimica-base-casmi-pasos', done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  function paint() {
+    var n = 0;
+    document.querySelectorAll('button.done').forEach(function (b) {
+      var on = !!done[b.dataset.step];
+      if (on) n++;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? 'Paso completado ✓' : 'Marcar paso como completado';
+    });
+    document.querySelectorAll('#toc li[data-step]').forEach(function (li) { li.classList.toggle('done', !!done[li.dataset.step]); });
+    $('count').textContent = n + ' de 9 pasos completados';
+  }
+  document.querySelectorAll('button.done').forEach(function (b) {
+    b.addEventListener('click', function () {
+      done[b.dataset.step] = !done[b.dataset.step];
+      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) { /* sin almacenamiento: el avance dura esta visita */ }
+      paint();
+    });
+  });
+  paint();
+})();
+</script>

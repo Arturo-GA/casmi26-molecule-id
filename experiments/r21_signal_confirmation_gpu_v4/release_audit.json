@@ -1,0 +1,47 @@
+{
+  "status": "PASS_RECOVERY_RELEASE",
+  "files_checked": 28,
+  "queries": 480,
+  "engine2_covered": 479,
+  "verified_abstentions": 1,
+  "removed_queries": 0,
+  "exact_simulator_inputs": [
+    "ice",
+    "gl",
+    "n1"
+  ],
+  "original_partial_baseline_contract": "PASS; remote cache-fusion replay must match at both480-query boundaries",
+  "negative_controls_rejected": [
+    "unexpected_missing_query",
+    "empty_engine_prediction",
+    "query_mass_changed",
+    "ice_changed_peak",
+    "ice_changed_candidates",
+    "gl_changed_peak",
+    "gl_changed_candidates",
+    "n1_changed_precursor",
+    "unknown_error_out of memory",
+    "unknown_error_smiles rejected unexpectedly",
+    "unknown_error_silent model failure",
+    "prediction_failure",
+    "feature_failure",
+    "stage_error",
+    "changed_partial_ranking",
+    "dropped_query",
+    "modified_frozen_cell"
+  ],
+  "patched_cells": {
+    "32": "2069ec42a726370706e13f54d2c1df9c62d3b9af173d96b0d5280898335f4410",
+    "34": "508e0e0d2b2e47ad760ea5f3a06195cc5a21a49cc30d7e85f80e060ea52eca47",
+    "39": "dcbf89b83fb113280b7d3f40f243e4bc3507e5e67ca2dcced89bbb93cab920bc",
+    "41": "69aceef6c6a972a6a11610e800866f2d85674e6143a4dc46007709c73898822f",
+    "48": "81130f32f774afa380badf1eb4075a3825baa76b6951c6bbaa7eaa2f662f20d6",
+    "50": "20dc592940bf5955d6f931ed005fabc760bf28de3103e9d713452b689d6c8ea8"
+  },
+  "patched_runner_sha256": "8082bed59c0f0c8e1bd2c6f427167a3943ef8effe7d0f72d43c68eebd8ea629e",
+  "scientific_R21_R22_stages_unchanged": true,
+  "answers_read": false,
+  "gpu_used": false,
+  "recovery_manifest_sha256": "4dcb0481fd39192c982888de651c3020ce716f6c36a8171e7f4ade348a4fc29b",
+  "kernel_sha256": "5d3ebf0334847c5fe577c28e62316ffccd38c0304c37d093df38d9a994157d11"
+}

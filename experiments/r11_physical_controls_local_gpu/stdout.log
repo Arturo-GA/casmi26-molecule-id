@@ -1,0 +1,335 @@
+[21.1s] PREFLIGHT {"status": "PASS", "device": "cuda:0", "parameters": 13090, "first_loss": 1.1064536571502686, "resume_next_loss_delta": 0.0, "invariants": ["candidate", "view", "masked_view", "unsupported_zero"]}
+[21.2s] STAGE BUILDING_CACHE {"seed": 8601, "deadline_unix": 1793560488.2196429}
+[29.2s] CACHE 8601 molecules 0/212083
+[30.7s] CACHE 8601 molecules 9600/212083
+[31.7s] CACHE 8601 molecules 19200/212083
+[32.7s] CACHE 8601 molecules 28800/212083
+[33.7s] CACHE 8601 molecules 38400/212083
+[34.6s] CACHE 8601 molecules 48000/212083
+[35.6s] CACHE 8601 molecules 57600/212083
+[36.5s] CACHE 8601 molecules 67200/212083
+[37.5s] CACHE 8601 molecules 76800/212083
+[38.5s] CACHE 8601 molecules 86400/212083
+[39.4s] CACHE 8601 molecules 96000/212083
+[40.4s] CACHE 8601 molecules 105600/212083
+[41.3s] CACHE 8601 molecules 115200/212083
+[42.3s] CACHE 8601 molecules 124800/212083
+[43.2s] CACHE 8601 molecules 134400/212083
+[44.2s] CACHE 8601 molecules 144000/212083
+[45.1s] CACHE 8601 molecules 153600/212083
+[46.1s] CACHE 8601 molecules 163200/212083
+[47.1s] CACHE 8601 molecules 172800/212083
+[48.0s] CACHE 8601 molecules 182400/212083
+[49.0s] CACHE 8601 molecules 192000/212083
+[49.9s] CACHE 8601 molecules 201600/212083
+[50.9s] CACHE 8601 molecules 211200/212083
+[51.0s] CACHE 8601 queries 0/45739
+[51.8s] CACHE 8601 queries 2048/45739
+[52.5s] CACHE 8601 queries 4096/45739
+[53.3s] CACHE 8601 queries 6144/45739
+[54.0s] CACHE 8601 queries 8192/45739
+[54.7s] CACHE 8601 queries 10240/45739
+[55.4s] CACHE 8601 queries 12288/45739
+[56.1s] CACHE 8601 queries 14336/45739
+[56.8s] CACHE 8601 queries 16384/45739
+[57.5s] CACHE 8601 queries 18432/45739
+[58.2s] CACHE 8601 queries 20480/45739
+[58.8s] CACHE 8601 queries 22528/45739
+[59.5s] CACHE 8601 queries 24576/45739
+[60.2s] CACHE 8601 queries 26624/45739
+[60.9s] CACHE 8601 queries 28672/45739
+[61.6s] CACHE 8601 queries 30720/45739
+[62.3s] CACHE 8601 queries 32768/45739
+[63.1s] CACHE 8601 queries 34816/45739
+[63.9s] CACHE 8601 queries 36864/45739
+[64.5s] CACHE 8601 queries 38912/45739
+[65.2s] CACHE 8601 queries 40960/45739
+[65.9s] CACHE 8601 queries 43008/45739
+[66.6s] CACHE 8601 queries 45056/45739
+[67.3s] CACHE COMPLETE {"status": "COMPLETE", "seed": 8601, "elapsed_seconds": 45.95300000000134, "kernel_sha256": "70e8b1532426b315b8550d805d8b07a0f997d758c821c5ec19af08b9b39fbe31", "frozen_checkpoint_sha256": "561d4d5e50a9db2433e8e13cd32236d89d640257a67f59469f0d4c6b7a124d5a"}
+[72.1s] CONTROL PREFLIGHT {"status": "PASS", "rows": 2393255, "rows_assigned_to_different_candidate": 2116217, "descriptor_phase_exactly_zero": true, "recipient_structure_and_metadata_preserved": true, "permutation_bijective": true, "query_and_formula_preserved": true}
+[72.8s] RESOURCE PLAN {"status": "PASS", "new_models": 6, "max_epochs": 24, "measurements": {"descriptors": {"step_seconds": 0.007749999999987267, "validation_seconds": 0.09400000000096043, "epoch_seconds": 4.046999999995023}, "permuted_all": {"step_seconds": 0.007875000000012733, "validation_seconds": 0.09399999999914144, "epoch_seconds": 4.1100000000051296}}, "first_cache_seconds": 45.95300000000134, "estimated_upper_remaining_seconds": 1159.2100000000137, "hard_timeout_seconds": 7200, "deadline_unix": 1793560488.2196429}
+[72.8s] STAGE TRAINING {"seed": 8601, "arm": "descriptors", "deadline_unix": 1793560488.2196429}
+[74.5s] TRAIN descriptors_8601 epoch1 32000/42998 loss0.82088
+[75.4s] EPOCH descriptors_8601 {"epoch": 1, "loss": 0.8196894233780248, "validation_mrr25": 0.8223137196137196, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.6090000000003783}
+[76.7s] TRAIN descriptors_8601 epoch2 20992/42998 loss0.81999
+[78.0s] EPOCH descriptors_8601 {"epoch": 2, "loss": 0.817319374886297, "validation_mrr25": 0.8226883208896367, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.5939999999991414}
+[78.6s] TRAIN descriptors_8601 epoch3 9984/42998 loss0.81023
+[80.3s] TRAIN descriptors_8601 epoch3 41984/42998 loss0.81237
+[80.5s] EPOCH descriptors_8601 {"epoch": 3, "loss": 0.8121900799728575, "validation_mrr25": 0.8225789917383957, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.45299999999952}
+[82.2s] TRAIN descriptors_8601 epoch4 30976/42998 loss0.80864
+[82.9s] EPOCH descriptors_8601 {"epoch": 4, "loss": 0.8096389353630089, "validation_mrr25": 0.822741139824228, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.45299999999952}
+[84.0s] TRAIN descriptors_8601 epoch5 19968/42998 loss0.80527
+[85.4s] EPOCH descriptors_8601 {"epoch": 5, "loss": 0.8080452966193358, "validation_mrr25": 0.8233276556776556, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.45299999999952}
+[85.9s] TRAIN descriptors_8601 epoch6 8960/42998 loss0.80563
+[87.8s] TRAIN descriptors_8601 epoch6 40960/42998 loss0.80734
+[88.0s] EPOCH descriptors_8601 {"epoch": 6, "loss": 0.8075089426267714, "validation_mrr25": 0.8230288392163393, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.57799999999952}
+[89.7s] TRAIN descriptors_8601 epoch7 29952/42998 loss0.80696
+[90.5s] EPOCH descriptors_8601 {"epoch": 7, "loss": 0.8066804586421876, "validation_mrr25": 0.8235975653431535, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.5319999999992433}
+[91.7s] TRAIN descriptors_8601 epoch8 18944/42998 loss0.80351
+[93.4s] EPOCH descriptors_8601 {"epoch": 8, "loss": 0.8059239972914968, "validation_mrr25": 0.8227120855451737, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.9060000000008586}
+[93.9s] TRAIN descriptors_8601 epoch9 7936/42998 loss0.80832
+[95.8s] TRAIN descriptors_8601 epoch9 39936/42998 loss0.80583
+[96.0s] EPOCH descriptors_8601 {"epoch": 9, "loss": 0.8059179025391737, "validation_mrr25": 0.8237174315880198, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.5789999999997235}
+[98.2s] TRAIN descriptors_8601 epoch10 28928/42998 loss0.80699
+[99.1s] EPOCH descriptors_8601 {"epoch": 10, "loss": 0.8058131388610318, "validation_mrr25": 0.8230731966562849, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 3.0930000000007567}
+[100.2s] TRAIN descriptors_8601 epoch11 17920/42998 loss0.80337
+[101.9s] EPOCH descriptors_8601 {"epoch": 11, "loss": 0.8051814974418708, "validation_mrr25": 0.8226450793487559, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.75}
+[102.3s] TRAIN descriptors_8601 epoch12 6912/42998 loss0.80169
+[104.3s] TRAIN descriptors_8601 epoch12 38912/42998 loss0.80567
+[104.8s] EPOCH descriptors_8601 {"epoch": 12, "loss": 0.8052158563264779, "validation_mrr25": 0.8221392246642247, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.8590000000003783}
+[106.8s] TRAIN descriptors_8601 epoch13 27904/42998 loss0.80496
+[107.7s] EPOCH descriptors_8601 {"epoch": 13, "loss": 0.8046634434944108, "validation_mrr25": 0.823978861721354, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.938000000000102}
+[108.9s] TRAIN descriptors_8601 epoch14 16896/42998 loss0.80308
+[110.5s] EPOCH descriptors_8601 {"epoch": 14, "loss": 0.8044426783564544, "validation_mrr25": 0.8223920458626339, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.7659999999996217}
+[110.9s] TRAIN descriptors_8601 epoch15 5888/42998 loss0.80740
+[112.8s] TRAIN descriptors_8601 epoch15 37888/42998 loss0.80367
+[113.2s] EPOCH descriptors_8601 {"epoch": 15, "loss": 0.8038756313423315, "validation_mrr25": 0.8239433935947094, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.70299999999952}
+[114.8s] TRAIN descriptors_8601 epoch16 26880/42998 loss0.80336
+[115.8s] EPOCH descriptors_8601 {"epoch": 16, "loss": 0.8038256787473247, "validation_mrr25": 0.8245721685177568, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.5939999999991414}
+[116.8s] TRAIN descriptors_8601 epoch17 15872/42998 loss0.80314
+[118.5s] EPOCH descriptors_8601 {"epoch": 17, "loss": 0.8034534841066315, "validation_mrr25": 0.8232900183150185, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.5780000000013388}
+[118.8s] TRAIN descriptors_8601 epoch18 4864/42998 loss0.80978
+[120.6s] TRAIN descriptors_8601 epoch18 36864/42998 loss0.80171
+[121.0s] EPOCH descriptors_8601 {"epoch": 18, "loss": 0.8029569499194622, "validation_mrr25": 0.8240117086130244, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.5789999999997235}
+[122.6s] TRAIN descriptors_8601 epoch19 25856/42998 loss0.80140
+[123.6s] EPOCH descriptors_8601 {"epoch": 19, "loss": 0.8024148992484524, "validation_mrr25": 0.8219365263821146, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.5460000000002765}
+[124.5s] TRAIN descriptors_8601 epoch20 14848/42998 loss0.80453
+[126.2s] EPOCH descriptors_8601 {"epoch": 20, "loss": 0.8026040444771448, "validation_mrr25": 0.8240910736923895, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.57799999999952}
+[126.2s] STAGE TRAINING {"seed": 8601, "arm": "permuted_all", "deadline_unix": 1793560488.2196429}
+[128.1s] TRAIN permuted_all_8601 epoch1 32000/42998 loss0.74549
+[128.9s] EPOCH permuted_all_8601 {"epoch": 1, "loss": 0.7373987418555078, "validation_mrr25": 0.8233541672940586, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.7189999999991414}
+[130.2s] TRAIN permuted_all_8601 epoch2 20992/42998 loss0.70791
+[131.8s] EPOCH permuted_all_8601 {"epoch": 2, "loss": 0.6983821541070938, "validation_mrr25": 0.8283268037518037, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.8430000000007567}
+[132.3s] TRAIN permuted_all_8601 epoch3 9984/42998 loss0.68312
+[134.3s] TRAIN permuted_all_8601 epoch3 41984/42998 loss0.68397
+[134.5s] EPOCH permuted_all_8601 {"epoch": 3, "loss": 0.6836358638746398, "validation_mrr25": 0.827668171623063, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.686999999999898}
+[136.6s] TRAIN permuted_all_8601 epoch4 30976/42998 loss0.67918
+[137.4s] EPOCH permuted_all_8601 {"epoch": 4, "loss": 0.67937811676945, "validation_mrr25": 0.8319816847041847, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.985000000000582}
+[138.6s] TRAIN permuted_all_8601 epoch5 19968/42998 loss0.67369
+[140.2s] EPOCH permuted_all_8601 {"epoch": 5, "loss": 0.6769896912432852, "validation_mrr25": 0.8358068254844571, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.735000000000582}
+[140.8s] TRAIN permuted_all_8601 epoch6 8960/42998 loss0.67035
+[142.7s] TRAIN permuted_all_8601 epoch6 40960/42998 loss0.67474
+[142.9s] EPOCH permuted_all_8601 {"epoch": 6, "loss": 0.6750140550235907, "validation_mrr25": 0.8332681169707485, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.688000000000102}
+[144.8s] TRAIN permuted_all_8601 epoch7 29952/42998 loss0.67341
+[145.6s] EPOCH permuted_all_8601 {"epoch": 7, "loss": 0.6735614960392317, "validation_mrr25": 0.8333632256632256, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.7340000000003783}
+[146.8s] TRAIN permuted_all_8601 epoch8 18944/42998 loss0.66937
+[148.4s] EPOCH permuted_all_8601 {"epoch": 8, "loss": 0.6724101420314539, "validation_mrr25": 0.8346530112717183, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.7340000000003783}
+[148.9s] TRAIN permuted_all_8601 epoch9 7936/42998 loss0.67050
+[150.8s] TRAIN permuted_all_8601 epoch9 39936/42998 loss0.67043
+[151.0s] EPOCH permuted_all_8601 {"epoch": 9, "loss": 0.671408782757464, "validation_mrr25": 0.8343148471411629, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 2.610000000000582}
+[151.1s] STAGE BUILDING_CACHE {"seed": 8602, "deadline_unix": 1793560488.2196429}
+[159.1s] CACHE 8602 molecules 0/212083
+[160.2s] CACHE 8602 molecules 9600/212083
+[161.0s] CACHE 8602 molecules 19200/212083
+[162.0s] CACHE 8602 molecules 28800/212083
+[162.9s] CACHE 8602 molecules 38400/212083
+[163.9s] CACHE 8602 molecules 48000/212083
+[164.8s] CACHE 8602 molecules 57600/212083
+[165.7s] CACHE 8602 molecules 67200/212083
+[166.6s] CACHE 8602 molecules 76800/212083
+[167.5s] CACHE 8602 molecules 86400/212083
+[168.5s] CACHE 8602 molecules 96000/212083
+[169.4s] CACHE 8602 molecules 105600/212083
+[170.3s] CACHE 8602 molecules 115200/212083
+[171.2s] CACHE 8602 molecules 124800/212083
+[172.2s] CACHE 8602 molecules 134400/212083
+[173.1s] CACHE 8602 molecules 144000/212083
+[174.0s] CACHE 8602 molecules 153600/212083
+[175.0s] CACHE 8602 molecules 163200/212083
+[175.9s] CACHE 8602 molecules 172800/212083
+[176.8s] CACHE 8602 molecules 182400/212083
+[177.8s] CACHE 8602 molecules 192000/212083
+[178.9s] CACHE 8602 molecules 201600/212083
+[179.8s] CACHE 8602 molecules 211200/212083
+[179.9s] CACHE 8602 queries 0/45739
+[180.6s] CACHE 8602 queries 2048/45739
+[181.2s] CACHE 8602 queries 4096/45739
+[181.9s] CACHE 8602 queries 6144/45739
+[182.6s] CACHE 8602 queries 8192/45739
+[183.4s] CACHE 8602 queries 10240/45739
+[184.1s] CACHE 8602 queries 12288/45739
+[184.9s] CACHE 8602 queries 14336/45739
+[185.7s] CACHE 8602 queries 16384/45739
+[186.4s] CACHE 8602 queries 18432/45739
+[187.2s] CACHE 8602 queries 20480/45739
+[188.0s] CACHE 8602 queries 22528/45739
+[188.7s] CACHE 8602 queries 24576/45739
+[189.5s] CACHE 8602 queries 26624/45739
+[190.2s] CACHE 8602 queries 28672/45739
+[190.9s] CACHE 8602 queries 30720/45739
+[191.6s] CACHE 8602 queries 32768/45739
+[192.5s] CACHE 8602 queries 34816/45739
+[193.5s] CACHE 8602 queries 36864/45739
+[194.5s] CACHE 8602 queries 38912/45739
+[195.2s] CACHE 8602 queries 40960/45739
+[196.0s] CACHE 8602 queries 43008/45739
+[196.7s] CACHE 8602 queries 45056/45739
+[197.4s] CACHE COMPLETE {"status": "COMPLETE", "seed": 8602, "elapsed_seconds": 46.07799999999952, "kernel_sha256": "70e8b1532426b315b8550d805d8b07a0f997d758c821c5ec19af08b9b39fbe31", "frozen_checkpoint_sha256": "a43272086d92cad6b9f5eed1a0d8097290eb0a896d1ef6544b68aadbd509ce52"}
+[202.1s] STAGE TRAINING {"seed": 8602, "arm": "descriptors", "deadline_unix": 1793560488.2196429}
+[204.3s] TRAIN descriptors_8602 epoch1 32000/42998 loss0.79825
+[205.0s] EPOCH descriptors_8602 {"epoch": 1, "loss": 0.7977773699732054, "validation_mrr25": 0.828624404147624, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.8909999999996217}
+[206.3s] TRAIN descriptors_8602 epoch2 20992/42998 loss0.79567
+[207.6s] EPOCH descriptors_8602 {"epoch": 2, "loss": 0.7957049686284292, "validation_mrr25": 0.8318397097785255, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.5310000000008586}
+[208.2s] TRAIN descriptors_8602 epoch3 9984/42998 loss0.78947
+[210.1s] TRAIN descriptors_8602 epoch3 41984/42998 loss0.79041
+[210.2s] EPOCH descriptors_8602 {"epoch": 3, "loss": 0.7905385808220932, "validation_mrr25": 0.8340747335997336, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.6409999999996217}
+[212.3s] TRAIN descriptors_8602 epoch4 30976/42998 loss0.78712
+[213.2s] EPOCH descriptors_8602 {"epoch": 4, "loss": 0.7872410994910058, "validation_mrr25": 0.8351551337551337, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.9069999999992433}
+[214.4s] TRAIN descriptors_8602 epoch5 19968/42998 loss0.78618
+[215.9s] EPOCH descriptors_8602 {"epoch": 5, "loss": 0.7855306814114252, "validation_mrr25": 0.8355260243841126, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.6719999999986612}
+[216.4s] TRAIN descriptors_8602 epoch6 8960/42998 loss0.78686
+[218.2s] TRAIN descriptors_8602 epoch6 40960/42998 loss0.78444
+[218.4s] EPOCH descriptors_8602 {"epoch": 6, "loss": 0.784502755495764, "validation_mrr25": 0.8361122405372405, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.484999999998763}
+[220.4s] TRAIN descriptors_8602 epoch7 29952/42998 loss0.78390
+[221.3s] EPOCH descriptors_8602 {"epoch": 7, "loss": 0.7839389523225171, "validation_mrr25": 0.8360938324532364, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.9689999999991414}
+[222.6s] TRAIN descriptors_8602 epoch8 18944/42998 loss0.78284
+[224.2s] EPOCH descriptors_8602 {"epoch": 8, "loss": 0.7834106362646535, "validation_mrr25": 0.8366561507936507, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.890000000001237}
+[224.8s] TRAIN descriptors_8602 epoch9 7936/42998 loss0.78443
+[226.7s] TRAIN descriptors_8602 epoch9 39936/42998 loss0.78322
+[227.0s] EPOCH descriptors_8602 {"epoch": 9, "loss": 0.7832031436264515, "validation_mrr25": 0.8337391019498218, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.7189999999991414}
+[228.7s] TRAIN descriptors_8602 epoch10 28928/42998 loss0.78226
+[229.5s] EPOCH descriptors_8602 {"epoch": 10, "loss": 0.7829192681681543, "validation_mrr25": 0.8343044847696163, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.5159999999996217}
+[230.6s] TRAIN descriptors_8602 epoch11 17920/42998 loss0.78346
+[232.2s] EPOCH descriptors_8602 {"epoch": 11, "loss": 0.7828204775495189, "validation_mrr25": 0.8335032826220906, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.686999999999898}
+[232.7s] TRAIN descriptors_8602 epoch12 6912/42998 loss0.78831
+[234.7s] TRAIN descriptors_8602 epoch12 38912/42998 loss0.78211
+[235.0s] EPOCH descriptors_8602 {"epoch": 12, "loss": 0.7823239094799473, "validation_mrr25": 0.8335750756982955, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.811999999999898}
+[235.1s] STAGE TRAINING {"seed": 8602, "arm": "permuted_all", "deadline_unix": 1793560488.2196429}
+[237.0s] TRAIN permuted_all_8602 epoch1 32000/42998 loss0.72036
+[237.8s] EPOCH permuted_all_8602 {"epoch": 1, "loss": 0.7150396756118252, "validation_mrr25": 0.835702616840728, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.686999999999898}
+[239.0s] TRAIN permuted_all_8602 epoch2 20992/42998 loss0.69025
+[240.4s] EPOCH permuted_all_8602 {"epoch": 2, "loss": 0.6813376760553747, "validation_mrr25": 0.8373905930455853, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.5939999999991414}
+[241.0s] TRAIN permuted_all_8602 epoch3 9984/42998 loss0.66448
+[243.2s] TRAIN permuted_all_8602 epoch3 41984/42998 loss0.66320
+[243.4s] EPOCH permuted_all_8602 {"epoch": 3, "loss": 0.6630444017549356, "validation_mrr25": 0.8352032604220684, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 3.061999999999898}
+[245.7s] TRAIN permuted_all_8602 epoch4 30976/42998 loss0.65889
+[246.6s] EPOCH permuted_all_8602 {"epoch": 4, "loss": 0.6584487740127813, "validation_mrr25": 0.8370865687803769, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 3.1560000000008586}
+[247.7s] TRAIN permuted_all_8602 epoch5 19968/42998 loss0.65579
+[249.1s] EPOCH permuted_all_8602 {"epoch": 5, "loss": 0.6555609250707286, "validation_mrr25": 0.8356761988286912, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.563000000000102}
+[249.7s] TRAIN permuted_all_8602 epoch6 8960/42998 loss0.65649
+[251.5s] TRAIN permuted_all_8602 epoch6 40960/42998 loss0.65389
+[251.7s] EPOCH permuted_all_8602 {"epoch": 6, "loss": 0.6543599494865963, "validation_mrr25": 0.8343119379874177, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 2.561999999999898}
+[251.8s] STAGE BUILDING_CACHE {"seed": 8603, "deadline_unix": 1793560488.2196429}
+[259.9s] CACHE 8603 molecules 0/212083
+[261.0s] CACHE 8603 molecules 9600/212083
+[261.9s] CACHE 8603 molecules 19200/212083
+[262.8s] CACHE 8603 molecules 28800/212083
+[263.7s] CACHE 8603 molecules 38400/212083
+[264.6s] CACHE 8603 molecules 48000/212083
+[265.5s] CACHE 8603 molecules 57600/212083
+[266.4s] CACHE 8603 molecules 67200/212083
+[267.3s] CACHE 8603 molecules 76800/212083
+[268.3s] CACHE 8603 molecules 86400/212083
+[269.2s] CACHE 8603 molecules 96000/212083
+[270.1s] CACHE 8603 molecules 105600/212083
+[271.0s] CACHE 8603 molecules 115200/212083
+[271.9s] CACHE 8603 molecules 124800/212083
+[272.8s] CACHE 8603 molecules 134400/212083
+[273.8s] CACHE 8603 molecules 144000/212083
+[274.7s] CACHE 8603 molecules 153600/212083
+[275.6s] CACHE 8603 molecules 163200/212083
+[276.5s] CACHE 8603 molecules 172800/212083
+[277.4s] CACHE 8603 molecules 182400/212083
+[278.3s] CACHE 8603 molecules 192000/212083
+[279.2s] CACHE 8603 molecules 201600/212083
+[280.1s] CACHE 8603 molecules 211200/212083
+[280.2s] CACHE 8603 queries 0/45739
+[280.8s] CACHE 8603 queries 2048/45739
+[281.4s] CACHE 8603 queries 4096/45739
+[282.1s] CACHE 8603 queries 6144/45739
+[282.7s] CACHE 8603 queries 8192/45739
+[283.3s] CACHE 8603 queries 10240/45739
+[283.9s] CACHE 8603 queries 12288/45739
+[284.5s] CACHE 8603 queries 14336/45739
+[285.2s] CACHE 8603 queries 16384/45739
+[285.9s] CACHE 8603 queries 18432/45739
+[286.5s] CACHE 8603 queries 20480/45739
+[287.1s] CACHE 8603 queries 22528/45739
+[287.8s] CACHE 8603 queries 24576/45739
+[288.4s] CACHE 8603 queries 26624/45739
+[289.0s] CACHE 8603 queries 28672/45739
+[289.7s] CACHE 8603 queries 30720/45739
+[290.4s] CACHE 8603 queries 32768/45739
+[291.0s] CACHE 8603 queries 34816/45739
+[291.7s] CACHE 8603 queries 36864/45739
+[292.3s] CACHE 8603 queries 38912/45739
+[293.0s] CACHE 8603 queries 40960/45739
+[293.7s] CACHE 8603 queries 43008/45739
+[294.3s] CACHE 8603 queries 45056/45739
+[295.0s] CACHE COMPLETE {"status": "COMPLETE", "seed": 8603, "elapsed_seconds": 43.01600000000144, "kernel_sha256": "70e8b1532426b315b8550d805d8b07a0f997d758c821c5ec19af08b9b39fbe31", "frozen_checkpoint_sha256": "08e86c4e7b0f7fea94d97c102701706091a39af29ad3d662bc8a8d0f197f18c1"}
+[298.9s] STAGE TRAINING {"seed": 8603, "arm": "descriptors", "deadline_unix": 1793560488.2196429}
+[300.7s] TRAIN descriptors_8603 epoch1 32000/42998 loss0.80414
+[301.3s] EPOCH descriptors_8603 {"epoch": 1, "loss": 0.8043056353926659, "validation_mrr25": 0.8240028933484816, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.4060000000008586}
+[302.5s] TRAIN descriptors_8603 epoch2 20992/42998 loss0.80368
+[303.8s] EPOCH descriptors_8603 {"epoch": 2, "loss": 0.8016031293996743, "validation_mrr25": 0.8241055740011621, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.4840000000003783}
+[304.4s] TRAIN descriptors_8603 epoch3 9984/42998 loss0.79732
+[306.2s] TRAIN descriptors_8603 epoch3 41984/42998 loss0.79634
+[306.4s] EPOCH descriptors_8603 {"epoch": 3, "loss": 0.7965464047378018, "validation_mrr25": 0.823634660600837, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5159999999996217}
+[308.1s] TRAIN descriptors_8603 epoch4 30976/42998 loss0.79478
+[308.9s] EPOCH descriptors_8603 {"epoch": 4, "loss": 0.7941549720153922, "validation_mrr25": 0.8244187362330315, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5}
+[310.0s] TRAIN descriptors_8603 epoch5 19968/42998 loss0.79373
+[311.4s] EPOCH descriptors_8603 {"epoch": 5, "loss": 0.7927758351323151, "validation_mrr25": 0.8232911186036186, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5159999999996217}
+[311.9s] TRAIN descriptors_8603 epoch6 8960/42998 loss0.79162
+[313.8s] TRAIN descriptors_8603 epoch6 40960/42998 loss0.79166
+[313.9s] EPOCH descriptors_8603 {"epoch": 6, "loss": 0.7918389350885436, "validation_mrr25": 0.8239242314548196, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5310000000008586}
+[315.6s] TRAIN descriptors_8603 epoch7 29952/42998 loss0.78974
+[316.4s] EPOCH descriptors_8603 {"epoch": 7, "loss": 0.791064415836618, "validation_mrr25": 0.8232810825285825, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.4539999999997235}
+[317.5s] TRAIN descriptors_8603 epoch8 18944/42998 loss0.78953
+[318.9s] EPOCH descriptors_8603 {"epoch": 8, "loss": 0.7908206580295449, "validation_mrr25": 0.8236108587164469, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5}
+[318.9s] STAGE TRAINING {"seed": 8603, "arm": "permuted_all", "deadline_unix": 1793560488.2196429}
+[320.8s] TRAIN permuted_all_8603 epoch1 32000/42998 loss0.72812
+[321.5s] EPOCH permuted_all_8603 {"epoch": 1, "loss": 0.7222329108487993, "validation_mrr25": 0.8263858044733045, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5939999999991414}
+[322.8s] TRAIN permuted_all_8603 epoch2 20992/42998 loss0.69797
+[324.2s] EPOCH permuted_all_8603 {"epoch": 2, "loss": 0.6901521109754131, "validation_mrr25": 0.8279777018732901, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.625}
+[324.8s] TRAIN permuted_all_8603 epoch3 9984/42998 loss0.67091
+[326.6s] TRAIN permuted_all_8603 epoch3 41984/42998 loss0.67013
+[326.8s] EPOCH permuted_all_8603 {"epoch": 3, "loss": 0.6704263295091334, "validation_mrr25": 0.8249800476555272, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5940000000009604}
+[328.6s] TRAIN permuted_all_8603 epoch4 30976/42998 loss0.66715
+[329.3s] EPOCH permuted_all_8603 {"epoch": 4, "loss": 0.6653441687424978, "validation_mrr25": 0.8265120290799, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5310000000008586}
+[330.5s] TRAIN permuted_all_8603 epoch5 19968/42998 loss0.66114
+[331.9s] EPOCH permuted_all_8603 {"epoch": 5, "loss": 0.6614958313958985, "validation_mrr25": 0.8283375659684163, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5939999999991414}
+[332.4s] TRAIN permuted_all_8603 epoch6 8960/42998 loss0.66470
+[334.3s] TRAIN permuted_all_8603 epoch6 40960/42998 loss0.66044
+[334.5s] EPOCH permuted_all_8603 {"epoch": 6, "loss": 0.6601979038899853, "validation_mrr25": 0.8271386714448786, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.610000000000582}
+[336.3s] TRAIN permuted_all_8603 epoch7 29952/42998 loss0.65717
+[337.1s] EPOCH permuted_all_8603 {"epoch": 7, "loss": 0.6586746864375614, "validation_mrr25": 0.8300659638308552, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.563000000000102}
+[338.2s] TRAIN permuted_all_8603 epoch8 18944/42998 loss0.65421
+[339.7s] EPOCH permuted_all_8603 {"epoch": 8, "loss": 0.6575195959636143, "validation_mrr25": 0.8286879781022732, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5469999999986612}
+[340.2s] TRAIN permuted_all_8603 epoch9 7936/42998 loss0.66066
+[342.1s] TRAIN permuted_all_8603 epoch9 39936/42998 loss0.65659
+[342.3s] EPOCH permuted_all_8603 {"epoch": 9, "loss": 0.6566016517934345, "validation_mrr25": 0.8275641964315877, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.625}
+[344.0s] TRAIN permuted_all_8603 epoch10 28928/42998 loss0.65661
+[344.9s] EPOCH permuted_all_8603 {"epoch": 10, "loss": 0.6553030943586713, "validation_mrr25": 0.8265600376073203, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5939999999991414}
+[346.0s] TRAIN permuted_all_8603 epoch11 17920/42998 loss0.65658
+[347.6s] EPOCH permuted_all_8603 {"epoch": 11, "loss": 0.6546059092950254, "validation_mrr25": 0.8315559602233515, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.6560000000008586}
+[348.0s] TRAIN permuted_all_8603 epoch12 6912/42998 loss0.65282
+[349.9s] TRAIN permuted_all_8603 epoch12 38912/42998 loss0.65400
+[350.2s] EPOCH permuted_all_8603 {"epoch": 12, "loss": 0.6541766990863142, "validation_mrr25": 0.8316901523455232, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.6090000000003783}
+[351.8s] TRAIN permuted_all_8603 epoch13 27904/42998 loss0.65349
+[352.8s] EPOCH permuted_all_8603 {"epoch": 13, "loss": 0.6534670522170407, "validation_mrr25": 0.8298422026644853, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5310000000008586}
+[353.8s] TRAIN permuted_all_8603 epoch14 16896/42998 loss0.65030
+[355.3s] EPOCH permuted_all_8603 {"epoch": 14, "loss": 0.65253214041392, "validation_mrr25": 0.8277387103234929, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.563000000000102}
+[355.7s] TRAIN permuted_all_8603 epoch15 5888/42998 loss0.65082
+[357.5s] TRAIN permuted_all_8603 epoch15 37888/42998 loss0.65193
+[357.9s] EPOCH permuted_all_8603 {"epoch": 15, "loss": 0.6522292853111312, "validation_mrr25": 0.8296809361532187, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.5939999999991414}
+[359.6s] TRAIN permuted_all_8603 epoch16 26880/42998 loss0.65328
+[360.6s] EPOCH permuted_all_8603 {"epoch": 16, "loss": 0.6518771135736079, "validation_mrr25": 0.8313934823488531, "frozen_validation_mrr25": 0.8227135142635142, "seconds": 2.686999999999898}
+[364.7s] STAGE EVALUATING {"seed": 8601, "arm": "coverage"}
+[365.0s] STAGE EVALUATING {"seed": 8601, "arm": "differential"}
+[365.2s] STAGE EVALUATING {"seed": 8601, "arm": "scrambled"}
+[365.5s] STAGE EVALUATING {"seed": 8601, "arm": "descriptors"}
+[365.7s] STAGE EVALUATING {"seed": 8601, "arm": "permuted_all"}
+[370.0s] STAGE EVALUATING {"seed": 8602, "arm": "coverage"}
+[370.2s] STAGE EVALUATING {"seed": 8602, "arm": "differential"}
+[370.5s] STAGE EVALUATING {"seed": 8602, "arm": "scrambled"}
+[370.7s] STAGE EVALUATING {"seed": 8602, "arm": "descriptors"}
+[371.0s] STAGE EVALUATING {"seed": 8602, "arm": "permuted_all"}
+[375.4s] STAGE EVALUATING {"seed": 8603, "arm": "coverage"}
+[375.6s] STAGE EVALUATING {"seed": 8603, "arm": "differential"}
+[375.8s] STAGE EVALUATING {"seed": 8603, "arm": "scrambled"}
+[376.1s] STAGE EVALUATING {"seed": 8603, "arm": "descriptors"}
+[376.3s] STAGE EVALUATING {"seed": 8603, "arm": "permuted_all"}
+[376.7s] STAGE AUDITING_AND_AGGREGATING {}
+[385.5s] R11 COMPLETE {"primary": {"delta_mrr25": 0.19892976407240917, "ci95": [0.16773803652038385, 0.22222540610757868], "per_seed_delta": [0.18700870562571212, 0.20755343425041403, 0.20222715234110145], "per_source_delta": {"all": 0.19892976407240917}, "n": 741, "dependency_groups": 450, "bootstrap": "Poisson grouped"}, "evidence_beyond_descriptors": true, "evidence_beyond_within_formula_permutation": true, "seconds": 385.34399999999914}
+[385.8s] STAGE COMPLETE_AUDITED {}

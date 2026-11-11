@@ -1,0 +1,95 @@
+R67 — revisión independiente de probes conocidos y filtros químicos
+5 de noviembre de 2026. Revisor: subagente external_evidence.
+
+Veredicto
+
+Los dos contraejemplos principales sobreviven a la revisión. Los helpers químicos
+reales no invalidan la conclusión local: la regla carboxyl_CH3 tiene un delta de
+masa inconsistente con el producto y el orden único de combinaciones omite una
+ruta válida de dos pasos. Son defectos/limitaciones de software reproducibles en
+ejemplos construidos, no mejoras demostradas del top25 ni predicciones ciegas.
+
+Qué se comprobó independientemente
+
+Se leyó el probe y su resultado, luego se cargó el chem.py público exacto. Se ejecutó
+derive_rec de la fuente en namespaces aislados y se pasaron sus productos por
+standardize_smiles, score_key, mol_props y raw_fingerprint reales, en ese orden.
+RDKit2026.03.3,CPU1,sinGPU. No se cambió probe_contracts.py, PROBE_RESULTS.json ni
+fuentes públicas. La entrada original PROBE_RESULTS conserva SHA256:
+bf71a27269cb39d000707f98eae53734b89b923c7eed50e6fe93706b867817af.
+Código y evidencia nueva: review_probe_filters.py y REVIEW_PROBE_RESULTS.json.
+
+1. carboxyl_CH3
+
+Padre conocido Cc1ccccc1 → objetivo conocido O=C(O)c1ccccc1.
+Delta declarado: O2 =31.9898292392Da.
+Delta real: O2-H2 =29.974179176Da; diferencia -2.0156500632Da.
+Con0.004Da de tolerancia, la ruta no se selecciona en matching_transforms para
+la masa correcta. Corregir sólo H=-2 produce el objetivo. Pasa estandarización,
+clave válida, mol_props y fingerprint. Original0propuestas, corregido1aceptable.
+
+standardize_smiles aquí no altera la molécula: no hay sales ni carga que corregir.
+mol_props confirma la misma masa. No existe una normalización posterior que rescate
+el candidato que nunca fue propuesto por el filtro de delta inicial.
+Los otros dos contextos metilo del probe muestran el mismo error H2, pero no se ha
+demostrado universalidad sobre todo contexto químico/carga posible.
+
+2. Orden de transformaciones
+
+Padre conocido CC(=O)Oc1ccccc1 → objetivo conocido COc1ccccc1.
+La ruta deacetyl_O → methyl_O es aplicable; methyl_O → deacetyl_O no permite esa
+misma ruta inicial porque la primera regla excluye oxígeno acetilado.
+combinations_with_replacement usa el orden de las reglas; no enumera ambas secuencias
+de transformaciones distintas aunque las operaciones químicas no conmuten.
+
+Original:3productos de masa correcta, ninguno el objetivo (son otras conectividades).
+Añadir el orden inverso:4productos; el nuevo objetivo pasa TODOS los helpers reales
+comprobados. El control benzene→phenol también pasa sin cambios.
+
+La prueba establece cobertura perdida en un contexto, no que duplicar todas las
+combinaciones sea una política óptima. Agregar órdenes cambia consumo de presupuesto
+800, límite de productos y prioridad de exploración; en consultas complejas puede
+desplazar otras propuestas. Se necesita prueba de presupuesto/cobertura pareada.
+
+3. Las siete reglas con diferencias raw NO equivalen a siete errores independientes
+
+Revisé las11salidas discrepantes registradas. Todas siguen discrepando tras
+standardize_smiles y mol_props. Sin embargo, su significado es diferente:
+
+- carboxyl_CH3: inconsistencia intrínseca observada del delta declarado respecto
+  a la reacción en los tres contextos probados. La corrección H=-2 tiene apoyo directo.
+- dehexose/dehexose2/depentose/dedeoxyhexose: SMARTS puede casar estructuras con
+  sustituciones adicionales; al eliminar el grupo, el cambio real depende del
+  contexto. Un único delta nominal no describe todas esas coincidencias.
+  No sustituirlo por la masa de una sola coincidencia fallida. Revisar especificidad
+  SMARTS/atom mapping o enumeración guiada por masa real. dehexose ydehexose2 son
+  además reglas duplicadas en la fuente, no dos fallos conceptuales independientes.
+- demalonyl/desulfate: en cada contexto marcado hay DOS productos sanitizados.
+  Uno sí cumple el delta y otro es agua. El filtro de masa posterior rechaza este
+  segundo producto, mientras conserva el producto esperado. La discrepancia raw
+  por sí sola no demuestra pérdida de la respuesta ni un delta mal especificado.
+
+El chequeo de masa real en generate_rec evita que muchos productos contextualmente
+incompatibles sean admitidos. Aun así, propuestas inútiles pueden consumir presupuesto
+y un filtro previo de delta incorrecto puede bloquear rutas antes de ese chequeo.
+Son problemas diferentes que deben instrumentarse por separado.
+
+4. Límites y lenguaje recomendado
+
+Se validó el filtro local de los helpers, no la selección del análogo, exclude_keys,
+catálogo, selección de bits, fragmentación estructural posterior, ranking, fusión,
+presupuesto por consulta real, top25 o puntuación de Kaggle. Si el objetivo ya está
+en el catálogo/exclude_keys, el generador puede descartarlo correctamente como
+duplicado; el ejemplo no demuestra rescatar una molécula clase3.
+
+Frase respaldada: 'Encontramos una inconsistencia de delta de masa y una limitación
+de orden de transformaciones que bloquean rutas válidas en pruebas conocidas; ambas
+persisten después de revisar los helpers químicos. Las siete reglas marcadas requieren
+clasificar sus contextos, no siete parches indiscriminados.'
+
+No respaldado: 'Siete bugs causaban nuestros errores', 'ya arreglamos clase3',
+'estas correcciones mejoran la base .480' o cualquier porcentaje de identificación.
+
+La revisión de los fixtures simbólicos de ranking no cambia este dictamen químico.
+Son demostraciones de comportamiento de funciones con símbolos, no moléculas ni
+prueba de perjuicio real; no conviene sumarlas a los dos contraejemplos como aciertos.

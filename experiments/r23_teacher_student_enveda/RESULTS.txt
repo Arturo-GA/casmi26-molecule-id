@@ -1,0 +1,77 @@
+R23 COMPLETO Y AUDITADO: EL MAESTRO NO MEJORA LA BASE EN ESTE PILOTO
+2026-11-02 UTC
+
+100 moléculas nuevas para nuestro historial:
+                         Base completa      Maestro individual
+Primera elección         98/100             93/100
+Respuesta entre las 3    100/100            100/100
+MRR@25                   0.990000           0.961667
+Respuesta en candidatos  100/100            100/100
+
+MRR@25 promedia 1/posición de la respuesta correcta; mayor es mejor.
+Delta maestro-base: -0.028333. IC95 bootstrap pareado por identidad
+[-0.058333,-0.001667]; por scaffold [-0.058335,-0.001700].
+El criterio de promoción prerregistrado NO pasó. Es un piloto pequeño con
+sólo siete cambios de primera elección; no prueba que cualquier futuro
+maestro sea inútil, ni estima capacidad en el test oculto de Kaggle.
+
+Se revisaron individualmente los100casos y se escribieron elecciones,
+evidencia, rivales, contraevidencia e incertidumbre antes de abrir respuestas.
+Se conservaron93primeras elecciones y se cambiaron7:1corrección(Z094),
+6daños(Z007,Z021,Z025,Z027,Z050,Z098). Z019 siguió incorrecto, con la respuesta
+en segunda posición. Hubo78cambios del prefijo de tres, sin mejora del Top3.
+Top1/Top3 son elecciones individuales; MRR25 usa prefijo manual y cola
+automática congelada. No fue generación de moléculas desde cero.
+
+Lectura posterior de los errores, sin reescribir decisiones originales:
+Z007/Z027: un candidato rival con fragmentación sencilla y compatible no
+basta para desplazar al conjunto completo de evidencias de la base.
+Z021: interpretar una pérdida cercana a NH3 como prueba de amida primaria
+promovió una estructura incorrecta. La coincidencia de masa no demuestra
+un mecanismo ni un grupo funcional exclusivo.
+Z050: formaldehído no discriminó correctamente dos cadenas con alcohol.
+Z025/Z098: mejores puntuaciones de componentes individuales no garantizaron
+mejorar la combinación final de la base.
+Z094: la hipótesis de pérdida combinada H2O+N2 y el acuerdo de motores
+originales favorecieron correctamente al tetrazol. Un acierto no valida la regla.
+Z019: los principales fragmentos no resolvieron dos isómeros de posición.
+
+Límite decisivo: nuevas para nosotros NO significa nuevas para todos los pesos.
+Las100identidades figuraban en los datos usados para reajustar final_model.pt
+público. Se retiraron655espectros de esas identidades de ambas bibliotecas,
+manteniendo el catálogo íntegro. Eso no borra lo aprendido por los pesos.
+El98% describe este panel y NO predice98% en test ni un scoreKaggle de0.99.
+No se ha aislado cuánto procede de exposición previa, análogos, catálogo u
+otras señales. Complementar modelos entrenados con Enveda es válido; afirmar
+generalización a moléculas desconocidas por todos requiere otra evaluación.
+En esta comparación incremental sí observamos daño del maestro.
+
+Enveda-180:363espectros,97scaffolds,50nuevos para nuestro historial.
+En esos50:base49/50,maestro45/50. En los otros50:base49/50,maestro48/50.
+Cero casos de la categoría rara P/B/Si/Se/I usada enR20. No hay conclusión
+nueva sobre esos elementos, ni sobre rescatar respuestas ausentes del top25.
+Los100tenían la respuesta en el conjunto de candidatos.
+
+Confianza subjetiva, análisis descriptivo posterior, NO calibración:
+>=0.70:35/35ambos;[0.50,0.70):49/56maestro vs54/56base;<0.50:9/9ambos.
+Los7cambios estaban entre0.57y0.66. El buen resultado de los casos conservados
+no demuestra que la confianza detecte cuándo corregir. Z068/Z073/Z082 se
+marcaron antes de respuestas por explicación débil y la base acertó los3:
+esas alertas tampoco justifican automáticamente excluir datos o cambiar ranking.
+
+Kaggle jarturo/casmi26-r23-blind-teacher-enveda-gpu v1 COMPLETE.
+Runtime4309.417s=1h11m49s; estimación original4-8h. Preflight17.556s,
+base4260.960s,evidencia30.467s. IntegridadPASS,0errores,0placeholders,
+100identidades retiradas de referencias,0prohibidas restantes,catálogos íntegros.
+Freeze05:02:19.607UTC; apertura de respuestas05:02:24.792UTC.
+Ceguera procedimental, no custodio independiente ni aislamiento criptográfico.
+Auditoría independientePASS:218hashes,2600claves métricas,100rankings,
+400campos originales de justificación y20000réplicas bootstrap contrastadas.
+
+Decisión: conservar la base. No entrenar un alumno que imite estas elecciones.
+El harness quedó completo: paquetes, decisiones, compromiso, evaluación y
+100ejemplos con etiquetas verdaderas y errores del maestro preservados en
+student/development_examples.json. Son DESARROLLO, no futuro test.
+No se entrenó alumno ni se hizo submission,nuevo notebook,publicación o push.
+R21/R22 no se alteraron; su estado no se reconfirmó en este cierre.
+Ver REPORT.html, evaluation.json, result_audit.json y NEXT_STEPS.txt.

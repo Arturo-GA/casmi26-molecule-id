@@ -1,0 +1,71 @@
+R8 PHYSICAL EVIDENCE — COMPLETE, auditado 2026-10-30.
+https://www.kaggle.com/code/jarturo/casmi26-r8-physical-evidence-gpu
+Version1 privada. Tiempo remoto334.626s (5min35s), nueve cabezas,99epocas.
+Dos T4. Preparacion previa localGPU245.75s y enumeracion CPU174.86s.
+
+Resultado: evidencia prometedora, pero NO pasa el criterio primario completo.
+No cambiar retrospectivamente el preregistro ni presentar la secundaria como
+confirmacion. No adoptar directamente en submission. No puntaje Kaggle nuevo.
+
+MRR@25, media de las tres semillas, NO ensemble:
+Panel              R6 congelado    coverage    differential    scrambled
+Enveda1000           .785593         .892600       .894759        .891775
+Externas741          .247197         .423299       .446099        .423780
+GNPS250              .231382         .468386       .494865
+MassBank247          .277971         .446132       .456702
+RIKEN244             .232249         .353989       .385399
+
+Top1: Enveda68.17%->82.77%; externas12.06%->29.96% (R6->differential).
+
+Primaria preregistrada, Enveda differential-coverage:
+delta+.00215945, IC95 formula/scaffold[+.00013050,+.00415457].
+Semillas[-.00032289,+.00454656,+.00225469]. Una negativa: gate FAIL,
+aunque el intervalo agrupado del promedio excluya0. No son tres exitos.
+
+Secundaria externa differential-coverage:
+delta+.02280020, IC95[+.01285236,+.03118976]; tres semillas positivas
+[+.00936181,+.03685839,+.02218038]. Supera tambien al control barajado:
+delta+.02231892, IC95[+.01305469,+.03019877].
+GNPS+.026480 y RIKEN+.031411 con IC positivos; MassBank+.010570 con
+IC[-.0017665,+.0223160], inconcluyente por separado. Las nueve diferencias
+por semilla/fuente son positivas. Son secundarias exploratorias.
+
+Interpretacion: el conjunto de evidencia fisica y descriptores de estructura
+aporta mucho sobre R6. La mejora diferencial adicional sobre coverage es
+mas clara fuera de Enveda. No se puede atribuir todo el salto vsR6 solo a
+fragmentos: coverage tambien incorpora estadisticas estructurales y metadatos.
+Falta control con solo esos descriptores y sin matching espectral.
+
+Diagnostico posthoc, nunca usado para seleccionar modelos:
+Externas, exactitud formula del candidato ganador54.57%->69.05%.
+Entre los aciertos recuperados vsR6 por differential,218/409 parten de una
+formula equivocada y191/409 de formula correcta: mejora ambos problemas.
+Enveda,368/454 aciertos recuperados parten de formula correcta: distinguir
+estructuras con igual formula sigue siendo relevante. Conteos suman semillas,
+NO numero de consultas independientes. Ver diagnostics.json.
+
+Auditoria PASS:15669rangos,1133307scores,32contrastes/intervalos;
+seleccion solo por validacion, hashes de kernel/manifiestos y baselines
+identicos entre brazos. Nueve checkpoints reproducen residuales guardados
+en12consultas/818candidatos por modelo; error maxCPUvsT4 1.20e-6.
+No fallos numericos ni de ejecucion. Artefactos/checksums guardados.
+R8/R9 conservan5223rangos congelados identicos; sus scores difieren hasta
+.00233 por inferencia AMP/batching distinto, compatible con redondeo.
+La comparacion causal de cada experimento usa su propio baseline pareado.
+
+Limites: panelR6ya inspeccionado, catalogo263971 menor que el comunitario,
+precursor filtrado usando estructuras conocidas offline, respuesta presente
+en todos los pools de este panel. La formula verdadera NO se usa para ranking.
+No extrapolar .894759 ni .446099 al leaderboard ni a probabilidad de medalla.
+Sin NIST/pesos ajenos/predictor molecule_id. No submission ni pushGitHub.
+
+Siguiente investigacion, aun NO ejecutada:
+1. Congelar pesos y comparaciones coverage/differential/scrambled. Confirmar
+   en consultas nuevas, separadas por identidad/formula/scaffold de todos los
+   paneles usados, incluyendo fuentes externas. Mantener tambien primaria
+   Enveda fallida; preregistrar una nueva pregunta de transferencia externa.
+2. Aislar matching frente a solo descriptores; despues separar contradiccion,
+   rareza y corroboracion entre vistas, con controles de capacidad comparables.
+3. Medir aporte marginal sobre baseline comunitario congelado y pools reales
+   grandes, sin formula oracle ni forzar candidato correcto. Medir cobertura,
+   latencia y memoria. Solo tras eso valorar submission.

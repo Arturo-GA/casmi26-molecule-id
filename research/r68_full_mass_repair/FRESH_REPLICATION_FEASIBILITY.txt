@@ -1,0 +1,132 @@
+FRESH PAIRED REPLICATION: TECHNICAL FEASIBILITY (read-only, 2026-11-06 UTC)
+
+Decision
+40 fresh NP timsTOF queries (24 globally withdrawn, 16 controls) are technically
+feasible within the reported ~11.5 GPU hours, conditional on the curator's R68
+decision. This is NOT a ready-to-launch configuration. Fresh data need a fresh
+Engine2 computation; the R68 cache cannot legally or technically serve them.
+This review opened source and technical completion metadata only, no answers,
+private panels, reserve labels, or outcome evaluation.
+
+Observed cost and planning allowance
+R68v3 complete receipts report 2871.15s control and 2692.15s repair (47.9/44.9min),
+both AFTER shared Engine2 reuse, on 20 queries / 75 spectra. Previous Engine2 was
+approximately 85min on those 20. A linear planning estimate for 40 is therefore
+~170min fresh Engine2 + ~96min control + ~90min repair = ~5.9 GPU hours; this is
+an estimate, not a benchmark. Spectrum count, candidate density and chemistry
+complexity may dominate query count. Reserve ~7–8 GPU hours including overhead
+and margin, plus local/CPU preparation. Recheck the authenticated quota first.
+Do not repeat the old 30–60min total estimate. Two concurrent arms reduce wall
+time but not their summed quota use. Do not launch both arms before the fresh
+cache and all input contracts pass.
+
+Specific adaptation points; preserve exact scientific source and all pins
+* experiments/r67b_generation_repairs/component_mask.py:32 requires query_count20,
+  withdrawn_count12. Replace these experiment-specific checks in a NEW copied
+  adapter by the pinned fresh manifest counts (40,24), with controls16 validated
+  by curator. Keep identity closure, no query-to-identity map, raw/metric aliases,
+  key2pid guard, generated-target exception and all retrieval masks unchanged.
+  The legacy mask_references.py query_count312 check is dormant here because
+  component_mask overrides both blocked_smiles and expected_count. Do not
+  reactivate its configuration() path or replace312 blindly.
+* R67B build.py:20,58 and component_runner.py:124,191 have20/75/60; these are the
+  old component pilot, NOT required for a full-pipeline replica. Do not rerun it
+  merely to obtain a panel. Package curator's fresh query/sample/mask/lookup
+  bytes with their own safe manifest; source spectrum rows need not equal150.
+* experiments/r68_full_mass_repair/build.py:56 gates20 validated windows;
+  :60–69 imports fixed R67B data/pins and reads the old outcome gate; :77–79 binds
+  old freeze/output_v2 cache; :87 fixes20/75. New builder needs new experiment/
+  dataset/kernel IDs, independently frozen inputs, a NEW release receipt and
+  fresh cache provenance. Preserve source/model/prior/metric pins and packaging
+  whitelist. Do not rewrite historical R68 files or its developmental scope.
+* engine2_resume.py:11,58–76,114,127–136 fixes old freeze, version2, lists20,
+  spectra75 and two-old-runs equality. seal_engine2.py similarly seals old
+  v2 manifests, both origins,20/75 and origin paths. These contracts cannot be
+  bypassed by changing only numbers. They require a new single-origin schema.
+* integration.py:60; full_audit.py:53,72,76,97–100,152,172 fix query/receipt20.
+  Derive these assertions from one pinned n_queries, verify exact ID coverage,
+  and retain mandatory PubChem 10ppm receipts, all channels and lineage checks.
+  Do not replace candidate limits25/40/500 or numerical model hyperparameters:
+  their meaning is unrelated to the number of queries.
+* runner_patch.py:13 and source_preflight.py:24,47–49 require a cache even before
+  inference. A fresh Engine2 producer must execute patch_engine_cell(raw32),
+  while paired consumers use a distinct pinned loader. Source preflight must
+  explicitly support/check each mode. Do not pretend the loader recomputed32.
+* kernel_template.py:37 fixes a120min outer deadline. Fresh Engine240 alone may
+  exceed that. Use a predeclared producer deadline compatible with its original
+ 4h subprocess timeout; consumers need measured margin (~2–2.5h each). Retain
+  fail-closed behavior for incomplete simulators/fragment scoring. Public source
+  also has fixed component budgets (GL4000s, N1 rerun1200s, physical max1500s);
+  larger panels must not silently return partial scoring. Keep numerical budgets
+  unchanged initially and reject incomplete coverage rather than calling it the
+  complete .480. Do not extend deadlines after seeing accuracy.
+
+Fresh Engine2: minimum honest reuse contract
+Use one predesignated producer on ALL40 with the same GLOBAL withdrawal union24
+used by BOTH arms. It runs exact Engine2 public code and original public ranker
+refit once; the mass correction affects Engine1 later, so Engine2 is invariant
+to the scientific intervention. Seal source run/version/kernel/manifest, source
+and executed-cell hashes, runtime/assets/weights, query/sample/mask/lookup hashes,
+ordered output bytes, mask receipts and complete query coverage before evaluating.
+Both arms consume that same sealed artifact. Report mode SINGLE_SHARED_COMPUTATION
+and same-cache equality, NOT both_original_arms_byte_identical (there was only
+one computation). Record computation and loader source hashes separately.
+
+engine2_mask.audit_engine2_coverage already derives query count from scope.te and
+accepts ONLY documented zero-candidate records: ENG IDs equal nonempty records.
+A fresh panel may have such empties. Current resume len(ENG)==20 accidentally
+requires every old query to have candidates; the new loader must require40
+audited records, NOT necessarily40 exported lists. Preserve empty-query evidence,
+no invented candidates or fallback. This point was independently checked with
+evidence_review; engine2_mask itself has no20/75 cardinality dependence.
+
+Input preflight without repeating the expensive diagnostic
+The old20-window diagnostic canonicalized ~166718 rows and cost roughly40min
+CPU. It was a cause-finding experiment, not a necessary recurring triple-parser
+requirement. Generic repair is already tested on all5 real invalid candidates,
+44 exact probe parity fixtures (ties, POP_UNION and withdrawals), bytes corruption,
+parseable-but-unkeyable cases and unrelated exceptions. Public parser-invalid
+rows are retained with identical priors/order, then rejected by the original gate.
+That proof is reusable if source/RDKit/adapter pins stay identical.
+
+Recommended bounded NEW-data checks, before any expensive GPU inference:
+1. Curator seals disjoint identities/aliases from R67B; exact40/24/16 counts, IDs,
+   sample order, schema/dtypes, finite positive masses, adduct/charge/energy and
+   peak-array shape/finite checks. Preserve all real spectra; no fabricated150.
+2. Cheap mmap window census ALL40 in the exact worker ordering/10ppm. Verify
+   store dimensions/offset monotonicity/types, actual window byte hashes, prior
+   alignment and row counts; do not canonicalize every SMILES three ways. This
+   diagnoses unusually dense windows and supplies a better ETA from data.
+3. Bounded CPU smoke of the ACTUAL production mask/parser path on predeclared
+   windows: largest candidate window, first query and any empty/novel-adduct
+   boundary; process deterministically, one thread, an explicit10–15min budget.
+   Selection uses only input/cost metadata, never answers or model performance.
+   Run the known-invalid regression suite without rereading old windows. Record
+   which complete windows/rows were checked; partial smoke is not ALL40 validated.
+4. Keep runtime fail-closed checks for every remaining row. Smoke cannot prove
+   absence of a new parseable-but-unkeyable molecule or malformed model feature.
+   If the requirement is zero uninspected-window risk, the necessary alternative
+   is ONE full scan using production forbidden()/memoization before GPU, not the
+   old triple diagnostic. That has an honest added CPU cost; do not promise both
+   zero risk and no full scan. Never relax key guards to make a panel run.
+
+No new cross-job canonicalization cache is necessary for the minimum replica.
+Reusing persisted decisions would need an additional identity-version/mask/store
+hash contract and is avoidable engineering scope. The old diagnostic's lack of
+raw-fingerprint validation also means repeating it cannot prove the whole model
+will run. Prefer limited real smoke plus the mature runtime guard, explicitly
+acknowledging the remaining risk, or pay once for a production-only full scan.
+
+40 versus another20
+Another20 avoids most query-count edits but STILL requires fresh spectrum count,
+all input hashes, mask union and Engine2 cache; it cannot reuse old Engine2 output.
+40 increases runtime and exposes count/budget/empty-window assumptions, not a new
+scientific model. Two fixed blocks20 are a fallback for strict runtime limits,
+but both must use the SAME global24 withdrawal union and frozen40 protocol, no
+interim evaluation, with independent per-block provenance. Splitting masks would
+change the candidate libraries and confound comparison. Do not split merely to
+hide cardinality bugs. Fresh replication validates this development regime only;
+public-weight exposure and existing metadata priors remain, so it is not proof
+of generalization to truly unseen class3 molecules or a leaderboard increase.
+
+Read-only review complete; no implementation, datasets, cache mutation or launch.

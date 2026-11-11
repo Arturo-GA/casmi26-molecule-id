@@ -1,0 +1,249 @@
+REVISIÓN HISTÓRICA PARA R66 — DESCARTE CIEGO Y NECESIDADES DE INFORMACIÓN
+NOTA POSTERIOR: la opción de8casos de bridge96 se suspendió por indicación de
+Arturo. El nuevo panel externo se documenta en ANALISIS_Y_DECISION.txt y
+experiments/r66_rare_external_baseline/PROTOCOL.txt. No hay resultados nuevos aún.
+5 de noviembre de 2026. Revisión documental por agente evidence_review.
+
+Alcance: informes agregados y protocolos históricos; no se abrieron reservas,
+tablas de respuestas ni expedientes individuales de la nueva prueba. No hubo
+entrenamiento, Kaggle, cambios de pesos ni ediciones de STATUS. Esta revisión
+no vuelve a calcular experimentos: contrasta las conclusiones documentadas.
+
+CONCLUSIÓN EJECUTIVA
+
+La idea de descartar por masa, aducto y fragmentos es razonable, pero ya forma
+parte de buena parte del sistema y de numerosas pruebas. Lo novedoso que
+puede aportar este ejercicio es registrar, antes de conocer la respuesta,
+qué evidencia adicional cambia cada elección, de dónde sale, si estaba ya
+disponible para la base y si se puede obtener automáticamente en el test.
+No convertir una explicación plausible posterior en evidencia predictiva.
+
+El problema se divide en: catálogo, recuperación, clasificación de fórmulas,
+discriminación entre estructuras de igual fórmula e integración con la base.
+Una mayor cobertura no implica mejor ranking; una clasificación de familias
+correcta tampoco distingue posiciones de enlaces en una familia.
+
+FACTIBILIDAD EXACTA DE «CASOS DONDE FALLA 0.480»
+
+R61 bridge96 / R62 sí ejecutaron la base completa0.480: 92/96 Top1, respuesta
+en25 para96/96. Sólo hay cuatro fallos documentados en ese panel; todos de
+igual fórmula. Tres aparecieron en fragment_neural_top1; el cuarto ya fallaba
+antes. Los pesos públicos finales estuvieron expuestos a estas identidades.
+No son una muestra representativa del test ni una validación independiente.
+
+R10 contiene muchos más errores, pero la referencia es0.479, casi todo
+Orbitrap sin energía utilizable. R49-312 es timsTOF no saturado pero evalúa el
+componente Sanpier retenido, NO el pipeline completo0.480. No renombrarlos
+como fallos0.480 para aumentar el tamaño de la prueba.
+
+Opción inmediata honesta: incluir los cuatro errores de bridge96 junto con
+controles acertados seleccionados por hash, ocultando condición y rankings.
+La selección requiere etiquetas, pero la persona/agente que decide no debe
+verlas. Es diagnóstico pequeño con selección enriquecida en errores; no mide
+exactitud global ni generalización a moléculas nuevas para todos los pesos.
+Una prueba mayor de fallos reales0.480 requiere disponer de esas predicciones
+en otro panel; no inventar equivalencia con un scorer o una base histórica.
+
+MATRIZ DE EVIDENCIA
+
+Familia de pruebas | Qué sí mostró | Qué no mostró / implicación para R66
+
+E3/R1/R1B, energía:
+R1B replicó ordenar vistas, +.0143 MRR Enveda y+.0572 RIKEN. Pero fórmula
+verdadera y pools pequeños con respuesta presente; R2 mostró que orden de
+energía coincidía con un proxy de fragmentación en407/408 casos. No es prueba
+de que CE numérica revele por sí sola energías de enlace o aporte independiente.
+
+E5/E8, generación desde análogos:
+E5 generó55/55 con fórmula y análogo correctos entregados; muchos casos tenían
+una sola opción. E8 sin ese oráculo tuvo cobertura baja:35/976 respuestas
+generadas, top25~3.25%; ventaja conjunta frente a sólo m/z inconclusa allí.
+Una modificación plausible desde un análogo no prueba reconstrucción general.
+
+R2/R4/R5/R6/R7/R9, redes y vistas:
+Más atención, bits diferenciales, consistencia y perturbaciones no produjeron
+ventajas primarias robustas de transferencia en esas configuraciones. R6 sí
+trabajó recuperación por masa sin fórmula verdadera, catálogo263971,42,998
+identidades de entrenamiento y tres semillas. No afirmar que todo fue un
+piloto diminuto ni que nunca entrenamos redes completas.
+
+R8/R11, evidencia física:
+Coincidencia candidato-fragmento sí aportó sobre nuestra base débil; R11
+descartó explicar todo el salto por descriptores estructurales y metadatos.
+R10 no confirmó su incremento sobre0.479: delta+.002761 con IC que cruza0,
+peor que cobertura/calidad barajada, cero correcciones Top1 y un daño.
+Nueva regla debe superar matching simple, no sólo una red propia débil.
+
+R13, familias:
+Se predijeron117 etiquetas jerárquicas y hubo pequeña ganancia externa sobre
+base propia, pero el control de metadatos fue numéricamente más fuerte.
+No hay una ventaja de clasificación familiar demostrada para competición.
+
+R16–R20, juicio asistido:
+R20:170/200 Top1 frente137 del modelo principal;184/200 entre hasta3 elecciones.
+MRR25 llevaba cola automática, no25 decisiones manuales. Catálogo cerrado con
+respuesta existente, baseR13, ganancias dependientes de fuente. No equivale a
+generalización de novo ni a una superioridad contra0.480. R18 sólo-raros podía
+favorecer un prior trivial de elementos; no revelar ese grupo al decisor.
+
+R19, ampliación por masa/aductos:
+Unión de vistas±25ppm y pérdidaH2O recuperó190→195/200, pero aumentó competidores
+y empeoró MRR/Top1. Ocho de once daños del control de cobertura fueron ganados
+por candidatasH2O. Mantener hipótesis alternativas de ion como evidencia con
+incertidumbre; no usarlas como expansión universal sin discriminación.
+
+R21-P1, relaciones de fragmentos:
+Ya se calcularon cortes conectados, pérdidas entre fragmentos, penalizaciones
+por cortes/H, error de masa y coherencia entre vistas. Mejoró sobre base en
+R10 reutilizado, pero no superó calidad simple de coincidencias. No atribuir
+esa ganancia a conectividad causal ni presentar esta misma idea como nueva.
+
+R23, maestro contra base completa:
+Base98/100 Top1, maestro93/100; seis daños y una corrección entre siete cambios.
+La base estaba expuesta por entrenamiento aun con biblioteca enmascarada.
+Una pérdida cercana a NH3 no prueba amida primaria; formaldehído no identifica
+una posición única. Registrar alternativas de mecanismo y contraevidencia.
+No entrenar un alumno a imitar decisiones sólo porque tienen explicación verbal.
+
+R24/R25/R26, límite experimental y picos discriminantes:
+Referencias reales de la molécula correcta distinguen muchos isómeros, pero
+los cercanos son mucho más difíciles. R25 filtros de picos exclusivos/estables
+no superaron espectro completo y muchos picos no se reprodujeron. R26 pesos
+de incertidumbre tampoco demostraron incremento. Coincidencia de masa de un
+pico no prueba exclusividad de subestructura; ausencia puede ser no detección.
+
+R27/R28/R30, alumno de presencia de fragmentos:
+R28 aprendizaje contrastivo mejoró su prueba de fórmula suministrada. R30 en
+414 consultas compatibles abiertas deR10 dio+.002265MRR, IC cruza0,4correcciones
+y4daños; no superó descriptores. Generación≤2cortes cubría~44.37% de picos de
+desarrollo; límite512iones y dominioM+H/timsTOF restringen el alcance.
+
+R31/R31B, espectro-grafo:
+Ya hubo arquitectura con grafo y atención, augmentation y pares equilibrados.
+Falló incluso en fit difícil; FP32 no resolvió el problema. Eso refuta el piloto,
+no todas las arquitecturas de grafo. Necesita demostrar capacidad discriminante
+antes de gastar en escalar o en RL; atención no certifica mecanismo químico.
+
+R32–R36, preentrenamiento y composición:
+R34 aprendió estructura; el paso de fórmula-oráculo a catálogo abierto dificultó
+mucho la tarea. R36 masa+red aumentó MRR propio.3370→.4769; nuevas cabezas de
+conteos sólo aportaron+.0031 y no superaron ese control. Masa NO separa isómeros
+de misma fórmula/composición isotópica. La gran ganancia incluye selección
+previa por error de masa calculado con verdad: no extrapolar cobertura al test.
+
+R37–R40, transferencia y exposición:
+Redes nuevas no pasaron gate sobre0.479. Masa produjo+.0062 enR10, IC cruza0 y
+tuvo empates numéricos auditados. R39 dropout mejoró robustez a metadatos ocultos,
+sin incremento externo establecido. R40 documentó desarrollo reutilizado,
+oráculos de catálogo y exposición. No llamar confirmación a nuevo ajuste sobre
+esas mismas consultas. La fusión pequeña protege líderes, pero no explica por
+sí sola todos los resultados nulos: R37 también probó pesos mayores.
+
+R41–R51, huellas y selección de vistas:
+La huella verdadera casi discrimina todas las estructuras propias: eso demuestra
+capacidad del código estructural, no que el espectro prediga esos bits. Vistas
+ponderadas ayudan al modelo propio, pero su transferencia a scorers públicos no
+se estableció. Un modelo debe aprender fiabilidad para el destino concreto.
+
+R52–R60, recuperación PubChem:
+R55 verificó retrospectivamente111 respuestas ausentes del contexto que sí
+estaban enPubChem y dentro de ventana observada. Es diagnóstico con respuestas,
+NO111 recuperaciones ciegas. R58 recuperó algunas; R59B no estableció incremento
+al incorporar nuevas candidatas. Auditar alias/canonicalización, huellas y
+fórmulas antes de atribuir fallos a química desconocida.
+
+R61/R62, base completa:
+La reproducción técnica0.480 se logró. Bridge96 saturado no mide utilidad en
+moléculas desconocidas. Sus tres daños por fragment check son una oportunidad
+de estudiar decisiones incorrectas, no evidencia para quitarlo universalmente.
+
+R63–R65F, refinamientos propios:
+Hay mejora propia y dependencia real del espectro en ciertos controles. No
+se demostró aporte a0.480. R65F recuperó daño deR65E hastaMRR.4225 frente.4232
+inicial; isómeros muy cercanos2/20 frente3/20. No convertir preservación del
+maestro o disminución de pérdida en nuevo conocimiento químico.
+
+OPORTUNIDADES QUE SIGUEN ABIERTAS, NO RESULTADOS PROMETIDOS
+
+1. Recuperación condicionada por evidencia observable: detectar precursor,
+   multiplicidad/carga/aducto y coherencia de varias vistas antes de ampliar
+   masa o proponer pérdidas. Exigir que un control por masa no explique todo.
+2. Conservar varias fórmulas/estructuras compatibles, con incertidumbre, en vez
+   de eliminar definitivamente por una sola hipótesis de fragmentación.
+3. Conocimiento externo de estructuras/anotaciones/referencias: inventariar
+   procedencia, acceso sin internet en notebook y si aporta algo que no usan
+   ICEBERG/GLACIER/bibliotecas/priors ya presentes. Presencia enPubChem sola
+   no resuelve conectividad; popularidad es prior, no prueba espectral.
+4. Detectar fallos de integración: desacuerdo de componentes, líderes dañados
+   por reglas finales, identidad canónica y candidato fuera25 pese a recuperado.
+   Son preguntas distintas de entrenar mejor encoder.
+5. Si un razonamiento individual modifica un ranking, ablar después exactamente
+   la pieza de información que lo motivó. Suprimir esa pieza o permutarla y
+   comprobar si se pierde la ventaja; explicación persuasiva sola no basta.
+
+REGISTRO RECOMENDADO POR CASO, ANTES DE ABRIR RESPUESTA
+
+- Token opaco; espectros/metadatos permitidos, unidades, datos ausentes.
+- Hipótesis de ion/carga; masa neutra inferida y tolerancia justificada.
+- Consultas externas y respuestas fechadas; URL/fuente/licencia/procedencia.
+- Candidatas recuperadas sin insertar verdad; identidad normalizada, fórmula,
+  masa exacta; deduplicación según métrica, no por nombre comercial.
+- Evidencia a favor y en contra; distinguir observación, cálculo e inferencia.
+- Filtros duros únicamente si físicamente justificados; filtros blandos si
+  dependen de mecanismo/aducto incierto. Registrar cuántas opciones elimina
+  cada filtro y qué clase de evidencia haría cambiar de opinión.
+- Top25 completo congelado y qué posiciones fueron elegidas individualmente
+  frente a una cola automática. Sin25 opciones defendibles, declarar el límite.
+- Información deseada pero inexistente en test: no usar fórmula/estructura real,
+  clase fácil/rara, IDs de biblioteca que revelen identidad, MS1/CCS/retención
+  si no están observados. No fingir que sólo masa reconoce cada átomo.
+- Freeze de selección antes de etiquetas; luego corregidos/dañados, rango,
+  recuperación y cambios por etapa, tanto en errores como en controles acertados.
+
+RESTRICCIONES Y LÍMITES
+
+Sin NIST ni sus pesos; sin molecule_id como predictor; sin reservas R21/R22,
+R27fold0/R32 durante desarrollo. No hacer búsquedas por identidad verdadera.
+Si una búsqueda espectral encuentra por coincidencia exacta un registro que
+incluye el nombre, marcar recuperación de biblioteca, no deducción de novo;
+no mezclar esa evidencia con generalización no expuesta. La búsqueda por masa
+puede producir multitud de isómeros: contar todos los elegibles, no sólo los
+conocidos por el analista. La selección enriquecida no estima tasa global.
+
+No adoptar proyecciones de medalla/leaderboard del informeClaude como hechos
+vigentes; son hipótesis temporales y ajenas al objetivo de esta prueba.
+
+FUENTES PRINCIPALES
+
+experiments/{energy_pairs,directed_generation,blind_generation_e8}/RESULTS.txt
+experiments/r1_energy_isomers/RESULTS.txt; r1b_energy_confirmation/RESULTS.txt
+experiments/r2_peak_evidence_gpu/RESULTS.txt
+experiments/r4_isomer_motifs_gpu/RESULTS.txt; r5_joint_views_gpu/RESULTS.txt
+experiments/r6_multiview_transfer_gpu/RESULTS.txt
+experiments/r7_peak_motif_residual_gpu/RESULTS.txt
+experiments/r8_physical_evidence_gpu/RESULTS.txt
+experiments/r9_acquisition_robustness_gpu/RESULTS.txt
+experiments/r10_r8_confirmation_0479_gpu/RESULTS.txt
+experiments/r11_physical_controls_local_gpu/RESULTS.txt
+experiments/r13_molecular_families_local_gpu/RESULTS.txt
+experiments/r19_mixed_blind200/RESULTS.txt; r20_individual_blind200/RESULTS.txt
+experiments/r21_connected_evidence/RESULTS.txt
+experiments/r23_teacher_student_enveda/RESULTS.txt
+experiments/r30_cached_external_transfer/RESULTS.txt
+experiments/r31_spectrum_structure_pilot/RESULTS.txt
+experiments/r31b_learning_control/RESULTS.txt
+experiments/r36_composition_reranking/REVIEWED_RESULTS.txt
+experiments/r37_strong_base_transfer/REVIEWED_RESULTS.txt
+experiments/r38_metadata_robustness/REVIEWED_RESULTS.txt
+experiments/r39_condition_dropout/REVIEWED_RESULTS.txt
+experiments/r40_evidence_leakage_audit/REVIEWED_RESULTS.txt
+experiments/r49_tims_public_reliability/REVIEWED_RESULTS.txt
+experiments/r55_pubchem_identity_audit/REVIEWED_RESULTS.txt
+experiments/r59b_identity_corrected_integration/RESULTS.txt
+experiments/r62_full_base_difficulty/REVIEWED_RESULTS.txt
+experiments/r65_replay_preservation/REVIEWED_RESULTS.txt
+experiments/research_cycle_20261104.json
+research/claude_audit_estrategia_20261105/INFORME.md
+
+Las síntesis R24–R28 y R41–R65 se contrastan además con el historial heredado
+del padre y las revisiones citadas; no hubo nueva evaluación de esos modelos.

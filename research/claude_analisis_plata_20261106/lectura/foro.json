@@ -1,0 +1,230 @@
+{
+ "resumen": "Descargué en solo lectura los 148 hilos del foro y los metadatos de 207 notebooks. Los JSON crudos y el manifiesto SHA-256 están en research/claude_analisis_plata_20261106/foro/.\nLo oficial: la clase 3 no está en PubChem ni en COCONUT (742274, 23-sep; 748552, 13-oct). El dominio son productos naturales de plantas, mamíferos y microbios: confirmados o hipotéticos, análogos y sintéticos plausibles. La bienvenida (741359) habla de estructuras «no descritas antes».\nEl anfitrión no dará proporciones ni fechas de corte (745758, 750684). Las tres clases están en el público y en el privado (748882). EnvedaDark, según el anfitrión, no se publicó (754732, 4-nov).\nNo hay reparto oficial. Circulan 16/45/39 (sondeo del LB; el 45 % es un supuesto), 10–15/45–55/30–40 y 28/20/52 (Bull). Este último no cuadra con puntajes públicos por encima de 0.48 [inferencia].\nNadie muestra una ganancia de clase 3 clara en el LB:\n- derivados ±O/±CH2/±hexosa: 0.337→0.335\n- generación sin compuerta: −0.010\n- genfix (inserción sin re-puntuar): +0.001\n- MC + FPNet: +0.006 a +0.011 en local, 0 en el LB\n- reglas de biotransformación: +0.004 a +0.010 esperado, sin enviar\nBorrar la respuesta para simular clase 3 infla el alcance unas 3×. El cuello de botella es elegir el padre (100/130 alcanzables con buenos padres frente a 7/130 en top-1) y ordenar las generadas. La estabilidad (xTB) no separa isómeros; la biosíntesis quizá sí.\nEl anfitrión permite procesar en conjunto los espectros del test (752297, 751373, 26-oct). Eso habilita una red molecular dentro del test, que nadie ha medido.\nAritmética [inferencia]: insertar generadas en las posiciones 3–5 sin re-puntuar no pierde si acierta exacto en el 1–3.5 % de la clase 3. Para +0.010 en el privado (~2.7 moléculas) hace falta acertar exacto en el 11–14 %. Hoy el foro sugiere 2–5 %.\nRiesgo de medalla: desde el 30-oct y el 4–5-nov, pesos e intermedios no reproducibles pueden retirarse del LB. Hay que verificar la base 0.480.",
+ "informe_markdown": "# Clase 3 en el foro de CASMI 2026: qué se sabe y cómo reconocerla\n\nCorte: 6-nov-2026 02:10 UTC (5-nov 21:10 Lima). API oficial de Kaggle en solo lectura: 148 hilos listados y 148 descargados, más metadatos de 207 notebooks. JSON crudos y manifiesto SHA-256 en `research/claude_analisis_plata_20261106/foro/` (`MANIFEST_FINAL_20261106T021018Z.json`). Hilos: `https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/<id>`; c. = id del comentario. **[H]** = hecho con fuente; **[I]** = inferencia mía.\n\n## 1. Lo oficial (anfitrión)\n\n- [H] Página de datos (copia: `research/r66_blind_elimination/primary_class3/page_data-description.json`): clase 1 = estructura con espectros públicos; 2 = en PubChem o COCONUT sin espectros; 3 = no está en PubChem, de novo. Dominio: química de muestras naturales de plantas, mamíferos y microbios (productos naturales confirmados o hipotéticos, análogos y sintéticos plausibles). Test: ~1 500 espectros, ~400 moléculas, timsTOF, 157–1 159 Da (mediana 348), 1–16 espectros (mediana 3), 10 aductos. Limpieza: se quitaron espectros con precursor incoherente con la estructura, pico base < 1 000 cuentas y picos > precursor + 2 Da. La distribución de clases se oculta «para imitar una mezcla compleja real».\n- [H] 742274 c.3527095, D. Healey, 23-sep: «Class 3 is absent from both PubChem and COCONUT.»\n- [H] 748552 c.3538183, M. Killian, 13-oct: por definición no está en PubChem y debe predecirse de novo; se puede usar cualquier fuente pública lícita, no solo las nombradas.\n- [H] 741359 (bienvenida), D. Healey, 14-sep: aportan «spectra for many molecules whose structures have not been previously described».\n- [H] 745758 c.3533332, M. Killian, 5-oct: no darán el reparto; esperan que haya bastantes estructuras nuevas como para que valga la pena trabajarlas.\n- [H] 750684 c.3545841, M. Killian, 27-oct: no publicarán fechas de corte ni pertenencia; las clases no afectan el puntaje; se permiten versiones más nuevas de las fuentes.\n- [H] 748882 c.3538202, 13-oct: hay miembros de las tres clases en público y en privado (el 31/69 lo cita quien pregunta; no se dice si la partición está estratificada). La corrección de masa del electrón solo se aplicó al test oculto: restar 0.000548 Da en modo positivo a train/Zenodo Enveda-180 para alinearlos.\n- [H] 753419 c.3550249, 5-nov: la energía es nominal; una lista = adquisiciones fusionadas. 743368 c.3529239 y 743569 c.3529651: sin CCS ni 1/K0. 745715 c.3534546 (7-oct): ningún `molecule_id` se comparte con el archivo visible.\n- [H] 752297 c.3544964 (M. Killian) y 751373 c.3545025 (D. Healey), 26-oct: se permite procesar en conjunto los espectros del test, sin supervisión, incluido usar una molécula identificada con confianza para ordenar candidatas de otra parecida.\n- [H] 754732 c.3550225, 4-nov: sobre EnvedaDark, «IIRC it was not in fact published». Contexto (secundario, resumen de buscador; PDF de ChemRxiv con 403): el preprint MS2Mol de Enveda describe EnvedaDark como 226 productos naturales ausentes de las bases grandes, medidos en timsTOF Pro 2. MS2Mol llega a «coincidencia cercana» en 21 % y «similitud significativa» en 62 %, no a identidad exacta. Pista dada por hengck23 en 745029 (1-oct).\n\n## 2. Proporciones estimadas (ninguna oficial)\n\n| Fuente | Estimación 1/2/3 | Base |\n|---|---|---|\n| prvsiyan vía haideptry, 741597 c.3525011, 16-sep | 16/45/39 | f1 = 0.151 (LB solo-librería) / 0.93; su ecuación da f2 ≈ 18 %; el 45 es supuesto |\n| haideptry, 741745, 17-sep | 10–15/45–55/30–40 | «estimación actual» |\n| Bull, 748524, 12-oct | ~28/20/52 | ajuste al LB de varios envíos; clase 3 simulada borrando todo con Tanimoto ≥ 0.7 |\n| Aryan Awasthi, 748524 c.3538740, 14-oct | clase 1 ~16 | corridas solo coseno |\n| k256.dev, 755039, 2-nov | — | especula clase 3 concentrada en el privado |\n\n[I] Con 28/20/52 el techo de pura recuperación sería 0.48, incompatible con puntajes públicos > 0.48 salvo que ya se puntúe clase 3. Con 16/45/39 el techo es 0.61 (DancingLumberjack, 742088 c.3525965) y la base 0.480 implicaría MRR ≈ 0.69–0.74 en clase 2 si la 3 aporta entre 0 y 0.02. Con ~125–132 moléculas públicas (753511, 753525) cada reparto tiene ±10 puntos.\n\n## 3. Qué son las moléculas de clase 3\n\n- [H] Anfitrión: estructuras no descritas antes, en dominio de productos naturales (§1).\n- [H] haideptry (741745): esqueleto o isómero difícil de recuperar de las bases; propone razonar subestructuras y fragmentación in silico.\n- [H] Toshiko Miyake (755089, 2-nov): una molécula real debe ser estable, alcanzable por biosíntesis y medible. Con GFN2-xTB, ΔE mediano: generadas +1.7, registradas 0, correctas −2.7 kcal/mol. Las generadas que superan a la correcta son menos estables solo en 55–56 %. La estabilidad no separa; su hipótesis es «biosynthetic reachability is what matters».\n- [H] Pathik Patel (752735): en su partición honesta, 21.6 % no está en ninguna base. Bull (748524): insertar candidatas de PubChem en rangos fijos bajó el LB de 0.295 a 0.288; concluye que casi no hay moléculas del test solo en PubChem. Otras bases tampoco amplían el alcance: NPAtlas añade 1 113 estructuras y ninguna verdad de holdout, y LOTUS ya estaba contenida al 97.5 % (742055 c.3526586, alex chilton, 21-sep). ChEBI, LIPID MAPS, PubChemLite y COCONUT casi no aportan nada fuera de PubChem (748552, Marco Pereira, 12-oct).\n- [I] Perfil probable: productos naturales nuevos de muestras de Enveda, más análogos o derivados semisintéticos, casi todos CHNO, a menudo isómeros de fórmulas conocidas y cercanos a esqueletos conocidos. Si el test imita una mezcla, puede traer familias relacionadas. Nada de esto está confirmado.\n\n## 4. Métodos probados y efecto medido\n\n| Método | Hilo, autor, fecha | Local | LB |\n|---|---|---|---|\n| Derivados ±O, ±CH2, ±hexosa, +acetilo, ±2H | 742055, starkhushi, 19-sep | — | 0.337→0.335 |\n| Generadas solo donde se predice novedad | 743254, Udam Liyanage, 25-sep | borrar la respuesta sobreestima el alcance ~3× | sin ganancia |\n| Generador desde análogos | 750241, Kino Lutor, 17-oct | 7/130 en top-1; 100/130 alcanzables con padres adecuados (oráculo) | — |\n| 65 reglas de biotransformación, 15 vecinos espectrales, ≤ 2 pasos | 753400, blaise yonga, 28-oct | verdad generada 46/32/16.5 % (Tanimoto sin tope/≤0.70/≤0.55); MRR clase 3 0.080/0.056/0.030; coste en el pool 0.004–0.011; neto esperado +0.004–0.010 con 20 % de clase 3 | no enviado |\n| gen20 sin compuerta / genfix (inserta sin re-puntuar, δ = 2) | 752356, Aryan Awasthi, 24-oct | rango 1 desplazado 18/270 frente a 0/270 | gen20 −0.010; genfix + compuerta de PubChem, enviados juntos: 0.464→0.465 |\n| Isómeros por recableado MC + FPNet, filtro de anillos | 755089, 2-nov | +0.006 a +0.011 | sin cambio |\n| «Palanca de clase 3» sin detalles | 751300 c.3543348, Tra Crew, 23-oct | — | +0.003–0.004 «consistente» |\n| Validación con tres máscaras | 745952, YahiaZakaria20, 5-oct | 0.933/0.630/0.347 | — |\n\n- [H] Generadores de novo: el tutorial oficial (`inversion/casmi-denovo-tutorial-notebook`) es un transformer codificador-decodificador de 1 época. Un notebook de kazu02 explica en su título por qué saca 0 (solo metadato). DiffMS fue abandonado en 755089 y su encoder MIST tiene un problema de reproducibilidad (750444). FRIGID está permitido (746430 c.3538189); un participante reporta que falta su predictor NGBoost de longitud y pregunta cómo forzar la fórmula exacta (750401). También están permitidos DiffMS/DualLGD (750252 c.3541154), MIST de MassSpecGym (751373 c.3545007) y modelos de lenguaje químico (751373 c.3543071). Nadie reporta ganancia en el LB con ellos. MSNovelist no aparece en los 148 hilos.\n- [H] El incentivo de la métrica (741659, 16-sep): bajar un acierto del rango 1 al 2 cuesta 0.5; recuperar una molécula nueva en el rango 5 da 0.2.\n- [H] Según la tabla de dariushafshar citada en 752356, los pasos repetibles del linaje líder (+0.008 cada uno) vinieron de dar cobertura de ICEBERG/GLACIER a más moléculas. El mismo autor llama al reentrenamiento del ranker del motor 1 con banderas de fuente «la verdadera palanca de clase 3», sin medirla.\n\n## 5. Señales para reconocer una molécula de clase 3 [I]\n\n1. No hay gemelo en biblioteca (la clase 1 ronda 0.93 de MRR, 741597).\n2. Posterior de recuperación plano: verosimilitud FPNet baja frente a todas las candidatas de la ventana y poco margen top1–top2.\n3. La fórmula inferida no tiene ninguna estructura en PubChem ∪ COCONUT. Por definición, eso implica novedad.\n4. Un análogo espectral fuerte con Δmasa de una transformación conocida, sin la estructura exacta en la base.\n5. Una vecina dentro del propio test, identificada con confianza (permitido, §1).\n\nLa compuerta por sí sola recorta tanto el daño como la ganancia (753400). Hay que medirla junto con la política de inserción.\n\n## 6. Aritmética de inserción [I]\n\nSupuestos: reparto 16/45/39; en clase 2, la distribución de rangos de DancingLumberjack (742055: 56 % en rango 1, 14.4 % en 2, 9.2 % en 3, 16.4 % en 4–25); clase 1 con 90 % en rango 1. Se inserta una candidata generada en la posición k de todas las filas. q = fracción de moléculas de clase 3 donde esa candidata es exacta.\n\n| k | pérdida/molécula | q de equilibrio | neto q=5 % | q=10 % | q=20 % |\n|---|---|---|---|---|---|\n| 2 | 0.0165 | 8.4 % | −0.0067 | +0.0030 | +0.0225 |\n| 3 | 0.0046 | 3.5 % | +0.0019 | +0.0084 | +0.0214 |\n| 5 | 0.0007 | 0.9 % | +0.0032 | +0.0071 | +0.0149 |\n| 10 | 0.0004 | 0.9 % | +0.0016 | +0.0036 | +0.0075 |\n\nPara plata hace falta +0.010 en el privado (~2.7 molécula-equivalentes de ~270). Insertando en k = 3–5 se necesita q ≈ 11–14 %. El 7/130 (5.4 %) de Kino Lutor y el ~3× de sobreestimación sugieren que hoy q real ronda el 2–5 %. La generación sola no basta: hay que subir q con mejores padres, plausibilidad y simulador.\n\n## 7. Reproducibilidad: riesgo y oportunidad\n\n- [H] 753662 c.3547273 (30-oct, aclarado el 4-nov), 754292 c.3550245 y 754610 c.3550242 (5-nov), 748882 c.3545819 (27-oct): pesos e intermedios deben ser reproducibles; lo que no lo sea puede retirarse del LB, y el LB se re-ordena. Varios notebooks públicos altos, entre ellos una copia sin cambios de 0.477, montan `prvsiyan/casmi26-ranker-features`, `megayak/casmi26-simulated-ranker-rows`, `ahmedberatozer/casmi26-fpnet-full1` y otros datasets sin código de generación completo (753662, 753900, 754292). Según 753662, prvsiyan publicó parte de ese código el 31-oct.\n- [I] La línea de plata del privado puede moverse si se retiran bloques de copias. Falta verificar si nuestra base 0.480 depende de esos datasets.\n\n## 8. Límites\n\nLas cifras son reportes de participantes, no reproducidas. El LB público tiene un error estándar de ~0.016–0.04. EnvedaDark se conoce de fuente secundaria. De los notebooks solo se leyeron metadatos, salvo el tutorial oficial.\n",
+ "hallazgos": [
+  {
+   "titulo": "Definición oficial: la clase 3 no está en PubChem ni en COCONUT",
+   "detalle": "La página de datos define la clase 3 como estructura que no está en PubChem y debe predecirse de novo. D. Healey aclaró que también está ausente de COCONUT (742274 c.3527095, 23-sep-2026) y M. Killian lo repitió (748552 c.3538183, 13-oct). Por tanto, toda la clase 2 está en PubChem ∪ COCONUT.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742274 c.3527095 (2026-09-23)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748552 c.3538183 (2026-10-13)",
+    "research/r66_blind_elimination/primary_class3/page_data-description.json",
+    "research/claude_analisis_plata_20261106/foro/topic_742274.json"
+   ]
+  },
+  {
+   "titulo": "El anfitrión no revelará proporciones ni fechas de corte; las clases no afectan el puntaje",
+   "detalle": "M. Killian no dará el reparto, pero espera que haya bastantes estructuras nuevas como para que valga la pena trabajarlas (745758 c.3533332, 5-oct). Tampoco dará pertenencia ni fechas de corte; las clases solo describen el test y no afectan el puntaje, y se pueden usar versiones más nuevas de las fuentes (750684 c.3545841, 27-oct). Hay miembros de las tres clases en público y en privado, sin decir si la partición está estratificada (748882 c.3538202, 13-oct).",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745758 c.3533332 (2026-10-05)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750684 c.3545841 (2026-10-27)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882 c.3538202 (2026-10-13)"
+   ]
+  },
+  {
+   "titulo": "Dominio declarado: productos naturales y análogos con estructuras no descritas antes",
+   "detalle": "Página de datos: muestras de plantas, mamíferos y microbios; productos naturales confirmados o hipotéticos, análogos y sintéticos plausibles. Test en timsTOF, 157–1159 Da, 1–16 espectros por molécula, 10 aductos y limpieza mínima (precursor coherente con la estructura). Las clases se ocultan «para imitar una mezcla compleja real». La bienvenida (741359, 14-sep) promete espectros de muchas estructuras no descritas antes. Kaggle publicó un tutorial oficial de novo (inversion, 14-sep). Sobre EnvedaDark, el anfitrión dice que no se llegó a publicar (754732 c.3550225, 4-nov). El preprint MS2Mol lo describe como 226 productos naturales ausentes de las bases, medidos en timsTOF Pro 2; esto viene de fuente secundaria.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741359 (2026-09-14)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754732 c.3550225 (2026-11-04)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745029 (2026-10-01)",
+    "https://chemrxiv.org/engage/chemrxiv/article-details/64f76a0279853bbd7829bf27 (resumen de buscador; PDF con 403)",
+    "https://www.kaggle.com/code/inversion/casmi-denovo-tutorial-notebook"
+   ]
+  },
+  {
+   "titulo": "Se permite usar relaciones entre espectros del test (red molecular dentro del test)",
+   "detalle": "M. Killian permite el procesamiento automático y no supervisado entre espectros del test (752297 c.3544964, 26-oct). D. Healey confirma que también vale usar una molécula del test identificada con confianza para ordenar candidatas de otra espectralmente similar (751373 c.3545025, 26-oct). Nadie ha publicado resultados de esta vía.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/752297 c.3544964 (2026-10-26)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751373 c.3545025 (2026-10-26)"
+   ]
+  },
+  {
+   "titulo": "Proporciones estimadas por participantes: inciertas y en parte incompatibles",
+   "detalle": "16/45/39 (prvsiyan, vía haideptry, 741597 c.3525011, 16-sep): f1 = 0.151/0.93 sale de sondear el LB; la cuenta de f2 da 18 % y el 45 % es un supuesto. haideptry (741745, 17-sep): 10–15/45–55/30–40. Bull (748524, 12-oct): ~28/20/52, ajustado al LB con su simulación de clase 3 (retirando todo con Tanimoto ≥ 0.7). Aryan Awasthi (748524 c.3538740, 14-oct): clase 1 ~16 %. k256.dev (755039, 2-nov) especula que hay más clase 3 en el privado.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741597 c.3525011 (2026-09-16)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741745 (2026-09-17)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748524 (2026-10-12) y c.3538740 (2026-10-14)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/755039 (2026-11-02)"
+   ]
+  },
+  {
+   "titulo": "El reparto 28/20/52 choca con puntajes públicos por encima de 0.48",
+   "detalle": "Con 28/20/52, el techo sin puntuar clase 3 sería 0.48. Con 16/45/39 el techo es 0.61 (742088 c.3525965), y la base 0.480 exige un MRR de clase 2 de ~0.69–0.74. Con ~125–132 moléculas públicas, el error estándar es ~0.016–0.04 (743254, 753511), así que cualquier reparto tiene unos ±10 puntos.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742088 c.3525965 (2026-09-19)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753511 (2026-10-28)"
+   ]
+  },
+  {
+   "titulo": "Ninguna vía de clase 3 tiene una ganancia clara y repetida en el LB",
+   "detalle": "Derivados ±O/±CH2/±hexosa/+acetilo/±2H: 0.337→0.335 (742055, 19-sep). Generadas solo donde se predice novedad: sin ganancia (743254, 25-sep). gen20 sin compuerta: −0.010. genfix + compuerta de PubChem, enviados juntos: 0.464→0.465 (752356, 24-oct). MC + FPNet: +0.006 a +0.011 en local y sin cambio en el LB (755089, 2-nov). Tra Crew reporta +0.003–0.004 «consistente», sin detalles (751300 c.3543348, 23-oct). Bull y Mansur ven subir sus proxies locales con el LB plano (751300).",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742055 (2026-09-19)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254 (2026-09-25)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/752356 (2026-10-24)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/755089 (2026-11-02)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751300 c.3543348, c.3542135 (2026-10-21/23)"
+   ]
+  },
+  {
+   "titulo": "Reglas de biotransformación: alcance limitado y coste en las moléculas del pool",
+   "detalle": "blaise yonga aplicó 65 reglas a 15 vecinos espectrales, hasta 2 pasos y a 10 ppm, sobre 248 productos naturales (753400, 28-oct). La verdad se generó en el 46 % (análogos sin tope), el 32 % (Tanimoto ≤ 0.70) y el 16.5 % (≤ 0.55). El MRR de clase 3 fue 0.080/0.056/0.030 con penalización 20. Costó 0.004–0.011 en las moléculas del pool. Con un 20 % de clase 3 espera un neto de +0.004 a +0.010; no lo envió.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753400 (2026-10-28)",
+    "research/claude_analisis_plata_20261106/foro/topic_753400.json"
+   ]
+  },
+  {
+   "titulo": "El cuello de botella es elegir el padre y ordenar las generadas, no solo generar",
+   "detalle": "Kino Lutor: su V22 pone la correcta primera en 7/130 moléculas ausentes de sus bases, pero su generador alcanza 100/130 con padres adecuados elegidos por oráculo; el pipeline solo usa los 6 vecinos más cercanos (750241, 17-oct). Udam Liyanage: simular novedad borrando la respuesta sobreestima el alcance ~3× frente a ausencias reales (743254). Nuestra revisión R67B ya separa cuatro fallos: padre, transformación, filtro y orden.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750241 (2026-10-17)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254 (2026-09-25)",
+    "research/r67b_generation_repairs/COMMUNITY_AND_HISTORY.txt:34-42"
+   ]
+  },
+  {
+   "titulo": "La estabilidad no separa a los isómeros generados; hipótesis: alcanzabilidad biosintética",
+   "detalle": "Toshiko Miyake pasó 3 689 estructuras por ETKDG, MMFF y GFN2-xTB (5.5 h de CPU en Kaggle). ΔE mediano: generadas +1.7, registradas 0, correctas −2.7 kcal/mol. Las generadas que superan a la verdad son menos estables solo en el 55–56 % de los casos. Un umbral > 20 kcal/mol retira el 17.0 % de las generadas y el 15.1 % de las registradas. Su hipótesis, sin probar, es que importa la alcanzabilidad biosintética (755089, 2-nov).",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/755089 (2026-11-02)"
+   ]
+  },
+  {
+   "titulo": "Bases alternativas no añaden verdades fuera de PubChem ∪ COCONUT",
+   "detalle": "alex chilton: NPAtlas añade 1 113 estructuras y ninguna verdad de holdout; LOTUS ya estaba contenida al 97.5 % (742055 c.3526586, 21-sep). Marco Pereira: la unión de COCONUT, PubChemLite, ChEBI y LIPID MAPS añade 2 de 2 000 sobre PubChem (748552, 12-oct). Udam: ChEBI, LIPID MAPS y NPAtlas no contienen las moléculas de librería ausentes de PubChem ∪ COCONUT (743254). Por definición, la clase 3 no se alcanza con bases estructurales.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742055 c.3526586 (2026-09-21)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748552 (2026-10-12)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254 (2026-09-25)"
+   ]
+  },
+  {
+   "titulo": "Generadores de novo permitidos pero sin resultados en el LB; MSNovelist no se menciona",
+   "detalle": "Están permitidos: FRIGID oficial (746430 c.3538189, 13-oct), DiffMS y DualLGD (750252 c.3541154, 19-oct), MIST de MassSpecGym (751373 c.3545007, 26-oct) y modelos de lenguaje o grafo químicos (751373 c.3543071, 22-oct). DiffMS tiene un problema de reproducibilidad en MIST (750444) y lo abandonaron en 755089. Según un participante, a FRIGID le falta el predictor NGBoost de longitud (750401). El tutorial oficial es un codificador-decodificador; el título del notebook kazu02/casmi26-de-novo-0 dice que da 0 (solo metadato). MSNovelist no aparece en ninguno de los 148 hilos.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/746430 c.3538189 (2026-10-13)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750252 c.3541154 (2026-10-19)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751373 c.3545007, c.3543071",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750444 (2026-10-18)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750401 (2026-10-18)",
+    "research/claude_analisis_plata_20261106/foro/kernels_search_class3_20261106T020924Z.json"
+   ]
+  },
+  {
+   "titulo": "La fórmula casi siempre se acierta; lo que falla es la conectividad",
+   "detalle": "Adarsh: fórmula correcta en más del 95 % de su validación, con fallos entre isómeros (745468, 3-oct). Cuando la respuesta está en la lista sin ser primera, el ganador equivocado comparte fórmula el 98 % de las veces (743254). alex chilton: separar bien los isómeros de misma fórmula cerraría el 95.1 % de su brecha; en rango 2, 40 de 42 bloqueadores comparten fórmula y el 69 % tiene otro esqueleto Murcko (742055 c.3526586). Los aductos del test son fiables: 0/250 np-examples fallan (742087). El isótopo M+1 estima los carbonos a ±25 % solo en ~41 % de moléculas y aporta +0.011 (743254 c.3530027).",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745468 (2026-10-03)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/743254 c.3530027 (2026-09-29)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742055 c.3526586 (2026-09-21)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742087 (2026-09-19)"
+   ]
+  },
+  {
+   "titulo": "Insertar generadas en las posiciones 3–5 es seguro, pero la plata exige acertar exacto en ~11–14 % de la clase 3",
+   "detalle": "Supuestos: reparto 16/45/39 y la distribución de rangos de clase 2 de 742055. Una inserción en k = 3 se equilibra con q = 3.5 % (q = fracción de clase 3 con candidata exacta) y en k = 5 con q = 0.9 %. Con q = 10 %, el neto es +0.0084 (k = 3) o +0.0071 (k = 5). Para +0.010 en el privado hace falta q ≈ 11–14 %. El 7/130 de Kino Lutor y el sesgo ~3× sugieren que hoy q real es de 2–5 %.",
+   "tipo": "inferencia",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/742055 c.3525963 (2026-09-19)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750241 (2026-10-17)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741659 (2026-09-16)"
+   ]
+  },
+  {
+   "titulo": "Reproducibilidad: el anfitrión puede retirar del LB lo que use pesos o intermedios no reproducibles",
+   "detalle": "D. Healey: los intermedios también deben ser reproducibles (753662 c.3547273, 30-oct, aclarado el 4-nov), y se reserva retirar del LB lo que no cumpla (754292 c.3550245, 754610 c.3550242, 5-nov). M. Killian: el LB se actualizaría en consecuencia (748882 c.3545819, 27-oct). Copias públicas altas (una de 0.477) dependen de prvsiyan/casmi26-ranker-features, megayak/casmi26-simulated-ranker-rows, ahmedberatozer/casmi26-fpnet-full1 y otros datasets sin código completo (753662, 753900, 754292). prvsiyan publicó parte de ese código el 31-oct.",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753662 c.3547273 (2026-10-30/11-04)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754292 c.3550245 (2026-11-05)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754610 c.3550242 (2026-11-05)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882 c.3545819 (2026-10-27)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753900 (2026-10-29)"
+   ]
+  },
+  {
+   "titulo": "Los proxies de clase 3 construidos desde train no predicen el LB",
+   "detalle": "Simular borrando la respuesta infla el alcance ~3× (743254). Varios equipos ven mejoras locales sin traslado al LB (751300). Insertar PubChem en rangos fijos dio +0.01–0.02 en local y bajó el LB de 0.295 a 0.288 (748524). Pathik Patel: 3 de 3 desacuerdos entre local y LB; ampliar el pool a 97 M estructuras dio +0.1129 en local y +0.003 en el LB (752735, 26-oct). YahiaZakaria20: fijar las elecciones confiables subió su validación de 0.63 a 0.89 y bajó el LB de 0.413 a 0.409 (745952).",
+   "tipo": "hecho",
+   "fuentes": [
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/752735 (2026-10-26)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/745952 (2026-10-05)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748524 (2026-10-12)",
+    "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751300 (2026-10-21)"
+   ]
+  }
+ ],
+ "ideas_para_plata": [
+  {
+   "idea": "Insertar candidatas generadas en posición 3–5 con el ranking original congelado (estilo genfix)",
+   "mecanismo": "No re-puntuar ni re-ordenar las candidatas de la base 0.480. Añadir solo estructuras nuevas, ausentes del pool y deduplicadas por la clave de la métrica (InChIKey14 tras tautómero y sin estéreo), en las posiciones 3–5; el resto baja un puesto. La posición 2 solo se usa si una compuerta de novedad es fuerte: sin gemelo de biblioteca, posterior plano y fórmula sin estructura en PubChem ∪ COCONUT.",
+   "evidencia": "752356 (24-oct): gen20 sin protección costó −0.010 en el LB; genfix desplazó 0/270 rangos 1 frente a 18/270. 753400 (28-oct): sin protección, la generación cuesta 0.004–0.011 en las moléculas del pool. Aritmética propia [inferencia]: en k = 3 se equilibra con q = 3.5 % y en k = 5 con q = 0.9 %; con q = 10 % gana +0.007–0.008.",
+   "moleculas_afectables": "Clase 3 del privado: ~105 de ~270 si es el 39 % (80–140 según el reparto). Con un q realista de 2–5 %, serían 2–5 moléculas en rangos 3–5 (+0.002 a +0.004). El riesgo recae en moléculas de clase 2 con la verdad en rango ≥ k (~0.0007 por molécula en k = 5).",
+   "coste_y_riesgo": "Solo CPU, bajo; reutiliza el generador de la base y las reparaciones R67B. Por sí solo no da plata. Medirlo en el mismo panel de R68 (12 retiradas + 8 controles), contando desplazamientos del rango 1, sin lanzar nada que Arturo no pida."
+  },
+  {
+   "idea": "Red molecular dentro del test: usar moléculas del test identificadas con confianza como padres de sus vecinas",
+   "mecanismo": "Construir un grafo de similitud entre los ~1 500 espectros y ~400 moléculas del test (coseno modificado, pérdidas neutras o embedding DreaMS permitido). Una arista vale si la Δmasa neutra coincide con una transformación: O 15.9949, CH2 14.0157, hexosa 162.0528, desoxihexosa 146.0579, pentosa 132.0423, acetilo 42.0106, malonilo 86.0004, 2H 2.0157, glucurónido 176.0321, SO3 79.9568. Si un nodo tiene gemelo de biblioteca o top-1 con margen alto, se generan las variantes de su estructura por esa transformación y se proponen a la vecina con inserción protegida. La clase química dominante del grupo sirve también como prior para elegir padres.",
+   "evidencia": "Permitido por el anfitrión (752297 c.3544964 y 751373 c.3545025, 26-oct). La página de datos dice que el test imita una mezcla compleja real. Kino Lutor (750241) muestra que, con el padre adecuado, el generador alcanza 100/130 frente a 7/130 en top-1. Nadie ha publicado resultados: es una inferencia sin medir.",
+   "moleculas_afectables": "Clase 3, y algunos isómeros de clase 2, que tengan una vecina confiable en el propio test. Desconocido; especulativo: 5–20 moléculas si el test trae familias (glicósidos y agliconas, series metiladas o hidroxiladas). Si no hay familias, el aporte es nulo.",
+   "coste_y_riesgo": "CPU bajo (n² con n ≈ 1 500 espectros). Riesgo de vecinos espurios y de propagar errores de una identificación equivocada. Antes conviene contar cuántos pares por transformación hay en enveda-np-examples y en los productos naturales de train, sin tocar experiments/."
+  },
+  {
+   "idea": "Panel de validación con ausencias reales de PubChem ∪ COCONUT para elegir la entrega",
+   "mecanismo": "Tomar estructuras de productos naturales de train (fuera de enveda-180) que no estén en PubChem ni en COCONUT según la clave de la métrica, y usar sus espectros reales como consultas. Retirarlas de toda biblioteca y pool, y medir el q exacto del generador, la política de inserción y los daños en controles. Añadir la simulación de Bull (retirar todo con Tanimoto ≥ 0.7) como estrato duro.",
+   "evidencia": "743254: el borrado sobreestima el alcance ~3× y Udam recomienda validar con ausentes reales. 751300 y 752735: los proxies locales no predicen el LB. 748552: Marco Pereira estima ~10 % de su muestra de train fuera de PubChem. 748524: método de Bull. 753511: un panel pareado de 600 moléculas tiene error estándar ~0.0065, la mitad que el LB público.",
+   "moleculas_afectables": "No mueve moléculas del test. Decide cuál de los 2 envíos finales lleva la palanca de clase 3. Su tamaño está por medir; la parte de productos naturales podría ser de cientos.",
+   "coste_y_riesgo": "Coste medio: lista offline de InChIKey de PubChem y COCONUT, horas de CPU. Riesgo: los pesos públicos (FPNet y similares) vieron esas estructuras, así que los resultados serán optimistas si no se re-entrena; declarar esa exposición, como en R66/R67."
+  },
+  {
+   "idea": "Prior de plausibilidad biosintética para ordenar las candidatas generadas",
+   "mecanismo": "Filtro blando, no duro, con tres señales: (a) frecuencia en COCONUT/LOTUS de la transformación padre→hijo, minada de pares de productos naturales conocidos que difieren en una regla; (b) coherencia de vía y clase NPClassifier entre padre e hijo; (c) anillos ya presentes en las bases y NP-likeness (Contrib de RDKit). Se combina con la verosimilitud FPNet solo dentro del bloque de generadas.",
+   "evidencia": "755089 (2-nov): la estabilidad xTB no separa; quien lo midió filtra anillos no vistos y sospecha que importa la biosíntesis. 753400: el alcance depende de la cercanía al análogo. No hay medición en el LB: es una inferencia.",
+   "moleculas_afectables": "La clase 3 alcanzable por generación: 16–46 % según la cercanía (753400). Sube q dentro de ese subconjunto; en el mejor caso, decenas de moléculas pasarían de rangos bajos a 1–5.",
+   "coste_y_riesgo": "CPU medio, porque hay que minar ~739 mil estructuras de COCONUT. Riesgo de premiar lo común frente a lo realmente nuevo y de sobreajustar el prior. Hay que medirlo en el panel de ausencias reales."
+  },
+  {
+   "idea": "Dar a las generadas evidencia de simulador (ICEBERG/GLACIER de MassSpecGym) y un ranker con bandera de fuente",
+   "mecanismo": "Que las estructuras generadas reciban la misma evidencia de espectro simulado y de fragmentación que las candidatas de la base, sin re-puntuar las originales. Entrenar o calibrar un ranker que sepa si la candidata viene de base o de generación, para que su escala sea comparable.",
+   "evidencia": "752356: según la tabla de dariushafshar, los pasos repetibles de +0.008 del linaje líder vinieron de ampliar la cobertura de ICEBERG/GLACIER; el mismo autor llama al ranker con bandera de fuente la palanca de clase 3, sin medirla. 743254: las ganancias aparecieron con evidencia que depende de la estructura. Los pesos de MassSpecGym están permitidos (742991, 744338).",
+   "moleculas_afectables": "Filas donde entra al menos una generada al top-25: decenas de moléculas, con beneficio solo en la clase 3 alcanzable.",
+   "coste_y_riesgo": "GPU T4 dentro de las 9 h del notebook; riesgo de exceder el tiempo. Recalibrar puede alterar las originales, así que debe aplicarse solo al bloque insertado."
+  },
+  {
+   "idea": "Entrega final 100 % reproducible y auditada (protege la medalla)",
+   "mecanismo": "Inventariar cada dataset y peso de la base 0.480: ranker-features, simulated-ranker-rows, fpnet-full1, pubchem-tier, reproduction-assets y demás. Para cada uno, enlazar el código y los datos permitidos que lo generan, o reconstruirlo y re-entrenarlo con código publicado, dejando versión o fecha de descarga. Guardar una selección final que sea la base reproducible y otra con la palanca validada.",
+   "evidencia": "753662 c.3547273 (aclarado el 4-nov), 754292 c.3550245 y 754610 c.3550242 (5-nov): lo no reproducible puede retirarse del LB. 748882 c.3545819: el LB se re-ordena. 751373 c.3545025: no se exige reproducción bit a bit, basta código, datos y versión. 755319 y 753511: las copias se mueven juntas en el privado.",
+   "moleculas_afectables": "Ninguna directamente. Protege los ~0.48 frente a un retiro. Si se retiran bloques de copias, la línea de plata del privado puede bajar [inferencia].",
+   "coste_y_riesgo": "Coste medio-alto: re-entrenos en CPU o GPU y reconstrucción de tablas. Riesgo de que la versión reconstruida puntúe distinto; hay que compararla en local antes de elegir."
+  }
+ ],
+ "pendientes": [
+  "Leer en solo lectura el código de los notebooks de clase 3 hallados por metadatos: zhangyiji/casmi26-analog20-genbudget400, casmi26-analog20-recall-expand, tamerlanomralinov/casmi26-stage2-class3-sim, haideptry/casmi26-v24-frigid-gated-sota, lszlst/casmi26-b431-denovo y kazu02/casmi26-de-novo-0 (este explica por qué el tutorial oficial da 0).",
+  "Verificar en el PDF del preprint MS2Mol los detalles de EnvedaDark: origen de los compuestos, clases químicas y cercanía a análogos conocidos. ChemRxiv y ResearchGate devolvieron 403; las cifras 226/21 %/62 % vienen de resúmenes de buscador.",
+  "Comprobar si nuestra base 0.480 depende de datasets sin código de generación (riesgo de retiro, 753662/754292), si las candidatas generadas reciben puntaje ICEBERG/GLACIER y en qué posición entran hoy.",
+  "Contar cuántos pares relacionados por transformaciones simples hay en enveda-np-examples (250) y en los productos naturales de train, para ver si la red dentro del test es viable. Sin tocar experiments/.",
+  "Construir y contar el panel de ausencias reales: estructuras de productos naturales de train fuera de PubChem ∪ COCONUT. Verificar la cifra de ~10 % de Marco Pereira (748552) con la clave de la métrica.",
+  "Cuando Codex cierre R68, medir allí la política de inserción en posiciones 3–5 con originales congelados, sobre los mismos 20 NP (12 retiradas + 8 controles), contando desplazamientos del rango 1. No lanzar nada sin pedido explícito de Arturo.",
+  "Seguir los hilos 753400, 755089, 751300, 750241, 754732 y los nuevos de clase 3 hasta el 14-dic. Reutilizar los scripts del scratchpad (list_topics.py, fetch_retry.py con pausa ≥ 3 s; el primer intento recibió 105 HTTP 429).",
+  "Toda decisión debe sostenerse con los repartos 16/45/39 y 28/20/52, porque el reparto oficial no se publicará (745758, 750684). Revisar el reparto de 31/69 y la conjetura de más clase 3 en el privado (755039) solo como escenario.",
+  "Scripts usados (no copiados al repo): C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\eb800354dc7f5661\\bb6026ce-3bad-4533-b013-dad300af9a83\\scratchpad\\foro_scripts\\ (list_topics.py, fetch_topics.py, fetch_retry.py, show.py, list_kernels.py) y el tutorial oficial descargado en ...\\scratchpad\\kernel_denovo_tutorial\\."
+ ]
+}

@@ -1,0 +1,104 @@
+CASMI — cronograma propuesto después de R20
+1 de noviembre de 2026, hora de Perú. Objetivo: una solución robusta con aspiración a plata.
+Propuesta de trabajo; no se han lanzado nuevos experimentos ni automatizaciones.
+
+ESTADO QUE SUSTENTA EL PLAN
+La API de Kaggle acaba de confirmar R10 COMPLETE. Sus resultados aún necesitan
+inspección y auditoría: ejecución terminada no significa hipótesis validada.
+R14 comprobó la integración en 12 consultas visibles, con cero cambios; no reprodujo
+el puntaje 0.479 declarado por el autor ni confirmó una mejora en la competencia.
+La API oficial confirma cierre el 14 de diciembre de 2026 a las 23:59 UTC,
+equivalente a las 18:59 de Perú. El corte de plata depende del resultado privado.
+Fuente: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra
+
+R20 obtuvo 170/200 frente a 137 del modelo principal y 145 del consenso.
+Corrigió 36 errores y perjudicó 3 aciertos; 31 correcciones ya estaban en el pool
+original y cinco usaron respuestas recuperadas. Enveda pasó solamente de 60 a 62
+sobre 80. En 19 de 24 errores de elección, ambas estructuras tenían igual fórmula.
+La hipótesis de agua acertó en una de cinco elecciones. Estos hechos priorizan
+conectividad, señales discriminantes y aprender cuándo conservar la base.
+R13 no demostró una ventaja específica de familias frente al control de metadatos;
+las familias generales pasan a segundo plano hasta disponer de otra hipótesis.
+
+2 NOVIEMBRE — REFERENCIA Y DATOS
+Bloque inicial estimado: 2–4 horas de trabajo.
+Auditar R10 y su criterio preregistrado; reutilizar resultados y cachés existentes.
+Si pasa, conservar sus componentes útiles; si falla o queda inconcluso, diagnosticar
+redundancia y cambio de distribución sin adoptar un peso por intuición.
+Registrar el protocolo R21, las particiones y los controles antes de entrenar.
+Los 200 casos de R20 ya observados sirven para diagnóstico/desarrollo; no vuelven
+a ser confirmación ciega. Mantener fallos y casos difíciles en las métricas.
+
+2–3 NOVIEMBRE — R21: AUTOMATIZAR LAS SEÑALES
+Primer resultado útil estimado en 24–48 horas.
+Implementar bloques medibles: fragmentos y pérdidas conectados en la estructura;
+coherencia entre vistas y aductos; masa e hipótesis de agua; desacuerdo entre modelos;
+evidencia contradictoria y diferencias entre candidatos de la misma fórmula.
+Usar energía solo cuando exista, sin equiparar intensidad con fuerza del enlace.
+Incluir los errores X174 y X173 al comprobar qué captura realmente cada señal.
+Comparar con la base, cobertura y composición existentes, bloques aislados y señales
+barajadas dentro de fórmula. No usar grupo verdadero, molecule_id ni error de masa
+calculado con la identidad correcta como entradas de una consulta desconocida.
+Entregable: señales reproducibles y pruebas de su contribución, no solo ejemplos.
+
+4–5 NOVIEMBRE — R22: APRENDER CUÁNDO CORREGIR
+Entrenar un reordenador pequeño con miles de consultas y negativos difíciles de
+igual fórmula, comparándolo con una combinación sencilla de rankings.
+Las etiquetas públicas auditadas son el objetivo de entrenamiento; mis explicaciones
+no se consideran automáticamente verdaderas. Los 200 casos solos no bastan para
+entrenar un modelo general grande.
+Calibrar en desarrollo y usar tres semillas. Permitir que el módulo conserve la
+base cuando la evidencia adicional sea débil. Primer modelo evaluable: 48–72 horas,
+condicionado a que datos y auditoría de R10 no descubran un bloqueo sustancial.
+
+6–8 NOVIEMBRE — R23: BASE COMUNITARIA Y CONFIRMACIÓN NUEVA
+Comparar base completa sola y base más módulo sobre las mismas consultas y candidatos.
+Evaluar recuperación por separado. R10 tampoco puede confirmar ciegamente una regla
+que se haya ajustado después de conocer sus resultados.
+Reservar antes del entrenamiento nuevas moléculas por identidad y esqueleto; separar
+fórmulas cuando corresponda. Objetivo orientativo: 1.000–2.000 consultas para diagnóstico
+escalable; el tamaño de comparación completa depende de disponibilidad, potencia y
+benchmark. No prometer más casos nuevos de B/Si/Se sin comprobar que existen.
+Medir por fuente, instrumento, aducto y conectividad. Excluir coincidencias de consulta
+en bibliotecas y auditar exposición en entrenamiento de la base pública. Los grupos
+que no puedan ser independientes se informan como diagnósticos, no confirmaciones.
+Primera submission candidata entre el 6 y el 8 de noviembre solo si pasan evidencia
+e integración; no gastar envíos únicamente por cumplir una fecha.
+
+CRITERIO DE ADOPCIÓN, FIJADO ANTES DE ABRIR LA CONFIRMACIÓN
+Mejora de MRR@25 sobre la base completa con intervalo pareado que respalde la ganancia;
+correcciones y daños explícitos; estabilidad entre semillas; protección de aciertos
+fuertes con reglas calibradas en desarrollo. Revisar diferencias entre fuentes.
+Una muestra pequeña sin diferencia significativa no demuestra ausencia de daño.
+Recuperar más candidatos, un puntaje público aislado o reproducir el 85% de R20 no
+sustituyen esta evaluación. No reajustar mirando el mismo conjunto de confirmación.
+
+9–20 NOVIEMBRE — ESPECIALIZACIÓN
+Trabajar en isómeros, posiciones y pérdidas que separan conectividades de igual fórmula.
+Si las señales aportan una mejora estable, comparar una red pequeña que relacione
+picos y subestructuras con el reordenador sencillo, usando los mismos datos y candidatos.
+Ampliar B/Si/Se solo con fuentes permitidas y anotaciones comprobables.
+Hito: una contribución propia que siga siendo útil al cambiar la base comunitaria.
+
+21–30 NOVIEMBRE — COMBINACIÓN Y ROBUSTEZ
+Integrar novedades públicas reproducibles, medir complementariedad de errores y coste.
+Revisar código y discusiones dos veces por semana durante trabajo activo; esta propuesta
+no crea recordatorios. No asumir que llegarán futuras publicaciones ni recalcular una
+base idéntica sin necesidad. Buscar margen competitivo con evidencia fuera de muestra.
+
+1–7 DICIEMBRE — CONGELAR CANDIDATOS
+Auditar procedencia de datos y pesos, reglas vigentes, formato, fallbacks e inferencia
+sin internet. Elegir variantes por evidencia y complementariedad de errores.
+
+8–13 DICIEMBRE — ENSAYO FINAL
+Ejecución completa y reserva para corregir integración. Evitar estrenar arquitecturas
+en las últimas 48 horas. Cierre oficial: 14 de diciembre, 18:59 de Perú.
+
+RECURSOS Y DURACIONES
+Primer ciclo: siete días para decidir si existe una mejora automatizada transferible.
+Reserva provisional de la primera semana: 10–16 horas de GPU Kaggle y 2–4 horas de GPU
+local; verificar cuota real y ajustar con un benchmark antes de lanzar. No es una
+obligación de consumir esa reserva. La mayor parte del calendario es implementación
+y validación. Kaggle para integración larga; GPU local para pilotos y controles.
+CPU local a un hilo y VRAM acotada. Comunicar duración antes de cada experimento.
+No duplicar R10 ni coordinadores. Sin exploit de molecule_id ni datos/pesos NIST.

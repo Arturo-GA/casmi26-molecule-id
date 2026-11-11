@@ -1,0 +1,28 @@
+[
+  {
+    "utc": "2026-11-04T00:35:26Z",
+    "kernel": "jarturo/casmi26-public-base-0480-ensemble",
+    "version": 1,
+    "kernel_status_before": "COMPLETE (modo muestra)",
+    "ensemble_verified_before_submitting": false,
+    "why_not_verified": "el endpoint de salidas de notebooks de Kaggle devolvio 429 durante mas de 30 min, asi que no se pudo leer pb480_result.json antes de enviar",
+    "risk_accepted": "en corrida completa el kernel exige ensemble_applied (bundle del segundo scorer mas los dos parquet); si no se aplico, el rerun falla por esa asercion y el envio termina en error, nunca en un puntaje engañoso. Coste maximo: un envio de los cuatro restantes",
+    "content": "0.479 fijado + las dos celdas del 0.480 comprobadas por sha256; segundo scorer adjunto como salida de bgunshui/casmi26-scorer-train-public (kit publico, solo train oficial, external_paths vacio)",
+    "csv_validated_locally": false,
+    "why": "el CSV puntuado no existe hasta el rerun; los contratos los comprueba validate() dentro del kernel durante ese rerun",
+    "variants_promoted": "ninguna",
+    "demonstrates_improvement": false,
+    "authorized_by": "Arturo, 2026-11-03: \"alista una submission con este que tenemos tiempo recursos y submissions\"",
+    "result": {
+      "status": "SubmissionStatus.COMPLETE",
+      "public_score": "0.480",
+      "read_utc": "2026-11-05T13:04:20Z",
+      "submission_ref": 57965262,
+      "ensemble_confirmed_by_score": "el rerun completo exigia ensemble_applied; al puntuar en vez de fallar, el segundo scorer se encontro y el promedio 0.5*z(publico)+0.5*z(nuestro) se aplico"
+    },
+    "submitted_utc": "2026-11-04T00:35:30Z",
+    "submission_ref": 57965262,
+    "status_at_submit": "SubmissionStatus.PENDING (Kaggle reejecuta sobre las 400)",
+    "quota_note": "el contador diario se reinicio a medianoche UTC: el 0.479 conto contra el 3-nov y este contra el 4-nov; 4 restantes hoy"
+  }
+]

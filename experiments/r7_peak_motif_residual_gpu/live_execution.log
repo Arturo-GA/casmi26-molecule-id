@@ -1,0 +1,97 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.5)
+[7.6s] PREFLIGHT {"status": "PASS", "device": "cuda:0", "parameters": 446530, "first_loss": 1.0805771350860596, "resume_next_loss_delta": 0.0, "checks": ["pair_order", "peak_order", "motif_order", "masked_padding", "finite_gradient", "exact_optimizer_rng_resume", "zero_residual", "formula_score_multiset", "singleton_unchanged"]}
+[22.5s] CACHE 8601 molecules 0/212083
+[26.7s] CACHE 8601 molecules 49920/212083
+[30.8s] CACHE 8601 molecules 99840/212083
+[34.9s] CACHE 8601 molecules 149760/212083
+[39.0s] CACHE 8601 molecules 199680/212083
+[40.7s] CACHE 8601 spectra 0/45739
+[45.5s] CACHE 8601 spectra 4000/45739
+[50.3s] CACHE 8601 spectra 8000/45739
+[55.2s] CACHE 8601 spectra 12000/45739
+[60.3s] CACHE 8601 spectra 16000/45739
+[65.3s] CACHE 8601 spectra 20000/45739
+[70.4s] CACHE 8601 spectra 24000/45739
+[75.4s] CACHE 8601 spectra 28000/45739
+[80.4s] CACHE 8601 spectra 32000/45739
+[85.5s] CACHE 8601 spectra 36000/45739
+[90.8s] CACHE 8601 spectra 40000/45739
+[95.9s] CACHE 8601 spectra 44000/45739
+[99.4s] CACHE COMPLETE {"status": "COMPLETE", "seed": 8601, "kernel_sha256": "af953457ebd1980ffafe7352f8defbcc9167fceba046f04ffb37795be00db8b0", "frozen_checkpoint_sha256": "561d4d5e50a9db2433e8e13cd32236d89d640257a67f59469f0d4c6b7a124d5a", "training_only_inference_max_abs_error": 0.0032167434692382812, "queries": 45739, "molecules": 263971, "elapsed_seconds": 91.827201339}
+[105.3s] RESOURCE PLAN {"status": "PASS", "workers": 2, "measurements": {"global": {"step_seconds": 0.0306439366666685, "validation_seconds": 1.0692421349999677, "epoch_seconds": 51.41760879825294}, "peaks": {"step_seconds": 0.02030548649999749, "validation_seconds": 1.0365134150000017, "epoch_seconds": 34.51348049444591}}, "max_epochs": 16, "models": 6, "estimated_upper_remaining_seconds": 3774.3813657661885, "hard_timeout_seconds": 21600, "deadline_unix": 1793390997.7317495}
+[9.7s] CACHE 8602 molecules 0/212083
+[11.2s] TRAIN global_8601 epoch1 8000/38648 loss0.28286
+[14.1s] CACHE 8602 molecules 49920/212083
+[16.8s] TRAIN global_8601 epoch1 16000/38648 loss0.23993
+[18.4s] CACHE 8602 molecules 99840/212083
+[22.2s] TRAIN global_8601 epoch1 24000/38648 loss0.21956
+[22.5s] CACHE 8602 molecules 149760/212083
+[26.7s] CACHE 8602 molecules 199680/212083
+[27.6s] TRAIN global_8601 epoch1 32000/38648 loss0.21174
+[29.2s] CACHE 8602 spectra 0/45739
+[33.3s] EPOCH global_8601 {"epoch": 1, "loss": 0.20441230855240727, "validation_mrr25": 0.8222265715278874, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 28.27243706400003}
+[33.9s] CACHE 8602 spectra 4000/45739
+[34.2s] TRAIN global_8601 epoch2 1344/38648 loss0.16891
+[38.7s] CACHE 8602 spectra 8000/45739
+[39.7s] TRAIN global_8601 epoch2 9344/38648 loss0.17079
+[43.5s] CACHE 8602 spectra 12000/45739
+[45.1s] TRAIN global_8601 epoch2 17344/38648 loss0.17347
+[48.3s] CACHE 8602 spectra 16000/45739
+[50.5s] TRAIN global_8601 epoch2 25344/38648 loss0.17033
+[53.1s] CACHE 8602 spectra 20000/45739
+[55.9s] TRAIN global_8601 epoch2 33344/38648 loss0.16752
+[58.0s] CACHE 8602 spectra 24000/45739
+[60.5s] EPOCH global_8601 {"epoch": 2, "loss": 0.16642625615099407, "validation_mrr25": 0.8273515715278873, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 27.20110214500005}
+[62.3s] TRAIN global_8601 epoch3 2688/38648 loss0.15525
+[62.8s] CACHE 8602 spectra 28000/45739
+[67.7s] CACHE 8602 spectra 32000/45739
+[67.7s] TRAIN global_8601 epoch3 10688/38648 loss0.15978
+[72.6s] CACHE 8602 spectra 36000/45739
+[73.1s] TRAIN global_8601 epoch3 18688/38648 loss0.15794
+[77.5s] CACHE 8602 spectra 40000/45739
+[78.5s] TRAIN global_8601 epoch3 26688/38648 loss0.15857
+[82.3s] CACHE 8602 spectra 44000/45739
+[83.8s] TRAIN global_8601 epoch3 34688/38648 loss0.16088
+[87.6s] EPOCH global_8601 {"epoch": 3, "loss": 0.16014081692717821, "validation_mrr25": 0.8237578846592005, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 27.064968857000054}
+[89.5s] CACHE COMPLETE {"status": "COMPLETE", "seed": 8602, "kernel_sha256": "af953457ebd1980ffafe7352f8defbcc9167fceba046f04ffb37795be00db8b0", "frozen_checkpoint_sha256": "a43272086d92cad6b9f5eed1a0d8097290eb0a896d1ef6544b68aadbd509ce52", "training_only_inference_max_abs_error": 0.0018917322158813477, "queries": 45739, "molecules": 263971, "elapsed_seconds": 89.04740245799997}
+[90.3s] TRAIN global_8601 epoch4 4032/38648 loss0.15158
+[95.8s] TRAIN global_8601 epoch4 12032/38648 loss0.15251
+[99.5s] TRAIN global_8602 epoch1 8000/38648 loss0.25036
+[101.2s] TRAIN global_8601 epoch4 20032/38648 loss0.15483
+[104.8s] TRAIN global_8602 epoch1 16000/38648 loss0.21027
+[106.6s] TRAIN global_8601 epoch4 28032/38648 loss0.15650
+[110.1s] TRAIN global_8602 epoch1 24000/38648 loss0.19548
+[112.0s] TRAIN global_8601 epoch4 36032/38648 loss0.15423
+[114.8s] EPOCH global_8601 {"epoch": 4, "loss": 0.1545051114806375, "validation_mrr25": 0.8220685989449146, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 27.199992881999947}
+[115.3s] TRAIN global_8602 epoch1 32000/38648 loss0.18554
+[118.5s] TRAIN global_8601 epoch5 5376/38648 loss0.15049
+[120.9s] EPOCH global_8602 {"epoch": 1, "loss": 0.18031751113752556, "validation_mrr25": 0.8331254329004328, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 27.232937305000064}
+[121.8s] TRAIN global_8602 epoch2 1344/38648 loss0.14425
+[123.9s] TRAIN global_8601 epoch5 13376/38648 loss0.14905
+[127.2s] TRAIN global_8602 epoch2 9344/38648 loss0.14888
+[129.4s] TRAIN global_8601 epoch5 21376/38648 loss0.14915
+[132.6s] TRAIN global_8602 epoch2 17344/38648 loss0.14685
+[134.9s] TRAIN global_8601 epoch5 29376/38648 loss0.15075
+[138.1s] TRAIN global_8602 epoch2 25344/38648 loss0.14515
+[140.3s] TRAIN global_8601 epoch5 37376/38648 loss0.15028
+[142.2s] EPOCH global_8601 {"epoch": 5, "loss": 0.15032587586809568, "validation_mrr25": 0.8237556119319277, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 27.340706919000013}
+[143.3s] TRAIN global_8602 epoch2 33344/38648 loss0.14602
+[146.7s] TRAIN global_8601 epoch6 6720/38648 loss0.15412
+[147.8s] EPOCH global_8602 {"epoch": 2, "loss": 0.14579406431845285, "validation_mrr25": 0.8290689786520667, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 26.905633873000056}
+[149.7s] TRAIN global_8602 epoch3 2688/38648 loss0.14477
+[152.0s] TRAIN global_8601 epoch6 14720/38648 loss0.14866
+[155.0s] TRAIN global_8602 epoch3 10688/38648 loss0.13653
+[157.4s] TRAIN global_8601 epoch6 22720/38648 loss0.14778
+[160.2s] TRAIN global_8602 epoch3 18688/38648 loss0.14076
+[162.8s] TRAIN global_8601 epoch6 30720/38648 loss0.14651
+[165.5s] TRAIN global_8602 epoch3 26688/38648 loss0.14105
+[169.2s] EPOCH global_8601 {"epoch": 6, "loss": 0.14746289059445755, "validation_mrr25": 0.8270833175596333, "frozen_validation_mrr25": 0.8240987937501095, "seconds": 26.998359704999984}
+[170.9s] TRAIN global_8602 epoch3 34688/38648 loss0.13970
+[174.7s] TRAIN peaks_8601 epoch1 8000/38648 loss0.28457
+[174.7s] EPOCH global_8602 {"epoch": 3, "loss": 0.13985151523995576, "validation_mrr25": 0.8302418321874204, "frozen_validation_mrr25": 0.8313927521008404, "seconds": 26.829137268999943}
+[177.5s] TRAIN global_8602 epoch4 4032/38648 loss0.12734
+[180.2s] TRAIN peaks_8601 epoch1 16000/38648 loss0.24003
+[182.9s] TRAIN global_8602 epoch4 12032/38648 loss0.13279
+[185.6s] TRAIN peaks_8601 epoch1 24000/38648 loss0.21965
+[188.3s] TRAIN global_8602 epoch4 20032/38648 loss0.13313
+[191.0s] TRAIN peaks_8601 epoch1 32000/38648 loss0.21154

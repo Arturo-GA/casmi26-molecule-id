@@ -1,0 +1,31 @@
+R1B-CE-ISO, registrado despues de R1 y antes de nueva evaluacion, 2026-10-29.
+
+R1: delta ordenada-no ordenada +0.016615, IC95 [0.000205,0.032721]. Replicar
+la misma comparacion con mas identidades; NO cambiar modelos ni parametros.
+Reusar modelos congelados de r1_energy_isomers/runs/20261029T201320Z_ranking.
+No reentrenamiento ni seleccion de C. Misma evidencia, reglas de picos, ranking,
+tol, candidatos 8..32 con formula verdadera, empate pesimista y tres controles.
+
+Panel nuevo: hasta 1000 consultas enveda-180 y 150 RIKEN. Excluir TODAS las
+identidades, formulas y scaffolds de las consultas R1 (train, validacion, test,
+RIKEN, NP), y las identidades de E1/E01. Mismo muestreo hash 10% Enveda;
+RIKEN ahora usa todas las identidades elegibles restantes. No incluir NP ya usado.
+Mismos filtros R1: [M+H]+, energia unica eV10..100, diferencia>=15, instrumento
+coincidente, 8..55 atomos pesados, <=65 enlaces, neutral/conectado150..750Da,
+precursor<=10ppm. Max128picos, >=5picos despues de quitar precursor.
+Seleccion por hash sobre metadatos, nunca por resultados. No rellenar cupos
+despues del filtro de picos. Minimo 200Enveda; si no alcanza, declarar insuficiente.
+No exigir independencia de formula/scaffold entre las DOS nuevas fuentes; se
+analizan por separado y ambas estan excluidas de las consultas R1.
+
+Primaria: ordenada-no ordenada MRR@25 en nuevas Enveda, IC95bootstrap de
+scaffolds2000replicas, semilla20261030. Confirmacion si delta>0 y IC95>0 y
+supera los tres controles aleatorios reentrenados del R1 (ahora congelados).
+Transferencia RIKEN: direccion positiva con >=40; IC si contiene cero indica
+incertidumbre. No asegurar robustez entre instrumentos por mejora puntual.
+No cambiar este protocolo tras resultados ni encadenar variantes para buscar
+significancia. Si no confirma, registrar inconcluso y priorizar otra hipotesis.
+
+Fuente y instrumento de Enveda compartidos con R1: replica de nuevas estructuras,
+NO un laboratorio independiente. Misma limitacion oracle, no resultado Kaggle.
+Costo estimado 8-12min incluyendo preparacion/revision, CPU1hilo, sinGPU/envios.

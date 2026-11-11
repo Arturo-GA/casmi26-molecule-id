@@ -1,0 +1,56 @@
+CLAUDE-CIEGO-C3 — RESULTADOS (2026-11-06, Claude Opus 5.5)
+
+ESTADO: COMPLETO. Predicciones congeladas 2026-11-06T10:00:59Z (predictions/predictions.json,
+sha256 04654e0d3feae6f9802a5574e36f4965bd9906609a253721c99815a1e270d4a0) ANTES de abrir respuestas.
+Respuestas abiertas después (curator_private/ANSWERS_OPENED_AFTER_FREEZE.json, sha256 36bbdcb6…, igual
+al registrado en PANEL_MANIFEST antes de predecir). 26 analistas Opus 5.5, uno por caso; 16 y luego 6
+casos se cortaron por límite de uso y se relanzaron con el mismo prompt (los terminados no se repitieron).
+Auditoría de ceguera (AUDITORIA_CEGUERA.json, 63 transcripciones): 0 accesos a respuestas, etiquetas u
+otros paquetes. Marcas revisadas a mano, todas falsos positivos (nombres de variables o scripts propios:
+r67=razón m/z 67, subgraph_score.py, pergroup_score.py, dummyLabels, cands_all_labels.tsv). K19 importó
+metric_key.py desde la misma ruta que usa casetools (sin leer otros archivos). 9 búsquedas web, todas
+sobre química general (conjugados biliares, inmonios Leu/Ile, dímeros de triptamina).
+
+RESULTADO PRINCIPAL (panel enriquecido en fallos; NO estima test, LB ni medalla)
+Estrato (definido antes)                           n  Analista MRR/Top1/R25   Base 0.479 MRR/Top1/R25
+C3_IN  tipo clase 3, base la tenía en 25           2  1.000 / 2 / 2           0.571 / 1 / 2
+C3_OUT tipo clase 3, base no la alcanza           12  0.043 / 0 / 3           0     / 0 / 0
+F_RANK en 25 de la base, mal ordenada              3  1.000 / 3 / 3           0.181 / 0 / 3
+F_CTX  en contexto ampliado, fuera de 25           2  0.021 / 0 / 1           0     / 0 / 0
+F_PC   en PubChem, fuera del catálogo de la base   4  0     / 0 / 0           0     / 0 / 0
+CTRL   base acierta                                3  1.000 / 3 / 3           1.000 / 3 / 3
+TODOS                                             26  0.329 / 8 / 12          0.180 / 4 / 8
+Correcciones de 1.º frente a la base: 4; daños: 0. RRF(base, analista) .291; líder de base protegido .249.
+
+FÓRMULA Y CERCANÍA
+Fórmula del top1 correcta 21/26; fórmula verdadera entre las hipótesis 26/26. Tanimoto máximo en el
+top 25: analista .710 de media frente a .564 de la base; esqueleto Murcko correcto en el top 25: 20/26.
+Fallos: fórmula correcta pero estructura no propuesta 10; fórmula equivocada 4 (dos con S: el analista
+descartó S sin patrón isotópico de MS1); en lista mal ordenada 4.
+
+DETECCIÓN A CIEGAS DE "POSIBLE CLASE 3"
+Tipo clase 3 (14): probable 14, posible 0, improbable 0.  Resto (12): probable 3, posible 6,
+improbable 3. Sensibilidad 14/14; "probable" acierta 14/17.
+
+CLASE 3 QUE LA BASE NO ALCANZA (12): analista 3/12 en el top 25 (puestos 4, 7, 8; todas generadas);
+regla de aminoácidos CLAUDE-CONJ-AA 2/12 con compuerta espectral y 7/12 con padres solo por masa;
+unión analista ∪ regla 9/12. Son complementarios: el analista acertó conjugados en C3 (amina) que la
+regla no contempla; la regla alcanzó dipéptidos. Alcance ≈ posible; ordenar/elegir es el cuello.
+
+QUÉ INFORMACIÓN SE USÓ Y QUÉ FALTÓ
+Usada en casi todos los casos: reglas de fórmula, anotación de subfórmulas, pérdidas neutras, iones
+diagnósticos, análogos espectrales de train, catálogo local, PubChem por fórmula, generación de
+derivados y conocimiento químico. Popularidad (patentes/literatura) aparece en 7 de 12 aciertos y en
+3 de 14 fallos (clase 2). Faltante citado con más frecuencia: patrón isotópico MS1 (confirmar fórmula,
+S/Cl), MS3 de iones clave, otra energía o modo negativo, tiempo de retención y espectros de referencia
+de isómeros candidatos. El test no trae MS1, RT ni MS3: el sustituto disponible son espectros simulados
+(ICEBERG/GLACIER/CFM-ID permitidos), la coherencia entre vistas y priors de bloques de construcción.
+Observación: en 3 casos de clase 3 (K02, K20, K24) el analista concluyó que el espectro corresponde a un
+subproducto de acoplamiento EDC (acilurea) del conjugado etiquetado: posible ruido de etiqueta en
+bibliotecas sintéticas de GNPS dentro de R10.
+
+LÍMITES
+n=26, enriquecido; R10 Orbitrap sin energía, GNPS con muchas bibliotecas sintéticas de conjugados
+biliares; base 0.479 (0.480 difiere en ~1 líder en R10); analistas = misma familia de modelo, pueden
+conocer química publicada; un analista LLM no es un componente que corra offline en Kaggle: el producto
+útil son los criterios y el alcance medidos. No repetir sobre estos 26 casos.

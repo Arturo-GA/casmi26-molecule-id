@@ -1,0 +1,55 @@
+R67-B — Preparación ciega NP20 para auditoría de mecanismo generador
+Prerregistro del custodio, 2026-11-05, antes de elegir las veinte identidades.
+No leer predicciones, resultados individuales previos ni otras reservas.
+
+Fuente: registros públicos ingest_lib=enveda-np-examples en data/train.parquet.
+Calidad: timsTOF, [M+H]+, precursor finito positivo, CE lista de un único valor
+positivo finito en eV, >=5 picos finitos con intensidad positiva y10<mz<precursor-1.5.
+Requerir >=3 energías distintas en registros que cumplen esas condiciones.
+Los99 elegibles del conteo previo son una expectativa, no permiso para relajar
+el filtro. No tratar stepped-CE como vistas independientes. No filtrar por masa
+verdadera, acierto, cobertura de catálogo, rareza elemental o facilidad de edición.
+
+Semilla67002. Agrupar por identidad métrica y por scaffold_group de la tabla
+pública de alias; cada consulta conserva una sola identidad. Ordenar identidades
+por SHA256('R67B-NP20-67002|'+clave_metrica), tomar la primera de cada grupo de
+esqueleto hasta20. Parar si no existen20 esqueletos elegibles; no sustituir el
+criterio según resultados. Elegir registros por condición observada; conservar
+todos los registros únicos [M+H]+ de CE única que cumplan calidad, deduplicando
+solo observaciones espectrales idénticas. No seleccionar vistas usando respuestas.
+
+Asignación de retirada: ordenar las20 por una segunda semilla fija
+'R67B-WITHDRAW12-67002|'+clave_metrica; primeras12 con estructura retirada,
+otras8 controles de estructura presente. Pseudónimos aleatorios y mezcla que no
+revela el grupo ni la identidad al analista. La extracción no hace inferencia.
+
+Salida analítica: molecule_id/spectrum_id nuevos y diez campos de consulta:
+ms2_mzs,ms2_normalized_intensities,base_peak_intensity,adduct,ionization_mode,
+instrument_type,precursor_mz,collision_energy_orig,collision_energy_ev,
+collision_energy_orig_units. Sin fórmula, SMILES, keys, origen por caso,
+precursor_error_ppm, índices de filas originales ni indicadores de dificultad.
+
+Custodio: guarda respuestas y grupos SOLO en panel/curator_private. Crea máscara
+agregada privada para12identidades, cerrada por identity_group, claves métricas,
+raw keys y serializaciones; sin relación query->identidad en el payload de máscara.
+La misma máscara global se aplica a los20casos. NO reutilizar la máscara312 deR61.
+Retirar espectros de referencia, candidatos recuperados, semillas y cachés de
+TODOS los canales antes de generación; no basta filtrar el top25. La generación
+legítima puede producir la identidad retirada: no bloquear su salida por máscara.
+
+El código de ejecución debe comprobar todos los puntos de retirada y registrar
+procedencia de cada propuesta y su ruta generativa. Esta preparación SOLO puede
+auditar la tabla de máscara; no prueba que los motores o PubChem la respeten.
+Si falta un canal o un alias no se resuelve, el runtime debe parar. No afirmar
+poolmask completo antes de esa instrumentación. Sin inyección de fórmula o verdad
+en semillas. Si se usa fórmula-oráculo, debe ser brazo separado y nombrado así.
+
+Exposición: las250NP son públicas; fueron desarrollo del congelado y consultas
+del rankerEngine2;236 están enMSG. Final/refit Sanpier y otros componentes están
+expuestos. Ceguera procedimental del analista, no garantía de no memorización por
+redes/LLM. Medimos mecanismo bajo retirada inducida, NO generalización realC3.
+Retirar biblioteca no borra entrenamiento. No prometer incremento sobre0.480.
+
+No evaluar, revelar respuestas ni corregir propuestas hasta un freeze previo
+de las20listas y de su evidencia. Mantener todos los fallos en denominador.
+CPU1, sinGPU, red, notebook, envío, NIST ni accesos a reservasR21/R22/R27/R32/R66.

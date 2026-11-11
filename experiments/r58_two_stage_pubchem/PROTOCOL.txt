@@ -1,0 +1,69 @@
+R58 — Query-only two-stage retrieval from the full public PubChem mass window
+2026-11-04. Estimated2–3h including implementation, KaggleGPUcoarse search,
+localfull-feature reranking and audit. CPU1;Torch<=6GiB;localdisk>=20GiB.
+
+Question: can our FROZEN spectral model retrieve correct structures that were
+absent from the saved public top25/context? R55 established catalogue availability
+with known answers,not predictive success. NONE of its oracle rows/SMILES/keys
+may enter R58 prediction inputs. R57 independently verified660storedfingerprints
+andall12containerhashes;only1464ofour4096Morganpositionsareavailableprecomputed.
+
+Inputs: observedR37precursor/adduct-derivedneutralmasses andqueryorder;frozenR34
+pretrained/scratch/acquisitionquerylogits from actual spectra, mean acrossallviews,
+checked againsttheir R37predictionfreeze;R34fit-frequencyprior; publicPubChem
+structure/fingerprint source. NO answers,formula-of-answer,raregroup,librarylabel,
+moleculeIDpredictor,NISTorreservedcohort. IDs ONLY align rows/outputs.
+
+Stage1: EVERYvalid publicsource row within20ppm ofANYobservedneutralmass,
+tolerance relative to observedprecursor (sameR35/R53policy). Noformula/library/
+popularitygate. Use the exactavailable1464Morganpositions,not zero-filledfullFP.
+Coarseprimary=dot(availablecandidatebits,uniformR34querylogits). Save independent
+shadow scores forfit-frequencyprior,acquisition-only,scratch,andonefixed mass-
+stratified query permutation(seed58058,10equal-countbins bymedianobservedmass).
+No shadow changesprimarycandidategeneration exceptdeclared128priorproposals.
+
+Proposalbeam: top2048RAWsource rows byprimaryscore,top128byfit-frequencyprior,
+top128bymasserror;union,source-rowtie break. Rawrowlimit is fixed before labels;
+stereochemical/tautomer duplicates may consume slots and will be measured. Do
+not opportunistically changewidth,grouping,weights orsource basedonR10results.
+Keepallcandidate source rows andscores forreplay;invalidprecomputedrows excluded.
+Coarse GPUfloat64 mustmatchCPUfloat64 within1e-7onanindependentfixture BEFORE
+decoding/scoringthefullwindows. ReusecompletedR57sourcehashreceipt;checkcurrent
+INDEX/readerhashes,file sizes andall660storedvectors again. Fullcontainerhashes
+areinheritedfromR57,not falselyclaimed tohavebeenrereadbyR58.
+
+Stage2local: recomputeFULL4096nonchiralMorgan fromselectedSMILES,usingexisting
+neutralorganicdomain(R35:singlecomponent,netcharge0,noradicals,3–100heavyatoms,
+Cpresent,elementsH/B/C/N/O/F/Si/P/S/Cl/Se/Br/I). Unsupportedentriesretainedin
+auditbutexcludedfromourmodelranking. NEVERinjectananswer. Savequery-onlyscores
+andrawrankingsbeforecanonicalization/answerjoin. CanonicalizeleadingrankedSMILES
+until100distinctmetricidentities forprimary and25forcontrols;aliasrepresentations
+usemaxscore. Cachecanonicalkeys withversion/hash, no labels forselection.
+
+Primaryreadout=fullFP score -16*scale*(minobservedppm/20)^2;scale=max(1,IQRof
+SUPPORTEDRAWrepresentation fullFPscores intheproposalbeam). This uses thefrozen
+R36coefficient16butRAWrepresentationIQR,explicitly not an exact R37identityIQR
+replay. SecondaryfullFPwithoutmass,coarsepartial,frequencyprior,mass-only,
+acquisition-only,scratch,andpermutedspectrumrankings ontheSAMEproposalpool are
+diagnostics,notextraweightcandidates. Do not pickthebestarmasprimaryposthoc.
+
+EvaluationONLYafterpredictionfreeze: exactmetricMRR@25,Top1,Top3,Recall@25,
+primaryRecall@100;additionalcorrectTop25outsidepublic25andexpandedcontext;
+alias/drop rates,coarseandfinecompute. Compare all512 already-observedR10queries
+andhistorical128/384descriptively. Keepknownbadannotationinprimarydenominator.
+R10isOrbitrap/unknownCE,trainidentityexcludedbutscaffolds canoverlap; no fresh
+confirmationorfull0.480claim. ReferenceR10public0.479hasrecordedoptionalICE/GL
+candidate-support degradation. Exposures/rare strata arepost-predictionaudits.
+
+Retrievalsignal gate tojustifystrong-baseintegration (NOTsubmission):>=5new
+exacttrueTop25outsideR37context AND primaryMRR beats bothacquisition-only and
+permuted-querysame-pool controls with95%scaffoldbootstrap lower>0 (5000draws,
+seed58058). Same-poolcontrols areconditionalonprimaryproposals,notindependent
+retrievers. NoautomaticadoptionorLBsubmissiononcoveragealone. Anegativechanges
+thehypothesis;no beam/alpha grid onR10. Sealedreservesremainclosed.
+
+Operational: oneprivateinputdataset andoneGPUkernel afterlocalpreflight;verify
+receipts/status before retry. No publicoutputs. Cachepartialfingerprints in
+working/r58_cache forrecovery;doNOTdownloadlargecachebydefault. GPUtimeout2h,
+max8Muniques/12Mqueryrows resourcegate;expected6.736M/8.183MfromR54. Local
+continuationonlyafterremoteoutputchecks. No changes tocompletedR37/R57models.

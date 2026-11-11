@@ -1,0 +1,9 @@
+R75 | Rescate en el puesto 25 con los dos scorers de V589
+
+Desarrollo sobre las mismas 40 consultas reutilizadas en R74. Se conoce el techo agregado de dos respuestas ausentes recuperables por enumeración. No es un panel virgen. Fijar esta prueba antes de calcular la puntuación neuronal de las variantes nuevas.
+
+Para cada lista de V589 sin coincidencia externa y con library_max <0,90, enumerar todos los núcleos elegibles de los primeros cinco candidatos: precursor [M+H]+ ±10 ppm, N-óxido y C-hidroxilaciones del mismo núcleo, al menos cuatro conectividades de la misma fórmula. Unir propuestas nuevas por la identidad CASMI, sin consultar catálogos de respuestas ni estándares. Verificar el conjunto contra la enumeración bloqueada de R74b.
+
+Usar los scorers Sanpier y popwenman v80 de V589 y su entrada espectral efectiva original. Para cada consulta puntuar las estructuras originales y las generadas en el mismo lote, normalizar cada modelo sobre el conjunto combinado y calcular 0,5 z(público) + 0,5 z(v80), como en la fusión de V589. Se elige la mejor estructura nueva, con SHA256 por clave en empates. Sólo entra si supera el puntaje de la candidata que ocupaba el puesto 25 por al menos 0,25. Una incorporación como máximo. Proteger siempre 1–24 y todos los controles protegidos por coincidencia fuerte. Congelar predicciones antes del cruce con las 40 respuestas ya abiertas históricamente.
+
+Informar cambios de cobertura top25 y de MRR25, altas y bajas verdaderas, propuestas por consulta y puesto de la verdadera entre las propuestas nuevas. Registrar el techo como diagnóstico previo, no como acierto medido. Si hay indicios favorables, se necesita un panel independiente antes de proponer un envío competitivo.

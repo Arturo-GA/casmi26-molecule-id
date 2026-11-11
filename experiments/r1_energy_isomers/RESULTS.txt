@@ -1,0 +1,52 @@
+R1-CE-ISO. Piloto terminado 2026-10-29; CPU local un hilo, sin GPU ni envios.
+Run: runs/20261029T201320Z_ranking. Semilla 20261029.
+
+Resultado principal: orden baja->alta de energia aporta +0.016615 MRR@25 frente
+a la misma evidencia sin orden. IC95 bootstrap por scaffold [0.000205,0.032721].
+El extremo inferior esta muy cerca de cero: senal provisional, requiere replica.
+Auditoria posterior por grupos que comparten formula O scaffold: IC95
+[-0.000551,0.034551], incluye cero. Refuerza necesidad de confirmacion R1B;
+no sustituye la metrica primaria fijada antes de ejecutar.
+Entrenamiento 904 consultas; seleccion 214; prueba 350 (320 scaffolds).
+
+Panel              N    Heuristica  Agregada  Sin orden  Con orden
+Enveda prueba      350  0.775740    0.819872  0.842765   0.859380
+RIKEN transferencia100  0.333771    0.390796  0.407018   0.412526
+Naturales diag.     45  0.445238    0.463631  0.505602   0.525095
+
+Top1 principal: 74.29% sin orden ->76.86% con orden (9 aciertos netos mas).
+Controles con signo aleatorio reentrenados: 0.837551,0.835291,0.831760.
+Invertir energias solo en inferencia: 0.482839; demuestra dependencia de orden,
+pero no demuestra por si solo utilidad causal ni fisica de enlaces.
+La prueba pasa el criterio previo de ampliacion: primaria positiva con IC95>0,
+supera tres controles aleatorios y mejora puntual en las dos transferencias.
+Las comparaciones secundarias y naturales son exploratorias.
+
+Este panel es ORACLE: formula verdadera y respuesta incluidas entre 8..32
+candidatos. No mide recuperacion ciega ni el ranking de miles de candidatos de
+CASMI. 0.8594 NO es un puntaje esperado en Kaggle. Solo pares [M+H]+, energias
+individuales, estructuras conectadas/neutras, precursor compatible, >=5 picos
+tras quitar precursor. No representa todos los aductos, energias mezcladas ni
+espectros pobres. Naturales se uso previamente y es diagnostico, no prueba nueva.
+
+Particiones principales disjuntas por scaffold y formula; formulas de validacion,
+prueba y transferencia excluidas de entrenamiento. Catalogo de estructuras
+compartido; no purga global del scaffold de candidatos negativos. Identidad por
+clave de scorer E00; una representacion estructural por clave, sin modelar el
+equilibrio de tautomeros. Enumeracion de cortes es aproximacion a fragmentacion.
+No se infiere energia de enlace directamente de la intensidad de un pico.
+
+Ver metrics.json del run para IC de transferencia, empates, cobertura, seleccion
+de C, hashes, versiones y comprobacion de hilos. per_query.json y scores.npz
+conservan predicciones. Ningun ajuste se hizo despues de evaluar el test.
+
+Coste ejecutado: preparacion 69.0s, evidencia 42.3s, ranking 15.4s (127s total).
+El tiempo de desarrollo y revision es adicional. Estimacion inicial 45-75min
+resulto conservadora. Repeticion de confirmacion R1B registrada por separado.
+
+Reproducir desde repo (entorno ya disponible):
+.venv/Scripts/python.exe tools/run_experiment.py r1_energy_isomers --script prepare.py --seed 20261029 --threads 1 --tag prepare
+.venv/Scripts/python.exe tools/run_experiment.py r1_energy_isomers --script features.py --seed 20261029 --threads 1 --tag features
+.venv/Scripts/python.exe tools/run_experiment.py r1_energy_isomers --script run.py --seed 20261029 --threads 1 --tag ranking
+La preparacion/extraccion se niegan a sobrescribir caches ya congeladas. Para
+auditar una corrida completa reutilizar su cache y hashes, no cambiar el panel.

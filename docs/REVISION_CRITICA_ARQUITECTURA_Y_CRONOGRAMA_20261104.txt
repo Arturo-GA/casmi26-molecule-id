@@ -1,0 +1,384 @@
+CASMI — segunda revisión crítica de arquitectura y cronograma
+4 de noviembre de 2026. PROPUESTA DOCUMENTAL, NO INICIADA.
+
+Esta revisión sustituye las prioridades y criterios del cronograma R60–R69
+anterior. Conserva sus referencias y antecedentes, pero corrige sus supuestos.
+Solo se redactó documentación. No se creó código, se reparó R59, se entrenó,
+se abrió una reserva, se envió a Kaggle ni se reactivaron recordatorios.
+
+Decisión central
+
+El objetivo es seleccionar una arquitectura que aporte evidencia complementaria
+a la base pública y generalice dentro de un dominio definido. La mejor arquitectura
+no puede elegirse por intuición antes de medir dónde se pierde la información.
+El producto de este ciclo será una decisión sustentada y, si hay señal suficiente,
+un candidato confirmado. No se promete un modelo definitivo ni una medalla.
+
+El plan anterior elegía demasiado pronto un comparador de grafos, retrasaba la
+comprobación con la base completa y abría demasiadas ramas simultáneas. La revisión
+prioriza dos rondas de comparación, con una conexión temprana a la base pública.
+
+Correcciones al diagnóstico
+
+1. R31 YA tenía atención entre átomos del grafo y doce resúmenes espectrales.
+   R65 no puede venderse como introducir por primera vez atención espectro-grafo.
+   Las hipótesis nuevas son acceso a picos locales frente a compresión, preparación
+   del codificador y objetivo de aprendizaje. Se deben cambiar por separado.
+   R31/R31B fallaron también al discriminar pares difíciles de entrenamiento:
+   eso cuestiona esas configuraciones; no refuta toda red de grafos.
+
+2. En R34, la cabeza llamada retrieval está congelada. El ranking supervisado
+   utiliza logits de huella y huellas candidatas. Tener un vector de recuperación
+   en el modelo no implica haberlo entrenado para recuperar estructuras.
+   Además, el entrenamiento y puntuación fina utilizan 4096 posiciones; el índice
+   coarse de R58 solo ofrece 1464 compatibles. La primera búsqueda necesita su
+   propio objetivo y validación. Más negativos en 4096 no garantizan mejor recall
+   cuando se decide con 1464.
+
+3. El techo de R41 con huella verdadera significa que esa representación distingue
+   las estructuras de aquellas listas. NO demuestra que el espectro contenga toda
+   la información necesaria para predecir esa huella, ni que distinga un catálogo
+   completo. Hay que separar capacidad de representación e información observada.
+
+4. Un recuperador globalmente inferior puede aportar candidatas complementarias.
+   R58 obliga a medir ganancia de la unión y pérdidas provocadas al integrarla;
+   no basta con cinco recuperaciones ni corresponde descartarlo solo por su MRR
+   individual. Las cinco recuperaciones siguen pendientes del contrato de identidad
+   que R59 reveló inconsistente. R59 sigue siendo un fallo operativo sin resultado.
+
+5. Una identidad fuera de los gradientes no es necesariamente una reserva intacta.
+   best_validation_model.pt de Sanpier se eligió usando su validación. La matriz
+   debe distinguir entrenamiento, preentrenamiento, selección de checkpoint,
+   selección de umbrales, simulaciones, biblioteca y consulta del leaderboard.
+   En componentes opacos, exposición desconocida se declara como desconocida.
+
+Arquitectura de trabajo: contratos antes de tamaños o capas
+
+Se proponen módulos sustituibles. Los números de capas, vectores y candidatas se
+decidirán por curvas de aprendizaje/coste; no hay evidencia para fijarlos hoy como
+la arquitectura óptima. La entrada es el conjunto real de mediciones por molécula.
+
+A. Identidad evaluable y representación química
+
+Separar identidad aceptada por la métrica de representación que usa cada modelo.
+Conservar estructura original, clave métrica, carga, representación transformada,
+versión de transformación y dominio admitido. No imponer que dos representaciones
+que la métrica agrupa tengan idéntica huella o fragmenten igual. No resolver R59
+simplemente desactivando la comprobación o neutralizando todas las moléculas.
+
+Una identidad puede tener varias representaciones válidas para las features.
+Su agregación debe quedar fijada y controlar la ventaja artificial de disponer de
+más variantes. No confundir duplicados químicos con isómeros legítimos. Mantener
+casos no soportados en el denominador y registrar si la base los cubre.
+
+B. Representación de mediciones
+
+Picos con masa e intensidad, precursor, energía y sus unidades, aducto, polaridad,
+instrumento y señales de valores desconocidos. Mantener observaciones separadas
+antes de combinarlas. La evidencia de identidad puede compartirse entre energías;
+no hay que obligar a que sus espectros sean iguales.
+
+Ser exactos en:
+- aductos, carga y multiplicidad del precursor: un dímero no es un monómero;
+- distinguir átomos de la estructura de los introducidos por un aducto;
+- diferencias de m/z frente a pérdidas neutras, que requieren hipótesis de carga;
+- eV, unidades originales y energía desconocida: un valor ausente no es cero;
+- instrumento y normalización: intensidad absoluta puede indicar adquisición;
+- masas e intensidades con precisión suficiente: R31 detectó efectos de BF16
+  mayores que algunas diferencias entre espectros; comprobar márgenes reales.
+
+Evitar una arquitectura que dependa de CCS, retención o envolvente isotópica MS1:
+no están disponibles en las columnas de test. Fórmula y estructura verdaderas
+sirven como etiquetas, no como información conocida de la consulta desconocida.
+
+C. Recuperador barato
+
+Pregunta: ¿puede colocar la respuesta dentro de una lista que el comparador fino
+pueda procesar? Objetivo principal: cobertura bajo presupuesto, no MRR aislado.
+
+Primera opción: aprender una puntuación compatible con las features indexadas,
+reutilizando el índice. Segunda: embedding espectro-estructura entrenado para
+recuperación. Esta segunda opción exige medir almacenamiento y coste de construir
+el índice antes de adoptarla. Solo los vectores de 256 dimensiones FP16 ocuparían
+aproximadamente 3.21 GiB para 6.74 millones de filas y 50.49 GiB para 105.88 millones;
+faltan metadatos, índices y temporales. Con unos 31 GiB libres y mínimo 20 GiB a
+preservar, no cabe un índice completo nuevo en local. Empezar en listas o particiones.
+
+Combinar masa y predicciones de composición/familia como preferencias suaves.
+Mantener alternativas cuando la incertidumbre sea alta. No multiplicar scores
+correlacionados de masa, fórmula, familia y huella como si fueran evidencia
+independiente. Elegir anchura de búsqueda por curva coste–recall, no por un K fijo
+arbitrario. En fase inicial, la política debe ser simple y auditable.
+
+D. Comparador fino
+
+Pregunta: ¿qué candidata explica mejor las observaciones disponibles?
+Comparar tres niveles en secuencia, no entrenarlos todos a la vez:
+  D0: huella/representación global y ranking aprendido.
+  D1: misma información global más acceso a representaciones locales de picos.
+  D2: interacción condicionada por átomos/subestructuras de cada candidata.
+
+Mantener codificador, candidatos y objetivo comunes cuando se compara D0/D1/D2.
+Una mejora D1 sobre D0 respaldaría revisar la compresión; D2 sobre D1 respaldaría
+la interacción estructural adicional. Comparar también con MLP/lineal utilizando
+las mismas features. Un mapa de atención no constituye explicación química.
+
+La ausencia de un fragmento previsto es evidencia incierta: depende de energía,
+ionización, intensidad, instrumento y cobertura del modelo de fragmentación. No
+convertir un pico simulado ausente en veto químico universal. Los simuladores
+existentes ya aportan parte de esa evidencia a la base; exigir incremento residual.
+No escalar átomos × picos × candidatas sin medir VRAM y segundos por consulta.
+
+E. Incorporación a la base y confianza
+
+Mantener un comparador público congelado para medir incremento. Una primera
+integración puede aprender una corrección acotada con puntuaciones públicas,
+evidencia nueva y metadatos, frente a un control que solo recalibra la base.
+La corrección se entrena en predicciones de validación cruzada fuera del ajuste
+cuando sea posible. Si los pesos públicos ya vieron esas identidades, declararlo;
+una separación del metamodelo no vuelve independientes los pesos públicos.
+
+Separar dos preguntas de confianza:
+  - ¿hay una respuesta plausible en la lista recuperada?
+  - si está, ¿cuál es la mejor y con cuánta ambigüedad?
+La normalización entre 25 candidatos puede asignar un máximo alto aunque todos
+sean incorrectos. Una salida 'fuera de lista' sirve para ampliar búsqueda o conservar
+la base; no demuestra que la estructura sea inédita ni sustituye la salida requerida.
+
+Primera ronda: decidir objetivo y distribución de rivales
+
+R63 debe dejar de significar simplemente 'de ocho a sesenta y cuatro negativos'.
+Con K fijo y pasos comparables, contrastar:
+  A: rivales por masa, representativos de la búsqueda desplegada;
+  B: mezcla predefinida de esos rivales e isómeros de igual fórmula/cercanía;
+  C: solo si B ayuda, variar cantidad manteniendo la mezcla.
+
+Los rivales más difíciles no son siempre los mejores: pueden concentrar alias,
+errores de etiqueta o espectros indistinguibles. Deduplicar por identidad métrica,
+admitir múltiples representaciones positivas de la misma identidad y no enseñar
+una separación ficticia entre equivalentes. No asignar probabilidades verdaderas
+a un conjunto de isómeros solo porque sus espectros parezcan similares.
+
+El muestreo se diseña con entrenamiento. Para afirmar identidad no vista, excluirla
+también como negativa supervisada y de preentrenamientos pertinentes. La presencia
+de su estructura en un catálogo de búsqueda es una condición distinta y esperada
+en recuperación; documentar ambos tipos de acceso.
+
+Medir gradientes, contribución de cada objetivo y estabilidad: pesos nominales
+0.1/1 no dicen cuánto domina realmente cada pérdida. Comparar ranking con y sin
+auxiliares estructurales manteniendo el resto. La métrica principal sigue siendo
+ranking/recuperación, no cantidad de propiedades que la red logra predecir.
+
+Control de aprendizaje previo: pares recíprocos A/B con espectros reales, misma
+fórmula y condiciones compatibles, orden de candidatas aleatorio. La preferencia
+debe seguir la evidencia, no favorecer siempre la estructura más frecuente.
+Usar primero pares de entrenamiento con diferencias medibles; informar aparte los
+ambiguos. Memorizar un lote es control técnico, no generalización. R31B ya probó
+reciprocidad, por lo que la nueva prueba requiere un cambio definido de representación
+o preparación, y no debe presentarse como una idea sin antecedentes.
+
+Segunda ronda: decidir representación y acceso a la evidencia
+
+Congelar el objetivo seleccionado. Probar UNA alternativa de representación según
+el diagnóstico: transferencia externa o acceso local/interacción estructural.
+No cambiar a la vez codificador, datos, negativos, pérdida y número de vistas.
+
+DreaMS es una posibilidad, no la opción ganadora por defecto. Su publicación
+describe preentrenamiento con ionización positiva, carga simple y filtrado por
+m/z. Por ello, evaluar el checkpoint por dominio y auditar pesos concretos: un
+encoder base y una cabeza afinada pueden tener distinta procedencia. No extender
+automáticamente resultados a modo negativo, otros aductos o elementos raros.
+Fuente primaria: https://pmc.ncbi.nlm.nih.gov/articles/PMC13090125/
+
+En el acceso local, una comparación con las mismas representaciones es más
+informativa que hacer mayor todo el Transformer. Si ni un comparador sencillo
+aprende con la representación congelada, probar ajuste parcial del codificador
+antes de deducir que la química necesita un grafo más profundo. Si añadir tokens
+locales no ayuda, no asumir que cross-attention aportará por su nombre.
+
+Datos raros: seis problemas distintos
+
+Separar elemento escaso, entorno de enlace nuevo de un elemento conocido,
+combinación de grupos nueva, esqueleto nuevo, dominio de carga/tamaño/aducto
+no soportado y estructura ausente del catálogo. Los grupos pueden solaparse.
+La pertenencia verdadera puede usarse para auditar resultados; la ruta de inferencia
+debe depender de información observable o predicha, nunca de esa etiqueta oculta.
+
+Contar identidades, esqueletos, entornos químicos y fuentes independientes, además
+de espectros. Muchos espectros de dos compuestos no constituyen muchos ejemplos
+de química. Sustituir el umbral 100/30 por curvas de aprendizaje y precisión de
+estimación. P/S con mayor soporte pueden estudiar transferencia contextual; B/Si/Se
+requieren primero datos reales y una delimitación honesta de lo que se puede medir.
+
+Curar fuentes permitidas temprano, con trazabilidad y sin NIST ni sus derivados.
+Las estructuras sin espectro pueden aportar química al codificador, no sustituyen
+medidas de fragmentación. Evaluar augmentation en moléculas REALES retenidas;
+excluir identidades reservadas antes de crear derivados sintéticos. Un generador
+que vio una reserva, o la selección sintética por su fórmula, contamina esa prueba.
+Cambiar elementos conservando el espectro original no produce etiquetas válidas.
+
+Tres evaluaciones con afirmaciones diferentes
+
+I. Discriminación controlada: verdad en lista y pares emparejados.
+   Responde si el componente utiliza evidencia para distinguir. No mide cobertura.
+II. Sistema abierto del componente: candidatos reales, respuesta a veces ausente.
+   Responde si nuestro componente generaliza dentro de sus exclusiones documentadas.
+III. Incremento sobre base pública completa.
+   Responde si el añadido ayuda operativamente; puede conservar exposición pública
+   desconocida. No equivale a moléculas nuevas para todos los motores.
+
+Separar desarrollo timsTOF del estrés Orbitrap y energía desconocida. No construir
+un único porcentaje que confunda dificultad de candidatos, instrumento y exposición.
+R10 observado es desarrollo/diagnóstico. Una reserva no debe alimentar selección,
+negativos, grafo preentrenado, calibración o simulación si la afirmación exige
+excluirla de esas fases.
+
+Controlar fuga por identidad, variantes, réplicas, esqueleto y archivo de origen.
+Un split por esqueleto también necesita revisar esqueletos vacíos y similitud
+entre grupos: no asumir que el identificador de esqueleto resuelve toda dependencia.
+Etiquetas ausentes, masas incompatibles o dominios no soportados permanecen
+visibles en el informe, con tratamiento prefijado.
+
+Controles que deben ser más precisos
+
+- Permutar entre consultas químicamente compatibles; una incompatibilidad obvia
+  de masa permite detectar el control sin aprender estructura.
+- Para la integración, permutar SOLO la evidencia nueva manteniendo la base fija.
+  No esperar que toda la base pierda aciertos por romper un componente adicional.
+- Contrastar retirada de picos supuestamente útiles con retirada aleatoria
+  comparable en número e intensidad; no confundir menos señal con explicación.
+- Para ordenación: misma lista. Para recuperación: curvas cobertura/coste, porque
+  igualar simultáneamente tamaño y tiempo puede ser imposible. Presupuesto elegido
+  en desarrollo antes de la comparación final.
+- Informar mejoras y daños por consulta. No evaluar únicamente moléculas que
+  ya sabemos que el nuevo modelo corrige.
+
+Estadística y decisión
+
+Retirar como obligación universal delta MRR 0.005, margen top 1 de 0.005 y tamaños
+300–500 o 100/30. Se pueden estudiar como escenarios, pero todavía no constituyen
+un diseño con potencia demostrada. R49, con 312 consultas, tenía un IC95 de cambio
+MRR aproximadamente [-0.0250,+0.0108]: efectos pequeños requieren más evidencia.
+
+Fijar primero objetivo operativo, efecto que justificaría el coste y daño admisible.
+Estimar variabilidad pareada y correlación entre esqueletos en desarrollo. Después
+decidir tamaño, una fecha de análisis y confirmación posible. Las semillas miden
+inestabilidad de entrenamiento; no multiplican el número de moléculas independientes.
+
+Un límite inferior de IC95 mayor que cero respalda una mejora positiva. No demuestra
+que el efecto real supere 0.005 aunque la estimación puntual lo supere. Si ese fuera
+el efecto mínimo reclamado, el criterio debe contrastarlo explícitamente. Si el
+tamaño disponible no lo permite, declarar resultado exploratorio/inconcluso.
+Si todos los líderes se fijan por construcción, verificar su conservación exacta;
+no inventar una prueba de no inferioridad para algo determinista. Una arquitectura
+puede mejorar MRR y perder algunos top 1; cualquier restricción adicional debe
+justificarse antes, no introducirse para favorecer un resultado observado.
+
+No exigir significación en cada piloto pequeño. Son filtros de viabilidad y de
+futilidad, no confirmaciones. Limitar a dos o tres brazos principales por ronda;
+elegir en desarrollo una combinación y su política. La confirmación usa una sola
+reserva preinscrita. Si falla o es inconclusa, esa reserva no vuelve a ser 'nueva'.
+No hay reinicio automático de búsqueda sobre la misma evidencia hasta conseguir
+un intervalo positivo.
+
+La mezcla real de dificultades del test es desconocida. Reportar desempeño por
+estrato y sensibilidad a mezclas plausibles, sin elegir ponderaciones por LB.
+No asumir que un átomo raro merece más inversión que un isómero frecuente sin
+estimar cuántos errores podría resolver y qué coste tiene hacerlo.
+
+Cronograma revisado: decisiones y entregables
+
+Día 1 — R60 y especificación de R61. 4–8 horas de trabajo documental/técnico futuro.
+  Entregables: contratos de identidad y features; causa de R59 identificada; tabla
+  de dominio y exposición; evidencia operativa separada de científica.
+  Salida: reparación definida y comprobable. Si no se explica la discrepancia, no
+  entrenar sobre esas features; avanzar únicamente el diseño/censo independiente.
+
+Días 2–3 — R61 y puente temprano R67-A, junto al diagnóstico R62.
+  Entregables: comparador público completo fijado; prueba técnica pequeña y luego
+  desarrollo representativo, sin seleccionar solo errores; techo de recuperación,
+  saturación, pares de diferencias y coste. R59 es una comparación parcial y no
+  sustituye esta prueba de la base completa.
+  Salida a las 48–72 h: decidir inversión principal en filtro inicial, representación
+  o discriminación. La corrección aprendida necesita complementar a la base; un
+  12/12 perfecto técnico no sirve para medir ese aporte. Potencia aún exploratoria.
+
+Días 3–6 — R63, primera ronda controlada.
+  Entregables: prueba de aprendizaje de 20–40 min una vez preparados los datos;
+  máximo tres brazos, candidatos/objetivo comparables; curvas de aprendizaje,
+  sensibilidad al espectro y primer incremento integrado en desarrollo.
+  Salida: objetivo/distribución elegidos o diagnóstico de falta de aprendizaje.
+  No ejecutar por obligación el entrenamiento largo si el piloto no aprende.
+
+Días 6–9 — R64 O R65, segunda ronda.
+  Elegir transferencia externa o estudio de compresión/interacción según la ronda
+  anterior. Una sola alteración principal por comparación. Medir recursos antes.
+  Entregables: efecto atribuible a representación/acceso, comparación sencilla y
+  prueba temprana de incremento sobre la base. Un resultado negativo puede cerrar
+  esa rama sin refutar todas las redes de su familia.
+
+Días 2–9 — R66, censo en paralelo; entrenamiento condicional.
+  Entregables: soporte por rareza, contexto, fuente y condiciones; adquisición
+  permitida; diseño de evaluación real. Entrenar augmentation/especialista solo si
+  la evidencia y cuota lo permiten. La curación CPU1 también requiere turnos;
+  paralelismo de calendario no significa procesos pesados simultáneos.
+
+Días 9–11 — R67-B, integración y estabilidad.
+  Entregables: un ganador provisional; reproducción con semillas; análisis de
+  correcciones/daños, tiempo, memoria y calibración. Elegir y congelar política en
+  desarrollo, incluida protección de líderes si corresponde. Comparador de
+  recalibración sin nueva evidencia como rival mínimo.
+
+Días 11–14 — R68, confirmación única si el diseño tiene potencia/recursos.
+  Entregables: informe positivo, negativo o inconcluso bajo regla preinscrita.
+  El posterior envío, cuando se reanude ejecución y si se justifica, requiere
+  formato y ejecución completos; no está autorizado por guardar este documento.
+  10–14 días es un escenario favorable para tomar una decisión. Reservar hasta
+  14–18 días si hay preparación de dominio o evaluación adicional justificada.
+  Si no existe panel confirmatorio adecuado, se entrega esa limitación al plazo,
+  no se promete resolverla consumiendo indefinidamente recursos.
+
+Después — R69/generación, maestro-alumno y RL según el fallo que persista.
+  Primero distinguir catálogo ausente de recuperación fallida o dominio excluido.
+  Generación con fórmula predicha y evaluación exacta; fórmula verdadera solo techo.
+  Maestro: comparación ciega con información/candidatos idénticos antes de destilar.
+  RL: puede estudiar decisiones secuenciales de búsqueda o edición bajo coste;
+  requiere superar búsqueda/supervisión equivalentes con recompensa de entrenamiento
+  fiable. No programar RL automáticamente porque se llegó a la cuarta semana.
+
+Presupuesto, tiempos y prioridad
+
+La lectura anterior de cuota fue 18.53 horas Kaggle; no se ha consumido GPU para
+esta revisión. Es una instantánea, a verificar al reanudar. No comprometer más de
+16 antes de verificar renovación: 4 h para validación/puente, 2 h para recuperación,
+4 h para UNA rama de representación y 6 h de reserva. Redistribuir según medida
+real; las rondas completas pueden necesitar la cuota siguiente.
+
+En local, planificación inicial de hasta 30 h para el primer bloque de rondas,
+con límite Torch 6 GiB, CPU1 y 20 GiB libres. Es un techo de inversión por revisar,
+no predicción exacta de duración. Medir consultas × vistas × candidatas, memoria,
+preparación, lectura y almacenamiento; estimar tiempo real antes de cada lanzamiento.
+La duración de una arquitectura que aún no existe no se puede conocer con precisión.
+
+Priorizar por oportunidad de mejora complementaria, incertidumbre que resuelve y
+coste. No gastar cuotas para mantener la GPU ocupada. Los resultados nulos pueden
+ser decisiones útiles. Revisiones de nueva base pública se hacen manualmente dentro
+del trabajo reanudado; nunca cambian retrospectivamente el comparador confirmado.
+
+Fuentes locales revisadas
+
+docs/CRONOGRAMA_ARQUITECTURA_R60_R69_20261104.txt
+docs/DISENO_REPRESENTACION_MULTITAREA_POST_R31.txt
+experiments/r31_spectrum_structure_pilot/model.py
+experiments/r31b_learning_control/RESULTS.txt
+experiments/r34_structural_finetuning/runtime.py
+experiments/r41_discriminative_fingerprint_audit/REVIEWED_RESULTS.txt
+experiments/r48_public_base_transfer/REVIEWED_RESULTS.txt
+experiments/r49_tims_public_reliability/REVIEWED_RESULTS.txt
+experiments/r51_destination_selector/B_RESULTS.json
+experiments/r58_two_stage_pubchem/POST_AUDIT.json
+experiments/r58_two_stage_pubchem/MASS_CONTROL_REVIEW.json
+research/claude_parallel_r25_validation/VALIDACION_PROPUESTA.txt
+
+No se abrió ninguna reserva ni se creó código. La única acción de escritura de
+esta revisión es documentación del plan. Se mantiene la pausa solicitada.

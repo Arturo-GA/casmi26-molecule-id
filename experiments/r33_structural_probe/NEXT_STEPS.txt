@@ -1,0 +1,47 @@
+Proximo paso tras la sonda R33 — ajuste del plan, no una corrida lanzada
+
+R33 no pasa el criterio que exigia superar al codificador inicial y al control
+de adquisicion. El siguiente trabajo util es un R34 orientado directamente a
+estructura: actualizar tambien el codificador espectral, no solo sus lectores.
+Mantener los datos y las reservas existentes. No dar por validado el beneficio
+del preentrenamiento ni afinar parametros en este panel observado para ocultar
+su resultado negativo.
+
+Antes de una corrida larga, preparar una prueba de aprendizaje dentro de FIT:
+un lote de moleculas y sus isomeros reales, dos inicializaciones (R33 y original)
+y etiquetas verdaderas de huella/grupos. Verificar que ambos pueden sobreajustar
+ese lote y que el objetivo separa candidatas de igual formula. Esto es una
+prueba tecnica, no evidencia de generalizacion; descartar sus pesos.
+Fijar arquitectura, negativos, perdidas, presupuesto y regla de seleccion antes
+de mirar la nueva comparacion de desarrollo. Usar la seleccion interna ya
+disponible; no abrir las1.024 reservadas ni crear una confirmacion falsa a
+partir de estas4.096 ya observadas.
+
+Para R34: huella4096 + motivos/grupos + contraste entre candidatas reales;
+entrenamiento directo de los16,4M parametros. Incorporar negativos de misma
+formula, declarar su cobertura y separar rivales cercanos de lejanos. El
+contraste R33 usaba otras identidades, no imponia ese nivel de dificultad.
+La hipotesis es que los objetivos previos no obligan a resolver conectividad;
+este resultado es compatible con ella, pero no la demuestra como unica causa.
+Una cabeza lineal tambien puede no leer toda la informacion de una representacion.
+
+Comparaciones minimas: inicializacion R33 vs misma arquitectura desde cero,
+mas control de adquisicion e intercambio de espectros. Comparar el mismo
+presupuesto supervisado y declarar tambien las4h29m extras de preentrenamiento;
+no afirmar igualdad de coste total. No multiplicar semillas hasta ver una
+ventaja util, no solo descenso de BCE. No sustituir estructura por formula
+verdadera en inputs del modelo que se quiera usar en test.
+
+Tiempo provisional del siguiente trabajo:45–90min para implementar/auditar
+objetivo y medir20–30min de GPU; el plan R34 principal estima3–5h GPU por
+corrida, pero debe actualizarse con el benchmark del objetivo real. La sonda
+de91s no mide el coste de actualizar el codificador grande. Comparar ambos
+brazos completos requerira presupuesto adicional. Kaggle no se consulto en
+esta sonda; antes de lanzar alli hay que confirmar cuota y tiempos propios.
+
+El objetivo de plata sigue exigiendo recuperacion abierta y aporte sobre la
+base fuerte. Esta sonda no agrega una mejora demostrada al leaderboard.
+Datos externos para B/Si/Se/I siguen siendo una linea posterior con auditoria
+de procedencia/exposicion, no una reparacion demostrada de este resultado.
+No entrenar un especialista raro con los pocos ejemplos actuales y presentarlo
+como robusto. No RL hasta tener un evaluador estructural que generalice.

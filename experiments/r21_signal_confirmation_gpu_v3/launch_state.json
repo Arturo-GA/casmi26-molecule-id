@@ -1,0 +1,60 @@
+{
+  "status": "ERROR_AUDITED",
+  "kernel": "jarturo/casmi26-r21-confirm-then-r22-reranker-gpu",
+  "version": 3,
+  "url": "https://www.kaggle.com/code/jarturo/casmi26-r21-confirm-then-r22-reranker-gpu",
+  "launch_utc": "2026-11-02T05:35:23.807588+00:00",
+  "last_checked_utc": "2026-11-02T14:05:24.849929+00:00",
+  "previous_version": 2,
+  "previous_failure": "Engine2 zero candidates for1of480queries; unconditional coverage assertion",
+  "corrective_protocol": "PROTOCOL_AMENDMENT.txt",
+  "engine2_expected_covered": 479,
+  "engine2_expected_abstentions": 1,
+  "queries_retained": 480,
+  "kernel_sha256": "1160586aa9e9b2416c9b3da06d5bf63ff9944be714b1cae6dacc32da9345e1d7",
+  "recovery_manifest_sha256": "e85e05f8698a53ac96d19b0cb1f6a7fa2f727c2278b4e6fef76091afc13f441a",
+  "dataset": "jarturo/casmi26-r21-recovery-v3-private",
+  "reuse_stages": [
+    "Engine2",
+    "PubChem",
+    "ICEBERG",
+    "GLACIER",
+    "N1"
+  ],
+  "requires_480_exact_replay": true,
+  "auto_R22": true,
+  "r22_status": "NOT_STARTED_UPSTREAM_FAILURE",
+  "estimated_R21_minutes": [
+    60,
+    120
+  ],
+  "estimated_R22_minutes": [
+    30,
+    90
+  ],
+  "max_runtime_seconds": 21600,
+  "prior_failed_scientific_seconds": 10662.504959524,
+  "competition_submission": false,
+  "remote_status": "KernelWorkerStatus.ERROR",
+  "stage": "02_public_baseline/frozen_cell_50",
+  "completed_stages": [
+    "payload_mount_hashes",
+    "recovery_mount_25_hashes",
+    "00_public_preflight",
+    "00a_recovery_preflight",
+    "01_signal_and_training_preflight",
+    "01b_training_path_preflight"
+  ],
+  "preflight_seconds": {
+    "cuda": 37.935837195,
+    "recovery_coverage": 3.974177928,
+    "signal_training": 8.937754787,
+    "training_path": 27.440458293
+  },
+  "live_engine2_reuse_confirmed": true,
+  "elapsed_seconds": 2454.719016505,
+  "cause": "Second unconditional Engine2 coverage assertion in E004 postflight; same documented 1/480 abstention.",
+  "exact_replay_queries": 480,
+  "changed_partial_rankings": 0,
+  "r21_scientific_metrics_computed": false
+}

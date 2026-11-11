@@ -1,0 +1,239 @@
+CASMI — orientación acordada con Arturo, 29-oct-2026
+
+Instrucción vigente del 11-nov-2026. Arturo retiró los modelos propios antiguos y la integración del generador R77. Los resultados se conservan para consulta histórica. Ver docs/TRASPASO_20261111.md antes de cualquier trabajo nuevo.
+
+Prioridad de Arturo, 11-nov-2026. Buscar mejoras de magnitud relevante que
+complementen las señales de V589 (0,487 público comunicado). Priorizar el
+análisis químico por molécula, la recuperación de estructuras ausentes y el
+aprovechamiento de mediciones que el sistema aún no contrasta. Los pequeños
+ajustes de hiperparámetros y las ganancias marginales no son objetivos de
+investigación. Evaluar sobre la base completa, contar aciertos recuperados y
+desplazados y distinguir cobertura de candidatas de capacidad de ordenarlas.
+
+ACTUALIZACIÓN1-NOV-2026: objetivo explícito de Arturo, medalla de plata.
+Cronograma vigente:CRONOGRAMA_PLATA_20261101.txt; cierre14-dic2026.
+Corrección 2-nov-2026 tras revisar los resultados: R11 sugiere señal de
+fragmentación en paneles reutilizados; R10 NO confirmó aporte adicional de R8
+sobre la base pública en moléculas nuevas (CONFIRMATION_NOT_ESTABLISHED).
+Su auditoría computacional pasó, pero el criterio científico no pasó.
+La revisión externa del 2-nov y su contraste reproducible están en
+research/review_20261102/CONTRASTE_CODEX.txt. Prioridad: cerrar R21/R22 congelados,
+medir información entre isómeros y auditar exposición por motor antes de ampliar
+el maestro/alumno. R23 empeoró 98→93 aciertos; no entrenar un imitador con esa
+evidencia. La ablación de R10 es exploratoria, no autoriza cambiar pesos de envío.
+El panel NP held-out propuesto tiene como máximo 18 identidades, no alcanza 50.
+Actualización R24, 2-nov: Arturo priorizó y reanudó el estudio de isómeros; R21/R22
+siguen en pausa. R24 completó el diagnóstico con referencias espectrales reales:
+la discriminación cae a 64,2% en vecinos estructurales cercanos (40moléculas,
+18fórmulas), frente a 99,7% en pares poco parecidos. NO es rendimiento del modelo.
+Promediar20/40/60eV no confirmó mejora en Enveda. Priorizar evidencia diferencial
+entre candidatos cercanos y validación por motor; ver R24/RESULTS.txt yNEXT_STEPS.txt
+en experiments/r24_isomer_information. No se inició entrenamiento ni otra ejecución.
+GPU local autorizada en
+paralelo a Kaggle; reemplaza la reserva de GPU para RSNA del texto histórico.
+
+OBJETIVO
+Desarrollar una contribución propia, especializada y transferible a nuevas bases
+públicas. La investigación se evaluará por la información química que descubre,
+su generalización y su complementariedad; no por una secuencia de ajustes al
+leaderboard público. Esta prioridad reemplaza el orden de optimizaciones pequeñas
+del análisis del 29-oct. Los diagnósticos y resultados previos siguen vigentes.
+
+PAPEL DE LA COMUNIDAD
+Reutilizar recuperación de candidatos, catálogos, modelos generales y ensembles
+públicos cuando sean reproducibles y elegibles. Es razonable esperar novedades,
+pero su publicación, calidad y procedencia no están garantizadas. Conservar una
+base propia funcional para evitar que la investigación dependa de una publicación
+futura. Actualizar la base en hitos, no perseguir cada cambio de puntaje.
+
+LÍNEA PRINCIPAL: EVIDENCIA CONJUNTA DE FRAGMENTACIÓN
+Hipótesis: las relaciones entre espectros de una misma molécula, observados con
+distintas energías, aductos y polaridades, permiten distinguir conectividades que
+los promedios y fingerprints actuales confunden.
+
+Construir una representación que preserve qué adquisición respalda cada pico,
+pérdida neutra y correspondencia entre fragmentos. Buscar qué aparece, desaparece,
+se desplaza o permanece al cambiar las condiciones; cuantificar la incertidumbre.
+No suponer que intensidad alta implica enlace fuerte, que toda curva es monótona,
+ni que un espectro multienergía permite identificar la energía de cada pico.
+
+La salida será evidencia por pareja consulta-candidato: consistencia entre vistas,
+fragmentos discriminantes frente a isómeros competidores, evidencia contradictoria,
+cobertura y confianza. Debe aceptar candidatos procedentes de cualquier motor.
+Su aprendizaje no debe depender del orden concreto del top-25 de una versión.
+
+EXTENSIÓN: LOCALIZACIÓN DE CAMBIOS RESPECTO A ANÁLOGOS
+Hipótesis: los fragmentos conservados y desplazados permiten localizar qué parte
+de un análogo cambió y discriminar posiciones de sustitución.
+Conectar E4b/E6/E8: análogo recuperado a ciegas, sin fórmula ni análogo verdaderos
+suministrados; incluir naturales, ciclos, posiciones ambiguas y consultas sin
+análogo útil. Las anotaciones obtenidas con fragmentación heurística son débiles,
+no etiquetas experimentales exactas de cada enlace.
+Primero valorar evidencia entre candidatos; generación dirigida queda como
+extensión si se demuestra localización con cobertura suficiente.
+
+PAPEL DE FAMILIAS Y AUTOSUPERVISIÓN
+Usar motivos/familias multietiqueta como tarea auxiliar o representación, con
+probabilidades suaves. Considerar aprendizaje entre vistas de la misma identidad
+química para reducir etiquetas manuales, preservando energía y aducto como
+condiciones. Controlar que el modelo no aprenda solo masa, fuente o instrumento.
+No asumir que un catálogo de SMILES aporta pares espectro-estructura. El dataset
+nuevo puede servir como prior molecular, sujeto a auditoría de normalización y
+cobertura; aumentar el número de estructuras no es el objetivo de investigación.
+
+HITOS CIENTÍFICOS
+1. Benchmark por identidad/scaffold/fuente con peso y etiquetas de procedencia
+   conocida; excluir réplicas de consulta en todas las librerías. Reservar
+   confirmación nueva y medir cobertura por tipo de adquisición.
+2. Demostrar una señal: condiciones reales frente a condiciones permutadas,
+   representación conjunta frente a agregación, espectros reales frente a
+   controles negativos. Separar señal química de calidad y dominio.
+3. Mostrar utilidad en discriminación de isómeros/localización y después MRR del
+   sistema completo. Las métricas intermedias diagnostican; no sustituyen el
+   resultado final. Contar también consultas sin cobertura y aciertos destruidos.
+4. Transferir el módulo a dos bases distintas sin reajustarlo al leaderboard y
+   comprobar que aporta evidencia complementaria. Luego considerar submission
+   de confirmación con hipótesis fijada previamente.
+
+CRITERIOS DE DESCARTE O REPLANTEAMIENTO
+Replantear si desaparece la señal al separar familias/fuentes, si solo funciona
+con el análogo verdadero, si depende de un checkpoint que vio la evaluación,
+si tiene cobertura insignificante, o si resulta redundante con las bases nuevas.
+Los experimentos pequeños siguen siendo necesarios para refutar hipótesis
+baratamente; no son una carrera de microajustes de puntaje.
+
+TRABAJO DE SOPORTE
+Parser de energía, normalización de aductos, calidad de referencias, identidad del
+scorer y trazabilidad son prerrequisitos de medición. No constituyen por sí solos
+la contribución distintiva buscada. Mantener implementación modular, GPU local
+autorizada por Arturo en paralelo a Kaggle; comprobar disponibilidad y usar
+pilotos acotados antes de escalar.
+
+ESTADO ACTUALIZADO 2026-10-29
+Arturo autorizó iniciar experimentos. R1-CE-ISO y su confirmación R1B terminaron
+con CPU local a un hilo, sin GPU, submissions ni automatizaciones. En 1000 nuevas
+estructuras, conservar orden de energía mejoró MRR diagnóstico de 0.867275 a
+0.881548 (IC95 de delta [0.005196,0.022979]); transferencia RIKEN82 también
+positiva. Modelos congelados, control de dirección aleatoria y exclusión de
+identidades/fórmulas/scaffolds de R1. Señal replicada bajo condiciones acotadas.
+Fórmula y respuesta conocidas en pool8..32: NO resultado de sistema completo.
+El próximo hito es dificultad de candidatos, control por propiedades observables
+del espectro y complementariedad con bases públicas; no microajuste de leaderboard.
+Detalle: experiments/r1_energy_isomers/RESULTS.txt y
+experiments/r1b_energy_confirmation/RESULTS.txt. Ningún proceso quedó corriendo.
+Ver research/review_20261029/ANALISIS.txt para evidencia previa y límites.
+
+ACTUALIZACIÓN R2 GPU, 2026-10-29
+A petición de Arturo se ejecutó R2 en Kaggle Tesla T4: 4 variantes por 3 semillas,
+138.9 segundos, sin submissions. Orden real 0.859618 vs sin orden 0.855138 en
+408 nuevas consultas; IC95 de mejora incluye cero y una semilla empeora.
+En 44 isómeros parecidos, conservar orden empeora en las tres semillas. El proxy
+del propio espectro identifica el orden real en 407/408: este panel ofrece poca
+evidencia del valor exclusivo de los metadatos de energía. R1/R1B no quedan
+invalidados, pero la señal aún no justifica adoptar R2 ni escalar su entrenamiento.
+Priorizar diagnóstico de ambigüedad estructural y compatibilidad/contradicciones
+de fragmentos, con controles lineales sobre el mismo panel y prueba de aporte
+adicional a bases públicas. Ver experiments/r2_peak_evidence_gpu/RESULTS.txt.
+
+ACTUALIZACIÓN ISÓMEROS R24/R25, 2026-11-02
+R24 encontró que los vecinos estructurales cercanos son mucho más difíciles
+de separar que pares de igual fórmula pero estructuras lejanas. Son mediciones
+contra referencias reales conocidas, no acierto del modelo de competición.
+La mejora por combinar energías no quedó establecida en Enveda bajo el control
+comparable. Ver experiments/r24_isomer_information/RESULTS.txt.
+
+R25 probó la reproducción de diferencias entre isómeros cercanos. En Enveda,
+solo 24,7% de los marcadores exclusivos débiles conservaron exclusividad en
+otro registro. En el panel RIKEN con dos referencias y tercer registro reservado,
+filtrar diferencias estables perdió 3,54 puntos frente a L1 con todas las
+intensidades, con IC95 completamente negativo. Superar un control aleatorio
+no justifica escalar una regla que pierde frente al espectro completo.
+No entrenar esta selección de picos; preservar información compartida y medir
+incertidumbre en un panel adecuado antes de considerar una nueva regla.
+
+Enveda no ofrece pares elegibles con tres registros por candidata en la misma
+condición. Faltan identificadores de adquisición que certifiquen independencia.
+La validación sobre la base fuerte requiere documentar exposición de cada motor
+y distinguir aporte incremental de generalización a estructuras no vistas.
+Claude puede revisar esa viabilidad en paralelo con el prompt local preparado.
+Los puntajes escalares R10 no permiten atribuir qué picos usa cada componente.
+R25 terminó sin GPU, entrenamiento o submissions; R21/R22 siguen pausados y sus
+reservas selladas no se abrieron. Ver R25/RESULTS.txt y NEXT_STEPS.txt.
+
+ACTUALIZACIÓN R26, 2026-11-02
+Ponderación suave por variación de intensidad, conservando todos los picos:
+84,95% frente a86,95% de L1 completo en referencias reales de101moléculas
+RIKEN/42fórmulas. Delta-2,00puntos,IC95[-6,29;+2,71]; no demuestra mejora.
+233consultas con contenido no puntuado enR24/R25, pero identidades ya conocidas;
+calibración en918fórmulas disjuntas y diagnóstico en214otras. No prueba rendimiento
+del modelo Kaggle ni transferencia aEnveda. No escalar esta regla con GPU.
+El control prefijado de presencia de masas dio91,10%; su ventaja comparada
+posteriormente es exploratoria. Antes de adoptarlo hay que confirmar señal
+con espectros predichos y aporte sobre la base completa, sin confundir calidad
+de coincidencia con conectividad química. R21/R22 continúan pausados.
+
+
+ACTUALIZACION R27/R28,2026-11-02
+R27 entreno presencia de fragmentos:mejora frente a uniforme pero no demuestra
+ventaja frente a descriptores. R28 cambio a perdida contrastiva entre isomeros:
+9modelos,187sGPU,desarrollo cerrado256:MRR.7584->.7891,Top1147->160;
+mejora en3semillas sobre R27 y controles,IC95 positivos. Es desarrollo observado,
+no puntajeLB ni confirmacion. Cercanos96:41aciertos vs42lineal;persistedificultad.
+Antes de otra escalada:medir aporte a base0,479conSanpierretenido/FPNetfold1
+y biblioteca enmascarada por identidad/alias. Smoke12 y luego evaluacionpareada;
+fold0permanece cerrado. VerR27/RESULTS.txt yR28/RESULTS.txt.
+
+
+ACTUALIZACIÓN R29/R30, 2026-11-02
+R29 completó la integración con checkpoints parcialmente retenidos en26m12s;
+base y R28 acertaron12/12. No hay ganancia medida ni justificación para ampliar
+automáticamente ese régimen sin resolver exposición. R30 reutilizó la baseR10
+externa, con414consultas compatibles y98sin alterar:Top1165->165,MRR.471594
+->.473859,delta+.002265IC95[-.005258,+.009814]. Corrigió4ydañó4. El control de
+descriptores fue.474462/166;una semilla completa empeoró. No adoptar el modelo.
+Superar evidencia permutada confirma dependencia de masas, no aporte incremental.
+El panel externo es mayoritariamenteOrbitrap, sinCEconocida, ya observado; no
+resuelve generalización timsTOF. El siguiente paso propuesto es censar negativos
+realmente cercanos en entrenamiento2–4, auditar cobertura física y preparar
+validación de la base declarando toda exposición. No abrirfold0para rescatar
+resultados. VerR30/RESULTS.txt y NEXT_STEPS.txt.
+
+ACTUALIZACIÓN R31/R31B, 2026-11-02
+Piloto de espectro completo y grafo molecular ejecutado: 12 modelos desde cero,
+9 974 consultas fit, 141 validación y 128 evaluación con familias disjuntas.
+Grafo 67/128, grafo con augmentation 62/128, R28 congelado 69/128; resultados
+de ensembles de tres semillas. No se establece mejora del componente ni de la
+augmentation. La respuesta está incluida en listas cerradas, mayormente de dos
+candidatas; azar esperado 62,33/128. No es resultado de la base completa ni LB.
+El fallo de aprendizaje aparece también en fit. R31B comprobó FP32 y pares
+recíprocos reales con seis entrenamientos adicionales: validación promedio
+70/141 y 68,67/141, sin ganancia consistente. Esta validación selecciona
+checkpoints y no prueba generalización. R31B no reevalúa las 128 respuestas.
+
+Los 18 modelos terminaron y las auditorías pasaron. No adoptar ni escalar esta
+arquitectura por inercia. El siguiente paso propuesto es verificar aprendizaje
+de correspondencias entre masas y diferencias locales de estructura, conservando
+todo el espectro y controles de coincidencia simple, R28 y evidencia intercambiada.
+No confundir hipótesis de fragmentación con etiquetas experimentales. Antes de
+mayor escala, exigir dependencia del espectro en pares reales y después mejora
+en familias reservadas. Sin P/B/Si/Se/I en este dominio, no afirmar transferencia
+a esos elementos. R27 fold0 y R21/R22 permanecen sin abrir.
+Ver docs/RESULTADO_PILOTO_CRITERIO_MOLECULAR_R31.txt y los informes R31/R31B.
+
+REVISIÓN DE PROFUNDIDAD SOLICITADA POR ARTURO, 2026-11-02
+El siguiente bloque se orienta a representación espectral preentrenada, supervisión
+multitarea de subestructuras y recuperación progresiva, con refinamiento posterior
+de isómeros. R31 ya fue deep learning, pero de 303 977 parámetros, sin preentrenar
+y como máximo 3 072 pasos (4,93 recorridos medios no uniformes). Sus resultados no
+descartan esta línea. La huella auxiliar de R31, las familias R13 y los bits
+diferenciales R4 son antecedentes que el nuevo diseño debe superar explícitamente.
+Auditoría CPU de capacidad: descriptores idénticos a algún rival en 122/141 casos
+de validación, frente a cero huellas Morgan idénticas. Eso mide información de la
+estructura conocida, no inferibilidad desde espectro ni precisión futura.
+El filtrado por propiedades predichas será probabilístico y se medirá recall
+después de cada etapa. Preentrenamiento excluye también familias reservadas.
+RL es posible con recompensa de etiquetas conocidas, pero no aporta información
+nueva por sí solo; evaluar después políticas de búsqueda frente a controles.
+Se revisaron fuentes primarias MIST y DreaMS; no se incorporaron pesos externos.
+Diseño completo: docs/DISENO_REPRESENTACION_MULTITAREA_POST_R31.txt.
+Solo se ejecutó diagnóstico CPU; ningún nuevo entrenamiento o notebook lanzado.

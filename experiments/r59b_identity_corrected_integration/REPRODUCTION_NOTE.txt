@@ -1,0 +1,8 @@
+The initial prepare.py completed all assertions and wrote PREPARED.json with
+hashes of every input, then failed solely at its final print(json.dumps(...)):
+json was not imported in that module. It did not reach infer.py.
+The original code, log, freeze and failure are preserved. continue_run.py verifies
+the completed receipt and all inputs, then runs the unchanged infer/rank/evaluate/
+audit stages. It does not repeat prepare or alter weights, hypotheses or inputs.
+To reproduce, prepare.py's terminal print can fail after the valid receipt; run
+continue_run.py with the documented OPERATIONAL_CONTINUATION manifest thereafter.

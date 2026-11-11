@@ -1,0 +1,90 @@
+R26 — Incertidumbre suave conservando todo el espectro
+2 noviembre 2026. Protocolo posterior al censo de metadatos y anterior a puntajes.
+
+AUTORIZACIÓN Y ALCANCE
+Arturo pidió iniciar la prueba de incertidumbre y abrir Claude para pegar el
+prompt complementario. CPU local a un hilo; sin GPU, notebook, submission,
+entrenamiento neuronal, NIST o apertura de reservas R21/R22. R21/R22 pausados.
+Se ajusta una curva estadística de variación de intensidad; no una red neuronal.
+Estimación 1–2h incluyendo preparación, controles, auditoría e informe.
+
+PREGUNTA Y LÍMITES
+¿Dar menos peso a diferencias cuya intensidad varía entre registros, conservando
+todos los picos, supera a L1 completo y controles de transformación de intensidad?
+Son espectros medidos de candidatas conocidas. La identidad de moléculas y los
+resultados R24/R25 ya se conocen. Las consultas se eligen entre registros cuyo
+contenido NO fue puntuado por R24/R25; no son nuevas identidades ni adquisiciones
+independientes certificadas. No se afirma resultado sobre la base 0,479 ni test.
+Los registros provienen del train público, no de una reserva secreta.
+
+PANEL PREFIJADO POR METADATOS
+Usar pares cercanos de R25: misma fórmula/fuente/instrumento/aducto/modo/energía,
+Morgan radio2/2048>=0,65. Selección por SHA256 con prefijo R26.
+Consulta por candidata: primer contenido por hash que no aparece en ningún
+registro puntuado por R24 (positivos de réplica y pares amplios) ni R25.
+Excluir globalmente todos los hashes de consulta al elegir las dos referencias
+por candidata y al calibrar el ruido. Excluir colisiones de contenido entre
+identidades diferentes. No cambiar selección según similitud espectral.
+El censo permite RIKEN: hasta125condiciones,61pares,101identidades,42fórmulas.
+Enveda no ofrece pares de consulta nueva suficientes bajo estas condiciones.
+No mezclar otras energías o instrumentos para fingir repeticiones equivalentes.
+
+CALIBRACIÓN DE RUIDO, SIN MOLÉCULAS DE EVALUACIÓN
+Grupos de una misma identidad y SMILES exacta en la misma condición R24; elegir
+dos registros por hash. Excluir todas las fórmulas del panel de evaluación,
+identidades de evaluación y hashes de sus consultas. Máximo3000grupos por hash
+para acotar CPU. Separación 80/20 por hash de fórmula para ajuste/diagnóstico;
+la validación de ruido NO seleccionará modelo ni hiperparámetros.
+Rejilla de masas de referencias R25 (0,005Da/5ppm). Para cada bin, media m de
+las dos intensidades y varianza estimada v=(x1-x2)^2/2. Las intensidades suman1.
+Bins de media fijos: [0,1e-5,3e-5,1e-4,3e-4,1e-3,3e-3,.01,.03,.1,.3,1.000001].
+Promediar v por bin dentro de cada grupo, después identidad y después fórmula;
+no dejar que moléculas con muchos registros o picos dominen la curva.
+Interpolar log(varianza) respecto a log(media), suelo de varianza1e-10.
+Curva fuente/instrumento/aducto/CE si hay>=30fórmulas de ajuste; si no, curva
+global de la fuente. Ninguna consulta de evaluación entra en ese ajuste.
+
+REGLAS FIJADAS, MISMA REJILLA Y CANDIDATAS
+Plantillas A/B: media de dos referencias por candidata. Las consultas no cambian
+la rejilla, sus medias, varianzas ni pesos. Todas las intensidades se conservan.
+1. L1 completo, coseno lineal y coseno sqrt: comparadores de R25.
+2. L1 sobre raíces de intensidad: control simple de transformación de amplitud.
+3. L1 con peso (media(A,B)+1e-4)^(-1/2): control de intensidad sin aprender ruido.
+4. L1 con peso inverso de desviación predicha por la curva global: descriptivo.
+5. Brazo primario L1 incertidumbre: varianza=0,75*curva +0,25*varianza local;
+   la local es la media de varianzas muestrales de las dos referencias A/B.
+   Peso=1/sqrt(varianza), normalizar por mediana de pesos de bins de referencia
+   y recortar a [0,25;4]. Mismo peso para comparar A y B; ningún peso es cero.
+   Todas las ponderaciones, incluida la de intensidad, usan ese recorte.
+6. Control: mismos pesos del brazo primario permutados entre bins por hash.
+7. Control de presencia: coseno binario de masas compartidas, sin intensidades.
+Los bins de consulta sin referencia añaden la misma penalización a A/B en L1;
+su cobertura se reporta. No renormalizar la parte coincidente de la consulta.
+Repetir los brazos sobre una permutación fija de intensidades de cada consulta
+como diagnóstico; mantener las masas. No se usa ese control para seleccionar.
+
+MÉTRICAS Y CRITERIO
+Victoria entre dos candidatas:1/0/0,5 en empate. Primero media por pareja de
+identidades y después por fórmula. Bootstrap5000fórmulas semilla26026.
+Cuatro contrastes primarios del brazo5: vsL1 completo, vsL1sqrt, vscontrol
+de intensidad y vscoseno sqrt. IC95 y CI98,75 (cuatro contrastes conservadores).
+Para promover a una prueba mayor:>=30fórmulas y límite inferior CI98,75>0 en
+los cuatro contrastes; signo positivo en ambas mitades por hash de fórmula.
+Si no se cumple, NOT_ESTABLISHED y no escalar con GPU. No seleccionar después
+otro brazo por su resultado. Mostrar empates, cobertura, corregidos y dañados.
+Los conteos repetidos por condición no son moléculas independientes.
+
+VERIFICACIÓN
+Fijar hashes de protocolo, panel, código y datos antes de puntuar. Verificar
+separación global de consultas/referencias/calibración por filas y contenido,
+separación de fórmulas/identidades de calibración, ausencia de apertura R21/R22.
+Controles sintéticos: candidatos idénticos empatan; intercambio invierte signos;
+alterar consultas no cambia modelos/pesos; pesos positivos y limitados.
+Auditoría por implementación separada de proyección/puntajes y reconstrucción
+de métricas/intervalos. Auditoría del mismo asistente, no revisión externa.
+
+PARADA Y SIGUIENTE DECISIÓN
+No reajustar curvas/mezclas/recortes según los resultados del panel. Si mejora,
+se requiere otra evaluación y demostrar aporte sobre la base comunitaria;
+los puntajes agregados R10 no permiten atribución por pico. Si falla, conservar
+resultado negativo y revisar viabilidad con el análisis complementario de Claude.

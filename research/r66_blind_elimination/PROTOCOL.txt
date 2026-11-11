@@ -1,0 +1,46 @@
+R66 — razonamiento por descarte, estudio ciego de casos
+ESTADO: SUSPENDIDO SIN EVALUAR por corrección de Arturo; ver PANEL_CORRECTION.txt.
+Protocolo activo: experiments/r66_rare_external_baseline/PROTOCOL.txt.
+2026-11-05. Autorizado por Arturo. Estimación 60–90 minutos, CPU un hilo.
+
+Pregunta: qué evidencia permite construir una lista independiente de hasta25
+estructuras y corregir errores del pipeline completo0.480, y qué datos faltan.
+No es entrenamiento ni prueba de generalización ni estimación de medalla.
+
+Curador separado: seleccionar todos los errores Top1 del bridge96 observado
+(4 disponibles) y4aciertos por hash fijo, mezclar con identificadores nuevos.
+El analista no verá respuesta, rango/base score, fuente individual, categorías
+fácil/difícil/rara ni fórmula verdadera. No abrir reservas R21/R22.
+El curador conserva respuestas y correspondencias privadas. El panel ya es
+desarrollo expuesto; la separación en este turno no borra exposiciones previas.
+
+Entradas: espectros completos, precursor, aducto, polaridad, instrumento y energía
+cuando consten. La fórmula se inferirá; no se suministrará como dato conocido.
+Recuperación independiente en catálogo público congelado R35 y fuentes públicas
+consultadas por masa/fórmula/estructura; nunca insertar la respuesta por etiqueta.
+No usar espectros etiquetados del mismo panel ni buscar identificadores de origen.
+Registrar consultas web exactas, respuesta/fuente y si aporta estructura, regla
+química o espectro. No NIST, ni pesos NIST, ni molecule_id como predictor.
+
+Masa monoisotópica: neutralizar aducto/carga/multiplicidad; 20ppm ventana principal,
+30ppm solo sensibilidad registrada, sin ampliar según respuestas. Sin escoger
+fórmula verdadera. Descartes duros solo incompatibilidad medida (con tolerancia),
+estructura inválida o duplicado métrico. Fragmentos/pérdidas/intensidad/energía
+son evidencia blanda, no pruebas únicas de grupos funcionales ni de ausencia de
+elementos. Enumerar hipótesis alternativas; rareza no autoriza excluir.
+
+Herramientas pueden calcular masas, anotaciones y puntuaciones diagnósticas.
+El analista fija top25 y justificación concisa por caso antes del desenmascarado,
+indicando qué orden proviene de ayudas automáticas y dónde falta discriminación.
+No presentar una cola automática como25deducciones químicas independientes.
+Congelar hash de predicciones, fuentes, decisiones y scripts antes de evaluación.
+
+Comparadores: base0.480 congelada, recuperación por masa, lista asistida final.
+Evaluar MRR25/Top1/Recall25 y pérdidas/ganancias en errores y controles, descriptivo.
+No calibrar parámetros usando resultados ni repetir sobre estos8para confirmar.
+Resultado útil también puede ser: masa no discrimina isómeros, catálogo incompleto,
+señal débil/contradictoria, regla ya incorporada, o dato que no existe en test.
+
+Salida: historial de evidencia R1–R65,8fichas con listas y fuentes, auditoría de
+fuga/identidad, resultado pareado y prioridades de arquitectura sustentadas.
+No GPU necesaria inicialmente, no notebook/submission, reminders siguen pausados.

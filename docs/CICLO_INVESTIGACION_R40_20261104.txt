@@ -1,0 +1,108 @@
+CICLO AUTONOMO R40+ — 4 noviembre 2026
+
+AUTORIZACION
+Arturo pide revisar el trabajo, localizar fugas o señales desaprovechadas, establecer
+un cronograma, ejecutar cada paso al terminar el anterior y repetir el ciclo si no
+hay señal. Autoriza enviar una mejora que justifique una submission. Esta orden
+reemplaza el cierre limitado a R30-R39 y la antigua fecha limite de octubre.
+Objetivo: mejora robusta hacia medalla de plata; no se promete una medalla.
+
+PUNTO DE PARTIDA VERIFICADO
+Kaggle ref57965262 COMPLETE 0.480, ref57962347 COMPLETE 0.479. Son reproducciones
+publicas, no contienen R39. No reenviar sin cambios. R39 mejora metadatos ausentes,
+pero tiene una perdida pequena con entradas originales y no demuestra incremento
+externo. El test publico tiene timsTOF y energia finita en sus 1213 espectros.
+
+CRONOGRAMA DESDE EL INICIO DE CADA PASO (estimaciones, se revisan con benchmarks)
+R40, 30-60 min, CPU: auditoria transversal de evidencia R10-R39, alias, solapamientos,
+seleccion por masa verdadera, exposicion de pesos y reutilizacion de desarrollo.
+Producto: mapa de riesgos con evidencia reproducible, sin abrir reservas.
+R41, 30-60 min, CPU: localizar perdida de informacion en candidatas. Separar
+respuesta ausente, representacion indistinguible, bits estructurales discriminantes,
+dificultad de isomeros, dominio y bloqueo matematico por la fusion. Utilizar caches;
+una huella verdadera sera SOLO un techo diagnostico, nunca una prediccion.
+R42, 2-6 h, GPU local o Kaggle: elegir y preinscribir UN entrenamiento dirigido al
+fallo de R41. Control con mismo inicio/presupuesto, negativos legitimos de fit,
+evaluacion de aprendizaje y controles de permutacion. Evitar otra rejilla sobre R10.
+R43, 2-5 h, Kaggle si hace falta: aporte sobre 0.480 con candidatas reales y modelo
+congelado; declarar exposicion de componentes. Separar recuperacion y reordenacion.
+R44, 2-5 h: confirmacion adecuada, auditoria de formato/runtime/procedencia y envio
+si la mejora justifica el intento. Reservas solo con protocolo congelado y registro
+de apertura unica, nunca para ajustar hiperparametros.
+Duracion de la primera vuelta completa: aproximadamente 7-18 h, mas colas remotas.
+Si una etapa descarta una hipotesis, documentar y comenzar la siguiente hipotesis
+distinta; no repetir sin cambios, no gastar GPU para aparentar actividad.
+
+CRITERIOS
+Una senal debe superar un control comparable y no proceder de respuestas, aliases,
+masa calculada de la respuesta ni una lista cerrada inyectada sin declararlo.
+Revisar intervalo, numero de identidades/esqueletos, dano a aciertos y dominios.
+No exigir un resultado Orbitrap como unica prueba de una hipotesis timsTOF: el
+panel debe corresponder a la afirmacion. Un ensayo exploratorio en Kaggle requiere
+hipotesis congelada, evidencia util, CSV valido y riesgo descrito; no equivale a
+confirmacion independiente ni habilita ajustar repetidamente por el leaderboard.
+Una mejora de componente no es automaticamente mejora sobre la base 0.480.
+
+OPERACION Y CONTINUIDAD
+Estado central: experiments/research_cycle_20261104.json, mas STATUS.txt y estados
+de cada experimento. Un coordinador; consultar recibos y procesos antes de lanzar.
+No reiniciar runners antiguos ni duplicar notebooks/submissions. Comprobar estado
+real Kaggle y cupos antes de acciones remotas; registrar cada envio y su hash.
+CPU local 1 hilo; GPU local permitida, limite inicial Torch 6 GiB, disco libre >=20GiB.
+No NIST ni exploit molecule_id; no nuevos paquetes sin necesidad. No tocar reservas
+R32/R27fold0/R21R22 durante auditoria/desarrollo. Reutilizar caches ya construidos.
+Revisiones automaticas cada hora como respaldo; encadenar tareas antes si esta
+sesion sigue activa. Avisar duracion antes de cada experimento; comunicar resultados,
+fallos y decisiones, mantener silencio si nada cambia. Ante limite real de recursos,
+documentarlo y continuar solo con trabajo util disponible, sin fingir entrenamiento.
+
+ACTUALIZACION 4NOV, TRAS LA PRIMERA VUELTA
+R40/R41 cerrados: no fuga directa en particiones revisadas; dificultad real de
+isomeros y calibracion de la representacion identificadas. R42 entreno3brazos en
+55.4min, sin superioridad de bits discriminantes: no se adopta. R43 descarto en
+16.8sCPU dos lecturas alternativas (coseno/Tanimoto), contra el control fuerteR36.
+Por estos negativos no se gasto GPU para integrarlas con0.480 ni se hizo submission.
+R44 ahora es el piloto multivista: mediciones adicionales reales de energias/aductos,
+mismo modelo y candidatos. La comparacion con0.480 y el envio siguen pendientes,
+condicionados a encontrar un componente util. Los numeros siguientes se asignaran
+segun la evidencia: promedio fijo en B si mejora o piloto de combinacion aprendida
+si hay complementariedad suficiente; si no, otra hipotesis distinta. El estado
+operativo actualizado esta en research_cycle_20261104.json, no en la tabla inicial.
+
+
+R46 IMPLEMENTED AND RUNNING 2026-11-04
+Fixed R34 encoder;32768fit,137663real spectra.3 matched selectors x3seeds,8epochs. Equal-view uniform control; A epoch/architecture selection, B fixed evaluation, then audit. Positive B gate -> freeze outer4096 multiview/control test -> matched0.480 integration; negative -> document and distinct justified hypothesis, no extra epochs on same panel. See R46/TRAINING_PLAN.txt and TRAINING_IMPLEMENTATION.txt. No public contribution claimed from the R44/R45 extra-view gain.
+
+
+R46/R47 RESULTADOS Y R48 — 4NOV15UTC
+R46 positivo B2001: MRR.491676->.504377,Top1.330050->.344043; todos3seedspositivos. R47 positivo outer4096observado: MRR.496443->.506759,Top1.333232->.344001; pesos correctos superan pesos barajados y guardas aprobadas. No superioridad estable de contexto frente a MLP porvista.
+R48 actual: transferir pesos de fiabilidad a los DOS scorers publicos exactos de0.480, comparando mismo espectro/candidatos contra media uniforme; preprocesamiento y modelos congelados. Primero componente neuronal+CUSTOM sobre R10 externo observado, no pipelinecompleto ni confirmaciontimsTOF. Replica tecnica12consultas del commit, Sanpier original R10 y auditoria antes de interpretar. Si procede, despuesprueba fullstacktimsTOF con exposicion explicita y reservas cerradas.19.26hGPUKaggle libres segunconsulta15UTC; no nuevo notebook/submission.
+
+
+R48 NEGATIVO/INCONCLUSO Y R49 — 2026-11-04T15:41:19.582566+00:00
+R48 ejecutado/auditado: transferencia externa no establecida; no cambiar pesos ni elegir metadata a posteriori. R49 comprueba transferencia de pesos R46 congelados en dominio timsTOF con Sanpier best_validation,312consultas excluidas de train y seleccion de checkpoint; secundarios expuestos refit/largo. Misma recuperacion abierta R36 y mismas vistas, no inyeccion de verdad ni full0.480. Panel previamente observado,0raras, sesgos heredados declarados. Si pasa, planificar integracion completa; si falla, rechazar transferencia universal y estudiar objetivo de fiabilidad entrenado para el scorer destino, rival uniforme y datos de fit distintos. Protocolo R49/PROTOCOL.txt,ETA30-60min.
+
+
+R49-R52 ACTUALIZACION 2026-11-04T16:44:38.015341+00:00
+R49 retenido timsTOF312 no mejora:161->159Top1. R50 diagnostico31casos potencialmente rescatables porvista, techooracular no predictor. R51 entreno12gates pequenos conobjetivo publico/propio/metadata/barajado; filtroB129fallo(58->57Top1),noabrioouterparaestosmodelos. No adoptar ni buscar otroalpha. R52 cambia a aplicar R46 almodeloPROPIO para recuperar candidatos fuera deltop25publico, misma cacheR37externa y politica congelada. No afirmacion full0.480. Ver protocolos y estados por experimento.
+
+
+TRAS R52 — 2026-11-04T16:47:34.336379+00:00
+R52 completo5.36sCPU:audit18432rankings,uniformeR37reproducido. En175multivista,MRR+.000617CI[-.004875,+.006330],Top1sin cambio;0respuestas nuevas recuperadas fuera del25publico. No mejora externa establecida. Cerrar esta familia de ajustes generales de ponderacion para esta base; no otra rejilla/masepochs sobreR10. SiguienteR53: auditar cobertura delcatalogo y mecanismo de generacion/recuperacion, separando respuesta fuera de25, fuera delpool expandido y fuera detrain+COCONUT. Revisar neutralizacion/aductos/formulas como diagnostico, sin usar verdad en predictores, antes de nuevo entrenamiento. ETA10-20minCPU para auditoria con caches; diseño de intervencion segun cuello real. Reservas cerradas,0.480vigente,ningunenvionuevo.
+
+
+2026-11-04T17:04:58.419979+00:00 R53 cierra cuello de catalogo propio: ninguna respuesta nueva fuera delcontexto R37 mediante train+COCONUT. No otra ronda de entrenamiento sobreese catalogo para recuperar las133ausentes. R54 extrae ventana20ppm dePubChempublico completo,porobservaciones,sinpuertas bibliotecarias/sinlimite5000/sinfiltroformula. Auditar cobertura antesde puntuar; ETAextraccion5-15minKaggleCPU,auditoria seguntamano. Plan/protocolo en r54_pubchem_open_windows. BaseLB0.480vigente;ningunenvio.
+
+
+2026-11-04T17:18:06.488791+00:00 R54 source hash complete,raw mass retrieval too large (6.74M). Stopresourcegateaspredefined,no rawcanonicalization. R55changesquestiontoanswer-awarecataloguecoverageusingpublicpc_ik14index;explicitlyNOTblindtest/predictions. Separatelydiscoveredpublicfingerprint-index-v1 (10226bits/69GBreadonlyshards),potentialavoidRDKitmillions ifbitcontractmatchesourmodel;notyetverified. Nexttruequery-onlybroadretrievalconditionaloncoverageandcontractaudit.
+
+
+2026-11-04T17:36:19.396794+00:00 R53-R57 pivot: owntrain+COCONUTonly82/512externalanswers;widerpubliccontext379/512. R54fullmasswindows6.74Muniquesstoppedsizegate. R55ANSWER-AWAREindexauditverified111/133contextmissesinPubChemwithinmasswindow(noaccuracyclaim). R56publicbits1464/4096directcompatibilityfails,18.8%positivebitslostsample. R57CPUbytefixtureauditnowrunning: ifPASS->R58independentquery-onlycoarsepartialFPthenexactfullFPshortlistretrieval; ifFAILinvestigatecontract. Laterseven-familytargettrainingonlyifretrievalfailureanddataalignmentjustify. No newsubmission,R32/R27/R21R22reservessealed,0.480verifiedLBunchanged.
+
+
+2026-11-04T18:27:35.979588+00:00 R58 EN CURSO
+R57 verifico exactamente 660 vectores publicos, pero solo 1464/4096 bits son compatibles. R58 busca todas las candidatas PubChem en la ventana de masa observada, selecciona 2048 + 128 prior + 128 masa y recalcula huellas completas para su lista reducida. Los pesos R34 estan congelados. Kaggle GPU v1 activo; un coordinador encadena la fase local sin nuevos pushes. ETA inicial del piloto completo: 2-3h desde18UTC, ajustable segun el tiempo de canonicalizacion. Controles con masa comparable y espectros permutados; exigir >=5 aciertos nuevos fuera del contexto y superioridad sobre controles antes de integrar con base fuerte. Panel R10 observado, no confirmacion nueva ni evidencia de incremento sobre0.480. Detalles: PROTOCOL.txt, SECOND_STAGE_IMPLEMENTATION.txt, AUDIT_IMPLEMENTATION_PREFLIGHT.json. Proximo paso condicionado al resultado; no nueva rejilla sobre R10.
+
+
+2026-11-04T19:53:04.360873+00:00 R58->R59
+R58 termino y se audito. Hay5recuperaciones nuevas de contexto ausentes tambien delcontrolmasa, pero standalone muyinferior a base y masa. No adoptarR58comoordenador. R59 comprueba complementariedad con los2scorerspublicos0.480, sinentrenar ni cambiar parametros. Propuestas100porbrazo y controlespareados,congelar antesdeetiquetas;modelo de integracion nuevo y explicito,no reruncompleto0.480. Si pasa,confirmacion de dominio/fullstack;si falla, cerrar esta integracion y usar la descomposicion coarse/fine para justificar nuevoobjetivo estructural, no rejillaalphas sobreR10. Protocolo completo en r59_public_retrieval_integration/PROTOCOL.txt. ETA45-90min.

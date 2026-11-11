@@ -1,0 +1,43 @@
+R33 — Resultado del preentrenamiento, 3 de noviembre de 2026
+
+Terminó correctamente a las 05:31 UTC / 00:31 de Perú, en 4 h 29 min.
+Ocho épocas completas por identidad, 57.467 pasos y 1.811.648 presentaciones.
+113.228 moléculas de entrenamiento; 4.096 de desarrollo con esqueletos
+separados. El plan reproducido cubre 606.596 registros espectrales únicos.
+
+RESULTADO REAL
+Pérdida de masas ocultas: 7.5053 inicialmente → 5.1793 al finalizar.
+Control de adquisición sin picos: 5.5620; prior global: 5.7565.
+Reducción frente al control: 6.88%. Esto es reducción de pérdida,
+no un porcentaje de estructuras correctamente identificadas.
+En 129 moléculas del grupo raro: 5.32% menos pérdida.
+En 258 con isómero cercano: 6.52% menos pérdida.
+Ese último resultado reconstruye picos de esas consultas; NO mide elegir
+la estructura correcta entre sus isómeros.
+
+Pérdida de contraste entre vistas: 0.0747 frente a 1.1168 del control.
+Los negativos no están restringidos a moléculas de igual fórmula: no usar
+esa mejora como tasa de reconocimiento de isómeros o de moléculas del test.
+El criterio compuesto de desarrollo mejoró en las ocho épocas; la octava
+fue la mejor. El avance final fue menor: no demuestra una convergencia total.
+
+AUDITORÍA Y ARTEFACTOS
+Hashes de código/planes y checkpoints correctos. Pesos iniciales y finales
+coinciden con los hashes registrados en sus evaluaciones. Último y mejor
+checkpoint tienen los mismos pesos finales. Se verificaron los dos
+optimizadores/schedulers y las 9 agregaciones de métricas de desarrollo.
+Logs sin errores. GPU liberada al terminar; no se lanzó otra ejecución.
+Se añadieron intervalos descriptivos por remuestreo de esqueletos en el JSON;
+no son confirmación independiente, porque el checkpoint se eligió en desarrollo.
+
+LO QUE SIGUE SIN ESTAR DEMOSTRADO
+Las cabezas de huellas moleculares y de 105 propiedades siguen sin entrenar,
+como estaba previsto para R33. Lo obtenido es un codificador preentrenado.
+Falta la sonda estructural: comparar el codificador congelado con su versión
+aleatoria y con adquisición solamente, usando el mismo lector de propiedades.
+Después corresponde medir recuperación y ranking entre isómeros.
+La confirmación de 1.024 moléculas permanece reservada. No hay submission
+nueva, puntuación Kaggle ni estimación de medalla derivable de estas pérdidas.
+B/Si/Se siguen sin tamaño suficiente para conclusiones; los raros son
+principalmente fósforo. Datos externos y especialista continúan como etapa
+posterior documentada en EXTERNAL_RARE_NEXT.txt.

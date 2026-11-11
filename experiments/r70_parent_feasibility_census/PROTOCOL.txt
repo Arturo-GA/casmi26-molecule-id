@@ -1,0 +1,60 @@
+R70 — censo de análogos compatibles por masa, antes de otro experimento GPU
+Preinscripción: 2026-11-06, después del resultado agregado nulo de R69 y antes
+de reconstruir o inspeccionar los vecinos 7–100 de sus consultas.
+
+Motivo: R69 no confirmó la ganancia de mass_delta_only: delta MRR40 exacto0,
+ningún rango verdadero cambiado. Sin mirar respuestas, sus trazas muestran
+151/235 padres elegidos sin ninguna combinación de masa de la gramática
+original;5 consultas no tienen un padre visitado compatible. Sin embargo,
+hay10 padres que alcanzan el cap60 y2 consultas que alcanzan150: no suponer
+presupuesto ocioso. La existencia de mejores padres posteriores NO está probada.
+
+Pregunta única: dentro de los mismos100 análogos espectrales de la base0.480,
+¿existen vecinos posteriores al top6 con similitud>=0.3 y alguna combinación
+original de1–2 transformaciones que alcance la masa observada?
+Es un censo de viabilidad, no entrenamiento ni prueba de exactitud.
+
+Datos fijos: todas las40 consultas/137 espectros R69, mismos sample y máscara
+global24, biblioteca original más las751 referencias externas, fuentes y versiones
+fijadas. El conjunto ya fue evaluado por el custodio; usarlo aquí exclusivamente
+para diagnóstico de entrada, sin respuestas ni grupos individuales. No llamarlo
+panel nuevo o confirmación independiente. No cargar el ledger ni otras reservas.
+
+Método: reconstruir Library y representantes exactamente como el controlR69;
+obtener consultas y masa con el código original, aplicar spectra[:16] como
+Engine.run y llamar Engine.analogs. No ejecutar Engine.run ni V.run.
+Exportar los hasta100 vecinos en el orden original: SID, rango, clave de biblioteca,
+masa, similitud, desplazamiento, delta, tolerancia original, número y nombres de
+combinaciones de matching_transforms con max_steps2. Usar gramática ORIGINAL,
+sin mass_delta_only, orden inverso, ampliación del catálogo o filtros por respuestas.
+Comparar selección originaltop6 con selección hipotética primeros6 con
+similitud>=0.3 y al menos una combinación. No aplicar reacciones ni puntuar
+productos: compatibilidad de masa no prueba factibilidad química ni identificación.
+
+Control previo obligatorio: fuente exacta de analogs, query order/masas, biblioteca
+y máscara; igualdad de los235 padres visitados en R69 con el prefijo correspondiente
+de la selección original, incluida similitud/delta/tolerancia. Respetar que el
+generador podía parar en cap150 antes de visitar todos los seis padres seleccionados.
+Una diferencia de paridad se registra como fallo técnico, nunca como resultado.
+
+Salidas: lista por consulta de100 análogos, selección original e hipotética,
+slots sin combinación, reemplazos disponibles, consultas que ganan algún padre
+compatible, distribución de rango/similitud/delta y comparación de los casos sin
+ningún padre compatible. Reportar todas40, sin seleccionar por familias o rareza.
+Hashes completos de inputs, fuentes y resultados; complete sólo después de40
+consultas y todas las comprobaciones. Sin métricas de acierto ni inferencias de MRR.
+
+Gate de recursos para proponer una prueba completa posterior: paridad técnica
+PASS y al menos8/40 consultas con algún reemplazo compatible más allá del top6.
+El umbral20% busca alcance suficiente para justificar otra comparación costosa;
+no estima éxito molecular. Si no pasa, detener esta rama y documentar el censo.
+Si pasa, preparar comparación del selector sobre la base completa en un panel
+nuevo, con todos los caps6/60/150/800 originales y evaluación de daño/desplazamiento.
+No ejecutar esa comparación ni abrir respuestas como parte de este censo.
+
+Recursos: KaggleCPU, CPU/Arrow/Numba1, CUDA oculta; sin GPU, pesos, FPNet,
+Engine2, PubChem, ICEBERG, GLACIER, rankers ni generación de productos.
+Preparación estimada30–45min; censo10–25min con límite1800s una vez iniciado
+el runner. Instalación y arranque aparte, con timeout total35min del wrapper.
+Un lanzamiento privado, sin reintentos automáticos, sin submission ni recordatorios.
+Mantener>=20GiB libres localmente. Ningún dato o peso NIST ni exploit de IDs.

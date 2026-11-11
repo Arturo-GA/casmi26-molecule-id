@@ -1,0 +1,61 @@
+R65-A — acceso local a evidencia con codificador congelado.
+5 noviembre2026. Estimación:30–45min preparación;30–60min ejecución/evaluación.
+CPU1, Torch<=6GiB, disco libre>=20GiB. Un coordinador, sin reminders.
+
+Hipótesis: resumir cada medición en un vector puede ocultar evidencia que permita
+comparar isómeros. R31 ya tenía atención; esta prueba NO es la primera atención
+espectro-estructura: cambia el acceso a picos manteniendo un encoder previamente
+entrenado, candidatos y presupuesto compartidos. No introduce grafos nuevos.
+
+Encoder fijo R63masa16step2400, hash819be4da..., eval/FP32/sin gradientes.
+Extraer representaciones finales por espectro y tokens locales por pico mediante
+hooks al módulo local existente; no modificar pesos ni sourcearchivado. Mantener
+todos los picos y todas las mediciones de cada consulta. Validar replay de logits.
+
+Tres cabezas nuevas sobre scores de huella congelados:
+L: recalibración lineal de4096logits (ganancia y sesgo por bit).
+G: candidata(fingerprint4096->128), representación global media y atención a los
+vectores globales individuales de sus mediciones; MLP de compatibilidad.
+P: arquitectura/pesos iniciales idénticos aG, agregando al contexto los tokens
+locales de TODOS los picos, codificados por el mismo encoder. G/P comparten las
+mismas mediciones y no reciben fórmulas verdaderas ni estructura de la respuesta.
+La diferencia de longitud/contexto es parte de la intervención; no afirmar igual
+coste computacional o capacidad efectiva de atención solo por igual parámetros.
+
+Score final en unidades de loss = score_huella/10 + 2*tanh(corrección/2).
+Las tres correcciones empiezan exactamente en0. L es rival mínimo de calibración.
+GP: ancho128, headMLP128, LayerNorm/GELU, sin dropout. AdamWnuevo lr.0002,
+weight_decay.01, clip1. Optimizar CE de ranking con el mismo peso.1 deR63;
+auxiliares del encoder permanecen constantes al estar congelado.
+Mismas37821consultas, dos mediciones, candidatosmasa16, posiciones y2400lotes
+deR63. Microbatches de4identidades para acotar atención sin descartar picos ni
+candidatas. Promedio de pérdidas equivalente al lote completo;una actualización
+por lote/arma. Endpoint fijo2400;1200 solo curva de loss, no elección decheckpoint.
+Una semilla65065; no es réplica de generalización ni ajuste del encoder.
+
+Preflight: hashes/roles, logits archivados, residual0 exacto, invariancia a
+permutación de candidatas/contexto, gradientes finitos, una actualización
+descartada y peor lote por bloques y por coste de atención. Comprobar que ningún
+gradiente alcanza encoder y que sus pesos no cambian. GPU<=6GiB, límites de
+tiempo y espacio; registrar fallo sin reintentos automáticos.
+
+Evaluación fija:512internas observadas deR63,128fit y512externas observadasR10.
+Propias: todas las candidatas train+COCONUT deventana observada20ppm R35,
+agrupación por identidad métrica/maxporrepresentación. Externas: contextoR37
+fijo (no recuperación abierta), score propio y fusiónhistóricaalpha.10. Usar
+logits base archivados en evaluación para no confundir redondeo/encoder con
+corrección; featureforward nuevo debe reproducirlos dentro2e-4.
+Congelar scores/órdenes antes del join de respuestas observadas. MRR25conempates
+1e-6 en unidades raw, Top1, Recall25, bootstrap pareado por scaffold2000.
+Primario P-G eninternas512; exigir aprendizaje de loss y describir correcciones,
+daños y coste. CompararP-L/P-base; externa yfit secundarios, sin elegir pesos.
+Control29compatible: solo permutar los tokens locales nuevos entre moléculas de
+igual fórmula/condiciones; conservar globales/logits correctos. Tamaño pequeño,
+no prueba suficiente por sí sola de evidencia química individual generalizable.
+
+Esto es piloto de representación; no prueba del sistema completo0.480 ni de
+moléculas nuevas para todos los pesos. R33/R34/R63 observaron estos paneles.
+Si P no muestra aprendizaje o aporte sobreG, no ampliar por inercia: diagnosticar
+qué conserva el encoder antes de ajuste parcial/alternativa. Si ayuda, replicar
+y evaluar mayor panel/integación antes de confirmar. Sin reservas ni NIST, sin
+exploit de identificadores, sin submission automática ni alpha-search.

@@ -1,0 +1,8 @@
+2026-11-03, post-training read-only audit only. Interrupted its CPU worker5848
+after about5min without reaching the first arm report. Local sklearn/metrics/
+_base.py uses xp.take per class; the boolean-selected score matrix is column
+contiguous, making the multilabel wrapper inefficient. Replaced that call by
+the SAME sklearn average_precision_score independently for each binary column.
+No model, data, frozen experiment code, predictions, scientific result, metric
+definition or bootstrap procedure changed. Training was already complete.
+The audit is rerun manually after this implementation-only efficiency fix.

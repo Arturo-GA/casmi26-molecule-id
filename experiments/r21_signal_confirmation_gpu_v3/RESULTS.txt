@@ -1,0 +1,9 @@
+R21 P2, Kaggle v3: ERROR confirmado el 2 de noviembre de 2026.
+
+Duración: 2454,719 s (40 min 55 s). No se calcularon métricas de confirmación de R21 y R22 NO entrenó con datos reales.
+
+La reparación de v3 recuperó correctamente los cinco canales y reprodujo exactamente los rankings parciales de las 480 consultas (cero cambios). Luego falló otra comprobación de cobertura en la celda congelada 50, dentro de _e004_postflight: exigía Engine2 para las 480 consultas. La ausencia legítima de una lista ya estaba documentada: cero candidatos en los cuatro catálogos dentro de ±30 ppm. La revisión anterior omitió esta segunda comprobación y los accesos directos posteriores a eng[mid]. Es un error de nuestra adaptación, no un resultado científico negativo ni un fallo genérico de Kaggle.
+
+Se recuperaron los artefactos y el estado completo de Engine1, además de las cachés ya verificadas. Esto permite reparar y continuar sin repetir sus inferencias. La evaluación conservará las 480 consultas y contará la abstención; no se cambian respuestas, divisiones, pesos ni criterios. Una nueva ejecución requiere probar también el postflight real y su exportación con 479 listas, no solo el guard anterior.
+
+Evidencias: output/pipeline_failure.json, output/recovery_replay_audit.json, output/recovery_base_engine1.json, remote_final_v3_plain.log. La revisión externa, su reproducción y las erratas están en research/review_20261102/.

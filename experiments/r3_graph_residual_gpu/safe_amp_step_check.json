@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "device": "CPU only",
+  "finite_update": {
+    "updated": true,
+    "gradient_norm": 1.9445899724960327,
+    "scale": 128.0
+  },
+  "injected_overflow": {
+    "updated": false,
+    "reason": "AMP overflow; optimizer skipped",
+    "scale_before": 128.0,
+    "scale_after": 64.0,
+    "consecutive_overflows": 1
+  },
+  "recovery_update": {
+    "updated": true,
+    "gradient_norm": 1.8245902061462402,
+    "scale": 64.0
+  },
+  "scope": "Optimizer overflow handling only; not an end-to-end GPU rerun or proof of R3 root cause"
+}

@@ -1,0 +1,48 @@
+R59: integrate query-only R58 retrieval with frozen public neural evidence.
+2026-11-04. ETA45-90min including CPU feature preparation, local GPU inference,
+evaluation and audit. CPU1, Torch<=6GiB, free local disk>=20GiB. No Kaggle job.
+
+R58's preregistered narrow retrieval gate passed:5newTop25 outside the old context,
+all5 missed by its mass-onlyTop25. Nevertheless standalone R58MRR=.0412 versus
+mass=.0816 and publicR10=.4328. Do not replace the strong base. R58 lost149known
+answers at the coarse beam and252more during fine ranking. These are development
+findings, not evidence of generalization to test. R55oracle is NOT an R59 input.
+
+Freeze one component experiment: R10final25 plus R58primary100, compared to the
+same original25 and matched mass100/permuted_mass16_100 proposal arms. Derive
+the additional control prefixes solely from R58frozen scores and supported
+structures, canonicalize without query labels. All controls use the same R58
+coarse proposal universe, so they are conditional proposal controls.
+
+Score the union once with the exact two0.480neural checkpoints (Sanpier refit
+44436b2d... and long c08d2101...), unchanged official features and uniform mean
+over all valid R10spectra. No R46view weights, model training or calibration.
+Replay both public scorer outputs on all12800original candidates against R48,
+maximum absolute error<=.001. Stop if replay fails; no silent fallback.
+
+Four paired reranking arms: C0(original25only), B1(original25+R58primary100),
+Cmass(original25+mass100), Cperm(original25+permuted_mass16_100). Dedup by the
+competition metric key; original representation takes priority on overlaps.
+Each arm computes .5*z(public)+.5*z(long), ddof0/std floor1e-6 within its pool.
+RRF score = original_term + .75/(3+neural_rank), where original_term=1/(3+b)
+for original candidates of rank b, and EXACTLY ZERO for new candidates.
+New candidates never get an invented baseline rank. Stable ties keep original
+order then the fixed proposal order. Always retain the original rank1 in first
+position; rank the rest by RRF and truncate25. For library_max>=.87 leave the
+whole original list unchanged. k3 and w.75 inherited from the public tail rule;
+the zero prior for outsiders and exact leader lock are explicitly NEW integration
+choices, NOT a claim to reproduce the complete0.480stack. No alpha/beam grid.
+
+Primary B1 must beat original and C0 and both matched proposal controls with
+95%scaffoldbootstrap lower>0 (5000draws,seed59059), recover>=3trueTop25outside
+the old R37context, and preserve all original leaders. Gate permits a separately
+designed domain-matched/full-stack confirmation, not an automatic submission.
+Do not choose Cmass/Cperm as replacement primary if B1fails. Do not reinterpret
+neural-only improvement as a leaderboard gain.
+
+All512 R10queries already observed, chiefly Orbitrap/unknownCE. R10 reference is
+0.479with previously recorded optionalICE/GL support degradation; current public
+LB0.480 is not this local metric. Public refits have their documented exposure;
+this test is candidate complementarity, not an unseen-all-components claim.
+Sealed R32/R27fold0/R21R22 remain closed. No NIST or molecule_id predictors.
+IDs only align outputs. Freeze scores and four rankings BEFORE the label join.

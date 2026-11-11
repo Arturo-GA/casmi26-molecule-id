@@ -1,0 +1,66 @@
+R3-GRAPH-RESIDUAL, registrado 2026-10-29 antes de nuevas evaluaciones.
+Presupuesto inicial: hasta 4 horas de notebook Kaggle, dentro de las 29.96 horas
+disponibles antes del reinicio 2026-10-31 00:00 UTC. No submissions ni GPU local.
+
+HIPOTESIS
+La conectividad explicita del candidato aporta evidencia complementaria al
+ranker fisico R1 para distinguir estructuras parecidas. R2 mostro que solo
+conservar orden de energia no basta: el proxy de fragmentacion lo deducia.
+Se entrena un modulo espectro-estructura, no se alarga el pequeno MLP R2.
+
+DATOS
+Hasta 30000 consultas Enveda180 para entrenamiento, 500 validacion y 1000 prueba;
+hasta150 RIKEN de transferencia. Una consulta es un par de energias individuales
+eV10..100, diferencia>=15, [M+H]+, mismo instrumento; resto filtros quimicos/ppm
+de R1. Hasta96 picos utiles por espectro, minimo5. Seleccion por hash y metadatos.
+Pool completo de estructuras elegibles de la formula, entre8 y256candidatos.
+Formula suministrada: sigue siendo diagnostico ORACLE; no puntaje Kaggle.
+
+Las consultas de prueba y RIKEN excluyen identidades usadas en E1/E01 y todas
+identidades/formulas/scaffolds de R1/R1B/R2. Seleccion de validacion y train sin
+scaffolds/formulas de test/transferencia. Train sin formulas/scaffolds de val.
+Pueden reutilizarse identidades de train antiguas para el nuevo entrenamiento;
+no se presenta ese entrenamiento como una prueba nueva. Ningun espectro de una
+identidad heldout ni sus replicas entra a train. Negativos de train pertenecen
+a formulas de train; catalogo estructural permitido, sin espectros adicionales.
+Minimo5000train/100val/200test; si no alcanza, no lanzar entrenamiento largo.
+
+MODELOS
+Encoder espectral Transformer compartido para dos vistas (96picos,dim256,
+4capas,8cabezas). Condiciones de energia iguales para todos los brazos.
+Tres encoders de candidatos: fingerprintMorganR2_2048; GINE de cinco capas
+con atomos/enlaces; hibrido concatenando ambos. Dimensionalidad final256.
+Los modelos puntuan similitud espectro-estructura, combinada durante aprendizaje
+con la puntuacion fisica R1 congelada y normalizada por consulta. El coeficiente
+positivo de evidencia fisica se aprende solo en train. Guardar ambos componentes.
+R1 no vio las nuevas consultas de prueba. Comparar contra R1 congelado aparte;
+las diferencias no prueban superioridad de una arquitectura con parametros iguales.
+
+Dos semillas, mismos datos/negativos/presupuesto maximo/seleccion porvalidacion.
+Batch32, hasta16negativos cercanos por fingerprint dentro de formula; positivos
+y negativos unicos en cada loss. AdamWlr0.0003,weight_decay0.01,clipgrad1.
+Auxiliar prediccion de fingerprint desde espectros, peso0.1, estadisticas de
+positivos solo en train. Esto representa motivos quimicos como etiquetas suaves.
+Hasta20epocas; benchmark GPU previo determina un limite uniforme menor si hace
+falta para completar seis modelos en<=3.5horas. Minimo3epocas. Earlystop con
+paciencia4 despues de al menos4epocas, por MRRvalidacion. Guardar checkpoint mejor.
+Validacion: pool completo, sin negativos muestreados. Test solo al final, con
+selecciones congeladas. No reajustar hiperparametros mirando test o leaderboard.
+
+METRICAS
+Primaria: hibrido-fingerprint MRR@25 sobre test, promedio de las dos semillas,
+IC95bootstrap por grupos compartiendo formula O scaffold,2000replicas.
+Secundarias: grafos vs fingerprint, cada brazo vsR1, top1, recall25, ganados/
+perdidos, subset dificil predefinido maxTanimoto>=0.65 y transferenciaRIKEN.
+Reportar variacion entre semillas. Para adoptar, mejora principal con IC95>0,
+signo positivo ambas semillas y sin deterioro de subsetdificil; comparar conR1.
+Si no pasa, registrar resultado y no escalar por el solo hecho de disponer deGPU.
+
+OPERACION
+Dataset/notebook privados, sin NIST/pesos preentrenados/IDs como predictores.
+Preparacion CPUlocal1hilo; preflightCPU sin usarGPUlocal ni modificar otrosproyectos.
+Invariancia a permutar atomos y candidatos, loss/gradientes finitos, aislamiento
+de particiones, hashes, indices int64, recuperacion de checkpoints. Abortar
+temprano ante fallo de carga o GPU ausente. TimeoutKaggle14400s; guardar progreso.
+No activar automatizaciones anteriores. Esta tanda funciona de forma acotada
+dentro del notebook y finaliza por si misma.

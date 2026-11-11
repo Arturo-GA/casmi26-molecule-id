@@ -1,0 +1,167 @@
+{
+  "status": "READOUT_INCREMENT_NOT_ESTABLISHED",
+  "utc": "2026-11-04T13:31:01.082567+00:00",
+  "seconds": 16.844000000011874,
+  "selection": {
+    "status": "FROZEN_BEFORE_B",
+    "utc": "2026-11-04T13:31:00.655827+00:00",
+    "selected": "loglikelihood_mass",
+    "column": 0,
+    "reference": "loglikelihood_mass",
+    "reports_A": {
+      "loglikelihood_mass": {
+        "metrics": {
+          "n": 2095,
+          "mrr25": 0.4865763164043447,
+          "top1": 0.3334719755083648,
+          "top3": 0.5732401110915225,
+          "recall25": 0.9167983167832289
+        },
+        "guards": {
+          "top1": true,
+          "recall25": true,
+          "rare": true,
+          "rare_applied": true
+        },
+        "eligible": false
+      },
+      "cosine_mass": {
+        "metrics": {
+          "n": 2095,
+          "mrr25": 0.42736650397748627,
+          "top1": 0.28928939794273234,
+          "top3": 0.49491672207004284,
+          "recall25": 0.8623830423202217
+        },
+        "guards": {
+          "top1": false,
+          "recall25": false,
+          "rare": false,
+          "rare_applied": true
+        },
+        "eligible": false
+      },
+      "tanimoto_mass": {
+        "metrics": {
+          "n": 2095,
+          "mrr25": 0.4259281412132445,
+          "top1": 0.2872209810771794,
+          "top3": 0.4942802861114111,
+          "recall25": 0.8633376962581691
+        },
+        "guards": {
+          "top1": false,
+          "recall25": false,
+          "rare": false,
+          "rare_applied": true
+        },
+        "eligible": false
+      },
+      "loglikelihood": {
+        "metrics": {
+          "n": 2095,
+          "mrr25": 0.34684709368869104,
+          "top1": 0.1983884432887944,
+          "top3": 0.41238092254736974,
+          "recall25": 0.8351754050887181
+        },
+        "guards": {
+          "top1": false,
+          "recall25": false,
+          "rare": false,
+          "rare_applied": true
+        },
+        "eligible": false
+      },
+      "cosine": {
+        "metrics": {
+          "n": 2095,
+          "mrr25": 0.3229634125706003,
+          "top1": 0.1997905912601548,
+          "top3": 0.366038440447131,
+          "recall25": 0.7578484361149711
+        },
+        "guards": {
+          "top1": false,
+          "recall25": false,
+          "rare": false,
+          "rare_applied": true
+        },
+        "eligible": false
+      },
+      "tanimoto": {
+        "metrics": {
+          "n": 2095,
+          "mrr25": 0.3215339395223204,
+          "top1": 0.1977221743946019,
+          "top3": 0.36683398539542067,
+          "recall25": 0.7583257630839448
+        },
+        "guards": {
+          "top1": false,
+          "recall25": false,
+          "rare": false,
+          "rare_applied": true
+        },
+        "eligible": false
+      }
+    },
+    "score_freeze_sha256": "b4d53ad6157fb1b1987783740fd3ae3d2cee15223da16555af1fe17332b23748",
+    "B_used_for_selection": false
+  },
+  "reference_B": {
+    "n": 2001,
+    "mrr25": 0.47010919714440447,
+    "top1": 0.30606158242176446,
+    "top3": 0.5692853874214058,
+    "recall25": 0.919875675675578
+  },
+  "selected_B": {
+    "n": 2001,
+    "mrr25": 0.47010919714440447,
+    "top1": 0.30606158242176446,
+    "top3": 0.5692853874214058,
+    "recall25": 0.919875675675578
+  },
+  "contrast_B": {
+    "mrr25": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "top1": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "recall25": {
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "guards_B": {
+    "top1": true,
+    "recall25": true,
+    "rare": true,
+    "rare_applied": true
+  },
+  "already_observed_internal": true,
+  "external_labels_read": false,
+  "development_labels_read": false,
+  "sealed_read": false,
+  "next_action": "CLOSE_NEGATIVE_AND_CHANGE_HYPOTHESIS"
+}

@@ -1,0 +1,136 @@
+{
+ "retrieved_utc": "2026-11-06T02:05:44.213505+00:00",
+ "source": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744470",
+ "topic": {
+  "id": 744470,
+  "title": "Chasing medals with price ineligible sources",
+  "url": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/744470",
+  "postDate": "2026-09-29T22:59:36.707Z",
+  "authorName": "greySnow",
+  "authorUrl": "https://www.kaggle.com/shlomoron",
+  "votes": 18,
+  "commentCount": 16,
+  "forumName": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+  "forumId": 11293906,
+  "content": "<p>Well, pretty much this. Is using NIST dataset, gated weights etc. is going to be enforced somehow on gold medals? My Claude agent insist we need the NIST based model for better score 🤣 Since I don't care about the money, I might as well go and do it if I can (?) Who knows maybe this is what top teams do already 😁😅</p>"
+ },
+ "comments": [
+  {
+   "id": 3539621,
+   "authorName": "Chen Ken",
+   "postDate": "2026-10-16T07:10:40.267Z",
+   "content": "<p>Could you clarify two source-provenance cases for prize eligibility?</p>\n<ol>\n<li><p>MassSpecGym's supplement describes NIST20/23-assisted filtering of public-library spectra and states that NIST spectra were not disclosed or used in subsequent analyses. Does using NIST only to remove suspect public spectra make downstream weights trained on the retained public data ineligible? This is distinct from training on NIST spectra or NIST-derived pseudoannotations. The question concerns the filtering step; it does not assert that any particular checkpoint's entire lineage has been verified.</p></li>\n<li><p>The Rules, section 2.5.a, provide an exception from relicensing incompatible input data and pretrained models, while the welcome announcement says external resources must allow commercial use and redistribution. For features derived solely from the provided competition training data, does a public contributor's noncommercial/share-alike label prevent use or reproduction of a winning model, or does the competition-data exception apply?</p></li>\n</ol>\n<p>Sources: <a href=\"https://papers.nips.cc/paper_files/paper/2024/file/c6c31413d5c53b7d1c343c1498734b0f-Supplemental-Datasets_and_Benchmarks_Track.pdf\" target=\"_blank\">MassSpecGym supplement</a>, <a href=\"https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/rules\" target=\"_blank\">Rules</a>, <a href=\"https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/741359\" target=\"_blank\">welcome announcement</a>.</p>",
+   "votes": 2
+  },
+  {
+   "id": 3536098,
+   "authorName": "MarvinTMB",
+   "postDate": "2026-10-09T18:27:33.243Z",
+   "content": "<p>You do not need NIST or any additional data for a better score.</p>",
+   "votes": 4
+  },
+  {
+   "id": 3530300,
+   "authorName": "David Healey",
+   "postDate": "2026-09-29T23:42:35.140Z",
+   "content": "<p>I’m sorry, the NIST dataset is not permitted for solutions, any solution using or trained on NIST will be disqualified.  It is not freely available and its  license has restrictions on redistribution of itself or derivatives, including model weights.</p>",
+   "votes": 6,
+   "replies": [
+    {
+     "id": 3530334,
+     "authorName": "M Sato",
+     "postDate": "2026-09-30T01:19:16.807Z",
+     "content": "<p>I understand that prize-eligible teams are required to disclose their methods, which should make it possible to review their data sources. However, is there any way to verify compliance for participants who are not eligible for prizes and are therefore not required to disclose their methods?</p>",
+     "votes": 4
+    },
+    {
+     "id": 3530409,
+     "authorName": "greySnow",
+     "postDate": "2026-09-30T05:57:16.613Z",
+     "content": "<p>How do you exactly plan to enforce this rule? We as participants don't have to disclose our solutions. In this sense, un-enforceable limitation actually put all the undisclosed results in qurstion (=every solution except those that disclose for price- and even 1st place don't have to disclose afaik he can just forgo the price, keeping his place and medal)</p>\n<p>In LEAP there was a similar situation with a limitation that was enforceable only for disclosed solution, and after the competition ended the host said he want to enforce it for all gold range at the very least but turn out that by kaggle rule he cannot force non-price participanta to disclose their solutions and so it was enforced only for price-receiving participants, putting the legitimacy of all non-price medals in question.</p>\n<p>This is not a theoretical question, when this competition finish every rule-abiding participant may very well ask himself if all the people above him did not use some NIST or similar source.</p>\n<p>Well this is not the first time a competition is in such a situation….IDK I just don't like this uncertainty when its so easy to 'cheat'. All the people chasing medals should be aware to the situation (unless they are here mainly for price, then it's not a problem)</p>",
+     "votes": 10,
+     "replies": [
+      {
+       "id": 3531093,
+       "authorName": "nofreewill42",
+       "postDate": "2026-10-01T09:06:34.603Z",
+       "content": "<p>So if I understand it correctly (I'm new here), there is a possibility to cheat from inside kaggle's submission framework? How severe is it? If someone is just here for a medal, and they cheat, and they dont want to get caught and earn a medal, they wanna aim for landing outside the prize pool so their cheating wont be detected and keep the medal?</p>"
+      },
+      {
+       "id": 3531096,
+       "authorName": "nofreewill42",
+       "postDate": "2026-10-01T09:07:18.957Z",
+       "content": "<p>Is this \"cheat\" that severe?</p>"
+      },
+      {
+       "id": 3531102,
+       "authorName": "nofreewill42",
+       "postDate": "2026-10-01T09:37:13.953Z",
+       "content": "<p>if yes its that severe then how'bout hyperparam tuning and covering it up? lol, dont do that. if your medals are mainly from \"cheatable\" competitions, thats suss af</p>"
+      }
+     ]
+    },
+    {
+     "id": 3531150,
+     "authorName": "yuanzhe zhou",
+     "postDate": "2026-10-01T11:16:38.687Z",
+     "content": "<p>How would the host review solutions? Restricting data usage is very hard.</p>",
+     "votes": 5
+    }
+   ]
+  },
+  {
+   "id": 3530411,
+   "authorName": "Yan Zhou",
+   "postDate": "2026-09-30T06:05:51.763Z",
+   "content": "<p>This brings back some bad memories from the NeurIPS - Open Polymer Prediction 2025 competition.</p>",
+   "votes": 2,
+   "replies": [
+    {
+     "id": 3530427,
+     "authorName": "greySnow",
+     "postDate": "2026-09-30T06:28:50.550Z",
+     "content": "<p>It was the same there too? How the situation enfolded?</p>",
+     "replies": [
+      {
+       "id": 3530432,
+       "authorName": "Yan Zhou",
+       "postDate": "2026-09-30T06:45:19.477Z",
+       "content": "<p>Yeah, it was pretty similar. There were the same concerns about external data and whether non-prize medalists would actually be checked.</p>\n<p>In the end, I don’t remember anyone being disqualified over external data. Though honestly, that became a pretty minor issue compared to everything else that went wrong in that competition 😅</p>",
+       "votes": 1
+      },
+      {
+       "id": 3530438,
+       "authorName": "greySnow",
+       "postDate": "2026-09-30T06:59:28.383Z",
+       "content": "<p>This is what I don't like with bio competitions..sigh</p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3531527,
+   "authorName": "hengck23",
+   "postDate": "2026-10-02T01:53:51.920Z",
+   "content": "<p>Another Kaggle competition called \"Detect illegal use of forbidden training data (e.g., inducing poison data in hidden test data)\". I think some papers claim to \"detect\" training data, maybe it is possible</p>",
+   "votes": 1
+  },
+  {
+   "id": 3530654,
+   "authorName": "PC Jimmmy",
+   "postDate": "2026-09-30T16:35:32.410Z",
+   "content": "<p>When I was looking for additional data it seemed like the NIST price was outrageous.  Am I thinking of the wrong data set?</p>",
+   "replies": [
+    {
+     "id": 3530748,
+     "authorName": "greySnow",
+     "postDate": "2026-09-30T19:54:18.177Z",
+     "content": "<p>Well a lot of people already would have access to it through lab/work/friends in a lab/work</p>"
+    }
+   ]
+  }
+ ],
+ "comment_pages": 1,
+ "last_next_page_token": ""
+}

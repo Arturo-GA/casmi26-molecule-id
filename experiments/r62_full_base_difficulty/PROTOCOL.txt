@@ -1,0 +1,38 @@
+R62: completed-base difficulty and attribution audit. 2026-11-05 UTC.
+CPU1, no new GPU job, fitting, leaderboard submission or reserve access.
+Estimated 15-30 minutes including review and next-pilot design.
+
+R61-C's fixed development gate is saturated:92/96Top1, all96in25. Do not train
+or tune an integration using these four errors. This audit does not relax that gate.
+
+Freeze and verify completed R61-C inputs/outputs. Recompute final and frozen0.465
+metric ranks from original strings. With the SAME frozen25-candidate lists,
+describe the ordering supplied by public scorer, second scorer, their ensemble,
+ICEBERG, GLACIER and the exported main/prefusion/Engine2/PubChem rank columns.
+For score ties use uniform expected rank metrics; missing scores tie at the bottom.
+These are conditional diagnostics inside a preselected list, NOT ablations of
+open retrieval or standalone whole-system accuracies. No fitted weights or grid.
+
+List the four residual errors, where each source places the answer and whether
+the final pipeline changed that answer's rank relative to the frozen pipeline.
+Do not hand-tune a rule to these cases. Distinguish true metric identity from
+representation, as fixed in R60. Examine polarity and high-library-similarity
+strata without dropping cases on similarity thresholds alone.
+
+Contrast with the ALREADY OBSERVED historical R10 confirmation384 ONLY as a
+separate diagnostic domain:0.479 versus current0.480, GNPS Orbitrap with unknown
+energy versus Enveda timsTOF, different exposure and candidate difficulty.
+Do not subtract their scores as a causal estimate of exposure or architecture.
+Use already published local R10 results; do not reopen any held reserve.
+
+Review R34/R35/R41/R58/R59B learning/retrieval evidence against the revised
+schedule. Decide what the next R63 learning pilot can validly measure. No more
+312-query exposed full-base runs solely to collect a larger near-perfect score.
+An operational base comparator can remain exposed, but component development
+must use its documented fit/selection exclusions; opaque public weights cannot
+be declared clean by removing their library references or replacing one scorer.
+
+R61-C's bootstrap recall interval[1,1] is degenerate because every sampled
+response was found. It is not proof of perfect future coverage. Small numeric
+values above1 in the saved interval are floating-point rounding, not extra hits.
+Preserve original results and report counts/limitations rather than that interval.

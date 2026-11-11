@@ -1,0 +1,26 @@
+# CASMI26 LB 0.479 | MIDX Exact Dedup Fill
+
+**This version runs [Baidalin Adilzhan's *casmi26 midx exact dedup fill*](https://www.kaggle.com/code/baidalinadilzhan/casmi26-midx-exact-dedup-fill) verbatim.**
+It scored **0.479** on our account (2026-10-31), against 0.477 for our previous version (busyaprime's merge).
+
+What it adds on top of the 0.477 merge (rank 1 from the fragment check on the V2 order, ranks 2-25 at neural weight 0.75):
+- a PubChem documentation and natural-product prior on ranks 2-25;
+- in-pool InChIKey14 deduplication: stereoisomer duplicates in the top 25 give their slots to new skeletons.
+
+That work is Baidalin Adilzhan's, built on Kunal Desale's MID notebook, busyaprime's merge and the authors credited at the end.
+Everything from the next section down is their notebook, unchanged, so "we" and "our" below mean its authors.
+Every dataset it reads is public. The commit run takes its own smoke path (about 27 GPU minutes); the scoring rerun on the hidden test runs in full.
+
+**Board results on our account, one notebook per row:**
+
+| notebook | public LB |
+|---|---|
+| romanrozen V2, verbatim | 0.468 |
+| our 0.472 version: `w_mid` 0.75 | 0.472 |
+| Spectral Parallax (romantamrazov), verbatim | 0.472 |
+| heliosli *Happy to make the dataset public*, verbatim (page 0.478) | 0.468 |
+| busyaprime merge (our previous version) | 0.477 |
+| Kunal Desale *Enveda CASMI 2026 - MID*, verbatim (page 0.478) | 0.476 |
+| **Baidalin Adilzhan midx exact dedup fill (this version, page 0.479)** | **0.479** |
+
+The same code can score about 0.002 apart from one run to the next: the pipeline skips optional stages when its time guards trip, so the score depends on the speed of the machine that reruns it.

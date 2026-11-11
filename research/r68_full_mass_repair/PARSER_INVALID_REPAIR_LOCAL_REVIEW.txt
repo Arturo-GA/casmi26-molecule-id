@@ -1,0 +1,68 @@
+R68 parser-invalid record: local reproduction and bounded repair candidate
+NOT DEPLOYED. Full20-window diagnostic remains required.
+
+Observed public input (not a query answer)
+Tier row41618466 from the running CPU diagnostic:
+CC1=C(C=C(C=C1)N)C(=O)NC2=CC=C(C=C2)Br=C
+SHA25600d24fec2ea6281007cbb139a3436281ceeb0798588d4e06de15cade59c3a8e5.
+RDKit2026.03.3 reproduces MolFromSmiles(None), because atom17 Br has explicit
+valence3. Parsing with sanitize=False works; SanitizeMol returns
+SANITIZE_PROPERTIES. Both the exact public score_key and local metric_key
+return None. The CPU diagnostic reported real type str, not bytes coercion.
+
+Fault responsibility
+The public pipeline anticipates such rows and skips them. Our retrieval-mask
+adapter instead treated inability to compute any identity as fatal, aborting
+the otherwise valid PubChem channel. This is an adapter error, not evidence
+that the scientific generation change failed.
+
+Narrow candidate fix in pubchem_mask.py
+Only installed PubChem window hooks can defer this precise condition:
+1. Identity mask raises exactly its known unidentifiable-record assertion.
+2. Raw value is a string, avoiding accidental str(bytes) corruption.
+3. Official RDKit parser independently returns None, and metric_key returns None.
+4. Preserve the row and every aligned prior, unchanged, until the original
+   public gate sets ok=False, sc1=-inf and excludes it from popularity union.
+Any parseable/keyNone row, unrelated error or representation mismatch remains
+fatal. Main-pool comparison and DreaMS behavior are unchanged and fail-closed.
+Existing final recovered-list mask checks remain active; a deferred invalid
+record cannot become an accepted molecule.
+
+Why preserve instead of delete
+The exact public probe makes top-k decisions using original array positions.
+Removing an invalid row could change argpartition tie behavior. Keeping it
+also avoids guessing whether intermediate normalization depends on row count.
+Actual final V17 source computes zf only from pass2 rows and popularity union
+only from ok rows. Neither includes parser failures.
+
+Local evidence
+test_pubchem_parser_defer.py executes CORE+the FINAL V17 probe_one source,
+using the actual _window_bundle and chemistry helpers. No model weights.
+24 paired cases cover: ties/non-ties, POP_UNION0/2, invalid record at three
+positions, and retaining/removing one valid withdrawn candidate. Invalid priors
+are set to1e8 to expose accidental selection. All paired output lists, scores,
+keys and diagnostic fields are identical, except elapsed seconds. All priors
+and retained rows are identical. Neither the invalid record nor the withdrawn
+valid candidate is emitted. probe_one keeps its original picklable function.
+The test sets PC_N1=3 solely to exercise bounded top-k branches on small fixtures;
+production remains5000. Fixed invented logits are used, not model inference.
+Additional boundaries: parseable '*' with keyNone, bytes input, unrelated
+assertions and non-PubChem channels all still fail closed.
+The previous11 PubChem/DreaMS tests also pass.
+
+Artifacts and limits
+checks/PUBCHEM_PARSER_DEFER_TESTS.json
+checks/PUBCHEM_MASK_TESTS.json
+Candidate module SHA40bb88d743a28bc220ddb6a0e7e70a300c69fd16b9affb8afa26c5d675d4610a.
+This proves local handling and numerical parity of the tested public component,
+not successful completion of the full masked .480 pipeline. Do not call the
+repair complete before diagnostic coverage20 and relevant runtime checks.
+No notebook launch, upload, submission, labels, reserves or GPU used here.
+
+Follow-up after CPU diagnosticv2 reached18/20 complete windows
+Five distinct malformed public records are now reproduced locally: three from
+the completed index14 window, two from partial index18. All fail the official
+parser and both identity functions. The exact-component parity suite expanded
+to44 cases, including all five individually and simultaneously, and passed.
+Production pubchem_mask.py remains SHA40bb88d743a28bc220ddb6a0e7e70a300c69fd16b9affb8afa26c5d675d4610a.
+This additional local evidence still does not complete the two pending windows.

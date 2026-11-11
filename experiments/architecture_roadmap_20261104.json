@@ -1,0 +1,151 @@
+{
+  "plan_id": "architecture_R60_R69_20261104",
+  "status": "PROPOSED_NOT_STARTED",
+  "document": "docs/CRONOGRAMA_ARQUITECTURA_R60_R69_20261104.txt",
+  "planning_only": true,
+  "automation_status": "PAUSED",
+  "new_experiments_paused": true,
+  "new_submissions_paused": true,
+  "reactivate_only_on_new_user_instruction": true,
+  "relative_day_one": "When Arturo resumes experimental work; not the time this plan was saved",
+  "primary_cycle_calendar_days": [10, 14],
+  "first_decision_hours_after_resume": [48, 72],
+  "last_experiment": {
+    "id": "R59",
+    "stage": "FAILED",
+    "failed_utc": "2026-11-04T20:00:19.939116+00:00",
+    "failure_phase": "CPU preparation before GPU inference",
+    "observed_failure": "Recomputed structure key differs from stored candidate key in prepare.py:72",
+    "root_cause": "NOT_YET_DETERMINED",
+    "scientific_result": "NOT_EVALUATED",
+    "retry_launched": false
+  },
+  "competition_snapshot": {
+    "verified_date_utc": "2026-11-04",
+    "method": "authenticated Kaggle CLI during planning review",
+    "deadline_utc": "2026-12-14T23:59:00Z",
+    "verified_public_base_score": 0.480,
+    "url": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra"
+  },
+  "resources": {
+    "verified_date_utc": "2026-11-04",
+    "kaggle_gpu_remaining_hours": 18.53,
+    "kaggle_gpu_used_hours": 11.47,
+    "kaggle_refresh_as_reported": "2026-11-07T00:00:00",
+    "kaggle_committed_cap_before_refresh_hours": 16,
+    "kaggle_unallocated_hours": 2.53,
+    "cpu_threads": 1,
+    "local_torch_cap_gib": 6,
+    "minimum_free_disk_gib": 20,
+    "estimated_local_gpu_hours_primary_cycle": [25, 38],
+    "allocation_before_refresh_hours": {
+      "validation": 4,
+      "retrieval": 2,
+      "transfer_probe": 4,
+      "integration_or_reproduction_reserve": 6
+    },
+    "recheck_before_any_launch": true,
+    "run_all_branch_maxima": false
+  },
+  "proposed_steps": [
+    {
+      "id": "R60",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [1, 1],
+      "purpose": "Resolve identity contract mismatch, re-audit R58 new recoveries, finish corrected separate R59 continuation only if valid",
+      "wall_hours": [4, 8],
+      "local_gpu_hours_cap_estimate": [0.5, 1.5],
+      "gate": "No unexplained identity mismatch; preserve all evaluation cases and original failed artifacts"
+    },
+    {
+      "id": "R61",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [1, 2],
+      "purpose": "Realistic open-catalogue validation, molecular grouping, exposure matrix and locked confirmation design",
+      "preparation_hours": [4, 8],
+      "gpu_hours": [2, 4],
+      "gate": "Documented inputs and exposure; no true formula or answer insertion in predictor; reserve remains closed"
+    },
+    {
+      "id": "R62",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [2, 3],
+      "purpose": "Identity-diverse and uncertainty-guided coarse retrieval under matched budget",
+      "gpu_hours": [1, 3],
+      "gate": "Improvement versus matched mass retrieval or useful controlled union without destroying baseline hits"
+    },
+    {
+      "id": "R63",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [3, 5],
+      "purpose": "Ranking objective with real hard isomers versus matched random negatives and original objective",
+      "local_gpu_hours": [8, 12],
+      "pilot_minutes": [20, 40],
+      "gate": "Can learn fit pairs and depends on correct spectra before full training"
+    },
+    {
+      "id": "R64",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [3, 5],
+      "purpose": "Audited pretrained spectrum encoder plus small adapter versus own encoder under identical objective",
+      "gpu_hours": [2, 4],
+      "gate": "Admissible checkpoint provenance and incremental development signal"
+    },
+    {
+      "id": "R65",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [5, 8],
+      "purpose": "Spectrum-candidate graph interaction versus linear and MLP controls; optional joint-condition arm only after signal",
+      "local_gpu_hours": [12, 18],
+      "gate": "R63 or R64 demonstrates learning; graph interaction beats simpler controls and evidence permutation"
+    },
+    {
+      "id": "R66",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [2, 8],
+      "purpose": "External rare-element spectra audit, real-data holdouts and conditional augmentation/specialist pilot",
+      "local_gpu_hours_if_data_gate_passes": [3, 6],
+      "gate": "Enough independent real data; no NIST; synthetic spectra cannot substitute for real confirmation"
+    },
+    {
+      "id": "R67",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [8, 10],
+      "purpose": "Matched integration with complete pinned public base, not an isolated scorer",
+      "kaggle_gpu_hours_after_resource_recheck": [4, 8],
+      "gate": "Paired useful increment over full base and matched controls on development"
+    },
+    {
+      "id": "R68",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_days": [10, 14],
+      "purpose": "One preregistered confirmation of frozen winner; offline submission packaging only if justified",
+      "kaggle_gpu_hours_after_resource_recheck": [6, 10],
+      "gate": "Positive paired confirmation, stability, protected accuracy, runtime, format, quota and hashes"
+    },
+    {
+      "id": "R69",
+      "status": "PROPOSED_NOT_STARTED",
+      "relative_week": 3,
+      "purpose": "Conditional analogue editing/de novo pilot with predicted formula and permitted pretrained generator",
+      "calendar_days_if_launched": [3, 5],
+      "gpu_hours_after_resource_recheck": [8, 16],
+      "gate": "Evidence of unresolved catalogue absence, allowed checkpoint provenance and exact-identity evaluation"
+    }
+  ],
+  "confirmation_gate_proposal_not_yet_frozen": {
+    "primary": "paired MRR@25 increment over complete public base",
+    "minimum_point_estimate": 0.005,
+    "bootstrap_group": "scaffold_group",
+    "confidence_level": 0.95,
+    "lower_confidence_bound_must_exceed": 0,
+    "top1_noninferiority_margin_if_leaders_move": 0.005,
+    "power_and_sample_size_must_be_set_on_development_before_confirmation": true
+  },
+  "sealed_reserves_opened_for_plan": false,
+  "nist_data_or_weights_allowed": false,
+  "molecule_id_exploit_allowed": false,
+  "teacher_student_condition": "Independent matched blind teacher advantage before distillation",
+  "rl_condition": "Useful supervised policy and reliable training-only reward, then matched-compute comparison",
+  "medal_probability_estimated": false
+}

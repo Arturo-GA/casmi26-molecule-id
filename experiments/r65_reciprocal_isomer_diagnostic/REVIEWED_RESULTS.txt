@@ -1,0 +1,80 @@
+R65-D revisado, 5 noviembre 2026.
+
+Pregunta: la ventaja global de R65-C, ¿permite cambiar correctamente de elección
+entre isómeros cuando cambia su espectro, más allá del prior estructural entrenado?
+
+Diseño: prueba cerrada con dos estructuras verdaderas conocidas por construcción,
+ambos espectros reales y las mismas dos representaciones en ambos sentidos.
+Las respuestas/formulas se usaron en el censo: NO es una prueba ciega ni mide
+exactitud de búsqueda abierta. No comparar estos porcentajes con Kaggle.
+Se reutilizaron seis endpoints R65-C, encoder R63masa16 congelado. Cero entrenamiento.
+
+Censo sobre outer4096 observado: 4096 claves, 4095 grupos de identidad. Una pareja
+era alias canónico y fue excluida. No hubo solapamiento de FIT supervisado con
+outer en clave, identity_group o scaffold_group (FIT_OVERLAP_CHECK.json). Esto
+no elimina la exposición del encoder en R33 ni convierte el panel en reserva.
+4096 huellas recompuestas exactamente desde SMILES; ninguna discrepancia.
+
+Quedaron2163 parejas distinguibles por huella y de igual fórmula,624 fórmulas,
+1745 identidades. De ellas1751 tienen observaciones con condiciones comparables,
+1728 son timsTOF (538 fórmulas,1484 identidades). Solo37 parejas comparten un
+esqueleto no vacío y20 tienen Tanimoto>=.65. La mediana global es.167: la mayoría
+son isómeros estructuralmente bastante diferentes. Solo4 parejas tienen elementos
+raros bajo la definición previa y ninguna entra en el estrato de condiciones
+igualadas. No extrapolar a química rara o a todos los isómeros cercanos.
+
+Tres contextos congelados: vistas originales; observaciones individuales con
+aducto/instrumento/energía comparables; esas mismas observaciones con metadatos
+idénticos en ambos miembros (media de los seis valores). La última intervención
+elimina pequeñas diferencias de precursor; es un control informado por el par,
+no un método desplegable. Se conservaron los picos originales completos.
+
+Principal:1728 parejas timsTOF con metadatos idénticos. Promedio de métricas por
+semilla; primero igual peso a cada fórmula. No es un ensemble desplegable.
+                         Acierta AMBOS      Exactitud por espectro  Mismo favorito
+Encoder congelado           77.387%               88.571%                 22.367%
+Prior estructural P         79.042%               89.332%                 20.580%
+Cabeza espectral Q          79.120%               89.376%                 20.514%
+Q con residual intercambiado77.670%               88.559%                 21.779%
+
+Q-P en ambos aciertos: +0.077 puntos porcentuales, IC95[-0.750,+0.916]. Signos
+por semilla:+0.757,-0.193,-0.333 puntos. NO pasa el criterio principal ni la
+consistencia de signos. No inferir ventaja sobre P a partir de Q-encoder.
+Q-encoder:+1.733 puntos, IC95[+0.257,+3.189]. Q-Qintercambiado:+1.450 puntos,
+IC95[+0.670,+2.261]. Sí hay información específica del espectro en el residual.
+Su margen recíproco medio aumenta2.076 unidades, IC95[1.849,2.319]; el prior
+cancela exactamente por construcción. El aumento de margen no se convierte en
+ventaja clara de aciertos sobre el prior. No es una contradicción: los márgenes
+pueden crecer en pares que ya se resolvían o no cruzar la frontera de decisión.
+Bootstrap2000 sobre452 componentes que conectan fórmula, alias y esqueletos
+no vacíos; el mayor incluye1.67% de fórmulas. Sensibilidad por fórmula concordante.
+
+Casos difíciles, DESCRIPTIVOS por su tamaño:
+-37 pares de mismo esqueleto: ambos correctos Q17.12%, P16.22%, encoder18.92%.
+  Q sigue con el mismo favorito para ambos espectros en81.08%.
+-20 pares con Tanimoto>=.65: encoder y cada una de las tres Q aciertan ambos
+  miembros en3/20 (15%). Q elige el mismo favorito en17/20 (85%). P da1,2,3 pares
+  según semilla. No hay ganancia frente al encoder en este pequeño estrato.
+No equivale a que la espectrometría no pueda distinguirlos; faltan evidencia y
+un experimento de aprendizaje diseñado específicamente para ese régimen.
+
+Las condiciones igualadas y originales comparables dan prácticamente el mismo
+resultado. La señal global no se explica aquí por diferencias minúsculas en los
+metadatos de adquisición, pero tampoco demuestra razonamiento químico general.
+
+Decisión: no submission ni más calibración/alpha sobre estos paneles. Recomendar
+R65-E: soporte FIT para entrenamiento recíproco balanceado de isómeros cercanos,
+seguido de piloto que compare cabeza con encoder congelado y afinado de su última
+capa global, bajo las mismas parejas, candidatos, inicialización y presupuesto.
+Evaluar también deterioro en desarrollo amplio; no optimizar sobre estos20casos.
+No lanzar entrenamiento largo si el censo o la prueba técnica no lo justifican.
+
+Auditoría:5665casos,7720entradas espectrales,73645filas de métricas. Replay de
+márgenesbase exacto; invarianciaP exacta; swap exacto; metadatos y pertenencia
+correctos; error máximo de métricas8.53e-14. Hashes y modelos intactos;3,236,809
+picos presentados contando reutilizaciones. Auditoría por otro script del mismo
+agente, no revisor independiente. GPU109.844s, CPUevaluación12.188s, Torch pico
+.189GiB. Preparación y auditoría incluidas dentro de la estimación30-60min.
+Preflight CPU resolvió una aserción demasiado estricta de alias y un conflicto
+de nombre de módulo antes de puntuar. Evidencia preservada en checks/.
+No reserva, NIST, exploit de IDs, nuevo notebook remoto ni envío. RemindersPAUSED.

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Kaggle\CASMI 2026\experiments\r63_matched_rivals_pilot\transfer_run.py", line 70, in <module>
+    try:main()
+        ^^^^^^
+  File "C:\Users\Arturo\Documents\Codex\2026-10-04\https-github-com-arturo-ga-https\work\rsna-active\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Kaggle\CASMI 2026\experiments\r63_matched_rivals_pilot\transfer_run.py", line 67, in main
+    subprocess.run([str(c.CPU),'-X','utf8','-I','-B',str(c.HERE/'transfer_evaluate.py')],cwd=str(c.ROOT),check=True,timeout=900)
+  File "C:\Users\Arturo\Documents\Codex\2026-10-04\https-github-com-arturo-ga-https\work\tools\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Kaggle\\CASMI 2026\\.venv\\Scripts\\python.exe', '-X', 'utf8', '-I', '-B', 'C:\\Kaggle\\CASMI 2026\\experiments\\r63_matched_rivals_pilot\\transfer_evaluate.py']' returned non-zero exit status 4294967295.

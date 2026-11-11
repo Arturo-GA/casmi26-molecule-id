@@ -1,0 +1,57 @@
+R11 — What drives the R8 improvement? Matched controls on local GPU.
+Preregistered 2026-11-01 before new control training. User explicitly authorized
+local GPU experiments in parallel to R10 in Kaggle.
+
+Question: how much evidence for candidate-specific spectral matching remains
+after controlling for molecular size/complexity and acquisition metadata?
+Do not interpret a ratio of gains as a causal percentage: signals interact.
+
+Data: exactly the frozen R6/R8 inputs, train42998, validation1000,
+Enveda evaluation1000 and external741. The held-out panels were already examined;
+this is an exploratory mechanism test, not independent confirmation. No access
+to the R10 calibration/confirmation queries, labels, results or running notebook.
+No new external data, NIST data/weights, identity lookup or submissions.
+
+Two NEW heads x the original three seeds8601/8602/8603:
+  descriptors: set all16 physical matching features to zero. Retain exactly
+    the six candidate descriptors (heavy atoms, bonds, rings, log counts of
+    one/two-cut fragments, support indicator) and11 acquisition metadata values.
+  permuted_all: use all16 matching features from a random candidate of the same
+    query and candidate-formula group; keep the recipient's descriptors and
+    acquisition metadata. Use the ORIGINAL label-free R8 shuffle seed8843.
+    This destroys candidate-specific evidence among isomers while retaining
+    group-level formula information. Singleton groups remain unchanged.
+
+Architecture and training identical to R8: Head33->128->64->1 with a metadata
+gate, residual bounded+/-4. Same R6 frozen score/.07, top16 R6 negatives,
+CE(base+residual)+.25CE(residual)+.001mean(residual^2), AdamW.001 wd.01,
+batch128, clip1, FP32, max24epochs, patience4 after min5, select only by valMRR.
+No new selection/hyperparameter tuning based on evaluation outcomes.
+
+Reference arms: original frozen R8 coverage, differential and scrambled heads,
+plus R6. They are re-evaluated without training on the SAME local paired baseline
+as the new controls. Report numerical drift against stored T4 outputs separately;
+never compare scores/ranks generated with different baselines as a paired effect.
+
+Primary descriptive contrast: differential minus descriptors on external741.
+Secondary: coverage-descriptors, differential-permuted_all, permuted_all-descriptors,
+and each arm versus frozen. Report Enveda, each external source, multi-view,
+known/unknown collision energy, and same-formula ranking diagnostics.
+Mean of three seeds (not an ensemble), MRR@25/Top1/Recall25. Paired2000Poisson
+bootstrap using connected groups sharing formula OR scaffold, as in R8.
+Mechanism supported only if primary lower95%CI>0 and all three deltas>0.
+Isomer-specific evidence separately requires differential-permuted_all lowerCI>0
+and three positive seeds. Even a positive result does not establish LB benefit.
+
+Integrity: verify pinned inputs and frozen checkpoints, no changes to source
+experiments; check control transformations, candidate/view/masked-view invariants,
+finite loss/gradients and checkpoint continuation; persist validation selections
+before evaluating new controls. Independently recompute all saved ranks.
+
+Resources: local RTX5070Ti16GB, one process, one CPU core/thread, CUDA required.
+Allocator cap6GiB, plus limited CUDA context overhead; do not modify clocks/power
+or stop other processes. Reuse the installed Torch environment read-only.
+Estimate30-60min including preparation; benchmark after first baseline cache.
+Maximum2h from run start, check deadlines in all expensive loops, preserve state
+on failure or timeout. Save last checkpoint every250steps and each epoch.
+No recurring automation, no extra Kaggle notebook and no GitHub push.

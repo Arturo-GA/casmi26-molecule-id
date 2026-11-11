@@ -1,0 +1,113 @@
+{
+  "status": "PASS_TECHNICAL_ONLY",
+  "faults": [],
+  "source_sha256": "dd60e6df82856ddb055d8ad8c8a6399d6e7d318fe242a83a0b196a9574c6be64",
+  "source_adaptations": [
+    {
+      "cell": 5,
+      "change": "benchmark query/sample paths"
+    },
+    {
+      "cell": 11,
+      "change": "benchmark routing, group mask and candidate export",
+      "original_sha256": "86b74f3b4cd5767a2cbe1d291735c292b66b4fbf286a705c6cb777a1865883db",
+      "adapted_sha256": "08b9fb1aa3dc85056a561cd5711d11f22840c27ec64161ea09a42699866bbbc8"
+    }
+  ],
+  "queries": 20,
+  "candidate_counts": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25
+  ],
+  "simulator_coverage": {
+    "ice": {
+      "messages": [],
+      "n_bad_smiles": 0,
+      "scored_queries": 20,
+      "candidate_rows": 1621,
+      "scored_candidates": 1621
+    },
+    "gl": {
+      "messages": [],
+      "n_bad_smiles": 0,
+      "scored_queries": 20,
+      "candidate_rows": 1621,
+      "scored_candidates": 1621
+    }
+  },
+  "physical": {
+    "control_sha256": "1436161782cff98e5dbd98f39a49172a61aaeaac9bebc6a615884e1460f6c2b8",
+    "submission_sha256": "3922f99b57a1baeb43337e41850873e3e780dfbd53454f2f71bdba64b16f18fc",
+    "rows": 20,
+    "changed_rows": 7,
+    "top1_changed": 0,
+    "tail_changed": 0,
+    "adjacent_swaps": 11,
+    "time_budget_exceeded": false,
+    "elapsed_seconds": 3.92,
+    "outcome": "experimental_unvalidated",
+    "baseline": "V2_0.468_user_reported"
+  },
+  "merge": {
+    "status": "applied",
+    "input_sha256": {
+      "physical_v2": "3922f99b57a1baeb43337e41850873e3e780dfbd53454f2f71bdba64b16f18fc",
+      "v2": "1436161782cff98e5dbd98f39a49172a61aaeaac9bebc6a615884e1460f6c2b8",
+      "custom": "e14772c354d6657690a1fe85597ca671a45d51b331e834e3bffdf54472fbe5cd"
+    },
+    "overlay": {
+      "control_sha256": "1436161782cff98e5dbd98f39a49172a61aaeaac9bebc6a615884e1460f6c2b8",
+      "submission_sha256": "3922f99b57a1baeb43337e41850873e3e780dfbd53454f2f71bdba64b16f18fc",
+      "changed_rows": 7,
+      "top1_changed": 0,
+      "tail_changed": 0,
+      "adjacent_swaps": 11
+    },
+    "lib_hit_molecules": 8,
+    "dedup_swaps": 0,
+    "outsider_fills": 0,
+    "old_leader_pinned": 0,
+    "ranks_reordered": 20,
+    "rows": 20,
+    "merged": 20,
+    "leader_moves": 0,
+    "skipped": {},
+    "skipped_leader_moves": 0,
+    "moved_ids": [],
+    "output_sha256": "0f1dbcbc76c218a764b5ea4007f353144bef0b5dc0fe92105b76cde63059c64e",
+    "output_equals_custom": false
+  },
+  "public_model_pins_verified": true,
+  "two_scorers_applied": true,
+  "second_scorer_sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46",
+  "verified_engine1_weights": {
+    "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-fpnet-full1/fpnet_full1.pt": "d13a3611e499d7783c4a6fce5b04363eb297dcf70f2d7d00bb66f9ff1f547123",
+    "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/ranker_v4b.pkl": "6172e926fb2de244f0b9189ed54e1ed8a15e76d166592b724129a4d6a34931da",
+    "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/fe_A.pt": "edccf479a2a2e53461a06bc5e1aee4341b22abb32302c4f6d2c45281000d742a",
+    "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/fe_B.pt": "6f60a22b3c3b21aa48d47328bb9523bdf07cc004bfb72966e0f9713507c24f2e",
+    "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v4b-models/fe_D.pt": "8ae5bee2c978f4f01ea7cfe29b514cd3e9112006ab51aa8b13f20e26e9365362"
+  },
+  "outcome_metrics_computed": false,
+  "public_final_weights_exposed": true,
+  "sealed_reserves_opened": false,
+  "submission_requested": false,
+  "final_sha256": "0f1dbcbc76c218a764b5ea4007f353144bef0b5dc0fe92105b76cde63059c64e"
+}

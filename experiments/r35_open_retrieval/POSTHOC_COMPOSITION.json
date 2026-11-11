@@ -1,0 +1,128 @@
+{
+  "status": "POSTHOC_DIAGNOSTIC_COMPLETE",
+  "utc": "2026-11-04T03:46:14.242742+00:00",
+  "seconds": 102.65600000001723,
+  "primary_protocol_unchanged": true,
+  "gold_formula_used_only_after_scoring": true,
+  "parameters_fit": 0,
+  "arms": {
+    "pretrained": {
+      "counts": {
+        "catalog_absent": 0,
+        "outside_window": 1,
+        "operational_first": 780,
+        "wrong_only_same_formula_predecessors": 856,
+        "wrong_any_other_formula_predecessor": 2459,
+        "strict_only_same_formula": 844,
+        "strict_any_other_formula": 2459,
+        "tied_without_strictly_better": 12,
+        "top1_recovered_by_formula_oracle": 802
+      },
+      "formula_oracle": {
+        "mrr25": 0.5367184818743829,
+        "top1": 0.3849100268264789,
+        "top3": 0.6273237303191804,
+        "recall25": 0.9357067575438419,
+        "recall100": 0.9906005859375,
+        "recall1000": 0.999755859375,
+        "operational_top1": 0.38623046875
+      },
+      "formula_oracle_minus_open_mrr": 0.19969443020151262,
+      "formula_oracle_minus_open_ci95": [
+        0.1902777732027425,
+        0.20907973626934573
+      ]
+    },
+    "scratch": {
+      "counts": {
+        "catalog_absent": 0,
+        "outside_window": 1,
+        "operational_first": 338,
+        "wrong_only_same_formula_predecessors": 631,
+        "wrong_any_other_formula_predecessor": 3126,
+        "strict_only_same_formula": 617,
+        "strict_any_other_formula": 3126,
+        "tied_without_strictly_better": 14,
+        "top1_recovered_by_formula_oracle": 776
+      },
+      "formula_oracle": {
+        "mrr25": 0.40992802734909806,
+        "top1": 0.27100486189592343,
+        "top3": 0.46663850896501374,
+        "recall25": 0.8675915231688419,
+        "recall100": 0.9806137084960938,
+        "recall1000": 0.999755859375,
+        "operational_top1": 0.27197265625
+      },
+      "formula_oracle_minus_open_mrr": 0.220763749253858,
+      "formula_oracle_minus_open_ci95": [
+        0.21063707060144998,
+        0.230841331528422
+      ]
+    },
+    "acquisition": {
+      "counts": {
+        "catalog_absent": 0,
+        "outside_window": 1,
+        "operational_first": 139,
+        "wrong_only_same_formula_predecessors": 280,
+        "wrong_any_other_formula_predecessor": 3676,
+        "strict_only_same_formula": 267,
+        "strict_any_other_formula": 3676,
+        "tied_without_strictly_better": 13,
+        "top1_recovered_by_formula_oracle": 527
+      },
+      "formula_oracle": {
+        "mrr25": 0.26751218529960386,
+        "top1": 0.16209101640981227,
+        "top3": 0.2968875324025138,
+        "recall25": 0.6896130075438419,
+        "recall100": 0.9227523803710938,
+        "recall1000": 0.999755859375,
+        "operational_top1": 0.16259765625
+      },
+      "formula_oracle_minus_open_mrr": 0.18758702331208266,
+      "formula_oracle_minus_open_ci95": [
+        0.17805915860912708,
+        0.19731394771543442
+      ]
+    }
+  },
+  "formula_restricted_pretrained_minus_scratch": {
+    "delta_mrr25": 0.12679045452528487,
+    "ci95": [
+      0.11746762124926652,
+      0.1360913177073642
+    ]
+  },
+  "catalogue_representations_parsed": 296774,
+  "queries_with_isotopic_rival": 61,
+  "admitted_isotopic_representations": 42,
+  "keys_with_multiple_formulas_in_query_windows": 0,
+  "coconut_coverage": {
+    "original_raw_inchikey14": 208,
+    "canonical_metric_key": 222,
+    "extra_canonical_queries": [
+      158,
+      303,
+      506,
+      588,
+      936,
+      1154,
+      1219,
+      1560,
+      2175,
+      2452,
+      3158,
+      3236,
+      3768,
+      3970
+    ],
+    "canonicalization_adds": 14
+  },
+  "known_limitations": [
+    "Observed development; formula oracle not a model",
+    "Union contains all query structures by provenance",
+    "Precursor-error selection previously used formula-derived metadata; recovery gate does not demonstrate generalization"
+  ]
+}

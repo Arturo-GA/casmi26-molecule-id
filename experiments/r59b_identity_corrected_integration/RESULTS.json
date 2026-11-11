@@ -1,0 +1,97 @@
+{
+  "status": "STRONG_COMPONENT_INCREMENT_NOT_ESTABLISHED",
+  "utc": "2026-11-04T22:24:27.691987+00:00",
+  "queries": 512,
+  "primary": "B1",
+  "metrics": {
+    "original": {
+      "mrr25": 0.4328146452030648,
+      "top1_count": 183,
+      "top3_count": 237,
+      "top25_count": 340,
+      "new_vs_original": 0,
+      "lost_original_hits": 0
+    },
+    "C0": {
+      "mrr25": 0.42551671230128135,
+      "top1_count": 183,
+      "top3_count": 224,
+      "top25_count": 340,
+      "new_vs_original": 0,
+      "lost_original_hits": 0
+    },
+    "B1": {
+      "mrr25": 0.4255569570346503,
+      "top1_count": 183,
+      "top3_count": 227,
+      "top25_count": 337,
+      "new_vs_original": 2,
+      "lost_original_hits": 5
+    },
+    "Cmass": {
+      "mrr25": 0.42535935246964895,
+      "top1_count": 183,
+      "top3_count": 225,
+      "top25_count": 339,
+      "new_vs_original": 1,
+      "lost_original_hits": 2
+    },
+    "Cperm": {
+      "mrr25": 0.42504953821689495,
+      "top1_count": 183,
+      "top3_count": 225,
+      "top25_count": 337,
+      "new_vs_original": 0,
+      "lost_original_hits": 3
+    }
+  },
+  "comparisons": {
+    "original": {
+      "delta_mrr": -0.007257688168414527,
+      "ci95": [
+        -0.01216391012949549,
+        -0.0020898926860031643
+      ]
+    },
+    "C0": {
+      "delta_mrr": 4.024473336893962e-05,
+      "ci95": [
+        -0.0023568754034145292,
+        0.0031118465907486728
+      ]
+    },
+    "Cmass": {
+      "delta_mrr": 0.0001976045650013381,
+      "ci95": [
+        -0.0017005145700608815,
+        0.0024325044521256597
+      ]
+    },
+    "Cperm": {
+      "delta_mrr": 0.0005074188177553683,
+      "ci95": [
+        -0.0008596580345056823,
+        0.0023438406668154343
+      ]
+    }
+  },
+  "gates": {
+    "B1_beats_original": false,
+    "B1_beats_C0": false,
+    "B1_beats_Cmass": false,
+    "B1_beats_Cperm": false,
+    "new_outside_context_at_least3": false,
+    "all_original_leaders_kept": true
+  },
+  "new_outside_context": 1,
+  "whole_0480_stack_executed": false,
+  "leaderboard_increment_measured": false,
+  "sealed_reserves_opened": false,
+  "new_submission": false,
+  "limits": [
+    "R10 observed Orbitrap/unknownCE development, not fresh confirmation",
+    "Reference final0.479 has recorded optional-simulator degradation",
+    "Fixed public two-scorer block plus newly specified leader-locked tail RRF, not an exact full0.480 rerun",
+    "Controls share the coarse pool selected in R58; all new prefix sizes100"
+  ]
+}

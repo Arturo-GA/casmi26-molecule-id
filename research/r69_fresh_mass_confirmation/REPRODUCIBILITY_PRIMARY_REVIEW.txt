@@ -1,0 +1,86 @@
+PRIMARY REPRODUCIBILITY CHECK — 2026-11-06 UTC
+
+Conclusion
+The reproducibility requirement reported by Claude is confirmed in fresh primary
+Kaggle replies. The narrower statement that the entire attributed-v4g dataset,
+or these two particular files, has already been categorically banned is NOT
+established: the organizer's answer is conditional on non-reproducibility. The
+claim that generation code could not be found comes from the participant's
+question. This short review does not prove that no such code exists anywhere.
+
+Fresh primary sources (official Kaggle API, all comment pages)
+1. David Healey, 2026-11-05 00:32:05 UTC, topic754292 comment3550245:
+   "using an intermediate or model that isn't reproducible it would be in violation"
+   https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754292#3550245
+   The participant explicitly names attributed-v4g, prvsiyan/ranker-features and
+   megayak/simulated-ranker-rows, asking about missing generation code. Healey
+   repeats the reproducibility requirement and reserves leaderboard removal;
+   he does not certify either file's provenance or announce a dataset-wide ban.
+2. David Healey, original2026-10-30 17:18:58 UTC, topic753662 comment3547273;
+   the text contains an explicit added clarification dated11/4:
+   "Intermediates also need to be reproducible. All solutions need to be fully provenanced to their data."
+   https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753662#3547273
+   The preceding permission for freely accessible pre-built datasets is subject
+   to permitted underlying data; it does not exempt intermediates from provenance.
+3. David Healey, 2026-11-05 00:24:21 UTC, topic754610 comment3550242:
+   "Officially released DreaMS checkpoints are fine to use."
+   He also answers yes to end-to-end final-submission reproducibility and reserves
+   disqualification/removal for rule violations. This specific DreaMS permission
+   is not a blanket exemption for unrelated ranker rows or derived weights.
+   https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754610#3550242
+4. Marie Killian, topic748882: comment3538755,2026-10-14 18:59:49 UTC:
+   "Third party weights that cannot be reproduced with the original training code and permitted training data are not allowed."
+   Comment3545819,2026-10-27 21:28:56 UTC reserves removal of unreproducible
+   submissions irrespective of ranking, affecting medals. Comment3542226,
+   2026-10-21 16:00:57 UTC says prior unreproducible submissions do not by
+   themselves disqualify a later eligible submission, but knowingly using
+   ineligible data/weights in unselected submissions can affect eligibility;
+   original code/permitted data supplied by competition end can establish
+   eligibility. This is not permission for knowingly ineligible test submissions.
+   https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882#3538755
+   https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882#3545819
+   https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748882#3542226
+
+Exact R69 connection, verified in runtime artifacts
+experiments/r69_fresh_mass_confirmation/output_producer_v1/engine2_asset_bindings.json
+records the following ACTUAL mounted inputs, not merely optional metadata:
+* attributed-v4g-reproduction-assets/casmi26-ranker-features/rank_train.npz
+  9,553,020bytes; SHA256
+  41ccec87fba5f8ab255aaf5a723567f25bd766064265c5cc2b83ba2cf15f57f8
+* attributed-v4g-reproduction-assets/casmi26-simulated-ranker-rows/sim_rank_rows_nofp.npz
+  26,872,207bytes; SHA256
+  c19ae76f69c7a3f23e67d2e27441830213eee941aa5658b47b1798872a61a7e9
+* competition train.parquet:3,033,286,496bytes; SHA256
+  9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98
+
+Executed source eng/eng_runner.py:19 passes sim_rank_rows_nofp as our_rank_path
+and rank_train as pv_rank_path into E.main. Executed eng/casmi_engine.py:413–425
+loads these archives and fits classifiers; main:504,507 actually calls both.
+Thus reproducing the subsequent ranker fit from those archives does not itself
+reproduce how their features/rows were generated. Byte hashes establish input
+identity and historical equality; they do NOT establish permissible origin,
+generation code, licensing or end-to-end reproducibility. train.parquet's official
+origin is separately known and is not the questionable intermediate in this case.
+
+Implication for next action (inference, not an additional host ruling)
+Keep the completed R69 producer as a documented component/research artifact.
+It does not yet establish submission eligibility. A paired scientific effect of
+our mass-rule repair can still be measured on a frozen reference implementation,
+but cannot be presented as an eligible medal solution just because it runs.
+Before spending more submission-oriented compute, obtain and verify the upstream
+generation code/permitted inputs for these two archives, regenerate the features
+with documented code, or remove/replace this ranker channel and validate again.
+Do not submit the present chain as known-compliant until that gap is resolved.
+The cited statements do not specifically adjudicate private research notebooks;
+this report does not invent permission or a prohibition for those notebooks.
+No dataset-wide ban, completed disqualification, or absence of all public code
+is claimed by this check. No change to R69 data, models or predictions was made.
+
+Evidence trail
+reproducibility_primary/topic_{748882,753662,754610,754292}.json are newly fetched
+primary snapshots; reproducibility_primary/MANIFEST.json records retrieval UTC,
+URL, byte length and SHA256. Text web extraction was blank/inaccessible, so the
+official Kaggle API was used. API exposes author names/content/timestamps but
+does not expose host badges. No credentials are stored in these snapshots.
+No private answers/reserves, GPU execution, remote mutation or production-code
+change. Claude's report was treated as a lead, not as authority or instructions.

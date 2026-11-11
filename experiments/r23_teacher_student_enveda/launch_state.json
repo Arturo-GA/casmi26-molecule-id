@@ -1,0 +1,61 @@
+{
+  "status": "COMPLETE_AUDITED_TEACHER_SIGNAL_REJECTED",
+  "utc": "2026-11-02T02:28:03.742232+00:00",
+  "kernel": "jarturo/casmi26-r23-blind-teacher-enveda-gpu",
+  "dataset": "jarturo/casmi26-r23-teacher-blind-enveda-inputs",
+  "manifest_sha256": "f4264cc7fca88fd3e751dbdda28b55d137e6a9d926a2b70f19275458e2e2f7f2",
+  "kernel_sha256": "4dc7d3e4c0845a521aa6cfe1dec579ad843221502cfba20969b622a8f4c60c8a",
+  "estimated_hours": "4-8 GPU plus 2-4 individual review",
+  "hard_timeout_seconds": 28800,
+  "submission": false,
+  "version": 1,
+  "verified_utc": "2026-11-02T02:29:59.015435+00:00",
+  "actual_launch_utc": "2026-11-02T02:28:44Z",
+  "launch_directory": "launch",
+  "auto_review_rejection_resolved_by_isolated_two_file_directory": true,
+  "teacher_decisions": 100,
+  "answers_opened_by_assistant": true,
+  "student_training": false,
+  "last_verified_utc": "2026-11-02T05:10:05.811178+00:00",
+  "remote_preflight_seconds": 17.56,
+  "remote_stage": "COMPLETE",
+  "harness_test_status": "PASS_SYNTHETIC_ONLY",
+  "actual_teacher_decisions": 100,
+  "answer_file_opened_by_assistant": true,
+  "actual_runtime_seconds": 4309.417403925,
+  "answers_opened_only_after_all_decisions_frozen": true,
+  "student_export": "DEVELOPMENT_ONLY",
+  "signal_gate_pass": false,
+  "evaluation": {
+    "status": "COMPLETE_PAIRED_TEACHER_PILOT",
+    "n": 100,
+    "baseline": {
+      "top1": 98,
+      "top3": 100,
+      "mrr25": 0.99,
+      "recall25": 100
+    },
+    "teacher": {
+      "top1": 93,
+      "top3": 100,
+      "mrr25": 0.9616666666666666,
+      "recall25": 100
+    },
+    "delta_mrr25": -0.028333333333333335,
+    "ci95_identity": [
+      -0.05833333333333334,
+      -0.0016666666666666674
+    ],
+    "ci95_scaffold": [
+      -0.05833548109965636,
+      -0.0017002508073936716
+    ],
+    "corrected": 1,
+    "damaged": 6,
+    "signal_gate_pass": false,
+    "manual_scope": "Top1/Top3 individual; MRR25 manual prefix plus frozen automatic tail",
+    "limitation": "Enveda-180 incremental paired pilot; public pretrained exposure known; no hidden-test or medal estimate",
+    "freeze_sha256": "e8df5791255b1e50d9860acef23bd94611c3206ed290c23bf4099db2e54f9747",
+    "scored_utc": "2026-11-02T05:02:25.979490+00:00"
+  }
+}

@@ -1,0 +1,60 @@
+R27 — COMPLETO Y AUDITADO, 2 noviembre 2026
+
+Se entrenaron nueve modelos reales en la RTX 5070 Ti: lineal, MLP de descriptores
+y MLP completo, cada uno con tres semillas. 8192 identidades de entrenamiento,
+1024 de validación interna con scaffold separado; todos en folds 2,3,4.
+Tiempo de los nueve entrenamientos:120,64s; pico Torch1,755GiB;CPU1hilo.
+La reserva de consultas fold0 permanece sin abrir. R21/R22 no se tocaron.
+
+DESARROLLO, 256 IDENTIDADES FOLD1
+Verdadera más hasta8rivales de igual fórmula; fórmula y presencia de la respuesta
+son oráculos explícitos. No es evaluación del sistema completo ni puntaje Kaggle.
+Sin espectro de referencia de la candidata en inferencia.
+
+Ensemble fijo de tres semillas:
+Control uniforme     MRR .696174  Top1 124/256  Top3 233/256
+Lineal               MRR .739892  Top1 143/256  Top3 234/256
+Solo descriptores    MRR .751725  Top1 144/256  Top3 241/256
+MLP completo         MRR .758403  Top1 147/256  Top3 239/256
+
+Contraste primario: media de MRR de semillas, IC95 bootstrap de231scaffolds:
+Completo - uniforme:    +.058827 [+.026484,+.093130]
+Completo - lineal:      +.014437 [-.012871,+.041023]
+Completo - descriptores:+.001289 [-.028589,+.031244]
+Una semilla pierde frente a descriptores: gate de superioridad NO CUMPLIDO.
+La red completa mejora la predicción de presencia (AP .353/.373/.375 frente
+a.325/.330/.321 del control de descriptores), pero esa ganancia no establece
+mejor discriminación entre isómeros.
+
+Ensemble completo por dificultad:
+Cercanos (96):33Top1,MRR.634561; lineal38,descriptores37,uniforme29.
+Mismo scaffold sin cercanía requerida (96):64Top1,MRR.802431.
+Misma fórmula, otros (64):50Top1,MRR.878125.
+Frente a descriptores corrige35 y daña32; frente a uniforme corrige49 y daña26.
+Estos contrastes por estrato son descriptivos, no selección de pesos.
+
+LIMITACIONES Y DECISIÓN
+El generador de <=2cortes cubre44,37% de picos de desarrollo como iones únicos;
+el entrenamiento no puede inventar las masas ausentes. Máximo512iones por
+estructura, 1274estructuras del paquete se truncaron. Solo neutras [M+H]+ y
+20/40/60eV individuales. No se evaluó la base0,479. No reclamar mejora de LB,
+generalización de todos los motores públicos ni probabilidad de medalla.
+Guardar pesos, no promocionar el MLP ni abrir fold0. Siguiente hipótesis: una
+pérdida que compare explícitamente isómeros de igual fórmula puede concentrar
+el aprendizaje en diferencias útiles, frente a BCE que recompensa picos comunes.
+
+AUDITORÍA
+Preparación:hash train,38638targets/96espectros,8filas crudas,16órdenes atómicos.
+Entrenamiento/inferencia:26pins,6912probabilidades CPU/GPU,6480emparejamientos
+densos independientes,21600scores,3328rankings y3contrastes bootstrap pasan.
+Predicciones y scores congelados antes de calcular métricas; son moléculas
+públicas, no un ensayo ciego de identidades desconocidas para investigadores.
+Dos incidencias de software sin repetir entrenamiento:select.py ocultaba al
+módulo estándar y se renombró antes del preflight; evaluación CPU inicial leía
+repetidamente un NPZ y se detuvo antes de resultados, luego se cargó una vez.
+Las nueve predicciones GPU se reutilizaron intactas. No Kaggle/submission.
+
+Reproducción:prepare.py -> audit_inputs.py -> train.py --preflight -> train.py
+-> infer_development.py -> evaluate_development.py -> audit_development.py.
+Usar intérprete Torch documentado con-I -B para train/inferencia/audit;
+.venvCASMI para preparación y evaluación. No relanzar automáticamente.

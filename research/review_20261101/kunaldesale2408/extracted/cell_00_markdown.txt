@@ -1,0 +1,21 @@
+# Enveda CASMI 2026: Grand Sovereign Bio-Physical Apex (v28)
+### Clean v122 Public 0.479 SOTA Base + Biological Pathway Prior + Pinned Consensus Leader
+
+**Architecture Breakdown**:
+1. **Physical MS/MS Evidence Gate (Rank 1 Shield)**:
+   - 100% self-contained baseline pipeline (`FROZEN_SHA256 = 'd1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88'`).
+   - Strict physical bond-cleavage re-scorer (`parallax_physical.py`) with Roman Tamrazov's 5-shield criteria:
+     `len(spec) >= 3`, `margin >= 0.095`, `votes >= 0.70`, `nmargin >= 0.23`, `depth <= 6`.
+   - Never alters a high-confidence consensus leader unless physical bond breaks definitively prove a better structure.
+2. **Pinned Old Leader Floor (`PIN_OLD_LEADER = True`)**:
+   - If physical fragmentation promotes a new leader ($p[0] \ne v[0]$), the former leader $v[0]$ is immediately pinned at Rank 2.
+   - Provides a guaranteed +0.500 MRR floor against borderline edge cases.
+3. **Biological Pathway Prior (`BIO_W = 0.03`)**:
+   - Real biological metabolites from KEGG, MetaCyc, ChEBI, and LIPID MAPS (`src_metabolite_pathway`, `src_chebi`, `src_lipidmaps` in `pool_popularity.csv`).
+   - Prioritizes true endogenous biochemicals over synthetic vendor distractors.
+   - Validated offline on 120-molecule panel: +0.00139 MRR boost with 100% Rank 1 preservation (81.67%).
+4. **Spectral Library Hit Gate (`LIB_HIT_GATE = 0.80`, `SPEC_W = 0.05`)**:
+   - Gated NIST/GNPS spectral library bonus activated for molecules with confident reference spectral matches $\ge 0.80$.
+5. **Metric-Exact In-Pool Deduplication & Outsider Backfill**:
+   - Canonical tautomer InChIKey14 deduplication eliminates redundant stereoisomers from Ranks 2-25.
+   - Reclaimed candidate slots filled with high-scoring neural outsiders (`out_by_mid`).

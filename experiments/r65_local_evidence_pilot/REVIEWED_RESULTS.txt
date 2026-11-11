@@ -1,0 +1,36 @@
+R65-A revisado, 5 noviembre2026, cierre15:15UTC.
+Entrenamiento262.9s; inferencia33.6s; evaluación8s. PicoTorch.838GiB.
+115fuentes congeladas,7197filas,2400pasos ylogits/candidatas base reproducidos.
+Encoder sin gradientes ni cambios, pérdidas iniciales idénticas en3armas.
+Todos los picos contados:275250internos,71005fit,34193externos.
+Dos vistas no siempre significan mediciones independientes:28/512pares internos
+y4/128fit repiten la misma observación. Se preservó la política previa, igual
+para todas las armas; no duplicar tamaño muestral por número de vistas.
+
+Resultado principal: acceso local NO supera al mismo headconcontexto global.
+Interno512 MRR25: baseR63masa16 .411745; lineal .416239;
+global .441588; local .440993. Local-global -.000596,
+IC95[-.008944,.007421], Top1idéntico. No escalar acceso local por este resultado.
+Global-base +.029843 IC95[.014639,.045161]. Local-base también positivo,
+pero no es evidencia del aporte de picos porque el controlglobal consigue lo mismo.
+
+Fit128: global .487358;local .467088. En últimos200lotes, loss mediaP-G+.000237:
+no aparece ventaja deoptimización local. La reducción descriptiva de loss entre
+inicio/fin usa lotes distintos, no es una curva de error sobre un panel fijo.
+
+Externo512R10: base .079688;global .082778;local .079762. Todos los contrastes
+respectivos conbase son inconclusos. Fusiónhistóricaalpha.10 local-base+.000117,
+IC95[-.000072,.000379]. No mejora validada del sistema completo ni submission.
+Control29tokens locales intercambiados conserva globals/basecorrectos; local
+nativo menoscontrol -.016123 IC95[-.053578,.003745]: tampoco demuestra señal
+local específica. Este pequeño control no refuta toda representación de picos.
+
+La advertencia deNumPyreadonly eninfer65 no fue error: se copiarontensores aCUDA,
+sin escritura sobrememmaps; hashes/modelos/replay completos verificaron integridad.
+El problemaArrow se detectó ANTES deentrenar y resolvió conexportCPU; no cambió
+el modelo ni se instaló nada enRSNA. Originalesguardados enchecks/before_io_repair.
+
+Decisión: preservar tresendpoints. Verificar ganancia deheadglobal enouter4096
+y separar corrección dependiente deconsulta deun prior fijo deestructuras usando
+centroide de128FIT. No volver a entrenar para esa prueba. Una sola semilla y
+desarrolloobservado; ningún resultado permite afirmar reserva intacta/plata.

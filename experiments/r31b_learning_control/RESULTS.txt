@@ -1,0 +1,22 @@
+R31B — Controles de aprendizaje FP32 y pares equilibrados
+2026-11-02T22:33:41.041483+00:00
+
+Seis modelos desde cero, arquitectura R31 intacta. Tres semillas por brazo.
+Entrenamiento 341.2s, GPUmax0.943GiB,CPU1.
+Pares reales:dificiles964,generales6042;ambos miembros tienen espectro verdadero.
+FP32_original conserva el curriculo R31. FP32_pairs cambia tras dos epocas identicas
+a consultas reciprocas entre dos candidatas reales. Cambia muestreo/balance/tamano
+de pool conjuntamente;no atribuir diferencias solo a un factor.
+
+Promedios de las3semillas;no ensemble:
+Brazo | fit dificil256 Top1/MRR | validacion141 Top1/MRR | deltaMRRvalidacion frente a espectro intercambiado
+fp32_original | 126.000/0.741536 | 70.000/0.743499 | +0.006698
+fp32_pairs | 129.667/0.749566 | 68.667/0.738771 | -0.001773
+
+Los141casos de validacion seleccionan checkpoints:estos resultados son desarrollo,
+no confirmacion de generalizacion. No se volvieron a puntuar los128de evaluacionR31.
+No nuevos candidatos, no generacion ni resultado de la base completa/Kaggle.
+R27fold0/R21R22sinabrir;sinKaggle/submissions/NIST/modificacionesRSNA.
+
+Auditoria:19pines,7006pares,24metricas dewarmup identicas;CPU/GPU30scores,error4.77e-07.
+Checkpoints y las6evaluaciones fit/validacion reproducidos;control de espectros intercambiados conservado.

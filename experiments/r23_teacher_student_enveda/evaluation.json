@@ -1,0 +1,32 @@
+{
+  "status": "COMPLETE_PAIRED_TEACHER_PILOT",
+  "n": 100,
+  "baseline": {
+    "top1": 98,
+    "top3": 100,
+    "mrr25": 0.99,
+    "recall25": 100
+  },
+  "teacher": {
+    "top1": 93,
+    "top3": 100,
+    "mrr25": 0.9616666666666666,
+    "recall25": 100
+  },
+  "delta_mrr25": -0.028333333333333335,
+  "ci95_identity": [
+    -0.05833333333333334,
+    -0.0016666666666666674
+  ],
+  "ci95_scaffold": [
+    -0.05833548109965636,
+    -0.0017002508073936716
+  ],
+  "corrected": 1,
+  "damaged": 6,
+  "signal_gate_pass": false,
+  "manual_scope": "Top1/Top3 individual; MRR25 manual prefix plus frozen automatic tail",
+  "limitation": "Enveda-180 incremental paired pilot; public pretrained exposure known; no hidden-test or medal estimate",
+  "freeze_sha256": "e8df5791255b1e50d9860acef23bd94611c3206ed290c23bf4099db2e54f9747",
+  "scored_utc": "2026-11-02T05:02:25.979490+00:00"
+}

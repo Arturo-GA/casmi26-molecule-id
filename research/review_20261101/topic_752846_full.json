@@ -1,0 +1,13 @@
+{
+  "topic": {
+    "id": 752846,
+    "title": "Why the visible split says 0.99 and the leaderboard says 0.41: twenty negative results from CASMI26, with controls",
+    "content": "<h3>9.2 The number that should stop you from optimising on the visible split</h3>\n<p>A competition ships two splits. If the visible one is drawn from the same rows as the\nprovided training data, then <strong>a pipeline measured on it is measuring itself.</strong></p>\n<p>We can quantify this, and it is not a small effect.</p>\n<p><strong>The measurement.</strong> We rebuilt one of our own submissions offline — the exact same\npayloads, replayed through the exact same fusion code, producing a <code>submission.csv</code>\nthat matched our submitted file in <strong>400 of 400 rows</strong>. We then scored that file\nagainst the answers, which are present in the provided <code>train.parquet</code> because the\nvisible test rows <em>are</em> training rows.</p>",
+    "author_name": "Marco Pereira",
+    "post_date": "2026-10-26 15:08:02.082000",
+    "votes": -2,
+    "comment_count": 0
+  },
+  "comments": [],
+  "next_page_token": ""
+}

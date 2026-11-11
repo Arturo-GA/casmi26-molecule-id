@@ -1,0 +1,109 @@
+{
+  "status": "PASS_R34_GPU_PREFLIGHT",
+  "utc": "2026-11-03T10:39:54.457216+00:00",
+  "seconds": 137.29700000000594,
+  "initial": {
+    "pretrained": {
+      "loss": 0.711957573890686,
+      "parts": {
+        "fingerprint": 0.2310410737991333,
+        "properties": 0.1869543343782425,
+        "ranking": 2.939621925354004
+      },
+      "top1": 0,
+      "queries": 8
+    },
+    "scratch": {
+      "loss": 0.711957573890686,
+      "parts": {
+        "fingerprint": 0.2310410737991333,
+        "properties": 0.1869543343782425,
+        "ranking": 2.939621925354004
+      },
+      "top1": 0,
+      "queries": 8
+    },
+    "acquisition": {
+      "loss": 0.711957573890686,
+      "parts": {
+        "fingerprint": 0.2310410737991333,
+        "properties": 0.1869543343782425,
+        "ranking": 2.939621925354004
+      },
+      "top1": 0,
+      "queries": 8
+    }
+  },
+  "trained": {
+    "pretrained": {
+      "loss": 0.0003638700000010431,
+      "parts": {
+        "fingerprint": 8.679433085490018e-05,
+        "properties": 0.00027707565459422767,
+        "ranking": 0.0
+      },
+      "top1": 8,
+      "queries": 8
+    },
+    "scratch": {
+      "loss": 0.06519842147827148,
+      "parts": {
+        "fingerprint": 0.011881407350301743,
+        "properties": 0.020166480913758278,
+        "ranking": 0.33150529861450195
+      },
+      "top1": 7,
+      "queries": 8
+    },
+    "acquisition": {
+      "loss": 0.08341264724731445,
+      "parts": {
+        "fingerprint": 0.013647290877997875,
+        "properties": 0.03503204882144928,
+        "ranking": 0.34733307361602783
+      },
+      "top1": 6,
+      "queries": 8
+    }
+  },
+  "cpu_gpu_errors": {
+    "pretrained": {
+      "fingerprint_logits": 0.0007891654968261719,
+      "property_values": 8.273124694824219e-05
+    },
+    "scratch": {
+      "fingerprint_logits": 0.0005006790161132812,
+      "property_values": 0.000301361083984375
+    }
+  },
+  "backbones_updated": true,
+  "metadata_peak_invariance": true,
+  "candidate_permutation_invariance": true,
+  "exact_resume": true,
+  "worst_pair_peaks": 62840,
+  "benchmark_steps": 128,
+  "seconds_per_paired_step": 0.5107846296876914,
+  "projected_training_hours": 7.670566291715549,
+  "parameters": {
+    "pretrained": {
+      "total": 16417911,
+      "trainable": 15545113
+    },
+    "scratch": {
+      "total": 16417911,
+      "trainable": 15545113
+    },
+    "acquisition": {
+      "total": 3078121,
+      "trainable": 3078121
+    }
+  },
+  "peak_allocated_gib": 1.1266913414001465,
+  "peak_reserved_gib": 1.251953125,
+  "code_sha256": "ff622fe4c36ad221080f7933c73ad91231afb851d8c951e586a786eb65933843",
+  "runtime_sha256": "8966975f3f1a4046e1ea00986505bc56b54f8eb02cf7c5eaea02d541b97df087",
+  "config_sha256": "903a83daf673a51a262e8821798ef37caedc4e5c31682f9eae281d333ed83dd2",
+  "prepared_sha256": "dd1a9c0809af94dee4cfe838ea4f75ba7c6414f4d4641508d72254e27444894f",
+  "technical_weights_not_reusable_for_science": true,
+  "confirmation_access": false
+}

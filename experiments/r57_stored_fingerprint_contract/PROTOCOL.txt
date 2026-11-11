@@ -1,0 +1,28 @@
+R57 — Stored fingerprint byte/feature contract before coarse public retrieval
+2026-11-04. ETA15–30min incl.KaggleCPU andlocal verification. NoGPU ortraining.
+
+R56definitiongate rejected directreplacement:1464of4096MorganR2positionsavailable,
+2632missing(allnonzeroinfit),mean18.8%positivefeatureslost on256independentpublic
+structures. No claim that missingbits arezero. Publicseven-family fingerprint
+has10226selectedpositions;rawpublicMorganblockequalsourownonthe256sample.
+
+Potential nextquery-onlyretriever: use availableMorganpositions only as a coarse
+stage,then recompute theFULL4096feature on selectedSMILES and canonicalize final
+rankings. This approximatestheinitialsearch; itisnotmathematicallyequivalentto
+full-modelscoringoverallPubChem. Measure recall andnetbenefitbefore adopting.
+
+Firstverify actualpublicbytecontract,independentofqueryanswers. Hashall12public
+fingerprintcontainers against INDEX.json,verifybaseSMILES/mass/offset hashes
+against R54/R55,andverifyfp_bits.npy againstthepublicpooltable. Select256random
+publicsourcerows(seed57057),plusfirstandlastrowofEVERYstoragepart. NoR10/R55
+oracleSMILES,answerkeys,queries orreservefilesareattachedorread.
+
+KaggleCPU exports packedpublicfingerprints,formulas,status,sourceSMILES,bitselection
+andread-onlysourcehashreceipt. Locally recompute freshpublicseven-familyfeatures
+withRDKit2026.03.3; requireEXACTselectedbitagreement andvalid/invalidstatusmatch.
+AlsoverifyavailableMorganpositions against ourgenerator and declaredbitorder.
+Anyunexplainedmismatch stopsquery-onlyGPUretrieval;donotrepairbytryingpermutations.
+
+This is a technicalpreflight,not a predictiveexperimentorvalidationgain. NoNIST
+spectra/weights,noIDfeatures,no labels,noGPU/submission. LocalCPU1and>=20GiBfree;
+remoteoutput>=2GiB,read-only70+GBassetsnotcopiedtodisk. Oneprivatekernelpush.

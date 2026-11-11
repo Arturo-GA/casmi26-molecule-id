@@ -1,0 +1,93 @@
+{
+  "status": "POSTHOC_DESCRIPTIVE_NO_SELECTION",
+  "utc": "2026-11-04T06:21:14.285526+00:00",
+  "queries": 384,
+  "original_R34_solo": {
+    "n": 384,
+    "mrr25": 0.08110995846438769,
+    "top1": 0.0234375,
+    "top3": 0.07552083333333333,
+    "recall25": 0.4296875
+  },
+  "clean_continue_solo": {
+    "n": 384,
+    "mrr25": 0.08024717620281142,
+    "top1": 0.020833333333333332,
+    "top3": 0.07552083333333333,
+    "recall25": 0.4322916666666667
+  },
+  "condition_dropout_solo": {
+    "n": 384,
+    "mrr25": 0.08440944128044775,
+    "top1": 0.0234375,
+    "top3": 0.07552083333333333,
+    "recall25": 0.4322916666666667
+  },
+  "versus_original_R34_solo": {
+    "mrr25": {
+      "delta": 0.0032994828160600605,
+      "ci95": [
+        -0.008458913180683977,
+        0.017435238273983328
+      ]
+    },
+    "top1": {
+      "delta": 0.0,
+      "ci95": [
+        -0.018116215683698936,
+        0.01869727203839345
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        -0.01282051282051282,
+        0.014165311936646907
+      ]
+    },
+    "recall25": {
+      "delta": 0.0026041666666666665,
+      "ci95": [
+        -0.017341353930259675,
+        0.028302841646932995
+      ]
+    }
+  },
+  "versus_clean_continue_solo": {
+    "mrr25": {
+      "delta": 0.004162265077636322,
+      "ci95": [
+        -0.007118506839747653,
+        0.016907630855885775
+      ]
+    },
+    "top1": {
+      "delta": 0.0026041666666666665,
+      "ci95": [
+        -0.014389007525967699,
+        0.01892774352356371
+      ]
+    },
+    "top3": {
+      "delta": 0.0,
+      "ci95": [
+        -0.01282051282051282,
+        0.014165311936646907
+      ]
+    },
+    "recall25": {
+      "delta": 0.0,
+      "ci95": [
+        -0.019674155029346288,
+        0.02472551741544674
+      ]
+    }
+  },
+  "caveat": "Not preregistered confirmatory contrast; same previously observed external panel. No weights, routing or predictions changed.",
+  "sources": {
+    "experiments\\r39_condition_dropout\\evaluation\\external_metrics.npz": "ecfb689f5f0a86bf84e20080bfd53f0f211a23e5e8a9257647743d3d45df50aa",
+    "experiments\\r37_strong_base_transfer\\evaluation\\per_query.npz": "cab30ecf0155849351156053c7a5f4b6e5afff7645a3870b58a78a2455f59f22",
+    "experiments\\r10_r8_confirmation_0479_gpu\\upload\\labels.json": "7c46ed8ecba0da45cc8a56554beb7290727d9d2d5722547d4de133e2824f2a5c"
+  },
+  "script_sha256": "e392a4c54c84a5d65a0a6924476a3e5ae9c1294b55e1ce11bf3b17c9b7681559"
+}

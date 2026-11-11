@@ -1,0 +1,79 @@
+AUDITORIA PRELIMINAR DE ARQUITECTURA — 4 de noviembre de 2026
+
+Control de trabajo: Arturo pidio apagar los recordatorios automaticos para
+revisar la arquitectura. La automatizacion CASMI esta PAUSED, verificada en la
+aplicacion y en su configuracion. No iniciar nuevos experimentos ni envios durante
+esta revision. R59 ya iniciado puede completar su ejecucion y auditoria; no es un
+bucle de nuevos experimentos. No reactivar el recordatorio sin nueva instruccion.
+
+Lo demostrado por R58 no equivale a demostrar que necesitamos una red mas grande.
+Hay dos problemas separados: perdida de candidatas correctas antes de la lista
+reducida, y mala ordenacion de las candidatas que sobreviven. En el diagnostico
+posterior a predicciones:480respuestas verificadas en ventana de PubChem,331en
+el beam,79enTop25. Entre las133ausentes del contexto anterior:111enventana,
+39enbeam,5enTop25. Los conteos del indice son cotas inferiores verificadas; las
+predicciones no recibieron el export oracular de R55. Panel R10 ya observado,
+Orbitrap/energia desconocida, no una confirmacion nueva ni el test timsTOF.
+
+Arquitectura actual comprobada en codigo:
+- SpectrumFoundation usa Transformer jerarquico:6capaslocales y4globales,
+  ancho320, picos m/z/intensidad y diferencias precursor-pico, condiciones de
+  adquisicion, embeddings de aducto e instrumento. Ya es deep learning.
+- R34 predice4096bitsMorgan radio2sinquiralidad y105propiedades. Entre estas
+  propiedades hay conteos de B,Si,P,Se,Br,I y otros elementos, anillos y grupos
+  funcionales. No es correcto afirmar que no existe ninguna supervision para
+  elementos poco frecuentes o estructuras quimicas.
+- El objetivo R34 suma BCEponderada de huella, SmoothL1depropiedades y0.1por
+  perdida de ranking contra8negativos. Esos objetivos y esa distribucion de rivales
+  deben auditarse frente a la recuperacion de miles de candidatas por consulta.
+- En R58 el filtro inicial solo puede usar1464de4096posiciones compatibles con
+  el indice publico; despues se recalcula la huella completa del beam. El numero
+  de posiciones ausentes no es el porcentaje de informacion quimica perdida.
+- La puntuacion final propia R58 usa producto entre bits candidatos y logits
+  espectrales, mas penalizacion de masa. Las105propiedades no se usan como
+  comprobaciones explicitas en esa puntuacion. Esto no significa que no influyan
+  indirectamente en la representacion compartida entrenada.
+- No hay en esta etapa un comparador explicito de grafo candidato contra picos,
+  ni una justificacion por fragmentos/subgrafos verificable para cada decision.
+  El Transformer puede aprender relaciones no lineales entre picos; la lectura
+  aditiva final no debe confundirse con una evaluacion quimica explicita.
+- El dominio permitido excluye componentes multiples, carga/radicales, tamanos
+  fuera3-100atomospesados y elementos fuera de una lista fija. Algunas exclusiones
+  son decisiones del pipeline, no incapacidad demostrada de la red.
+
+Auditoria del criterio del asistente:
+No se ha demostrado superioridad general del asistente bajo igual informacion,
+base fuerte y candidatos abiertos. Las revisiones previas de casos seleccionados
+y catalogos cerrados no prueban reconstruccion molecular de novo, ni una ventaja
+transferible al test. No usar las explicaciones del asistente como verdad quimica
+o premio de RL sin comprobacion independiente. R23 y las revisiones externas ya
+senalaron exposicion, aliases y diferencias de condiciones en las comparaciones.
+
+Procedimiento observable que se puede auditar, en vez de atribuir el resultado a
+una supuesta intuicion interna:
+1. Comprobar masa/aducto/polaridad y calidad; cuantificar hipotesis de composicion.
+2. Extraer evidencia de picos, diferencias de masas y coherencia entre mediciones.
+3. Para cada candidata real, contrastar evidencia que la favorece y contradice.
+4. Comparar explicitamente isomeros cercanos y elementos poco frecuentes con
+   controles; separar ausencia de informacion de error de modelo.
+5. Medir incertidumbre, recuperacion y ordenacion por separado, con datos y
+   candidatos identicos para maestro y alumno. Registrar decisiones antes de
+   consultar las respuestas; las explicaciones no cuentan como aciertos.
+
+Siguiente revision, sin lanzamiento autorizado durante la pausa:
+Auditar datos disponibles/ausentes, soporte de elementos, representaciones,
+objetivos de aprendizaje, negativos, agregacion de energias/aductos, puntuacion,
+calibracion y validacion. Evaluar si hace falta cambiar arquitectura, cambiar
+objetivo/negativos o reparar recuperacion. Un comparador espectro-grafo y un
+objetivo de isomeros son hipotesis a justificar, no mejoras demostradas. No asumir
+que mayor profundidad o RL resuelven informacion ausente o validacion sesgada.
+
+Fuentes locales consultadas:
+experiments/r32_representation_foundation/foundation_model.py
+experiments/r32_representation_foundation/target_contract.json
+experiments/r34_structural_finetuning/config.json
+experiments/r34_structural_finetuning/runtime.py
+experiments/r58_two_stage_pubchem/r58_local.py
+experiments/r58_two_stage_pubchem/RESULTS.json
+experiments/r58_two_stage_pubchem/POST_AUDIT.json
+experiments/r58_two_stage_pubchem/MASS_CONTROL_REVIEW.json

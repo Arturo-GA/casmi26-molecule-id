@@ -1,0 +1,40 @@
+R9 ACQUISITION ROBUSTNESS — COMPLETE, auditado 2026-10-30.
+https://www.kaggle.com/code/jarturo/casmi26-r9-acquisition-robustness-gpu
+Version1 privada. Tiempo2859.841s (47min40s), nueve modelos,43epocas,2T4.
+
+Hipotesis NO respaldada en esta configuracion. No adoptar ni repetir igual.
+Primary quality_views-clean en741externas con fuentes equiponderadas:
+delta-.00094530, IC95[-.00434565,+.00167317], semillas[-.00444426,
++.00160834,0]. Solo GNPS mejora ligeramente; MassBank y RIKEN empeoran.
+Gate FAIL. No fallo tecnico: todos los modelos y evaluaciones terminaron.
+
+MRR@25 limpio, media tres semillas, NO ensemble:
+Panel        R6congelado     clean       quality      quality_views
+Enveda1000    .785593        .786968      .787006       .787102
+Externas741   .247197        .246456      .245316       .245522
+
+En estres sintetico externo, quality_views .241009 vs control .240505 y
+R6 .242468. Esa leve ventaja frente al control no supera el modelo original
+ni demuestra transferencia a nuevas adquisiciones reales.
+
+Seleccion por validacion limpia Enveda permitia epoca0. Fue elegida en4/9
+modelos, incluyendo los tres brazos de semilla8603. Los restantes eligieron
+epocas1..4. Esto explica diferencias exactamente0 sin implicar fallo o que
+no entrenaron. Early stopping ahorro tiempo respecto al maximo anunciado.
+
+Auditoria PASS:41784rangos,3022152scores,24archivos de prediccion,
+60contrastes/intervalos, hashes y seleccion de epoca solo por validacion.
+Los modelos seleccionados en epoca0 dan scores identicos al congelado.
+Los5223rangos congelados limpios coinciden conR8; pequenas diferencias de
+scores AMP entre experimentos no cambian esos rangos. No se descargaron
+optimizadores ni pesos grandes deR9; siguen en la salida Kagglev1.
+
+Interpretacion: este ajuste sobre el mismo entrenamiento Enveda no mejora
+generalizacion externa. No demuestra que toda aumentacion sea inutil.
+La validacion Enveda puede priorizar objetivos diferentes de la transferencia;
+comprobarlo requeriria una hipotesis y validacion nuevas, no optimizar este test.
+Prioridad actual: confirmar evidencia fisicaR8 en datos nuevos y sobre una
+base comunitaria; no gastar otra GPU repitiendo estas perturbaciones.
+
+PanelR6reutilizado: exploratorio. Sin submission ni nuevo puntaje publico.
+Sin NIST, predictor molecule_id, automatizacion ni pushGitHub.

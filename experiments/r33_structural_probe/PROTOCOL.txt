@@ -1,0 +1,82 @@
+R33 — Sonda estructural con codificadores congelados
+Autorizada por Arturo el 3-nov-2026. Protocolo previo a nuevas predicciones.
+Estimación 45–90 min, GPU local <=6GiB, CPU un hilo, disco libre >=20GiB.
+No R34 completo, nuevas fuentes, submission ni apertura de confirmaciones.
+
+PREGUNTA
+¿La representación preentrenada contiene información sobre subestructuras que
+un lector simple puede extraer mejor que de la misma arquitectura aleatoria
+y de las condiciones de adquisición? Separar esta pregunta de un score Kaggle.
+
+DATOS
+Los datos son exactamente los de R32/R33. Seleccionar por hash 32.768 identidades
+de R33-fit para entrenar lectores y 4.096 para selección interna. Asignar primero
+esqueletos por hash: 10% elegibles para selección interna, resto para fit. Ningún
+esqueleto cruza esas particiones. Las 4.096 identidades R32-development quedan
+para medir las sondas al terminar. Son desarrollo observado, NO confirmación
+independiente: R33 ya seleccionó su checkpoint con pérdidas auxiliares allí.
+El codificador sí vio las moléculas de selección interna durante preentrenamiento;
+no las usará el ajuste del lector. No vio las moléculas/esqueletos de desarrollo.
+
+Usar dos vistas reales fijas por identidad, las del primer plan R33; para desarrollo,
+las mismas vistas ya fijadas en R33. Sin enmascarar durante extracción. Promediar
+las dos representaciones antes del lector. Nunca introducir fórmula/estructura,
+fuente, clave o propiedades verdaderas como inputs. Confirmación R32 de1.024 y
+reservas R27/R21/R22 siguen cerradas. No modificar particiones por resultados.
+
+BRAZOS
+A. Representación de320dimensiones del mejor codificador R33, congelado.
+B. Misma arquitectura en el checkpoint aleatorio inicial R33, congelada.
+C. Representación320 del control de adquisición entrenado en R33, congelada.
+D.22variables de adquisición originales (se rellenan a320 con ceros); diagnóstico.
+Mismo lector lineal en cada brazo:4096logits de huella y105objetivos estructurales.
+Los codificadores no se actualizan. No son cuatro reentrenamientos del modelo grande.
+
+LECTORES
+Media/desviación de features y targets ajustadas exclusivamente en probe-fit.
+Huella Morgan4096 radio2, sin quiralidad, y105targets del contrato R32.
+AdamW lr0.002,weight_decay0.01,30épocas completas,batch256,clip1.0,FP32.
+Mismo orden de identidades en todos los brazos, semilla33334+época. Inicialización
+de pesos a cero; bias de huella al prior fit corregido por el peso positivo.
+BCE con peso positivo sqrt((1-f)/f), limitado a[1,15]; SmoothL1 para log1p de
+propiedades estandarizadas. Peso1 cada tarea. No se ajustan hiperparámetros en
+desarrollo. Se entrenan las30épocas; elegir checkpoint con selección interna cada
+5épocas, por BCE sin ponderar de logits corregidos + SmoothL1, normalizadas por
+sus valores iniciales. La corrección de logits resta log(peso positivo).
+Bits constantes quedan en el prior. Propiedades constantes quedan en su media.
+
+MÉTRICAS PREDEFINIDAS
+- Huella: BCE/Brier por identidad; AP macro en bits con >=20 positivos y negativos
+  en probe-fit y ambas clases en desarrollo; prevalencia como referencia.
+- Propiedades: error log-estandarizado por objetivo; AP de presencia en motivos
+  RDKit usando sus scores de recuento. Informar soporte e indefinidos; no llamar
+  probabilidad calibrada a una salida de regresión. Elementos por separado.
+- Diagnóstico condicionado a fórmula verdadera: ordenar candidatas del catálogo
+  R32 fit+development (117.324 estructuras) con esa misma fórmula, por verosimilitud
+  Bernoulli de huella. Usar logits corregidos; las contribuciones comunes cancelan.
+  La respuesta está en el catálogo por construcción. Esto NO es recuperación
+  abierta, score de competencia ni evaluación sobre la base0.479.
+  Incluir solo consultas con >=2 candidatas para comparar MRR@25/Top1/Top3.
+  Empates con tolerancia1e-6 reciben puntuación esperada, no desempate por clave.
+  Reportar tamaño de pools, techo por colisiones de huella y estrato con un rival
+  de igual fórmula/esqueleto y TanimotoMorgan>=0.65 dentro de ese catálogo.
+- Control de evidencia permutada: permutar representaciones entre identidades
+  de desarrollo con igual fórmula y misma firma de aductos/instrumento/energía
+  (energía en intervalos5eV). Publicar tamaño; si es pequeño, diagnóstico limitado.
+- IC95 descriptivo por bootstrap de scaffold_group,5000réplicas, para diferencias
+  de BCE y MRR. Una semilla/codificador; no confundir desarrollo con confirmación.
+
+DECISIÓN
+Para afirmar evidencia útil hacia R34: mejora de AP macro de huella frente a B y C
+y mejora de MRR condicionado frente a ambos con IC95 positivo. Si solo mejoran
+propiedades gruesas, reportarlo y no afirmar discriminación de isómeros.
+Si hay ganancia frente al aleatorio pero no frente a adquisición, el aporte químico
+adicional no está establecido. No reducir este juicio a una BCE dominada por ceros.
+No ampliar ni afinar después de ver desarrollo. Interpretar un negativo como límite
+de esta representación/lector/presupuesto, no como refutación general del DL.
+
+AUDITORÍA
+Verificar hashes de checkpoints/código/inputs, particiones y alineación de etiquetas,
+predicciones CPU/GPU del lector, fórmulas y rangos, recomputación de métricas y
+controles. Guardar intentos fallidos; no reutilizar pesos técnicos. Ningún módulo
+del codificador cambia durante extracción o entrenamiento de lectores.

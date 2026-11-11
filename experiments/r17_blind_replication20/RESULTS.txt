@@ -1,0 +1,28 @@
+R17: SEGUNDA PRUEBA CIEGA — COMPLETE_AUDITED
+2026-11-01T21:44:06.039200+00:00
+
+20 identidades nuevas / 47 espectros / 313 candidatos. Sin repetir identidades, fórmulas ni esqueletos del reservorio R16 completo.
+Modelos propios R6+R8+R13 congelados; sin entrenamiento. A fijada antes de ver rankings R13; B fijada antes de abrir respuestas. No búsquedas de identidad.
+
+R13_8601: top1 7/20; top3 13/20; MRR@25 0.520355
+R13_8602: top1 8/20; top3 15/20; MRR@25 0.590510
+R13_8603: top1 5/20; top3 12/20; MRR@25 0.451820
+A: top1 10/20; top3 17/20; MRR@25 0.656798
+B: top1 11/20; top3 17/20; MRR@25 0.701441
+chemical_coverage: top1 8/20; top3 16/20; MRR@25 0.602632
+three_seed_rrf: top1 6/20; top3 13/20; MRR@25 0.505952
+
+A frente a cobertura: corrigió B26/B27, ningún acierto dañado. Mecanismos propuestos, no experimentalmente demostrados.
+B frente a A: corrigió B31/B38; dañó B37. B34 empeoró del puesto3 al7.
+B21: respuesta ausente del pool por error observado +11.761ppm frente a ventana +/-10ppm. Sí existe en catálogo original. Contada como fallo en todos los denominadores; no se cambió el pool.
+Confianza A: alta8/8,media2/3,baja0/9. B: alta8/8,media1/3,baja2/9. Confianza cualitativa NO calibrada.
+40 casos acumulados: A22/40top1 y32/40top3; B22/40top1 y36/40top3; cobertura17/40top1. Cinco correcciones A-cobertura incluyen un desempate arbitrario acertado enR16/B19.
+No es una mejora medida sobre MIDX0.479 ni un puntaje Kaggle. Muestra elegida por ambigüedad, no estimación de test oculto o medalla.
+La semilla principal fijada antes obtuvo7/20; otras8/20 y5/20. No seleccionar comparador a posteriori.
+
+Auditoría: 5859 comprobaciones de ranking/picos PASS; 24 controles de encoder con deriva0;8192 coincidenciasCPU/GPU. Firmas de predicciones intactas. HTMLdesktop/mobile320px/filtros/43dibujosPASS y visualmente inspeccionado.
+Recursos: preparaciónCPU1hilo; físicaGPU16.234s + inferencia18.422s; pico0.189GiB. GPUlocal observada0% al terminar. Sin nuevo notebookKaggle,submission,GitHubpush,automatización ni publicación web.
+R10 separado, no se inspeccionaron sus resultados ni se cambió su ejecución. Sus etiquetas se leyeron automáticamente solo para exclusiones de preparación.
+Informe local: REPORT.html. Expedientes originales y razones de ambas fases incluidos. Las notas posteriores se distinguen de las decisiones ciegas.
+
+Siguiente paso PROPUÉSTO, NO INICIADO: convertir precisión de masa/composición de varios productos y recuperación por calidad en variables reproducibles; desarrollo y evaluación nuevos de >=200moléculas sobre baseline comunitario completo. Los40casos pasan a desarrollo, no nueva confirmación.

@@ -1,0 +1,61 @@
+R18 — 30 casos de elementos poco representados — COMPLETO Y AUDITADO
+2026-11-01T22:15:42.513997+00:00
+
+Revisión solicitada por Arturo antes de entrenar. No se entrenó ningún modelo.
+Se revisaron 30 identidades, 53 espectros y 285 candidatos. Sin consultar respuestas hasta sellar A y B.
+29 casos estrictos sin solapamiento de identidad/fórmula/esqueleto con las exclusiones declaradas; 1 Se diagnóstico con esqueleto acíclico compartido, excepción previa.
+No es reconstrucción de novo, comparación MIDX0.479, estimación Kaggle ni demostración de medalla.
+
+RESULTADOS (primera opción / entre tres / MRR@25)
+R13_8601: 14/30 | 21/30 | 0.600163
+R13_8602: 17/30 | 23/30 | 0.676364
+R13_8603: 14/30 | 20/30 | 0.589151
+A: 26/30 | 26/30 | 0.873333
+B: 26/30 | 26/30 | 0.872222
+chemical_coverage: 24/30 | 24/30 | 0.810504
+three_seed_rrf: 16/30 | 20/30 | 0.637460
+
+A-cobertura: +2 aciertos (E13 y E25), cero daño. Ambos son siloxanos cíclicos de la misma familia. Prueba pareada descriptiva p=0.5.
+B-A: cero aciertos corregidos o dañados; tres cambios de primeras opciones de baja confianza. E04 pasó de rango5 a6.
+Confianza A/B: alta23/23, media2/2, baja1/5. No son probabilidades calibradas.
+
+CONTROL DE SESGO POSTERIOR — CAMBIA LA INTERPRETACIÓN
+Después de corregir se diseñó un control que conoce la selección del panel: restringe candidatos a cualquiera de P/B/Si/Se/I y elige la mejor cobertura.
+Ese control obtiene27/30. No es preregistrado ni un modelo general; en test no sabemos que una consulta lleva esos elementos.
+21/30 casos tienen solo un candidato con cualquiera de esos elementos; 10/30 tienen solo dos candidatos; 23/27 respuestas recuperadas no tienen rival de la misma fórmula.
+Por ello26/30 no demuestra generalización ni superioridad química sobre el conocimiento del panel. Es un diagnóstico útil, no confirmación de modelo.
+No acumular porcentajes con R16/R17: distribución y dificultad distintas.
+
+POR ELEMENTO: A / cobertura / R13 principal
+P:11/11 |11/11 |7/11; I:10/12 |10/12 |6/12; Si:3/4 |1/4 |0/4; B:1/2 |1/2 |0/2; Se:1/1 |1/1 |1/1.
+Sin Se: A25/29, cobertura23/29, R13principal13/29. Se/B/Si insuficientes para fiabilidad por elemento.
+
+FALLOS
+E08(yodo): candidata real existe en catálogo grande, pero diferencia+17.932ppm fuera de±10. Precursor328.0 compatible con redondeo.
+E24(yodo): candidata real existe, diferencia+15.019ppm fuera de±10. Causa del desfase no demostrada.
+E27(boro): diferencia−18.010500Da, compatible con [M+H−H2O]+ anotado como[M+H]+. Hipótesis posterior, sin cambiar pool ni dar crédito.
+E04(silicio): candidata presente, pero productos pequeños e inespecíficos. Fallo conservado, abstención registrada antes.
+
+EXPOSICIÓN DE LOS MODELOS
+R6: cero consultas positivas con P/B/Si/Se/I entre42998. No significa cero exposición del sistema completo.
+R6 candidatos negativos elegibles únicos: P474/B18/Si19/Se1/I86. No es registro de muestreo efectivo.
+R13 entrenamiento auxiliar de familias: P51/B5/Si2/Se1/I34 entre9677moléculas.
+14/30 identidades R18 estaban como candidatos negativos elegibles R6; sus espectros no eran consultas positivas.
+Novedad y separación se refieren a consultas/identidades supervisadas del protocolo, no ausencia absoluta de estructura en el catálogo.
+
+SIGUIENTES PASOS PROPUESTOS, NO INICIADOS
+1. Auditar recuperación por precisión de precursor/aducto y detectar posibles pérdidas de agua, con reglas fijadas fuera de estos30casos.
+2. Automatizar hipótesis de fórmulas de fragmentos, error de masa, conservación elemental y series de fragmentación. El piso actual0.005Da es amplio para picos pequeños.
+3. Confirmar en>=200consultas nuevas mezclando comunes/raras sin revelar grupo; incluir isómeros y señales de fondo, separar identidad y familia/esqueleto.
+4. Comparar cada señal y el baseline público completo. Solo después decidir entrenamiento de reordenador o GNN; RL no es la primera inversión respaldada.
+Los30yaobservados quedan para diagnóstico/desarrollo, no reutilizarlos como confirmación.
+
+RECURSOS Y AUDITORÍA
+CPU1núcleo/hilo. GPUlocal solo inferencia:15.829s físico+17.875s redes, pico0.1813GiB.
+24controlesencoderderiva0;8192coincidenciasCPU/GPU;5289comprobacionesrango/pico;53vistasalineadas.
+Preflight inicial detectó arrays de picos insuficientes; se arregló filtrando todos los elegibles antes de la selección final y antes de GPU.
+Sin entrenamiento/Kaggle/submission/NIST/GitHub/automatización/publicación. R10 separado, sin consultar resultados.
+REPORT.html:30expedientes,50estructurasSVG,razonamientos A/B originales,datos completos conservados,diagnóstico y roadmap.
+QA escritorio1280px y móvil320px:PASS, sin desbordamiento, todos los filtros y navegación correctos.
+implementation_manifest.json es instantánea inicial de copia de scripts; unblind_event.json fija los hashes reales previos a abrir respuestas.
+Artefactos posteriores y reportes se identifican como post-hoc; decisiones/protocolo/pools permanecen intactos.

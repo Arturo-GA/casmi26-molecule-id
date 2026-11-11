@@ -1,0 +1,73 @@
+R39 — continuación pareada con ausencia de metadatos
+4 noviembre 2026. Autorización de Arturo: completar todo el ciclo R30-R39.
+R38 auditado activa esta rama por caída MRR >=.02 con IC95 superior <0.
+
+Pregunta: ¿enseñar explícitamente la ausencia de energía/instrumento mejora
+la tolerancia a esos datos ausentes sin dañar entradas completas, más allá de
+lo que logra simplemente continuar entrenando la red R34?
+No equivale a simular un instrumento nuevo ni a generalizar a química nueva.
+
+Dos brazos: clean_continue y condition_dropout. Ambos parten exactamente del
+checkpoint R34 pretrained best_internal. Misma arquitectura, objetivos, orden
+de identidades, dos vistas reales, negativos y cantidad de actualizaciones.
+Se ajusta toda la red espectral y cabezas FP4096/105 propiedades, manteniendo
+congeladas las cabezas de pretexto no utilizadas, igual R34. No nueva red RL.
+
+Fit: 32768 identidades de R34 fit106531, elegidas por hash SHA256 R39-fit|key.
+Dos épocas de identidad. Filtrar las épocas originales R34 0 y 1 manteniendo
+orden, pares y ocho negativos originales; TODOS los negativos pertenecen a fit.
+131072 presentaciones espectrales por brazo. Las estadísticas/priores del fit
+R34 se conservan; no recalibrarlas con interno/desarrollo ni etiquetas externas.
+Identidades/esqueletos disjuntos de interno y desarrollo según R34.
+
+Tratamiento: por identidad y época escoger uniformemente una de cuatro
+condiciones (original, ocultar CE, ocultar instrumento, ocultar ambos), con
+semilla 39039+época. Aplicar la misma condición a ambas vistas de esa identidad.
+Ocultar CE pone conditions[:,1:5]=0. Ocultar instrumento pone instrument=0.
+Precursor/aducto/polaridad/todos los picos permanecen iguales. La ausencia es
+un dato legítimo: no inventar energía ni espectros de moléculas modificadas.
+Control recibe esas mismas vistas originales; ninguna vista extra al tratamiento.
+Mismas semillas de dropout de la arquitectura en cada actualización pareada.
+
+AdamW nuevo, lr5e-5, weight_decay.01, calentamiento5%, coseno hasta1e-5,
+gradclip1, FP32 sin TF32. Objetivo R34: BCE ponderado + Huber propiedades +
+.1 CE de candidatos de igual fórmula, temperatura10. Fórmula es solo para
+construir negativos de entrenamiento: NO entra a la red ni a recuperación.
+CPU1/GPUlocal <=6GiB, disco libre>=20GiB, cap2h de entrenamiento con guardado.
+Preevaluación técnica antes del freeze; sus pesos se descartan.
+
+Selección: 1024 identidades internas R34 por hash R39-internal|key, fijas antes
+de entrenar. Recuperación abierta con los mismos pools20ppm de R35/R36.
+Evaluar epoch0,1,2 en original y hide_both. Elegir en cada brazo la mayor media
+MRR de ambas condiciones, SOLO si MRR limpio >= inicial limpio -.01.
+Empates conservan época anterior. Incluir epoch0 permite no adoptar daño.
+Este interno ya fue usado por R34 y R33; no es confirmación independiente.
+No elegir checkpoint con desarrollo externo ni R10 ni LB.
+
+Evaluación final única tras congelar checkpoints/predicciones:
+1) Todas4096 consultas de desarrollo observado R34/R35; cuatro condiciones.
+   Primario: cambio MRR en hide_both de dropout vs clean_continue. Éxito de
+   componente requiere delta>=.02 e IC95 inferior>0, sin perder >.01 MRR ni
+   >.01 Top1 en original frente a continuación limpia Y R34 inicial.
+   Informar comparación con inicial, Top1/Top3/Recall25, elementos raros y
+   metadatos originalmente conocidos/desconocidos. Bootstrap5000 por esqueleto,
+   semilla39039. No selección por esas métricas.
+2) Diagnóstico secundario con fórmula verdadera y candidatos R34 (3556 con
+   competidores): mismo análisis, explícitamente no desplegable.
+3) Transferencia exploratoria al R10/R37 YA OBSERVADO,512consultas/875espectros:
+   inferir cada nuevo checkpoint sobre todos los espectros reales, promediar.
+   Conserva pools/slots protegidos y ausencias del R37. RRF offset3 y peso
+   FIJO .10 para cada brazo, preestablecido antes de entrenar. Sin rejilla,
+   sin nuevos pesos elegidos con las128/384 respuestas. Informar las384
+   históricas y512, vs base0.479 local y vs red R34 al MISMO peso .10.
+   Solo FP para este test, sin masa ni nuevos desempates numéricos.
+   Ninguna adopción pública si no mejora significativamente frente a la base
+   Y la red inicial con mismo peso; aun si mejora, requiere validación fresca.
+
+No usar datos/pesos NIST, ID exploit, test con respuestas ni reservas selladas
+R32/R27fold0/R21/R22. No acceder a esas reservas ni generar submissions.
+La propia lista de fuentes públicas ya contiene estructuras del desarrollo;
+no llamar química nueva a esa evaluación. 384 R10 ya observadas, NO reserva nueva.
+Guardar checkpoint/optimizador/RNG para trazabilidad y no reintentar en automático.
+Al terminar auditar, informar positivos y negativos, cerrar el ciclo R30-R39 y
+dejar el siguiente programa propuesto, sin lanzar R40 por esta autorización.

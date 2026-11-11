@@ -1,0 +1,24 @@
+R49 FROZEN_RELIABILITY_TIMSTOF_COMPONENT_NOT_ESTABLISHED
+Observed timsTOF development; retained Sanpier component, NOT full0.480.
+queries=312,scaffolds=310,rare=0
+heldout uniform: {'n': 312, 'mrr25': 0.6340460514537417, 'top1': 0.5160256410256411, 'top3': 0.7019230769230769, 'recall25': 0.9519230769230769}
+heldout context: {'n': 312, 'mrr25': 0.6272306138327066, 'top1': 0.5096153846153846, 'top3': 0.6826923076923077, 'recall25': 0.9455128205128205}
+heldout per_view: {'n': 312, 'mrr25': 0.6334314587019845, 'top1': 0.5224358974358975, 'top3': 0.6858974358974359, 'recall25': 0.9487179487179487}
+heldout metadata: {'n': 312, 'mrr25': 0.6314465678823749, 'top1': 0.5160256410256411, 'top3': 0.6858974358974359, 'recall25': 0.9455128205128205}
+refit uniform: {'n': 312, 'mrr25': 0.6376507789825174, 'top1': 0.5096153846153846, 'top3': 0.717948717948718, 'recall25': 0.9583333333333334}
+refit context: {'n': 312, 'mrr25': 0.6213295261987142, 'top1': 0.49038461538461536, 'top3': 0.7115384615384616, 'recall25': 0.9519230769230769}
+refit per_view: {'n': 312, 'mrr25': 0.6202937265518127, 'top1': 0.48717948717948717, 'top3': 0.717948717948718, 'recall25': 0.9487179487179487}
+refit metadata: {'n': 312, 'mrr25': 0.63119198834483, 'top1': 0.5, 'top3': 0.7243589743589743, 'recall25': 0.9487179487179487}
+long uniform: {'n': 312, 'mrr25': 0.7997630142921432, 'top1': 0.7083333333333334, 'top3': 0.8717948717948718, 'recall25': 0.9871794871794872}
+long context: {'n': 312, 'mrr25': 0.7890141922452443, 'top1': 0.6858974358974359, 'top3': 0.8717948717948718, 'recall25': 0.9807692307692307}
+long per_view: {'n': 312, 'mrr25': 0.7888915391334608, 'top1': 0.6858974358974359, 'top3': 0.8653846153846154, 'recall25': 0.9871794871794872}
+long metadata: {'n': 312, 'mrr25': 0.7975951834846066, 'top1': 0.7051282051282052, 'top3': 0.8685897435897436, 'recall25': 0.9935897435897436}
+exposed_ensemble uniform: {'n': 312, 'mrr25': 0.7646251124773282, 'top1': 0.6602564102564102, 'top3': 0.8397435897435898, 'recall25': 0.9871794871794872}
+exposed_ensemble context: {'n': 312, 'mrr25': 0.7570380544857355, 'top1': 0.6474358974358975, 'top3': 0.8365384615384616, 'recall25': 0.9839743589743589}
+exposed_ensemble per_view: {'n': 312, 'mrr25': 0.7586445262986553, 'top1': 0.6538461538461539, 'top3': 0.8333333333333334, 'recall25': 0.9839743589743589}
+exposed_ensemble metadata: {'n': 312, 'mrr25': 0.7598147041958068, 'top1': 0.657051282051282, 'top3': 0.8301282051282052, 'recall25': 0.9871794871794872}
+Primary: {'mrr25': {'delta': -0.006815437621035098, 'ci95': [-0.025037282096080877, 0.010775899758510439]}, 'top1': {'delta': -0.00641025641025641, 'ci95': [-0.03821656050955414, 0.02258064516129032]}, 'top3': {'delta': -0.019230769230769232, 'ci95': [-0.04180064308681672, 0.003215434083601286]}, 'recall25': {'delta': -0.00641025641025641, 'ci95': [-0.01929260450160772, 0.00641025641025641]}}
+Correct assignment: {'mrr25': {'delta': 0.009274918979125212, 'ci95': [-0.006912605923359509, 0.024574001995598525]}, 'top1': {'delta': 0.014743589743589745, 'ci95': [-0.010224461374621123, 0.03873324234152254]}, 'top3': {'delta': -0.0019230769230769234, 'ci95': [-0.02278661844484629, 0.018007882999688814]}, 'recall25': {'delta': 0.0019230769230769227, 'ci95': [-0.008333333333333335, 0.01282051282051282]}}
+Guards: {'mrr_effect': False, 'mrr_lower_positive': False, 'top1': True, 'recall25': False, 'all_seeds_nonnegative': False, 'correct_assignment': False, 'not_saturated': True, 'pool_coverage': True}
+Limitations: ['Previously observed outer development; not an untouched confirmation', 'R33 pretraining selected on this development upstream', 'Sanpier retained model identity held out and excluded checkpoint selection, not scaffold held out', 'Refit and long weights were trained on these identities; exposed secondary comparisons only', 'Train+COCONUT existing open pools, not public full0.480 retrieval and no PubChem', 'No rare-atom identities in eligible panel; no rare generalization claim', 'R32 inherited true-mass precursor quality filter', 'No library, FPNet, physical/doc priors or whole0.480 pipeline executed']
+REJECT_UNIVERSAL_R46_WEIGHT_TRANSFER;DESIGN_TARGET_SCORER_RELIABILITY_TRAINING_WITH_UNIFORM_RIVAL

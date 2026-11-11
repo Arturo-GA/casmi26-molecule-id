@@ -1,0 +1,27 @@
+R68: recuperación técnica tras los fallos de integración
+
+La hipótesis y el panel permanecen congelados: comparar la base pública completa
+con una única corrección de masa en la regla carboxyl_CH3. Son las mismas 20
+consultas de desarrollo, con pesos públicos expuestos; no se afirma generalización
+a moléculas desconocidas para todos los modelos ni ganancia de leaderboard.
+
+Engine2 se reutilizará desde sus salidas v2. Ambos brazos ya produjeron archivos
+idénticos: 20 consultas y 727 candidatas exportadas. El compromiso y sus hashes
+están en ENGINE2_CACHE_FREEZE.json. La nueva ejecución registrará que cargó ese
+resultado, la procedencia y el código original; no se presentará como cálculo nuevo.
+
+El filtro PubChem debe permitir que el lector original rechace las filas que
+RDKit no puede interpretar, conservando sus posiciones y priors hasta ese rechazo.
+Esto evita alterar los desempates por índices. Una molécula interpretable pero sin
+identidad sigue provocando un bloqueo. La excepción se limita a esa ventana y al
+rechazo confirmado del lector oficial, sin ampliar las reglas de otros canales.
+
+Antes de otra GPU: revisar las 20 ventanas reales, reproducir cada registro
+problemático, verificar paridad numérica del componente público y auditar la
+integración del resultado compartido. Después ejecutar un solo control completo.
+La variante experimental requiere que ese control termine y pase las comprobaciones
+técnicas. Las respuestas no se consultan hasta congelar ambos resultados.
+
+Un diagnóstico que agota su presupuesto conserva estado INCOMPLETE. Una salida
+normal del proceso por ese motivo no cuenta como validación completa. Las demás
+excepciones siguen siendo errores; nunca se ocultan para hacer pasar el notebook.

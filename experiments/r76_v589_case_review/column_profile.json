@@ -1,0 +1,201 @@
+{
+  "r74": {
+    "queries": 40,
+    "spectra": 137,
+    "fields": {
+      "molecule_id": {
+        "missing": 0,
+        "distinct": 40,
+        "levels": {}
+      },
+      "spectrum_id": {
+        "missing": 0,
+        "distinct": 137,
+        "levels": {}
+      },
+      "ms2_mzs": {
+        "missing": 0,
+        "length_min": 11,
+        "length_max": 1217,
+        "length_median": 199.0
+      },
+      "ms2_normalized_intensities": {
+        "missing": 0,
+        "length_min": 11,
+        "length_max": 1217,
+        "length_median": 199.0
+      },
+      "base_peak_intensity": {
+        "missing": 0,
+        "distinct": 137,
+        "levels": {}
+      },
+      "adduct": {
+        "missing": 0,
+        "distinct": 1,
+        "levels": {
+          "[M+H]+": 137
+        }
+      },
+      "ionization_mode": {
+        "missing": 0,
+        "distinct": 1,
+        "levels": {
+          "positive": 137
+        }
+      },
+      "instrument_type": {
+        "missing": 0,
+        "distinct": 1,
+        "levels": {
+          "timsTOF": 137
+        }
+      },
+      "precursor_mz": {
+        "missing": 0,
+        "distinct": 135,
+        "levels": {}
+      },
+      "collision_energy_orig": {
+        "missing": 0,
+        "distinct": 5,
+        "levels": {
+          "40": 40,
+          "60": 39,
+          "80": 25,
+          "20": 22,
+          "35": 11
+        }
+      },
+      "collision_energy_ev": {
+        "missing": 0,
+        "distinct": 5,
+        "levels": {
+          "[40.]": 40,
+          "[60.]": 39,
+          "[80.]": 25,
+          "[20.]": 22,
+          "[35.]": 11
+        }
+      },
+      "collision_energy_orig_units": {
+        "missing": 0,
+        "distinct": 1,
+        "levels": {
+          "eV": 137
+        }
+      }
+    },
+    "conditions": {
+      "multiadduct": 0,
+      "bipolar": 0,
+      "mixed": 0,
+      "mixed_and_40": 0,
+      "multiple_single": 40
+    }
+  },
+  "local_public_test": {
+    "queries": 400,
+    "spectra": 1213,
+    "fields": {
+      "molecule_id": {
+        "missing": 0,
+        "distinct": 400,
+        "levels": {}
+      },
+      "spectrum_id": {
+        "missing": 0,
+        "distinct": 1213,
+        "levels": {}
+      },
+      "ms2_mzs": {
+        "missing": 0,
+        "length_min": 4,
+        "length_max": 3259,
+        "length_median": 230.0
+      },
+      "ms2_normalized_intensities": {
+        "missing": 0,
+        "length_min": 4,
+        "length_max": 3259,
+        "length_median": 230.0
+      },
+      "base_peak_intensity": {
+        "missing": 0,
+        "distinct": 1205,
+        "levels": {}
+      },
+      "adduct": {
+        "missing": 0,
+        "distinct": 7,
+        "levels": {
+          "[M+H]+": 959,
+          "[M-H]-": 193,
+          "[M+CH2O2-H]-": 31,
+          "[M+Na]+": 22,
+          "[M+NH4]+": 4,
+          "[M+K]+": 2,
+          "[M+Cl]-": 2
+        }
+      },
+      "ionization_mode": {
+        "missing": 0,
+        "distinct": 2,
+        "levels": {
+          "positive": 987,
+          "negative": 226
+        }
+      },
+      "instrument_type": {
+        "missing": 0,
+        "distinct": 1,
+        "levels": {
+          "timsTOF": 1213
+        }
+      },
+      "precursor_mz": {
+        "missing": 0,
+        "distinct": 591,
+        "levels": {}
+      },
+      "collision_energy_orig": {
+        "missing": 0,
+        "distinct": 8,
+        "levels": {
+          "60": 289,
+          "40": 281,
+          "20,40,60": 257,
+          "20": 160,
+          "-40": 81,
+          "-60": 74,
+          "-60,-40,-20": 41,
+          "-20": 30
+        }
+      },
+      "collision_energy_ev": {
+        "missing": 0,
+        "distinct": 4,
+        "levels": {
+          "[60.]": 363,
+          "[40.]": 362,
+          "[20. 40. 60.]": 298,
+          "[20.]": 190
+        }
+      },
+      "collision_energy_orig_units": {
+        "missing": 0,
+        "distinct": 1,
+        "levels": {
+          "eV": 1213
+        }
+      }
+    },
+    "conditions": {
+      "multiadduct": 108,
+      "bipolar": 97,
+      "mixed": 274,
+      "mixed_and_40": 222,
+      "multiple_single": 293
+    }
+  }
+}

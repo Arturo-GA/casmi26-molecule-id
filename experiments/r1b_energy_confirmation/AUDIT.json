@@ -1,0 +1,102 @@
+{
+  "saved_score_recomputation": "PASS",
+  "posthoc": true,
+  "does_not_replace_preregistered_primary": true,
+  "panels": {
+    "r1_energy_isomers/evaluation": {
+      "posthoc_formula_or_scaffold_sensitivity": {
+        "delta_mrr25": 0.01661457310196806,
+        "ci95": [
+          -0.0005505141232488648,
+          0.0345509738093962
+        ],
+        "n_queries": 350,
+        "bootstrap_replicates": 2000,
+        "n_dependency_groups": 294
+      },
+      "candidate_count_mean": 27.3,
+      "instruments": [
+        "timsTOF"
+      ],
+      "gained_top1": 19,
+      "lost_top1": 10
+    },
+    "r1_energy_isomers/riken_transfer": {
+      "posthoc_formula_or_scaffold_sensitivity": {
+        "delta_mrr25": 0.00550728568816804,
+        "ci95": [
+          -0.01898512100256684,
+          0.03261973989506547
+        ],
+        "n_queries": 100,
+        "bootstrap_replicates": 2000,
+        "n_dependency_groups": 64
+      },
+      "candidate_count_mean": 21.31,
+      "instruments": [
+        "LC-ESI-ITFT",
+        "LC-ESI-QQ",
+        "LC-ESI-QTOF",
+        "QTOF"
+      ],
+      "gained_top1": 2,
+      "lost_top1": 2
+    },
+    "r1_energy_isomers/np_diagnostic": {
+      "posthoc_formula_or_scaffold_sensitivity": {
+        "delta_mrr25": 0.019493121257827144,
+        "ci95": [
+          -0.036213807067455646,
+          0.07189399883496522
+        ],
+        "n_queries": 45,
+        "bootstrap_replicates": 2000,
+        "n_dependency_groups": 39
+      },
+      "candidate_count_mean": 22.444444444444443,
+      "instruments": [
+        "timsTOF"
+      ],
+      "gained_top1": 3,
+      "lost_top1": 2
+    },
+    "r1b_energy_confirmation/confirmation": {
+      "posthoc_formula_or_scaffold_sensitivity": {
+        "delta_mrr25": 0.014273412698412698,
+        "ci95": [
+          0.005814680877124766,
+          0.02325928015561197
+        ],
+        "n_queries": 1000,
+        "bootstrap_replicates": 2000,
+        "n_dependency_groups": 782
+      },
+      "candidate_count_mean": 23.894,
+      "instruments": [
+        "timsTOF"
+      ],
+      "gained_top1": 42,
+      "lost_top1": 23
+    },
+    "r1b_energy_confirmation/riken_confirmation": {
+      "posthoc_formula_or_scaffold_sensitivity": {
+        "delta_mrr25": 0.057243383310456475,
+        "ci95": [
+          0.02136653485573523,
+          0.10221077465562756
+        ],
+        "n_queries": 82,
+        "bootstrap_replicates": 2000,
+        "n_dependency_groups": 69
+      },
+      "candidate_count_mean": 16.621951219512194,
+      "instruments": [
+        "LC-ESI-ITFT",
+        "LC-ESI-QTOF",
+        "QTOF"
+      ],
+      "gained_top1": 6,
+      "lost_top1": 0
+    }
+  }
+}

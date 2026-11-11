@@ -1,0 +1,65 @@
+R63-A/B — piloto pareado de distribución de rivales, 5 noviembre 2026 UTC.
+Preparación 30–60 min; entrenamiento/control/evaluación estimados 20–40 min.
+Local CPU1, Torch <=6GiB, disco libre >=20GiB. Un coordinador, sin relanzar
+trabajo completado; sin Kaggle submission, NIST, molecule_id o nuevas reservas.
+
+Pregunta: con el mismo codificador R34 ya entrenado, ¿cambia el aprendizaje
+discriminativo al sustituir rivales uniformes de masa compatible por una mezcla
+que da prioridad a isómeros cercanos? No evaluar arquitectura nueva a la vez.
+R34 ya aprendía sobre ocho rivales de igual fórmula; este piloto cambia el
+contraste a condiciones de recuperación por masa, con control pareado.
+
+Tres comparadores: R34 congelado, A masa, B mezcla. A/B parten exactamente de
+r34_structural_finetuning/models/pretrained_best_internal.pt; AdamW nuevo,
+lr 0.00002, peso decaimiento 0.01, FP32/TF32 apagado. 2400 pasos pareados,
+misma secuencia de consultas, dos mediciones reales, dropout y número de
+candidatos efectivos por consulta. Máximo 16 rivales; si hay menos se usan todos
+sin inventar relleno químico. Mismos auxiliares R34: BCE de huella, Huber de
+propiedades, 0.1 CE de ranking, temperatura 10, clip 1. No barrido de pesos.
+Lotes R34: máximo16 identidades/128 bloques salvo una pareja larga que se
+procesa sola, sin recortar picos. El preflight debe cubrir la pareja más larga.
+
+A: muestra uniforme sin reemplazo del conjunto de identidades fit dentro de
+20ppm de la masa neutra derivada de los DOS precursores/aductos observados.
+B: hasta la mitad del mismo número de rivales se reserva para estructuras
+de igual fórmula, ordenadas por Tanimoto; el resto uniforme del mismo conjunto.
+Todos los rivales B pertenecen también a la ventana observada de A. No dar
+fórmula verdadera al modelo en inferencia. Permutar orden de candidatas/posición
+correcta; no hay features de posición ni identificador. El objetivo se indexa
+con la posición permutada. La fórmula solo selecciona negativos supervisados.
+
+Solo roles fit R34 pueden entrar como consultas o rivales. Excluir identidad
+métrica, identity_group y huella idéntica a la respuesta entre negativos;
+deduplicar alias entre rivales. Registrar cuántos se excluyen. Eliminar parejas
+equivalentes del entrenamiento no autoriza quitarlas de la evaluación.
+Comprobar separación por key/identity_group/scaffold de fit frente a desarrollo.
+El split fue usado previamente: no llamarlo confirmación o totalmente no visto.
+Preentrenamiento R33 incluyó el panel interno; R34 lo usó para elegir checkpoint.
+No leer moléculas/etiquetas de R32 reservado1024, R27 fold0, R21/R22 sellados.
+
+Preflight: igualdad de inicialización y predicciones respecto del checkpoint
+guardado; pérdida y gradientes finitos, normas de cada objetivo y cosenos entre
+ranking y auxiliares; una actualización descartada, sin checkpoint científico.
+Comprobar margen de memoria con el lote de más bloques. Antes de entrenar,
+congelar scripts/config/inputs y conteos de dificultad. Si menos del 20% de
+listas A/B tienen distinto conjunto, no gastar la corrida: rediseñar primero
+el contraste utilizando SOLO el censo fit, documentando la enmienda.
+
+Evaluación fija: 512 identidades internas elegidas por hash de key, sin consultar
+sus predicciones; 128 consultas fit por hash para diagnóstico de aprendizaje.
+Las predicciones se congelan antes del join de respuestas. Evaluación abierta
+con TODO train+COCONUT de R35 en ventana observada 20ppm, sin fórmula-oráculo,
+misma lista para todos los brazos; no insertar la respuesta si faltase.
+MRR@25 primario; Top1, Recall25, ganancias/daños por consulta, tamaño de lista,
+fórmula igual/diferente y épocas/presentaciones/coste. Empates: esperanza uniforme.
+Evaluar al inicio, a paso1200 y a paso2400; NO elegir el mejor momento: el
+endpoint primario es2400. Pasos previos describen aprendizaje/inestabilidad.
+Permutación de espectros compatible dentro de fórmula/condiciones cuando exista
+pareja en el panel interno: control diagnóstico, registrar el tamaño real.
+Sin pareja compatible no afirmar sensibilidad espectral en ese estrato.
+
+No basta un pequeño cambio de MRR de512 para una submission. Informe pareado
+por scaffold; una semilla/piloto no confirma generalización. B debe mostrar
+señal útil frente a A y al congelado sin que la mejora se reduzca al control
+barajado antes de escalar. Si no mejora, guardar refutación y evaluar objetivo
+o representación según gradientes; no aumentar K o tamaño por inercia.

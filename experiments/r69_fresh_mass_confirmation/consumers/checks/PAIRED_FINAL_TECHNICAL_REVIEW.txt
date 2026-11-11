@@ -1,0 +1,57 @@
+R69 — PASS TÉCNICO PAREADO ANTES DE ABRIR RESPUESTAS
+2026-11-06,18:04UTC. Auditoría CPU1/RDKit2026.03.3;86.5s.
+
+Ambos brazos completaron40 consultas/137 espectros. Se recalcularon los hashes
+de los49 archivos declarados por cada brazo, además de cada entrada del payload.
+Los complete/OUTPUT_FREEZE/manifiesto coinciden. También pasó la validación del
+coordinador, complementada aquí con comparación independiente entre brazos y
+revisión de estructuras aceptadas. No se modificó ningún output.
+
+Manifest:
+71b164e1a7ba3f05b186cba3b9573e4f31e98f1c84eabffa976fbbd71f1031dc
+Control complete:
+9920d73de00ab977e658c1180bee7203dc5ec0f0d370b3dbf6339ac183571fe8
+Tratamiento complete:
+408783de9add09bb2d44e9847927b015ee8170750af5e6d0fd82f30ca01d5d93
+
+Igualdad técnica comprobada
+-21 artefactos heredados de Engine2 idénticos: un solo origen nuevo R69,
+1387 candidatas y40 listas no vacías. Ninguna recomputación del consumidor.
+-Fuentes realmente ejecutadas, pesos Engine1, inventario de inputs, prior,
+query/sample, máscara/lookup y semillas/determinismo idénticos.
+-40 listas de candidatas recuperadas idénticas; mismas masas objetivo y padres
+análogos comunes, incluidos similitud, rango, tolerancia y número de pasos.
+-Celda50 original; mismas fuentes PubChem y backfill. ICEBERG/GLACIER cubren
+40 consultas sin errores de estructuras y con todas las candidatas puntuadas.
+
+Intervención científica
+La fuente generation_patch.py conserva SHA
+2da6c1d804127652286107c799870fe54850119486b1a3d802567ebda7004c0a.
+Lectura de su rama mass_delta_only: solo resta2H por aparición de carboxyl_CH3
+en la masa utilizada para encontrar transformaciones. Código de reacción,
+orden, funciones de características, pesos y ranking permanecen fijados.
+Las trazas no muestran rama reverse_order. Los límites6/60/150/800 se respetan.
+En ambos brazos dos consultas alcanzan150 aceptadas y diez padres alcanzan60
+productos; ninguno agota800 aplicaciones. No hay ampliación del presupuesto.
+
+Máscara e identidad
+Se revisaron independientemente3877 candidatas recuperadas y235 padres por brazo,
+además de las1387 candidatas Engine2: cero prohibidas recuperadas. Las comprobaciones
+de todos los canales y ventanas del runtime también permanecen en cero.
+Las40 filas finales tienen25 SMILES válidos y25 claves métricas únicas, alineadas
+con predictions.jsonl y con el sample en el mismo orden. Ocho entradas finales
+pertenecen a identidades retiradas del catálogo, pero todas tienen linaje de
+generación legítima dentro de su propia consulta; no son recuperación por bypass.
+Esta auditoría no identifica cuáles son respuestas correctas.
+
+Cambios descriptivos sin respuestas
+Control1175 propuestas generadas; tratamiento1178. Las tres adicionales llevan
+origen corrected_carboxyl_CH3_mass; las1483 entradas de producto del camino
+original permanecen como ese origen en cada brazo. Cambian2 listas finales y
+ningún líder. Son conteos de diferencias, no exactitud, MRR ni prueba de mejora.
+
+No se abrió ledger, reserva ni mapa consulta-respuesta. Sin red, GPU, entrenamiento,
+submissions o selección basada en outcomes. El PASS permite proceder al cruce
+ciego preinscrito por el custodio bajo autorización del coordinador. No establece
+elegibilidad competitiva: la procedencia upstream del ranker sigue incompleta.
+Recibo estructurado: PAIRED_FINAL_TECHNICAL_REVIEW.json.

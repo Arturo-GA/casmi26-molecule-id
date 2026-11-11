@@ -1,0 +1,53 @@
+R30 — Transferencia diagnóstica de R28 a la base abierta R10 ya calculada
+2026-11-02. Fijado antes de generar nuevas predicciones R28 sobre R10.
+
+MOTIVO
+R29 smoke terminó íntegro26m12s,pero base yR28 acertaron12/12. No demuestra
+ganancia y no justifica gastar una ejecución grande idéntica sobre ese régimen
+sin revisar exposición. R30 reutiliza la base externaR10,que sí tiene errores.
+No se reentrena ni relanza la base. R27/R28modelosfijos,noKaggle/submission.
+
+PANEL Y LÍMITES
+512identidadesR10 ya observadas,128cal+384confirmaciónHISTÓRICA;ahora todas son
+desarrollo reutilizado. No abrirfold0R27 ni reservasR21/R22. No seleccionar pesos
+por sus etiquetas. R10 fue excluido de trainoficial/Sanpier/MSG conocidos;
+exposición de pesos públicos no documentados no se garantiza. La base original
+conserva estadoDEGRADED por rechazos de candidatas ICE/GL,con0errorespredicción:
+su auditoría previa sigue intacta. R30 es diagnóstico,no confirmación.
+875espectros,casi todosOrbitrap,ninguno conCEutilizable.414consultas tienen[M+H]+;
+usar solo esos espectros compatibles,conservar la base en las98otras.
+Primario414compatibles,secundario512completo ysplitshistóricos por transparencia.
+No filtrar casos por éxito,recall,respuesta o señal posterior.
+
+MODELOS Y PUNTUACIÓN PREFIJADOS
+R28completo/lineal/descriptores,tressemillas27011/12/13;R27completo tressemillas.
+Misma enumeración/limpieza R27. No energía imputada al archivo de entrada:
+paraCEdesconocida,integrar uniformemente laspredicciones20/40/60delmodelo,
+promediando también todos los espectros[M+H]+ disponibles. Es una hipótesis
+de marginalización,no tres medidas experimentales ni evidencia de energía real.
+Ensemble=media de scores de las3semillas por candidata.
+Controles:ionesuniformes yR28completo con pesos de coincidencia permutados entre
+iones de cada candidata/energía,con histograma y número de coincidencias intactos.
+Semilla de control por SMILES+energía,fijada porSHA,no por respuesta.
+Solo25candidatos de base,ninguna inyección de verdad. MismoRRFslotporfórmulaR29:
+.70/(3+rango_base)+.30/(3+rango_señal);grupos con candidata no soportada quedan
+sin cambiar. No alterar pesos según resultados;no rejilla.
+
+EVIDENCIA Y DECISIÓN
+Congelar scores antes de leer etiquetas para evaluaciónR30. ReportarMRR@25,
+Top1/Top3,recall,corregidos/dañados,abstenciones,réplicasporsemilla ydescriptores.
+IC95pareados bootstrap por scaffold5000repeticiones. Señal prometedora solo si
+R28supera base,lineal,descriptores,R27inicial,uniforme ycontrolpermutado conIC95
+positivo ymejora frente abase enlas3semillas. Incluso así sería diagnóstico
+posthoc condominio distinto;necesita validaciónprospectiva timsTOF.
+Si falla,guardar modelos/resultados yorientar investigación por el control;
+no abrirreservas para rescatar elresultado ni llamarlo mejora de competición.
+
+AUDITORÍA Y RECURSOS
+R29yaauditado:894seed-scoresCPUreproducenKaggle(error<8e-8),300rankings/fusión
+reconstruidos,masking12identidadesy72referenciasporcanal verificadas.
+R30:pinesR10/R27/R28;matchingdensoindependiente,mismoencoder,preflightR29;
+CPU/GPUmuestra de logits;fusión/reglas/metricsrecalculadas.
+CPUlocal1hilo,GPU5070Tiautorizada,cap6GiB;preparaciónmáximo30min,inferencia20min,
+total60min. Estimación15-25min. IntérpreteTorch existente-I -B,sininstalarRSNA.
+Un proceso secuencial con bloqueoexclusivo;sincoordinadoresantiguos ni automatización.

@@ -1,0 +1,22 @@
+R4-ISOMER-MOTIFS, 2026-10-29.
+https://www.kaggle.com/code/jarturo/casmi26-r4-isomer-motifs-gpu
+Version1 aceptada. Estado RUNNING y preflight CUDA PASS, TeslaT4.
+Tres brazos,2semillas,2637825parametros cada brazo. Hasta24epocas por modelo,
+parada temprana paciencia4. Benchmark6modelos4463.5s (~74min), limite3h.
+El objetivo es reconocer los motivos que distinguen isomeros; comparar con
+aprendizaje de todos los motivos y con mascara de bits barajada.
+29,998train/500val/1000test compartidosR3,87casosdificiles. Formulaoracle,
+sin fuente independiente. No interpretar la validacion como score Kaggle.
+Sin submissions, GPUlocal ni reactivacion de automatizaciones.
+
+R5 tambien preparado y preflightCPU PASS, pero Kaggle rechazo su push inicial:
+maximo2sesionesGPU por lotes, ocupadas porR3/R4. Una cola acotada de un solo
+lanzamiento, experiments/r5_joint_views_gpu/launch_when_slot_free.py, lo iniciara
+al terminar cualquiera. Ver launch_state.json y queue.log; NO duplicar pushes.
+La cola comprueba estado remoto antes de enviar, no reintenta fallos ambiguos y
+caduca en2h desde21:51UTC. No es el antiguo coordinador ni un heartbeat.
+
+Tras finalizar: descargar outputs y ejecutar audit_outputs.py con la carpeta
+del experimento; valida rangos, puntajes, checkpoints y seleccion porvalidacion.
+ACTUALIZACION 2026-10-29 22:00UTC: R5 ya RUNNING y preflightCUDA PASS, version1, tras liberar sesionR3(ERROR). Cola finalizada, sin reintentos pendientes. R4 sigue RUNNING.
+FINAL: COMPLETE y auditoriaPASS. Criterio cientificoNO pasa. VerRESULTS.txt; no queda entrenamiento activo de este experimento.

@@ -1,0 +1,131 @@
+R34 — entrenamiento estructural completo: resultado auditado de desarrollo
+Revision: 2026-11-03T19:07:36.330537+00:00
+Decision: avance positivo de representacion y ranking cerrado en desarrollo.
+Ambos codificadores espectrales superan al control de adquisicion; R33 tambien
+supera a la inicializacion desde cero con el MISMO presupuesto supervisado.
+No se ha medido todavia un incremento sobre la base comunitaria ni en Kaggle.
+
+Ejecucion terminada el3-nov-2026 a13:38Peru, sin errores. Aproximadamente7h53min
+incluyendo inferencia y analisis final; entrenamiento+seleccion interna
+7.8677h.8epocas,54.062pasos conjuntos,
+1.704.496presentaciones de espectros por brazo.106.531identidades de fit,
+4.096de seleccion interna,4.096de desarrollo externo. No se repitio entrenamiento.
+15.545.113parametros activos en cada codificador espectral; control de adquisicion
+3.078.121. GPU5070Ti, pico de entrenamiento1.126GiB, CPU un hilo.
+Los checkpoints elegidos son epoca8 para ambos espectrales y epoca7 para control.
+
+Evaluacion separada del ajuste supervisado
+De4.096identidades,3.556 tienen al menos dos candidatas de igual formula en el
+catalogo R32 de117.324estructuras. La formula es verdadera y la respuesta esta
+incluida por construccion. Ni formula ni identidad entran al predictor.
+Se puntuan candidatas a partir de la huella predicha. Los empates usan su
+expectativa (tolerancia1e-6), de modo que los porcentajes no siempre equivalen
+a un numero entero de aciertos.
+
+Modelo                             MRR@25     Top1     Top3    AP huella  AP motivos
+R33 + entrenamiento estructural   0.649249   48.63%   77.38%  0.074034  0.394056
+Misma arquitectura desde cero     0.508130   33.41%   61.57%  0.048971  0.332606
+Solo condiciones de adquisicion   0.322282   16.85%   38.63%  0.035706  0.257923
+Prior de frecuencias de fit       0.268047   12.24%   32.19%  0.011612  0.135416
+
+Top1: la estructura correcta queda primera. Top3: queda entre las tres primeras.
+MRR resume su posicion. AP de huella/motivos mide discriminacion de etiquetas;
+NO es porcentaje de moleculas correctas ni probabilidad calibrada. Se reportan
+4065bits y74motivos con soporte suficiente.
+
+R33 frente a desde cero: Top1 gana
+15.21puntos porcentuales.
+DeltaMRR +0.141118; IC95 descriptivo por
+scaffold_group [+0.130622, +0.151588].
+R33 frente a adquisicion: deltaMRR +0.326967;
+IC95 [+0.314499, +0.339272].
+El resultado no contradice la sonda R33: aquella solo ajustaba un lector lineal
+sobre pesos congelados. Aqui se actualizaron las capas espectrales y las
+cabezas con supervision estructural y negativos de igual formula. No es una
+ablacion aislada de cada una de esas tareas.
+
+Control de informacion espectral
+En342consultas intercambiables por formula y firma de adquisicion, el MRR de R33
+cae de0.554517 a
+0.113123 al intercambiar espectros.
+Caida 0.441394, IC95
+[0.400574, 0.482559].
+El control de adquisicion no cambia. Esto respalda el uso de informacion
+espectral adicional a las condiciones de medicion; no demuestra razonamiento
+logico, reconstruccion fisica completa ni generacion de moleculas nuevas.
+
+Isomeros cercanos y elementos poco frecuentes
+En56consultas con rival de igual formula, esqueleto y Tanimoto>=0,65, R33 acierta
+16/56primero y41/56entre los3primeros. Desde cero:10/56 y33/56; adquisicion:
+10/56 y26/56. DeltaMRR frente a desde cero +0.109710,
+IC95 [+0.041830, +0.185185].
+Es una mejora positiva en un estrato pequeno, no prueba de resolver todos los
+isomeros de clase2 de la competencia. Se conserva el panel y su definicion.
+
+El grupo raro NO mejora:67consultas con rivales. Top1 R33
+38.68%, desde cero
+42.41%, adquisicion
+43.91%. El Top3 elevado de este grupo se
+da tambien en los controles; sus pools tienen otra distribucion y no prueban
+robustez rara. Soporte real de algunos elementos en fit y desarrollo completo:
+Elemento           Fit    Dev
+atom_count_B        15      0
+atom_count_Si       15      2
+atom_count_P      1906    110
+atom_count_Se        2      1
+atom_count_I       148     16
+Los grupos B/Si/Se son demasiado pequenos para afirmaciones de generalizacion.
+No se incorporaron datos ni pesos NIST ni nuevas fuentes externas.
+
+Alcance de la evidencia
+Las identidades/esqueletos de desarrollo no se entrenaron en R33 ni R34, pero
+este desarrollo ya selecciono el checkpoint auxiliar de R33 y ya se uso en la
+sonda. Por tanto es desarrollo observado, NO confirmacion independiente.
+R34 escogio sus checkpoints solo en las4.096internas, cuyos espectros R33 si
+habia visto sin supervision estructural. Las etiquetas internas no se usaron
+en el ajuste supervisado ni como negativos. Se excluyeron todos sus esqueletos.
+
+El presupuesto supervisado fue igual; el coste total no. R33 tuvo ademas4h29min
+de preentrenamiento. Una semilla por codificador, sin repeticion estadistica de
+entrenamientos. Ambos codificadores eligieron la ultima epoca: no se demuestra
+convergencia ni que el brazo desde cero no pueda mejorar con mas presupuesto.
+No se comparan estos MRR con0.479publico: son problemas/evaluaciones distintos.
+No se conoce recall fuera del filtro de formula ni rendimiento cuando falta la
+respuesta en el catalogo. No implica medalla ni resuelve generacion clase3.
+Las reservas R32de1024, R27fold0 y R21/R22 permanecen sin abrir.
+
+Verificacion de resultados completada
+- 62hashes de codigo/inputs/fuentes y9de predicciones.
+- Seleccion de checkpoints reproducida desde las curvas internas; bitacora
+  de548eventos,54.062pasos y1.704.496presentaciones consistente.
+-32.768rankings normales/permutados y16.384perdidas recalculados por otra
+  implementacion; AP de todas las etiquetas reportables contrastada con sklearn.
+-10intervalos por bootstrap de5.000remuestreos reproducidos por pesos de grupos.
+- Checkpoints iniciales cotejados con R33 original/preentrenado; cabezas iguales;
+  cambios de pesos del codificador y seleccion de epocas verificados.
+- 150consultas reproducidas en GPU,
+  24en CPU, incluyendo cambio de lotes/padding y pares mas largos.
+  Predicciones GPU consistentes con los archivos guardados. Sin actualizar pesos.
+- Advertencia numerica CPU: la tolerancia original de logits no pasa en todos
+  los brazos (todos pasan: False). No se amplio esa
+  tolerancia ni se modificaron predicciones. Consultas CPU con algun cambio
+  del orden completo: 1/24.
+  El detalle distingue cambios de orden de cambios en el rango de la respuesta.
+  En la muestra revisada, el unico cambio de orden pertenece al control desde
+  cero (consulta223,195candidatas); la respuesta sigue en rango14. No cambian
+  Top1,Top3 niMRR de ninguna de las24consultas CPU comprobadas. El maximo
+  desplazamiento de logits del principal es0,00433; diferencia maxima de su
+  probabilidad sigmoid0,000283. Son observaciones de la muestra, no una garantia.
+  Desactivar la ruta fusionada
+  de atencion no elimino la diferencia; su causa exacta no esta establecida.
+  No afirmar equivalencia numerica entre dispositivos fuera de la muestra.
+  Ver checks/cpu_numeric_diagnostics.json y los intentos originales conservados.
+- Primera implementacion del auditor AP resulto lenta por copias de columnas
+  de sklearn; se detuvo SOLO ese auditor CPU y se uso la misma metrica binaria
+  por columna. Intento conservado; no cambio de experimento ni resultados.
+Esto es verificacion reproducible de calculos por este agente, NO una revision
+externa independiente. Todos los detalles estan en checks/completed_*json.
+
+Siguiente paso propuesto: R35, medir recuperacion abierta sin formula verdadera
+y aporte incremental sobre la base fuerte. No se lanzo otro experimento ni
+submission al completar R34. GPU liberada despues de la comprobacion.

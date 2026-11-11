@@ -1,0 +1,67 @@
+R67B — acceso a referencias desde ctxlib/familias, auditoría estática prelaunch
+5 noviembre 2026. Sin predicciones, etiquetas, lectura de panel ni ejecución GPU.
+
+Conclusión: no encontré un consumidor activo que recupere identidades desde un
+Pool/Library alternativo eludiendo P.window y la compactación CSR del componente
+Engine1. Es una conclusión de flujo de código; no sustituye sus comprobaciones
+runtime ni certifica el resto de la base .480, que este componente no ejecuta.
+
+Fuentes públicas nuevas pequeñas, descargadas individualmente y verificadas
+contra el MANIFEST exacto de attributed-v4g-reproduction-assets:
+- ctxlib.py, 20737 bytes,
+  c050e4b0ac937a7d65fa14ac55c6904e2232cb077830a20b653ac6df22922943
+- fams/model_views.py, 3492 bytes,
+  aa964b12265bb70144d2d653b600a7f1a4972829032274bab76ea9e39afd7e79
+- fams/fragnet.py, 46806 bytes,
+  d0952d34d227013b8486eff36c30a4233f491d2e32c3f816b9d000c493b7234e
+Recibos: CTXLIB_SOURCE_PIN.json, FAMILY_SOURCE_PINS.json.
+URL https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+Cache: research/r67_class3_generation_audit/public_source/casmi26-v4b-models/code/fe_v4/.
+
+Flujo revisado
+
+1. component_runner compacta caches tras celda36 y antes de cargar L/E/V en37.
+   Después instala P.window antes de llamar a V.run. Es relevante que el banco
+   de representantes de E se construya con la biblioteca ya compactada.
+2. v1engine.V1FE utiliza ctxlib.resources_from_engine(E), no Resources(). Este
+   método usa Resources.__new__ y comparte E.L, E.pool, E.train_fp y E.cfg. No
+   carga un segundo Pool ni Library y P.window modificado afecta al mismo objeto.
+3. Engine.run y Engine.candidates consultan P.window tanto en ventana normal como
+   en fallback y para el conjunto excluido durante generación. Library.window y
+   análogos acceden al L compactado. Propagación usa train_fp indexado por an_sid.
+4. QueryView.an_fp y an_smiles usan exclusivamente an_sid; sus candidatos proceden
+   de C.pid o de la propuesta generada. No búsqueda global adicional por verdad.
+5. analog_struct carga tablas estructurales completas pero solo consulta filas
+   de candidatos por pid admitido y referencias por an_sid. Para pid<0 calcula
+   graph_all(SMILES), no recupera la fila original por identidad de la respuesta.
+6. frag2 y fragnet usan tablas por pid admitido; los generados se fragmentan desde
+   SMILES. model_views utiliza las huellas de candidatas y logits del espectro.
+7. derivation consulta apoyos (parent_sid, combo) registrados por el generador y
+   L.struct_smiles de esos padres. Sus tablas de prior entrenadas permanecen;
+   no constituyen una consulta nueva del catálogo por respuesta.
+8. ctxlib contiene utilidades offline (BaseRows, iter_views, load_meta_all,
+   Resources constructor normal). No se llaman en V1FE.run ni en este runner.
+   Su mera presencia en el módulo no significa que se carguen etiquetas.
+
+Condiciones y refuerzo sugerido
+
+- mask.audit_run debe conservarse fail-fast para todo an_sid/parent_sid y toda
+  candidata recuperada pid>=0. Las propuestas pid<0 que reconstruyan una identidad
+  retirada deben seguir permitidas y con lineage íntegro; vetarlas invalidaría
+  precisamente la prueba de generación.
+- La poda P.key2pid actual filtra solo claves presentes en keys/raw; no recorre
+  el pid/SMILES para retirar cualquier alias restante. No encontré uso de key2pid
+  en los consumidores activos inspeccionados. Fortalecerla con forbidden(smiles,
+  key) por valor sería defensa ante futuros consumidores, no corrección de una
+  fuga activa demostrada. No exige compactar arrays del pool ni renumerar pids.
+- Conservar los índices sid/pid de tablas estructurales: la compactación necesaria
+  es de espectros CSR; renumerar estructuras rompería fingerprints y recursos.
+- El runner debe mantener alcance ENGINE1_COMPONENT_NOT_FULL0480. No se auditan
+  aquí PubChem, Engine2, simuladores o fusión completa, ni se elimina exposición
+  de pesos/prior públicos. Retirar referencias no equivale a novedad total.
+- La derivation family conserva su gramática derive6 y prior entrenado; las
+  reparaciones de generación no deben presentarse como reentrenamiento de esas
+  familias. La evaluación debe separar propuesta válida de puntuación/ranking.
+
+Esta revisión leyó component_mask.py/component_runner.py y fuentes públicas
+estáticas. No leyó reference_mask.json, queries, roster ni respuestas del piloto.

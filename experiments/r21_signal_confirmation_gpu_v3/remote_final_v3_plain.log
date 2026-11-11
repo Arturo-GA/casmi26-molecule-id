@@ -1,0 +1,209 @@
+PAYLOAD VERIFIED {"status": "PASS", "mode": "kaggle_expanded_archive", "flat_files_checked": 34, "archive_members_checked": 40, "source_manifest_sha256": "67f149a72bf9f510457439e997071e680ff247b22ba8a570e1b07e790d793b85", "all_content_hashes_preserved": true}
+RECOVERY PAYLOAD VERIFIED 25 files
+STAGE START 00_public_preflight limit_seconds 900
+PROGRESS 00_public_preflight 0.5 min Official-metric RDKit: 2026.03.3
+STAGE COMPLETE 00_public_preflight 37.93583719500003
+STAGE START 00a_recovery_preflight limit_seconds 300
+STAGE COMPLETE 00a_recovery_preflight 3.9741779279999605
+STAGE START 01_signal_and_training_preflight limit_seconds 300
+STAGE COMPLETE 01_signal_and_training_preflight 8.937754787000017
+STAGE START 01b_training_path_preflight limit_seconds 600
+STAGE COMPLETE 01b_training_path_preflight 27.440458293000006
+STAGE START 02_public_baseline limit_seconds 14400
+PROGRESS 02_public_baseline 0.5 min Official-metric RDKit: 2026.03.3 |   done in 0 s | в–¶ Public 0.465 pipeline
+PROGRESS 02_public_baseline 1.0 min   вњ“    0.4 min   Documentation prior table                       3 s |   вњ“    0.5 min   Natural-product panel                           1 s |   вњ“    0.5 min   Natural-product knowledge table                 2 s
+PROGRESS 02_public_baseline 1.5 min   вњ“    0.5 min   Natural-product knowledge table                 2 s |   вњ“    1.2 min   Datasets, priors and wheels                    40 s |   вњ“    1.2 min   Engine 2 В· two rankers                         3 s
+PROGRESS 02_public_baseline 4.0 min   вњ“    1.2 min   Datasets, priors and wheels                    40 s |   вњ“    1.2 min   Engine 2 В· two rankers                         3 s |   вњ“    3.6 min   Engine 1 В· library, pool, spectrum cache      141 s
+PROGRESS 02_public_baseline 4.5 min   вњ“    1.2 min   Engine 2 В· two rankers                         3 s |   вњ“    3.6 min   Engine 1 В· library, pool, spectrum cache      141 s |   вњ“    4.1 min   Engine 1 В· models and rankers                 34 s
+PROGRESS 02_public_baseline 27.0 min   вњ“    4.1 min   Engine 1 В· models and rankers                 34 s |       errors 0 | popularity re-ranked lists 470 |   вњ“   26.7 min   Engine 1 В· candidate lists                 1,353 s
+PROGRESS 02_public_baseline 27.5 min   вњ“   26.7 min   Engine 1 В· candidate lists                 1,353 s |   вњ“   26.9 min   GLACIER + ICEBERG forward models               14 s |       merge stats {'untouched': 8, 'gentle': 301, 'aggressive': 171, 'no_pc': 0, 'promoted': 316}
+PROGRESS 02_public_baseline 30.5 min   вњ“   26.9 min   GLACIER + ICEBERG forward models               14 s |       merge stats {'untouched': 8, 'gentle': 301, 'aggressive': 171, 'no_pc': 0, 'promoted': 316} |   вњ“   30.0 min   Two-engine fusion                             186 s
+PROGRESS 02_public_baseline 33.5 min       merge stats {'untouched': 8, 'gentle': 301, 'aggressive': 171, 'no_pc': 0, 'promoted': 316} |   вњ“   30.0 min   Two-engine fusion                             186 s |   вњ“   33.2 min   Metric audit and safe tail                    192 s
+ularity re-ranked lists 470
+  вњ“   26.7 min   Engine 1 В· candidate lists                 1,353 s
+  вњ“   26.9 min   GLACIER + ICEBERG forward models               14 s
+      merge stats {'untouched': 8, 'gentle': 301, 'aggressive': 171, 'no_pc': 0, 'promoted': 316}
+  вњ“   30.0 min   Two-engine fusion                             186 s
+  вњ“   33.2 min   Metric audit and safe tail                    192 s
+  вњ“   39.1 min   Metric-identity fusion                        351 s
+      Traceback (most recent call last):
+rg 1: 131072 spectra, 7943857 peaks, total peaks 16000328, 23s
+rg 2: 131072 spectra, 7940932 peaks, total peaks 23941260, 31s
+rg 3: 131072 spectra, 7902093 peaks, total peaks 31843353, 40s
+rg 4: 131072 spectra, 7987759 peaks, total peaks 39831112, 48s
+rg 5: 131072 spectra, 7932300 peaks, total peaks 47763412, 56s
+rg 6: 131072 spectra, 7917009 peaks, total peaks 55680421, 65s
+rg 7: 131072 spectra, 7907716 peaks, total peaks 63588137, 73s
+rg 8: 131072 spectra, 8532604 peaks, total peaks 72120741, 81s
+rg 9: 131072 spectra, 11067599 peaks, total peaks 83188340, 89s
+rg 10: 131072 spectra, 6944108 peaks, total peaks 90132448, 95s
+rg 11: 131072 spectra, 11047607 peaks, total peaks 101180055, 104s
+rg 12: 131072 spectra, 4306455 peaks, total peaks 105486510, 107s
+rg 13: 131072 spectra, 4384884 peaks, total peaks 109871394, 111s
+rg 14: 131072 spectra, 4353287 peaks, total peaks 114224681, 114s
+rg 15: 131072 spectra, 4390836 peaks, total peaks 118615517, 117s
+rg 16: 131072 spectra, 3587033 peaks, total peaks 122202550, 120s
+rg 17: 131072 spectra, 3264195 peaks, total peaks 125466745, 123s
+rg 18: 131072 spectra, 3297555 peaks, total peaks 128764300, 126s
+rg 19: 48056 spectra, 4310906 peaks, total peaks 133075206, 128s
+rg 20: 1184 spectra, 152902 peaks, total peaks 133228108, 128s
+spectra 2539608 peaks 133228108 sid<0: 0 nm nan: 339
+done 130s
+casmi from /kaggle/working/v43_v4code/casmi/__init__.py
+cache built 185s
+PIPELINE CELL 36 DONE
+PIPELINE CELL 37 START
+[Library] 2,540,359 spectra, 275,810 structures, 133,282,446 peaks (1.6s)
+[Pool] 710,701 structures, nbits 10226, frag yes (8.2s)
+engine FP bank: /kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-fpnet-full1/fpnet_full1.pt
+[Engine] reps 445,849 (0.5s)
+external reference spectra: 751 added for 469 structures
+derivation prior self-test mismatches: 0
+engine ready; ranker features 160 boosters 4 219s
+PIPELINE CELL 37 DONE
+PIPELINE CELL 38 START
+PIPELINE CELL 38 DONE
+PIPELINE CELL 39 START
+v19 pool popularity re-rank, mu 0.15 pool 710701
+  25/480 molecules 308s
+  50/480 molecules 386s
+  75/480 molecules 452s
+  100/480 molecules 519s
+  125/480 molecules 585s
+  150/480 molecules 653s
+  175/480 molecules 719s
+  200/480 molecules 789s
+  225/480 molecules 865s
+  250/480 molecules 932s
+  275/480 molecules 1015s
+  300/480 molecules 1081s
+  325/480 molecules 1152s
+  350/480 molecules 1214s
+  375/480 molecules 1277s
+  400/480 molecules 1348s
+  425/480 molecules 1427s
+  450/480 molecules 1499s
+  475/480 molecules 1562s
+  480/480 molecules 1572s
+errors 0 | popularity re-ranked lists 470
+PIPELINE CELL 39 DONE
+PIPELINE CELL 40 START
+PIPELINE CELL 40 DONE
+PIPELINE CELL 41 START
+ICE_UNION: engine candidates added to ICE input: 25816
+ICE input molecules 480 candidates 36741 1575s
+[claw] site preseed rc 0 
+[claw] site ready; substituted ['rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl.ice'] -> ['rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl']
+REUSED VERIFIED ice 480
+ICE meta {"status": "ok", "n_mols": 480, "n_mols_scored": 421, "n_mols_covered": 421, "n_cands": 36741, "n_scored": 32785, "errors": ["smiles rejected (inchi round trip): CC1=C(C(=C(C(=C1CN2CCN([C]2)C)C)CN3CCN([C]3)C)C)CN4CCN([C]4)C", "smiles rejected (elements ['Sn']): CCCC[Sn](CCCC)(CCCC)C1=NC=C(C=C1)CC", "smiles rejected (elements ['Sn']): CCCC[Sn](CCCC)(CCCC)C1=C(C=C(C=N1)C)C", "smiles rejected (inchi round trip): [CH]N1CCN(CC1)C2=CC=NC=C2", "smiles rejected (inchi round trip): CN1C2=CC=CC=C2N(C1=O)[CH]"], "rdkit": "2025.03.6", "torch": "2.11.0+cu128", "device": "cuda", "t_load": 26.56, "n_pred": 99546, "n_pred_fail": 0, "t_pred": 2354.97, "n_bad_smiles": 10, "pred_per_s": 42.27, "max_mem_gb": 4.52, "seconds": 2482.68, "log_tail": ["[ice     0.3s] stubbed (absent) modules: ['pygmtools']", "[ice    25.6s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache", "[ice    26.6s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True)", "[ice   141.1s] chunk: 28 mols 3048 jobs 102.7s (28/421 covered mols scored)", "[ice   243.8s] chunk: 21 mols 3048 jobs 98.2s (49/421 covered mols scored)", "[ice   354.5s] chunk: 17 mols 3078 jobs 105.4s (66/421 covered mols scored)", "[ice   430.8s] chunk: 15 mols 3054 jobs 73.5s (81/421 covered mols scored)", "[ice   515.3s] chunk: 13 mols 3237 jobs 81.6s (94/421 covered mols scored)", "[ice   591.2s] chunk: 13 mols 3291 jobs 73.3s (107/421 covered mols scored)", "[ice   657.6s] chunk: 13 mols 3015 jobs 64.0s (120/421 covered mols scor
+v29 GLACIER [M+H]+ only: molecules 393 of 480
+REUSED VERIFIED gl 393
+GL meta {"model": "glacier", "status": "ok", "n_mols": 393, "n_mols_scored": 393, "n_mols_covered": 393, "n_cands": 30283, "n_scored": 30277, "errors": ["smiles rejected (element outside VALID_ATOM_NUM): CCCC[Sn](CCCC)(CCCC)C1=NC=C(C=C1)CC", "smiles rejected (element outside VALID_ATOM_NUM): CCCC[Sn](CCCC)(CCCC)C1=C(C=C(C=N1)C)C", "smiles rejected (element outside VALID_ATOM_NUM): CCCC[Sn](CCCC)(CCCC)C1CC1", "smiles rejected (element outside VALID_ATOM_NUM): CCCC[Sn](CCCC)(CCCC)C(=C)C", "smiles rejected (element outside VALID_ATOM_NUM): CCCC[Sn](CCCC)(CCCC)/C=C/C"], "rdkit": "2025.03.6", "torch": "2.11.0+cu128", "device": "cuda", "t_load": 16.16, "n_pred": 85170, "n_pred_fail": 0, "n_feat_fail": 0, "t_pred": 754.12, "n_bad_smiles": 6, "pred_per_s": 112.94, "bs_final": 32, "max_mem_gb": 0.44, "seconds": 800.87, "log_tail": ["[gl     0.1s] site ready (marker matches): /kaggle/working/ice_site", "[gl     0.2s] stubbed (absent) modules: ['pygmtools']", "[gl    16.2s] GLACIER loaded: 15,108,154 params ", "[gl    16.2s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True, threads 1)", "[gl    70.1s] chunk: 29 mols 3102 jobs 49.2s (29/393 covered mols scored)", "[gl   106.3s] chunk: 23 mols 3075 jobs 35.5s (52/393 covered mols scored)", "[gl   148.1s] chunk: 17 mols 3015 jobs 41.0s (69/393 covered mols scored)", "[gl   183.6s] chunk: 14 mols 3174 jobs 34.7s (83/393 covered mols scored)", "[gl   211.6s] chunk: 13 mols 3141 jobs 27.2s (96/393 covered mols scored)", "[gl   23
+[N1 challenger] configuration: N1_COMPLEMENT=False; real [M+H]+ stays on H1
+[N1] glb_core selftest ok (proxy NH4/WL/Hcut, variants, random tie-break RR, aggregation, paired, gates, blind)
+[N1] glb_driver selftest ok (merged-CE buckets, jobs, merge == SUM_CE path, single-CE identity, coverage)
+[N1] code: glb_core f7a3b8cd8802 glb_driver e919a154b57b (= kdev_glbench_n1) | gl_runner.py 5c4f74313ac5 matches the B1/bench MANIFEST: True | arm N1A_D (tags, mode) (('NH4p', 'WLp'), 'merged') | budget 1200s
+[N1] molecules: GL/ICE input 480 | with real [M+H]+ 393 (H1 run, unchanged) | blind 87 (with NH4/WL spectra 19) | N1 molecules 19 | proxies built 22 (NH4p 22, WLp 0; empty after the cut 0)
+REUSED VERIFIED N1 19
+[N1] driver: status ok | molecules sent 19 (real 19, synthetic 0) done 19 | spectra covered 22 (merged-CE 0, expected 0) | predictions 3903 (fail 0) | 58.46s | errors []
+[N1] GL-scored N1 molecules: 19 of 19 | health: N1 OK: 19 of 19 N1 molecules GL-scored (1302 candidates), driver ok, clashes dropped 0 | 1586s
+N1_CHALLENGER_COVERAGE {"complement": false, "eligible_molecules": 19, "proxy_covered_molecules": 19, "proxy_covered_with_finite_ice": 0, "real_h_molecules_skipped": 393, "health": "N1 OK: 19 of 19 N1 molecules GL-scored (1302 candidates), driver ok, clashes dropped 0"}
+ICE rerank stats {'molecules': 0, 'changed_top25': 0, 'changed_top1': 0, 'pc_changed': 186} 1586s
+GL rerank stats {'molecules': 0, 'changed_vs_ice_top25': 0, 'changed_vs_ice_top1': 0, 'pc_molecules': 404, 'pc_changed_vs_ice_top25': 401, 'pc_changed_vs_ice_top1': 84} 1586s
+PIPELINE CELL 41 DONE
+PIPELINE CELL 42 START
+PIPELINE CELL 42 DONE
+PIPELINE CELL 43 START
+merge/promote self-test OK
+merge stats {'untouched': 8, 'gentle': 301, 'aggressive': 171, 'no_pc': 0, 'promoted': 316}
+CANDIDATE PROMOTION: 472 eligible rows; 68 decisions changed
+CLAW STAGE HEALTH | ICE NOT RUN | GL NOT RUN
+CLAW STAGE SCORED | ice=421 gl=393
+done (480, 2) 1586s
+PIPELINE CELL 43 DONE
+PIPELINE CELL 44 START
+PIPELINE CELL 44 DONE
+PIPELINE CELL 45 START
+V1 inference complete; applying separately audited final pass next.
+PIPELINE CELL 45 DONE
+PIPELINE CELL 46 START
+PIPELINE CELL 46 DONE
+PIPELINE CELL 47 START
+PIPELINE CELL 47 DONE
+PIPELINE CELL 48 START
+RECOVERY REPLAY PASS 480/480 unchanged rankings
+{
+  "experiment": "V1.1 metric-safe tail",
+  "rdkit": "2026.03.3",
+  "hidden_rerun": true,
+  "active_molecules": 480,
+  "output_rows": 480,
+  "changed_molecules": 9,
+  "invalid_removed": 0,
+  "equivalent_duplicates_removed": 7,
+  "existing_candidates_promoted": 52,
+  "ranked_candidates_added": 9,
+  "dreams_candidates_added": 0,
+  "monotone_rank_assertions_passed": true,
+  "metric_source_sha256": "c61d163f1bb768313fd0863822952f035f343924f37e3f5e4b5883ccef7e6201",
+  "baseline_sha256": "c411558a25e47fce45c54ff732cc0e6eebd1f31814a07dee1e57e9aa4d5b6d01",
+  "submission_sha256": "cee64a3aba73d9a780d2a92555bae7bd6edf3fdf48dec566ec13f53bf0456478",
+  "runtime_seconds": 1963.9,
+  "validation_note": "Visible test is a smoke check only and overlaps training; no generalization score claimed."
+}
+                  molecule_id  original_count  ...  promoted_original  changed
+0    Q21_005205a13210629a2b51              25  ...                  0    False
+1    Q21_005a1d1d0b9636f25172              25  ...                  0    False
+2    Q21_0120c6e5c21576987ba5              25  ...                  0    False
+3    Q21_01cd340325570824e5c1              25  ...                  0    False
+4    Q21_024c1f7574bbd0787bce              25  ...                  0    False
+..                        ...             ...  ...                ...      ...
+475  Q21_fba3df12031cca09f6e7              25  ...                  0    False
+476  Q21_fbf31f3ce9e3b1148cb3              25  ...                  0    False
+477  Q21_fc279ad3632c208387d0              25  ...                  0    False
+478  Q21_fc95e9bcda02b76edfa9              25  ...                  0    False
+479  Q21_fda9e7ae6f3d23924c77              25  ...                  0    False
+
+[480 rows x 10 columns]
+PIPELINE CELL 48 DONE
+PIPELINE CELL 49 START
+{'experiment': 'metric_identity_fusion', 'changed_molecules': 16, 'changed_top1': 1, 'reference_sha256': 'cee64a3aba73d9a780d2a92555bae7bd6edf3fdf48dec566ec13f53bf0456478', 'submission_sha256': '9171b2b2125e2be5505e982d784520700fd3459238ff9509128a95682185ea64', 'measured_score': None}
+PIPELINE CELL 49 DONE
+PIPELINE CELL 50 START
+Traceback (most recent call last):
+  File "/kaggle/working/p2s_code/runner.py", line 23, in <module>
+    exec(compile(code,f'pipeline_cell_{i}','exec'),scope)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pipeline_cell_50", line 71, in <module>
+  File "pipeline_cell_50", line 23, in _e004_postflight
+AssertionError
+
+Traceback (most recent call last):
+  File "/kaggle/working/payload/public_adapter.py", line 102, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/kaggle/working/payload/public_adapter.py", line 59, in main
+    exec(compile(s,f'public_0479_cell_{i}','exec'),scope)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "public_0479_cell_13", line 2, in <module>
+  File "public_0479_cell_11", line 96, in run_public_pipeline
+  File "public_0479_cell_11", line 59, in run_stage
+RuntimeError: Public 0.465 pipeline failed with exit code 1; full log: /kaggle/working/submission_pipeline.log
+
+Traceback (most recent call last):
+  File "/kaggle/src/script.py", line 106, in <module>
+    try:main()
+        ~~~~^^
+  File "/kaggle/src/script.py", line 85, in main
+    stage('02_public_baseline',[payload/'public_adapter.py',payload],14400)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/src/script.py", line 61, in stage
+    print((ROOT/(name+'.log')).read_text(errors='replace')[-12000:],flush=True);raise RuntimeError(name+' failed '+str(p.returncode))
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 02_public_baseline failed 1
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 332514 bytes to __results__.html

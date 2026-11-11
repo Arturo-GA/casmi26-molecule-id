@@ -1,0 +1,108 @@
+R33 — Protocolo fijado al cerrar R32, antes del entrenamiento principal
+Estado: PREPARADO, NO INICIADO. Autorización actual: completar día1/R32.
+
+HIPÓTESIS
+Preentrenar relaciones entre picos y entre vistas reales permite aprender una
+representación más útil que empezar directamente con una cabeza de ranking pequeña.
+Reconstrucción más precisa NO equivale a reconocer una estructura desconocida.
+R33 mide aprendizaje y crea una inicialización; R34/R35 medirán propiedades y
+recuperación, con controles; R37 queda para la confirmación reservada.
+
+DATOS FIJOS
+113228identidades fit,631801espectros,66777scaffold_group.
+4096identidades desarrollo,22139espectros,3519scaffold_group disjuntos.
+Las1024identidades de confirmación no se cargan ni puntúan en R33.
+Hashes: prepared_manifest.json y DAY1_FREEZE.json. No modificar censo/partición
+por los resultados de los modelos. No seleccionar casos por fallos/aciertos.
+
+ARQUITECTURA Y OBJETIVO
+SpectrumFoundation,16417911parámetros,config.json. Inicialización aleatoria nueva,
+semilla32033. No usar checkpoints del preflight o del benchmark.
+Enmascarar15%de masas válidas<1500Da y15%de intensidades, mínimo1por espectro.
+El bloque/orden de un pico con masa oculta no depende de esa masa verdadera.
+Pérdidas con peso1 cada una: entropía cruzada de bin de masa, SmoothL1 de residuo
+de masa, SmoothL1 de log-intensidad/25, contraste de identidad entre vistas.
+Temperatura de contraste0.1. scientific_objective.py define el promedio por
+consulta: espectros largos no reciben mayor peso por tener más targets ocultos.
+Las cabezas estructurales no se entrenan en el objetivo principal R33.
+
+Dos vistas de la misma identidad son registros reales, preferentemente distintos.
+La coincidencia de identidad es supervisión para construir positivos; por tanto
+no describir todo este preentrenamiento como completamente no supervisado.
+No forzar igualdad de espectros a distinta energía; se alinea la representación
+de identidad mientras la reconstrucción conserva las condiciones de adquisición.
+Para7107identidades con un registro solo hay dos enmascarados del mismo espectro;
+reportarlas aparte de106121identidades con registros distintos.
+
+RECORRIDOS Y PRESUPUESTO
+8épocas de identidad. Cada época recorre las113228identidades exactamente una vez,
+con dos vistas cada una:226456presentaciones/época y1811648en ocho épocas.
+Esto NO es ocho recorridos de los631801espectros. Rotar las vistas de dos en dos,
+equivalente a usar la fase2*epoch del sampler para la primera y la siguiente para
+la segunda. Se prevén606596registros únicos en ocho épocas (96.0%del cache),
+con repeticiones explícitas. Registrar cobertura REAL, no solo la prevista.
+Barajar identidades con semilla fijada cada época; sin reemplazo ni sobreponderar
+casos raros antes de medir su aprendizaje. Ponderación especial requiere ablación.
+
+Lote normal: hasta16identidades/32vistas y128bloques de128picos, lo que ocurra antes.
+Las parejas que superen ese límite se procesan completas, solas, con checkpointing
+de bloques; nunca se cortan picos silenciosamente. CPU1,FP32,TF32off,capGPU6GiB.
+Sin acumulación inicial;16identidades proporcionan30negativos de vista por query,
+no llamar a una futura acumulación de gradiente un aumento del pool de negativos.
+AdamW lr2e-4,weight_decay0.01,clip_norm1.0,warmup5%de pasos,coseno hasta2e-5.
+Los pasos de warmup se derivan del plan de lotes completo, no de un número arbitrario
+de minibatches llamado época. Guardar last y mejor desarrollo, optimizer,scheduler,
+RNG,sampler,manifest,conteo de presentaciones y estado de la época.
+
+Planificar6–8h de ejecución local, incluyendo validaciones/checkpoints/margen.
+Estimación matemática del benchmark:4.59h de cálculo para8épocas, no garantía.
+El benchmark de8192identidades midió el objetivo por pico; la variante final
+equilibra por consulta y pasó auditoría GPU. Su pequeño coste adicional queda
+en el margen y se medirá en el smoke inicial R33. Reestimar tras100lotes reales.
+Máximo inicial10h de ejecución. Si no converge, conservar estado y declarar
+entrenamiento insuficiente; no convertir un límite de presupuesto en rechazo de DL.
+Kaggle no se ha medido con esta arquitectura: no extrapolar directamente la5070Ti
+a T4/P100 ni anunciar una duración remota como observada. Consultar cuota antes
+de cada notebook. La última lectura de R32 fue20.50h disponibles.
+
+VALIDACIÓN Y CONTROLES
+1. Desarrollo cada época con máscaras fijas, sin gradientes y sin actualizar
+   estadísticas. Métricas separadas por timsTOF/otros, energía conocida/faltante,
+   aducto, comunes/raras y estrato cercano. Promediar por identidad, no por picos.
+2. Comparar tareas de masa con frecuencia de bins estimada solo en fit y con un
+   control de adquisición/precursor sin espectro. Comprobar que el espectro aporta
+   algo adicional; victoria frente a uniforme no basta.
+3. Curvas de fit/desarrollo y distribución de embeddings para detectar colapso.
+   Evaluar vistas reales por separado de dobles enmascarados del mismo registro.
+4. Antes de interpretar utilidad química, entrenar una sonda estructural simple
+   en fit sobre el codificador congelado y comparar con el mismo codificador
+   aleatorio. Reportar métricas por propiedad y frecuencias, no solo BCE promedio.
+   La sonda es desarrollo, no evidencia confirmatoria ni sustituto de R34/R35.
+5. En R34, control desde cero con misma arquitectura, datos y presupuesto total
+   comparable. En R35, recall@K y ranking entre candidatas reales; separar fórmula
+   verdadera conocida como diagnóstico de recuperación abierta por espectro/masa.
+6. Antes de adoptar un modelo, comprobar mejoras sobre isómeros cercanos y sobre
+   la base pública completa. La base0.479 puede haber visto moléculas de los
+   paneles: informar esa exposición aparte de la generalización del modelo propio.
+
+Selección R33: menor suma de pérdidas de desarrollo normalizadas por los valores
+del modelo inicial (coeficientes congelados antes del primer update), agregada por
+identidad. Solo elige una inicialización para R34. Mostrar también last y curvas;
+no seleccionar usando confirmación ni sustituir falta de señal química por menor
+pérdida de reconstrucción. Los detalles del código de controles/sonda se congelan
+antes de ejecutarlos, y nunca se cambian con resultados de la reserva.
+
+PARADAS
+Fallo de hashes, alias/contaminación, NaN/Inf, reserva en entradas, CPU/GPU fuera
+del contrato: detener, registrar y corregir antes de continuar. No reiniciar una
+corrida a ciegas ni borrar intentos. Si surge otra GPU local ocupada, coordinar
+antes de competir por sus recursos. No submissions durante el preentrenamiento.
+Un diagnóstico negativo se interpreta con su tamaño, convergencia y dominio.
+No prometer plata ni extrapolar porcentajes del smoke a identificación química.
+
+PAQUETE PARA KAGGLE
+No subir la carpeta completa data/ ni sealed/. El cache de censo contiene también
+estructuras de otras particiones para custodia. Exportar por lista permitida los
+arrays fit/desarrollo declarados en config.json y sus hashes. Ni los arrays
+fingerprints.npy/properties.npy del censo ni sus tablas de confirmación son inputs
+del trainer. Auditar el paquete efectivo después de subirlo y antes de ejecutar.

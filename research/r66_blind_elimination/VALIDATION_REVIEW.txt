@@ -1,0 +1,127 @@
+R66 — REVISIÓN INDEPENDIENTE DEL DISEÑO DE VALIDACIÓN
+5 noviembre2026. Agente evidence_review.
+
+Leído únicamente: external_panel/safe_manifest.json versión UTC20:27:02 y
+experiments/r66_rare_external_baseline/PROTOCOL.txt. No se abrieron respuestas,
+curator_private, mapas de grupos, reservas, espectros individuales ni rankings.
+No se ejecutó entrenamiento ni una evaluación nueva. Si la selección cambia,
+esta revisión cubre el diseño y exige actualizar sus cifras y hashes.
+
+VEREDICTO
+
+El diseño permite un diagnóstico honesto de fallos de la base completa0.480
+en un panel externo enriquecido. La selección se congela ANTES de ejecutar
+esa base y no selecciona por aciertos de modelos viejos. Analista y curador
+están separados; no se entregan fórmulas ni se fuerza la respuesta en candidatos.
+No veo razón científica para cancelar la corrida GPU por el diseño descrito.
+
+Tres verificaciones previas, acotadas, deben quedar resueltas o rotuladas antes
+del lanzamiento; no requieren entrenar ni rehacer el estudio:
+
+1. ELEMENTOS Y ENTIDAD EVALUADA. El manifiesto cuenta Na/Mg/Fe entre elementos
+   poco representados. Confirmar si cada conteo corresponde a la estructura
+   covalente/ión evaluado o a contraiones/desalado/representación de origen.
+   Un aductoNa no implica un átomoNa en la molécula buscada. El curador puede
+   informar sólo conteos agregados y definición, sin revelar casos. Si cambia
+   el criterio, volver a congelar manifiesto y entradas ANTES de predicciones.
+   No eliminar casos por fallar el modelo después de ejecutarlo. Un caso no
+   soportado puede permanecer como limitación de cobertura, con rareza definida
+   correctamente y sin confundirlo con generalización estructural.
+
+2. EXPOSICIÓN A BIBLIOTECA. train_identity_overlap=0 no prueba por sí solo que
+   las bibliotecas cargadas no contengan alias, sales/tautómeros o referencias
+   externas incorporadas después. Verificar identidades canónicas/identity_group
+   frente a las fuentes realmente cargadas o declarar explícitamente que sólo
+   se comprobó la exclusión por las claves de los manifiestos. No se necesita
+   detener la corrida por no conocer todo entrenamiento opaco: sí se necesita
+   evitar afirmar «totalmente inéditas». Si aparece una coincidencia medida,
+   reportarla como recuperación de biblioteca, sin descartarla retrospectivamente.
+
+3. BASE EXACTA Y CEGUERA. Preflight con hashes de código, dos scorers y prior;
+   assert de que no se activan fallbacks ni se pierde un motor. Tanto molecule_id
+   como spectrum_id deben ser tokens opacos nuevos en los paquetes del analista:
+   no dejar accesiones originales que enlacen directamente con la respuesta.
+   Las rutas/archivos del dataset privado tampoco deben incluir mapas de grupos,
+   etiquetas o nombres de compuestos. Esquema y muestra vacía sí son admisibles.
+
+FORTALEZAS DEL DISEÑO
+
+-64identidades/86espectros, mitad enriquecida y mitad de controles seleccionados
+ por propiedades previas a las predicciones. No hay inserción de respuesta.
+-La selección estructural usa distancia a276510representaciones de train, no
+ errores del predictor. La rareza se define; no equivale a dificultad conocida.
+-No mezcla R49componente con base0.480 ni presenta R10histórico como resultado
+ de la nueva base. La nueva corrida del pipeline es necesaria y justificada.
+-Se conservarán errores de soporte; no se favorece artificialmente a la red
+ excluyendo casos problemáticos después de observarlos.
+-Se congelan todas las elecciones manuales antes de abrir respuestas, con
+ trazabilidad de fuentes y separación de cola automática y decisiones humanas.
+-Las reservas siguen cerradas; se utiliza desarrollo observado de forma explícita.
+
+LÍMITES QUE DEBEN ACOMPAÑAR CUALQUIER RESULTADO
+
+EXPOSICIÓN. Los512R10ya se observaron históricamente. Quitar identificadores
+originales y ocultar etiquetas establece ceguera procedimental para este
+ejercicio, no un nuevo test estadísticamente independiente. La ausencia en
+trainoficial/manifiestoneural/MSG no cubre full1,LightGBM y otros rosters opacos.
+La evaluación es incremental sobre la base real, no garantía universal de
+moléculas no vistas por todo componente.
+
+DOMINIO.82/86espectrosOrbitrap,3TOF,1Fouriertransform y0energías eV utilizables.
+No se puede probar aquí una arquitectura de dinámica entre energías observadas
+ni atribuir fallos a isomería únicamente: modelo/dominio/CE también influyen.
+No inventar CE; si un motor exige valor por defecto, registrarlo como hipótesis
+del motor. No convertir resultados en probabilidad del testtimsTOF.
+
+RAREZA.10extremos+9P/Br+13distantes forman una mezcla de razones distintas:
+composición, distancia a un inventario admitido y posibles límites de soporte.
+La distancia Morgan sin quiralidad no mide toda novedad química ni garantiza
+que una molécula sea difícil. No inferir robustez por Fe/Mg/Na/Si con1caso ni
+porB/I con3. La selección tampoco prueba capacidad sobre átomos no entrenados.
+
+CONTROLES.29/32pares dentro10%masa; máximo100.13Da,29mismo aducto,30mismo
+instrumento,32misma polaridad. Son controles aproximados, no balance exacto.
+Comparar enriquecidos y controles sólo descriptivamente. No atribuir cualquier
+diferencia de acierto a rareza/desconocimiento porque quedan confusores de
+instrumento, aducto, masa y número de vistas. No descartar los3pares imperfectos
+después de ver el resultado ni ajustar umbrales para mejorar esta comparación.
+
+SELECCIÓN DE ERRORES. Tras ejecutar0.480, hasta12fallos+8aciertos conformarán
+una muestra deliberadamente enriquecida: debe reportarse corregidos Y daños,
+no sólo el porcentaje de fallos rescatados. El acierto en esa muestra no estima
+la exactitud de población, una confianza calibrada ni MRRdeltest. La lista debe
+cerrarse por hash antes del análisis; no reemplazar casos que parecen arduos.
+
+RECUPERACIÓN. No condicionar pools a fórmula/estructura/grupo verdaderos. Masa
+neutra inferida desde precursor/aducto sí es observable; masa exacta calculada
+de la respuesta no lo es. Las candidatas externas tienen sus propias fórmulas
+y masas legítimamente. Registrar cuantos candidatos había antes y después de
+cada filtro; la pérdida de la respuesta sólo puede saberse tras congelación.
+
+QUÉ PUEDE CONCLUIRSE SI FUNCIONA
+
+«En esta muestra de desarrollo, con elecciones fijadas antes de abrir etiquetas,
+el procedimiento corrigióXerrores de la base0.480 y dañóYaciertos; ciertas fuentes
+o señales ayudaron en estos casos». A continuación se convierte esa señal en
+una regla observable y se evalúa separadamente en otro panel.
+
+No: «Reconocemos cada átomo», «demostramos generalización a química inédita»,
+«el nuevo modelo supera0.480 enKaggle», «obtenemos plata», ni «la explicación
+química encontrada es la causa verdadera del mecanismo de fragmentación».
+
+LECTURAS QUE CONVIENE GUARDAR PARA EL ANÁLISIS
+
+Por caso: top25congelado, número de candidatas, hipótesis de aducto, masaerror
+por candidata, identidad canónica, explicación breve verificable y alternativa,
+fuente/hora/hashes de consultaexterna, pasosautomáticos vsmanuales, incertidumbre,
+y datos que harían falta pero no existen. Sólo DESPUÉS agregar respuesta,
+estrato, rangobase, corregido/dañado y procedencia de cualquier recuperación.
+
+Una búsqueda externa que encuentra un espectro de referencia idéntico es un
+resultado útil de recuperación, pero debe separarse del razonamiento estructural.
+Un cambio de ranking justificado con una hipótesis debe probarse sin esa pieza
+de información antes de afirmarla como señal automatizable.
+
+No se solicita ampliar modelos, abrir reservas o hacer más controlesGPU para
+aprobar esta corrida diagnóstica. Los límites se resuelven por rotulado correcto,
+preflight de procedencia/ceguera y compromiso previo de decisiones.

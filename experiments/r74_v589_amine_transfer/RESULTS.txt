@@ -1,0 +1,30 @@
+R74 y R75 | Aporte de las aminas a V589 | 11 de noviembre de 2026
+
+V589 se adopta como base. Arturo comunica un 0,487 público. El texto heredado del notebook consigna un 0,484 para otro envío. Aquí se verificaron el código público, sus adjuntos, el log y una reproducción de investigación en consultas etiquetadas. No se reenvió el notebook para replicar el puntaje del leaderboard.
+
+Control comparable
+
+En el commit público las 400 filas contenían la misma lista artificial de 25 SMILES. El log confirma la rama rápida, la carga del segundo checkpoint popwenman v80 y cero promociones externas. Para evaluar se reutilizó el control ya enmascarado de R69, que había ejecutado el mismo motor congelado para 40 consultas y 137 espectros. La fuente del motor, los módulos fijados, la implementación de consenso y el código de la comprobación física coincidieron. El kernel privado jarturo/casmi26-r74-v589-panel-slice v1 terminó en CPU y suministró el checkpoint v80 y las filas necesarias de los recursos públicos. Se verificaron los hashes; para los scorers se usó un hilo de CPU en la reproducción local. Se restauró el segundo modelo y se calculó de nuevo la combinación 50/50, incluidos 1000 candidatos de lista y 778 candidatos externos puntuados por v80 sin errores. La comprobación física, los priors, deduplicación, corrección de masa y ExtLib se ejecutaron sin caer en las ramas de respaldo. El public y v80 se identifican por los hashes en run/control_lock.json.
+
+Los pesos de documentación, anotación espectral y producto natural fueron 0,12 cada uno, la puerta de bonificación de biblioteca fue 0,78 y V8 estuvo en MASS. La última capa acepta al menos cuatro picos, coseno ≥0,80 y una referencia de la misma polaridad dentro de 10 ppm + 0,002 Da; protege library_max ≥0,90. La coincidencia externa es directa. Las etapas anteriores del motor ya incluyen evidencia de análogos. La hipótesis específica nueva es generar posiciones del oxígeno que no figuran en la lista y discernirlas usando otros espectros y la química de la amina.
+
+Se aplicó la retirada global previa a las bibliotecas externas. Se filtraron 444 filas de MassBank del recorte. El comparador utilizó 1724 espectros válidos de ambas bibliotecas y produjo cero coincidencias externas por encima del umbral en estas consultas. El código de LOTUS no tenía una tabla en los adjuntos del extractor; ninguna de las 40 filas necesitaba rellenar vacantes. La regla de masa cambió el líder de una consulta. Frente a las predicciones históricas del control 0,480, el ranking V589 cambió en 38 de 40 listas y el primer SMILES en siete. Los pesos públicos conservan su posible exposición histórica a moléculas del train.
+
+Resultados pareados
+
+Método                              Consultas    Top 1    Top 3    Top 25    MRR@25 local
+V589 en el panel R69                   40         17       22       24          0,5000
+R74, transferencia de análogos         40         17       22       24          0,5000
+R75, rescate neuronal al puesto 25      40         17       22       24          0,5000
+
+En 16 controles con referencias intactas, V589 alcanzó 15 primeros puestos, 16 top 3 y MRR 0,96875. En las 24 moléculas con referencias retiradas, alcanzó 2 primeros puestos, 6 top 3, 8 top 25 y MRR 0,1875. El 0,5000 global es específico de este panel histórico de desarrollo. Ninguno de los dos tratamientos cambió la posición de una respuesta verdadera.
+
+R74. La regla respetó 17 aciertos potenciales con señal interna fuerte. Otras 19 consultas carecían de un candidato inicial admisible entre los cinco primeros. En cuatro consultas fue posible generar el contraste N-óxido / C-hidroxilación. Tres tuvieron, respectivamente, cero, uno y cero análogos válidos. En la cuarta hubo dos análogos y una similitud máxima de 0,606. El margen del ganador fue 0,00825 frente al mínimo fijado de 0,01. Esa estructura ya ocupaba el puesto 22 y no era la respuesta perdida. El tratamiento produjo 40 rankings idénticos al control.
+
+R74b. Se congeló la enumeración de todos los núcleos desde los puestos 1–25 antes de cruzarla con las respuestas. De los 18 fallos top 3, dos podían resolverse con alguna de las variantes enumeradas. Las dos respuestas estaban ausentes de los 25 de V589 y se podían generar desde los puestos 1 y 2, respectivamente. Explorar los puestos 6–25 duplicó de siete a catorce las consultas con algún núcleo admisible, pero añadió cero respuestas recuperables. Es un techo retrospectivo, no dos predicciones acertadas.
+
+R75. Después de conocer ese techo, se fijó un nuevo brazo de desarrollo. Los mismos dos modelos neuronales de V589 puntuaron 172 estructuras nuevas junto a los 100 candidatos originales de las cuatro consultas admisibles. Cada consulta permitió una sustitución en el puesto 25. Las cuatro superaron el margen preespecificado. Hubo cero ganancias y cero pérdidas de respuestas verdaderas. Las dos estructuras recuperables quedaron en los puestos 95/109 y 6/10 entre las propuestas nuevas de sus respectivas consultas. Generar las estructuras fue posible. La selección de una sola estructura por consulta falló.
+
+Próxima hipótesis. Comparar posición por posición qué fragmentos explicaría colocar el oxígeno en nitrógeno o en carbono. Usar un panel nuevo equilibrado por origen y ubicación del oxígeno, con ambos isómeros cercanos cuando sea posible. Medir ganancia sobre el mismo ranking congelado y distinguir por separado candidatas generadas y respuestas seleccionadas. R74 y R75 comparten panel, por lo que no son confirmaciones independientes.
+
+Archivos. run/control_lock.json, run/experiment_lock.json, run/results.json, run/case_results.csv y run/reachability_results.json conservan el control, las decisiones y los resultados de R74. experiments/r75_v589_amine_tail/output/lock.json y results.json documentan R75. research/r74_v589_audit/BASE.json registra el origen de la base pública.

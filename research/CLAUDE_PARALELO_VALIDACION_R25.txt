@@ -1,0 +1,55 @@
+Trabaja como revisor independiente de la validación de CASMI 2026 en
+C:\Kaggle\CASMI 2026. Tu tarea complementa un diagnóstico de fragmentos e
+intensidades que Codex está realizando; no debes duplicar ese experimento.
+
+Objetivo concreto: determinar qué panel de isómeros cercanos se puede evaluar
+honestamente sobre la base comunitaria completa atribuida a 0,479, separando
+mejora incremental de generalización a moléculas no vistas por sus modelos.
+No busques un resultado favorable: entrega una propuesta ejecutable o un bloqueo
+demostrado con recuentos y procedencia.
+
+Primero revisa las fuentes y el código de los modelos sin leer los resultados
+de R24/R25. Después contrasta tus conclusiones con R10 y la revisión de Claude
+del 2 de noviembre. Se sabe que la intersección NP con validación de Sanpier
+tiene como máximo18identidades: no propongas gastar GPU en el panel de50sin
+refutar ese recuento con evidencia.
+
+Entregables:
+1. Una matriz por motor/checkpoint: datos de entrenamiento, selección de pesos,
+   biblioteca de referencia, definición de identidad y posibles alias/sales.
+   Marca claramente documentado, inferido o desconocido. Retirar espectros de
+   biblioteca no equivale a borrar exposición del entrenamiento.
+2. Un diseño mínimo de validación: origen, instrumento, energía, tamaño efectivo
+   por identidad/fórmula/esqueleto, exclusiones y comparadores. Prioriza timsTOF
+   y candidatos cercanos de igual fórmula. Distingue moléculas nuevas para
+   nosotros de nuevas para todos los pesos públicos. No supongas proporciones
+   de clases del test ni extrapoles probabilidades de medalla.
+3. Riesgos de fuga o falsa independencia: claves que colapsan estructuras,
+   fuentes que comparten registros, falta de identificadores de adquisición,
+   elegir checkpoints o parámetros usando la misma reserva.
+4. Un plan de coste mínimo y criterios de parada antes de un notebook pesado.
+   Si no existe un panel suficiente, explica qué falta y qué afirmación más
+   limitada sí sería válida. Incluye comandos/scripts de solo lectura que
+   permitan verificar tus recuentos, sin imprimir respuestas reservadas.
+
+Fuentes locales iniciales:
+- experiments/r10_r8_confirmation_0479_gpu/cache/public_neural/
+- experiments/r23_teacher_student_enveda/public_training_audit/
+- experiments/r21_signal_confirmation_gpu_v2/diagnosis/public_modules/
+- research/review_20261102/
+- research/review_20261101/
+- data/train.parquet y experiments/b0_e00_metric_key/results/metric_keys.parquet
+Puedes consultar fuentes públicas oficiales adicionales si aportan procedencia,
+citando fecha y URL. No descargues grandes datasets ni pesos.
+
+Límites: proyecto en solo lectura; escribe únicamente tu informe y scripts en
+research/claude_parallel_r25_validation/. No modificar STATUS ni archivos de
+experimentos. No abrir reservas selladas, etiquetas ni respuestas de R21/R22,
+ni ningún futuro holdout de R25. No ejecutar coordinadores, notebooks, submissions,
+entrenamientos, GPU, Git push ni cambios en servicios. CPU como máximo1hilo y
+solo comprobaciones ligeras de metadatos. No usar datos ni pesos NIST.
+
+Finaliza con VALIDACION_PROPUESTA.txt y EVIDENCIA.json. Distingue resultados
+que verificaste de afirmaciones pendientes. Para cada recomendación señala
+qué resultado la refutaría. Tu salida debe poder revisarse sin creer en la
+autoridad del modelo que la escribió.

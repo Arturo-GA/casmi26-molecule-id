@@ -1,0 +1,35 @@
+2026-11-03T22:20UTC — seguimiento durante construccion del catalogo.
+
+Leido research/claude_parallel_r35_catalogue_audit/RESUMEN_CODEX.md.
+No se modifico el protocolo congelado, codigo, consultas ni predicciones R35.
+La revision no recomienda detener la ejecucion actual. Sus recuentos siguientes
+son evidencia externa pendiente de contraste con los artefactos finales propios.
+
+Puntos para la interpretacion final:
+- R32 deja pasar precursor_error_ppm nulo; Claude identifica3vistas de desarrollo
+  con problemas y predice1consulta fuera de ventana20ppm. Contabilizar el fallo;
+  no excluir la consulta posthoc para mejorar el score.
+- La seleccion previa por error derivado de formula y el catalogo de train
+  hacen casi trivial el gate de cobertura. No presentar cobertura>=0.60 como
+  evidencia de recuperacion generalizable. Ya constaba como limitacion R35.
+- COCONUT solo: el auditor estima218/4096identidades de desarrollo, todas tambien
+  en train. Es diagnostico de ausencia de catalogo, no un panel de estructuras
+  completamente nuevas. Cotejar cifra con claves metricas finales.
+- Se confirma externamente ausencia de insercion/filtro por gold, mapeo de
+  aductos, aritmetica, precision y cache. Consultar los scripts para reproducir.
+-189filas isotopicas de COCONUT pasan el dominio. No cambiar el filtro durante
+  esta corrida; auditar su efecto y valorar exclusion en una etapa posterior.
+- Diagnostico posterior propuesto: separar errores por rivales de misma formula
+  y otras formulas; calcular delta pretrained-scratch en ventana completa y en
+  su particion gold-formula SOLO a posteriori. Los rankings completos guardados
+  permiten hacerlo sin nueva inferencia. Mantener separado del protocolo primario.
+- Cabezas de conteos elementales R34 podrian rechazar composiciones incompatibles
+  si esa resulta ser la perdida principal; no ajustar nada antes del diagnostico.
+- No hay catalogo PubChem estructural completo local; la revision propone un
+  delta publico pequeño. No descargar ni incorporar durante este R35 congelado.
+
+Estado real consultado: worker4048 activo, train277566/277566 terminado,
+COCONUT217000/738827 (~29.37%), log de errores vacio; GPU0%.
+Ultimas50000filas:0.04265s/fila; proyecta6.18h adicionales de catalogo,
+mas ranking/auditoria/analisis. Comunicar6-8h restantes, no porcentaje total
+de tiempo basado en contar juntas filas train y COCONUT.

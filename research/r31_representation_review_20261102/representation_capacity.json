@@ -1,0 +1,174 @@
+{
+  "utc": "2026-11-02T22:51:33.357307+00:00",
+  "seconds": 0.5929999999971187,
+  "purpose": "Audit representation capacity and training exposure; no new predictions, training or evaluation128 access",
+  "fingerprint_is_hashed": true,
+  "descriptor_tolerance": 1e-06,
+  "limitations": [
+    "Perfect representation is an oracle available from training structures, not from unknown test spectra.",
+    "Distinct fingerprint bits need not be inferable from the measured spectrum.",
+    "Fingerprint bit collisions and graph symmetry can remain even at larger dimensions.",
+    "Descriptor uniqueness includes properties such as computed logP, not necessarily easy to infer.",
+    "No result from this diagnostic establishes generalization or leaderboard gain.",
+    "Sampling is nonuniform; mean passes are presentations divided by population, not full-dataset epochs."
+  ],
+  "panels": {
+    "fit_all": {
+      "queries": 9974,
+      "candidate_counts": {
+        "9": 4868,
+        "5": 471,
+        "8": 376,
+        "4": 471,
+        "2": 2394,
+        "6": 335,
+        "3": 742,
+        "7": 317
+      },
+      "fingerprint1024": {
+        "queries_with_an_indistinguishable_rival": 0,
+        "expected_top1_if_representation_known_exactly": 1.0,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "descriptors24": {
+        "queries_with_an_indistinguishable_rival": 1872,
+        "expected_top1_if_representation_known_exactly": 0.9035475569814853,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "different_fingerprint_bits_per_rival_quantiles": [
+        3.0,
+        50.0,
+        57.0,
+        64.0,
+        94.0
+      ]
+    },
+    "fit_hard": {
+      "queries": 1782,
+      "candidate_counts": {
+        "4": 6,
+        "2": 1646,
+        "3": 128,
+        "5": 2
+      },
+      "fingerprint1024": {
+        "queries_with_an_indistinguishable_rival": 0,
+        "expected_top1_if_representation_known_exactly": 1.0,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "descriptors24": {
+        "queries_with_an_indistinguishable_rival": 1528,
+        "expected_top1_if_representation_known_exactly": 0.5599887766554433,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "different_fingerprint_bits_per_rival_quantiles": [
+        3.0,
+        12.0,
+        16.0,
+        17.0,
+        24.0
+      ]
+    },
+    "validation_all": {
+      "queries": 141,
+      "candidate_counts": {
+        "3": 11,
+        "2": 130
+      },
+      "fingerprint1024": {
+        "queries_with_an_indistinguishable_rival": 0,
+        "expected_top1_if_representation_known_exactly": 1.0,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "descriptors24": {
+        "queries_with_an_indistinguishable_rival": 122,
+        "expected_top1_if_representation_known_exactly": 0.5555555555555556,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "different_fingerprint_bits_per_rival_quantiles": [
+        4.0,
+        12.0,
+        16.0,
+        19.0,
+        24.0
+      ]
+    },
+    "validation_hard": {
+      "queries": 141,
+      "candidate_counts": {
+        "3": 11,
+        "2": 130
+      },
+      "fingerprint1024": {
+        "queries_with_an_indistinguishable_rival": 0,
+        "expected_top1_if_representation_known_exactly": 1.0,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "descriptors24": {
+        "queries_with_an_indistinguishable_rival": 122,
+        "expected_top1_if_representation_known_exactly": 0.5555555555555556,
+        "limit": "Conditional closed-list information diagnostic, NOT learned-model accuracy"
+      },
+      "different_fingerprint_bits_per_rival_quantiles": [
+        4.0,
+        12.0,
+        16.0,
+        19.0,
+        24.0
+      ]
+    }
+  },
+  "histories": {
+    "history_graph_31011": {
+      "completed_epochs": 15,
+      "gradient_steps": 2880,
+      "presentations": 46080,
+      "effective_mean_passes_over_9974": 4.620012031281331
+    },
+    "history_graph_31012": {
+      "completed_epochs": 16,
+      "gradient_steps": 3072,
+      "presentations": 49152,
+      "effective_mean_passes_over_9974": 4.928012833366753
+    },
+    "history_graph_31013": {
+      "completed_epochs": 16,
+      "gradient_steps": 3072,
+      "presentations": 49152,
+      "effective_mean_passes_over_9974": 4.928012833366753
+    },
+    "history_graph_aug_31011": {
+      "completed_epochs": 16,
+      "gradient_steps": 3072,
+      "presentations": 49152,
+      "effective_mean_passes_over_9974": 4.928012833366753
+    },
+    "history_graph_aug_31012": {
+      "completed_epochs": 16,
+      "gradient_steps": 3072,
+      "presentations": 49152,
+      "effective_mean_passes_over_9974": 4.928012833366753
+    },
+    "history_graph_aug_31013": {
+      "completed_epochs": 16,
+      "gradient_steps": 3072,
+      "presentations": 49152,
+      "effective_mean_passes_over_9974": 4.928012833366753
+    }
+  },
+  "hashes": {
+    "research\\r31_representation_review_20261102\\audit_representations.py": "008eebac22e4caca22d076a0143bd34c73341a21693fe4a388b532b6bae5a8d2",
+    "experiments\\r31_spectrum_structure_pilot\\inputs\\fingerprints.npy": "4b68cbcb62f68816c12990e76e0bc72205206c479e7ecdfaf6f97075f4410a90",
+    "experiments\\r31_spectrum_structure_pilot\\inputs\\descriptors.npy": "e1d35b9d184226377eabede2ff90c8bb9d3c0941c10e785f8cc25d85b5b6f53e",
+    "experiments\\r31_spectrum_structure_pilot\\inputs\\fit.npz": "55200beb290e65207e9e92e7f6a75cb3ec36545d0f9d7b69bfca85e9e620580d",
+    "experiments\\r31_spectrum_structure_pilot\\inputs\\validation.npz": "9cf12e68dde81c0d48bf4f0d7f2fc34d63ba52c8f82d72a6fbeb69275f7ef47b",
+    "experiments\\r31_spectrum_structure_pilot\\results\\history_graph_31011.json": "30f708d1361cb3441dbe0a1993161e9cd0b45cb5278b75706ebad08579a38ad9",
+    "experiments\\r31_spectrum_structure_pilot\\results\\history_graph_31012.json": "e67c5cfc9f9ee5d5a97bdba908b111810c3248542944d48f77ebe15579d19835",
+    "experiments\\r31_spectrum_structure_pilot\\results\\history_graph_31013.json": "e5a44d73ce6c5beffcfe35c3e937033dc9b1afdb05488a5fb98cf14a4826f777",
+    "experiments\\r31_spectrum_structure_pilot\\results\\history_graph_aug_31011.json": "38c84d94d8de24c651a57384f2b5ffbfe12ad8c67eba632dfb411bbac65c9162",
+    "experiments\\r31_spectrum_structure_pilot\\results\\history_graph_aug_31012.json": "32bb60b3a7eeba90fc15b87d13b2f7cde2562c6ac50de1c688ee92cb6a2db491",
+    "experiments\\r31_spectrum_structure_pilot\\results\\history_graph_aug_31013.json": "43f0ab6897b36b3ba78a3473aeff3b72861f5345edfbd169edbe902690397c09"
+  },
+  "evaluation128_read": false,
+  "reserved_R27_R21_R22_read": false
+}

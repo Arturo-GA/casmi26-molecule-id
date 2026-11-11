@@ -1,0 +1,53 @@
+R29 — COMPLETO Y AUDITADO, sin mejora medible en el smoke
+Verificación directa API y resultados:2026-11-02 20:27–20:41 UTC.
+Notebook privado v1:
+https://www.kaggle.com/code/jarturo/casmi26-r29-held-base-r28-smoke-gpu
+Kaggle insertó un separador en held-base por el título; usar este slug real.
+No repetir el push con el slug solicitado inicialmente heldbase.
+
+Subido una vez, dataset privado v1:
+jarturo/casmi26-r29-heldbase-smoke-inputs,11.47MB.
+Descarga real del montaje:27archivos verificados porSHA,28conmanifiesto.
+Carpeta publish aislada, sin directorios de caché ni claves de respuestas.
+
+Local:360campos de36espectros idénticos al train;12identidades retiradas,
+86candidatos isómeros legítimos preservados;4patches anidados comprobados,
+checkpoint inesperado rechazado;92checksCPU y4500prediccionesCPU/GPU pasan.
+Remoto:payload27hashesPASS y preflight completo38.71sPASS, incluidoCUDA,
+RDKit,features,contratos de masking y hashescheckpointSanpier/FPNetfold1.
+KaggleCOMPLETE,1572.225s=26min12s. Base1505.74s,estudiante17.86s.
+Base antes deR28:Top1=12/12,Top3=12/12,Recall25=12/12,MRR@25=1.000.
+Base másR28:    Top1=12/12,Top3=12/12,Recall25=12/12,MRR@25=1.000.
+Delta0.000;0corregidos,0dañados,0cambios de líder. Sí cambiaron12listas y163
+posiciones secundarias. La respuesta correcta permaneció primera en todas.
+Cuatro casos por cada estrato:todos4/4antes ydespués. No demuestra mejora.
+
+La base reporta0erroresprincipales,0placeholders,0fallospredicción/features de
+ICE/GL;fusiónfinalaplicada. Se retiraron72espectros de12identidades por canal,
+incluida bibliotecaextendida,sin alterar catálogos. Hay4library_max>=.87;
+son alertas de similitud,no prueba de identidad retenida. RegistrooriginalPASS.
+
+R28puntuó298/300candidatos;2candidatos conátomos cargados/radicales originaron
+abstención en2gruposdefórmula como estaba previsto.27grupos fueron reordenados.
+Como diagnóstico exploratorio,R28solo tuvoTop1=5/12,Top3=6/12,MRR=.540909.
+No sustituir la base por ese score aislado ni seleccionar pesos con12casos.
+
+Auditoría local posterior:las300estructuras/rangos,fórmulas y fusión se
+reconstruyeron;298features y894matchesdensos se recalcularon.894scores de
+las3semillas reproducenKaggle enCPU,errorabsolutomáximo7.37e-8. Hashes de
+salidas,modelos ycheckpointsretenidos concuerdan. Verresults/evaluation.json,
+results/per_query.json,checks/numerical_audit.json yevaluation_freeze.json.
+
+Laestimaciónfue30-60minyterminóen26min12s. No submission ni automatización.
+R27/R28 finalizaron18entrenamientos; modelos
+R28fijos se aplican a los25candidatos retornados por la base, sin inyectar verdad.
+Las12consultas son smoke de desarrollo, no confirmación ni evidencia de medalla.
+
+DECISIÓN
+La integración pasó;la mejora no se puede medir aquí porque la base acertótodo.
+12casos no prueban que los256vayan a saturarse,pero la exposición deFPNetfull1
+y otros pesos sigue siendo un problema. No escalar automáticamente a256ni
+abrirfold0 con este régimen. Próximo diagnósticoR30 reutiliza512externasR10:
+414con[M+H]+compatibles,baseya calculada,controles yweightsfijos. R30tiene
+cambiodedominioOrbitrapyCEdesconocida;no es confirmacióntimsTOFni ajusteLB.
+R21/R22 y la reserva fold0 siguen sin abrir;no ejecutar coordinadoresviejos.

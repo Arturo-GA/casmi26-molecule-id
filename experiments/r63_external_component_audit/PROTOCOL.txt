@@ -1,0 +1,37 @@
+R63-C — diagnóstico de transferencia del componente congelado, 5 noviembre 2026.
+Estimación comunicada: 15–25 minutos incluida preparación y revisión. CPU1.
+
+Pregunta: ¿la continuación R63 mejora el orden propio en las 512 consultas
+externas observadas de R10, o el nulo integrado proviene de la fusión fija .10?
+No elegir alpha, checkpoint, consulta ni arquitectura usando este diagnóstico.
+
+Reutilizar exactamente logits R34/R63, candidatos R37 y predicciones R63-B.
+Congelar puntuaciones antes de unir respuestas ya observadas. Reproducir los
+scores R34 archivados y todas las listas fusionadas R63-B. Mantener originales.
+Armas: R34 congelado, masa, mezcla y sus controles de corrección vectorial global
+calculados en los 128 casos FIT de R63. No entrenar ni gastar GPU en esta fase.
+
+Primario: ranking propio en todos los candidatos soportados del contexto R37,
+idénticos entre armas, sin protección de biblioteca ni fusión. Las respuestas
+ausentes/no soportadas valen cero y permanecen en el denominador. La lista es
+cerrada al contexto histórico (26–90 identidades), NO búsqueda abierta PubChem.
+Secundarios: ordenar solo los 25 candidatos originales; estratos protegidos y
+no protegidos; 384 del antiguo split histórico. Fórmula verdadera se permite
+solo en un diagnóstico oráculo de isómeros, nunca como entrada del predictor.
+MRR@25, Top1 y Recall25 con esperanza uniforme entre empates 1e-6; IC95 pareado
+por scaffold, 2000 remuestreos, semilla heredada63064. Diferencias masa/R34,
+mezcla/R34 y modelo/control global. No elegir ganador por subgrupos pequeños.
+
+Contar cambios de órdenes propios y de fusión, líderes, correcciones y daños
+frente a base pública. Comprobar si alpha .10 impide matemáticamente cambiar
+el líder: diferencia base entre rangos1/2 = .9*(1/4-1/5)=.045, mayor que la
+ventaja neural máxima .1/4=.025. Los huecos no soportados y las consultas
+protegidas tampoco permiten mover ese líder bajo fuse R37. Por tanto, Top1
+idéntico en esa integración no evalúa toda capacidad discriminativa nueva.
+
+No transformar una mejora en contexto cerrado en generalización nueva o ganancia
+sobre0.480. R10 es Orbitrap/CE desconocida y desarrollo observado; la base es
+0.479 histórica. Sin reservas, NIST, exploit de identificadores o submission.
+Si el componente ayuda, conservar evidencia y completar control de continuación
+y semillas antes de escalar. Si no, registrar la limitación sin atribuirla por
+sí sola a una causa (dominio, representación u objetivo).

@@ -1,0 +1,78 @@
+R21 P2 — confirmación nueva y transición secuencial autorizada a R22
+Preregistro2nov2026UTC. Arturo: confirmar qué señal aporta y después iniciarR22.
+
+El pilotoP1 fue retrospectivo. Esta prueba usa consultas nunca evaluadas.
+Inventario agregado, sin predicciones:1.201 identidades GNPS externas elegibles;
+447 tienen esqueleto nuevo respecto a paneles/positivos históricos auditados,
+415 esqueletos distintos. No prometer Enveda totalmente independiente: los datos
+oficiales ya alimentan bibliotecas/modelos de la base pública.
+
+CORRECCIÓN PREVIA A CUALQUIER PREDICCIÓN
+La auditoría de v1 detectó que faltaban 12.000 identidades de supervisión externa
+R13 (sí incluían espectros). V1 se archivó sin notebook ni entrenamiento real.
+Después de excluir TODAS esas identidades quedan951 identidades y170 esqueletos
+históricamente nuevos. No presentar los415 de la encuesta incompleta como nuevos.
+
+RESERVA V2 ANTES DE PREDICCIONES
+R21:256 identidades nuevas;128 de esqueletos nuevos y128 de esqueletos conocidos
+por desarrolloR10. Los dos estratos se informan por separado. Confirmación primaria
+sobre identidades nuevas; generalización a esqueletos nuevos requiere además que
+pase el estrato estricto, no se supone por el resultado agregado.
+R22:224 identidades nuevas diferentes, con esqueletos disjuntos deR21,desarrolloR10
+y preentrenamiento propioR22; algunos esqueletos sí vistos por backbones antiguos.
+El subconjunto que además es históricamente nuevo se informa separado (hasta42
+esqueletos disponibles). Ese subconjunto pequeño no basta para prometer robustez
+universal. La prueba primariaR22 mide identidades nuevas y separación por esqueleto
+respecto a los datos del reordenador, no desconocimiento del backbone completo.
+No relajar identidad: cero coincidencias conR6,R13,datos oficiales,neural público,
+MassSpecGym completo y experimentos históricos. No usar acierto,recuperación ni
+error de precursor para seleccionar. Muestreo por hash fijado, evitar solapamientos
+por esqueleto entreR21/R22. MGFZenodo20042904CC-BY4.0,excluirNIST.
+La reserva antigua y su fallo de auditoría se conservan como evidencia.
+
+INFERENCIA COMUNITARIA COMPARTIDA, UNA SOLA VEZ
+Mismo notebook MIDX0.479(declarado por autor),fuente y activos verificados comoR10.
+Calcular base para las tres reservas juntas, sin etiquetas; guardar resultados
+antes deR21evaluación. R22test no influye en elección de señales ni entrenamiento.
+Adaptar únicamente rutas de consultas y diagnósticos. Hasta25 candidatos finales
+sin insertar respuestas. Proteger library_max>=0.90 y posiciones no soportadas.
+Nueva integridad preregistrada: todos los motores statusok,0fallos de features/
+predicciones,0placeholders,0errores principales,fusión aplicada,overlay no truncado.
+Los rechazos explícitos de candidatos no soportados se cuentan y publican;
+no equivalen a crash si estado y contadores funcionales son correctos. Cualquier
+otro error detiene la confirmación y no da paso al entrenamientoR22.
+No cambiar retroactivamente el guard deR10.
+
+SEÑALES Y CONTRASTES CONGELADOS
+Reutilizar exactamente ecuaciones y límitesP1:24picos,4vistas,2cortes,8asignaciones,
+32coincidencias,tolerancia max5mDa/5ppm,H-2..3. CPU/GPU equivalencia antes de base.
+Comparar base, cobertura,calidad,pérdida conectada,anidamiento,consistencia de
+vistas,combinación y controles de máscaras/fórmula. RRFk3,w0.20 primario;
+w0.10 y1.00solo sensibilidad. Ningún peso se elige mirando esta confirmación.
+
+Primarias: calidad-cobertura; combinación-calidad. Intervalos pareados10.000
+bootstrap por esqueleto,97.5%bilateral para estas dos comparaciones (Bonferroni).
+Una señal se denomina CONFIRMADA únicamente si su contraste primario tiene límite
+inferior>0, también mejora a base con IC95 inferior>0 y no pierde Top1neto.
+Para conectividad exigir además diferencia positiva frente a control de máscaras
+con IC95 inferior>0. Informar errores corregidos/dañados,fuente,aducto y soporte.
+Un resultado inconcluso no prueba ausencia de señal ni autoriza afirmar mejora.
+
+TRANSICIÓN R22
+Tras validación de integridad,recálculo independiente de rankings/métricas y
+sellado deR21decision.json, iniciarR22 sin pedir otra confirmación.
+Si conectividad pasa,permitir esos bloques en el reordenador;si no,pasar solo
+cobertura/calidad,masa y diagnósticos de incertidumbre. Si calidad no se confirma,
+R22 será exploratorio de correcciones condicionales, sin afirmar señal demostrada.
+R22 mantiene controles lineal/neural/barajado; no adoptar automáticamente.
+ProtocoloR22 separado fija entrenamiento,calibración ytest antes del lanzamiento.
+
+PRESUPUESTO Y AUDITORÍA
+Un notebook privado,sin internet ni submission. Estimación4–8h para la base y
+confirmación;R22hasta90min adicionales dentro de límite total10h, con checkpoint
+y timeout de etapas. Verificar benchmark y cuota; no repetir base idéntica.
+CPUlocal1núcleo/hilo;GPUlocalmáximo6GiB para preflight. CuotaKaggle25.80hverificada.
+Preparación de datos/códigoR22 permitida mientras se ejecutaR21; entrenamiento
+R22solo después de su decisión auditada. Conservar estados reales y hashes.
+Limitaciones:GNPSexterno no es distribución oculta timsTOF; desconocimiento de
+preentrenamiento no documentado público;el estrato históricamente nuevoR22puede ser insuficiente.

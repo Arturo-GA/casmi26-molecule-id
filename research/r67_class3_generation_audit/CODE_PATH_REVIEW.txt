@@ -1,0 +1,201 @@
+R67 — AUDITORÍA ESTÁTICA DEL GENERADOR DE LA BASE PÚBLICA 0.480
+Fecha: 2026-11-05. Autor: subagente evidence_review.
+
+Resultado principal
+La generación sí está en la ruta ejecutable de la base: busca análogos espectrales,
+edita su estructura mediante 46 transformaciones químicas y sus combinaciones de
+hasta dos pasos, y agrega los productos aceptados a los candidatos que ordena el
+ranker. No es un generador arbitrario de grafos ni una reconstrucción completa de
+novo. Tampoco is_gen=1 significa que una estructura pertenezca a la clase 3 real.
+
+Alcance y límites de la evidencia
+Auditoría de código, no de resultados. No se ejecutó ningún módulo público, modelo,
+GPU ni consulta molecular; no se leyeron respuestas ni reservas. Los únicos archivos
+descargados fueron 13 fuentes Python/JSON pequeños de la dependencia pública.
+Se confirmó la llamada efectiva por lectura del notebook exacto y de la dependencia;
+no se midió cuántos productos generó una ejecución pasada ni cuántos eran correctos.
+
+Fuentes y abreviaturas de rutas
+Raíz R = C:\Kaggle\CASMI 2026\research\r67_class3_generation_audit
+N = R\source0480 (extracción AST/base64 sin ejecutar, realizada por root).
+P = R\public_source\casmi26-v3-models\code\casmi
+F = R\public_source\casmi26-v4b-models\code\fe_v4
+M = R\public_source\casmi26-v4b-models\MANIFEST.json
+Las referencias archivo:línea siguientes son relativas a estas raíces.
+
+Notebook exacto:
+https://www.kaggle.com/code/alexchilton/casmi26-lb-0-480-neural-ensemble
+Backbone acreditado:
+https://www.kaggle.com/code/dmitriigluzdov/casmi-26-from-spectra-to-structures
+Dependencia pública realmente localizada:
+https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+
+SHA256 notebook externo:
+dd60e6df82856ddb055d8ad8c8a6399d6e7d318fe242a83a0b196a9574c6be64
+SHA256 notebook congelado embebido:
+d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88
+Inventario de fuentes y hashes: R\STATIC_SOURCE_PINS.json.
+Manifiesto de publicación: R\source_manifest\MANIFEST.json.
+
+Procedencia importante: el manifiesto superior deduplica engine.py y derive.py
+del paquete V4 a archivos bajo el directorio V3. Los hashes de los descargados
+coinciden también con el MANIFEST interno de V4: no se está suponiendo equivalencia
+por nombre. derive.py SHA7c1e8c3afb4c17a3ae58fbc6c36fd4cfc552da97b9129c9b46cca3cdc6ee4892;
+engine.py SHAd914bf9d5eb56cfff434b5d53a4d55881b97697aa834a627d9932a4f8c650d27.
+La auditoría verifica el contenido publicado actual. El manifiesto que monta el
+notebook se verifica contra los archivos, pero eso por sí solo no fija una versión
+histórica de Kaggle: se deben conservar los hashes y la versión del dataset de
+cualquier corrida futura. No usar el cache R10 parcheado como fuente exacta 0.480.
+
+1. Ruta real de activación
+N\frozen\cell_26.py:65-77 localiza casmi26-v4b-models/code, lee MANIFEST y verifica
+sus archivos. N\frozen\cell_36.py:2 inserta V4CODE primero en sys.path.
+cell_36.py:180 y :190 crean EngineCfg(generate=True), tanto con biblioteca externa
+válida como en el fallback sin ella. cell_37.py:18-19 crea E y lo envuelve en V1FE.
+F\v1engine.py:77 instala hooks_v1; hooks_v1.py:57-99 reemplaza E.generate por
+generate_rec. No basta leer la implementación original de Engine.generate.
+cell_39.py:26 llama V.run(spectra,target). F\v1engine.py:144-158 resetea registros,
+ejecuta E.run y luego las familias de características. P\engine.py:247 activa la
+generación siempre que cfg.generate y analogs sean verdaderos. Esta llamada ocurre
+antes de la búsqueda directa de biblioteca. No hay condición de lib_max baja, clase
+3 predicha, átomo raro, fórmula verdadera ni dificultad conocida de la consulta.
+
+2. Datos que utiliza para buscar padres y restringir productos
+cell_39.py:3 y :16 deriva la masa neutra del precursor/aducto observado y toma la
+mediana de masas válidas de las vistas. No recibe la fórmula de respuesta.
+P\engine.py:114-171 selecciona espectros representativos por estructura, polaridad
+y biblioteca; compara espectros fusionados por polaridad mediante search_shift.
+Busca referencias en ±200 Da de masa neutra, conserva el mejor score por SID y
+devuelve hasta 100 análogos. SearchCfg (P\library.py:15-24) fija tolerancia de pico
+max(0.01 Da,20ppm), ventana de precursor10ppm y ventana de análogos200Da.
+Estas son condiciones de generación; los otros componentes pueden usar tolerancias
+distintas. El motor acepta exclusiones para simulación, pero cell_39 no pasa ninguna.
+
+La extensión de cell_36 agrega hasta 751 espectros de 469 estructuras YA en train;
+valida SID, masa, licencia y hashes. Puede cambiar la similitud y elección del padre,
+pero no agrega estructuras nuevas a la biblioteca de padres (cell_36:80-90, :172-192).
+
+3. Gramática y presupuesto exactos
+P\engine.py:31-47 y F\hooks_v1.py:62-69:
+  - hasta seis padres, elegidos por similitud espectral >=0.3;
+  - delta objetivo = masa observada - masa conocida del padre;
+  - tolerancia de producto max(0.004 Da,10ppm*masa objetivo);
+  - hasta dos transformaciones consecutivas;
+  - primeros 60 productos brutos por padre y hasta150 productos aceptados globales.
+No hay temporizador de pared dentro de la generación. Hay límites de enumeración;
+no garantizan una duración fija para cada llamada RDKit ni para todos los módulos.
+
+P\derive.py:17-65 contiene46 nombres de transformaciones. Incluye hidroxilación,
+metilación, metoxilación, acetilación/malonilación, varios azúcares, sulfato,
+prenilación, hidrogenación/oxidación, carboxilación, amina/cloro aromáticos, grupos
+acilo naturales y varias operaciones inversas. Puede agregar anillos de un azúcar
+predefinido; no hace búsqueda libre de esqueletos o conectividades arbitrarias.
+dehexose y dehexose2 tienen exactamente el mismo SMARTS y delta declarados.
+
+P\derive.py:83-104 enumera primero operaciones simples, luego pares mediante
+combinations_with_replacement en orden de inserción. El delta de masas elimina
+combinaciones antes de aplicar reacciones. F\hooks_v1.py:14-46 aplica esa misma
+tabla: presupuesto800 aplicaciones por padre, máximo24 intermedios por etapa,
+32 productos por aplicación en primera etapa y16 en segunda, y deduplicación
+por SMILES bruto. El corte60 ocurre ANTES del filtro de masa/clave estandarizada.
+Delta~0 está permitido por defecto: existen pares de edición de masa neta cero.
+
+Consecuencias inferidas, todavía no medidas en un panel:
+  - el orden de reglas, padres y sitios puede agotar el presupuesto antes de hallar
+    un candidato útil; aumentar presupuestos sin medir esto no garantiza mejora;
+  - combinations_with_replacement no enumera ambos órdenes de una pareja distinta.
+    Las reacciones no conmutativas pueden necesitar la dirección no enumerada;
+  - depende de que exista y se seleccione un padre adecuado dentro de±200Da ytop6;
+  - no puede cubrir cualquier molécula ausente de los catálogos aunque sus masas
+    y espectros estén disponibles. Cobertura química y cobertura del ranking son
+    fallos diferentes que deben medirse por separado.
+
+4. Filtros, normalización y lo que realmente significa generado
+F\hooks_v1.py:71-96 estandariza el producto, calcula score_key, rechaza claves del
+pool local de10ppm y claves ya generadas, verifica masa real del producto, calcula
+fingerprint y fragmentos. Rechazos de parseo, masa o fingerprint no están registrados
+en _derlog. Excepciones de derive_rec se transforman silenciosamente en lista vacía.
+P\chem.py:203, :230-245: mayor fragmento, neutralización, rechazo de carga residual
+por defecto, eliminación de estereo; clave métrica de tautómero/InChIKey14.
+Una estructura permanentemente cargada puede quedar fuera por esta normalización;
+no se ha medido si ello importa para el test. La gramática usa deltas de elementos
+concretos y puede conservar otros átomos del padre, pero no es un mecanismo general
+para inventar elementos raros ni esa rareza define la clase3.
+
+P\engine.py:210-233 mezcla el pool de10ppm (fallback30ppm solo si está vacío) con
+generados. TODOS los generados usan pid=-1 y train_sid=-1. El ID negativo es una
+bandera de canal, no un identificador único de molécula ni evidencia de clase3.
+No hay comprobación de ausencia global en PubChem/COCONUT: un producto puede existir
+en esos catálogos y aun ser etiquetado generado en esta etapa.
+
+5. Scoring y supervivencia hasta submission
+El ranker recibe fingerprints/neural, coincidencia de biblioteca, fragmentos,
+is_gen, similitud/Tanimoto al padre, número de generados y familias V4.
+P\engine.py:421-425 limita cálculo de algunas características de fragmentos a600
+candidatos por FP cuando hay más; no elimina los otros candidatos, quedan ceros.
+N\frozen\cell_37.py:24-31 usa las features seleccionadas por el ranker y promedia
+sus boosters. cell_39.py:26-36 ordena y deduplica por clave hasta TOPN=60.
+
+cell_39.py:42-47 da bono de popularidad0 a generados y mantiene sus posiciones al
+reordenar el subconjunto de pool; también agrega '|gen' a su fórmula para separar
+grupos de la siguiente etapa de ICE. Esta protección es LOCAL, no de la submission.
+cell_43 mezcla PubChem y cell_45:15-50 fusiona con Engine2 y recorta25: pueden mover
+o expulsar a generados. cell_45 reconstruye fórmulas sin conservar '|gen'. Las capas
+neural/consenso/finales tampoco dan una reserva universal de puestos a generados.
+Por tanto hay que registrar cada cuello: generado -> aceptado -> ranker60 -> fusión
+-> top25 final. Contar solo n_gen no mide aporte al resultado.
+
+6. Dos gramáticas distintas y una feature potencialmente engañosa
+F\fams\derivation.py:104 importa derive6, cuya tabla contiene71 transformaciones,
+para calcular priors y features. La ruta que GENERA llama casmi.derive (46 reglas),
+no derive6. Leer el comentario de71 como capacidad generadora activa sería incorrecto.
+Los priors de transformación/sitio/hermanos están en res/derivation/prior_tables.pkl;
+no se descargaron ni se deserializaron sus20.7MB. Los comentarios describen su
+construcción con COCONUT; esa exposición/selección no quedó revalidada aquí.
+
+F\hooks_v1.py:91 guarda steps=1 incluso cuando combo tiene2 pasos. Este comportamiento
+ya existe en P\engine.py:205. La feature gen_steps no representa entonces la longitud
+real; F\fams\derivation.py:439 sí deriva min_steps de len(combo). No cambiar la
+feature en inferencia sin comprobar entrenamiento: corregir un nombre/valor no
+garantiza mejora del ranker entrenado con la semántica vieja.
+
+7. Casos de contrato a revisar antes de atribuir una señal científica
+P\derive.py:43 declara carboxyl_CH3 con delta O2, SMARTS [C;H3]>>C(=O)O.
+La lectura química sugiere delta real O2-H2; root está preparando un diagnóstico
+aislado de contrato para confirmarlo. No se afirma aquí un resultado experimental.
+No encontré override de esa regla/delta en las celdas reales ni en los hooks;
+derive6:43 también conserva el delta declarado. Un desajuste puede excluir la regla
+antes de reacción o hacer que su producto falle el filtro de masa, pero el impacto
+real en consultas y leaderboard sigue desconocido.
+
+Asimismo, el orden obligatorio de pares merece una prueba exacta con una reacción
+que requiere remover antes de agregar. La lectura identifica un posible hueco;
+no demuestra por sí sola ganancias ni autoriza corregir pesos o ampliar gramática.
+
+8. Instrumentación mínima que el código ya permite
+F\v1engine.py:96-117 construye un registro con key/smiles/formula/mass, parent_gen,
+gen_sim, combo_gen, raw_gen, an_sid/sim/shift y derlog. run(want_record=True), :144-158,
+lo puede devolver sin cambiar scoring. Las listas E._last_an, E._last_gen y E._derlog
+están disponibles hasta reset de la siguiente consulta. Capturar inmediatamente.
+Usar query_id+score_key como identidad de candidato y lista de parent+combo como
+procedencia múltiple, nunca pid=-1 como clave. Conservar orden bruto y aceptado.
+
+Medidas recomendadas antes de entrenamiento o modificación de pesos:
+  a) conteo y tiempo por padre/regla, productos brutos, sanitizados y aceptados;
+  b) rechazos separados: sin reglas compatibles, reacción no aplicable, presupuesto,
+     parseo/carga, alias, masa real, fingerprint; _derlog actual solo cubre duplicados;
+  c) supervivencia de cada clave y rango en todas las capas hasta25;
+  d) cobertura de padres y transformaciones usando un panel apropiado a clase3,
+     sin interpretar generated como etiqueta de clase3 y sin introducir la respuesta
+     en la lista por construcción;
+  e) exposición de padres/checkpoints y ausencia catalogal comprobadas por separado.
+Guardar hashes, condiciones y parámetros antes de mirar resultados. Estos contadores
+permiten separar un fallo químico de enumeración de un fallo de ranking; todavía no
+constituyen una nueva señal validada ni evidencia de subida sobre0.480.
+
+Estado final de esta subauditoría
+Código fuente localizado, descarga pequeña y hashes verificados, ruta activa resuelta.
+Opacidades restantes: datos de entrenamiento/priors completos, versión histórica de
+datasets montados y aporte empírico de generación por capa. No se lanzó experimento,
+entrenamiento, submission ni alteración del baseline. Solo se añadieron estos archivos
+de auditoría/fuentes y el script de descarga estática bajo R.

@@ -1,0 +1,33 @@
+NO APLICAR: borrador no aprobado, retirado de la ruta de producción.
+
+pubchem_mask_quarantine_proposal_NOT_APPROVED.py conserva una idea provisional
+de excluir toda fila que la métrica no puede identificar. No fue subida ni
+ejecutada contra las consultas reales. El pubchem_mask.py de producción se
+restauró exactamente al SHA v2:
+756a1e601be110779ab9e36082609e53046fa3c77ca337827f8e1278fd305d0e.
+
+Motivo para bloquear la propuesta
+Un registro que MolFromSmiles sí interpreta pero cuyo score_key es None puede
+participar en la selección top5000 y en media/desviación de f.z antes de que
+el código público lo rechace al emitir. Eliminarlo antes cambia esas cantidades.
+Que el cambio se aplique a ambos brazos no lo vuelve automáticamente idéntico
+a la base original. Primero hay que distinguir:
+- parseo inválido, ya excluido por la base antes de selección;
+- fingerprint no calculable, excluido más adelante;
+- parseable/fingerprint válido pero clave no calculable, rechazo tardío;
+- representación bytes convertida por error a "b'...'", que sería un bug del
+  adaptador y debe corregirse sin descartar la molécula válida.
+
+Se preparó un diagnóstico independiente de ventanas reales en CPU. No cambia
+políticas ni produce predicciones. Guarda SMILES públicos de las anomalías,
+tipos raw/str/decode, parser, score_key público, métrica y aserción de máscara.
+No expone asignación consulta→respuesta ni registra candidatos retirados
+identificables como si fueran respuestas. Fingerprints aún no se evalúan.
+
+Posible alternativa todavía NO implementada/aprobada
+Conservar un registro no identificable solo para los cálculos originales si
+ambas funciones de identidad pinned dan None; permitir que el rechazo público
+original ocurra en su fase exacta; demostrar que nunca aparece en salida.
+Esto requeriría recibos separados y mantener fail-closed ante cualquier otra
+aserción, discrepancia de funciones o identidad emitida. No decidir antes del
+diagnóstico real.

@@ -1,0 +1,54 @@
+R72 | Isómeros de igual masa, evaluación local del 11 de noviembre de 2026
+
+Resultado principal
+
+La masa puso la respuesta entre las tres primeras en 22 de 76 moléculas (28,9 %). Al incorporar los fragmentos calculados desde las estructuras fueron 27 de 76 (35,5 %). Entraron 14 respuestas y salieron 9. La diferencia pareada fue de +6,6 puntos porcentuales, con intervalo bootstrap del 95 % de −5,3 a +18,3 puntos al remuestrear los 53 bloques de catálogo. El intervalo describe este panel seleccionado. El experimento midió ordenación en un catálogo cerrado que contiene la respuesta por construcción.
+
+Familia                         Moléculas   Candidatas min/med/max   Top 3 masa   Top 3 MS/MS   Entran / salen   Top 1 masa → MS/MS
+Cumarina, O-metilo o C-metilo       32               5/12/13             9            9             3 / 3               4 → 4
+Amina, N-óxido u OH en carbono      32              11/16/25             6            9             7 / 4               0 → 4
+Cefalosporina, posición de C=C      12               4/7/11              7            9             4 / 2               4 → 3
+Total principal                     76               4/12/25            22           27            14 / 9               8 → 11
+
+Las candidatas de cada bloque comparten fórmula y masa monoisotópica. La masa produjo un empate exacto. Se usó el mismo orden por hash en los dos brazos para resolver empates. El número esperado de aciertos por desempate aleatorio era 21,38. Todos los espectros de consulta son mediciones reales en modo positivo [M+H]+. El brazo MS/MS principal utilizó una o dos roturas del grafo candidato y masas de fragmento con transferencias de hidrógeno. Dio más peso a los picos intensos que pocas candidatas explicaban.
+
+¿Distinguió el cambio químico exacto?
+
+Se comparó el puntaje espectral de la estructura verdadera con el rival directo mejor puntuado, antes del desempate por hash.
+
+Familia          Supera al mejor rival    Empata    Pierde     Consultas con rival directo documentado
+Cumarinas                    7               16         9                    18/32
+Aminas                      11                7        14                    29/32
+Cefalosporinas               1               10         1                     0/12
+
+Otras 20 cefalosporinas tenían sólo dos o tres candidatas. Ambos métodos acertaron el top 3 en las 20. En todas, la respuesta empató en evidencia espectral con el mejor rival directo. En las 32 cefalosporinas la respuesta observada tenía doble enlace endocíclico. La biblioteca suministró la estructura verdadera y algunos distractores documentados de igual fórmula. Todos los rivales que desplazaban exactamente el doble enlace se enumeraron con reglas de valencia y no contaban con referencia en el catálogo estructural consultado.
+
+En los 47 casos principales con al menos un rival directo documentado, masa acertó 10 y fragmentos teóricos 13. En los otros 29, las cifras fueron 12 y 14. La verificación posterior de las cumarinas confirmó que las 32 consultas tenían una metilación contrastable en un oxígeno fenólico de un anillo de seis carbonos.
+
+Tres ejemplos ilustrativos del ranking congelado
+
+• Amina 8682802dcecd76989c, C18H27NO7. La estructura con OH en carbono pasó del puesto 13 al 1 entre 15. El modelo de roturas explicó m/z 222,1491 y 120,0807 con la estructura verdadera. El N-óxido rival mejor puntuado no explicó esos picos con la misma tolerancia. Son pistas específicas de esta estructura y este catálogo.
+• Cumarina 0573f5dc7b9c7041d4, C16H11ClO3. La estructura O-metilada quedó novena de nueve con ambos métodos. Al menos un isómero documentado de la otra clase recibió el mismo puntaje espectral. El método no resolvió la colocación del metilo.
+• Cefalosporina 9adaf715ed1eadec81, C8H10N2O3S. La respuesta pasó del puesto 6 al 3 de 6 y empató en puntaje con la mejor alternativa que desplazaba C=C. Descartar otros esqueletos bastó para entrar al top 3.
+
+Espectros medidos de referencia
+
+En un contraste predefinido se exigió que tanto la respuesta como un rival directo tuvieran referencias [M+H]+ de una biblioteca distinta de la consulta, y que al menos cuatro candidatas dispusieran de referencias. En cada consulta se compararon masa y similitud espectral sobre exactamente la misma lista reducida. El número de candidatas osciló entre 7 y 10.
+
+Familia          Moléculas   Top 3 masa   Top 3 referencia   Top 1 referencia
+Cumarinas             6           4               5                  1
+Aminas               11           2              11                 11
+Cefalosporinas        0           —               —                  —
+Total                17           6              16                 12
+
+El filtro inicial eliminó espectros duplicados por huella o por tolerancia en los picos. Una auditoría posterior excluyó también espectros casi idénticos por coseno ≥0,995 y posibles copias recortadas o reescaladas. En seis aminas retiró al menos una referencia de la estructura verdadera. Dos dejaron de cumplir los criterios. Sobre las 15 consultas restantes, masa acertó 6 y referencia 14 en top 3. En las nueve aminas admisibles, masa acertó 2 en top 3 y referencia 9 en primer lugar. La biblioteca de origen de 15 de las 17 consultas originales era RIKEN. El campo de fuente no acredita que dos adquisiciones fueran independientes. Este resultado evalúa reconocimiento de estructuras con un estándar disponible en disco.
+
+Procedencia y límites
+
+Se procesaron 96 moléculas y 197 espectros. Se excluyeron las identidades y elecciones de R71, los grupos de identidad equivalentes en la biblioteca, np-examples y las moléculas públicas de R20. Son mediciones históricas del train oficial. No se entrenó un modelo. En el grupo de 76 hubo 35 consultas de GNPS, 31 de RIKEN, 4 de MassBank, 4 de Pluskal y 2 de Enveda-180. El ensayo no estima recuperación en un catálogo abierto ni cambio de puntuación de la base pública 0,480.
+
+El catálogo se construyó antes de leer los picos. La primera preparación aplicó el máximo de 32 por separado al grupo principal y suplementario de cefalosporinas. El control de tamaño lo detectó antes de puntuar ninguna consulta. Se corrigió el límite combinado, se guardó el primer manifiesto en run/before_combined_cap y se congeló el panel definitivo de 32 por familia. Los rankings de las 96 se sellaron a las 12:47:03 UTC antes de unirlos con las respuestas a las 12:47:07 UTC. La auditoría de posibles duplicados terminó a las 12:48 UTC. Del protocolo escrito a esa auditoría transcurrieron aproximadamente 12 minutos. Se usaron archivos locales, un hilo de CPU y ninguna GPU.
+
+Archivos
+
+PROTOCOL.txt contiene la definición previa de los brazos y de la selección. catalog.py construye los catálogos, panel.py genera las consultas anónimas, rank.py puntúa sin cargar las respuestas, evaluate.py las cruza tras verificar el sello y audit.py ejecuta la revisión adicional. run/freeze.json y run/rank_lock.json contienen los hashes. run/per_molecule.csv incluye las tres elecciones, la fórmula, la estructura verdadera, los dos rangos y el margen frente al rival directo. run/summary.json y run/audit.json contienen los resultados numéricos.

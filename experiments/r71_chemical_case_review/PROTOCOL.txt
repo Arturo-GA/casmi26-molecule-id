@@ -1,0 +1,53 @@
+R71 — revisión individual de química sobre los fallos de R69
+2026-11-06. Solicitada por Arturo después del resultado nulo de R69.
+
+Objetivo: explicar dónde faltó recuperación/generación o discriminación y qué
+observaciones químicas podrían justificar estructuras alternativas o un top3.
+No es entrenamiento, no altera los resultados congelados de R69/R70 y no utiliza
+reservas futuras. No probar una rejilla de reglas sobre respuestas conocidas.
+
+Primera fase: revisar las40 consultas R69 mezcladas por hash, con códigos A01–A40.
+El custodio entrega sólo espectros/metadata observada, propuestas/base y semillas
+observadas. No revela identidad verdadera, estrato, rango verdadero ni pertenencia
+a los23 erroresTop1. Las fórmulas de candidatas se derivan de sus SMILES; jamás se
+entrega la fórmula correcta como dato conocido. El custodio no hace elecciones.
+La raíz y los analistas no abren answers ni per_query_private antes del freeze.
+
+Cada caso requiere lectura individual: masa neutra y aductos; consistencia entre
+polaridades y energías; fragmentos/pérdidas observados con tolerancia explícita;
+relación estructura-fragmentos y alternativas de la misma fórmula. Distinguir
+evidencia exclusiva, evidencia compartida e información insuficiente. No tratar
+un pico intenso como prueba de un enlace fuerte, una pérdida neutra como prueba
+única de un grupo, ni una clase química como identificación de conectividad.
+No asumir organismo/tejido, retención, CCS ni isotopos MS1 si no se proporcionan.
+
+Se permiten cálculos de masas/fórmulas y candidatos derivados de semillas, sin
+usar respuestas. Cada SMILES nuevo debe validar químicamente y por masa; su ruta
+y evidencia se registran. Información externa, cuando se use, requiere consulta
+y fuente verificable y debe distinguirse de reconstrucción. No NIST ni pesos/datos
+NIST. No copiar un identificador verdadero buscándolo después de la apertura y
+presentarlo como predicción anterior.
+
+Antes de respuestas: guardar por caso top3 ordenado (hasta3 estructuras), motivos
+individuales, picos concretos, dudas, qué información adicional se necesitó, fuentes
+y procedencia de las propuestas. La lista es una elección del analista asistida
+por cálculos/modelos congelados, no un nuevo ranker entrenado. Puede abstenerse de
+afirmar identificación si faltan señales; confianza cualitativa no es probabilidad
+calibrada. No modificar elecciones después de ver la verdad.
+
+Segunda fase: congelar todos los análisis y sus hashes. El custodio puede cruzar
+una vez las elecciones con SOLO la respuesta R69 ya evaluada. Comparar Top1/Top3,
+mejoras/daños y fallos de cobertura. No declarar validación independiente: pesos
+públicos, LLM y catálogo pueden estar expuestos; el panel ya se usó en investigación.
+
+Tercera fase autorizada por el pedido de revisión de fallos: post mortem explícito
+de los23 erroresTop1 originales (incluidos los18 fueraTop3), con verdad ya revelada.
+Separar la elección previa de una explicación retrospectiva. Para cada fallo,
+identificar si la señal discriminante estaba realmente en los datos, si requiere
+datos externos disponibles en inferencia, si la ambigüedad persiste o si falta
+cobertura de candidatos. Una explicación posterior no cuenta como acierto.
+
+Entregable: informe claro de casos y resumen de acciones priorizadas, con evidencia,
+ejemplos y limitaciones. No extrapolar estos aciertos al leaderboard ni prometer
+que reglas aisladas permitirán0.5/plata. No submission o entrenamiento automático.
+CPU1 para cálculos auxiliares; sin uso nuevo de GPU. Estimación total60–90min.

@@ -1,0 +1,91 @@
+R2-PEAK-GPU. Terminado correctamente en Kaggle, 2026-10-29.
+Notebook privado v1: https://www.kaggle.com/code/jarturo/casmi26-r2-energy-peak-ranker-gpu
+Dataset privado: https://www.kaggle.com/datasets/jarturo/casmi26-r2-peak-evidence-inputs
+
+DECISION
+No adoptar R2 ni hacer submission: no pasa el criterio registrado de mejora
+robusta por orden de energia. El notebook completo y sus verificaciones PASS;
+el criterio cientifico es FAIL/inconcluso, no un fallo de ejecucion.
+
+PREGUNTA Y RESULTADOS
+Ranker neuronal de evidencia por pico,4brazosx3semillas,12epocas cada uno.
+Comparacion justa de datos, inicializacion porsemilla, presupuesto y seleccion
+porvalidacion. Testnuevo408mol,1440train,293val; RIKEN22, fuera de train/val.
+Promedio de MRR porsemilla; no se selecciono la semilla ganadora.
+
+                                Test408       Isomeros parecidos44
+Sin orden de energia            0.855138      0.605808
+Orden real baja->alta            0.859618      0.582197
+Orden inferido del espectro      0.856975      0.580934
+Orden aleatorio                  0.852260      0.615783
+R1 lineal ordenado, congelado    0.850229      0.581061
+
+Primaria ordenreal-sinorden: +0.004480; IC95[-0.005173,0.014323].
+Porsemilla: -0.001578,+0.004895,+0.010122; signo no consistente.
+Ordenreal-proxy: +0.002643; IC95[-0.002662,0.007934].
+Ordenreal-R1congelado: +0.009389; IC95[-0.006521,0.025007].
+R1 se entreno con otro panel: esa comparacion es operacional, no una ablacion
+que aisle solo arquitectura. Ambos se evalúan aqui con los mismos64picos/pools.
+Los intervalos remuestrean grupos que comparten formula O scaffold (2000replicas),
+con semilla fija. No incluyen toda la incertidumbre del entrenamiento.
+
+Top1 promedio408: 75.4085%sinorden ->75.8987%conorden.
+Ganados/perdidos porsemilla:8/10,13/10,14/9. No mejora todas las consultas.
+Subset dificil predefinido porTanimotoMorgan>=0.65: delta-0.023611;
+IC95[-0.059268,0.004136]. Las3semillas empeoran. N44 no permite generalizar a
+todos los isomeros dificiles. RIKEN22delta+0.018850,IC95[-0.020033,0.056371];
+5casos dificiles, insuficientes para conclusiones de transferencia.
+
+HALLAZGO DE AUDITORIA POSTERIOR
+El proxy definido antes de entrenar (mayor masa relativa media ponderada por
+intensidad ->vista de bajaenergia) coincide con orden real en407/408consultas
+de test y22/22RIKEN. Esto explica por que el panel discrimina poco entre
+metadatos de energia y estado de fragmentacion ya observable en los picos.
+No demuestra que la energia sea inutil; NO permite afirmar que el valor de CE
+aporte informacion independiente en este panel. R1/R1B siguen siendo evidencia
+de utilidad de representar vistas ordenadas; aun no de una señal exclusiva de CE.
+Solo1discordancia en test: no interpretar ese subconjunto como experimento.
+
+ALCANCE
+Formula verdadera y catalogo estructural de train; todos los candidatos elegibles
+de esa formula para pools8..128, sin insertar respuesta ni truncar pools grandes.
+Media25.27candidatos global, max124;144/408testtienen>32. No todas las formulas
+de CASMI entran, ni se demuestra que este muestreo sea globalmente mas dificil
+que R1. No es recuperacion ciega ni puntaje esperado en Kaggle.
+Todas las nuevas consultas excluyen identidades/formulas/scaffolds de R1/R1B;
+tambien identidades E1/E01. Sin NIST, sin pistas por ID, sin pesos preentrenados.
+Solo protonados, energias individuales, precursor<=10ppm y>=5picos utiles;
+RIKEN75seleccionadas por metadatos,22sobreviven al filtro. No extrapolar a
+energia multivalor, aductos/polaridades distintos ni adquisiciones pobres.
+
+RECURSOS Y TRAZABILIDAD
+Kaggle COMPLETE confirmado por API. TeslaT4, entrenamiento en cuda:0; Kaggle
+asigno2GPU, el modelo acotado uso solo la primera. Duracion de script138.888s
+(2min19s),memoriaCUDAmax120185856bytes (~115MiB); limite del notebook1800s.
+GPU semanal mostrada antes30.00h, despues29.96h (0.04h usadas, cifra redondeada).
+0submissions,0entrenamientosGPUlocal,0automatizaciones activadas.
+Los tiempos incluyen kernel, no preparacion/revision ni posible overheadKaggle.
+Preparacion local54.2s+empaquetado58.0s,CPU1hilo. PreflightCPU reutilizo
+interprete conPyTorch existente sin modificar dependencias de otros proyectos.
+
+Un primer upload de dataset fallo por un separador de ruta en KaggleCLIWindows.
+Se verifico y corrigio la ruta, antes de crear/lanzar notebook; no consumioGPU.
+Una sola version de notebook GPU lanzada; sin reintentos de entrenamiento.
+
+PreflightCPU yGPU PASS: dtypes, limites, datos/hash, backward finito, simetrias,
+equivarianza de candidatos y guardado/carga de pesos. Auditoria de descargas
+PASS:5160rangos recalculados desde logits,0cambios al variar tolerancia de
+empate1e-7->1e-10,12checkpoints presentes,hashkernel/dataset correctos.
+Artefactos completos: remote_output/. Resumen versionable: results/metrics.json,
+results/verification.json,results/selection.json y results/resource_plan.json.
+
+SIGUIENTE ORIENTACION (no lanzada)
+Priorizar por que fallan los44isomeros parecidos: compatibilidad de fragmentos
+entre candidatos, evidencia contradictoria y conexiones/cortes que no distingue
+la representacion actual. Medir cuanta informacion queda identica incluso
+con estructura distinta. Desarrollar representacion dirigida a esos errores.
+Antes de escalar otra red, comparar con un ranker lineal entrenado en el MISMO
+panel y una ablacion de resumen frente a evidencia porpico. La evidencia de CE
+debe comprobarse en condiciones donde no sea simplemente deducible de lospicos.
+Mantener como siguiente hito contribucion adicional a una base publica y
+ranking completo; no una ronda de ajuste de seeds ni scores del leaderboard.
