@@ -1,0 +1,19 @@
+R78 — Comparación prospectiva del generador de análogos R77 sobre V589
+
+Decisión. El módulo congelado no obtuvo ninguna recuperación adicional en los 40 casos. Se conserva V589 como base y se cierra esta variante sin submission.
+
+Muestra y lectura. Se eligieron 40 esqueletos distintos de los paneles R77 anteriores. Se retiró la identidad correcta y sus alias de la recuperación directa en 16 de 24 productos naturales y 8 de 16 controles Enveda-180. Las 71 mediciones son timsTOF, [M+H]+, a energías individuales. El top 3 se mantuvo fijo por diseño. Las moléculas son nuevas para esta comparación y los pesos comunitarios pudieron haberlas visto. El MRR de este ensayo mide el puesto de la estructura correcta en un panel parcialmente enmascarado. El 0.487 corresponde al leaderboard público reportado para V589.
+
+Resultados pareados, V589 y V589 con R77
+                         n    top1   top3   top25    MRR
+Productos naturales     24      7     13      13   0.4028
+Controles Enveda-180    16      7      8       8   0.4688
+Todo el panel           40     14     21      21   0.4292
+
+Con referencia intacta V589 recuperó 16 de 16 en top 3. Con la identidad retirada recuperó 5 de 24. R77 encontró análogos para 23 de 40. Catorce cumplían las condiciones para proponer cambios antes de contrastar la lista de V589. La integración añadió 18 candidatas en siete listas, todas de productos naturales con identidad retirada. Ninguna respuesta entró o salió del top 25 y ninguna cambió de puesto.
+
+De los 19 fallos, el conjunto completo de propuestas del módulo contenía la verdad solo en dos casos. En R78Q_5ababb80b8255fb2f3 se generó la estructura con cinco donantes disponibles, pero no superó el mínimo de similitud y quedaron dos inserciones distintas. En R78Q_abbc0facdea5c0d906 la estructura superó el umbral, pero hubo un solo donante, por debajo de los dos exigidos. En los otros 17, incluidas las ocho moléculas de transferencia sin referencia, ni siquiera una ordenación perfecta de este conjunto habría recuperado la respuesta. Estos resultados no justifican cambiar los umbrales sobre este panel.
+
+Siguiente hipótesis. Distinguir falta de un análogo químicamente útil de falta de una transformación que conecte al análogo con la estructura verdadera. Auditar los 17 fallos de cobertura ya revelados, clasificar las transformaciones ausentes, congelar una ruta de generación ampliada y validarla a ciegas con nuevos esqueletos. Medir cobertura previa al ranking y rescates netos sobre V589.
+
+Auditoría técnica. La GPU terminó ambas búsquedas, ambos scorers y la combinación para las 40 moléculas. Mi adaptador asumió que ext_mass.parquet tendría exact_mass. El archivo contenía inchikey14, normalized_smiles, mono_mass y formula. Kaggle conservó la lista anterior a la capa final con SHA256 c002cc95a04d45be28a4705a31bce6349124f0ad19fdc1d760a7d5adcbffe362. En una ejecución privada en CPU se respetó el tratamiento que V589 da a la columna opcional, se aplicaron las máscaras y la celda 24 pública, y se verificaron 635 referencias Hata y 941 MassBank elegibles. Hubo cero promociones externas. Las predicciones se cerraron antes de puntuar y reproducen el top 3 protegido en los 40 casos. Hash de ambas listas congeladas por consulta ed08ff60034a30ddac7afa07a619f90ed80d1e1f0f39c3b6a4054df5b191fb78.
