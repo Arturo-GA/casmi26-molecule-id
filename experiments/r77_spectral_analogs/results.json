@@ -1,0 +1,628 @@
+{
+  "r77": {
+    "lock": "d649af1873ed0209abfa42e77f44fc38683be58b240c47335e7f85368aaa2157",
+    "cohort_lock": "b49a6e354d0fb664d2bcdee73c689bd31256fc1acc373ddbc9a4b49d89c84f10",
+    "stats": {
+      "fresh": {
+        "pool_coverage": 0,
+        "pool_size_median": 26,
+        "q_with_analogs": 25,
+        "q_with_both": 5,
+        "by_arm": {
+          "mass": {
+            "n": 80,
+            "top1": 0,
+            "top3": 0,
+            "top25": 0,
+            "mrr": 0
+          },
+          "pos": {
+            "n": 80,
+            "top1": 0,
+            "top3": 0,
+            "top25": 0,
+            "mrr": 0
+          },
+          "joint": {
+            "n": 80,
+            "top1": 0,
+            "top3": 0,
+            "top25": 0,
+            "mrr": 0
+          }
+        },
+        "joint_vs_mass": {
+          "gained3": 0,
+          "lost3": 0,
+          "gained25": 0,
+          "lost25": 0,
+          "delta_mrr": 0,
+          "interval_mrr": [
+            0,
+            0
+          ],
+          "interval_net3_fraction": [
+            0,
+            0
+          ]
+        },
+        "joint_vs_pos": {
+          "gained3": 0,
+          "lost3": 0,
+          "gained25": 0,
+          "lost25": 0,
+          "delta_mrr": 0,
+          "interval_mrr": [
+            0,
+            0
+          ],
+          "interval_net3_fraction": [
+            0,
+            0
+          ]
+        },
+        "null": {
+          "mrr": {
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "ge": 99
+          },
+          "top3": {
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "ge": 99
+          },
+          "top25": {
+            "mean": 0,
+            "min": 0,
+            "max": 0,
+            "ge": 99
+          }
+        }
+      },
+      "historical": {
+        "pool_coverage": 25,
+        "pool_size_median": 41,
+        "q_with_analogs": 26,
+        "q_with_both": 0,
+        "by_arm": {
+          "mass": {
+            "n": 40,
+            "top1": 2,
+            "top3": 3,
+            "top25": 14,
+            "mrr": 0.09229917485895747
+          },
+          "pos": {
+            "n": 40,
+            "top1": 14,
+            "top3": 15,
+            "top25": 22,
+            "mrr": 0.38141912435390696
+          },
+          "joint": {
+            "n": 40,
+            "top1": 14,
+            "top3": 15,
+            "top25": 22,
+            "mrr": 0.38141912435390696
+          }
+        },
+        "joint_vs_mass": {
+          "gained3": 13,
+          "lost3": 1,
+          "gained25": 9,
+          "lost25": 1,
+          "delta_mrr": 0.2891199494949495,
+          "interval_mrr": [
+            0.15833072309634813,
+            0.43088342074592073
+          ],
+          "interval_net3_fraction": [
+            0.15,
+            0.45
+          ]
+        },
+        "joint_vs_pos": {
+          "gained3": 0,
+          "lost3": 0,
+          "gained25": 0,
+          "lost25": 0,
+          "delta_mrr": 0,
+          "interval_mrr": [
+            0,
+            0
+          ],
+          "interval_net3_fraction": [
+            0,
+            0
+          ]
+        },
+        "v589": {
+          "n": 40,
+          "top1": 17,
+          "top3": 22,
+          "top25": 24,
+          "mrr": 0.5
+        },
+        "integrated": {
+          "n": 40,
+          "top1": 17,
+          "top3": 22,
+          "top25": 26,
+          "mrr": 0.5098214285714285
+        },
+        "vs_base": {
+          "gained3": 0,
+          "lost3": 0,
+          "gained25": 2,
+          "lost25": 0,
+          "delta_mrr": 0.009821428571428571,
+          "interval_mrr": [
+            -0.005357142857142857,
+            0.02950892857142873
+          ],
+          "interval_net3_fraction": [
+            0,
+            0
+          ]
+        },
+        "queries_with_changes": 7,
+        "n_edits": 230,
+        "queries_with_edits": 22,
+        "mass_covered_baseline_misses": 5,
+        "recovered_by_generation_outside25": 5,
+        "true_outside25_inserted": 2,
+        "forbidden_direct_leaks": 0,
+        "protected": 17
+      }
+    }
+  },
+  "r77b": {
+    "cohort_seal": "0bd7f1565bd3ee336865b4cdd7b1f6aebde4cb6094ba4051b4a42b8f440437cc",
+    "prediction_seal": "86f9933fb272b3e07918082051cc2a500e9c482a4cb88a6e4a64009ac3c63084",
+    "fresh_audit": {
+      "in_global_coconut": 0,
+      "in_global_union": 80,
+      "in_union_window": 80
+    },
+    "np_result": {
+      "n": 32,
+      "n_donors": 24,
+      "n_pool": 20,
+      "n_in_pool": 11,
+      "tot_proposals": 287,
+      "observed": {
+        "n": 32,
+        "top1": 9,
+        "top3": 10,
+        "top25": 11,
+        "mrr": 0.2951388888888889
+      },
+      "correct_ranks": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        9
+      ],
+      "by_null": {
+        "top25": {
+          "mean": 5.061224489795919,
+          "min": 3,
+          "max": 8,
+          "ge": 0,
+          "per_query_delta": 0.18558673469387754,
+          "CI": [
+            0.07270408163265307,
+            0.30994897959183676
+          ]
+        },
+        "top3": {
+          "mean": 3.4285714285714284,
+          "min": 2,
+          "max": 7,
+          "ge": 0,
+          "per_query_delta": 0.20535714285714285,
+          "CI": [
+            0.08482142857142858,
+            0.33993941326530586
+          ]
+        },
+        "mrr": {
+          "mean": 0.09796662633572992,
+          "min": 0.0515625,
+          "max": 0.17708333333333331,
+          "ge": 0,
+          "per_query_delta": 0.19717226255315898,
+          "CI": [
+            0.08033953816303663,
+            0.32682351278194877
+          ]
+        }
+      }
+    },
+    "historical": [
+      {
+        "case": "A07",
+        "name": "4-metilumbeliferona",
+        "before": null,
+        "after": null,
+        "generated": true,
+        "generator_catalog_rank": 1
+      },
+      {
+        "case": "A21",
+        "name": "Oximatrina",
+        "before": null,
+        "after": 4,
+        "generated": true,
+        "generator_catalog_rank": 1
+      },
+      {
+        "case": "A28",
+        "name": "N-p-cumaroiltiramina",
+        "before": null,
+        "after": null,
+        "generated": true,
+        "generator_catalog_rank": 1
+      },
+      {
+        "case": "A13",
+        "name": "Matairesinol",
+        "before": null,
+        "after": 4,
+        "generated": true,
+        "generator_catalog_rank": 1
+      },
+      {
+        "case": "A35",
+        "name": "Yohimbina",
+        "before": null,
+        "after": null,
+        "generated": true,
+        "generator_catalog_rank": 1
+      },
+      {
+        "case": "A12",
+        "name": "Pectolinarina",
+        "before": 4,
+        "after": 7,
+        "generated": false,
+        "generator_catalog_rank": null
+      }
+    ]
+  },
+  "audit": {
+    "NP": {
+      "lock": "029065fd3a44e0384ba0a51484bac2bd0f62760a51a1b9d0ad069ae36079185e",
+      "summary": {
+        "all": {
+          "n": 32,
+          "top1": 9,
+          "top3": 10,
+          "top25": 11,
+          "mrr": 0.2951388888888889
+        },
+        "at_least_4_candidates": {
+          "n": 14,
+          "top1": 7,
+          "top3": 8,
+          "top25": 9,
+          "mrr": 0.5317460317460317
+        },
+        "at_least_2_candidates": {
+          "n": 18,
+          "top1": 9,
+          "top3": 10,
+          "top25": 11,
+          "mrr": 0.5246913580246914
+        }
+      },
+      "n_proposed": 20,
+      "trace": [
+        {
+          "q": "N156b5beeb37be",
+          "rank": 1,
+          "proposals": 5,
+          "nparents": 3,
+          "support": [
+            {
+              "parent": "VIGVTDRZHFWDBM",
+              "delta": 14.01565,
+              "spectral": 0.862
+            }
+          ]
+        },
+        {
+          "q": "N440cb4a5330f7",
+          "rank": 1,
+          "proposals": 13,
+          "nparents": 5,
+          "support": [
+            {
+              "parent": "HGWPFSBHDACWNL",
+              "delta": -15.99492,
+              "spectral": 0.682
+            },
+            {
+              "parent": "WTQYWNWRJNXDEG",
+              "delta": -15.99492,
+              "spectral": 0.661
+            }
+          ]
+        },
+        {
+          "q": "N75e9364997ab0",
+          "rank": 1,
+          "proposals": 5,
+          "nparents": 5,
+          "support": [
+            {
+              "parent": "YQHMWTPYORBCMF",
+              "delta": -15.99492,
+              "spectral": 0.674
+            }
+          ]
+        },
+        {
+          "q": "N827db9af1f497",
+          "rank": 1,
+          "proposals": 5,
+          "nparents": 2,
+          "support": [
+            {
+              "parent": "KJNCJEFOGQPOHS",
+              "delta": 42.01056,
+              "spectral": 0.654
+            }
+          ]
+        },
+        {
+          "q": "N8830915af4fb6",
+          "rank": 1,
+          "proposals": 3,
+          "nparents": 5,
+          "support": [
+            {
+              "parent": "RAKJVIPCCGXHHS",
+              "delta": 14.01565,
+              "spectral": 0.598
+            }
+          ]
+        },
+        {
+          "q": "N8b6cb88ef44c5",
+          "rank": 1,
+          "proposals": 6,
+          "nparents": 4,
+          "support": [
+            {
+              "parent": "OUYCCCASQSFEME",
+              "delta": 15.99492,
+              "spectral": 0.735
+            },
+            {
+              "parent": "PFDUUKDQEHURQC",
+              "delta": -14.01565,
+              "spectral": 0.597
+            },
+            {
+              "parent": "QXWYKJLNLSIPIN",
+              "delta": -15.99492,
+              "spectral": 0.532
+            }
+          ]
+        },
+        {
+          "q": "Nafc801372eae5",
+          "rank": 1,
+          "proposals": 18,
+          "nparents": 4,
+          "support": [
+            {
+              "parent": "WVRDOLPMKOCJRJ",
+              "delta": -14.01565,
+              "spectral": 0.855
+            },
+            {
+              "parent": "LSHVYAFMTMFKBA",
+              "delta": 15.99492,
+              "spectral": 0.835
+            },
+            {
+              "parent": "BMJHAAZDURGGSC",
+              "delta": -14.01565,
+              "spectral": 0.823
+            }
+          ]
+        },
+        {
+          "q": "Nbdfd1b28f21f4",
+          "rank": 3,
+          "proposals": 16,
+          "nparents": 5,
+          "support": [
+            {
+              "parent": "OIRDTQYFTABQOQ",
+              "delta": -15.99492,
+              "spectral": 0.954
+            },
+            {
+              "parent": "FFHPXOJTVQDVMO",
+              "delta": 15.99492,
+              "spectral": 0.875
+            }
+          ]
+        },
+        {
+          "q": "Nc6d03fd2bc129",
+          "rank": 9,
+          "proposals": 71,
+          "nparents": 5,
+          "support": [
+            {
+              "parent": "YFVGIJBUXMQFOF",
+              "delta": 15.99492,
+              "spectral": 0.894
+            }
+          ]
+        },
+        {
+          "q": "Ne037d3a95948d",
+          "rank": 1,
+          "proposals": 2,
+          "nparents": 5,
+          "support": [
+            {
+              "parent": "QOVGIKUHSFCSIK",
+              "delta": 42.01056,
+              "spectral": 0.86
+            }
+          ]
+        },
+        {
+          "q": "Ne78049098f68e",
+          "rank": 1,
+          "proposals": 6,
+          "nparents": 5,
+          "support": [
+            {
+              "parent": "RAJWOBJTTGJROA",
+              "delta": 2.01565,
+              "spectral": 0.601
+            }
+          ]
+        }
+      ]
+    },
+    "Enveda180": {
+      "lock": "9adab9cccdbd6ade2589bf973f63b0b9bc0a4ef18d5d7531cffa5ff41937cd5a",
+      "summary": {
+        "all": {
+          "n": 80,
+          "top1": 0,
+          "top3": 0,
+          "top25": 0,
+          "mrr": 0
+        },
+        "at_least_4_candidates": {
+          "n": 2,
+          "top1": 0,
+          "top3": 0,
+          "top25": 0,
+          "mrr": 0
+        },
+        "at_least_2_candidates": {
+          "n": 7,
+          "top1": 0,
+          "top3": 0,
+          "top25": 0,
+          "mrr": 0
+        }
+      },
+      "n_proposed": 14,
+      "trace": []
+    },
+    "historical": {
+      "A07": {
+        "name": "4-metilumbeliferona",
+        "final_rank": null,
+        "gate": [
+          "structure_score_below_0.4"
+        ],
+        "donors": 5,
+        "library_max": 0.4751774072647095,
+        "fragment_parents": [
+          [
+            "UDFPKNSWSYBIHO",
+            -14.01565,
+            0.585
+          ]
+        ]
+      },
+      "A21": {
+        "name": "Oximatrina",
+        "final_rank": 4,
+        "gate": [],
+        "donors": 3,
+        "library_max": 0.7033360004425049,
+        "fragment_parents": [
+          [
+            "ZSBXGIUJOOQZMP",
+            15.99492,
+            0.651
+          ]
+        ]
+      },
+      "A28": {
+        "name": "N-p-cumaroiltiramina",
+        "final_rank": null,
+        "gate": [
+          "structure_score_below_0.4"
+        ],
+        "donors": 5,
+        "library_max": 0.6903544068336487,
+        "fragment_parents": [
+          [
+            "VSHUQLRHTJOKTA",
+            -15.99492,
+            0.656
+          ],
+          [
+            "VATOSFCFMOPAHX",
+            -15.99492,
+            0.611
+          ]
+        ]
+      },
+      "A13": {
+        "name": "Matairesinol",
+        "final_rank": 4,
+        "gate": [],
+        "donors": 5,
+        "library_max": 0.670978844165802,
+        "fragment_parents": [
+          [
+            "NQWVSMVXKMHKTF",
+            -14.01565,
+            0.835
+          ],
+          [
+            "ZITBJWXLODLDRH",
+            -15.99492,
+            0.554
+          ]
+        ]
+      },
+      "A35": {
+        "name": "Yohimbina",
+        "final_rank": null,
+        "gate": [
+          "protected_library"
+        ],
+        "donors": 5,
+        "library_max": 0.9007717967033386,
+        "fragment_parents": [
+          [
+            "AADVZSXPNRLYLV",
+            14.01565,
+            0.961
+          ]
+        ]
+      }
+    }
+  },
+  "protocol_sha256": {
+    "R77": "a49465ae99c3ba695e7e7c210b299d1c3ed606955200100aa7d925d5878d67cd",
+    "R77b": "60706a0b319f07707ff217e2364e46bcbd19da5eaaa4c1dddae8ebc60436d52c"
+  }
+}
