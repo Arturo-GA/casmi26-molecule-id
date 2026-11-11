@@ -1,7 +1,0 @@
-CPU preparation guard, before cache or training: row_id is an original source
-row identifier, not the packed array position. The code already indexed .iloc
-with packed positions correctly, but asserted the wrong identifier convention.
-Checked R32 prepare.py and audit_inputs.py. Replaced the false contiguous-row
-assertion with exact row_id.npy correspondence plus original molecule_index
-mapping through training_identities and molecule.npy. Selection/queries unchanged.
-No GPU run or scientific results existed at this point.

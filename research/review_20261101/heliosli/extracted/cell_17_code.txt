@@ -1,4 +1,0 @@
-# Stage 2 · neural scores: always for the final lists; for outside candidates only when the tail rescue needs them
-NEURAL_OK = PIPELINE_DONE and score_final_lists()
-OUTSIDERS_OK = NEURAL_OK and score_outside_candidates(needed=RESCUE_SLOTS > 0 or SHOW)
-show_neural_summary()

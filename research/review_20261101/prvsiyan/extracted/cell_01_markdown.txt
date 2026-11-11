@@ -1,5 +1,0 @@
-## Independent same-cohort re-score
-
-On 2026-11-01, the clean precursor-only baseline and full-index score-W candidate were independently re-scored on the same fixed 120-target, three-fold training proxy using the pinned RDKit 2026.03.3 tautomer identity metric. The baseline measured MRR@25 **0.244717028571** and score-W measured **0.366666666667**. The paired mean gain was **0.121949638096**, with a paired 95% interval of **[0.030834175038, 0.217347855025]**.
-
-For this confirmation, each fold removed its 40 held-out molecule groups before refitting document frequencies and IDF. The fold references excluded 1,114, 279, and 317 held-out spectra, respectively; no held-out group remained in any fold reference. The source index was read-only. This is local training-vocabulary proxy evidence, not a leaderboard score. It remains below the recorded official best of 0.456, so this result does not authorize a submission.

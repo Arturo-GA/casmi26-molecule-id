@@ -1,6 +1,6 @@
 # CASMI 2026 — instrucciones para Claude
 
-**Instrucción vigente de Arturo, 11 de noviembre de 2026.** Leer primero [el traspaso de R78](docs/TRASPASO_20261111.md). Los modelos propios históricos y R77 quedan retirados. Los cronogramas, comandos y recibos antiguos se conservan como evidencia. El nuevo chat retoma la investigación a partir de las instrucciones que dé Arturo.
+**Instrucción vigente de Arturo, 11 de noviembre de 2026.** Leer primero [el traspaso de R78](docs/TRASPASO_20261111.md). Los modelos propios históricos y R77 quedan retirados. Los cronogramas, comandos y recibos antiguos se conservan como evidencia. El nuevo chat retoma la investigación a partir de las instrucciones que dé Arturo. Documentar las pruebas descartadas con hipótesis, controles, métricas y decisión en el historial. Los pesos, cachés y salidas masivas se mantienen locales.
 
 Hablar con Arturo en **español**. Horas en **hora de Perú (America/Lima, UTC−5)**; el reloj de
 Windows de esta máquina está en "Central Standard Time (Mexico)" (UTC−6), así que no fiarse de la

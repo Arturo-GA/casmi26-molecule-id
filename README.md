@@ -1,6 +1,6 @@
 # CASMI 2026 — identificación de moléculas a partir de espectros de masas
 
-**Traspaso del 11 de noviembre de 2026.** Empezar por el [estado verificado y las instrucciones de Arturo](docs/TRASPASO_20261111.md). R78 quedó cerrado. Los modelos propios anteriores y el generador R77 quedan retirados de las futuras pruebas. Los apartados fechados en octubre describen el historial del proyecto.
+**Traspaso del 11 de noviembre de 2026.** Empezar por el [estado verificado y las instrucciones de Arturo](docs/TRASPASO_20261111.md). R78 quedó cerrado. Los modelos propios anteriores y el generador R77 quedan retirados de las futuras pruebas. Las hipótesis evaluadas y los motivos de descarte se pueden consultar en el [historial de experimentos](docs/HISTORIAL_EXPERIMENTOS.md).
 
 Solución para la competencia de Kaggle [Enveda CASMI 2026 — Molecule ID From Mass
 Spectra](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra):
