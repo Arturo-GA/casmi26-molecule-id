@@ -1,0 +1,157 @@
+CASMI 2026 — DIEZ RUTAS PARA BUSCAR SEÑALES GRANDES
+Fecha de revisión: 2026-11-16. Estado: DISEÑO; ninguno de estos experimentos se ha implementado o iniciado.
+Autorización vigente: preparar y subir una base pública a GitHub y Kaggle; ejecutar solamente esa base.
+
+DECISIÓN
+
+Priorizaría generar respuestas ausentes y aprender a reconocerlas: ensamblaje por bloques (E01), localización diferencial de enlaces (E02) y red de transformaciones (E03). En paralelo conceptual, E04/E05 preguntan si las distintas adquisiciones contienen una señal de conectividad que el tratamiento actual borra. E08 es la apuesta generativa de mayor alcance; E09/E10 son investigaciones más caras y con mayor riesgo.
+
+La clasificación consultada a las 22:50 UTC muestra 0.549 en primer lugar y varios equipos entre 0.503 y 0.540. Hay margen respecto del notebook público 0.492. Esa diferencia NO permite deducir qué datos usan esos equipos, cuánto corresponde a señal nueva o cuánto sobrevivirá al privado. Tampoco convierte cualquier idea compleja en una mejora probable.
+
+La elección y la ejecución concretas de la base se documentan en submissions/public_best_20261116/. B* significa la base pública congelada elegida allí, con sus pesos y versiones, no nuestro antiguo motor ni los modelos propios retirados. El código primero en scoreDescending, heliosli/casmi26-0-495, monta actualmente seis datasets de pesos demo y un catálogo sintético. La posición de un notebook puede reflejar versiones anteriores; su título no certifica que el código y los pesos actuales reproduzcan ese resultado. No etiquetar un demo como reproducción 0.495.
+
+QUÉ CAMBIA RESPECTO DEL HISTORIAL
+
+Claude dejó una pista concreta: en los 16 conjugados esteroide-aminoácido de R10, el generador podía alcanzar 11 identidades, pero su filtro sólo conservó 4. El recuento del conjunto generado completo encuentra 9/16 en top25 antes del filtro y otros dos en posiciones 33/56. Esto es desarrollo retrospectivo de una familia estrecha, no una estimación de ganancia en CASMI. El coseno de aquella implementación admite asignaciones muchos-a-uno y produjo valores mayores que uno en otros casos; no heredar ese comparador.
+
+E4b sí deja indicios de localización por diferencias entre análogos, con muy pocos ejemplos fuera de fuente. R77 ya mostró que enumerar transformaciones genéricas y aplicar un filtro débil no basta. R80/R81 (polaridad/aductos), R82/R83 (energía simple) y R85 (las doce columnas como contexto) no aportaron señal fiable sobre la base fuerte. R21 ya probó consistencia de fragmentos entre vistas, limitada a cortes simples. R30/R37/R39 ilustran que mejorar un componente o un modelo débil puede aportar prácticamente cero al sistema final.
+
+No propongo repetir esas pruebas con otros pesos, más árboles o una búsqueda de hiperparámetros. Propongo observables y objetivos distintos: bloques, sitio de enlace, trayectoria de reacción, carga, detectabilidad y conectividad nueva.
+
+LO QUE REALMENTE TENEMOS
+
+El test visible contiene 1.213 espectros de 400 moléculas; es un ejemplo de formato con identidades del entrenamiento, no la prueba oculta. Tiene 97 moléculas con ambas polaridades y 108 con varios aductos. Hay 298 adquisiciones escalonadas [20,40,60], 362 a [40], 363 a [60] y 190 a [20]. El precursor está presente a ±10 ppm en 654 espectros; N-1c elimina la zona por encima de precursor−1,5 Da. R76 encontró productos dominantes adicionales en la adquisición escalonada de 142 de 208 moléculas emparejadas.
+
+Columnas útiles: ms2_mzs, ms2_normalized_intensities, precursor_mz, adduct, ionization_mode, collision_energy_ev y sus metadatos originales, base_peak_intensity, instrumento; molecule_id sirve para reunir vistas. No tenemos RT, CCS, MS1 isotópico completo, MS3, tiempo de inyección, ventana de aislamiento ni identificador de corrida. precursor_error_ppm e ingest_lib sólo están en train: no son entradas de inferencia. Los identificadores no aportan evidencia química por su orden o valor.
+
+BPI × intensidad normalizada recupera la escala reportada, no concentración ni conteo calibrado. BPI falta por fuente y puede convertirse fácilmente en un detector de procedencia. Los 1.154.969 espectros timsTOF de train son Enveda: fuente e instrumento están confundidos. Sólo 2.538 identidades comparten timsTOF y otros instrumentos (3.517 pares identidad-aducto). Todos estos números condicionan el diseño; no describen necesariamente el test oculto.
+
+PROTOCOLO COMÚN PARA DECIDIR SI MERECE UNA CAMPAÑA
+
+1. Congelar B*, candidatos, particiones y métrica oficial por identidad normalizada antes de entrenar. La ejecución del test visible sólo verifica funcionamiento. No usarla para anunciar MRR competitivo.
+2. Separar cobertura (la respuesta se genera), reconocimiento (la señal la distingue) e integración (mejora B* sin desplazar otras respuestas). Reportar MRR@25 pareado por molécula, top1, entradas/salidas top25, resultados por fuente/familia y bootstrap agrupado por familia o scaffold cuando corresponda.
+3. Medir primero un techo explícitamente privilegiado, usando etiquetas sólo después de congelar salidas del brazo ciego. Un oráculo localiza el cuello; no es una solución desplegable. Probar después qué fracción de ese techo recuperan entradas disponibles al inferir.
+4. Una campaña principal debería tener techo de al menos +0.02 MRR sobre B* en un panel representativo como criterio de inversión elegido, no pronóstico de leaderboard. Un experto estrecho puede justificarse con un techo agregado menor si rescata estructuras realmente nuevas con poco daño. Informar el denominador total: no extrapolar desde 16 casos escogidos.
+5. Aritmética útil: en N consultas, pasar una respuesta ausente a rank1 aporta 1/N; de rank5 a rank1, 0.8/N. En un panel de400, +0.02 equivale a ocho rescates netos ausente→primero o diez cambios rank5→primero. No conocemos N ni la mezcla del público/privado oculto.
+6. Los paneles R10/R19/R76/R90/R94 ya observados son desarrollo. Una evaluación nueva debe excluir identidad completa, alias y duplicados espectrales, y separar familias/fuentes según la hipótesis. Retirar una identidad de un catálogo no la convierte en una molécula naturalmente ausente de PubChem/COCONUT. Conservar ambas categorías separadas.
+7. Auditar exposición de los pesos públicos: retirar referencias de una biblioteca no borra entrenamiento anterior. Distinguir evaluación de software, evaluación con posible exposición y confirmación independiente. No abrir reservas selladas ni reactivar modelos propios retirados por este documento.
+8. Fijar límites de candidatos, memoria y tiempo offline. Los presupuestos siguientes son techos de pilotos futuros, no estimaciones medidas ni autorización de ejecución. Comprobar datos y reproducción de modelos externos antes de adoptarlos; no usar SIRIUS/CSI ni búsquedas manuales de respuestas del test.
+
+E01 — ENSAMBLAJE DE MOLÉCULAS A PARTIR DE VARIOS BLOQUES
+
+Señal: fragmentos y pérdidas complementarios que identifican dos o más piezas y sus enlaces posibles. Generalizar ácido+aminoácido hacia acilaciones, conjugados fenólicos, glicósidos y otras combinaciones justificadas por espectros; estas familias son hipótesis, no una afirmación sobre la composición del test.
+Entradas: espectros completos por energía/aducto, precursor y masa neutral con incertidumbre. Sin fórmula verdadera proporcionada: marginalizar fórmulas candidatas o declarar el brazo formula-oracle.
+Primer límite: tres diagnósticos separados, bloques correctos/unión desconocida; bloques inferidos/unión correcta; ambos inferidos. Descomponer si el fallo viene de reconocer piezas, proponer la unión o ordenar productos. Separar combinaciones nuevas de núcleos nuevos.
+Prueba posterior: gramática de ensamblaje con conservación elemental y valencia; proponer enlaces sólo después de localizar evidencia de cada bloque. No exigir gran coseno global con un padre cuando la modificación cambia muchos productos.
+Controles: bloques aleatorios compatibles en masa/tamaño; un bloque frente a varios; igual presupuesto de candidatos; asignación uno-a-uno de picos. Excluir la identidad completa de los bancos y la combinación de entrenamiento.
+Ruta: si bloques-oracle tiene techo alto pero automático falla, aprender reconocimiento de bloques. Si falla la unión, ir a E02/E05. Si sólo funciona en conjugados biliares, mantener un experto estrecho. Si ni el oráculo rescata errores de B*, abandonar esa familia.
+Presupuesto posterior: diagnóstico CPU hasta8h; sólo después piloto de aprendizaje acotado a8hGPU. Salida decisiva: nuevos top25/primeros netos y diversidad de familias, no número de estructuras enumeradas.
+
+E02 — LOCALIZAR EL ENLACE MEDIANTE DIFERENCIAS ENTRE ANÁLOGOS
+
+Señal: cuáles fragmentos permanecen, cuáles se desplazan exactamente con la modificación y cuáles nacen o desaparecen. El objetivo es identificar el sitio de unión o sustitución, en vez de premiar semejanza global.
+Entradas: consulta, referencias públicas de análogos escogidas ciegamente, masa/aducto/CE. Los átomos de la referencia conocida permiten mapear desplazamientos a sitios. No seleccionar el análogo con conocimiento de la respuesta.
+Primer límite: comparar análogo perfecto proporcionado, análogo recuperado automáticamente y análogo equivocado de dificultad similar. Evaluar sitios alternativos reales, incluyendo respuestas ausentes de las25 listas actuales. El efecto de E4b en unos pocos pares no garantiza transferencia a productos naturales.
+Prueba posterior: transporte parcial de fragmentos conservados/desplazados con competencia uno-a-uno, incertidumbre en rearreglos y pérdida neutral. Puntuar un sitio por evidencia que discrimina alternativas, no por picos comunes a todos.
+Controles: desplazamientos permutados; sitios aleatorios; mismo análogo con coseno global; selección de análogo sin espectro; cambiar sólo la fórmula. Separar familias y fuente de las parejas.
+Ruta: si automático conserva señal, usarlo como juez del ensamblador E01 y de ediciones E08. Si sólo funciona con análogo oracle, desarrollar recuperación de análogos antes del juez. Si discrimina familia pero no sitio, limitarlo a generar restricciones.
+Presupuesto posterior: techo CPU hasta8h; aprendizaje focalizado hasta8hGPU. Referencia metodológica: ModiFinder, no importar sus resultados como MRR CASMI.
+
+E03 — RED QUÍMICA CON TRANSFORMACIONES Y CICLOS CONSISTENTES
+
+Señal: varias moléculas deben admitir transformaciones compatibles; A→B y B→C deben concordar con A→C en composición y sitio. N-1c actual sólo reordena25 candidatos usando semejanza estructural de vecinos.
+Entradas: todos los espectros disponibles sin etiquetas, diferencias de masa, fragmentos conservados/desplazados y anclas automáticas de bibliotecas. No asumir parentesco por IDs ni procedencia biológica común.
+Primer límite: candidatos actuales con relaciones correctas proporcionadas; candidatos ampliados con anclas perfectas; finalmente aristas/anclas inferidas. Medir cobertura de componentes, moléculas aisladas y densidad necesaria de anclas.
+Prueba posterior: grafo de factores químicos con ediciones localizadas; generar una estructura ausente cuando caminos independientes la sostienen. Mantener distribuciones de anclas y abstenerse para no propagar un error de rank1 por toda una familia.
+Controles: N-1c intacto; extremos permutados preservando masa/grado/polaridad; sin ciclos; sólo Morgan; anclas deliberadamente perturbadas. Separar el beneficio de ampliar candidatos del de inferir relaciones.
+Ruta: si mejora incluso con anclas imperfectas, combinar con E01/E02. Si necesita casi todas las anclas perfectas, falta un mecanismo desplegable. Si sólo aporta por parecido de vecinos, no es una señal distinta de la base.
+Presupuesto posterior: diagnóstico CPU hasta8h; resolver componentes con límites explícitos. No entrenar una red grande antes de medir si existe estructura relacional suficiente.
+
+E04 — TRAYECTORIAS DE FRAGMENTACIÓN EN ENERGÍA, INCLUIDO EL PRECURSOR
+
+Señal: orden de aparición/desaparición de productos, fragmentación secundaria y supervivencia del precursor. La adquisición escalonada es una mezcla de respuesta desconocida, no automáticamente la media de tres espectros normalizados ni otra observación a40eV.
+Entradas: espectros completos, precursor, aducto y CE; BPI sólo en un brazo validado. Con tres energías pueden inferirse órdenes/intervalos, no una curva cinética detallada ni CE50 preciso de cada molécula.
+Primer límite: referencias medidas comparables de isómeros; comprobar si trayectorias reales distinguen errores de B*. Después predecirlas para estructuras sin referencia exacta.
+Prueba posterior: bosque latente precursor→producto primario→secundario, con observación conjunta de adquisiciones simples/escalonadas. El modelo debe explicar qué productos surgen al subir energía y no sólo concatenar vectores.
+Controles: CE permutada con picos idénticos; sin precursor; escalonado tratado como40; promedio simple; topología permutada. Mismo presupuesto/modelo y candidatos de igual fórmula.
+Ruta: si transfiere, usar aparición de fragmentos para juzgar enlaces de E01/E08. Si sólo funciona con referencias exactas o energía densamente muestreada, conservar como biblioteca. R82/R83 negativos obligan a demostrar que la trayectoria añade información.
+Presupuesto posterior: diagnóstico CPU hasta8h; predictor hasta12hGPU sólo tras superar techo y control energético.
+
+E05 — SITIOS DE CARGA Y CORRESPONDENCIA ENTRE ADUCTOS/POLARIDADES
+
+Señal: qué subestructuras retienen protón, carga negativa o metal, y qué rutas permiten. La presencia de un aducto es mucho menos informativa que los productos que forma.
+Entradas: precursor, aducto, polaridad, CE y todas las vistas de molecule_id. Considerar mezclas de protómeros/deprotómeros y coordinación; los fragmentos positivos y negativos no tienen por qué ser espejos.
+Primer límite disponible: medir separabilidad empírica entre referencias multivista comparables de regioisómeros de B*. El aducto y la estructura no revelan el sitio de protonación ni el mapeo atómico de cada producto. Un oráculo de estados de carga/correspondencias verificadas depende de anotaciones experimentales curadas que aún no tenemos; enumerar estados plausibles sólo mide cobertura, no qué mecanismo ocurrió. Esa supervisión podría venir posteriormente de E09/E10, con sus propias limitaciones.
+Prueba posterior: explicación conjunta por candidato con migración de protones y rearreglos; penalizar contradicciones entre vistas sólo cuando el mecanismo permita exigir consistencia.
+Controles: R21/cortes simples y mejor vista sola; sitios de carga permutados; vista opuesta de otra molécula compatible; mismo grafo sin estados de carga. Preservar cobertura de adquisiciones.
+Ruta: si resuelve sitio de enlace, integrar con E01/E02. Si sólo identifica grupos funcionales, usarlo como restricción de generación. Si la ventaja viene del patrón de adquisiciones/fuente, descartar como señal estructural.
+Presupuesto posterior: diagnóstico CPU hasta12h; piloto del predictor hasta12hGPU. Esta ruta aprende de mediciones existentes; E10 produciría supervisión mecanística nueva por simulación.
+
+E06 — FRAGMENTOS AUSENTES Y DÉBILES CON UN MODELO DE DETECCIÓN
+
+Señal: una candidata predice productos fiables que deberían observarse y faltan; otra reproduce productos débiles repetidos entre vistas. Cero, fuera del rango y por debajo del umbral no son equivalentes.
+Entradas: todos los picos, CE/aducto, precursor y BPI cuando sea interpretable; calidad/umbrales instrumentales ausentes se mantienen como incertidumbre, no se inventan.
+Primer límite: verificar con procedencia externa que existen réplicas experimentales independientes; registros duplicados, espectros fusionados o vistas del mismo árbol no bastan. Sin esa procedencia sólo estimar frecuencias condicionadas al corpus, no probabilidades calibradas de detección. Si hay réplicas válidas, estimar detectabilidad excluyendo la identidad de evaluación del ajuste. Separar un oráculo con referencia exacta del predictor ciego para moléculas nuevas.
+Prueba posterior: verosimilitud de observación censurada que distinga ausencia química, pérdida por medición y contaminación. Usarla para aceptar o rechazar bloques, sin un veto por cada pico ausente.
+Controles: mismo predictor con coseno; sólo evidencia positiva; penalización ingenua; sin BPI; BPI permutado dentro de fuente/aducto; recorte artificial a niveles fijados antes de evaluar. R25/R26 sobre incertidumbre y R85 sobre calidad son controles históricos necesarios.
+Ruta: si rescata productos verdaderos que Claude filtraba y discrimina falsos, sustituir el filtro de E01. Si sólo evita rechazos, usar abstención. Si desaparece al controlar fuente, abandonar BPI como señal química.
+Presupuesto posterior: diagnóstico CPU hasta8h; predictor hasta8hGPU. Medir daño a líderes de B*, no solamente recall de candidatos nuevos.
+
+E07 — TRADUCIR REFERENCIAS A LA ADQUISICIÓN TIMSTOF
+
+Señal: productos conservados y su respuesta en la adquisición destino aprendidos de pares reales, en vez de exigir que una referencia Orbitrap/QTOF se parezca directamente al test.
+Entradas: espectros/CE/aducto/instrumento; identidad y fuente públicas sólo para construir parejas y particiones. Las2.538 identidades compartidas son un límite de diversidad importante.
+Primer límite: comparar referencia original contra referencia timsTOF medida del mismo compuesto como techo privilegiado. Después predecir destino para identidades/familias nunca vistas. Separar brazo con referencia exacta y brazo de análogos.
+Prueba posterior: transformación probabilística de aparición/supresión de productos y redistribución energética. No llamarla efecto instrumental puro: timsTOF y Enveda están confundidos.
+Controles: búsqueda directa y mejor CE; sólo cambio de intensidades; parejas incorrectas; modelo de fuente; familias excluidas. Comparar contra B* completo, especialmente su estrato Enveda.
+Ruta: si generaliza a familias nuevas, convertir bibliotecas permitidas en mejores anclas para E03. Si sólo ayuda con identidad exacta, conservar experto de biblioteca. Si memoriza fuente, detener.
+Presupuesto posterior: censo y diagnóstico CPU hasta8h; piloto hasta8hGPU. No otra campaña genérica de augmentations como R9/R39 sin evidencias de pares reales.
+
+E08 — GENERAR CONECTIVIDADES QUE EL CATÁLOGO NO CONTIENE
+
+Señal: restricciones de subgrafos y fragmentación que indican cómo conectar los mismos átomos. No se limita a añadir O/CH2 como R77 ni a ordenar un catálogo cerrado.
+Entradas: fragmentos/pérdidas, distribución de fórmulas compatibles con masa y aducto, núcleos/partes propuestos. La fórmula verdadera sólo puede aparecer en un oráculo separado.
+Primer límite: cobertura de errores de B* con una/dos ediciones de conectividad; después núcleo correcto o subgrafos correctos proporcionados. Distinguir estructuras naturalmente fuera de catálogo de identidades retiradas artificialmente.
+Prueba posterior: completar grafos parciales con valencia y composición conservadas, mediante búsqueda dirigida o difusión discreta. Movimientos de sustituyentes, uniones alternativas y cambios de anillo son familias a auditar, no todas las estructuras químicamente válidas son plausibles.
+Controles: fórmula sola; igual número de ediciones válidas aleatorias; fragmentos permutados; generador con mismo presupuesto sin condicionamiento espectral; banco exhaustivo pequeño para medir si falla generación o selección.
+Ruta: techo bajo implica abandonar esa familia de ediciones. Techo alto/selección mala conduce a E02/E04/E05/E06, no a ampliar ciegamente el beam. Si lo automático rescata estructuras nuevas en varias familias, escalar un generador.
+Presupuesto posterior: diagnóstico CPU hasta12h; sólo tras gate diseñar entrenamiento de24–72hGPU sujeto a benchmark/cuota. DiffMS es referencia metodológica; sus pesos y resultados no prueban ganancia ni cumplimiento automático aquí.
+
+E09 — APRENDER ÁRBOLES MS3–MS5, INFERIR USANDO ÚNICAMENTE MS2
+
+Señal: relaciones padre→hijo medidas experimentalmente, inaccesibles a una lista de cortes teóricos. MSnLib permite supervisión privilegiada de rutas; el test CASMI sigue teniendo sólo MS2.
+Primer límite: A) aprendizaje MS2; B) mismas entradas MS2 al evaluar, pero entrenamiento también con árboles MSn; C) oráculo que recibe MSn al evaluar. Una mejora de C no demuestra que B pueda recuperar esa información.
+Prueba posterior: encoder que aprende estructura y parentesco de fragmentos; separar identidades, árboles enteros y fuentes. Excluir ALL_MSN_TO_PSEUDO_MS2 de las entradas MS2: incorporaría etapas adicionales no disponibles en test.
+Controles: aristas permutadas con masas/grados conservados; mismas moléculas, espectros y pasos sin relaciones de árbol; calibración de energía; transferencia timsTOF separada. No confundir mejores resultados Orbitrap con CASMI.
+Ruta: si B mejora B* en identidades nuevas, destilar un modelo offline. Si sólo mejora C, registrar límite informativo y parar la campaña actual. Descargar primero una biblioteca pequeña, no todos los raw.
+Presupuesto posterior: inventario/techo CPU hasta12h; piloto hasta16hGPU; escalado nuevo sólo con señal incremental. Fuente: MSnLib, artículo2025 y Zenodo16984129; auditar licencia, duplicados y procedencia antes de usar.
+
+E10 — SIMULAR REARREGLOS Y PROTÓMEROS PARA CREAR SUPERVISIÓN NUEVA
+
+Señal: productos de migración de H, rearreglos y competencia entre rutas que no aparecen al cortar uno/dos enlaces. Es la apuesta más costosa y menos segura; la física aproximada puede equivocarse justo entre isómeros.
+Primer límite: panel pequeño y público de errores de misma fórmula, candidatas congeladas. Comprobar primero con referencias medidas que el observable puede distinguirlos; después simular todas las candidatas con idéntico protocolo ciego.
+Prueba posterior: exploración de redes de reacción con múltiples sitios de carga. QCxMS2 ofrece CID; hay que elegirlo explícitamente porque su modo predeterminado es EI. No elegir retrospectivamente el protómero que mejor explique la respuesta.
+Controles: cortes R76; predictor espectral convencional; simulación con un solo protómero; rutas permutadas; idéntico presupuesto por candidata. No confundir explicación bonita de picos con identificación correcta.
+Ruta: si produce diferencias reproducibles, precalcular motivos/estructuras permitidos y destilarlos a un juez pequeño para E01/E08. Si requiere ajustar cada molécula conociendo su respuesta o no mejora sobre cortes, detener. No simular las400 consultas por defecto.
+Presupuesto posterior: benchmark CPU de10–20 conjuntos pequeños antes de estimar campaña; un límite inicial de24hCPU agregadas para medir coste, no promesa de completar el panel. Escalado/infraestructura sólo después de evaluar ese coste.
+
+ORDEN PROPUESTO AL AUTORIZAR UNA SIGUIENTE FASE
+
+Primera decisión: techos y controles de E01+E02, junto con cobertura de red E03. Es la ruta con evidencia local más próxima y capacidad de crear respuestas ausentes.
+Segunda decisión: techos E04+E05+E06, escogiendo la señal que realmente discrimine los productos propuestos; E07 depende de diversidad suficiente de parejas.
+Tercera decisión: E08 si las restricciones anteriores recuperan conectividad; E09 como nueva fuente de supervisión; E10 sólo después del benchmark de coste y separabilidad.
+Cada puerta puede cerrar una hipótesis. No se propone entrenar diez modelos ni gastar diez submissions. No habrá ajuste por leaderboard para elegir entre estas rutas.
+
+FUENTES Y EVIDENCIA
+
+Historial: docs/TRASPASO_20261111.md, docs/HISTORIAL_EXPERIMENTOS.md, experiments/STATUS.txt y research/review_20261116/INFORME.txt. Sus archivos de resultados específicos conservan condiciones y limitaciones; no se modificaron para este plan.
+Notebook N-1c: https://www.kaggle.com/code/mathleteutd/casmi26-0-492-test-set-network-rerank
+Notebook primero por score: https://www.kaggle.com/code/heliosli/casmi26-0-495
+Clasificación: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/leaderboard
+ModiFinder: https://pmc.ncbi.nlm.nih.gov/articles/PMC11540723/
+DiffMS: https://proceedings.mlr.press/v267/bohde25a.html
+MSnLib: https://www.nature.com/articles/s41592-025-02813-0 y https://zenodo.org/records/16984129
+Protómeros/CIDMD: https://pmc.ncbi.nlm.nih.gov/articles/PMC11492807/
+Supervivencia del precursor: https://www.sciencedirect.com/science/article/pii/S1044030509004334
+QCxMS2 CID: https://doi.org/10.1021/jasms.5c00234 y https://github.com/grimme-lab/QCxMS2
+Las publicaciones justifican mecanismos a investigar, no cifras de ganancia CASMI. No se adoptan pesos ni datos externos por citar un artículo. MSFlow arXiv2602.19912 fue retirado por posible filtración: no usar su cifra como evidencia.

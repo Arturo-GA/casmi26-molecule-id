@@ -1,0 +1,371 @@
+CASMI 2026 — revisión de señales y próximos experimentos
+Fecha de revisión: 16 de noviembre de 2026, America/Mexico_City.
+
+Mi recomendación es continuar con una campaña pequeña sobre generación por
+bloques químicos y evidencia diferencial entre análogos. Es la pista más
+concreta del trabajo de Claude que todavía merece una comprobación sobre una
+base actual. No hay evidencia suficiente para prometer +0.01, 0.50 ni medalla.
+Primero hay que demostrar que se recuperan estructuras que la base completa
+no encuentra y que los cambios de puesto producen una ganancia neta.
+
+ALCANCE Y ESTADO
+
+Se revisaron el traspaso, el historial E1–R94 y la bitácora; los informes de
+Claude del 5–6 de noviembre; los resultados originales y código de los
+conjugados; E4/E4b, R71–R79, R80–R94 y la comparación previa a la fusión.
+Se contrastaron en GitHub los commits recientes y PR abiertos del proyecto.
+Se consultaron 60 entradas de discusiones recientes, 12 hilos completos con
+comentarios y una lista de 30 notebooks públicos. Se descargaron y leyeron
+cuatro notebooks actuales y sus capas relevantes, sin ejecutarlos. Se consultó
+también el repositorio público Majyles y el estado de reproducción de cubres.
+Esto no constituye una nueva ejecución de todos los experimentos ni una
+auditoría exhaustiva de cada dependencia binaria de la solución pública.
+
+GitHub main: 09d1adb0de4b08541e5235a04ff6b4550cb0530c, 11 de noviembre.
+El PR abierto #1 es la investigación histórica de NIST, actualizada en octubre.
+Los avances R80–R94 y el último traspaso están en archivos locales modificados
+o sin seguimiento; no aparecen en el último commit remoto. No se modificaron
+esos archivos históricos ni se realizó push. Los modelos propios retirados y
+R77 permanecen retirados.
+
+1. LO QUE CAMBIÓ EN LOS NOTEBOOKS PÚBLICOS
+
+La referencia V589 del traspaso tiene 0.487 público según el historial.
+Ahora existe una variante con red del propio test que reporta 0.492.
+El código descargado de mathleteutd implementa:
+
+  - Sólo espectros [M+H]+ y [M-H]- para formar la red.
+  - Agregación de energías, hasta 120 picos, masas redondeadas a dos decimales.
+  - Aristas por coseno modificado, al menos seis coincidencias.
+  - Cada candidata recibe apoyo por similitud Morgan/Tanimoto con las cinco
+    primeras candidatas de cada vecino.
+  - Se reordenan las mismas 25 estructuras. No se genera ninguna estructura.
+
+Por tanto, una red basada sólo en semejanza de candidatos ya es pública.
+La oportunidad adicional sería usar las relaciones para proponer estructuras
+ausentes y comprobar una transformación específica, no volver a ajustar LAM.
+No se ha reproducido aquí el 0.492: es un resultado reportado por sus autores.
+
+El notebook de alexchilton documenta 59 cambios aislados de parámetros y 168
+envíos puntuados: sólo cuatro cambios superaron +0.002 en su comparación,
+33 empeoraron y el mayor incremento fue +0.006. Es evidencia del autor sobre
+su historial; no una estimación independiente de nuestro potencial.
+
+Advertencia concreta sobre el título 0.494: el demo de heliosli contiene
+generación FRIGID, un ranker conjunto y modelos RT/PX adicionales. RT en este
+código es un modelo de recuperación; no es un tiempo de retención observado.
+Las fichas actuales de casmi26-joint-ranker y casmi26-frigid-e1 indican que
+los pesos de competición originales NO están incluidos: son artefactos de
+demostración con pesos inicializados y un ranker ajustado sobre datos
+sintéticos. El propio autor dice que no reproducen el 0.494 ni tienen un
+score atribuido. No usar ese número como rendimiento disponible al copiar.
+
+El archivo descargado bajo el título Anchored Spectral Network de flexonafft
+contiene actualmente el entrenamiento de un ranker de isómeros: FPNet fold 0,
+documentación y pertenencia a productos naturales, 16 variables, LightGBM.
+No confundí su título con una ejecución verificada de un generador nuevo.
+
+Fuentes actuales:
+https://www.kaggle.com/code/mathleteutd/casmi26-0-492-test-set-network-rerank
+https://www.kaggle.com/code/alexchilton/casmi26-0-492-what-moved-the-board-59-arms
+https://www.kaggle.com/code/heliosli/casmi26-0-494-public-demo
+https://www.kaggle.com/datasets/heliosli/casmi26-joint-ranker
+https://www.kaggle.com/datasets/heliosli/casmi26-frigid-e1
+https://www.kaggle.com/code/flexonafft/casmi26-anchored-spectral-network
+
+2. QUÉ ESTUVO CERCA EN EL TRABAJO DE CLAUDE
+
+La evidencia más útil es CLAUDE-CONJ-AA, no el rendimiento global del analista.
+Sobre 16 conjugados esteroide–aminoácido de R10, ausentes de los catálogos
+comprobados entonces, la regla de amida produjo la estructura exacta en 11.
+Reconté los productos guardados y verifiqué su SHA-256 contra el congelado:
+
+  16 consultas
+  11 estructuras correctas en el conjunto de productos
+   9 estructuras correctas en sus primeras 25 propuestas, antes del filtro
+   4 conservadas por el filtro espectral
+   2 en primer puesto del módulo filtrado
+
+Dos de las once estaban en los puestos 33 y 56 del conjunto de productos.
+No hubo once recuperaciones top 25 de una solución integrada. Las siete
+correctas que el filtro excluyó tenían similitudes entre 0 y 0.264. Bajar el
+umbral sin otra evidencia también admitiría muchos señuelos: el filtro
+actual ya dispara en 55 de 424 consultas del grupo restante.
+
+El código compara sólo los 16 picos de mayor intensidad de la consulta y
+usa el mejor parecido entre adquisiciones. Al puntuar, permite que un pico
+de referencia explique varios picos de consulta. En las salidas históricas
+hay 35 filas de productos de ocho consultas con puntuación mayor que 1;
+máximo 1.454. Ninguna de esas ocho es uno de los 16 conjugados anteriores.
+Es una similitud aproximada, no un coseno normalizado con correspondencia
+uno a uno. Corregir esa propiedad es higiene del comparador, no una ganancia
+ya demostrada ni una refutación de las estructuras generadas.
+
+La señal química prometedora es la recombinación de bloques que la base no
+incluía: núcleo conocido + aminoácido/pequeño péptido. El filtro que sólo
+pregunta si todo el espectro se parece al del padre puede perder productos
+cuyos nuevos grupos dominan la fragmentación. Esa explicación es una
+hipótesis, no algo probado por los siete descartes.
+
+Límites: R10 ya fue observado, procede principalmente de Orbitrap y contiene
+muchos conjugados sintéticos de bibliotecas específicas. El propio informe
+de Claude sospecha subproductos de síntesis en tres casos, sin confirmación
+definitiva. Ninguna de estas proporciones estima la clase 3 del test oculto.
+
+La prueba ciega de 26 casos obtuvo 8 primeros puestos frente a 4 de la base,
+pero en los 12 casos de clase 3 ausentes de la base obtuvo cero primeros
+puestos y tres top 25. La unión de ideas de analistas y regla automática
+amplía el alcance; no equivale a un algoritmo offline integrado validado.
+
+Evidencia local:
+experiments/claude_conjugados_aa_20261106/RESULTS.txt
+experiments/claude_conjugados_aa_20261106/run.py
+experiments/claude_ciego_clase3_20261106/RESULTS.txt
+research/review_20261116/local_audit.json
+
+3. QUÉ NO RESPALDA UNA NUEVA CAMPAÑA GENERALISTA
+
+R77/R78: el generador produjo resultados prometedores por separado, pero
+la confirmación con V589 recuperó cero de 19 fallos. En 17 no produjo la
+respuesta. R79 mostró que esas respuestas habían sido retiradas de la
+ventana de catálogo original: era una simulación de ausencia, no una muestra
+certificada de moléculas desconocidas fuera de toda base. No reactivar R77
+como solución. Puede mantenerse como control histórico de una hipótesis nueva.
+
+R71/R76: la revisión química histórica recuperó 19 de 23 líderes erróneos,
+pero incorporó estructuras mediante búsquedas externas dirigidas. Es una
+pista sobre información útil, no una medición de un procedimiento ejecutable
+en el test oculto. Los cortes de enlaces automáticos de R76 sólo lograron
+4/40 top 3, frente a 22/40 de V589. Repetir cortes genéricos no reproduce el
+criterio del analista.
+
+R87/R89: las mejoras sobre R86 fueron reales dentro de esos experimentos
+de componente. No fueron nuevas respuestas para V589. R90–R93 confirmó
+delta MRR exactamente cero en 199 consultas; los siete rescates previos
+ya estaban en puestos 1–3 de V589. La reserva, además, usa identidades de
+bibliotecas de entrenamiento con posible exposición de los pesos públicos.
+
+Polaridad/aductos/energía: en la reserva V589, la corrección por polaridad
+ganó tres líderes y perdió 18; aductos ganó tres y perdió 24. Las variantes
+de energía también empeoraron. Esto no prueba que las mediciones carezcan
+de información; sí desaconseja otra mezcla o selector general del mismo tipo.
+
+R94: el filtro aprendido de coincidencias externas no mejoró V589. El coseno
+fijo de 0.90 dio +0.01471 en 136 casos, con cuatro líderes conservados y cero
+perdidos frente al umbral original. Todos esos rescates fueron RIKEN; ninguna
+de las 24 consultas Enveda activó la regla. Con referencias independientes,
+el intervalo de ganancia llegó hasta cero. Es un ajuste de decisión de
+biblioteca que merece conservación, no la señal distinta solicitada.
+
+La ablación previa a fusión es interesante para preparar el control:
+motor principal + biblioteca a 0.90: 89 frente a 83 top 1, MRR 0.69412 frente
+a 0.65613 en R94. En las 500 históricas: 477 frente a 444, MRR 0.96712 frente
+a 0.92699. Es retrospectiva, con exposición y composición de panel particulares.
+En R94 el beneficio fue RIKEN; Enveda tuvo cero líderes correctos en ambos
+brazos y sólo una respuesta top 25. Una lista principal quedó vacía. No
+extrapolar el +0.038 al leaderboard ni quitar motores sin nueva comprobación.
+
+4. EXPERIMENTOS QUE RECOMIENDO, EN ORDEN
+
+P0 — Actualizar y fijar el comparador
+
+Preparar una referencia reproducible de la variante pública 0.492 y conservar
+V589 como comparación histórica. Verificar qué fuentes y pesos son realmente
+accesibles, el scoring oficial y el tiempo completo. Separar el impacto de
+las capas previas a fusión mediante listas guardadas cuando sea posible.
+Esto evita gastar en una señal que sólo gana contra un módulo débil.
+Es trabajo de referencia, no la apuesta de investigación.
+
+P1 — Generación por bloques, con selección apoyada por fragmentos del núcleo
+
+Hipótesis: algunas estructuras ausentes se alcanzan combinando bloques
+conocidos, y pueden distinguirse de señuelos sin exigir parecido global alto.
+
+Empezaría con las amidas de aminoácidos de Claude. Añadiría N-acil aminoácidos
+y una familia distinta de glicósidos/acilaciones sólo si hay datos suficientes.
+No desplegar todas las reacciones de golpe: cada familia necesita un control
+de cobertura y de precisión propio.
+
+Separar tres decisiones:
+  a) qué núcleo/padre puede explicar la masa y los fragmentos conservados;
+  b) qué bloque y posición de unión explican fragmentos/pérdidas adicionales;
+  c) si la propuesta justifica desplazar una candidata de la base.
+
+Usar correspondencias uno a uno, fragmentos comunes y desplazados, pérdidas
+neutras compatibles con el bloque y coherencia de las mediciones disponibles.
+Conservar la identidad y el precursor del análogo medido cuando el núcleo se
+obtiene virtualmente cortando otro compuesto: ese núcleo no tiene por ello
+un espectro experimental propio. No convertir ausencia de un pico aislado
+en un veto químico seguro.
+
+Controles: base actual; generador por masa; regla original de Claude; nueva
+evidencia; análogos intercambiados dentro de intervalos de masa y aducto.
+Mantener el mismo presupuesto de productos en los brazos que aíslan ranking.
+Medir cobertura antes de filtrar, después de filtrar y tras integrar en top 25.
+El resultado primario final es delta MRR@25 por molécula de toda la mezcla,
+contando expulsiones, descensos y abstenciones.
+
+Primera puerta: censo y prueba pequeña CPU. Si sólo funciona en biliares de
+una biblioteca y no hay otra muestra independiente, clasificarlo como efecto
+local y no escalarlo a una campaña larga. Un mínimo operativo de decenas de
+consultas por familia sirve para descubrir fallos, no garantiza significancia.
+No ajustar usando de nuevo los 16 casos que motivaron la hipótesis.
+
+P2 — Puntuar la transformación y su sitio con pares de espectros
+
+Hipótesis: el espectro del análogo permite cancelar parte de lo compartido y
+resaltar la diferencia que distingue sitios de unión o regioisómeros. La
+pregunta sería si la edición A→B explica el cambio entre espectros, en vez
+de puntuar B solamente por su parecido global a una huella predicha.
+
+Construir pares de estructuras conocidas con una transformación local real.
+Entrenar, si la fase descriptiva da señal, un modelo pequeño nuevo sobre
+fragmentos conservados/desplazados y el subgrafo editado. Los negativos más
+importantes son el sitio equivocado con la misma fórmula y el mismo padre.
+Separar energías y aductos al calcular evidencia; combinar decisiones después.
+No supone reutilizar los modelos propios retirados.
+
+Antecedente propio: E4b tuvo 15 consultas de evaluación en condiciones iguales
+con ventaja descriptiva de localización sobre etiquetas permutadas, pero
+cero cobertura NP y sólo seis consultas entre fuentes. Esa línea quedó
+submuestreada; no está validada ni refutada para el dominio que interesa.
+ModiFinder fundamenta el uso de fragmentos desplazados para localizar una
+edición. Sus métricas de localización y sus datasets no son MRR de CASMI.
+La extensión multi-espectro encontró resultados distintos según la métrica;
+no justifica prometer que juntar energías siempre ayude.
+
+Controles: P1 sin localización, coseno global, masa y padre iguales con sitio
+permutado, y scorer público sobre exactamente las mismas candidatas.
+Además de localización, exigir mejora en identidad completa y en la base
+integrada. Separar núcleos/series entre entrenamiento y evaluación; permitir
+en la biblioteca análogos legítimos como entradas, nunca el espectro de la
+misma respuesta. Declarar y medir su cercanía química.
+
+P3 — Generar desde anclas del propio test con relaciones químicas explícitas
+
+Sólo después de que P1/P2 tengan señal. Usar identificaciones confiables del
+lote como posibles padres y comprobar que una transformación explica masa,
+estructura y fragmentos. Si dos anclas independientes convergen en la misma
+conectividad, registrar ese apoyo. Las relaciones pueden generar una molécula
+que no estaba en ninguna lista de 25.
+
+Comparación imprescindible: base + red pública 0.492; la misma base + red de
+transformaciones; anclas equivocadas/permutadas; controles con la misma
+conectividad y distribución de grados. Evaluar lotes completos con todas las
+aristas entre queries, sin pasar respuestas verdaderas como anclas. Medir
+propagación de errores y dependencias entre consultas: dos caminos que nacen
+del mismo error no cuentan como dos referencias independientes.
+
+Esta dirección ya está sugerida en discusiones y literatura. La diferencia
+frente al notebook N-1c revisado sería la generación y verificación local de
+la transformación. No afirmo prioridad científica ni que ningún participante
+la esté desarrollando en privado.
+
+5. CÓMO DECIDIR SI LA GANANCIA ES REAL
+
+Usar tres condiciones por separado:
+  - estructura conocida con referencia genuina de otra adquisición/instrumento;
+  - estructura en catálogo sin sus espectros en la biblioteca;
+  - estructuras realmente ausentes de las versiones de catálogo declaradas.
+
+La retirada artificial de una estructura es un estrés adicional, no una
+equivalencia garantizada con clase 3. Documentar exposición de cada modelo
+a las identidades, eliminar alias/duplicados espectrales de la consulta y
+estratificar por instrumento, familia, aducto, masa y distancia al mejor análogo.
+Si no existe una reserva de timsTOF nueva y adecuada, declarar que la
+transferencia queda pendiente; no usar RIKEN como sustituto silencioso.
+
+Para el primer piloto, un conjunto modesto con varias familias permite
+descartar rápido. Para confirmar, fijar el método antes de revelar otra
+muestra. Los paneles R10/R69/R78/R80/R94 ya analizados son desarrollo.
+No abrir reservas históricas protegidas durante esta revisión.
+
+Medir exactitud de conectividad con el scorer oficial, candidatos correctos
+generados y retenidos, nuevos top 1/top 3/top 25, pérdidas en cada grupo y
+delta MRR emparejado. Agrupar incertidumbre por núcleos o componentes de red,
+no por espectro, y conservar todas las consultas en el denominador.
+
+Un candidato correcto nuevo en el puesto 5 aporta 1/5 al numerador del MRR.
+Desplazar una respuesta correcta del puesto 2 al 3 cuesta 1/6. Un rescate
+profundo puede casi cancelarse con un único daño. Por eso contar sólo la
+cantidad de estructuras alcanzadas o exigir cero expulsiones del top 25
+resulta insuficiente. Tampoco hace falta prohibir todo daño si el beneficio
+neto es reproducible y aceptable entre los estratos relevantes.
+
+No fijaría una proporción real de clase 3: no está publicada. Presentaría
+sensibilidad del delta total a varias mezclas de clases, además de cada
+estrato. El hilo sobre clase 3 concentrada en el privado es especulación de
+un participante, no información del organizador.
+
+6. RECURSOS Y DECISIÓN
+
+No alquilaría una GPU grande para empezar. Propondría como presupuesto de
+decisión 1–2 jornadas para referencia/censo, 2–3 para P1 y sólo después un
+piloto acotado de P2 en la GPU disponible. Son límites de trabajo propuestos,
+no duraciones medidas de trabajos aún inexistentes. La inferencia final debe
+cumplir el límite de Kaggle, incluyendo sus etapas públicas ya costosas.
+
+Descartaría por ahora otra huella genérica desde cero, otra mezcla de energías
+o polaridades, ampliar PubChem sin discriminador, más padres al mismo ranking,
+MC de grafos/xTB y un LLM como oráculo offline. FRIGID puede ser un control
+posterior con recursos originales permitidos, pero su presencia en el demo
+0.494 no demuestra una ganancia atribuible y reproducible.
+
+La ablación del motor principal es un control de bajo coste potencial si se
+reutilizan salidas. La apuesta principal es P1 seguido de P2. P3 añade valor
+si de verdad encuentra mejores padres en el lote y conserva el control del
+error. No lanzaría los tres programas de entrenamiento simultáneamente.
+
+7. REPRODUCIBILIDAD: HALLAZGO VIGENTE, NO RUMOR
+
+El organizador reiteró el 16 de noviembre UTC que los pesos públicos necesitan
+el código y los datos permitidos que los produjeron. Declarar train.parquet
+como origen no basta sin entrenamiento disponible. La respuesta anterior
+aclara que no se exige igualdad bit a bit cuando cambian versiones; sí el
+proceso, los datos y las versiones/fechas necesarios para regenerarlo.
+
+La base local identifica dependencias pendientes en rank_train.npz y
+sim_rank_rows_nofp.npz. El README actual de cubres aún dice que la cadena de
+checkpoints/cachés está sin resolver. Esto no declara automáticamente inválido
+todo el linaje público; obliga a cerrar esas dependencias para nuestra final
+o reconstruirlas y volver a medir. No basaría una estrategia de medalla en
+suponer que los rivales serán descalificados.
+
+Fuentes:
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/756893#3555495
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753662#3553097
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/751373#3545025
+https://github.com/cubres/enveda-casmi-2026/blob/main/reproduction/legacy-v2/ranker_lineage/README.txt
+
+El procesamiento automático de relaciones entre espectros del test está
+permitido, según el organizador. Las proporciones de clases y el supuesto
+origen EnvedaDark no están confirmados. MassSpecGym/MIST recibió respuesta
+favorable explícita; cualquier variante concreta requiere su propia
+procedencia. No se incorporó ningún peso nuevo durante esta revisión.
+
+Fuentes científicas y de contraste:
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/752297
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/757307
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/754732
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/753400
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/755089
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750241
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/758541
+https://github.com/Majyles/kaggle-casmi-2026
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11540723/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12227169/
+
+ARTEFACTOS DE ESTA REVISIÓN
+
+local_audit.json y audit_local_evidence.py: recuento reproducible de resultados
+ya abiertos de Claude y hashes de los cuatro notebooks descargados.
+topics_recent_1/2/3.json: inventario público consultado.
+topic_*.json: textos y comentarios de los doce hilos, con fecha de consulta.
+kernels_score.json: lista pública; no certifica por sí sola una versión con
+score. public/: snapshots de código y metadata, sin ejecutar ni subir.
+
+No hubo entrenamientos, consumo de GPU, ejecución de notebooks de competición,
+submissions, apertura de respuestas reservadas, cambios de pesos ni publicación.
+Se verificó que el chat está fijado. Arturo confirmó que la computadora ya
+está vinculada con Remote; el acceso desde el teléfono requiere esa conexión
+activa. No se verificó la pantalla del teléfono.
