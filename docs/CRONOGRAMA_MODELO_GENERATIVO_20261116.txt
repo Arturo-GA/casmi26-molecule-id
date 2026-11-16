@@ -1,5 +1,6 @@
 CASMI 2026 — CRONOGRAMA PARA UN MODELO PROPIO DE IDENTIFICACIÓN Y GENERACIÓN
 Preparado: 16 de noviembre de 2026. Estado: PLAN; no inicia ni implementa experimentos.
+Recursos ampliados por Arturo el16nov: GPU rentada con techo inicial de planificaciónUS$100, saldo existente reportado>US$15 y ampliación dePC prevista21–22nov. Ver docs/AMPLIACION_RECURSOS_GPU_20261116.txt; mantiene las puertas científicas y congelación6dic.
 Complementa: docs/DIEZ_RUTAS_SENAL_20261116.txt (E01–E10).
 Inicio supuesto: 17 de noviembre. Cierre oficial verificado: 14 de diciembre, 23:59 UTC / 17:59 Ciudad de México.
 Las fechas presuponen trabajo continuado; son una planificación condicionada a datos, entorno y resultados, no una garantía de rendimiento.
@@ -134,15 +135,17 @@ Por cada recuperación nueva: identidad oficial, presencia en cada catálogo, ex
 
 RECURSOS Y CAPACIDAD
 
-Inventario16nov23:23UTC: RTX5070Ti con16.303MiB reportados; GPU local0% en la consulta, sin autorización de nuevo entrenamiento por este plan. .venv aún no tiene torch/transformers/lightning: comprobar un entorno permitido existente o preparar uno sólo al autorizar ejecución; medir su tamaño real antes de descargar. No tocar otros proyectos ni reactivar modelos retirados.
+Inventario16nov23:23UTC: RTX5070Ti con16.303MiB reportados; GPU local0% en la consulta, sin inicio de nuevo entrenamiento por este plan. .venv aún no tiene torch/transformers/lightning. La revisión posterior localizó un entorno histórico rsna-active conTorch2.11.0+cu128 utilizado porCASMI: se conservó y deberá comprobarse su funcionamiento antes de usarlo, sin reactivar modelos retirados. La autorización posterior deArturo permite limpiar archivosRSNA no usados para liberar capacidad.
 
-Disco libre21.51GiB. Tope provisional de crecimiento6GiB incluyendo instalaciones, descargas temporales, modelos y caches; mantener≥15GiB libres. Leer datos existentes por lotes, no duplicar train/catálogos ni descargar los raw completos de MSnLib. Si el entorno y checkpoints no caben dentro del pico, parar esa ruta de recursos y replanificar con almacenamiento disponible; no borrar históricos ni suponer espacio que no existe.
+El inventario inicial tenía21.51GiB libres. Tras la limpieza autorizada del16nov23:39UTC quedan≈94.27GiB: se eliminaron únicamente17.570 archivos.npy de dos cachésRSNA (72.71GiB lógicos), conservando código/índices/informes y entornos. Se reemplaza el límite anterior6GiB por hasta40GiB de crecimiento inicial, manteniendo≥30GiB libres y midiendo picos de instalación/temporales. Leer datos por lotes y evitar copias redundantes. Después de la ampliación prevista a2TB, verificar volumen y espacio: presupuesto inicialCASMI hasta150GiB de trabajo nuevo sujeto a mantener20% del volumen libre. No contar capacidad aún no instalada.
 
-GPU local:96h planificadas en las fases (8+24+16+24+16+4+4), más24h de reserva=120h máximo propuesto. Una sola tareaGPU a la vez, típicamente≤6–8h/día; empezar con memoria limitada y medir el piloto antes de fijar tamaño de modelo. Dos frentes de investigación no significan dos entrenamientos simultáneos en la RTX. CPU de preparación/análisis en paralelo sólo dentro de los límites del proyecto y del equipo.
+GPU local:96h planificadas en las fases (8+24+16+24+16+4+4), más24h de reserva=120h máximo propuesto antes de reasignar trabajo. Una sola tarea en laRTX a la vez, típicamente≤6–8h/día. El trabajo trasladado a nube se descuenta de la cola local; no se duplica la campaña. Máximo dos trabajosGPU activos globales entre local, nube yKaggle, para el generador y su juez/control. Medir memoria/throughput y, tras actualizarRyzen/RAM, capacidad de preparaciónCPU sin confundirRAM conVRAM.
+
+GPU rentada: techo inicial de planificaciónUS$100 con tramos20piloto+45escalado+20réplica/confirmación+15reserva, incluidos costes accesorios. Usar primero el saldo reportado si es créditoGPU utilizable; no asumirUS$115 ni gastar por encima de100sin un tramo adicional concreto. Runpod aparece en el historialGemma; tarifas de referencia y condiciones en docs/AMPLIACION_RECURSOS_GPU_20261116.txt. MásVRAM se justifica por vistas/grafos/moléculas antes truncados, no por barridos de hiperparámetros. El microbenchmark remoto20–22nov tendrá un primer topeUS$5 dentro del piloto; considerar posible interrupción local por actualización delPC. No se contrató ningunaGPU.
 
 Kaggle:24h de sesionesGPU planificadas (6h compartidas de pruebas pequeñas +2ensayos integrales de hasta9h), más6h de reserva=30h futuras máximo propuesto. La cuota semanal consultada es30h; quedaban14.58h y se renueva21nov00UTC, mientras la base actual sigue consumiendo. No reservar automáticamente toda la cuota ni asumir que está libre para esta competición; comprobarla antes de cada fase. Horas de sesiónT4 no equivalen a horas deRTX ni a GPU-horas físicas de un equipo con dosGPU.
 
-Los topes no son tiempos medidos ni presupuestos ya aprobados. G0 comprueba factibilidad; el microbenchmark del20–22nov mide throughput y memoria. Reducir tamaño/ramas si no cabe. Si sólo se dispone deKaggle y el entorno local no puede habilitarse, la campaña de96h locales no cabe en el fondo de30h: reducir a un piloto generativo y un juez o replanificar explícitamente. No presentar ambas situaciones como el mismo cronograma.
+Los topes son asignaciones de planificación, no tiempos medidos ni una instrucción de lanzar la campaña. G0 comprueba factibilidad; el microbenchmark del20–22nov mide throughput, memoria y coste por ensayo. Si el entorno local no funciona durante la mejora delPC, transferir sólo trabajo preparado y acotado al proveedor dentro del tramo disponible; reducir tamaño/ramas cuando no quepa. LasGPU-horas entre modelos de tarjeta no son intercambiables. Mantener congelación6dic y confirmación7–9dic aunque haya más presupuesto.
 
 RIESGOS CONCRETOS Y RESPUESTA
 
@@ -159,12 +162,13 @@ SALIDAS PREVISTAS Y ESTADO ACTUAL
 
 Al autorizar ejecución, cada ensayo usará la estructura existente experiments/<nombre>/PROTOCOL.txt, código, manifiestos, resultados y decisión; los nombres definitivos se fijarán sin colisionar conE1–E11/Rhistóricos. Este documento no crea esos runners ni carpetas de experimentos.
 Se conservarán protocolos, tablas por identidad/familia, pesos con procedencia, un módulo generativo evaluado separado, integración comparada conB*, notebook offline y una explicación comprobable de la contribución.
-Hoy sólo se crea este cronograma y su inventario. La base privada autorizada previamente seguíaRUNNING en la consulta16nov23:20UTC. No se implementaron ni iniciaron los experimentosE01–E10. El objetivo es maximizar calidad y amplitud dentro del plazo; no se garantiza oro, superioridad global ni descubrimiento de cualquier molécula.
+Esta revisión prepara el cronograma, el presupuesto y la capacidad: incluye la limpiezaRSNA autorizada y verificada del16nov. La base privada autorizada previamente seguíaRUNNING en la consulta16nov23:20UTC. No se implementaron ni iniciaron los experimentosE01–E10 ni se contratóGPU. El objetivo es maximizar calidad y amplitud dentro del plazo; no se garantiza oro, superioridad global ni descubrimiento de cualquier molécula.
 
 FUENTES
 
 Plazos y formato: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview y consulta autenticada Kaggle16nov2026.
 Inventario local y cuota: research/planning_20261116/RESOURCE_SNAPSHOT.json.
+Ampliación de presupuesto/PC: docs/AMPLIACION_RECURSOS_GPU_20261116.txt. Limpieza verificada: research/planning_20261116/rsna_cleanup/receipt.json.
 Diez hipótesis y fuentes primarias: docs/DIEZ_RUTAS_SENAL_20261116.txt.
 Generación con fórmula y difusión: https://proceedings.mlr.press/v267/bohde25a.html.
 Distinción recuperación/generación y particiones estructurales: https://arxiv.org/abs/2410.23326 y https://github.com/pluskal-lab/MassSpecGym.

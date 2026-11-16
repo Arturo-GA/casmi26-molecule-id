@@ -34,6 +34,7 @@ Kaggle eligió el slug a partir del título en el primer push. evidence/launch_m
 Fuente: https://www.kaggle.com/code/mathleteutd/casmi26-0-492-test-set-network-rerank
 Plan: docs/DIEZ_RUTAS_SENAL_20261116.txt
 Cronograma solicitado después de la revisión: docs/CRONOGRAMA_MODELO_GENERATIVO_20261116.txt (17nov–14dic, sólo planificación; no inicia experimentos).
+Ampliación de GPU rentada/presupuesto yPC: docs/AMPLIACION_RECURSOS_GPU_20261116.txt.
 Revisión anterior: research/review_20261116/INFORME.txt
 
 Los cambios locales preexistentes de docs/HISTORIAL_EXPERIMENTOS.md, docs/TRASPASO_20261111.md y experiments/STATUS.txt no pertenecen al empaquetado y se conservan sin añadirlos a este commit.

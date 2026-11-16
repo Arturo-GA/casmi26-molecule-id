@@ -1,0 +1,85 @@
+CASMI — AMPLIACIÓN DE RECURSOS Y PRESUPUESTO
+Actualización del16nov2026 al cronograma CRONOGRAMA_MODELO_GENERATIVO_20261116.txt.
+Estado: planificación y preparación de capacidad. No se contrata GPU ni se inician experimentos por este documento.
+
+NUEVA INFORMACIÓN DE ARTURO
+
+Puede utilizar GPU rentada; indica más deUS$15 de saldo tras los experimentos deGemma4 y dispone deUS$100 paraCASMI, con posibilidad de ampliación si hay avances. El historial del chat deGemma mencionaRunpod. El saldo se toma como información del usuario, no como balance verificado en el proveedor.
+Para evitar doble contabilización, planificar un primer techo total deUS$100 y aplicar el crédito utilizable existente a ese techo; no asumirUS$115 ni recargar automáticamente. Una ampliación posterior será un tramo concreto respaldado por resultados, no un gasto abierto por la frase«más si hay avances».
+Este fin de semana21–22nov está prevista la actualización aRyzen, másRAM y2TB de capacidad. ModeloCPU, RAM definitiva, volumen/ruta y espacio libre efectivo se verificarán después del cambio. La ampliación deRAM/SSD no aumenta laVRAM de laRTX5070Ti actual.
+Arturo autoriza liberar archivos no usados, especialmenteRSNA. Su instrucción actual sustituye la prohibición histórica de tocarRSNA para esta limpieza. El alcance práctico será eliminar cachés voluminosas no usadas que hagan falta paraCASMI; conservar código, informes pequeños, dependencias compartidas y artefactos necesarios para reproducirCASMI. No hace falta vaciar otros proyectos para aprovechar esta autorización.
+
+PRESUPUESTO POR EVIDENCIA, NO POR NÚMERO DE EXPERIMENTOS
+
+Tramo1 — PILOTO: hastaUS$20, acumulado20.
+Primero hastaUS$5 para verificar instalación, lectura de datos, forward/backward, checkpoint/reanudación, memoria y ejemplos/segundo. Preparar datos/código antes de encender unaGPU facturable. Después, comparación pequeña del mecanismo propio y su control.
+Puerta: hipótesis y exclusiones listas; la representación cabe y aporta señal espectral real. Una pérdida de entrenamiento menor no habilita escalado.
+
+Tramo2 — ESCALADO: hastaUS$45, acumulado65.
+Primera parteUS$25 tras el piloto: generador y juez seleccionados con diversidad suficiente. Segunda parteUS$20 sólo cuando ampliar familias, conectividades o conservar vistas/fragmentos responda al cuello observado.
+Puerta: aciertos exactos nuevos enC∩T∩L y controles favorables; evidencia incremental frente aB*, cuando exista soporte de datos para medirla. No ampliar beam, anchura o épocas sólo porque queda saldo.
+
+Tramo3 — RÉPLICA Y CONFIRMACIÓN: hastaUS$20, acumulado85.
+Réplica científica o ablación de entrenamiento pertinente entre4–6dic, antes de congelar. Entre7–11dic sólo evaluación/inferencia de pesos congelados y reproducción. Si la confirmación falla, no gastar este tramo en ajustar contra sus etiquetas.
+
+Tramo4 — RESERVA: hastaUS$15, acumulado100.
+Fallos técnicos, recuperación de artefactos, almacenamiento residual o reproducción necesaria. La reserva no financia nuevas hipótesis después de una confirmación negativa.
+
+Cada tope incluye cómputo, almacenamiento, transferencias, preparación e inactividad facturables y otros cargos aplicables. No se garantiza que toda la cifra pueda convertirse enGPU-horas. No es necesario consumir todo el presupuesto. Gasto nuevo realizado en esta actualización:US$0.
+
+SELECCIÓN DE GPU Y TARIFAS DE REFERENCIA
+
+Consulta pública16nov2026 aRunpod, página de precios actualizada12nov2026:
+A40,48GB: US$0.59/h mostrado.
+RTXA6000,48GB: US$0.69/h mostrado.
+RTX4090,24GB: US$0.89/h mostrado.
+L40S,48GB: US$1.09/h mostrado.
+A100PCIe,80GB: US$2.09/h mostrado.
+La página deRTXA6000 también anunciaCommunity desdeUS$0.33/h yRTX4090 desdeUS$0.34/h, con disponibilidad regional variable. Son referencias comerciales, no ofertas reservadas para nuestra cuenta. Verificar GPU, región,VRAM,CPU,RAM y precio total antes de cualquier ejecución.
+Almacenamiento de redStandard<1TB:US$0.07/GB/mes mostrado;50–100GB seríanUS$3.50–7/mes antes de otros cargos. Un volumen dePod detenido puede seguir cobrando almacenamiento. Exportar y verificar artefactos antes de terminar recursos; no confundir detenerGPU con eliminar toda la facturación o conservar todos los discos.
+
+Elegir por coste total de completar el ensayo, no sólo tarifa/hora. Comparar unaGPU de24GB con una de48GB únicamente si el piloto justifica esa memoria. LaRTX local sigue sirviendo para prototipos/control; A40/A6000 permiten representaciones mayores; L40S se justifica si el rendimiento medido compensa su precio.80GB no es el punto de partida.
+Ejemplo contable, no estimación de rendimiento: conUS$75 efectivos paraGPU después de reservarUS$15 de contingencia yUS$10 de otros costes, resultan≈127h a0.59/h,≈109h a0.69/h o≈69h a1.09/h. La configuración real puede completar un ensayo antes o después; las horas deT4,RTX yA40 no son equivalentes.
+
+QUÉ CAPACIDAD CIENTÍFICA COMPRA LA NUBE
+
+1. Mantener más vistas/fragmentos de una molécula juntos para aprender correspondencias entre energías/aductos, sin colapsarlos por una limitación de memoria.
+2. Representar grafos parciales, sitios alternativos y negativos difíciles de igual fórmula durante el aprendizaje del ensamblador/juez.
+3. Incluir moléculas grandes o flexibles que un empaquetado limitado excluya o trunque, y medir el efecto en esas familias.
+Estas son razones verificables para másVRAM. Un batch mayor por sí solo no demuestra una señal nueva. Mantener controles con datos/presupuesto comparables, registrar batch efectivo y evaluar la información adicional.
+
+REVISIÓN DEL CALENDARIO
+
+17–19nov: mantener inventario de novedad y datos; sumar entorno portable, límites de coste y recuperación de artefactos. Liberar espacio necesario con inspección y recibo. No reservarGPU mientras se decide qué investigar.
+20–22nov: microbenchmark del tramo1 hastaUS$5. Prever interrupción local por actualización delPC; la preparación y las tareas pequeñas pueden hacerse antes. No hacer depender una sesión facturable de que laPC permanezca encendida sin haber preparado su límite remoto y persistencia.
+23–26nov: piloto científico generador+juez frente acontrol; hastael resto del tramo1. Si pasa, primera parteUS$25 del escalado.
+27–29nov: comprobar integración y elegir sólo una señalE04/E05/E06 o alternativaE07. Habilitar otrosUS$20 de escalado sólo con un cuello justificado.
+30nov–3dic: entrenamiento principal y ampliación a familias/conectividades, usando local o nube según benchmark. E03 condicionado a cobertura de red. E09/E10 siguen fuera de la ruta crítica; disponer de dinero no basta para activarlos.
+4–6dic: réplica/ablación científica y entrenamiento final. Se mantiene congelación6dic.
+7–9dic: confirmación ciega e inferencia;10–11dic reproducción;12–13dic buffer;14dic cierre. No mover la reserva final para consumir presupuesto restante.
+
+Los96h locales planificadas+24h de reserva del cronograma original son una referencia de carga provisional. El trabajo que se traslade a nube se descuenta de la cola local; no se duplica una campaña de96h sólo por disponer de otraGPU. Las24hKaggle planificadas+6h de reserva se conservan principalmente para integración y ensayos offline.
+Máximo dos trabajosGPU activos globales: por ejemplo entrenamiento remoto y control local, o ensayoKaggle y un único trabajo local/remoto. No tres trabajos por pertenecer a tres proveedores. Se mantiene como máximo dos frentes científicos.
+
+PC, DISCO Y CONTINUIDAD
+
+Limpieza ejecutada16nov23:39UTC: se eliminaron sólo17.570.npy de C:\Kaggle\RSNA 2026\claude-campaign\cache y C:\Kaggle\RSNA 2026\claude-campaign\cache_lm065\data;72.7115GiB lógicos. Rutas verificadas, cero enlaces/reparse y cero procesosPython activos en la comprobación previa. Se conservaron4.419 archivos de otros tipos, código/índices/logs y entornos. Espacio libre posterior≈94.27GiB. Recibo: research/planning_20261116/rsna_cleanup/receipt.json; lista detallada local deleted_files.jsonl.
+El límite anterior6GiB respondía a21.51GiB libres. Con la capacidad recuperada se propone hasta40GiB de trabajo nuevo antes de la ampliación, manteniendo≥30GiB libres y contando instalaciones/temporales. No se eliminó nada deCASMI. Se conservó el entorno rsna-active referenciado porCASMI y el entorno e4 deRSNA.
+Después de instalar2TB, verificar capacidad/espacio/ruta reales y las dependencias del proyecto. Presupuesto inicial propuesto para trabajo nuevoCASMI: hasta150GiB, sin consumir la reserva de sistema; usar el menor entre ese tope y lo disponible manteniendo20% del volumen libre. No asumir que2TB sean totalmente libres ni mover automáticamente repositorios.
+Ryzen yRAM: dedicar capacidad a normalización de estructuras, índices, fragmentación, carga de datos y análisis por familias. Medir escalabilidad antes de multiplicar trabajadores; separar CPU/RAM deVRAM. Entrenar enGPU rentada sigue siendo útil si el cuello es memoria del modelo.
+Conservar manifestos, código, configuraciones, métricas y predicciones necesarias. Cachés regenerables y copias redundantes son primeras candidatas a limpieza; un entornoTorch compartido se conserva mientras haya referencias. Las rutas absolutas deben verificarse dentro del directorio autorizado antes de cualquier borrado.
+
+CONTROL DE COSTE PARA LA FUTURA EJECUCIÓN
+
+Cada trabajo llevará pregunta científica, commit/datos, GPU/tarifa, tope de gasto y tiempo, criterio de parada, checkpoint y destino de artefactos. Medir coste real por ensayo completado; registrar estado dePod y almacenamiento al terminar. Los pesos evaluados deben coincidir con sus hashes descargados.
+Preparación, descarga y entornos se resuelven antes de ocupar unaGPU cara cuando sea viable. No copiar credenciales generales deGitHub/Kaggle a instancias. Reutilizar el acceso del proveedor dentro del alcance autorizado cuando llegue la ejecución; no se accede ahora a secretos, no se recarga saldo ni se desplieganPods.
+Más deUS$100: sólo plantear un tramo adicional cuantificado si hay aciertos nuevos de varias familias, mejora incremental respaldada, ablación favorable y una pregunta concreta que requiera más cómputo. Una pequeña oscilación deleaderboard no es evidencia suficiente. Mantener congelación6dic incluso con más dinero.
+
+FUENTES
+
+Información de presupuesto yPC: mensaje deArturo16nov2026.
+Proveedor usado: historial del chatGemma4«Evalúa competencia y estancamiento», consultado sólo para contexto; saldo no consultado en cuenta.
+Tarifas: https://www.runpod.io/pricing
+Community/Secure: https://www.runpod.io/gpu-models/rtx-a6000 y https://www.runpod.io/gpu-models/rtx-4090
+Persistencia/facturación: https://docs.runpod.io/pods/storage/types y https://docs.runpod.io/pods/manage-pods
+Cronograma: docs/CRONOGRAMA_MODELO_GENERATIVO_20261116.txt.
