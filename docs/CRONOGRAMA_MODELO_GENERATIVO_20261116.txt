@@ -1,0 +1,171 @@
+CASMI 2026 — CRONOGRAMA PARA UN MODELO PROPIO DE IDENTIFICACIÓN Y GENERACIÓN
+Preparado: 16 de noviembre de 2026. Estado: PLAN; no inicia ni implementa experimentos.
+Complementa: docs/DIEZ_RUTAS_SENAL_20261116.txt (E01–E10).
+Inicio supuesto: 17 de noviembre. Cierre oficial verificado: 14 de diciembre, 23:59 UTC / 17:59 Ciudad de México.
+Las fechas presuponen trabajo continuado; son una planificación condicionada a datos, entorno y resultados, no una garantía de rendimiento.
+
+OBJETIVO Y CONTRIBUCIÓN QUE QUEREMOS DEMOSTRAR
+
+Construir un sistema que reconozca moléculas conocidas cuando haya referencias, pero que también genere conectividades correctas ausentes de sus catálogos y del entrenamiento auditado, usando la evidencia del MS/MS. Debe funcionar en varias familias químicas y expresar incertidumbre cuando los espectros no distingan alternativas. La métrica oficial no exige resolver estereoisómeros: no prometer una resolución que el observable o la evaluación no permiten.
+
+La hipótesis de contribución propia es un generador de estructuras por bloques y enlaces, guiado por evidencia diferencial entre fragmentos y adquisiciones. La extensión a grafos parcialmente nuevos y relaciones entre moléculas dependerá de los resultados. Recuperar una respuesta de PubChem, copiar el notebook público o aumentar el número de muestras de un generador existente no satisfaría por sí solo este objetivo.
+
+La base pública B* de resultado reportado0.492 queda como control competitivo congelado. La prueba científica del módulo propio se realizará también de forma independiente: sin lista cerrada que contenga la respuesta, sin fórmula verdadera y con exclusiones verificables. Un sistema híbrido puede conservar la recuperación de biblioteca para casos conocidos y aportar generación propia para los desconocidos.
+
+Originalidad tiene dos exigencias: implementación y evidencia propias, y una diferencia concreta frente al trabajo previo. El día1 se abrirá una matriz de comparación con N-1c, ModiFinder, DiffMS, MassSpecGym, MSnLib y nuestro historial. No se afirmará novedad mundial sólo por combinar técnicas existentes. La contribución candidata debe quedar descrita por mecanismo, comparación pertinente y ablación que pierda sus aciertos.
+
+ARQUITECTURA OBJETIVO, SUJETA A LAS PUERTAS DE DECISIÓN
+
+A. Evidencia de entrada: todos los espectros de una molécula, precursor, aducto/polaridad y energía; distribución de fórmulas posibles, no fórmula oro. Sin RT, CCS o MS3 inexistentes en test.
+B. Propuestas propias: reconocer bloques, inferir sitios de unión y construir grafos nuevos con conservación elemental y valencia. El producto final no tiene que existir en un catálogo. Registrar el grafo generado antes de consultar la respuesta o puntuarlo.
+C. Juez de evidencia: fragmentos conservados/desplazados (E02) y, sólo si se acredita, una señal adicional de energía, carga o detectabilidad (E04/E05/E06).
+D. Extensión: completar o editar conectividades (E08); usar consistencia entre transformaciones de una red (E03) si hay cobertura y anclas suficientes. Cada parte puede fallar sin obligar a abandonar las otras.
+E. Integración: ordenar propuestas propias y candidatos de B* con incertidumbre calibrada en desarrollo. No proteger de antemano todos los puestos del catálogo: eso impediría medir la capacidad de reemplazar candidatos incorrectos. Tampoco aceptar automáticamente una estructura por ser novedosa.
+
+DIFERENCIAR QUÉ SIGNIFICA UNA MOLÉCULA NUEVA
+
+Se conservarán cinco ejes por identidad; pueden solaparse:
+L: sin espectro de referencia de la misma identidad en las bibliotecas accesibles.
+C: estructura ausente de todos los catálogos congelados accesibles al sistema.
+T: identidad ausente de todo entrenamiento auditado, incluido preentrenamiento del decoder, auto-supervisión, profesores y datos sintéticos derivados.
+S: núcleo/vecindario estructural nuevo, con definición y distancia fijadas antes de evaluar. Murcko solo no basta para moléculas acíclicas.
+A: fuente o adquisición excluida del entrenamiento, con identidad/familia controladas.
+
+La prueba central exigirá simultáneamente C, T y L, separando núcleo familiar y núcleo nuevo: tampoco se permite recuperar la identidad mediante una referencia espectral exacta con su SMILES. El inventario de estructuras accesibles incluye las asociadas a todas las bibliotecas espectrales. Los casos con referencia exacta permanecen en la evaluación competitiva, separados. Si la exposición de un modelo público no puede verificarse, se marca DESCONOCIDA, no AUSENTE. B* puede servir como control competitivo con esa limitación; el brazo generativo que sustenta la afirmación científica necesita datos y entrenamiento trazables.
+
+Eliminar artificialmente una estructura de un catálogo es una prueba de recuperación bajo exclusión; no demuestra que estuviera naturalmente fuera de las bases públicas. C natural y C por retirada artificial se reportarán por separado. Una identidad fuera del top25 puede seguir en los candidatos intermedios, en el catálogo o en el entrenamiento: registrar las cuatro situaciones. Cambiar estereoquímica, alias o tautómero no cuenta como novedad bajo la equivalencia oficial.
+
+CRONOGRAMA PRINCIPAL
+
+17–19 NOV / DÍAS1–3 — CONTRATO, CAPACIDAD Y EVALUACIÓN INDEPENDIENTE
+Frente A: inventario de bibliotecas/catálogos/datos de entrenamiento; equivalencia oficial; duplicados exactos y aproximados; nuevas particiones de desarrollo y confirmación agrupadas por identidad y familia. No abrir reservas históricas protegidas.
+Frente B: terminar la auditoría de B* ya ejecutándose; comprobar factibilidad del entorno GPU local y pico de disco, y diseñar el microbenchmark del siguiente bloque; matriz de trabajo previo y contribución propia.
+Entregables previstos: contrato de novedad, manifiestos de exposición, inventario por familia/fuente, protocolo de evaluación e inventario de capacidad. Aún no hay una medida de throughput GPU. Los informes de R10–R94 ya observados quedan como desarrollo.
+Puerta G0 (19nov): hay datos y recursos suficientes para evaluar al menos una intersección C∩T∩L útil. Si falta evaluación independiente, no empezar una campaña grande: buscar una fuente verificable o reducir explícitamente el alcance de la afirmación. La reproducción técnica de B* no sustituye esta puerta.
+GPU nueva planificada:0h local;0h Kaggle. La ejecución de B* ya autorizada es independiente de este presupuesto futuro.
+
+20–22 NOV / DÍAS4–6 — MEDIR LOS LÍMITES ANTES DE CONSTRUIR UN MODELO GRANDE
+Frente A: E01, cobertura de ensamblaje por bloques; E08, cobertura de ediciones/completado de conectividad. Separar bloques conocidos, unión conocida y ambos automáticos.
+Frente B: E02, separabilidad de sitios mediante diferencias entre análogos; censo de E03, cuántas consultas tienen relaciones y anclas útiles. Techo privilegiado claramente separado del sistema ciego.
+Entregables previstos: tabla de errores alcanzables sobre B*, cobertura fuera de catálogo, número de familias, presupuesto de candidatos y diagnóstico del cuello de botella.
+Puerta G1 (22nov): elegir UNA ruta generativa principal y UN juez principal. Criterio de inversión propuesto: techo incremental de al menos+0.02MRR en un panel amplio, o un experto de novedad con valor claro en varias familias y bajo daño. Esa cifra es una meta de selección, no predicción de leaderboard. No seleccionar una ruta sólo por un oráculo que revele la identidad o la fórmula.
+Si E01 tiene techo estrecho y E08 mayor, intercambiar su prioridad. Si ningún techo es útil, dedicar los siguientes3días a datos/señal y reducir el resto del programa; no sustituir el objetivo por tuning.
+Tope GPU local de esta fase:8h; principalmente CPU. Antes del primer cálculo GPU, microbenchmark de hasta30min incluido en esas8h para medir memoria/throughput y confirmar la viabilidad. No nuevo trabajo Kaggle previsto.
+
+23–26 NOV / DÍAS7–10 — PRIMER GENERADOR Y JUEZ PROPIOS
+Frente A: implementar después de autorización el ensamblador o completador seleccionado, con entrenamiento trazable y propuestas con procedencia. No reutilizar los pesos propios retirados.
+Frente B: desarrollar E02 como juez de sitio y unirlo al generador. Mantener un brazo sin condicionamiento espectral y otro con espectros permutados compatibles en masa.
+Entregables previstos: primer modelo propio, listas de estructuras generadas, cobertura/ranking separados, resultados sólo de desarrollo y ejemplos completos de acierto/fallo.
+Puerta G2 (26nov): producir y colocar correctamente identidades nuevas C∩T∩L, con varias familias representadas y ventaja sobre masa/prior/fórmula inferida sin fragmentación. Exigir igualdad de presupuesto de candidatos entre controles. Si sólo gana con fórmula oro o referencia exacta, el cuello sigue abierto.
+Si hay cobertura sin reconocimiento, fortalecer el juez; si reconoce candidatos proporcionados pero no los genera, ampliar bloques/conectividad. No gastar en ambos cuellos a la vez sin diagnóstico.
+Tope GPU local:24h. Kaggle sólo recibe parte del fondo compartido de6h para pruebas pequeñas de integración.
+
+27–29 NOV / DÍAS11–13 — UNA FUENTE ADICIONAL DE EVIDENCIA
+Frente A: probar techos baratos de E04 (trayectoria energética), E05 (carga/aductos) y E06 (detectabilidad); seleccionar como máximo UNO para un piloto con el mismo generador.
+Frente B: comparación temprana B* frente a B*+módulo; auditoría de dependencia de fuente, exposición y pérdida de candidatos correctos.
+Entregables previstos: ablación de la señal adicional, resultados por familia/adquisición, daño y rescates netos; decisión de conservarla o descartarla.
+Puerta G3 (29nov): la señal mejora el reconocimiento con entradas disponibles en test y aporta sobre el sistema completo. E05 no dispone de etiquetas de protómeros por el simple hecho de conocer el aducto. E06 no puede llamar réplicas independientes a duplicados de procedencia incierta. Si sólo hay beneficio de fuente o un oráculo imposible, no integrar.
+E07 puede reemplazar esta apuesta si el cuello demostrado es transferencia de adquisición y existen parejas diversas suficientes. No añadirlo como tercer frente.
+Tope GPU local:16h. Mismo fondo compartido de pruebas Kaggle.
+
+30 NOV–3 DIC / DÍAS14–17 — AMPLIAR LA DIVERSIDAD Y LA CAPACIDAD GENERATIVA
+Frente A: E08 para completar conectividades fuera de los bloques/combinaciones más familiares, o ampliar E01 si el cuello de cobertura sigue siendo composicional.
+Frente B: E03 sólo si el censo anterior mostró relaciones suficientes; exigir coherencia de transformaciones y evaluar también consultas aisladas. Si no hay red útil, dedicar el frente a familias débiles y transferencia de la señal ya elegida.
+Entregables previstos: segunda versión del modelo, resultados por núcleo nuevo/familiar y clase química, procedencia de cada candidata, ablaciones con presupuesto equivalente.
+Puerta G4 (3dic): los aciertos nuevos se distribuyen entre varias familias; el beneficio no desaparece al quitar referencias exactas o al separar núcleos. Si toda la mejora reside en una familia, etiquetar experto y conservar la amplitud como trabajo pendiente; no cambiar la definición de diversidad después de observar resultados.
+Tope GPU local:24h. No introducir aquí una campaña grande MSn o simulación física desde cero.
+
+4–6 DIC / DÍAS18–20 — MODELO FINAL, CALIBRACIÓN Y CONGELACIÓN
+Frente A: entrenar la configuración seleccionada con datos permitidos de entrenamiento, sin incorporar confirmación. Calibrar la combinación de propuestas propias y B* únicamente en desarrollo.
+Frente B: controles finales de memoria/prior, ablaciones, reproducibilidad de pesos y generadores de caches. Resolver dependencias de procedencia antes de considerar entrega oficial.
+Entregables previstos: pesos/código/datos congelados, una candidata principal, sus controles y un plan de confirmación firmado por hashes; tamaño de muestra y márgenes predefinidos.
+Puerta G5 (6dic): mecanismo propio identificable, mejora de desarrollo incremental y recursos para ejecución offline. Congelar antes de abrir etiquetas de confirmación. No modificar arquitectura después por resultados de esa reserva.
+Tope GPU local:16h. Completar las pruebas pequeñas dentro del fondo Kaggle compartido de6h.
+
+7–9 DIC / DÍAS21–23 — CONFIRMACIÓN CIEGA Y PRIMER ENSAYO INTEGRAL
+Frente A: producir predicciones congeladas de B*, híbrido, generador propio y ablación principal. Un evaluador separado calcula resultados después de sellar esas predicciones. La comparación primaria es una sola, fijada antes de abrir etiquetas.
+Frente B: primer ensayo integral offline de la candidata en Kaggle; medir tiempo, memoria, catálogo, generación y tamaño máximo de lote. La prueba visible de400 moléculas sólo verifica funcionamiento.
+Entregables previstos: informe ciego global/por estrato, intervalos pareados, lista trazable de identidades nuevas exactas y recibo de inferencia.
+Puerta G6 (9dic): mejora neta confirmada frente a B*, más evidencia independiente del mecanismo generativo. Si falla la confirmación, no ajustar y volver a medir en el mismo conjunto. Se conserva el resultado negativo; una variante posterior requiere reserva nueva o queda como desarrollo.
+Recordatorio: inscripción/fusión de equipos cierra7dic23:59UTC; no se programa ninguna modificación de equipo.
+Tope GPU local:4h; Kaggle hasta9h para el primer ensayo integral. Objetivo de ingeniería ≤7h medido para conservar margen; límite oficial9h.
+
+10–11 DIC / DÍAS24–25 — REPRODUCCIÓN Y AUDITORÍA DE ENTREGA
+Frente A: repetir inferencia desde los artefactos congelados; comprobar procedencia, código de entrenamiento y generación de intermedios, salidas válidas y determinismo relevante.
+Frente B: redactar la contribución real frente al trabajo previo y el inventario de limitaciones. Separar resultados competitivos de evidencia sin exposición.
+Entregables previstos: paquete reproducible, informe final por familia/novedad, segunda ejecución integral y decisión de qué candidata cumple los requisitos.
+Puerta G7 (11dic): corrida completa sin internet dentro del presupuesto, artefactos íntegros y afirmaciones respaldadas. Corregir sólo fallos técnicos; si cambia el método o sus predicciones, actualizar el estatus de validación y no reutilizar la confirmación como si siguiera intacta.
+Tope GPU local:4h; Kaggle hasta9h para la segunda ejecución integral.
+
+12–13 DIC / DÍAS26–27 — RESERVA OPERATIVA Y PREPARACIÓN FINAL
+Sin investigación nueva programada. Buffer para fallos de empaquetado, tiempo, infraestructura o recuperación de artefactos, manteniendo el método seleccionado.
+Entregables previstos: notebook candidato, recibos y documentación listos para una entrega que se realizará dentro del alcance que Arturo autorice. No se programa envío automático por este documento.
+Objetivo interno: todo listo el13dic a las18:00 Ciudad de México. Si no hay evidencia suficiente de mejora o novedad, informar esa conclusión; el calendario no autoriza a exagerarla.
+
+14 DIC / DÍA28 — CIERRE
+Revisión del estado de entrega y conservación de evidencias. Cierre oficial17:59 Ciudad de México; evitar usar las últimas horas para descubrir problemas operativos.
+Ningún experimento nuevo, selección por tanteo de leaderboard o reentrenamiento de última hora.
+
+RAMAS OPCIONALES: LAS DIEZ IDEAS QUEDAN CUBIERTAS SIN DIEZ CAMPAÑAS
+
+E01+E02: ruta principal inicial. E08 puede sustituir al generador E01 tras G1 o ampliar su alcance en30nov–3dic.
+E03: censo20–22nov; implementación30nov–3dic sólo con cobertura suficiente.
+E04/E05/E06: techos baratos y UN piloto27–29nov; los demás quedan descartados o aplazados con evidencia.
+E07: alternativa27–29nov si la transferencia instrumental es el cuello; necesita pares nuevos y diversidad. No llamar efecto instrumental puro a la confusión timsTOF=Enveda.
+E09/MSn: inventario de licencia, etiquetas y una biblioteca pequeña durante17–22nov, sólo documental. Activación científica como sustitución de la señal principal únicamente si puede completarse y probarse antes del3dic. Excluir pseudo-MS2 formado a partir de MSn. Por defecto fuera de la ruta crítica.
+E10/simulación: revisar mecanismos y coste durante17–22nov. Un futuro benchmark de10–20 conjuntos con tope24hCPU sólo si la carencia de supervisión lo justifica; nunca simular toda la competición por defecto. Por defecto fase posterior a la competencia.
+MSn y simulación no se suman al presupuesto por encima de las rutas elegidas: reemplazan trabajo o requieren replanificación. No confundir una idea científicamente valiosa con una tarea que cabe en cuatro semanas.
+
+PROTOCOLO DE ÉXITO Y DIVERSIDAD
+
+Panel de desarrollo objetivo: varios cientos de identidades, idealmente600–1.000 si el inventario lo permite. Panel de confirmación objetivo: alrededor de400 identidades; ajustar y congelar su tamaño con la variabilidad pareada de desarrollo antes de abrirlo. C∩T∩L natural: aspirar a≥100 ejemplos de≥4 familias, sin asumir que ya existen ni completar el cupo mediante simulación. Si faltan ejemplos, reportar menor soporte y no certificar generalización amplia.
+
+Definir clases antes de comparar: por ejemplo alcaloides/aminas, lípidos/ácidos, terpenoides/esteroides, aromáticos oxigenados/polifenoles, glicósidos y conjugados/peptídicos. Añadir ejes transversales de heteroátomos, masa, ciclos, flexibilidad y núcleo nuevo. Establecer una asignación primaria determinista para la macro-media; las etiquetas secundarias pueden solaparse pero no inflarán el denominador. Si una clase no está representada, declarar fuera de alcance en vez de prometer rendimiento.
+
+Medidas: MRR@25 y Top1/Top25 oficiales por identidad normalizada; cobertura del generador con presupuesto fijo; reconocimiento condicionado a cobertura; aciertos nuevos/desplazados al integrar; media global y macro por familia; intervalos pareados agrupados por familia/scaffold según el diseño; tiempo y memoria. Tanimoto, fórmula correcta y validez química son diagnósticos, no sustituyen identificación exacta.
+
+Comparación competitiva: B* frente a híbrido congelado, misma entrada y catálogo permitido. Meta de desarrollo+0.02MRR; adopción requiere ganancia neta confirmada con intervalo95% favorable o una conclusión explícitamente más limitada si falta potencia. Predefinir tolerancia de degradación en clases conocidas (propuesta:≤0.01MRR agregado), reportar el daño por familia con incertidumbre y no ocultar una familia perdida en la media global.
+
+Prueba generativa independiente: generador+juez frente al mismo generador sin información espectral y frente a masa/prior, con la misma cantidad máxima de candidatos y sin lista cerrada que contenga la respuesta. En C∩T∩L, registrar recuperaciones exactas nuevas y su desaparición al retirar el mecanismo propio. Como meta de amplitud, buscar al menos10 aciertosTop1 independientes distribuidos en≥4 familias, y ninguna familia concentrando>50% del incremento positivo; son umbrales propuestos de desarrollo que se congelarán con el inventario, no prueba estadística suficiente por sí solos. Un número menor o un efecto incierto se etiqueta señal preliminar o experto específico.
+
+Controles obligatorios: espectros reales frente a permutados con masa comparable; sólo precursor/aducto; fórmula inferida frente a oráculo explícito; mismo generador sin condicionamiento; mismas muestras/presupuesto; catálogos desactivados o con exclusión verificada; retirada del mecanismo propio; consultas aisladas frente a red. La evaluación principal de novedad no puede depender de un profesor con exposición desconocida a las respuestas.
+
+Por cada recuperación nueva: identidad oficial, presencia en cada catálogo, exposición de cada modelo, fuente de espectros, bloques/análogos permitidos, grafo generado previo al ranking, rangoB*, rango final y rango sin el mecanismo. Declaración defendible: «generó y colocó correctamenteX identidades ausentes de catálogos y entrenamiento auditados, enY familias». No afirmar ausencia universal en toda la química publicada.
+
+RECURSOS Y CAPACIDAD
+
+Inventario16nov23:23UTC: RTX5070Ti con16.303MiB reportados; GPU local0% en la consulta, sin autorización de nuevo entrenamiento por este plan. .venv aún no tiene torch/transformers/lightning: comprobar un entorno permitido existente o preparar uno sólo al autorizar ejecución; medir su tamaño real antes de descargar. No tocar otros proyectos ni reactivar modelos retirados.
+
+Disco libre21.51GiB. Tope provisional de crecimiento6GiB incluyendo instalaciones, descargas temporales, modelos y caches; mantener≥15GiB libres. Leer datos existentes por lotes, no duplicar train/catálogos ni descargar los raw completos de MSnLib. Si el entorno y checkpoints no caben dentro del pico, parar esa ruta de recursos y replanificar con almacenamiento disponible; no borrar históricos ni suponer espacio que no existe.
+
+GPU local:96h planificadas en las fases (8+24+16+24+16+4+4), más24h de reserva=120h máximo propuesto. Una sola tareaGPU a la vez, típicamente≤6–8h/día; empezar con memoria limitada y medir el piloto antes de fijar tamaño de modelo. Dos frentes de investigación no significan dos entrenamientos simultáneos en la RTX. CPU de preparación/análisis en paralelo sólo dentro de los límites del proyecto y del equipo.
+
+Kaggle:24h de sesionesGPU planificadas (6h compartidas de pruebas pequeñas +2ensayos integrales de hasta9h), más6h de reserva=30h futuras máximo propuesto. La cuota semanal consultada es30h; quedaban14.58h y se renueva21nov00UTC, mientras la base actual sigue consumiendo. No reservar automáticamente toda la cuota ni asumir que está libre para esta competición; comprobarla antes de cada fase. Horas de sesiónT4 no equivalen a horas deRTX ni a GPU-horas físicas de un equipo con dosGPU.
+
+Los topes no son tiempos medidos ni presupuestos ya aprobados. G0 comprueba factibilidad; el microbenchmark del20–22nov mide throughput y memoria. Reducir tamaño/ramas si no cabe. Si sólo se dispone deKaggle y el entorno local no puede habilitarse, la campaña de96h locales no cabe en el fondo de30h: reducir a un piloto generativo y un juez o replanificar explícitamente. No presentar ambas situaciones como el mismo cronograma.
+
+RIESGOS CONCRETOS Y RESPUESTA
+
+- Pocos datos naturalmente fuera de catálogo: conservar prueba artificial separada, ampliar inventario verificable; no renombrar la exclusión comoC3natural.
+- Exposición de pesos públicos no verificable: comparación competitiva con limitación y prueba propia limpia separadas. Si el modelo propio usa esos pesos, no puede certificarT hasta resolver procedencia.
+- Procedencia incompleta de intermedios heredados rank_train.npz/sim_rank_rows_nofp.npz: auditar enG0 y resolver o sustituir de forma trazable antes de entrega oficial. La ejecución técnica deB* no resuelve automáticamente su reproducción de entrenamiento.
+- Techo bajo del generador: cambiar de familia de propuestas o investigar evidencia; no escalar por inercia.
+- Cobertura alta, ranking malo: trabajar enE02/señal de adquisición; no ocultarlo aumentando muestras.
+- Ganancia sólo en una familia: desplegar como experto si merece la pena y limitar la afirmación de amplitud.
+- Confirmación negativa: congelar el resultado; no reajustar sobre la reserva. Una mejora sólo de desarrollo no se presentará como confirmada.
+- Inicio posterior al17nov: mantener los últimos7días para confirmación/reproducción y los últimos2de buffer. Recortar primeroE09/E10, luegoE07/E03 o la segunda señal; no eliminar controles ni usar el público como reserva.
+
+SALIDAS PREVISTAS Y ESTADO ACTUAL
+
+Al autorizar ejecución, cada ensayo usará la estructura existente experiments/<nombre>/PROTOCOL.txt, código, manifiestos, resultados y decisión; los nombres definitivos se fijarán sin colisionar conE1–E11/Rhistóricos. Este documento no crea esos runners ni carpetas de experimentos.
+Se conservarán protocolos, tablas por identidad/familia, pesos con procedencia, un módulo generativo evaluado separado, integración comparada conB*, notebook offline y una explicación comprobable de la contribución.
+Hoy sólo se crea este cronograma y su inventario. La base privada autorizada previamente seguíaRUNNING en la consulta16nov23:20UTC. No se implementaron ni iniciaron los experimentosE01–E10. El objetivo es maximizar calidad y amplitud dentro del plazo; no se garantiza oro, superioridad global ni descubrimiento de cualquier molécula.
+
+FUENTES
+
+Plazos y formato: https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/overview y consulta autenticada Kaggle16nov2026.
+Inventario local y cuota: research/planning_20261116/RESOURCE_SNAPSHOT.json.
+Diez hipótesis y fuentes primarias: docs/DIEZ_RUTAS_SENAL_20261116.txt.
+Generación con fórmula y difusión: https://proceedings.mlr.press/v267/bohde25a.html.
+Distinción recuperación/generación y particiones estructurales: https://arxiv.org/abs/2410.23326 y https://github.com/pluskal-lab/MassSpecGym.
+Base congelada: submissions/public_best_20261116/README.txt y RUN_STATUS.json.
