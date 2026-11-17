@@ -1,0 +1,157 @@
+SIGUIENTE SEÑAL — TRANSFORMACIONES LOCALES ENTRE PARES ESPECTRALES
+Fecha:17nov2026. ESTADO:DISEÑO_NO_EJECUTADO.
+Propuesta TS01 para el cronograma. No se implementó, censó ni entrenó esta ruta.
+La continuación local ya está autorizada por Arturo. Este diseño no amplía
+los permisos a reservas, pesos retirados o transferencias privadas bloqueadas;
+tampoco activa por sí solo gasto en nube. Falta cerrar su protocolo ejecutable.
+
+DECISIÓN PROPUESTA
+Aprender qué pares de espectros corresponden a una sustitución estructural
+localizada, para recuperar anclas editables antes de generar estructuras.
+SL04 encontró cinco aristas espectrales inferidas y ninguna de las tres
+relaciones químicas útiles del oráculo. TS01 pregunta si supervisar directamente
+esa relación permite recuperar anclas que el coseno no encuentra. No modifica
+FS01, cuyo contraste FULL/BAG/PERM quedó NO_PASS, ni vuelve a ajustar sobre301.
+
+ANTECEDENTE Y ALCANCE DE LA CONTRIBUCIÓN
+STEP/MT-GEM es un antecedente explícito, no una idea que podamos atribuirnos.
+Su resumen describe una medida de transformaciones estructurales y un predictor
+de distancias entre pares espectrales apoyado en TransExION y DreaMS.
+Nuestra hipótesis inicial sería más limitada: una relación de sustitución
+terminal con núcleo y puerto de unión comprobables, aprendida desde cero con
+datos propios trazables y controles de masa/adquisición. No se implementaría
+MT-GEM ni se llamaría STEP al modelo propio. Tampoco se acredita originalidad
+mundial por cambiar la etiqueta o combinar estos elementos.
+
+Primarias consultadas:
+ https://www.biorxiv.org/content/10.64898/2026.05.06.723373v1
+ https://pubmed.ncbi.nlm.nih.gov/42182457/
+ https://pmc.ncbi.nlm.nih.gov/articles/PMC13192731/
+Raíz verificó el resumen en bioRxiv. En esta revisión el endpoint .full devolvió
+403 y PMC sólo ofreció el resumen, con aviso de que no archiva el texto completo.
+El enlace de repositorio citado devolvió404 durante la consulta. No se leyó un
+README verificable, no se inspeccionaron pesos y no se desplegó su código. Los
+porcentajes publicados no se trasladan a CASMI ni predicen nuestro rendimiento.
+
+ModiFinder es otro antecedente para una etapa posterior de localización:
+ https://pmc.ncbi.nlm.nih.gov/articles/PMC11540723/
+La recuperación de una referencia editable no resuelve por sí sola el sitio
+de cambio ni la identidad completa del producto.
+
+DATOS INICIALES Y LÍMITES
+Usar únicamente:
+ experiments/fragment_subgraph_signal_20261117/data/curated_train.jsonl
+con las4096identidades y4387vistasH+ de FS01 ya curadas. Verificar el hash en
+su manifiesto de curación antes de leerlas. El archivo conserva precursor,
+instrumento, CE, unidades y espectros. No hace falta volver a train.parquet.
+No leer las301verdades ni añadir sus candidatos. No abrir R21/R22/R27fold0/R32,
+mapas globales protegidos o corpus de objetivos G0. No reutilizar pesos FS01 ni
+otros pesos anteriores: el predictor propuesto se ajustaría desde cero.
+Aunque se aparte una fracción para esta nueva tarea, todo sigue siendo
+desarrollo autorizado ya observado; no llamarlo confirmación ciega nueva.
+
+RELACIÓN ESTRUCTURAL QUE SE PROPONE ETIQUETAR
+Una pareja positiva debe admitir una sustitución de componente terminal:
+un corte de enlace simple no anular en cada molécula, con exactamente dos
+componentes; núcleo y puerto de unión idénticos; núcleo con al menos10átomos
+pesados y al menos70% de los átomos pesados de AMBAS moléculas; componente
+cambiado de como máximo6átomos pesados por lado. Las identidades completas
+deben ser distintas bajo el contrato de métrica existente.
+Conservar endpoints, orden de enlace, mapeo del puerto y todas las alternativas
+admisibles; reconstruir ambos padres para certificar la relación. Igualdad de
+fórmula, de masa o de fragmentos sin puertos no basta. No afirmar que sea una
+reacción experimental observada: es una relación operacional entre estructuras.
+La política exacta de tautomerización/representación debe fijarse antes del
+censo; no canonicalizar fragmentos por separado para fabricar equivalencias.
+
+PARTICIÓN SIN FUGA ENTRE PARES
+Construir grupos antes de formar negativos. Unir identidades/aliases,
+duplicados espectrales, Murcko y núcleos con puerto compartidos en componentes.
+Todos los extremos A–B, B–C y sus pares inversos quedan en la misma partición.
+No dividir una lista de pares al azar: compartir una molécula o una tríada
+entre ajuste y evaluación produciría una separación artificialmente fácil.
+Acíclicos conservan un único grupo vacío, si existiesen en este universo.
+
+Repartir componentes por hash fijo en ajuste y desarrollo apartado. Dentro del
+apartado asignar por hash papeles permanentes de consulta y referencia; ninguna
+identidad de consulta puede aparecer en el banco de referencias. El predictor
+no se ajusta con ningún extremo de las parejas apartadas. Crear negativos sólo
+después de esta división, dentro de cada partición. No unir todos los negativos
+al grafo de agrupación, lo que lo convertiría trivialmente en un componente.
+
+Comparar la misma adquisición y tupla CE cuando esté disponible. Energía
+escalonada no equivale a su promedio; metadata ausente no equivale a igualdad.
+Registrar qué exclusiones impone esta condición antes de puntuar.
+
+PRIMERA PUERTA: CENSO PROPUESTO, AÚN NO IMPLEMENTADO NI EJECUTADO
+Tope180segundosCPU, un núcleo, RAMobjetivo<=2GiB, sinGPU y sin descargas.
+Leer FIT4096, construir certificados de relación y comprobar si existe una
+partición útil. No ajustar un modelo ni calcular scores espectrales.
+El alcance del censo y su orden determinista deben congelarse antes de empezar.
+Si el límite impide completar los certificados, conservar estado y reportar
+TECH_INCOMPLETE/UNKNOWN; una relación no examinada no es un negativo.
+
+Umbrales operativos propuestos, no garantías estadísticas:
+ - Ajuste: al menos300parejas positivas no ordenadas y50núcleos.
+ - Desarrollo apartado: al menos100consultas y20componentes, cada consulta con
+   una referencia editable y al menos25rivales no editables compatibles en
+   adquisición. Certificar los negativos bajo la relación definida.
+ - Separación completa de identidades, aliases, duplicados y grupos entre
+   ajuste y desarrollo apartado, sin pares inversos o tríadas cruzados.
+Si el censo completo no alcanza esos mínimos: DATA_INSUFFICIENT y no entrenar.
+No rellenar con nuevas moléculas ni relajar núcleos/CE para superar la puerta.
+Una eventual ampliación al roster permitido de85154filas requeriría decisión
+separada, selección congelada y presupuesto nuevo; no es fallback automático.
+
+EXPERIMENTO DE SEÑAL POSTERIOR, SÓLO SI PASA LA PUERTA
+Entrenar un predictor pequeño de relación espectro–espectro desde cero. Entradas:
+masas de fragmentos, pérdidas respecto al precursor, intensidades y diferencia
+de masas precursoras; adquisición declarada. No introducir estructuras,
+fingerprints, identidad o popularidad como entradas. Las estructuras sirven
+para las etiquetas del ajuste y para la evaluación posterior.
+
+Comparar sobre el MISMO banco y presupuesto de candidatos:
+ 1. Predictor con espectros reales.
+ 2. Control sólo con masas precursoras, aducto, instrumento y CE.
+ 3. Misma arquitectura del brazo1 con asociaciones espectrales alteradas dentro
+    de bloques compatibles. Medir efectividad de la alteración antes de fit.
+ 4. Coseno modificado1a1 como control externo, sin elegir umbral por resultado.
+Los controles alterados deben conservar oportunidades y no introducir cambios
+de adquisición que vuelvan trivial la clasificación. Si no son efectivos,
+declarar CONTROL_INSUFICIENTE, no ausencia de información.
+
+Medida principal: recuperar alguna referencia realmente editable entre las
+cinco primeras, por identidad de consulta, sobre el banco completo congelado.
+Además precisión@5 y errores por componente. No usar solamente exactitud o AP
+de una lista artificialmente balanceada como prueba de utilidad del buscador.
+
+Puerta propuesta de señal: al menos+10puntos porcentuales de recuperación@5 y
++5puntos de precisión@5 frente a ambos controles principales y al coseno;
+al menos10consultas adicionales, distribuidas en4componentes. Congelar estas
+cifras antes del ajuste. Reportar todos los brazos, pérdidas e incertidumbre
+agrupada; no elegir después el control o la familia más favorable.
+Si falla, cerrar la configuración sin rescatarla en las301consultas de FS01.
+
+Presupuesto posterior propuesto: máximo30minutos de GPUlocal incluyendo
+verificación técnica y scoring, una configuración fija y sin pesos públicos;
+preparación por bloques con RAMobjetivo<=2GiB. Son topes, no tiempos medidos.
+No iniciar ese presupuesto hasta disponer de datos y protocolo revisados.
+
+RUTA HACIA MOLÉCULAS FUERA DEL CATÁLOGO
+Si el buscador encuentra anclas editables de forma fiable, el paso siguiente
+sería generar reemplazos con puertos a partir de transformaciones aprendidas
+exclusivamente del ajuste. El producto completo no tendría que existir en una
+base. A diferencia de SL05, esta ruta puede cambiar el inventario atómico y no
+parte necesariamente de las semillas top25. No se limita a añadirO/CH2 de forma
+genérica: requiere evidencia de relación y una transformación estructural.
+La localización del sitio, cobertura y ranking de productos necesitan una
+prueba posterior con igual presupuesto de propuestas y controles. Un acierto
+de ancla no los demuestra. Componer fragmentos conocidos tampoco demuestra
+un bloque químico nuevo ni ausencia natural de la identidad en todas las BD.
+
+DECISIÓN HONESTA AL CIERRE DE ESTA ENTREGA
+TS01 ofrece una hipótesis distinta y un cuello de botella local comprobado.
+Todavía no sabemos si FIT4096 contiene suficientes pares independientes.
+No hay censo, código, predictor ni resultado TS01 ejecutado. El próximo paso
+propuesto es sólo la puerta de datos de180sCPU; si falla, decidir explícitamente
+si una única ampliación merece la pena, sin encadenar censos indefinidamente.

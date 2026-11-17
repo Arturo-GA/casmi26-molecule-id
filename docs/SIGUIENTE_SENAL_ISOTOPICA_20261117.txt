@@ -1,0 +1,52 @@
+ISO02 — información isotópica condicional de fragmentos y complementos
+Estado: DISEÑO_NO_EJECUTADO. Identificabilidad por resolver.
+
+ISO01 encontró estructura de espaciado observable: R=0.962931 frente al máximo
+nulo 0.248454. R promedia por identidad los indicadores de todas sus vistas;
+3953/4096 identidades tuvieron algún soporte. Global=timsTOF: es una sola
+población, no dos validaciones. El resultado no identifica isótopos ni demuestra
+mejor recuperación molecular.
+
+Hipótesis: varias envolventes de una misma vista podrían discriminar explicaciones
+candidata→fragmento→complemento cuando la masa sola deja composiciones ambiguas.
+El modelo nominal ilustrativo es
+q_j(F) ∝ p_j(F) Σ_k p_k(C) w_(j+k).
+Los pesos latentes w son comunes a TODOS los fragmentos de una vista, nunca
+libres por fragmento. El complemento C puede ser neutro y no aparecer como ion.
+
+Antes de puntuar deben modelarse isotopólogos con masa exacta, carga, composición
+iónica y ventanas instrumentales. La probabilidad nominal M+1 de todos los átomos
+no pertenece automáticamente a la ventana de 13C de ISO01; 15N y otros aportes tienen
+masas distintas. No convertir M+1/M en número de carbonos. Los pocos soportes M+2
+no garantizan estimar transmisión o elementos; su ausencia no rechaza fórmulas.
+
+Siguiente puerta: censo previo de pares isómeros de igual fórmula entre las 4096
+identidades FIT, sin las 301 consultas. Proponer pares disjuntos por hash antes de
+espectros/resultados, sin rellenar según éxitos. Exigir oportunidad suficiente
+(propuesta: 50 pares y 20 grupos Murcko) y asignaciones fragmento/complemento balanceadas
+que difieran en composición entre candidatos dentro de las MISMAS ventanas.
+Si los candidatos explican todo con iguales fórmulas de fragmento, la isotopía
+no añade información estructural. Los cortes de grafo de FS01 no certifican esas
+fórmulas experimentales: si este punto falla, FORMULA_MODEL_UNVERIFIED.
+
+Sólo después diseñar una prueba pequeña con cuatro comparadores de igual
+presupuesto: masa sola; posiciones isotópicas sin sus ratios; likelihood
+condicional con w compartido; y el mismo método permutando vectores de ratios
+entre envolventes compatibles de cada vista. Reajustar w de modo idéntico en
+cada control y contar permutaciones efectivas. Estimar w con unas envolventes
+fijadas por hash y evaluar otras sin reajuste; ninguna elección conoce la
+candidata correcta. Usar el mismo espacio/prior admisible para w entre candidatas.
+
+La futura puerta deberá superar masa, posiciones, todos los controles efectivos
+y la referencia uniforme, tanto en predicción de envolventes apartadas como en
+discriminación de isómeros, con empates neutrales y peso por molécula. Congelar
+esa puerta antes de ejecutar. No se ha demostrado identificabilidad: transmisión
+desconocida, pocos M+2 o fórmulas ambiguas pueden dejar candidatos indistinguibles.
+No hay entrenamiento, ampliación de catálogo, acceso a reservas, uso de las 301,
+integración en B* ni nueva corrida ejecutada. La continuación local ya cuenta
+con autorización; faltan el protocolo ejecutable y las comprobaciones físicas.
+
+Detalle: experiments/fragment_isotope_observability_20261117/ISO02_PROPOSAL.txt.
+Fundamento primario: https://doi.org/10.1021/acsomega.8b01649 y
+https://doi.org/10.1021/acs.jproteome.2c00247. Los resultados en péptidos/marcaje
+de esas publicaciones no establecen transferencia ni ganancia en CASMI.

@@ -1,0 +1,8 @@
+ISO01 independent review, before opening per-view/per-identity outputs.
+Prelaunch code/protocol review passed for frozen FIT-only population4096 identities/4387 H+views and21 fixed arms. No development, chemistry, formulas or SMILES are used by this audit. Exact duplicate m/z entries cannot count as separate occupied peaks in the producer detector.
+
+Execution only after producer SUMMARY COMPLETE. Verify immutable code/protocol/output hashes. Read only private per-view counts/quality/instrument and per-identity aggregated support/scaffold, never source spectra or peak arrays. Independently reconstruct view-positive indicators (>=2 disjoint pairs), averages over every view per identity, instrument-specific averages, averages across all identities, group coverage and global/timsTOF gate. Check all denominators, unique identity/view coordinates, integer/nonnegative count bounds, descriptive M+2<=pairs and total counters.
+
+All20 controls are fixed. Equality at Rnull=Rreal/3 is permitted; Rreal must still exceed every null and be>=.10. Global support spans>=50 Murcko; timsTOF support>=50 identities/>=20 Murcko with the same rate/null requirements. No p-values, FDR, physical isotope identification, formula ranking or inference of natural-abundance ratios.
+
+OneCPU,512MiB, audit<=10 CPU seconds and census+audit+1s finalization reserve<=120. No recomputation of peaks, training, GPU, network, reranking, threshold changes or Git. Public output aggregates only. PASS verifies the census arithmetic, not molecular novelty or competitive benefit.

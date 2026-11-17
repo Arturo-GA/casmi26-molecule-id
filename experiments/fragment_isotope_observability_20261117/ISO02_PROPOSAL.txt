@@ -1,0 +1,74 @@
+ISO02 proposal only; no implementation, chemistry census, fit or new run.
+2026-11-17. Conditional fragment/complement isotope information.
+
+Recommendation: a small FIT isomer-opportunity gate is justified; an isotope
+ranker is not yet justified. ISO01 establishes spacing observability only. Its
+3,055 M+2 supports are sparse relative to 40,788 selected pairs, do not identify
+element-specific M+2 peaks, and may overlap. M+1 can potentially constrain
+relative fragment compositions across several envelopes, but it cannot by
+itself identify absolute carbon counts or precursor isotope transmission.
+
+The illustrative nominal model is
+  q_j(F) proportional to p_j(F) * sum_k p_k(C) * w_(j+k),
+where C is the chemically balanced complement, often neutral. A single set of
+nonnegative transmission weights w belongs to the whole spectrum, shared by
+ALL its fragments. No fragment-specific transmission weight is allowed.
+Candidate hypotheses get the same admissible family/prior for w. No weight
+may be estimated using the known correct candidate or development outcomes.
+
+This nominal equation is NOT the detector likelihood. Actual scoring must sum
+exact-mass isotopologue probabilities for F and C, weight each joint precursor
+isotopologue by its transmission, apply the fragment charge and ion composition,
+and integrate only into the same measured mass windows. In particular 15N's
+M+1 probability cannot be assigned to the narrow 13C window. Cl/Br/S M+2 and
+two-13C contributions have distinct exact masses. ISO01's M+2 diagnostic did
+not prescribe a model for them. A finite truncation, abundance table, charge
+rules and transmission parameterization would require a new pre-run contract.
+Unobserved isotope bins are censored according to detection/overlap limits,
+not automatically measured as zero. Missing M+2 cannot reject a formula.
+
+First gate, before learning or touching the 301 development queries:
+Use only the fixed FIT structures to census same-parent-formula isomer pairs,
+with one canonical identity per member and no isotopically labelled structures,
+unsupported charge/adduct conventions or unbalanced fragment/complement pairs.
+Select disjoint identity pairs by a fixed hash before spectra or scores, with
+no refill according to spectral success. Report every exclusion and censored
+inventory. Require at least 50 pairs spanning 20 existing Murcko groups for a
+broad diagnostic; otherwise report insufficient isomer opportunity.
+
+Crucially, count mass-compatible fragment assignments where the competing
+isomers predict DIFFERENT elemental/isotopologue compositions in the SAME
+observed windows. If every competing explanation has the same parent and
+fragment formulas, the isotope likelihood is identical: topology alone cannot
+create isotope information. FS01 graph cuts do not certify experimental fragment
+formulas, rearrangements or charge retention. If plausible balanced assignments
+cannot be established, stop with FORMULA_MODEL_UNVERIFIED, not a negative result
+about the physical channel. No correct-candidate-only fragment dictionary.
+
+If that gate passes, freeze a single small candidate-conditional diagnostic:
+split each eligible view's envelopes by a deterministic mass-based hash before
+intensities, requiring enough independent envelopes to estimate shared nuisance
+parameters and at least one held-out envelope. Use the same split for every
+candidate. Fit/profile w only on the fitting envelopes, with identical dimension
+and budget for every candidate; report flat/indistinguishable feasible w sets.
+Evaluate held-out isotope intensities and isomer choice without refitting on
+held-out envelopes. An unconstrained w per fragment would make this test invalid.
+
+Comparators must use the same candidates, assignments, windows and budget:
+(A) mass-only compatibility;
+(B) identical isotope-peak positions/grouping without observed isotope ratios;
+(C) exact-mass conditional isotope likelihood with shared w;
+(D) the same C with whole relative-intensity/missingness vectors permuted between
+compatible envelopes within each view, fixed seeds, and w refitted identically.
+Preserve charge and observed-bin patterns in those permutations. Count effective
+permutations; do not claim three nulls if the vectors or resulting features agree.
+
+Before execution, freeze one gate requiring C to exceed mass-only, positions-only,
+every effective permutation and the uniform isomer reference, using neutral tie
+handling and equal molecule/pair weights. Both held-envelope prediction and
+isomer discrimination must improve; a better fit to its own fitted envelopes
+is insufficient. This would remain a public FIT development diagnostic, not
+independent CASMI validation or demonstrated gain over B*. No threshold should
+be adjusted using the 301 queries. No validation of identifiability is claimed
+by this proposal: few M+2 bins, unknown transmission and formula ambiguity may
+leave the entire candidate set indistinguishable.

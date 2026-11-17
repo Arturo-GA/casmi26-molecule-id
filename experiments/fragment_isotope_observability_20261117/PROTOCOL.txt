@@ -1,0 +1,89 @@
+ISO01: fragment-spacing observability census; frozen before data values.
+2026-11-17. One run, FIT only. This is not an isotope-assignment, formula,
+identification, novelty, independence or FDR test.
+
+Population: all 4,096 identities and 4,387 H+ spectra in the completed FS01
+curated_train.jsonl, SHA256
+4155b772debf09aed83cd552f8e9e9121435d11ddca7fb06b998bb36556d45dd.
+Only id (unit), scaffold (coverage group) and spectra fields are used. No
+SMILES, chemical helper, formula, training label, candidate pool, development
+query, heldout reserve, model, new download or GPU is used. JSON parsing does
+not imply scientific use of unaccessed fields. Empty Murcko is one group.
+
+Before reading values, freeze source/protocol/code/resource-helper hashes and
+constants. Enforce one CPU and a 512-MiB process-memory ceiling. Accumulated
+process CPU includes imports, hashing and census; cap 120 seconds, cooperative
+stop at 110 seconds and real-process watchdog at 119 seconds. On censorship,
+report INCOMPLETE with the full required denominator and no gate conclusion.
+Private data outputs contain identity/view counters, never raw peak arrays.
+
+Per view, normalize intensities by the maximum of the original valid view,
+preserving all relative intensities. Keep finite positive peaks with m/z>0;
+discard peaks at or above precursor_mz-5 Da. The precursor only defines this
+exclusion boundary, not a score or isotope ratio. No top-K, merging, smoothing,
+mass rounding, deisotoping or spectrum selection. Original rounded masses,
+invalid metadata and sparse spectra are recorded, not silently repaired.
+Adduct must remain [M+H]+; primary spacing assumes fragment charge +1.
+
+Real delta = 1.00335483507 Da. Absolute tolerance = 0.002 Da inclusive.
+Twenty null deltas are delta plus/minus each fixed value:
+0.015, 0.025, 0.035, 0.045, 0.055, 0.065, 0.075, 0.085, 0.095, 0.105 Da.
+Order: real, negative/positive for each ascending offset. No choice among nulls.
+
+An anchor has intensity >=0.01 of the original view maximum. A satellite has
+intensity >=0.001. Every arm uses the same anchors, restricted to
+anchor_mz + 2*max(all_deltas) + tolerance < precursor_mz-5 Da.
+For each arm enumerate every anchor/satellite pair in its delta window.
+Choose a deterministic set of disjoint pairs greedily by
+(absolute spacing error, anchor m/z, satellite m/z, original peak indices).
+No observed peak may serve twice, even as anchor and satellite. Exact duplicate
+m/z entries share one occupancy token, so copies cannot inflate the pair count.
+This is a fixed disjoint-pair detector, not maximum chemical matching.
+
+A view is positive iff it contains at least two selected disjoint pairs.
+Support near anchor+2*delta is descriptive only, tested at the same tolerance
+and satellite threshold for each selected anchor. It neither changes matching
+nor contributes to the primary gate; overlaps of these descriptive M+2 checks
+are not independent observations. Missing M+2 is never penalized.
+
+For each identity, average the positive indicators over ALL of its views,
+including zero-support or ineligible views. R is the unweighted mean over all
+4,096 identities. Instrument strata repeat this mean using all views of that
+instrument within every identity that has such a view. Never average across
+views as though they were independent identities. No best-view selection.
+
+The global observability gate requires ALL:
+  Rreal >=0.10;
+  Rreal > max of the twenty Rnull values;
+  max Rnull <= Rreal/3 (equality at one third is permitted);
+  >=50 distinct pre-existing Murcko groups among identities with real support.
+Transfer eligibility to timsTOF additionally requires ALL of:
+  >=50 real-support timsTOF identities, spanning >=20 Murcko groups;
+  Rreal_timsTOF >=0.10;
+  Rreal_timsTOF > max Rnull_timsTOF;
+  max Rnull_timsTOF <= Rreal_timsTOF/3.
+Only their conjunction is GO_OBSERVABILITY. Otherwise NO_GO_OBSERVABILITY;
+absence of any timsTOF view is separately INFEASIBLE_TRANSFER. A low observed
+count may reflect acquisition/thresholding and is not molecular absence.
+These frozen thresholds are practical breadth/opportunity gates, not p-values,
+false-discovery estimates or guarantees of a large identification improvement.
+
+Confounders: coisolated contaminants, independent H-loss/product ions, unknown
+mass error/resolution, rounding and centroiding, local peak density, isotope
+filtering in original source libraries, detector/threshold effects and unequal
+isolation transmission. Source and instrument can be confounded; only the
+instrument field is available in this curated file. The 2-mDa window is a
+pre-fixed geometric detector, not a certified instrument-error bound.
+
+Physical scope: fragment isotope distributions depend on both fragment and
+complement composition and the transmitted precursor isotope states. Isolation
+width/transmission are absent here. Thus M+1/M is not converted to carbon count,
+no natural isotope model is assumed, and no formula is rejected by missing M+2.
+The complement can be neutral and need not appear as a second observed ion.
+
+Primary sources supporting the limitation and possible conditional signal:
+Goldfarb et al. 2018, https://doi.org/10.1021/acsomega.8b01649
+O'Brien et al. 2023, https://doi.org/10.1021/acs.jproteome.2c00247
+SIRIUS documentation, https://boecker-lab.github.io/docs.sirius.github.io/prerequisites/
+The experimental peptide/labeling results do not establish CASMI performance.
+No protocol threshold was chosen using the 301 development outcomes.

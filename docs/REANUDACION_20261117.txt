@@ -1,6 +1,6 @@
 CASMI — REANUDACION LOCAL, 17 NOVIEMBRE 2026
 
-ESTADO VIGENTE: B5, B6 Y FS01 TERMINADOS Y AUDITADOS
+ESTADO VIGENTE: B5, B6, FS01 E ISO01 TERMINADOS Y AUDITADOS
 Se reanudó el trabajo local y no se apagó ni se programó apagar la PC.
 B5 y B6 cerraron sus censos; las 20 identidades siguen siendo ausencias
 parciales, no novedad natural certificada. FS01 se entrenó en la RTX 5070 Ti
@@ -8,6 +8,12 @@ local y no superó sus controles: FULL 76 Top1 frente a BAG 81 y PERM 73.
 FULL-PERM mejora MRR sólo 0.002888, por debajo del mínimo fijado de 0.005.
 Auditorías técnicas PASS; decisión científica FS01 NO_PASS. No integrarlo.
 Informe completo: experiments/fragment_subgraph_signal_20261117/RESULTS.txt.
+ISO01 pasó su puerta de observabilidad: patrones de espaciado compatibles con
+isotopía de fragmentos abundantes frente a veinte controles. Todavía no se
+midió identificación ni se asignaron fórmulas. Es la siguiente señal prioritaria
+para estudiar de forma condicional; no se justifica alquilar GPU por el censo.
+Diseño de la siguiente prueba, todavía no ejecutada:
+docs/SIGUIENTE_SENAL_ISOTOPICA_20261117.txt.
 Alquiler nuevo US$0; no submission ni nueva ejecución remota. Ninguna reserva
 protegida abierta. No hace falta depositar dinero para este trabajo local.
 Los apartados siguientes conservan la secuencia y los contadores del día.
@@ -91,3 +97,28 @@ FULL MRR0.393541 frente a BAG0.402855 y PERM0.390653; V589histórico0.898477.
 El deterioro al quitar intensidades muestra dependencia de picos en la ablación,
 pero no una mejora de correspondencia fragmento/complemento ni de identificación.
 No repetir este piloto con otros límites/H/semillas sobre las mismas301.
+
+ISO01 — SIGUIENTE EXPERIMENTO COMPLETADO
+Censo geométrico independiente, sólo FIT4096/4387 vistas ya curadas; no leyó
+las 301 consultas, no usó estructuras ni entrenó modelos. Todos son timsTOF:
+el estrato instrumental y el global son el MISMO conjunto, no una réplica.
+Cada vista positiva contiene al menos dos pares disjuntos con espaciado
+1.00335483507 Da, tolerancia fija 0.002 Da, fuera de la zona del precursor.
+Tasa media por identidad de vistas positivas: 0.9629313151. Máximo de veinte
+espaciados de control: 0.2484537760. Hay 3953/4096 identidades con alguna vista
+positiva, en 3622 grupos Murcko. El promedio no es exactitud de identificación.
+Los 40788 pares reales y 3055 soportes M+2 son geometría, no iones asignados.
+Puerta predefinida GO_OBSERVABILITY; auditoría independiente PASS. CPU de censo
+4.4375 s y de auditoría1.515625 s; pico45.1MB; GPU y alquiler nuevos0.
+La intensidad isotópica depende de aislamiento/transmisión del precursor,
+metadata no disponible aquí. No inferir carbonos directamente ni rechazar una
+fórmula por M+2 ausente. Falta demostrar discriminación entre isómeros con
+controles de masa y una representación física condicional identificable.
+Evidencia: experiments/fragment_isotope_observability_20261117/.
+
+RUTA ADICIONAL PREPARADA, NO EJECUTADA
+docs/SIGUIENTE_SENAL_TRANSFORMACIONES_20261117.txt describe TS01: aprender
+relaciones estructurales localizadas entre pares espectrales para recuperar
+referencias editables. Su primera dependencia es un censo acotado de pares
+independientes; aún no hay censo ni predictor TS01. ISO02, si puede fijarse un
+modelo condicional válido, tiene prioridad tras el resultado de ISO01.

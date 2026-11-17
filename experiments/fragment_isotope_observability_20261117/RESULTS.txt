@@ -1,0 +1,68 @@
+ISO01 complete, 2026-11-17: GO_OBSERVABILITY under the pre-frozen gate.
+This result does not establish chemical isotope assignments or identification gain.
+
+One run examined all 4,096 fixed FIT identities and all 4,387 H+ views. No
+development query, candidate pool, molecular structure, formula or label was
+used. The source was the completed FS01 curated file with its authorized hash.
+
+Rreal = 0.9629313151041666.
+Maximum R across the twenty fixed shifted-spacing controls = 0.24845377604166669.
+Here R is the mean, over identities, of each identity's fraction of ALL views
+with at least two disjoint pairs. It is not a count of independent peaks or
+replicate views, and it is not the fraction of identities positive in any view.
+There are 3,953 identities positive in at least one real-spacing view, spanning
+3,622 pre-existing Murcko groups. Every pre-frozen global and timsTOF condition
+passed without changing a spacing, tolerance, threshold or population.
+
+Important denominator: all 4,096 FIT identities have timsTOF views and all 4,387
+views in this census are timsTOF. Therefore the global and timsTOF results are
+the SAME observations, not two independent validations or a cross-instrument
+transfer result. transfer_status=FEASIBLE_COUNTS in SUMMARY means the stratum
+exists; its complete frozen gate is recorded in transfer_gate_conditions.
+
+The real-spacing detector selected 40,788 disjoint pairs across the views.
+The corresponding M+2 window had 3,055 descriptive supports. These M+2 checks
+can overlap across pairs, are not independent observations, and did not enter
+the gate. Missing M+2 was not penalized. There were 1,643,702 source peaks,
+1,568,817 retained peaks below precursor-5 Da, and 106,930 eligible anchors.
+There were zero invalid views and zero exact duplicate masses in the retained
+arrays. Of the retained masses, 207 were exactly integer-valued.
+
+Interpretation: these processed FIT spectra retain abundant sub-precursor
+spacing structure compatible with singly charged 13C satellites. Thus total
+loss of this geometry during our curation does not block further investigation.
+The largest shifted-spacing background is substantial (24.85%), emphasizing
+that nearby pairs alone are not chemical proof. The controls are not an FDR or
+p-value calculation and do not represent all physical interference processes.
+
+Unresolved: source/instrument/acquisition confounding; coisolation and unrelated
+product-ion pairs; source centroiding or thresholding; true mass-error bounds;
+and unknown precursor isotope transmission. Fragment isotope amplitudes depend
+on the precursor isolation process and complement composition. Consequently,
+no carbon count, elemental exclusion, fragment formula, molecular identity,
+natural novelty, B* exposure absence or leaderboard improvement is inferred.
+The neutral complement need not appear as another observed charged peak.
+
+One CPU was enforced with a 512-MiB hard process-memory ceiling. Census CPU was
+4.4375 seconds; peak working set was 45,068,288 bytes and peak private commit
+35,479,552 bytes. Real worker PID 5624 ended with exit code 0. There was no
+censorship, GPU use, rental, download, fitting or score evaluation.
+
+Independent counter reaggregation passed in
+experiments/fragment_isotope_review_20261117/VALIDATION.json. It reproduced
+view-to-identity averages, instrument strata, counts and all gate conditions
+without reopening peaks. Its CPU cost was 1.515625 seconds; combined cost is
+5.953125 seconds. This audit verifies the calculation, not isotope chemistry.
+
+Frozen inputs/code/protocol: FREEZE.json.
+Public counts and all twenty-one arms: SUMMARY.json.
+Private counters for independent reaggregation: data/by_view.jsonl and
+data/by_identity.jsonl. These outputs contain no raw peak arrays.
+
+Next scientific step supported by this result: design a separate, fixed test of
+whether conditional fragment isotope information distinguishes competing
+fragment/complement explanations beyond mass-only information. This census
+does not validate that next test; it requires its own executable protocol and
+controls before running under the existing local-work authorization. No further
+run was started. Independent reaggregation: PASS, 1.515625 CPU seconds; see
+experiments/fragment_isotope_review_20261117/RESULTS.txt.
