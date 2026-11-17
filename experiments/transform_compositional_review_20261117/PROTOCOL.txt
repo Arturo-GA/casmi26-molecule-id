@@ -1,0 +1,21 @@
+TG01: revisión y auditoría independiente prospectiva, 17nov2026.
+Revisión estática: vocab TRAIN-only, reconstrucción por puerto, balance de siete
+aductos, mismo operador/caps para los cinco brazos y evaluador con cache exacta.
+La puerta aprendida TS03 permanece NO_PASS; COS es primario de una nueva prueba.
+
+Auditor de resultados sólo después de PRODUCTS_FREEZE completo y SUMMARY COMPLETE
+del evaluador. Sin entrenar, generar productos, recanonicalizar ni leer espectros.
+Volver a calcular desde productos sellados: dedup por clave métrica, ranking_tuple
+sin hash como puntuación, coverage25, Top1 y E[1/r] bajo empates entre emitidos.
+No fingir neutralidad para productos excluidos por caps. Comparar los 930 registros,
+incluidas abstenciones, con las métricas privadas y todos los agregados/puertas.
+Verificar sólo las 186 claves de verdad por filtro de índice antes de JSONdecode
+del archivo identities TS03, después de que el productor haya abierto esas etiquetas.
+Bootstrap de componentes1000/semilla20261117 descriptivo; no cambiar gate por IC.
+
+Puerta fija COS>=10 queries cubiertas en>=4 componentes y neto>=5 frente a MASS,
+ASSOCIATION y PRIOR_MASS. FULL diagnóstico. Todos186 queries en denominador.
+Productos incorrectos pueden existir en TRAIN/BANK; las queries están excluidas
+artificialmente. No certificación de novedad global, CASMI/B* ni nueva confirmación.
+CPU<=30s, 1CPU, RAM1GiB, sinGPU/red/gasto. Contar junto a CPU acumulada TG01<=1800.
+Datos por query quedan privados; informe público sólo conteos, métricas y hashes.

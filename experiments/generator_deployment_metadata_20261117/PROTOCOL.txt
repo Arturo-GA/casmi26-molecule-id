@@ -1,0 +1,33 @@
+TG01 deployment feasibility: metadata only, prospective 17 November 2026.
+
+Purpose: estimate the exact acquisition-compatible retrieval workload over ALL
+301 permitted historical development identities, without selecting queries by
+whether a correct editable reference exists. No similarity scores, generation,
+candidate rankings, query structures, formula truths, or metric evaluation.
+This preparation does not authorize a claim of competitive improvement.
+
+Read the opaque 301 allowlist already used by FS01 and development hash audit.
+Filter the existing query parquet by those IDs before materializing metadata.
+Only precursor/adduct/instrument/CE/units/spectrum ID are read; no peaks or
+structures. Protected 199 rows remain outside the materialized metadata subset.
+The previous all-view hash audit certifies 1,452 valid views from this source.
+
+Use the frozen TS03 numerical reference bundle (52,189 identities / 85,142 views).
+Extract ONLY acquisition-code arrays from the source identities JSONL using
+targeted raw_decode at that field; never decode its keys/SMILES/scaffolds.
+Reproduce the bundle's sorted acquisition map and numerical encoding exactly.
+Count all compatible views and union of reference identities by query. Exact
+compatibility preserves instrument, adduct and full CE tuple in eV. No best
+view, average energy, favorable-adduct fallback or positive-anchor oracle.
+
+Run the unchanged TG01 neutral-mass metadata consistency/domain check across
+ALL observations of each query. Unknown adducts remain explicit abstentions;
+do not discard them to enlarge coverage. This does not certify structures.
+Report compatibility both before and after this existing domain check, while
+keeping all 301 in the population. No reference structures are read/generated.
+
+Budget 60 CPU seconds, 1 CPU, RAM 1GiB, GPU/cloud0. An added 1-second allowance
+covers the preceding source-schema inspection (0.382s observed wall).
+This is separate metadata preparation, not a new scoring experiment or PJ01
+training cost. Data stay in ignored data/. Freeze code, protocol and source
+pins before query metadata. Preserve incomplete work as unknown if interrupted.

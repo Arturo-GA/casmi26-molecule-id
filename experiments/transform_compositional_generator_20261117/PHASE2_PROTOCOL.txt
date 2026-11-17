@@ -1,0 +1,85 @@
+TG01 — PRUEBA COMPOSICIONAL INDEPENDIENTE CON ANCLAS COS, 17nov2026
+ENMIENDA PROSPECTIVA ANTES DE GENERAR PRODUCTOS HELDOUT
+
+TS03 aprendido falló frente a coseno1a1; no integrar/rediseñar esa red. El
+comparador COS sí encontró anchors de la relación definida. Raíz autoriza una
+hipótesis distinta: componer estructuras mediante las reglasTRAIN congeladas,
+con COS fijo como selector de anchors. No seleccionar el mejor brazo posterior.
+Esto sustituye para ESTAFASE la condición histórica del PROTOCOL inicial que
+requería pasar el modelo aprendido. El vocabulario/operador no cambian;25anchors,
+4096intentos y25productos se fijaron antes del resultadoTS03 y se conservan.
+
+CINCO BRAZOS
+COSINE_1TO1 primario; MASS_ACQUISITION,ASSOCIATION_CONTROL yPRIOR_MASS controles;
+FULL sólo diagnóstico. Todos reciben el mismo banco compatible congelado por
+consulta, mismos anchors conocidos, reglas, masas, operatorio y presupuestos.
+COS/MASS/ASSOC/FULL usan exactamente scores TS03 sellados enattempt02.
+PRIOR_MASS ordena anchors por menor diferencia absoluta de masa neutral estimada
+entre precursorconsulta yprecursoranchor, sin intensidades/estructuraverdadera.
+Por identidad, masa neutral estimada=mediana de TODOSsusprecursores−offsetaducto.
+Si cualquiera de susobservaciones contradice esa mediana con tolerancia fija,
+esa identidad quedaambigua y abstiene comoquery/anchor, sin elegirvista favorable.
+
+ENTRADAS SIN VERDAD
+Sólo identity_metadata/spectra delbundle, bank_q/r ycuatroarraysscores; labels
+heldout yquerySMILES/key no se abren. Padres anchor se cargan por índice antes
+JSONdecode delcache; sólo roleanchor. Todoslos186queryIDs están fijados porcenso.
+El evaluador independiente extraerá suskeys métricas ya canonizadas únicamente
+tras PRODUCTS_FREEZE con los930records completos(5×186), incluidos vacíos.
+Ningún catálogo/buscador/parent dequery entra al generador. No reemplazar query
+ausente por unaestructura de unmapa global. El banco exacto estádesactivado:
+lasidentidadesquery no están entreTRAIN ni anchors, por partición ymetricdedup.
+Esto acredita exclusión artificial local, no novedad natural/global deBD.
+La exclusión se refiere a las identidadesQUERY. No filtrar ni afirmar novedad
+deTODOSlosproductos: el operador sólo elimina identidadigualalanchororigen;
+otrosproductos erróneos pueden coincidir con algunaidentidadTRAIN/otroanchor.
+
+ORDEN Y EMPATES
+Anchors ordenados por scoredescendente (PRIOR_MASS:−absΔmasa). Empates en grupos
+anclados a1e−7 de la mejor puntuación de sugrupo; mismo anchor_priority porgrupo.
+Presentación dentrogrupo porSHA256('TG01|anchor|'+índice), independiente dearm/query.
+Sólo25anchors; desempateenlímite del cap esdeterminista yse reporta,no evaluación
+de referencias no generadas. Todaslasreglas/cortes de cadaanchor seordenan por
+frecuenciaTRAIN descendente yhash(core|Va|Vb). Cada candidato cuenta como intento
+lógico aunque uncache/prefiltrodemasa evite repetir su reconstrucción.
+Hasta4096intentos porquery/brazo, no completar con catálogo ni cambiarseed.
+Productos válidos se deduplican por metric_key local. Orden lexicográfico:
+(anchor_priority,errornormalizadomáximodemasa,−frecuenciaTRAIN,hashproducto).
+ranking_tuple excluyehash; alternativas deigualtuple tienenempate neutral.
+Conservar25productos como máximo. Evaluador calculaempates sólo entreproductos
+emitidos; no pretende neutralidad sobrealternativas fuera delcap.
+
+MASA/VALENCIA/CACHE
+Mismo dominio neutral,uncomponente,sinradicales/isótoposexplícitos/dummies,
+mismas7formasiónicas/tolerancia yTODASobservaciones delPROTOCOL inicial.
+Guardar motivos deabstención y truncamiento. CE sigue siendo metadata de
+compatibilidad delbanco, no modifica masa ni prior delproducto.
+Para ahorrarCPU: inventarioelemental de fragmentos conHexplícitos, ignorar sólo
+dummyZ0; delta(Vb−Va) ydeltaformalcharge se verifican contra TODOScertificados
+TRAIN reconstruidos. Elprefiltro de masa usa anchorinventory+delta, sin lookup
+gold ysin modificar orden/cuenta4096. Un producto reconstruido debe coincidir
+exactamente en inventario/carga con lapredicción; discrepancia eserror técnico,
+no motivo para descartar silenciosamente. Cacheporanchor/core/regla para
+reconstrucción yporcanonicalproducto para metric_key, común a5brazos/186queries.
+Todaslasalternativaspermitidas que entrenalcappasanmismasreglas, sin topK de
+productos basadoen verdad. Se compararán cache/no-cache en toys antes de generar
+productos de las consultasheldout.
+
+SALIDAS SELLADAS Y PUERTA
+data/products.jsonl:930records {arm,query,products[],abstention,attempts,truncated};
+productos incluyen metric_key,SMILESprivado,ranking_tuple,anchor_rank yhash.
+data/query_indices.npy exactos186; PRODUCTS_FREEZE.json hashes/tamaños,5arms,
+helperpin,source/code/protocolpins yCPUacumulada. Verdad sólo en evaluadorposterior.
+Puerta COS:>=10recuperacionesexactascoverage25 en>=4componentes Yganancia neta
+>=5coverage25 frente aCADAuno deMASS,ASSOC,PRIOR_MASS. FULL no defineganador.
+Top1 esperado,MRR25,rescates/pérdidas ydiversidad porcomponente se reportan.
+No integrar porcoverage sola ni ocultar daño Top1; sin ajuste deumbrales.
+Denominador primario186, cobertura de todoelroleset5031 porseparado; no fingir
+que se evaluó identificación en5031 ni que losotros4845sean falsosnegativos.
+
+RECURSOS Y CENSURA
+Nueva faseTOTAL1800CPU incluyevocab3.546875s, generación,evaluación y auditoría;
+reservar150s paraevaluación+auditoría y10s margen. CPU1,RAM2GiB,GPU0/$0.
+Guardgeneración=1800−vocabCPU−150−10. Caches yprefijos se preservan si se agota;
+NO sellar930records incompletos ni convertir censura en moléculas ausentes.
+ROOT autorizó ejecución continua; no requiere nueva confirmación delusuario.

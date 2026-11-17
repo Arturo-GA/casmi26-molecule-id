@@ -1,0 +1,54 @@
+TG01: PASS_COMPOSITIONAL_DEVELOPMENT_GATE, independently audited.
+2026-11-17. Fixed cosine anchors remain primary; FULL is diagnostic.
+
+Across all 186 predeclared queries, cosine-driven terminal replacement recovered
+81 exact metric identities (43.5484%) across 76 heldout components. Expected
+Top1 under neutral ties is 28.1362%; MRR@25 is 0.341355919. The same generator
+and budgets recover 9 identities with MASS_ACQUISITION, 3 with ASSOCIATION_CONTROL
+and 12 with PRIOR_MASS. Cosine has net coverage gains of 72, 78 and 69 queries,
+respectively, exceeding the predeclared 10-hit/4-component and three net+5 gates.
+Coverage rescues/losses are 73/1, 79/1 and 70/1. FULL recovers 83 identities with
+MRR 0.337857356; this diagnostic neither replaces cosine nor reverses TS03's
+failed learned-model superiority result.
+
+All five arms were sealed before query truths were decoded: 930 complete rows,
+including abstentions. All 186 queries remain in every denominator. COS emits
+827 unique candidates, abstains on 24 queries and truncates attempts on one;
+none of its lists reaches 25 products. We made no additional attempt, favorable
+adduct choice, truth insertion or reranking after these outcomes. Product keys
+were checked against the separately sealed exact-SMILES metric cache: 2,799
+emitted distinct SMILES, zero mismatches. No chemical recalculation was needed.
+
+The evaluator decoded only the 186 allowed query records after sealing and
+cache checks; 52,189 source lines were traversed as opaque bytes and no other
+identity record was decoded. The query truths are artificially outside FIT and
+the anchor bank by TS03's closed identity partition. This does not mean all
+products are new, globally absent from catalogues, or unexposed to other models.
+
+Scope is conditional public development: these 186 queries were selected from
+5,031 heldout queries because an editable reference was available, and already
+appeared in the TS03 evaluation. This is neither fresh blind confirmation nor
+a CASMI leaderboard/B* improvement. Passing supports a further TRAIN-only
+candidate-judging study, followed by a separately frozen evaluation. It does
+not authorize integrating this generator into B* merely from coverage.
+
+The fixed cosine lists have 81 covered truths but only 52 1/3 expected first-rank
+hits. Their mathematical perfect-ranking ceiling is their 43.5484% coverage;
+the gap motivates a judge that uses the candidate structure and reference
+evidence. Actual attainable ranking improvement remains unmeasured. The next
+study must establish sufficient TRAIN-only candidate ambiguity and controls
+before fitting, without using these 186 outcomes to choose features or rules.
+
+Resources: vocabulary plus generation 123.9375 CPU seconds; evaluation 0.671875s;
+independent audit 0.625s. Total measured 125.234375s (126.234375s with the audit's
+1s accounting margin), below the 1,800s phase cap. One CPU, GPU0, new downloads0.
+Evaluation peak resident 39,456,768 bytes. No Kaggle submission, cloud rental,
+global protected identity map, historical reserve or model retraining occurred.
+
+Authoritative artifacts: SUMMARY.json, FREEZE.json, SCORE_BANK_CONTRACT.json;
+generator PRODUCTS_FREEZE.json (SHA256
+5e50cefe75a6780b01ed4d4099349c8a5a0907731b2b7da1101204bcc544b47a).
+Independent audit PASS: transform_compositional_review_20261117/VALIDATION.json.
+It reproduces all metrics, alias/tie handling, gates, component bootstrap and
+the five-arm denominator without weights, chemistry or fitting. Per-query
+identities, candidates and metrics remain under ignored data/.

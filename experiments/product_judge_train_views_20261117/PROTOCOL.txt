@@ -1,0 +1,29 @@
+PJ01 TRAIN spectral-view preparation, 17 November 2026.
+
+Export a numerical view bundle restricted to the 3,043 endpoints of the 1,958
+certified TS03 TRAIN positive pairs. Source is the frozen TS03 numeric bundle,
+SHA256 29c8269685e7877077e4e8c5800a6256d2e0091ca5e97d24651fff28ad165cfd.
+No new molecular structures, targets, annotations, candidates or fitted weights.
+The source archive is read one numeric column at a time; only selected TRAIN
+view rows are exported. Original global identity/view/acquisition indices remain
+opaque integers. No eval_labels, query keys, historical reserves or 301 truths.
+
+Keep every view of these endpoints, the same fixed top96 representation and
+retained-intensity diagnostics. No peak selection based on candidate structure.
+Acquisition metadata/adduct order copied exactly; no energy or adduct averaging.
+Create every acquisition-compatible context for each positive pair, retaining
+ALL view indices at each endpoint. Do not select the best view or direction.
+Original positive-pair/core labels and components are copied for PJ01's own
+prospective component split. This export does not define a new split or fit.
+
+Before reading spectral values, validate source pins and the TRAIN membership
+of every selected endpoint. Freeze code/protocol/source hashes. Verify mapping
+against the source arrays after export, all pairs remain inside one original
+component, and context view identities/acquisitions match exactly.
+
+Limits: one CPU, 1GiB memory, 60 CPU seconds including a conservative 1-second
+allowance for the preceding schema-inspection command (0.503s observed wall).
+No GPU/network/cloud. Charge actual recorded preparation to the new PJ01 total
+budget of 1,800 CPU seconds, separate from the curator's initial 300-second gate.
+All per-identity arrays stay in ignored data/. Public receipts contain counts,
+hashes and resource use. Do not repeat expensive source chemistry or spectra.

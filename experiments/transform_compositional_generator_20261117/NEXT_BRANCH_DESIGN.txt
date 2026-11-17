@@ -1,0 +1,75 @@
+DECISIONES SIGUIENTES CONGELADAS ANTES DE RESULTADOS TG01
+17nov2026. Diseño; todavía sin ejecutar el nuevo juez ni leer verdadTG01.
+
+Si la composición tiene cobertura pero ordena mal, siguiente hipótesis:
+JUEZ DE PRODUCTO CON DOS ESPECTROS Y UNA EDICION CERTIFICADA. El rankerTS03
+evaluó si DOSespectros pertenecían a moléculas con relación local; no evaluó
+qué producto concreto corresponde. TG01 tampoco distingue productosdelmismo
+anchor con señal espectral. El juez usaría explícitamente consulta+anchor+
+receta(core,Va,Vb) para distinguir productos isobáricos bajo el mismo banco.
+
+Diferencia frente aSL03/FS01: SL03 probó dospares y unaenvolvente de cortes,
+sin aprendizaje/soporteamplio. FS01 usó espectro único yfragmentos/complementos
+abstractos contra candidatos, sin espectro experimental del padre ysin una
+ediciónobservada. Ahora existen1958paresTRAIN certificados yvistas exactamente
+compatibles. El espectrodelanchor permite separar evidencia conservada, perdida
+y aparecida yreduce la necesidad de predecir de novo toda la fragmentación.
+Esto es una hipótesis específica nueva en nuestra investigación, no una
+afirmación de originalidad mundial: ModiFinder/STEP yfragmentadores son
+precedentes. No rescatar FULLTS03 por reponderación sobre186queries.
+
+PROVENIENCIA
+Producto→anchor→core/Va/Vb debe ser exacto: cacheTG01 contiene anchor/token/
+SMILES; token=SHA(core|Va|Vb), padresanchor+vocabTRAINreconstruyen la receta.
+La asociación a productoemitido se comprueba con suanchor_rank yordenbank
+congelado, no mediante parecido a la verdad. Un sidecar nuevo puede conservar
+todas las rutas que producen el MISMOproducto ya emitido, sin ampliar elpool.
+
+PUERTA TRAIN ANTES DE APRENDER
+Usar sólo endpointsTRAIN deTS03. Para evaluación interna nueva, dividir sus
+componentes completos mediante SHA256('PJ01|component|'+id)mod5; excluir ambos
+sentidos ytríadas del otrofold. Vocab/prior deljuez se reconstruye sólo con pares
+FIT del nuevofold: las etiquetas del fold interno no pueden aportar reglas.
+Cada ejemplo tiene anchor positivo conocido y espectrocompatible; esta es una
+prueba condicional conanchor provisto, no recuperación deanchor ni CASMIciego.
+Generar mismos candidatos/masa/25slots con vocabFIT sin usarSMILEStarget para
+elegir picos, reglas, fragmentos o candidatos. Después etiquetar sóloTRAIN.
+Requerir>=300identidadesfit y>=100identidades internas en>=20componentes que
+tengan targetproducido y>=4productosincorrectos compatibles enmasa. Contar
+targetidentities únicas, no inflar por vistas, inversos o múltiplesanchors.
+No relajar esa puerta para habilitar una red con diezcasos.
+
+DIAGNOSTICO DE MECANISMO
+La masa del bloque Va→Vb completo no separa isómeros deigualcomposición. Antes
+de entrenar, comprobar si los productos competidores delmismoanchor difieren
+realmente en predicciones de fragmentos internos delbloque/puerto ysi hay
+picos que podrían observar esa diferencia. Igualar presupuestos/cortes y
+tolerancias; ninguna selección de fragmentos basada en verdadheldout.
+Mapear elcore compartido ybalanceelemental/carga; relaciones directas y
+desplazadas del espectroanchor sirven como hipótesis, no mecanismosCID probados.
+Si lasrepresentaciones finales son idénticas en lamayoría, no cabe atribuir
+un empate a falta de información espectral: el descriptor es incapaz.
+
+COMPARACION FIJA POSTERIOR, SOLO SI ES FACTIBLE
+Mismo conjunto de productos y presupuestos: juez espectralcondicional;
+control candidato+masa+prior sinlosdosespectros; control conanchor equivocado
+compatibles aducto/CE/massa que preserve inputs yrompa la asignación química.
+El null debe alterar efectivamente las features (>=50IDs/20componentes), sin
+buscar una semilla favorable. Ajuste inicial pequeño desdecero, no pesosretirados.
+Un juicio favorable exige mejoras frente amboscontroles ycos/prior deproductos,
+no sólo clasificar fórmulas/masas. Mantener186TG01 como desarrollo ya observado;
+no convertirlo en una validación nueva ni usarlo para seleccionar arquitectura.
+Primer censo de factibilidad TRAIN<=300CPU/RAM2GiB; si pasa, protocolo concreto
+de aprendizaje antesfit, CPU oGPUlocal<=30min, sin nube.
+
+SI COBERTURA TG01 ES BAJA
+No entrenar unjudge para ordenar un targetque casi nunca se genera. Medir sólo
+TRAIN el techo del vocabFIT: targetvariable ausente, ausencia deanchor editable,
+operador de unpuerto insuficiente, o presupuesto/censor. Comparar generador
+con oráculo de variableTRAIN conocido como límite privilegiado, nunca insumo
+de inference. Una ampliación de gramática necesita recuperar un cuello medido
+y mantener controles de igual presupuesto; no aumentar cortes/tamaño a ciegas.
+
+Ambas ramas mantienen exclusión artificial y mecanismo propio trazable; no
+afirman ausencia global deBD ni superioridad aB*. TG01primarioCOS ysusgates
+permanecen intactos, y cualquier resultado negativo se conserva.

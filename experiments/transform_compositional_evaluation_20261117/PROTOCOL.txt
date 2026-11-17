@@ -1,0 +1,80 @@
+TG01 independent product evaluator. Prospective, 2026-11-17.
+
+This tests fixed compositional generation driven primarily by modified cosine.
+TS03's learned relation model failed its superiority gate; FULL is diagnostic
+only. No new fit, rescue ensemble, formula truth input, or changed score bank.
+The generator has five arms: COSINE_1TO1, MASS_ACQUISITION,
+ASSOCIATION_CONTROL, PRIOR_MASS, FULL. The first four are primary/comparators;
+FULL never substitutes for COSINE after results.
+
+Before query truths are decoded, ALL FIVE generated lists must be sealed in
+transform_compositional_generator_20261117/PRODUCTS_FREEZE.json with hashes of
+data/products.jsonl, data/query_indices.npy and data/metric_cache.jsonl, the metric helper pin, code and
+protocol pins, the original score/bank/partition provenance, and cumulative CPU.
+The product file must contain exactly one row per arm/query, including explicit
+abstentions: 5 x 186 rows. Missing/censored query rows are INCOMPLETE, not zero
+successful generation. Every fixed query remains in the denominator once the
+complete result exists. No query truth is opened to finish an incomplete list.
+
+Input records: {arm, query, products, abstention, attempts, truncated}.
+Each product has {metric_key, smiles, ranking_tuple, anchor_rank,
+presentation_hash}. ranking_tuple = [anchor_priority, normalized_mass_error,
+-TRAIN_frequency]. Smaller is better. Anchor priorities share the generator's
+prospectively fixed score-tie groups; hash controls presentation and the fixed
+caps, not scientific score. At most 25 anchors, 4096 attempts, 25 emitted
+products per arm/query. No evaluator reranking, extra generation, completion of
+truncated tie groups, truth insertion, or favorable-adduct selection is allowed.
+
+Identity contract: the exact existing tools/metric_key.py SHA256
+1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681,
+RDKit2026.03.3: remove stereochemistry, canonicalize tautomer, InChIKey14.
+Product metric keys come from the generator's sealed cache under this helper;
+the evaluator verifies pin/provenance, syntax and exact product SMILES-to-key
+correspondence against that separately sealed cache, without repeating chemistry.
+PRODUCTS_FREEZE also pins the TS03 bundle manifest, identity metadata and original
+identities.jsonl, tying generated queries and subsequent truths to the same source.
+Invalid/None product keys violate the generator contract and cannot match.
+Deduplicate aliases by valid metric key, retaining the smallest ranking tuple
+and presentation hash. Record duplicates; do not add any missing truth.
+
+After ALL five lists are validated/sealed and EVALUATION_FREEZE is written,
+extract only the fixed 186 query metric keys from TS03 identities.jsonl. Hash
+the file as opaque bytes beforehand; inspect the numeric index in each raw
+line and JSON-decode only allowed query lines. Use the already computed TS03
+metric key with its same helper pin. No other heldout identity, raw SMILES,
+spectra, global identity map, or historical reserve is used. Truth is local to
+this evaluator and is never returned to the generator. Components are opaque
+integers from the frozen identity_metadata NPZ. Require 186 distinct valid
+metric keys; inconsistencies produce INCOMPLETE, not invented matches.
+
+Metrics on ALL 186 queries, including abstentions: exact coverage@25, Top1,
+and MRR@25. Within exact ranking_tuple ties among the emitted products,
+Top1 is 1/tie_size if the truth ties at first place; MRR is the arithmetic
+mean of reciprocal possible ranks, never reciprocal mean rank. After metric
+dedup there is at most one true-key candidate. Coverage is 1 if truth is in
+the emitted list, otherwise 0. Neutral ties do not imply randomization over
+products/anchors excluded by the fixed caps. Report list sizes, abstention,
+truncation, invalid/cache discrepancies and common query denominators.
+
+Prospective gate: COSINE must cover at least 10 queries in at least 4 heldout
+components, AND net coverage gains must be at least 5 queries against EACH
+MASS_ACQUISITION, ASSOCIATION_CONTROL and PRIOR_MASS. FULL is diagnostic.
+Report all Top1/MRR gains, strict coverage rescues/losses and paired whole-
+component bootstrap95% intervals (1000 replicates, seed20261117). These
+intervals are descriptive and add no adaptive gate. No arm or threshold is
+chosen after outcomes. Passing only licenses further study of generation;
+it is not B* integration, CASMI validation or demonstrated competitive gain.
+
+Coverage remains conditional: 186 eligible queries out of 5031 heldout queries,
+selected in TS03 before model scores because an editable anchor was available.
+This set has already been exposed in the TS03 public-development experiment.
+The query truths are artificially outside FIT and the anchor bank by TS03's
+closed identity partition; this does not assert that every generated product
+is new, nor absence from external catalogues or training of other models.
+No claim of new independent confirmation or globally novel catalogue coverage.
+
+Resources: one CPU, RAM <= 2GiB, GPU0, downloads0. This evaluator's CPU limit
+is min(120s, 1800s minus the generator's measured cumulative CPU minus 30s
+reserved for independent audit). Frozen before truth; no budget reset.
+Per-query truth, products and metrics stay in ignored data/. Public outputs
+contain only aggregate counts, metrics, hashes and resource receipts.

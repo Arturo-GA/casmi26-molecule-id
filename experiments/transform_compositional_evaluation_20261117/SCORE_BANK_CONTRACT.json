@@ -1,0 +1,71 @@
+{
+  "status": "SEALED_SCORE_BANK_CONTRACT",
+  "source_scores_freeze_sha256": "1ac7bbe5504f162899f77499cfd8b3dc45546a6454c961511e030788c03ebbea",
+  "files": {
+    "COSINE_1TO1": {
+      "path": "experiments\\structural_transform_model_20261117\\data\\COSINE_1TO1_scores.npy",
+      "sha256": "18621a07ebcd17d8ebc80a1bd8d5387028ab3c14faf3352e8b6e84b05f162353",
+      "dtype": "float32",
+      "shape": [
+        160972
+      ],
+      "direction": "higher_is_better",
+      "view_reduction": "mean_all_compatible_views"
+    },
+    "MASS_ACQUISITION": {
+      "path": "experiments\\structural_transform_model_20261117\\data\\MASS_ACQUISITION_scores.npy",
+      "sha256": "a58f9c29c1cb972125708fe90fe25e806b6140a385adf802dea51532538e6662",
+      "dtype": "float32",
+      "shape": [
+        160972
+      ],
+      "direction": "higher_is_better",
+      "view_reduction": "mean_all_compatible_views"
+    },
+    "ASSOCIATION_CONTROL": {
+      "path": "experiments\\structural_transform_model_20261117\\data\\ASSOCIATION_CONTROL_scores.npy",
+      "sha256": "3dbd91a0235c3e67b1cb17c5d1a516f7e60367a592ef672ab78498f1c46749b3",
+      "dtype": "float32",
+      "shape": [
+        160972
+      ],
+      "direction": "higher_is_better",
+      "view_reduction": "mean_all_compatible_views"
+    },
+    "FULL": {
+      "path": "experiments\\structural_transform_model_20261117\\data\\FULL_scores.npy",
+      "sha256": "799065af5a34ede3eababa28ee0e28069b0ee90cf10a987e07a826e918f81101",
+      "dtype": "float32",
+      "shape": [
+        160972
+      ],
+      "direction": "higher_is_better",
+      "view_reduction": "mean_all_compatible_views"
+    },
+    "bank_q": {
+      "path": "experiments\\structural_transform_model_20261117\\data\\bank_q.npy",
+      "sha256": "0ba5cc851042bad47a40802ce4da18b2aab0de407453e8edca1c0a647dbe8dcf",
+      "dtype": "int32",
+      "shape": [
+        160972
+      ]
+    },
+    "bank_r": {
+      "path": "experiments\\structural_transform_model_20261117\\data\\bank_r.npy",
+      "sha256": "440dd4c633623210f4f244387d08f48ce3886363a21284eb2d873ad90cfd63bc",
+      "dtype": "int32",
+      "shape": [
+        160972
+      ]
+    }
+  },
+  "evaluation_queries": 186,
+  "total_heldout_queries": 5031,
+  "total_anchor_identities": 5304,
+  "complete_compatible_bank": true,
+  "query_truth_read": false,
+  "scores_decoded": false,
+  "primary_generation_arm": "COSINE_1TO1",
+  "FULL_diagnostic_only": true,
+  "PRIOR_MASS": "Computed separately by generator from known precursor/adduct metadata; not a learned score array"
+}

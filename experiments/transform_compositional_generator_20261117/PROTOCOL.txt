@@ -1,0 +1,81 @@
+TG01 — PREPARACION GENERATIVA TRAIN-ONLY, 17nov2026
+ESTADO INICIAL: PROTOCOLO ANTES DE VOCABULARIO. No evaluación heldout.
+
+Motivo: TS03 dispone de1958pares train compatibles,1785núcleos y186queries
+elegibles. Aquí sólo construir reglas y comprobar reconstrucciones/toys; no
+usar resultados del predictor ni leer queries/verdades/SMILES heldout.
+Aplicar a heldout requerirá que pase la puerta de señal del modelo, no sólo
+la puerta de datos. No ampliar una rama dependiente si su modelo falla.
+
+FUENTES Y AISLAMIENTO
+BundleTS03 manifestSHA29c8269685e7877077e4e8c5800a6256d2e0091ca5e97d24651fff28ad165cfd.
+Leer train_labels e identity_metadata: sólo paresTRAIN y sus endpoints.
+parents.jsonl TS03 se recorre como líneasbytes, se extrae únicamente el índice
+numérico del sufijo fijo antes de JSONdecode. Sólo si índice pertenece a los
+endpointsTRAIN se materializan padre/core/variables. No interpretar valores de
+los demás registros, ni abrir eval_labels, queryopportunities, pool301 o catálogo.
+Guardar hashes de toda la cadena; el tránsito físico de líneasbytes no se
+presenta como lectura de estructuras heldout para diseñar reglas.
+
+VOCABULARIO
+Por cada par TRAIN recuperar TODASlas firmas core+puerto comunes y TODOSlos
+pares variables distintas Va,Vb. La reconstrucción core+Va ycore+Vb debe dar
+exactamente sus padres originales canónicos sin estéreo, sin tautomerizar
+fragmentos. Puerto[1*], uniónSINGLE, sinHcaps; misma química certificadaTS01/03.
+Guardar cada alternativa dirigida (source,target,core,Va,Vb) en ambos sentidos.
+Regla=(Va,Vb), sin core como restricción de transferencia. Frecuencia= número
+de paresdirigidosTRAIN distintos que la certifican; no inflar porvarioscores.
+Mantener soporte porcore y todoscertificados enarchivo privado. Ningún filtro
+por frecuencia/masas/query. Incluir reglas cargadas/isotópicas como inventario,
+con dominio de generación más estrecho declarado por separado.
+
+OPERADOR FUTURO FIJO, AUN NO APLICADO A HELDOUT
+Entrada: hasta25anchors conocidos en el orden de uno de los4brazos, SMILESanchor,
+y metadatos de consulta (m/z precursor, literaladucto, CE). Sin querySMILES,
+fórmula verdadera, identidadgold, búsqueda de catálogo ni score de producto.
+Enumerar mismos cortes de un enlaceTS03 del anchor; si variable=Va, unir core
+conVb por puerto, saneamientoRDKit,0radicales,único componente y sin dummies.
+No añadir moléculas sin editar. Hasta4096intentos de reconstrucción porquery,
+orden: anchor_rank, frecuenciaTRAIN descendente, hash de(core,Va,Vb). Declarar
+truncamiento si existe trabajo adicional. Misma política paraFULL/MASS/PERM/COS.
+Deduplicar por implementaciónlocaldelcontrato metric_key, sin afirmar paquete
+oficial ni exhaustividadtautomérica. Eliminar productos con keyigualalanchor.
+Aceptar máximo25productos. Orden final: rangoanchor, mayor errorrelativo de masa
+entre observaciones (menor primero), frecuenciaTRAIN descendente, hashproducto.
+No afirmar que el ranker distingue dosproductos del mismoanchor: sólo heredan
+su orden; masa yprior fijo proporcionan el desempate. Sin ponderaciónajustable.
+
+MASA Y ADUCTOS
+Dominio operativo conservador: padres/productos conectados,formalchargeneta0,
+sin isótopos explícitos, sin radicales/dummies. Zwitteriones de carga neta0 son
+admisibles, pero no se afirma que eladucto se forme físicamente. Sales,cargas
+netas,isótoposexplícitos y etiquetasaducto no reconocidas =>abstención registrada.
+Siete formas permitidas, |z|=1 y M=molécula neutra:
+[M+H]+:+H,z+1; [M-H]-:−H,z−1; [M+Na]+:+Na,z+1; [M+K]+:+K,z+1;
+[M+NH4]+:+N+4H,z+1; [M+Cl]-:+Cl,z−1; [M+CH2O2-H]-:+C+H+2O,z−1.
+Masa iónica=sumatoria masas atómicas monoisotópicas−z*masa_electrón.
+Masa_e=0.0005485799090441u (CODATA2022/NIST); masas atómicas deRDKit2026.03.3.
+El balance es de composición/carga, no mecanismoCID ni certificado de sitio de
+protonación. No equiparar cambios m/z de aductos distintos a masa neutral.
+No isotopólogos ni cargas múltiples inferidas. En deprotonación exigir Htotal>=1.
+Para cada observación recuperar Mneutral=m/z−offset. Si no concuerdan dentro
+max(0.01Da,10ppm*m/z) con la mediana, abstener por masa inconsistente. Un producto
+debe satisfacer TODASlas observaciones conocidas con esa tolerancia. Metadata
+CE se preserva pero no entra al cálculo de masa. No elegir aducto favorable.
+
+VERIFICACIONES PREPARACION
+TodosloscertificadosTRAIN reconstruyen ambos padres. Toys separados y públicos:
+alcanolC10→aminaC10 por puerto; isotopepreservado porreconstrucción aunque fuera
+de dominio delgenerador; rechazo carga/sal/aductodesconocido/masasinconsistentes;
+masas de los7aductos cerradas bajo el mismo inventario elemental; determinismo
+y límite25, y balanceelemental de sustitución core+Vb. No medir aciertosheldout.
+Un toy no demuestra transferibilidad de reglas ni señal delmodelo.
+
+RECURSOS Y ALCANCE
+Fase nueva≤600CPU, unaCPU lógica2, RAM2GiB, guard530s y reserva60sauditor+10margen.
+GPU0/red0/$0; ninguna compra. UNKNOWN/error técnico conserva caches y no produce
+READY. No tocarhistorias/docsraíz/Git. Exclusión artificial del propiofit y sus
+componentes; no afirmar novedad global o ausencia en bases externas.
+Fuentes primarias para cálculo, no evidencia de rendimiento:
+https://physics.nist.gov/cuu/pdf/wall_2022.pdf
+https://www.rdkit.org/docs/source/rdkit.Chem.rdMolDescriptors.html

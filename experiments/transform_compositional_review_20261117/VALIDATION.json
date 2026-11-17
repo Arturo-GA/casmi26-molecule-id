@@ -1,0 +1,100 @@
+{
+  "status": "PASS_INDEPENDENT_PRODUCT_METRIC_AUDIT",
+  "generation_gate_pass": true,
+  "decision": "PASS_COMPOSITIONAL_DEVELOPMENT_GATE",
+  "queries": 186,
+  "components": 145,
+  "product_records": 930,
+  "covered_queries": {
+    "COSINE_1TO1": 81,
+    "MASS_ACQUISITION": 9,
+    "ASSOCIATION_CONTROL": 3,
+    "PRIOR_MASS": 12,
+    "FULL": 83
+  },
+  "means": {
+    "COSINE_1TO1": [
+      0.43548387096774194,
+      0.28136200716845877,
+      0.3413559185736606
+    ],
+    "MASS_ACQUISITION": [
+      0.04838709677419355,
+      0.008064516129032258,
+      0.02066905615292712
+    ],
+    "ASSOCIATION_CONTROL": [
+      0.016129032258064516,
+      0.0,
+      0.005241935483870967
+    ],
+    "PRIOR_MASS": [
+      0.06451612903225806,
+      0.033602150537634407,
+      0.04332437275985662
+    ],
+    "FULL": [
+      0.44623655913978494,
+      0.28136200716845877,
+      0.3378573562041305
+    ]
+  },
+  "cosine_covered_components": 76,
+  "comparisons": {
+    "MASS_ACQUISITION": {
+      "net": 72,
+      "rescues": 73,
+      "losses": 1,
+      "required": true
+    },
+    "ASSOCIATION_CONTROL": {
+      "net": 78,
+      "rescues": 79,
+      "losses": 1,
+      "required": true
+    },
+    "PRIOR_MASS": {
+      "net": 69,
+      "rescues": 70,
+      "losses": 1,
+      "required": true
+    },
+    "FULL": {
+      "net": -2,
+      "rescues": 3,
+      "losses": 5,
+      "required": false
+    }
+  },
+  "abstentions": {
+    "COSINE_1TO1": 24,
+    "MASS_ACQUISITION": 50,
+    "ASSOCIATION_CONTROL": 79,
+    "PRIOR_MASS": 21,
+    "FULL": 19
+  },
+  "truncated_queries": {
+    "COSINE_1TO1": 1,
+    "MASS_ACQUISITION": 0,
+    "ASSOCIATION_CONTROL": 0,
+    "PRIOR_MASS": 1,
+    "FULL": 2
+  },
+  "bootstrap_reproduced": true,
+  "synthetic_cases": 5,
+  "query_truth_records_decoded": 186,
+  "other_identity_records_decoded": 0,
+  "cpu_seconds": 0.625,
+  "prior_phase_cpu_seconds": 124.609375,
+  "phase_cpu_with_one_second_reserve": 126.234375,
+  "memory": {
+    "working_set_bytes": 38391808,
+    "peak_working_set_bytes": 41811968,
+    "private_commit_bytes": 61829120,
+    "peak_private_commit_bytes": 65282048
+  },
+  "freeze_sha256": "89722ee4b8b7e57ac0b0c832daa643e6fb4ca6c68b194f9117a283f4f10824af",
+  "chemistry_calls": 0,
+  "gpu_used": false,
+  "cloud_usd": 0
+}
