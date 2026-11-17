@@ -1,0 +1,67 @@
+CASMI 2026 — PUNTO DE REANUDACIÓN PARA APAGAR LA PC
+17 noviembre2026UTC / noche del16nov en Ciudad de México.
+Arturo pidió guardar el avance, dejar trabajo apropiado en Kaggle si es viable
+y continuar los experimentos locales mañana. No es cancelación del proyecto.
+
+ESTADO GUARDADO
+B* finalizó y validó400x25candidatos. No se repite ni se envió a la competencia.
+Las rutas de señal probadas siguen documentadas en
+docs/RESULTADOS_FLUJO_AUTOMATICO_20261116.txt. Ninguna tiene todavía evidencia
+para integrarse como mejora validada de B*. No hay nuevo alquiler Runpod.
+
+B7 local COMPLETO y auditoría PASS:2061923filas de ocho fuentes,5345casos
+compatibles examinados por métrica,0coincidencias con los20objetivos y0errores
+de parseo/métrica en el censo. CPU de la corrida734.6875s; auditoría0.9375s.
+El watchdog observó el intérprete real, no sólo el redirector de Windows.
+No repetir esta corrida. Informes en experiments/g0_local_canonical_20261116/.
+
+B5: diccionario,105875489filas de IDs/status, offsets y TODOS los textos
+seleccionados descargados.257924filas posibles, incluyendo14410UNKNOWN.
+Los10011rangos finales terminaron sin fallos. Total de archivos recibidos
+776706651bytes, reserva conservadora776723379bytes, bajo el límite1GB.
+Lo pendiente es su canonicalización y evaluación curatoria de pertenencia;
+la fórmula y la descarga no demuestran identidad ni novedad.
+La asignación de esa etapa es7200sCPU, sinGPU. No abrir ni entrenar con las
+tablas de objetivos; sólo el curador autorizado las usa para el censo.
+
+B6 original permanece censurado por su tope inicial600s:31567filas completas.
+La continuación conservó1864filas nuevas al interrumpirse por solicitud de
+apagado. Total persistido33431; pendientes14049=2872delta+11177growth.
+La secuencia exacta, hashes y límites de CPU están en
+experiments/g0_supplement_canonical_20261116/HANDOFF.txt y
+RESUME_01_PAUSE_RECEIPT.json. No volver a canonicalizar el prefijo guardado.
+La CPU final de la interrupción no está medida; no usar cero ni resetear el
+presupuesto de la continuación. Usar la observación/cota conservadora registrada.
+
+TRABAJO REMOTO NOCTURNO
+Paquete y notebook privado KaggleCPU para terminar B5 preparados y con revisión
+independiente PASS; mismo helper y RDKit2026.03.3, cinco fixtures de paridad.
+La subida NO se ejecutó: la revisión automática bloqueó la transferencia por
+incluir20identificadores privados de auditoría y datos derivados. Se solicitó
+autorización específica a Arturo; sigue pendiente. No se intentó eludir el bloqueo.
+No hay ejecución remota verificada ni GPU rentada por esta preparación.
+Recibo:experiments/g0_formula_census_20261116/KAGGLE_NIGHT_STATUS.json.
+Notebook listo:experiments/g0_formula_census_20261116/kaggle_portable/kernel/.
+Payload privado local:experiments/g0_formula_census_20261116/data/kaggle_portable/dataset/.
+No publicar ese payload en Git. Si Arturo autoriza, subirlo privado, esperar
+procesamiento del dataset, lanzar el notebook CPU y comprobar estado remoto.
+No se prepara un entrenamientoGPU ni se abre un Pod: aún no hay una señal
+validada que justifique ese gasto. No submission de competición.
+
+ORDEN DE REANUDACIÓN MAÑANA
+1. Leer este archivo y el recibo de Kaggle; resolver la aprobación pendiente y
+   consultar el estado remoto real si llegó a lanzarse.
+   Si sigue activo, no lanzar otra copia. Descargar outputs sólo cuando existan.
+2. Verificar hashes, versiónRDKit, cobertura de257924filas, excepciones, tiempo
+   y pertenencia por objetivo. Un kernelCOMPLETE no sustituye esas verificaciones.
+3. Continuar B6 exclusivamente desde el checkpoint persistido y con el saldo
+   de CPU conservador, o trasladar ese sufijo si el equipo aún no está disponible.
+4. Consolidar B4/B5/B6/B7 sin sumar aliases como identidades. G0 permanece
+   false y T_B*UNKNOWN hasta que la evidencia permita otra afirmación explícita.
+5. Retomar la siguiente fase científica viable según sus controles; no integrar
+   variantes que no superaron la comparación ni abrir reservas protegidas.
+
+Git:codex/public-base-signal-roadmap-20261116, Arturo-GA/casmi26-molecule-id.
+Los datos grandes/curatorios están en data/ ignorado; los protocolos e informes
+compactos se publican en GitHub. Se preservan los cambios previos del usuario en
+HISTORIAL_EXPERIMENTOS.md, TRASPASO_20261111.md y experiments/STATUS.txt.

@@ -1,0 +1,28 @@
+B7 auditoría independiente de artefactos y positivos
+Preparada mientras el censo sigue en curso; no cambia sus archivos congelados.
+No ejecutar hasta que existan SUMMARY.json y LAUNCH_RECEIPT.json.
+
+Verificar hashes de código, protocolo, helper, ocho fuentes públicas y aliases
+fijos, además del cache privado y salidas. Verificar handshake PID/nonce/ACK,
+afinidad, JobObject y CPU/RSS del recibo; distinguir CPU observada del watchdog
+de un cronómetro final exacto. El intento previo sin acceso a fuentes conserva
+su declaración CPU no medida y no se incorpora como tiempo inventado.
+
+Reproducir cobertura y categorías de fila con una lista explícita. rows,
+metric_attempts y unspecified_atom_fallback son contadores auxiliares, jamás
+categorías adicionales. Validar secuencia/duplicados de possible_rows y matches,
+reconstruir cruces exactos de claves contra los mismos 20 aliases y comparar
+membership. No volver a parsear/canonicalizar negativos o registros desconocidos.
+Una cobertura incompleta permanece incompleta aun cuando la auditoría pase.
+
+Si hay positivos: positive_check.py verifica por separado el texto original
+exacto y su SHA, y aplica el helper congelado sólo a esas filas. Para Parquet
+se cargan únicamente grupos necesarios y la columna smiles; sólo se convierten
+a Python las filas positivas. Para pickle se usa el lector restringido ya
+congelado; sólo se entrega al helper el texto de las filas positivas. Detalles
+por identidad/coordenadas quedan bajo data/. Sin nuevas etiquetas ni selección.
+
+Auditoría CPU1, RAM512MiB; tope blando 120s antes de cada paso/fila. Si se agota,
+conservar evidencia y declarar auditoría incompleta. No entrenamiento, red,
+GPU ni gasto. Los tiempos son adicionales y se reportan separados del censo.
+Público sólo conteos, recursos, hashes y alcance; G0false y T_Bstar UNKNOWN.

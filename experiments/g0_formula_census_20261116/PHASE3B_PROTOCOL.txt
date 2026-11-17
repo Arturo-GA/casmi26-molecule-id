@@ -1,0 +1,49 @@
+G0-B5 fase3B: transferencia completa de textos seleccionados, sin interpretarlos
+17 noviembre2026UTC. Autorización raíz tras OFFSETS_VERIFIED.json.
+
+Universo inmutable:257924 filas (243514 composición compatible +14410 UNKNOWN),
+los mismos índices y segmentos que verificó fase3A. No topK, muestreo, descarte
+de excepciones ni selección por resultados. Es una tarea curadora sin modelos,
+scores, aprendizaje, datos nuevos de reserva, GPU ni alquiler.
+
+Entrada geométrica data/selected_smiles_ranges.npy, SHA
+75479ef64602849de514289296eb0e12f3d7fe514b09d828b1250f0a99995841,
+6964204bytes;257924 pares completos ya verificados. Texto exacto requerido
+12972198bytes, longitudes5..190bytes,0vacíos. El generador sólo abre esos offsets
+y metadatos de procedencia; no abre targetaliases, texto SMILES ni fórmula.
+
+Fuente v13 dmitriigluzdov/casmi26-pubchem-popularity-prior:
+casmi26-pubchem-tier/pc_smiles.npy,5520120190bytes,|u1[5520120062],header128.
+Gap de coalescencia16384B fijo autorizado:10011 intervalos/27598766bytes,
+incluido overread. Máximo4MiB por petición;8HTTP simultáneos, afinidad CPU1.
+No interpretar texto en espacios intermedios ni añadir filas al universo.
+Plan privado data/PHASE3B_PLAN.json y destinos concatenados deterministas
+data/selected_smiles.bin. Toda fila seleccionada conserva segmento completo.
+
+El transporte repite las comprobaciones3A: HTTP206 exacto,Content-Range y
+longitud exactos, codificaciónidentity, ETag/generation fijados porC1 y versión13;
+HTTP200,redirect,cambio de objeto,truncamiento yoverrun se rechazan. Sin retry.
+Cada worker tiene su sesión, unaURL obtenida antesworkers y nunca persistida.
+No cambios de proxy ni credenciales en archivos/salidas.
+
+Herencia sin reset: ledger privado3A SHA enlazado al recibo3A,749107885bytes
+recibidos y749114602reservados. Antesred se reservan TODOS27608777bytes nuevos,
+incluidos10011sentinels: cargo global776723379bytes<1000000000. Fallos conservan
+reserva completa, parciales y eventos; nada se reclama automáticamente.
+Ledger, eventos, rangos, bytes y recibos detallados permanecen bajo data/.
+Público sólo agregados y hashes; nunca filas, fórmulas,SMILES ni coordenadas.
+
+CPU: transporte sigue el techo acumulado original1200s con58.265625s medidos
+antes de generar este plan; agregar CPUplan+descarga y5s de reserva no medida.
+RAM<1.8GiB con límite de compromiso de proceso y afinidadCPU1. La ampliación
+autorizada para canonicalización posterior se documenta por separado en
+AMENDMENT_CPU_02_PHASE3B.txt antes de la descarga. No reinicia bytes, no cambia
+objetivos, selección, química ni helper. Este cliente no ejecuta canonicalización.
+
+Congelar protocolo,enmienda,generador,plan,cliente y procedencia3A antesbody.
+Sólo finalizar tras10011 respuestas completas,27598766bytes concatenados,
+hashes por rango y SHA del cuerpo completo. Conservar scripts originales3A.
+El futuro curador tendrá protocolo/código congelados antes de decodificar texto;
+verificará cobertura/segmentos exactos y todos los UNKNOWN con la misma métrica.
+No interpretar la descarga como presencia/ausencia certificada ni G0passed.
+

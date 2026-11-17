@@ -1,0 +1,31 @@
+PAUSA porapagado solicitado,17noviembre2026UTC
+La sesión66216 de resume_01.py se interrumpió conCtrl-C yterminóexit1.
+No haycierre científico decontinuación niSUMMARY final inventado.
+Originales31567filas permanecen intactos. Checkpoint privado validado conserva
+1864filas adicionales completas (delta),33431filaspersistidas totales.
+Pendiente:2872delta+11177growth=14049filas.0nuevosmatches observados en lo
+persistido; restoUNKNOWN. Es posible que trabajo no persistido enRAM durante
+la interrupción deba repetirse; no se atribuye ningúnresultado a esasfilas.
+
+Fuente nueva: data/source_alias_audit_resume01.jsonl
+SHAf84b46d2bfa76e8a0ac21951d7e4d84389ca338dacdeda274e72c65244a5114f.
+Checkpoint/pins exactos en data/RESUME_01_CHECKPOINT.json yreceipt público
+RESUME_01_PAUSE_RECEIPT.json. TodosJSONLpersistidos son completos yordenados.
+CPUfinal decontinuación no se pudo medir exactamente alinterrumpir; sólo
+últimamedida deprogreso quedaenreceipt. No inventar saldoCPU3600 restante.
+
+Comando de verificación SINquímica alvolver:
+.venv/Scripts/python.exe -B -X utf8 experiments/g0_supplement_canonical_20261116/capture_pause_01.py
+NOvolver aejecutar resume_01.py: preserva freeze/artefactos yrechazaría duplicado.
+Preparar resume_02 bajoenmiendaCPU explícita usando next_rows decheckpoint,
+cacheoriginal+resume01, sin recanonicalizar33431filas ni cambiarhelper/targets.
+No haymodelo/GPU/score/descarga nueva. G0false,T_B*UNKNOWN.
+
+Apéndice CPU posterior, sin alterar receipt de pausa
+Raíz observó CPUworker420.453125s a04:49:10UTC (posterior al log260.734).
+InicioOS04:41:45.5523428UTC; la pausa ya estaba verificada a04:51:34.417267UTC.
+Conafinidad1CPU, tiempoCPUworker<=wall entreinicio yverificación: cota redondeada
+589s, NO mediciónfinal. RESUME_01_CPU_BOUND.json documenta evidencia/alcance.
+Reservando además5s, quedan almenos3006s delcapnuevo3600. Próximo resume02
+puede fijar3000sCPU para las14049filas pendientes sin reiniciar ese presupuesto;
+auditarantes el checkpoint ypreservar sourceaudit. CPUoriginal591.375 aparte.

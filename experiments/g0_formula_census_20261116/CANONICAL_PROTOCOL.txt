@@ -1,0 +1,70 @@
+G0-B5 fase3B curación: antes de interpretar texto nuevo
+17 noviembre2026UTC. AMENDMENT_CPU_02_PHASE3B precede transporte ycuración.
+
+Universo yorden
+TODAS257924filas ya fijadas por ROW_CENSUS/selected_smiles_ranges.npy, incluidas
+14410statusUNKNOWN. Orden source_row creciente, sin seleccionar por fórmula
+nueva, masa, matches, facilidad de cómputo ni muestras. Los mismos20targets
+B3 ya fijados; leer sólo sus tokensraw/métricos, no espectros/reservas/SMILES.
+No aprendizaje, puntuaciones, modificaciónB* ni fuentes nuevas.
+
+Integridad antes de química
+Verificar receipt/hash cuerpo concatenado, planprivado yfuentes3A, versión13,
+257924filas ysegmentos enteros. Reconstruir cada texto mediante mapa dedestino
+de10011rangos: ambos extremos deben caer enel mismo rango, bytesexactos ysin
+overread añadido al texto. El overread de transporte nunca se interpreta.
+Congelar protocolo,código,helper,parser,recibos,diccionario,flags ytargets antes
+de decodificar. Hashes originalesfases1/2/3A se preservan.
+
+Métrica exacta yaliases
+ASCII estricto sinstrip/reparación, no redondear ni reserializarSMILES. Usar
+tools/metric_key.py sin modificaciones,RDKit2026.03.3: plain_key(original) y
+metric_key(original) como en la fuente delcontrato. Todasfilas son examinadas,
+incluso errores delíndice. None/empty/no válido/exception/decodefailure se
+guardan UNKNOWN; jamás positivos por igualdad deNone. La comparación principal
+es source_metric==target_metric. Cruces ambos tokens target contra source_raw
+y source_metric se reportan porseparado, uniónconservadora sin dobleconteo.
+No se necesita abrir claves publicadas pc_ik14 nuevamente: derivarrawdirecto
+de texto original; el censo dekeys publicado anterior permanece separado.
+
+Cache operacional
+Se permite reutilizar un cálculo SOLO cuando el byte-string completo fuente
+es idéntico (clavecache=bytes, nohash truncado ni fórmulacompartida). Igualdad
+debytes se comprueba por el diccionarioPython. Se conserva resultado por CADA
+fila, sus IDs/estado/razón ysegmento hash, aunque química se calcule una vez.
+Cache de esta fase exclusivamente; no reutilizar targetSMILES ni evaluaciones.
+
+Auditoría de composición
+Para toda molécula parseable, contar directamente todos los átomos Z!=1 en
+TODOSlos componentes, ignorando isotopía/carga, sin limpiar ni eliminar sales.
+Dummy/queryatoms Z=0→composiciónUNKNOWN. Comparar con firma declarada por la
+entrada S64 del diccionario cuando parserestricto puede interpretar ésta.
+Usar classify del parserfijado, manteniendo vacío/sintaxis/truncaciónUNKNOWN.
+Una discrepancia se reporta ydebilita el supuesto de exclusión poríndice;
+no se corrige/reasigna fórmula ni se omite lafila, yun positivo métrico exacto
+continúa válido. Concordancia sólo de filas seleccionadas no certifica que
+105.6Mfilas excluidas estén correctamente anotadas. Conteos por status/razones.
+
+Recursos ysalida
+CPU3B nuevo<=7200s incluyendo plan+descarga+curador+auditoría; base histórica
+58.265625s separada. AfinidadCPU1,RAM<1.8GiB,descargascurador0,GPU0,$0.
+Guarda antes decadafila yantes de nueva canonicalización cerca7180s, margen
+para salida/auditoría. Si no cabe, conservar cache/progreso y marcarresto
+UNEXAMINED_UNKNOWN; ninguna nueva ampliación automática. Evitar que duplicación
+de filas multipliqueidentidades, pero contabilidad total siempre porfila.
+
+Todos textos, claves, firmas, matches individuales ysource_rows en data/
+ignorado. Público sólo conteos,hashes, cobertura,recursos ylimitaciones.
+Auditoría posterior reproducecoverage/cruces/denominadores desdeartefactos,
+sin llamarhelper otra vez. Ninguna ausencia natural/global certificada, incluso
+si no haymatches en toda selección. G0false,T_B*UNKNOWN,alineacióníndice abierta.
+
+Protección técnica adicional antes de ejecución
+launch_canonical.ps1 supervisará el PID real comunicado por os.getpid, nonce,
+starttime yparentCIM, no sólo el redirector .venvPython. ACK yafinidadCPU1 antes
+de acceso fuente; jobmemory delworker despuésACK. Watchdog externo cada250ms
+computa CPUworker+redirector+supervisor yCPU3Btransporteprevia, cortando cerca
+7190s del nuevo presupuesto7200. Encola ninguna molécula adicional después de
+la guarda interna7180. Handshakes/recibo/logs privados, resumen sóloagregado.
+Si el watchdog actúa, líneas privadas completas se conservan; no interpretar
+salida incompleta comoausencia. No altera códigoquímico ni límites RDKit.

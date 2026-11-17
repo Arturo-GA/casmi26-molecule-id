@@ -240,3 +240,47 @@ Las filas vacías se conservan; sólo sus cuerpos de longitud cero no cuestan
 transferencia en la curva. La curva no elige un gap operativo ni lee SMILES.
 Alcance: geometría de acceso; no identidad, normalización o ausencia certificada.
 PASS comunicado a Large, Public y raíz antes de la descarga autorizada.
+
+FASE3B TEXTOS: PASS ESTÁTICO ANTES DE LA DESCARGA
+download_smiles.py SHA256:
+aa00d91740c9194f08c8c3561fd849e053fb0c80a16ca866f4fd31b287ed1bc9
+make_smiles_plan.py SHA256:
+648c7bd55b69b64be58b8949254d1cb31cdaf566ee1930fd55a17a5659cd4144
+PHASE3B_PROTOCOL.txt SHA256:
+6bd8ef8b49fc693ac36342b9721823e59be296eee6bb1384f17a0f763ece995e
+Plan sobre el mapa de offsets previamente verificado, sin leer textos. Exige
+cobertura de segmentos completos de las 257,924 filas, incluyendo UNKNOWN;
+el overread no modifica la población. El cambio de offsets i8 a bytes uint8
+elimina correctamente la restricción de alineación múltiplo de ocho.
+La descarga hereda el ledger privado y CPU de 3A; reserva 27,608,777 bytes
+antes de la red, dando cargo global 776,723,379 bytes. Repite controles de
+206, rangos, tamaño, ETag/generation y ausencia de reintentos. Sólo finaliza
+con todos los requests y bytes; fallos conservan reservas/parciales.
+El cliente no decodifica ni canonicaliza textos, no lee targets y no hace
+selección química. PASS comunicado antes del body. Revisión de código y
+hashes exclusivamente; no ejecuté red ni datos.
+
+PORTÁTIL KAGGLE CPU: PASS FINAL ANTES DE SUBIDA PRIVADA
+Paquete final MANIFEST SHA256:
+657ee23708de3e0d07d06b9f69da90ad8419e6f7ce769b992a19e14902795ce4
+Runner SHA256:
+170032d9117179588c1025cc4ab78bc5860297159429e5a71225f8b0b5c765cd
+Notebook SHA256:
+d2288f6cd0238a173a34fb56a511278dfb291ab48ca1d6f266db76566ef91730
+Se revisó build_portable/protocolo/runner/bootstrap y se verificaron de forma
+independiente tamaño y SHA de los siete archivos del MANIFEST final. El
+directorio sólo contiene esos archivos, manifiesto y metadata de Kaggle.
+Payload: 257,924 filas completas/14,410 status UNKNOWN, 12,972,198 bytes de
+textos prescritos sin overread, 299 registros S64 referidos y 20 tokens target.
+No estructuras objetivo, espectros, pesos ni reservas adicionales.
+El notebook embebe exactamente el runner revisado: igualdad byte a byte y
+AST verificados, junto con hashes de notebook/metadata. Es privado, GPUfalse,
+TPUfalse e internetfalse; sólo anexa el paquete privado y el wheel RDKit.
+Wheel compatible 2026.3.3 offline; helper/parser fijados por SHA, RDKit2026.03.3
+y cinco fixtures sintéticos de paridad antes de interpretar fuentes reales.
+Conserva conteos por fila, UNKNOWN, cache por bytes exactos y endpoints
+métricos/aliases separados. RLIMIT_CPU y RLIMIT_AS de Linux, afinidad CPU1,
+historia y bootstrap sumados; outputs/checkpoints en /kaggle/working.
+No se ejecutó canonicalización local durante esta revisión. PASS comunicado
+a raíz antes del push; el arranque efectivo debe confirmarse con estado/logs
+de Kaggle antes de apagar la PC. Este PASS no certifica ejecución ni G0.
