@@ -1,0 +1,64 @@
+TC02 — COMPLETO / NO_PASS, BUSQUEDA TRUNCADA EN LOS TRES BRAZOS DOS-PUERTOS
+17nov2026. Todas301 incluidas; ninguna integracion o entrenamiento autorizado
+por este resultado. No se consultaron fallos individuales para generar.
+
+RESULTADO INDEPENDIENTE
+Brazo                 Exactas25/301  Top1 esperado  MRR25
+TWO_COS                          3       0          0.002246480
+TWO_PRIOR                        0       0          0
+TWO_GRAPH                        2       0          0.002135738
+ONE_COS_MATCHED                  2       1/301      0.004152824
+
+TWO_COS recupera tres identidades en tres grupos, debajo de 10/4. Tampoco gana
+cinco netas ni .01MRR sobre cada control. Frente a ONE_MATCHED hay dos rescates
+y una perdida, pero menor MRR y Top1. GRAPH cambia productos en65consultas;
+su eficacia estructural prefijada sigue71consultas con>=13/25anclas cambiadas.
+Los tres aciertos ya estaban en la cobertura historica V589: cero cobertura
+adicional observada. V589 no es B*; no se probo una fusion ejecutable.
+
+CUELLO OBSERVADO ANTES DE VERDAD
+Los TRES brazos TWO agotaron4096propuestas en TODAS233consultas con referencias.
+ONE_MATCHED lo agoto en6. El cap cuenta propuestas antes de scope/masa, no solo
+reconstrucciones. Por ello NO_PASS describe este prefijo truncado, no ausencia
+global de estructuras posibles con la gramatica. No se amplio cap posthoc.
+
+Brazo                  Productos  Listas no vacias  Abstenciones
+TWO_COS                     598              94             207
+TWO_PRIOR                  4087             183             118
+TWO_GRAPH                   584              92             209
+ONE_COS_MATCHED              561             135             166
+Todas las301 permanecen en denominador;56sin referencia y12aductos desconocidos.
+
+PREPARACION EMPAREJADA
+10,163 referencias necesarias:8,107inventariosTC01 reutilizados y2,056nuevos,
+solo la union de anclas y donors congelados. ONE_MATCHED:2,736reglas de4,048
+certificados con ambos endpoints enTC01FIT;708certificados excluidos. TWO:
+6,574reglas canonicas/12,404orientaciones. Misma poblacionFIT, scopes y caps.
+Core>=10 y>=70% tambien en producto para ambos operadores; esta ultima
+condicion diferencia el contrato de TG02 historico, que solo es contexto.
+
+REPARACION TECNICA PRESERVADA
+Intento01 paro tras9registros/1.84375CPU por rechazar una reconstruccion con
+enlace duplicado. CORE congelado ya trataba ese caso como receta invalida;
+el wrapper lo propagaba indebidamente. Captura limitada a reconstruct, sin
+alterar reglas/caps/orden. Balances/delta/masa posteriores siguen fatales.
+Intento02 paso toys y reprodujo EXACTAMENTE los9registros iniciales. Original,
+prefijos, caches, freeze y traceback en attempt01; CURRENT_ATTEMPT apunta2.
+No se abrio verdad antes de1204listas y cache sellados.
+
+COSTE E INTEGRIDAD
+Prep85.921875CPU + intento01 1.84375 + intento02 135.046875 =222.8125CPU.
+Evaluador.578125 + auditor.609375 =TOTAL224.0CPUmedidos,225.0con reserva1s.
+Historicos TC01/TG02 separados; no se recobro recuperacion COS ni inventarios.
+Pico generacion746,262,528bytes (~712MiB), CPU1/GPU0/nube0/descargas0.
+PRODUCTS_FREEZE SHA256:
+e3a28a57d9c26454ad9f89121c6b1ef378d460279eda838a5501fd836c1ad7d2
+Evaluador: experiments/two_port_all301_evaluation_20261117/SUMMARY.json.
+Auditoria PASS integridad/NO_PASS cientifico:
+experiments/two_port_all301_review_20261117/VALIDATION.json.
+
+La siguiente prueba autorizada TC03 cambiara explicitamente la politica de
+presupuesto: poda por imposibilidad exacta antes de contar slots compatibles,
+con los mismos cuatro brazos/ranking/caps/reglas. Sera un diagnostico NUEVO
+de censura computacional, no una senal nueva ni confirmacion independiente.
+Datos/caches privados en data/. Fuentes y protocolo de TC02 quedan inmutables.

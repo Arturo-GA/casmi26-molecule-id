@@ -1,0 +1,11 @@
+Captured from the local tool execution (exit1, sessionless process), 17nov2026.
+Traceback (most recent call last):
+  File "experiments/two_port_all301_20261117/generate.py", line 218, in <module>
+    try:main()
+  File "experiments/two_port_all301_20261117/generate.py", line 192, in main
+    products,reason,attempts,truncated,counts=generate(q,arm)
+  File "experiments/two_port_all301_20261117/generate.py", line 153, in generate
+    text=(core.tc.reconstruct if grammar=='TWO' else core.mass.cuts.reconstruct)(c,rule['Vb'])
+  File "experiments/two_port_composition_20261117/census.py", line 75, in reconstruct
+    a,b=ports[p];assert a!=b and rw.GetBondBetweenAtoms(a,b) is None;rw.AddBond(a,b,Chem.BondType.SINGLE)
+AssertionError

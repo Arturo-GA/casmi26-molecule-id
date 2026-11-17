@@ -2,12 +2,20 @@ CASMI — Estado del 17 de noviembre de 2026
 
 El flujo automático sigue activo en este chat. No apagar la PC.
 
-En curso: TC02 probará la gramática de dos puntos de unión en las
-301 consultas completas. Reutiliza la búsqueda espectral anterior y añade un
-control de un punto de unión aprendido en la misma población FIT. Se preparan
-los cuatro brazos con idénticos límites y sin leer las respuestas para generar.
-La preparación de referencias y vocabularios ya está ejecutándose; el evaluador
-independiente está listo para recibir las cuatro listas completas y selladas.
+TC02 completó sus cuatro variantes sobre las 301 consultas: dos puntos de unión
+cubrió 3 identidades, frente a 2 del control de un punto y 2 del control de
+asociación. Ningún acierto en primera posición; NO_PASS, con auditoría completa.
+Coste local total medido: 224 segundos de CPU, incluidos el fallo y la auditoría.
+Los tres brazos de dos
+puntos agotaron sus 4.096 propuestas en las 233 consultas con referencias.
+Ese límite se aplicaba antes de descartar propuestas incompatibles con la masa;
+el resultado no prueba ausencia de estructuras fuera de ese prefijo.
+
+La siguiente prueba, TC03, está en preparación: descartar incompatibilidad
+exacta de composición/masa antes de contar reconstrucciones, conservando reglas,
+orden, controles y límites 25 referencias / 4.096 reconstrucciones / 25 productos.
+Es un diagnóstico de la censura de búsqueda, no una señal nueva ni confirmación
+independiente. Se ejecutará automáticamente tras fijar protocolo y validarlo.
 
 TC01 terminó: las 41.854 moléculas se analizaron sin casos desconocidos. Sus
 reglas FIT alcanzan 158 objetivos de validación en 67 componentes mediante
@@ -26,8 +34,9 @@ PJ01 (pocos ejemplos ambiguos para su juez). No se ajustaron para rescatar sus
 resultados. El siguiente paso se decide por el cuello medido, sin esperar una
 nueva autorización entre experimentos.
 
-El núcleo de generación de dos puertos pasó sus pruebas artificiales y revisión,
-sin ejecutarlo todavía sobre consultas reales. Hay además un diseño de señal
+El núcleo de generación de dos puertos pasó sus pruebas artificiales y revisión.
+La reparación técnica de TC02 preservó el intento fallido y reprodujo sus nueve
+listas exactamente; el coste de ese intento sigue contabilizado. Hay un diseño de señal
 energética, EC01: aprender cambios entre espectros de distintas energías usando
 el grafo candidato. Sus 8.621 moléculas con múltiples energías acreditan datos
 disponibles; todavía no acreditan una mejora. Se priorizará si existe cobertura

@@ -1,0 +1,79 @@
+TC02 — DOS PUERTOS SOBRE TODAS301, CONTRASTE DE GRAMATICA EMPAREJADO
+17nov2026. Prospectivo antes de generar nuevos productos. CPU local, sin fit.
+
+Universo fijo: TODAS301 de TG02, mismos espectros, aductos, banco completo,
+rankings COS/PRIOR y permutacion GRAPH ya sellados. No volver a calcular COS.
+No leer SMILES/keys/fallos individuales de consultas ni V589 antes del sello
+de cuatro listas por consulta. Desarrollo historico, no nueva prueba ciega.
+
+CUATRO BRAZOS
+TWO_COS primario, TWO_PRIOR, TWO_GRAPH, ONE_COS_MATCHED.
+TWO usa las 6574 reglas FIT de TC01, incluida orbita conjunta de puertos;
+ONE_MATCHED reconstruye vocabulario terminal desde certificados TG01 con
+AMBOS endpoints en el FIT de TC01. Frecuencia por pares dirigidos unicos;
+no se incrementa por cortes/cores/certificados duplicados. No usar TCVAL ni
+otros refs para aprender reglas, aunque sus grafos conocidos sirvan de ancla.
+Las frecuencias y reglas se sellan antes de generar sobre las consultas.
+
+Compartir caps 25 anclas,4096intentos logicos,25productos. Cada opcion UNICA
+(core,Va,Vb,regla canonica) es un intento, incluidas orientaciones diferentes,
+rechazos de masa, carga, scope y producto sin cambio. Orden: frecuencia TRAIN
+descendente y SHA256(core|Va|Vb); anclas y prioridades EXACTAS de TG02.
+No reponer intentos descartados ni buscar otra ancla por ausencia de producto.
+COS y ONE_MATCHED comparten orden espectral; GRAPH conserva referencia i,
+score, adquisicion y contexto de masa observada, cambiando solo grafo j segun
+mapa congelado TG02. Eficacia GRAPH ya fijada71; no adaptar grupos/semilla.
+
+DOMINIO QUIMICO COMUN Y DIFERENCIA HISTORICA
+Core>=10heavy y>=70%, variable1..6, neutral conectado/sin isotopos explicitos,
+radicales ni dummies finales. Aplicar >=70% tambien al PRODUCTO, para AMBOS
+operadores. Criterio autorizado antes de valoresTC02: el TG02 historico no
+aplicaba este ultimo filtro; no atribuir diferencias historicas solo a puertos.
+El contraste causal principal ONE_MATCHED comparte poblacionFIT y este scope.
+Dos puertos se validan mediante core.py TOYS congelado y helpers TC01/TG01:
+renombrado conjunto, todas orientaciones, H/carga/delta completos, reconstruccion
+valida y conectada. Un puerto conserva su corte SINGLE no-ring original.
+No relajar scope por resultados. None no es una identidad ni un acierto.
+
+PREPARACION SIN QUERYTRUTH
+Union EXACTA de COS25,PRIOR25 y donorsGRAPH del ranked_anchors TG02 sellado.
+Reusar cache de dos puertos TC01 de esas referencias. Para faltantes de las
+otras10335 referencias calcular SOLO la union seleccionada, nunca el universo
+entero de nuevo. Reusar one-port TS03 COMPLETE, parent/key y composicion.
+Filtrar indices antes de JSONdecode. Cache de TCVAL puede ser quimica conocida
+de referencia, nunca fuente de vocab/frecuencia. UNKNOWN en cualquier inventario
+necesario impide cierre completo; no tratarlo como falta de productos.
+
+PREFILTRO Y APLICACION
+Cada regla conserva delta elemental firmado calculado desde variables completas
+con H/dummies ignorados; TC01 y TG01 certificaron reconstrucciones de TRAIN.
+Validar schema/orbita/carga y soporte FIT en preparacion. Prefiltro por delta
+antes de reconstruccion, cobrando el MISMO intento y orden. Cache por receta y
+por composicion-query permite ahorrar calculo, no saltar el cap. Verificar
+composicion y masa EXACTAS del producto reconstruido contra la prediccion;
+ninguna formula verdadera de consulta. Masas/aductos observados de TODASvistas,
+contrato siete aductos TG01; desconocido o inconsistente=>abstencion.
+
+Ranking producto=(prioridadanchor,errornormalizadomaximo,menosfrecuenciaTRAIN),
+hash(key|SMILES) solo presentacion/cap. Dedupmetric_key, excluir solo identidad
+del ancla estructural origen. Conservar todas las rutas y aliases de cada
+producto emitido; todo SMILES de representante/alias/ruta debe aparecer con
+la misma key en el cache exacto sellado. Ningun score distingue productos del
+mismo anchor salvo masa/prior congelados. No afirmar novedad de toda la lista.
+
+SELLADO Y EVALUACION
+1204 registros=4x301, incluyendo vacios/abstenciones/truncamientos. PRODUCTS_FREEZE
+enlaza productos/cache/indices con preparacion, rulesFIT,matchedONE,TC01,queryexport,
+TG02anchors/mapping/COS,helpers y codigo. Evaluador independiente abre verdad
+solo despues de validar el sello COMPLETO. No lectura de fallos301 para diseno.
+Puerta: TWO_COS>=10identidades exactas en>=4grupos, ganancia neta>=5coverage25
+Y>=.01MRR25 frente a CADA uno de THREEcontroles, con GRAPH eficaz congelado.
+Reportar Top1,MRR,coverage,rescates/perdidas y abstenciones sobre301. Antiguo
+TG02COS2/301 y V589 son historicos, no controles emparejados ni B*.
+
+RECURSOS
+NUEVA fase<=3600CPU incluye prep+generacion+eval/auditoria; historicos TG02 y
+TC01 separados, sin recobrar COS. Prepguard1200CPU; generacion guard a
+3600-CPUprep-150eval/audit-30margen. CPU1logico2,RAM2GiB,GPU0,nube0.
+Prefijos/cache ante censura, sin imputar productos no examinados como ausentes.
+No nuevos modelos, descargas, umbrales, semillas o ajustes por esta evaluacion.

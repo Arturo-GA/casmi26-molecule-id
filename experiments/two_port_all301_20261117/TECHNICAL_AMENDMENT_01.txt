@@ -1,0 +1,25 @@
+TC02 — REPARACION TECNICA, ANTES DE CUALQUIER VERDAD301
+17nov2026. El intento1 se conserva completo en attempt01/, incluyendo codigo,
+freeze, nueve listas parciales, caches, toys y resumen. Consumo1.84375CPU;
+preparacion85.921875CPU no se repite. Ningun evaluador abrio verdad.
+
+Causa: una sustitucion valida como propuesta puede intentar crear dos veces
+el mismo enlace si ambos puertos del core y de la nueva variable coinciden
+en un mismo par de atomos. reconstruct lo rechaza mediante AssertionError.
+El nucleo congelado core.apply_rules ya clasifica este caso como rechazo de
+reconstruccion; el wrapper optimizado propagaba toda AssertionError como fatal.
+
+Corregir SOLO la captura de AssertionError/ValueError/RuntimeError dentro de
+la llamada reconstruct. El intento se cobra como antes; orden, reglas, caps,
+scope y todas las masas permanecen iguales. Assertions de balance, delta y
+masa DESPUES de reconstruccion siguen fatales. Toy nuevo puramente sintetico:
+core con dos fenilos y dos puertos sobre el mismo carbono; variable CC forma
+ciclopropano valido, variable C intentaria enlace duplicado y debe rechazarse.
+Comprobar tambien equivalencia positiva con core.apply_rules ya congelado.
+
+Reiniciar las mismas1204listas desde cero porque el intento anterior no se
+sello; el prefijo original permanece archivado. Recalculo de9listas cobrado
+como nuevo CPU, sin reset del presupuesto. Campo failed_attempt_cpu_seconds
+separado=1.84375; measured_phase_cpu_seconds suma prep+fallo+procesoactual.
+No ajustar por aciertos o cobertura. Evaluacion sigue bloqueada hasta sello
+completo y validacion de las1204listas/cache.

@@ -1,0 +1,26 @@
+TC02 attempt02 technical repair: PASS before restart.
+Inspected unified diff against preserved attempt01/generate.py, amendment,
+archive receipt, failed summary and evaluator continuity checks. No chemistry
+or private candidate values rerun/read by this review.
+
+Failure: an otherwise countable two-port proposal joins the same pair of atoms
+twice. Frozen CORE.apply_rules rejects that reconstruction. The optimized wrapper
+incorrectly propagated its AssertionError, stopping after9 completed lists.
+
+Repair limits AssertionError capture to the reconstruct call, classifying it as
+RECONSTRUCTION_REJECTED while counting the same attempt. Prior ValueError and
+RuntimeError counter names are preserved. Assertions from neutral_inventory,
+elemental delta, composition, product-core scope and exact mass remain fatal;
+TimeoutError and MemoryError are not swallowed. A synthetic cyclic-source to
+duplicate-bond proposal is checked against the frozen CORE behavior.
+
+The failed attempt's source, protocol, freeze,9-list prefix, caches, toys and
+traceback are archived. New generation must reproduce the first9 serialized
+records identically. Previous1.84375CPU is explicitly added to preparation,
+current worker, guard, seal and summary. Evaluator checks the original/current
+provenance, amendment, exact prefix and CURRENT_ATTEMPT2 before any truth.
+
+No rule, ranking, mass threshold, population, cap, source or endpoint changes.
+Reviewed repaired generate.py SHA256:
+fecb81258ae87c41dbb5cff307607e2614e1e8e8d7aa0c5f53962ebd81ac13cd.
+PASS sent to Large/root for immediate authorized restart.
