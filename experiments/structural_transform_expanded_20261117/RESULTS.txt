@@ -1,0 +1,29 @@
+TS02 — RESULTADO NEGATIVO DE SUFICIENCIA, 17nov2026
+
+COMPLETE_DATA_INSUFFICIENT. No entrenamiento, scores ni GPU. Se examinaron
+los22417textosRAW H+/24000vistas fijados;1texto/vista quedó excluido por el
+aislamiento de desarrollo301. Retenidas22416identidades y23999vistas.
+No UNKNOWN químico ni de descomposición; no censura de tiempo/pares.
+
+1276pares estructurales certificados;371comparten adquisición exacta.
+289pares compatibles train y315núcleos/puertos positivos: falla >=300pares,
+aunque supera >=50núcleos. Hay82pares heldout compatibles; tras roles fijos,
+35de2177queries tienen un anchorpositivo y>=25anchorsnegativos, en32componentes.
+Falla >=100queries aunque supera >=20componentes. Todas2177tienen25negativos;
+el cuello no es ausencia de rivales sino pares positivos compatibles y cobertura.
+No cambiar CE, núcleo, roles ni puerta después de observar estos conteos.
+
+CPU worker310.515625s + pipeline fuente72.734375s =383.25s medidos.
+Auditor independiente PASS:18.15625sCPU, acumulado401.40625s medidos
+(402.40625s contando1s de reserva declarada, no medición).
+Pared worker310.797s; pico working set182042624bytes; unaCPU lógica2.
+Reutilizó4096químicos y4096inventarios exactos. $0, GPU0.
+SUMMARY.json conserva hashes de fuentes, congelación y seis salidas privadas.
+Reproducir en un directorio nuevo de intento, preservando el freeze actual:
+.venv/Scripts/python.exe -B -X utf8 experiments/structural_transform_expanded_20261117/run.py --spectra-receipt
+experiments/allowed_roster_metadata_20261117/HPLUS_EXPORT_SUMMARY.json
+
+Alcance: es insuficiencia del diseño H+ con relación de un corte y adquisición
+exacta; no refuta aprendizaje de transformaciones ni generación estructural.
+TS03 será un experimento nuevo prospectivo con todo el roster y varios aductos,
+sin comparar aductos distintos ni reinterpretar289como300.

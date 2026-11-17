@@ -1,0 +1,32 @@
+{
+  "status": "PREPARED_NO_RETRY_YET",
+  "scientific_change": false,
+  "model_protocol_sha256": "a92f89dfe4e6578febc67d582c067d2136311c612f5fdfa032bd798d679e87be",
+  "original_train_freeze_sha256": "ba7e329be5d218f1f1c682217d4355fa6fa018cd0b8918e2ca8b2d411c7dc559",
+  "first_error": "MemoryError under host commit2GiB; first exception masked by finalizer4MiB allocation",
+  "first_runtime_preflight_completed": false,
+  "first_fit_steps": 0,
+  "first_gpu_wall_upper_seconds": 21,
+  "wall_bound_basis": "stdout creation17:53:52.2371336Z through final stderr17:54:11.7210645Z, rounded upward plus margin",
+  "probe_sha256": "0f4bcb160b46dc9466864210bea8873cc970062124c0207b9c2e7712336a9684",
+  "prior_gpu_wall_upper_seconds": 39.0,
+  "required_encoded_heldout_views": 8902,
+  "encoded_cache_bytes": 223333376,
+  "additional_inputs_bytes": 216779672,
+  "bank_metadata_bytes": 124232192,
+  "score_buffers_bytes": 268435456,
+  "future_memory_allowance_bytes": 1073741824,
+  "observed_probe_commit_bytes": 2627735552,
+  "host_commit_cap_bytes": 5368709120,
+  "cap_rule": "ceil_GiB(1.25*(observed synthetic peak commit + max(1GiB, inputs+bank+encoded_cache+scoring buffers)))",
+  "physical_available_required_bytes": 12884901888,
+  "total_gpu_wall_cap_seconds": 1800,
+  "originals_preserved": true,
+  "changes": [
+    "host memory control only",
+    "39s prior GPU allowance retained",
+    "64KiB SHA streaming",
+    "1MiB emergency error-report reserve",
+    "attempt02 receipts; no original overwrite"
+  ]
+}

@@ -1,0 +1,25 @@
+Fixed non-H+ export for TS03, 2026-11-17, before any new spectrum values.
+
+The TS02 H+ gate failed with289 compatible training pairs and35 eligible heldout
+queries. Do not alter its thresholds or report it as passed. TS03 will examine
+all seven ion forms in the ORIGINAL authorized85,154-row roster, matching the
+same adduct and acquisition within every pair. It is a new conditional scope;
+its data gate, component split and controls are frozen separately before fit.
+
+Reuse the24,000 H+ spectra already exported. Export only the other61,154 rows
+from the pinned metadata index. Select by adduct!=[M+H]+, not chemistry, score
+or successful pair. Preserve every adduct; no conversion to protonated peaks.
+Only allowlisted rows become Python values. No development, new catalogue,
+old model or additional downloads. All original inputs keep their known hashes.
+
+Format is identical to the H+ export with row, spectrum and exact/L1 hashes;
+add original ionization_mode. Invalid spectra remain unusable and invalid CE
+elements remain null, with a flag. No silent row removal. Equal null hashes
+cannot group identities. H+ is not re-read or reserialized.
+
+Use memory_map=False, pre_buffer=False, batches256 and release group buffers.
+CPU1 logical4, memory1.5GiB, CPU300s with safety margin and real-PID watchdog,
+private output<=1.5GiB. The entire export cost is charged to TS03's1800s stage.
+No GPU/fit/score; no automatic rerun. Completion requires exactly61,154 rows,
+exact allowlist coverage and checksums. Prior H+/metadata costs are reported
+as history and are not erased or duplicated as new computation.

@@ -1,0 +1,18 @@
+TS03 — auditoría independiente de predicciones congeladas, 17nov2026.
+Autorización: sólo después de EVALUATION_SUMMARY COMPLETE y cuatro scores sellados
+en attempt02. El evaluador productor ya abrió legítimamente eval_labels.
+
+Recalcular sin importar código del productor: hit@5 esperado mediante combinación
+hipergeométrica, precisión y recall literal; empate exacto, todos los 186 queries.
+Comprobar casos sintéticos por enumeración de permutaciones de frontera. Comparar
+arrays privados, medias, rescates/pérdidas, gate prospectivo y bootstrap de 1000
+componentes con semilla 20261117. Cada query pesa igual; vistas no son réplicas.
+Reagregar diagnósticos por aducto con sus denominadores condicionales separados.
+
+Verificar cadena bundle/train/scores/evaluation y hashes sin abrir pesos, espectros,
+SMILES o datos reservados. La auditoría no vuelve a entrenar ni recalcula química.
+Lectura de metadata y etiquetas opacas de relación TS03; no estructuras query.
+Registro público sólo agregado. Presupuesto nuevo <=60 CPU, una CPU, 1GiB RAM;
+sumar al recibo preflight+evaluación 27.25s, dentro del cap compartido 600s.
+El intento GPU técnico previo (39s) y la memoria ampliada permanecen documentados.
+El resultado no autoriza selección de variantes ni rescate del modelo fallido.

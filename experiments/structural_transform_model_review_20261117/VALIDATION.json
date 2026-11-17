@@ -1,0 +1,105 @@
+{
+  "status": "PASS_INDEPENDENT_FROZEN_METRIC_AUDIT",
+  "signal_gate_pass": false,
+  "decision": "NO_PASS",
+  "queries": 186,
+  "components": 145,
+  "bank_pairs": 160972,
+  "expected_hits": {
+    "FULL": 132.0,
+    "MASS_ACQUISITION": 3.0,
+    "ASSOCIATION_CONTROL": 1.0,
+    "COSINE_1TO1": 146.0
+  },
+  "means": {
+    "FULL": [
+      0.7096774193548387,
+      0.15591397849462332,
+      0.6836917562724015
+    ],
+    "MASS_ACQUISITION": [
+      0.016129032258064516,
+      0.0032258064516129037,
+      0.016129032258064516
+    ],
+    "ASSOCIATION_CONTROL": [
+      0.005376344086021506,
+      0.001075268817204301,
+      0.005376344086021506
+    ],
+    "COSINE_1TO1": [
+      0.7849462365591398,
+      0.179569892473118,
+      0.7724014336917564
+    ]
+  },
+  "comparisons": {
+    "MASS_ACQUISITION": {
+      "gain": [
+        0.6935483870967742,
+        0.15268817204301044,
+        0.667562724014337
+      ],
+      "rescues": 129,
+      "losses": 0,
+      "rescue_components": 108,
+      "net_expected_hits": 129.0,
+      "gate": true
+    },
+    "ASSOCIATION_CONTROL": {
+      "gain": [
+        0.7043010752688172,
+        0.15483870967741903,
+        0.67831541218638
+      ],
+      "rescues": 132,
+      "losses": 1,
+      "rescue_components": 110,
+      "net_expected_hits": 131.0,
+      "gate": true
+    },
+    "COSINE_1TO1": {
+      "gain": [
+        -0.07526881720430108,
+        -0.02365591397849463,
+        -0.08870967741935484
+      ],
+      "rescues": 7,
+      "losses": 21,
+      "rescue_components": 7,
+      "net_expected_hits": -14.0,
+      "gate": false
+    }
+  },
+  "boundary_tie_queries": {
+    "FULL": 0,
+    "MASS_ACQUISITION": 7,
+    "ASSOCIATION_CONTROL": 0,
+    "COSINE_1TO1": 0
+  },
+  "adduct_query_counts": [
+    56,
+    0,
+    23,
+    0,
+    4,
+    26,
+    78
+  ],
+  "bootstrap_reproduced": true,
+  "toy_enumeration_cases": 5,
+  "cpu_seconds": 0.5625,
+  "prior_cpu_seconds": 27.25,
+  "cpu_total_with_one_second_reserve": 28.8125,
+  "memory": {
+    "working_set_bytes": 62328832,
+    "peak_working_set_bytes": 66383872,
+    "private_commit_bytes": 85155840,
+    "peak_private_commit_bytes": 88657920
+  },
+  "freeze_sha256": "c32bf560a2b45fbbce3b20230830e6b775783cfff39fb10aae5b4c905be41a5c",
+  "chemistry_or_training_calls": 0,
+  "gpu_used": false,
+  "cloud_usd": 0,
+  "scope": "186 conditional queries, not full 5031, CASMI, B*, or structure generation"
+}

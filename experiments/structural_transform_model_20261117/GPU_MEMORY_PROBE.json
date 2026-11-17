@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "real_data_read": false,
+  "optimizer_steps": 0,
+  "controls": {
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 1,
+    "original_mask": 2,
+    "process_memory_limit_bytes": 8589934592,
+    "process_memory_limit_enforced": true
+  },
+  "pid": 9424,
+  "available_physical_before": 26573713408,
+  "selected_host_commit_cap_bytes": 4294967296,
+  "observed_peak_private_commit_bytes": 2627735552,
+  "cap_rule": "ceil_GiB(1.25*observed_peak_private_commit)",
+  "available_physical_after": 25530867712,
+  "records": [
+    {
+      "working_set_bytes": 495091712,
+      "peak_working_set_bytes": 495095808,
+      "private_commit_bytes": 896589824,
+      "peak_private_commit_bytes": 896589824,
+      "stage": "framework_imported",
+      "cuda_peak_allocated": 0,
+      "cuda_peak_reserved": 0
+    },
+    {
+      "working_set_bytes": 521302016,
+      "peak_working_set_bytes": 521306112,
+      "private_commit_bytes": 916422656,
+      "peak_private_commit_bytes": 916422656,
+      "stage": "cuda_initialized",
+      "cuda_peak_allocated": 0,
+      "cuda_peak_reserved": 0
+    },
+    {
+      "working_set_bytes": 688570368,
+      "peak_working_set_bytes": 688574464,
+      "private_commit_bytes": 1313669120,
+      "peak_private_commit_bytes": 1313685504,
+      "stage": "model_created",
+      "cuda_peak_allocated": 541696,
+      "cuda_peak_reserved": 2097152
+    },
+    {
+      "working_set_bytes": 1537712128,
+      "peak_working_set_bytes": 1537716224,
+      "private_commit_bytes": 2530177024,
+      "peak_private_commit_bytes": 2530217984,
+      "stage": "synthetic_train_batch64_backward",
+      "cuda_peak_allocated": 150705152,
+      "cuda_peak_reserved": 157286400
+    },
+    {
+      "working_set_bytes": 1581391872,
+      "peak_working_set_bytes": 1581395968,
+      "private_commit_bytes": 2627735552,
+      "peak_private_commit_bytes": 2627735552,
+      "stage": "synthetic_cached_pair_batch256",
+      "cuda_peak_allocated": 150705152,
+      "cuda_peak_reserved": 195035136
+    }
+  ],
+  "wall_seconds": 20.014999999999418,
+  "cpu_seconds": 19.6875,
+  "gpu_wall_seconds": 17.812000000001717,
+  "prior_attempt_gpu_wall_upper_seconds": 21.0,
+  "cumulative_gpu_wall_upper_seconds": 39.0
+}

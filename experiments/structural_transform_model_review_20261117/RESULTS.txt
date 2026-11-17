@@ -1,0 +1,27 @@
+TS03: AUDITORIA INDEPENDIENTE PASS; PUERTA CIENTIFICA NO_PASS.
+
+Se reprodujeron desde los cuatro scores congelados attempt02: 186 queries,
+145 componentes, 160972 pares del banco completo, todos los denominadores,
+empates neutrales, métricas por query/aducto y bootstrap de 1000 componentes.
+FULL: 132/186 hit@5, precisión@5 0.1559139785, recall literal 0.6836917563.
+COSINE_1TO1: 146/186, precisión 0.1795698925, recall literal 0.7724014337.
+FULL frente a COS: 7 rescates, 21 pérdidas, neto -14; diferencia hit -0.0752688172
+y precisión -0.0236559140. La puerta prospectiva falla frente al control COS.
+MASS_ACQUISITION: 3/186; ASSOCIATION_CONTROL: 1/186. Ganar a ambos no compensa
+la comparación fallida con COS. No se propone retocar o integrar esta red.
+
+Las tres corridas documentan la misma secuencia de exposición de pares/vistas,
+2000 pasos y protocolo/modelo/common intactos. La reparación técnica attempt02
+preserva 39s GPU previos; recibo total 167.625s GPU de los 1800 autorizados.
+Se verificaron hashes; no se abrieron pesos ni se repitió química/entrenamiento.
+Cinco casos sintéticos validan empates por enumeración independiente. Hay siete
+queries con empate en frontera MASS; cero en FULL/ASSOC/COS. Las vistas y los
+diagnósticos por aducto no se contaron como moléculas independientes.
+
+Auditor CPU 0.5625s, preflight+evaluación 27.25s; total con reserva 1s =28.8125s
+del cap600. Pico residente 66383872B. GPU0, red0, gasto0 en esta auditoría.
+FREEZE SHA c32bf560a2b45fbbce3b20230830e6b775783cfff39fb10aae5b4c905be41a5c.
+
+Alcance: recuperación condicional de una relación certificada en 186 de 5031
+queries heldout con al menos un análogo editable disponible. No es recuperación
+global de estructuras, ganancia CASMI/B*, ni prueba de generación o C natural.

@@ -1,0 +1,66 @@
+TS03: COMPLETE / NO_PASS. 2026-11-17.
+
+The fresh spectral relation model does not beat the fixed strong comparator.
+On the same complete acquisition-compatible anchor bank for 186 eligible queries
+in 145 heldout components, FULL obtains 132/186 hit@5 (70.9677%) and 15.5914%
+precision@5. Exact maximum-weight one-to-one modified cosine obtains 146/186
+(78.4946%) and 17.9570%. FULL rescues 7 queries and loses 21: net−14 queries,
+−7.5269 percentage points hit@5 and−2.3656 points precision@5. Descriptive
+paired component-bootstrap 95% intervals for the differences are[-13.0689,-2.2463]
+and[-3.8494,-0.9725] percentage points, respectively. The prospectively fixed
+dominance gate therefore fails. No blending, checkpoint selection, retuning or
+adduct selection was performed after seeing these results.
+
+FULL exceeds the same-bank metadata-only MASS_ACQUISITION control (3/186 hit)
+and ASSOCIATION_CONTROL (1/186). This shows information in spectra relative to
+those fixed controls, but not incremental retrieval benefit beyond modified
+cosine. The target remains an operational certified terminal-substitution
+relation, not experimentally demonstrated reactions or successful structure
+generation. The seven adduct diagnostics are descriptive overlapping strata;
+no favorable stratum replaces the aggregate endpoint.
+
+Coverage: the full census contained 52,189 identities/85,142 views; training
+provided 1,958 acquisition-compatible positive pairs and 1,785 core signatures.
+The strict hard-negative construction retained 1,954 positive pairs/1,782 cores,
+with 2,890 positive and 11,352 negative acquisition-context examples. Eight
+contexts lacked four negatives in the fixed mass bins. No distant fallback
+was used. The label-permutation control changed 2,302 positive labels (79.654%)
+and the same number of negatives while preserving block prevalence.
+
+Evaluation is conditional on an editable reference being available:186 of 5,031
+heldout query identities were eligible. The reference pool contains 5,304 heldout
+anchors; ALL compatible anchors were scored (118–2,313 per query), totaling
+160,972 identity pairs and 212,384 view pairs. All compatible views are averaged,
+with no best-view or top-K preselection. Top 96 retains 98.5131% intensity on
+average across source views;40,496 views are truncated, minimum retained
+intensity 13.3888%. These fixed limits were not retuned. Split closure and full
+1,452-view development exclusion were checked in the separate curator audit.
+
+Execution: three fresh arms, exactly 2,000 steps each, identical initialization
+seed, uniform pair/view exposure sequence and common BCE positive weight.
+All three pair_view_exposure_sha 256 values match. Heldout labels were opened
+only after all four score arrays were frozen. The final scores, metrics and
+per-query artifacts remain private under data/; only aggregate results are
+public. No historical reserve, development 301 scores, external catalogue,
+retired weights, Kaggle submission or cloud rental was used.
+
+Technical continuation: the initial 2GiB host-commit limit failed during GPU
+runtime preflight before any optimizer step. Its freeze and logs are intact.
+A synthetic no-data probe measured 2.448GiB peak commit and 1.473GiB resident.
+The authorized attempt02 uses a 5GiB host cap derived from measured allocation,
+input/bank/cache/scoring allowances and 25% margin, while preserving scientific
+code and adding 39s prior GPU allowance. Actual completed GPU-wall upper bound
+including first attempt and probe is 167.625s of 1,800s. Final attempt peak resident
+is 2,108,047,360 bytes, peak commit 2,976,600,064 bytes. Preflight/exact-cosine plus
+evaluation consumed 27.25 CPU seconds of 600; the independent audit is additional.
+
+Authoritative receipts: PREFLIGHT_SUMMARY.json; GPU_MEMORY_PROBE.json;
+attempt02/TECHNICAL_AMENDMENT.json; attempt02/TRAIN_SUMMARY.json;
+attempt02/SCORES_FREEZE.json; attempt02/EVALUATION_SUMMARY.json.
+Independent score audit PASS: structural_transform_model_review_20261117/
+VALIDATION.json reproduces all score metrics, gates, paired bootstrap intervals
+and adduct strata, with no weights or fitting. Audit CPU 0.5625s; preflight,
+evaluation and audit total 27.8125s (28.8125s including its 1s accounting margin).
+
+No claim of B* improvement, CASMI generalization, natural catalogue novelty,
+or the global uselessness of learning spectral relations follows from this pilot.

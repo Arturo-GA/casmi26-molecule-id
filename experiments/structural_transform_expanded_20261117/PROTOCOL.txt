@@ -1,0 +1,63 @@
+TS02 — ÚNICA AMPLIACIÓN H+ TRAS PUERTA TS01 INSUFICIENTE
+17nov2026. Congelación antes de nueva química; censo/curación, aún no predictor.
+Justificación medida: TS01 produjo56pares estructurales/17compatibles y sólo
+15paresfit/2queriesapartadas. No cambiar la relación, CE o puertas para rescatarlo.
+
+Universo: TODAS las24000filas [M+H]+/22417textosRAW del roster85154 permitido,
+exportado en allowed_roster_metadata_20261117/data/roster_metadata.jsonl,
+SHAe64ab37afac02890d9ea6fae3b9ee6d38c9f9d8a8e59c293917f5deeeee6bc4e.
+Fuente Enveda180/timsTOF. Ignorar flags legacy_validation como partición nueva;
+no leer otros aductos, mapas globales500, reservas ni pesos. La expansión no
+redefine TS01 ni transforma su resultado negativo en éxito retrospectivo.
+
+Identidades: helperlocal tools/metric_key.py SHA
+1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681,
+RDKit2026.03.3. Guardar rawkey,metric_key,Murcko de padre tautómero canónico
+según el contrato local. No afirmar enumeración exhaustiva de tautómeros.
+Reusar química FS01 sólo de entradas estructurales completas(no pool_only),
+y sólo para textosRAW idénticos. Completar cualquier campo ausente. Cache
+nuevo persistente por texto; fallo/None=>UNKNOWN, sin inventar identidad.
+Excluir identidades, rawaliases y Murcko de301 mediante artefactos FS01 ya
+existentes exclusivamente para exclusión; no leer sus scores ni rankings.
+Acíclicos: único Murcko vacío, excluido si aparece entre esas301. Cache FS01
+no es una biblioteca de entrenamiento adicional. Deduplicar metric_key y
+seleccionar representanteRAW por menor SHA256('TS02|representative|'+raw).
+
+Espectros: sólo export de las24000filas H+ permitidas, preparado por raíz con
+Arrowbatch256 y selección de filas antes de materialización Python. Verificar
+recibo/hash. Preservar todos los espectros utilizables de cada identidad.
+Rechazar toda identidad con duplicado espectral exacto/L1 de FS01dev_queries;
+esa lectura es exclusivamente de exclusión. Calcular duplicados entre nodos
+TS02 para DSU. No calcular cosenos, scores o métricas de recuperación.
+
+Relación idéntica a TS01: canonicalizar grafo padre completo sin estéreo,
+sin enumerar otros tautómeros. Un corteSINGLE noanillo entre átomospesados;
+dos componentes, núcleo>=10pesados y>=70%del padre, variable1..6pesados.
+Puerto marcado [1*], no Hcaps; reconstruir EXACTAMENTE el canonicalSMILES
+del padre desde núcleo+variable. Igualdad de core+puerto entre dos identidades
+con variable diferente certifica la relación operacional. No demuestra reacción
+real ni resuelve CID. Reusar descomposición TS01 sólo con parentgraph EXACTO,
+con sus hashes/certificados; no reusar índices, adquisición o particiones.
+
+Compatibilidad idéntica: H+usable, instrumentoigual no vacío casefold,
+unidades eV y tupla CE finita no negativa, no vacía e idéntica tras ordenar.
+No promedio stepped, no equiparar metadata ausente. DSU por identidad/key,
+grafo padre canónico, Murcko, espectro exacto/L1 y núcleo+puerto compartido.
+Todo antes del split; negativos se forman después dentro de la partición.
+SHA256 COMPLETO('TS02|split|'+menor_key_componente)mod5==0→heldout,resto→train.
+Rol heldout: SHA256COMPLETO('TS02|role|'+key)mod2==0→anchor,resto→query.
+Pares inversos y tríadas no cruzan componentes. Ninguna query es referencia.
+
+Puerta SIN CAMBIOS:>=300parejas train compatibles,>=50núcleos/puertos positivos
+train;>=100queries heldout en>=20componentes, cada una con>=1anchorpositivo
+y>=25anchorsnegativos compatibles. Negativo significa no tener la relación
+certificada de ESTE operador, no ausencia de toda transformación. UNKNOWN
+estructural/identidad impide aprobar fit; censuraCPU no es DATA_INSUFFICIENT.
+
+Recursos NUEVOS faseTS02:1200sCPU acumuladas incluyendo export raíz y auditoría;
+reservar100s auditor y100s export/supervisión. Worker<=1000sCPU,guard990s,
+CPU1lógico2 si disponible, memoria2GiBhard,0GPU/$0. Max500000pares distintos:
+alcanzarlo=>TECH_INCOMPLETE/UNKNOWN, no recortar resultados para pasar puerta.
+Cache por químico/padre completado; conservar toda censura/intento. No alterar
+umbrales por resultados. Si pasa, se podrá preparar predictor/controles con
+otra congelación y coordinaciónGPU; este protocolo no inicia entrenamiento.

@@ -1,0 +1,20 @@
+All-adduct spectral exclusion for the SAME permitted301 development identities.
+2026-11-17. Curation only; no scores, labels, fitting or protected199 spectra.
+
+Allowed IDs are exactly the keys of FS01/data/dev_groups.json (opaque groups).
+Filter molecule_id before materializing other columns from the pinned original
+development Parquet. Only numeric spectra/precursor/adduct are read, solely to
+compute exact and L1 sorted float64 hashes. No molecular structure, formula,
+metric truth, candidate or model is accessed. This closes the scope gap left
+by the833 H+ views retained in FS01; it does not create new development queries.
+
+Save aggregate hash sets privately, never identity-level observations publicly.
+TS03's running census stays frozen. Before model inputs, compare every retained
+identity's cached hashes to these sets. Zero new matches leaves its split intact;
+otherwise preserve the original census and recompute exclusions/components from
+cached structures under a separate receipt, before any model scores. No new
+chemistry or tuning is justified by this operation.
+
+CPU cap30seconds, CPU1 logical4, memory512MiB. Charge measured cost to TS03.
+No automatic rerun, no GPU/network. Freeze code/protocol/input hashes before
+values. Validate301 distinct selected IDs and all their available views.

@@ -1,0 +1,70 @@
+TS03 — PUERTA DE DATOS SUPERADA; TODAVÍA SIN SEÑAL PREDICTIVA MEDIDA
+17nov2026. COMPLETE_GATE_PASS y COMPLETE_BUNDLE_NO_MODEL_SCORES.
+
+Universo fijado85154vistas/52193textosRAW de los7aductos del roster permitido.
+Exclusión por identidad/alias/Murcko301 retira4textos/12vistas. Quedan52189IDs y
+85142vistas;0UNKNOWN químico/parent y0censura. Reuso exacto22417químicos y
+22416inventarios. Se verificaron210979descomposiciones con puerto/reconstrucción.
+
+7396pares estructurales certificados;2393compatibles por aducto+instrumento+CE
+idénticos.1958pares train/1785núcleos positivos, frente a puertas300/50.
+435pares heldout compatibles. Roles fijos:5304anchors y5031queries;
+186queries con>=1anchorpositivo y>=25negativos, en145componentes, frente100/20.
+Todas5031queries tienen25negativos; el subconjunto186 es evaluación CONDICIONAL
+a existencia de un análogo certificado en el banco, no cobertura global.
+DSUtotal30525componentes, tamaño máximo479; ningún cambio de seed/puerta.
+
+Aducto             vistasfuente  parescompatibles  train  heldout
+[M+CH2O2-H]-             18948              741    598      143
+[M+Cl]-                   1626               35     35        0
+[M+H]+                   24000              371    312       59
+[M+K]+                     315                0      0        0
+[M+NH4]+                  3475               12      6        6
+[M+Na]+                  12426              346    283       63
+[M-H]-                   24364              919    753      166
+No sumar estas columnas como pares únicos: algunas parejas tienen más de un
+aducto compatible. La unión2393 cuenta cada pareja una sola vez. H+total371
+es igual aTS02; su nuevo reparto312/59 procede de la particiónTS03, no de una
+ganancia química. No se eligieron los aductos por estos resultados.
+
+CONTROL POSTERIOR DE AISLAMIENTO, PREVIO A FEATURES
+El censo usó inicialmente833vistasH+ de desarrollo para el filtro espectral,
+además del aislamiento por identidad/alias/Murcko de todas301. La enmienda
+BUNDLE_PROTOCOL, congelada antes de comparar, verificó luego los hashes exactos
+yL1 de TODAS1452vistas de las mismas301, exportadas por raíz sin estructuras ni
+scores. Cero coincidencias entre52189IDs retenidas; población/split invariables.
+ALL_VIEW_DUPLICATE_CHECK.json acredita ese resultado, sin reinterpretar el
+freeze original ni afirmar lectura de reservas.
+
+BUNDLE CONGELADO
+data/bundle contiene4NPZ ymanifest, sinSMILES/fórmulas/fingerprints para modelo.
+Todas85142vistas elegibles; top96fijo trunca40496vistas. Intensidad retenida
+media0.98513126 y mínimo0.13388816: la media alta no elimina la pérdida severa
+en algunas vistas. No ajustar96 por este diagnóstico. metadata15 preserva
+igualdad exacta de adquisición por separado. Todos los puertos positivos
+train están en core_offsets/core_ids opacos; heldoutlabels en archivo separado.
+ManifestSHA29c8269685e7877077e4e8c5800a6256d2e0091ca5e97d24651fff28ad165cfd.
+
+RECURSOS ANTES DEL AUDITOR INDEPENDIENTE
+Censo628.125CPU + nuevoexport34.28125 + hashexport3010.734375 + bundle21.3125
+=684.453125sCPU medidos. Reserva150s auditor y10s margen dentro1800s. ExportH+
+histórico72.734375 separado, sin cobrarlo nuevamente. CPU1lógica2, pico censo
+369217536B/pico bundle448512000B, GPU0/$0. Sesiones38551y77886 exit0.
+SUMMARY/BUNDLE_SUMMARY preservan hashes y límites. El auditor aporta su recibo
+independiente; no inventar tiempo de revisión estática.
+Auditoría final PASS en structural_transform_multiadduct_review_20261117:
+34.90625CPU adicionales; total fase719.359375CPU medidos, o720.359375 contando
+1s de reserva explícita del auditor. Gates,DSU,aductos,hashes ybundle verificados
+sin abrir eval_labels ni recanonicalizar química.
+Pico del auditor750383104B; no volvió a extraer top96 de los arrays originales.
+
+SIGUIENTE PASO AUTORIZADO
+Comprobar negativos difíciles, eficacia de permutación y coste del banco entero
+antes de entrenar el predictor fresco de relaciones espectrales. Pasar esta
+puerta demuestra que hay ejemplos suficientes bajo este diseño; no demuestra
+que el modelo aprenda señal, supere B*, genere moléculas nuevas ni identifique
+estructuras ausentes de bases de datos. TS01/TS02 siguen siendo insuficientes.
+
+REPRODUCCION desde raíz, en un nuevo directorio de intento preservando freezes:
+.venv/Scripts/python.exe -B -X utf8 experiments/structural_transform_multiadduct_20261117/run.py --spectra-receipt experiments/allowed_roster_metadata_20261117/OTHER_ADDUCT_SUMMARY.json
+.venv/Scripts/python.exe -B -X utf8 experiments/structural_transform_multiadduct_20261117/build_bundle.py

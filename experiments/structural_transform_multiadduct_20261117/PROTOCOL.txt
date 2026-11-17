@@ -1,0 +1,70 @@
+TS03 — RELACIONES ESTRUCTURALES CON TODAS LAS VISTAS DEL ROSTER PERMITIDO
+17nov2026. Congelación antes de nueva química; censo, aún sin predictor.
+
+Motivo: TS02 H+ encontró289pares train y35queries elegibles, insuficientes bajo
+puertas300/50/100/20. Aquí cambia el universo de vistas de modo explícito:
+TODAS las85154filas del roster original permitido, sin elegir aductos por acierto.
+No relajar relación, CE ni puerta; no recuperar TS02 como un resultado positivo.
+Archivo metadata SHAe64ab37afac02890d9ea6fae3b9ee6d38c9f9d8a8e59c293917f5deeeee6bc4e.
+Fuente Enveda180/timsTOF; los flags legacy_validation no definen el split nuevo.
+No reservas/mapas globales500/pesos, sin nuevos downloads.
+
+CURACION Y REUSO
+Helperlocal metric_key SHA1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681,
+RDKit2026.03.3; misma canonicalización métrica/Murcko que TS02. No afirmar
+exhaustividad tautomérica. Reusar cache TS02 sólo por textoRAW EXACTO con todos
+los campos, comprobar su SUMMARY/FREEZE/hashes; completar sólo textos nuevos.
+Reusar inventario de cortes sólo si parentcanonicalSMILES EXACTO coincide,
+con misma química de TS01. No reutilizar índices, particiones ni adquisición.
+Cache persistente por químico/padre terminado; cualquier fallo queda UNKNOWN.
+Exclusión301: mismos artefactos FS01, sólo aislamiento de identidad/rawaliases,
+Murcko y duplicado espectral exacto/L1; unión conservadora de raw/metric tokens.
+Acíclicos son un único grupo Murcko vacío. No leer métricas/rankings301.
+La caché dev_queries contiene833vistasH+ conservadas, no todas las vistas
+originales301: el filtro espectral sólo cubre esas833. El aislamiento de todas
+las identidades301 procede de key/rawaliases/Murcko; no afirmar cierre espectral
+multivista completo del desarrollo301 por esta caché.
+Dedup por metric_key; representanteRAW mínimo SHA256('TS03|representative|'+raw).
+
+VISTAS Y ADUCTOS
+Reusar export H+24000filas ya validado; export raíz separado de las61154filas
+restantes. Validar recibos COMPLETE, hashes y cobertura exacta disjunta85154.
+Mismos arrays/precursor/acquisition que fuente; ninguna conversión aH+.
+Adduct string exacto no vacío como parte de la firma de adquisición, junto a
+instrumento no vacío casefold, unidades eV y tupla CE ordenada, no vacía,
+finita/no negativa. Metadata ausente no es compatible. Stepped nunca promediado.
+Comparar sólo MISMO aducto, instrumento y CE; el censo por identidad puede unir
+evidencia de múltiples vistas, pero un par cuenta una sola vez para la puerta.
+Reportar conteos por aducto además de la unión, sin sumar la misma pareja varias
+veces. Duplicados espectrales se agrupan entre todas las vistas y aductos.
+Conservar aducto y precursor originales para todo futuro modelo; no asumir que
+la diferencia de m/z sea diferencia neutral con aductos multímeros/carga distinta.
+
+RELACION Y PARTICION
+Un corte SINGLE noanillo entre pesados, dos componentes, core>=10pesados y
+>=70%del padre, variable1..6pesados. [1*] marca el puerto sin Hcaps.
+Reconstrucción exacta del canonicalSMILES padre completo sin estéreo; mismas
+isotopía/carga/conectividad. Igual core+puerto con variable distinta certifica
+esta relación operacional, no una reacción química real ni mecanismo CID.
+Todas las descomposiciones admisibles se conservan, sin seleccionar por espectro.
+DSU antes de roles: metricdedup, padreexacto, Murcko, todosduplicados y core+puerto
+compartido. Todaslasvistas de identidad están en un nodo. Inversos/tríadas no
+cruzan split. SHA256 COMPLETO('TS03|split|'+minkeycomponente)mod5==0 heldout;
+resto train. Heldout SHA256COMPLETO('TS03|role|'+key)mod2==0 anchor,resto query.
+Todo el banco anchor queda fijo. Query no puede ser su propia referencia.
+
+PUERTA FIJA
+>=300pares compatibles train,>=50núcleos/puertos positivos train;
+>=100queries heldout elegibles en>=20componentes, cada una con>=1anchorpositivo
+y>=25anchorsnegativos compatibles. Negativo significa ausencia de ESTA relación
+certificada de un corte, no de toda transformación. Desglose por aducto sólo
+descriptivo; no elegir subconjunto después. UNKNOWN químico/parent bloquea fit;
+alcanzar500000pares o censuraCPU => TECH_INCOMPLETE/UNKNOWN, no negativo completo.
+
+RECURSOS
+Fase nueva1800sCPU TOTAL: worker + export NUEVO raíz + auditoría150s reservada;
+guard worker=1800−CPUexportnuevo−150−10segundos de margen. ExportH+ histórico
+se registra separado, sin cargarlo por segunda vez. CPU1 lógica2, RAM2GiBhard,
+GPU0/$0. Comprobar límite dentro de loops; persistir intentos/caches parciales.
+Sólo si pasa puerta se congelarán features/predictor/controles antes del fit.
+No hay autorización metodológica para elegir aducto/CE/seed por resultados.

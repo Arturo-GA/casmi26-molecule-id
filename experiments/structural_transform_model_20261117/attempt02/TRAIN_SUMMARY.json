@@ -1,0 +1,54 @@
+{
+  "status": "COMPLETE_ALL_ARMS_AND_SCORES",
+  "heldout_labels_opened": false,
+  "arms": {
+    "FULL": {
+      "steps": 2000,
+      "wall_seconds": 42.38999999999942,
+      "last_training_loss": 0.09702854603528976,
+      "weights_sha256": "e2937e76246cb6e61a3772939ddcd2d6c610e415a2415166564412e56e95b1ad",
+      "pair_view_exposure_sha256": "b8ea6ce41966eb8d524002b7220cb5108886095664ccbddf4fbd579aebfdf819",
+      "global_positive_weight": 3.9280276816608994
+    },
+    "MASS_ACQUISITION": {
+      "steps": 2000,
+      "wall_seconds": 6.813000000001921,
+      "last_training_loss": 1.1822729110717773,
+      "weights_sha256": "cbf77b07efdee812e7ffd436d20e066a74577278b2a95c39cb1d2ad034a3d734",
+      "pair_view_exposure_sha256": "b8ea6ce41966eb8d524002b7220cb5108886095664ccbddf4fbd579aebfdf819",
+      "global_positive_weight": 3.9280276816608994
+    },
+    "ASSOCIATION_CONTROL": {
+      "steps": 2000,
+      "wall_seconds": 42.23500000000058,
+      "last_training_loss": 0.5587682723999023,
+      "weights_sha256": "2bcd2110a8d20351c068acacf64803cac83971e92466970faf5f449a8c4cef81",
+      "pair_view_exposure_sha256": "b8ea6ce41966eb8d524002b7220cb5108886095664ccbddf4fbd579aebfdf819",
+      "global_positive_weight": 3.9280276816608994
+    }
+  },
+  "runtime_preflight": {
+    "training_steps_per_arm": 2000,
+    "full_step_seconds": 0.01950000000003153,
+    "mass_step_seconds": 0.0019583333334291333,
+    "encoder_seconds_per_view": 6.119791666492347e-05,
+    "cached_pair_seconds_per_view": 5.07812500008716e-05,
+    "required_heldout_views": 8902,
+    "remaining_wall_projection_safety1p75_plus60": 254.38162369962262,
+    "timing_labels_used": false,
+    "timing_views_partition": "TRAIN",
+    "pilot_parameters_retained": false,
+    "gate_pass": true
+  },
+  "cpu_seconds": 131.453125,
+  "total_wall_seconds": 131.79699999999866,
+  "gpu_wall_seconds": 167.625,
+  "prior_gpu_wall_upper_seconds": 39.0,
+  "memory": {
+    "working_set_bytes": 1855315968,
+    "peak_working_set_bytes": 2108047360,
+    "private_commit_bytes": 2886008832,
+    "peak_private_commit_bytes": 2976600064
+  },
+  "train_freeze_sha256": "4b6bc364978838ff822eda270b371a7cb3d66ef3a16ba06f06d83b1b630d529f"
+}

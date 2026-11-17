@@ -1,0 +1,49 @@
+TS03 — EXPORT DEL BUNDLE, CONDICIONADO A LA PUERTA DE DATOS
+Fijado antes de construir features o entrenar. No cambia el censo congelado.
+
+Se requiere SUMMARY COMPLETE_GATE_PASS, gate_pass=true y hashes inmutables de
+run/protocol/inputs/outputs. Antes del bundle, verificación separada contra los
+hashes exactos/L1 de TODAS las vistas de las mismas301 identidades permitidas.
+Fuente privada data/dev_all_adduct_hashes.json del export permitido,
+SHA0706a2e40bbdad2d81188859fb0d12023d764cc748d7907f2c137cf22d70585f;
+1452vistas,301IDs,0invalid; export0.734375CPU adicionales a la fase nueva.
+Congelar código/protocolo/recibo antes de leer los hashes o probar coincidencias.
+La verificación se permite aunque la puerta original falle; en tal caso nunca
+se construye el bundle y el resultado de insuficiencia permanece intacto.
+Si alguna identidad retenida colisiona con ese conjunto, NO generar bundle:
+conservar censo y exigir nueva partición explícita desde caches sin repetir
+química ni mirar scores. Si no hay colisiones, el split permanece idéntico.
+
+Modelo recibe índices opacos, nunca SMILES, fórmula, fingerprints, key o core.
+Usar todos los espectros utilizables con adquisición elegible de cada identidad.
+AcquisitionID conserva instrumento casefold, literal aducto, CE tuple completa
+ordenada y eV. No unir aductos distintos ni promediar energías. Orden views por
+fila fuente ascendente; identidad y split se conservan exactamente del censo.
+
+Por vista top96 intensidad descendente, desempate m/z e índice original;
+después ordenar por m/z e índice original. Normalizar intensidades retenidas
+aL1; guardar fracción retenida frente a intensidad total y número original de
+picos. No tocar96 en función de resultados. m/z float64, intensidades float32,
+mask bool. Usar precursor original sin corregir aducto.
+
+acquisition_meta[A,15]:4primeras CE/100 con padding0, longitudCE/8, indicador
+stepped, instrumento timsTOF, instrumento otro, onehot7aductos en ordenlex.
+La igualdad de adquisición conserva cualquier CE adicional aunque la codificación
+numérica sólo incluya las4primeras. adduct_id por vista se guarda para controles.
+
+identity_metadata: componentint, split0train/1heldout, role0fit/1anchor/2query,
+evaluation_queries = exactamente las queries elegibles congeladas por censo.
+Primario condicionado a esas queries contra TODO el banco anchor compatible;
+preservar denominador de todas las queries, no presentar cobertura condicionada
+como recuperación global. Ningún topK del banco.
+
+train_labels: TODOSlospares compatiblesTRAIN, pair_component y ragged
+core_offsets/core_ids que conservan TODOSlosnúcleos/puertos certificados porpar.
+core_ids sólo para contar la diversidad efectiva del ajuste, nunca feature.
+eval_labels separado con todospares compatiblesHELDOUT, no abrir en trainer.
+Tres modelos frescos y controles pertenecen al MODEL_PROTOCOL del otro agente;
+este export no entrena ni calcula scores.
+
+Recursos dentro de la misma fase1800CPU, restando censo+exportnuevo+auditorías
+ya medidas, reservando150s auditor y10s margen. CPU1lógica2, RAM2GiBhard,GPU0.
+Guardar hashes de todas las entradas yNPZ, CPUreal y denominadores de vistas.

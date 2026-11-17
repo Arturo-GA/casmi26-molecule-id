@@ -1,0 +1,110 @@
+TS03 predictor of certified operational local-substitution relations.
+Prospective model contract, 2026-11-17. Fresh weights only; no FS01/retired weights.
+
+TS02's H+ census failed its unchanged data gate (289 train pairs/35 queries),
+so no TS02 model was fitted. The authorized TS03 continuation uses the same
+85,154-row permitted roster with all seven observed adducts, jointly grouped.
+Execution requires the separate structural_transform_multiadduct census
+to finish COMPLETE_GATE_PASS, gate_pass=true, with its reviewed immutable source
+and partition hashes. No model executes if that data gate fails. No historical
+reserve, 301 development query, global protected identity map or external
+catalogue is allowed. The earlier FIT4096 TS01 gate is not sufficient.
+
+The structural target is exactly the certified terminal-substitution relation
+of the census, including every admissible core+port alternative. It is not
+generic cosine similarity, experimental reaction truth or molecular identity.
+Components close identity, canonical graph, spectral duplicates, Murcko and
+shared core+port before splitting; all pair endpoints remain in their partition.
+
+Private NPZ contract from the curator (no SMILES reach the model):
+spectra.npz: mz[V,96]float64, intensity[V,96]float32, mask[V,96]bool,
+precursor[V]float64, identity[V]int32, acquisition[V]int32,
+acquisition_meta[A,15], adduct_id[V], retained_intensity_fraction[V], original_peak_count[V].
+Top96 by decreasing intensity, ties by m/z then original index, then sort by
+m/z. Normalize retained intensities to L1. Report censored peak/intensity
+fractions before fit, never change96 based on scores.
+Acquisition equality retains the complete tuple: instrument, exact adduct, sorted CE
+tuple and eV. The numeric metadata vector contains the first four CE values/100,
+tuple length/8, stepped indicator, timsTOF indicator and other-instrument indicator,
+followed by seven adduct one-hot coordinates in the curator-frozen lexical order.
+No peak or precursor is converted to H+; direct/shift comparisons use actual m/z
+within the same adduct and complete acquisition tuple.
+This encoding never substitutes for exact acquisition equality.
+identity_metadata.npz: component[N], split0train/1heldout,
+role0fit/1anchor/2query, evaluation_queries[Q] fixed by the census.
+train_labels.npz: compatible TRAIN positive_pairs[P,2], true pair_component,
+core_offsets[P+1]/core_ids ragged preserving every certified core signature.
+eval_labels.npz stays closed to preflight/training and is opened only by the
+final evaluator after all four score arrays are frozen.
+
+Training examples use acquisition-compatible real spectrum pairs. Four hard
+negative references per positive/context are chosen only among TRAIN identities
+not related under ANY certified port. Require the same exact acquisition and
+same fixed bins floor(mean precursor/20Da), floor(abs precursor difference/5Da).
+Within that block sort by difference in absolute precursor difference, then
+reference precursor distance, then fixed hash. No farther-mass fallback.
+Canonicalize unordered identity pairs and deduplicate inverse/duplicate examples.
+Report positive/context groups lacking four negatives. The effective fitting
+set must still contain300 distinct positive pairs and50 distinct certified cores;
+otherwise DATA_INSUFFICIENT_HARD_NEGATIVES and no fit.
+
+ASSOCIATION_CONTROL retains all real spectra and metadata. It permutes binary
+pair labels once, seed20261117, within exact-acquisition/20Da-mean/5Da-difference
+blocks, preserving prevalence in every block. No spectrum is transplanted onto
+a different precursor. Before fit require at least100 positive-to-negative label
+changes and >=50% of true positive examples changed. Record both label flips and
+unchanged blocks; index permutation alone is not effectiveness. No alternative
+seed or looser block is tried. Failure is CONTROL_INSUFFICIENT, not no signal.
+
+Fixed network: shared peak encoder width64, two Transformer layers, four heads,
+feedforward128, GELU, dropout0; inputs are mass/neutral-loss Fourier coordinates
+and intensity. Weighted mean and max pool each spectrum. Symmetric pair features
+include sum/absolute difference/product of pooled embeddings, learned context
+similarities on direct and precursor-shifted peak matches, and declared mass/CE
+metadata. Direct/shift masks use max(0.01Da,10ppm*larger peak mass).
+MLP128→64→1 predicts the local-relation logit. No structure, formula, source ID,
+retention time, identity, component or popularity is an input feature.
+
+Three fresh learned arms, same initialization seed20261117 and final-step-only
+selection: FULL; MASS_ACQUISITION (spectral feature blocks zero, same head);
+ASSOCIATION_CONTROL (same FULL network with the frozen altered labels).
+Each uses2000 AdamW steps, batch64, lr3e-4, weight_decay1e-4, uniform
+sampling of the SAME fixed training-example rows and view draws in all three
+arms. BCE uses the common global positive weight Nnegative/Npositive, identical
+because the association control preserves prevalence. A sequence hash verifies
+identical pair/view exposure across arms. This prelaunch clarification replaces
+arm-dependent balanced sampling, which would also alter exposure in the control.
+No tuning, early stopping by heldout results,
+checkpoint selection, pretrained weights or heldout-label access.
+
+Fourth comparator: exact maximum-weight one-to-one modified cosine on the SAME
+top96 peaks, using sqrt(L1 intensity), union of direct/precursor-shift match
+windows and Hungarian assignment. No peak or edge is counted twice.
+
+Inference scores the EXACT eligible evaluation_queries frozen by the census,
+against EVERY acquisition-compatible reference identity in the full frozen
+heldout anchor bank, with no candidate top-K preselection. Average over
+ALL compatible view pairs for each query/reference identity pair, identically
+in all arms. No best CE/view selection. Preserve all heldout query and reference
+denominators, and report which fixed queries qualify for primary evaluation.
+This is retrieval conditional on a known editable reference being available,
+not unconditional coverage of all heldout molecules. Report per-adduct diagnostics
+using the same fixed views, without treating seven adducts as independent trials.
+
+Resources: preflight, exact-cosine bank and their audit share600 CPU seconds,
+one CPU, RAM<=2GiB. Before fit, hash-select a fixed timing batch without heldout
+labels, estimate full-bank work with a safety factor and check memory; never
+truncate the bank to meet cost. Training plus learned scoring have a30-minute
+local GPU wall budget starting at first CUDA use. Budget exhaustion means
+INCOMPLETE, not an adverse scientific result. No cloud or new downloads.
+
+Primary retrieval@5 means probability of finding ANY certified editable anchor
+among five ranks (hit@5); also report literal positive-anchor recall@5 and
+precision@5. Use equal query weights and neutral expected metrics for ties.
+Report bootstrap intervals by whole components (1000replicates, seed20261117),
+all arms, strict rescues/losses and full candidate counts. Intervals are descriptive.
+The frozen signal gate requires FULL to gain >=0.10 hit@5 and >=0.05 precision@5
+over EACH of MASS, ASSOCIATION_CONTROL and modified cosine; at least10 strict
+additional successful queries, net expected-hit gain>=10, spanning>=4 components,
+against each comparator. This remains separated public development, not blind
+CASMI validation, B* superiority or success at generating a modified structure.

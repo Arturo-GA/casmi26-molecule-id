@@ -1,0 +1,13 @@
+TS03: auditoría independiente del censo y bundle PASS; puerta de datos superada.
+
+52,193 textos originales, 52,189 identidades retenidas y 85,142 vistas de los siete aductos fijados. Se confirmaron cuatro exclusiones por identidad/alias/Murcko, ningún UNKNOWN y cero coincidencias de los hashes retenidos contra las 1,452 vistas de las mismas 301 identidades excluidas. La población y partición del censo permanecen iguales.
+
+Desde descomposiciones ya certificadas se reconstruyeron 7,396 pares estructurales y 2,393 compatibles en adquisición. La unión contiene 1,958 pares train y 1,785 núcleos/puertos train; las cifras por aducto se verificaron sin sumarlas como pares independientes. Hay 186 queries elegibles en 145 componentes, entre 5,031 queries heldout totales. El experimento de recuperación es condicionado a la disponibilidad de un anchor editable, no cobertura global de esas 5,031 moléculas.
+
+Se verificaron representantes, filas permitidas, unión de aliases, DSU por parent/Murcko/core/duplicados, split y roles mediante SHA256 completo, parejas, negativos compatibles y las puertas originales. El bundle conserva el mapeo exacto de identidad/precursor/aducto/adquisición, normalización y máscaras, así como todas las etiquetas de núcleo de TRAIN. eval_labels.npz sólo se verificó por hash y no se decodificó. No se recalculó química ni la extracción top96 desde los picos originales.
+
+Esta aprobación establece que existen datos y un contraste definido para probar aprendizaje de relaciones; todavía no demuestra una señal aprendida, generación de estructuras ni mejora CASMI/B*.
+
+Fase nueva hasta bundle, incluido el hash-only: 684.453125 s CPU. Auditor: 34.90625 s. Con reserva final de 1 s: 720.359375 s <1800. Pico del auditor: 750,383,104 bytes, una CPU, límite 1 GiB, sin GPU. La auditoría de datos consume la reserva de preparación, no el presupuesto de evaluación del predictor.
+
+Evidencia: VALIDATION.json y FREEZE.json.

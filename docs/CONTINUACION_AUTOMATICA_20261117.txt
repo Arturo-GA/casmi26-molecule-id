@@ -54,3 +54,71 @@ El censo químico y de pares TS02 está ejecutándose. Tope total1200sCPU:
 worker1000+preparación72.734375+reserva auditor100, dentro del límite.
 Modelo/controles se preparan en paralelo; todavía no hay entrenamientoTS02.
 La ampliación tiene un cuello medido y no depende de otro permiso del usuario.
+
+CIERRE TS02 Y CONTINUACIÓN TS03
+TS02 terminó sin UNKNOWN:22416identidades/23999vistas retenidas;1276parejas
+estructurales y371compatibles;289train/315núcleos,35queries/32componentes.
+La puerta sigue sin superarse. Auditoría PASS; no se entrenó un modelo TS02.
+Fase383.25sCPU; auditor18.15625s más reserva1s =402.40625s, dentro de1200.
+
+TS03 es una prueba condicional de alcance más amplio: todas las siete formas
+iónicas del MISMO roster85154, siempre comparando el mismo aducto, instrumento
+y tupla CE dentro de cada pareja. No se convierten espectros aH+, no se eligen
+aductos después por resultado, ni se cuentan siete réplicas independientes.
+Conserva las puertas300pares/50núcleos/100queries/20componentes y agrupación
+por identidad/Murcko/core/duplicados ANTES del nuevo split TS03.
+Reutiliza toda química/decomposición exacta ya calculada; no ajusta TS02.
+
+Exportadas únicamente las61154vistas noH+ pendientes:0inválidas/0CEfaltante,
+34.28125sCPU,385MBpico; las24000H+ se reutilizan. Presupuesto NUEVO TS03:
+1800sCPU incluyendo export, curación/censo, bundle y reserva auditor150s.
+Los costes de TS02 quedan como historia, no se borran ni se cobran otra vez.
+El modelo y sus controles tienen un contrato aparte:600sCPU para preflight/
+coseno/auditoría y30minGPUlocal para ajustes+scores, sólo tras puerta de datos.
+
+Se añadió exclusión hash-only de TODAS las1452vistas de las mismas301IDs ya
+autorizadas,0.734375sCPU, sin estructuras/verdades/scores/199reservadas. El
+censo TS03 en marcha conserva su freeze original; antes del bundle una revisión
+separada comprueba si hay nuevos matches. Si los hay, conservar el censo y
+reconstruir exclusiones/componentes desde cachés bajo enmienda, antes de fit.
+Si no hay, queda acreditada la invariancia del split con el cierre multivista.
+El trabajo continúa automáticamente; guardar/push no es condición de parada.
+
+CIERRE TS03 Y SIGUIENTE EXPERIMENTO TG01
+TS03 superó la puerta de datos:52189identidades/85142vistas,1958parejasTRAIN,
+1785núcleos;186queries elegibles en145componentes, sobre5031queries totales.
+Las1452vistas de exclusión301 no añadieron coincidencias; split invariante.
+Curación/bundle/auditoría720.359375sCPU incluida reserva1s, dentro de1800.
+
+Se entrenaron desde cero tres brazos de2000pasos cada uno. La primera prueba
+de arranque encontró insuficiente el límite técnico de2GiB de commit, antes
+de cualquier paso optimizador. El intento02 conservó datos/modelo/semilla/
+pasos, midió el entorno y usó5GiB; no se descartó coste ni evidencia del fallo.
+GPU acumulada167.625s incluyendo primer intento y sonda, dentro de30min.
+Las exposiciones de filas/vistas fueron idénticas en los tres brazos.
+
+Resultado auditado:FULL132/186 hit@5,coseno146/186,MASS3,ASSOCIATION1.
+FULL frente coseno:7rescates/21pérdidas,neto-14;precision@5 .155914 frente
+.179570. NO_PASS: no integrar, mezclar ni reajustar este modelo. CPU preflight,
+evaluación y auditoría28.8125s con reserva1s, dentro de600s.
+La señal espectral sí permite recuperar referencias editables con el coseno;
+ese resultado NO demuestra generación ni mejora sobre B*.
+
+TG01 se inició como prueba generativa independiente: aplicar reglas TRAIN de
+sustitución terminal a referencias conocidas ordenadas por coseno. Se conserva
+el protocolo inicial del vocabulario y una enmienda prospectiva de fase2 explica
+por qué continúa con coseno pese al resultado negativo del modelo aprendido.
+Vocabulario:1958paresTRAIN,3043padres decodificados,4756certificados dirigidos,
+3170reglas Va->Vb y1785cores;3.546875sCPU,pruebas sintéticas PASS.
+No se decodificaron los otros49146registros parent para construir reglas.
+
+Cinco brazos fijados:COSINE principal,MASS,ASSOCIATION,PRIOR_MASS yFULL sólo
+diagnóstico. Mismo operador y topes25anchors/4096intentos/25productos porquery;
+no se accede a la estructura objetivo para generar. Se sellan las cinco listas
+antes de comparar identidades. Puerta:>=10identidades exactas en>=4componentes
+y>=5ganancias netas de cobertura frente a CADA uno de los tres controles.
+PresupuestoTG01:1800sCPU incluidos vocabulario/generación/evaluación/auditoría,
+RAM2GiB,GPU0. No confundir una exclusión artificial del split con ausencia
+natural en catálogos, ni afirmar que todos los productos son ajenos al FIT/BANK.
+Estado: generación/evaluación en preparación activa, aún sin resultadoTG01.
+Gasto nuevo en nube:US$0. El flujo continúa al terminar cada etapa.
