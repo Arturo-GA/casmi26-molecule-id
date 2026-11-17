@@ -1,0 +1,51 @@
+TC01-GCORE — APPLICATION ENGINEERING WITH SYNTHETIC MOLECULES ONLY
+17 November 2026. No dataset enumeration, learned model or population generation.
+
+Implement apply_rules(anchor_smiles, decompositions, canonical_rules, *,
+observations=None, metric_cache=None, guard=...). Decompositions are supplied
+core/variable strings (optionally core_components); rules use TC01 Va/Vb,
+frequency_train_pairs and optional port_orbit. No query/target structure,
+target identity, gold formula, scores or labels are accepted.
+
+Load ONLY pinned source helpers: TC01 census 524322a0a10c614ff6b8f8591169d5c70
+cab2013cd98d26440e371c0fee34b26; original one-port a8924f0c313654b6e35c410738bc
+02007fead25d5b5a27cd5d1a1df561d7a71a; TG01 generator 75aca716a22f4282238aebf355
+66fc4622d176a903cef5862d06d9d0d7b94175; metric helper 1e0382afba554c23d35771205
+ae1c35976617ceee32c9d2ab639e3013d883681. RDKit exactly 2026.03.3.
+Never execute their main functions or inspect their caches/dictionaries.
+
+Validate supplied anchor/decompositions by exact reconstruction under TC01.
+Jointly normalize the core/variable port gauge and retain every orientation.
+Expand each canonical rule into BOTH simultaneous global label permutations.
+Match its source variable to the supplied decomposition, never canonicalize
+source and target port labels separately. A symmetric source variable and
+asymmetric core/target variable may yield TWO different products: retain both.
+Duplicate rule records never increase frequency. Preserve all distinct paths.
+
+Verify complete elemental inventory INCLUDING H and charge before/after;
+delta(variable) must equal delta(parent), with no H-capping convention.
+Check the neutral exact mass delta independently from the signed composition.
+If observed precursor/adduct pairs are provided, use unchanged TG01 seven-
+adduct mass_context/ion_mz, electron correction and max(0.01Da,10ppm) tolerance.
+All observations must agree. No H+ conversion or gold formula filtering.
+
+Deduplicate only valid 14-letter keys from the pinned official-local helper.
+Cache by exact product SMILES. Unknown keys are reported separately, never
+equal to the anchor or another None. Merge all raw aliases and unique paths;
+choose a deterministic representative, without a scientific ranking or topK.
+Output scope is the SUPPLIED decompositions, not a complete anchor inventory.
+The API itself does not certify FIT provenance; a future caller must pin a
+TC01 gate-passing vocabulary/partition and enforce its own population budget.
+
+Meaningful synthetic checks: asymmetric core + symmetric source gives two
+distinct products; simultaneous port swap invariance; symmetric-core duplicate
+orientations merge but preserve paths; true tautomer aliases merge correctly;
+duplicate rules do not inflate frequency; malformed ports and mismatching
+anchor rejected; unmatched rule produces no product; seven-adduct mass and
+known mass-conflict/unknown-adduct abstention; unknown metric keys never match;
+no forbidden target/gold keyword accepted; no input mutation.
+
+Freeze code/protocol/helpers BEFORE toy chemistry. CPU1 <=30 seconds TOTAL,
+RAM <=1GiB, GPU0, network0. Real PID and enforced controls recorded. No new
+scoring, real rule files, datasets or 301/186 labels are accessed. This engine
+does not authorize a population experiment if the running TC01 gate fails.

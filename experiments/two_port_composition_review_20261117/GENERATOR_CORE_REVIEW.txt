@@ -1,0 +1,36 @@
+TC01-GCORE independent static review: PASS.
+Reviewed frozen core.py/test_core.py/PROTOCOL.txt and existing toy receipts.
+No molecular code imported or rerun; no datasets, rule dictionaries, spectra,
+query structures, labels or generated population candidates opened.
+
+The source-variable lookup expands BOTH simultaneous orientations of each
+canonical rule. Thus a symmetric Va has two matching oriented targets when Vb
+is asymmetric; an asymmetric core can retain two different products. Core and
+variable normalization stays joint. A symmetric core can merge both products
+without discarding their distinct paths. Duplicate input records do not alter
+frequencies or multiply identical paths. Source/template dictionaries are not
+mutated.
+
+Valid metric keys alone group products. Exact-text aliases and all unique paths
+remain attached to each key, including keto/enol aliases and their separate
+frequencies. An unknown anchor key abstains; unknown product keys are counted
+and excluded, never interpreted as one shared None identity. Edits equivalent
+to the anchor under the metric are explicitly excluded.
+
+Mass filtering accepts measured precursor/adduct fields only. Missing optional
+observations (None) explicitly means no mass filter, not a successful mass test;
+an empty supplied observation list, unknown adduct or inconsistent masses
+abstains through the unchanged TG01 contract. Complete elemental/H and charge
+balance and neutral exact-mass differences are checked on accepted products.
+
+This API is unranked and covers only supplied decompositions. It neither proves
+exhaustive generation nor certifies FIT-vocabulary provenance. A future caller
+still needs the population gate, immutable vocabulary/split and resource budget.
+The toy PASS cannot override an insufficient or incomplete TC01 census.
+
+Independently verified source/protocol/helper SHA256 pins and existing nine
+passing toy groups; no additional chemistry run needed. Existing execution:
+0.375CPU s, 51,200,000 bytes peak resident, one CPU, RAM1GiB, zero GPU/network.
+Core SHA256 6ebe8b0e07b16de5f63bf5ced21dc4a23d0cface42fe445a38a1131f565b38d6.
+Toy FREEZE SHA256 a865891905cc9708dcb7300d673f8bff073d94e9e439d67a833a62191f938cee.
+No material fix or rerun requested.

@@ -1,0 +1,92 @@
+TC01 — COMPLETO / GATE_PASS DE OPORTUNIDAD ESTRUCTURAL
+17nov2026. No se entreno modelo ni se midio ranking espectral.
+
+RESULTADO QUE HABILITA LA SIGUIENTE PRUEBA
+Un vocabulario de sustituciones de dos puertos aprendido SOLO en FIT alcanza
+158 identidades de validacion en 67 componentes mediante pares que el operador
+de un puerto no representaba. Supera los minimos prospectivos 100/20. FIT aporta
+2,238 pares compatibles y 3,682 cores, por encima de 300/50. Todos los 41,854
+parents prescritos se enumeraron; cero UNKNOWN y ninguna censura de CPU/cortes.
+
+Este es un TECHO CON VECINO CORRECTO PROPORCIONADO. Hay 7,129 identidades VAL;
+158/7,129 es 2.22% del universo VAL antes de elegir roles de ancla/consulta.
+No es recall de recuperacion, cobertura generativa Top25 ni acierto de un juez.
+No autoriza afirmar ganancia CASMI/B*, novedad natural o identificacion fuera
+de cualquier base de datos. Habilita una prueba generativa sin oracle de ancla.
+
+POBLACION, INVENTARIO Y PARTICION
+Entrada: TODOS los 41,854 IDs split0 TS03, sin restringir a endpoints de pares
+terminales. Orden SHA fijado antes de valores. Se omitieron del JSONdecode los
+10,335 parents fuera de ese universo. Ningun dato301, pico, score ni modelo
+retirado se leyo. Solo identity/acquisition numericos para compatibilidad.
+
+41,854 inventarios completos; 41,853 tienen alguna descomposicion admisible.
+3,793,868 pares de enlaces examinados; 693,396 descomposiciones orientadas.
+666,929 cores distintos, 11,798 compartidos por varias identidades.
+Se conservaron todas las orientaciones validas, conectividad, H/carga y grafo
+exactos; ningun H-cap ni tautomerizacion independiente de fragmentos.
+Los cores pueden ser un bloque conectado o dos flancos unidos por la variable.
+
+Cerrar componentes heredados y nuevos cores produjo 21,228 componentes;
+el mayor contiene 6,834 identidades. Split por SHA de componente, sin reequilibrar:
+FIT 34,725 identidades; VAL 7,129. Ningun core ni componente atraviesa el split.
+Vocabulario exclusivamente FIT: 6,574 reglas dirigidas, identificadas modulo
+intercambio GLOBAL conjunto de etiquetas. Soporte por pares dirigidos unicos;
+las multiplicidades de cortes/cores/orientaciones no inflan frecuencias.
+
+PARES Y TRANSFERENCIA
+Pares estructurales dos-puertos: 8,754.
+Ya representables por un-puerto: 1,971.
+Exclusivos del operador dos-puertos en este contrato: 6,783.
+Compatibles FIT: 2,238, incluidos 1,661 exclusivos dos-puertos.
+Compatibles VAL: 335, incluidos 252 exclusivos dos-puertos.
+Certificados compatibles con todas sus alternativas: 6,151.
+
+VAL contiene 670 direcciones de pareja compatibles. Reglas FIT alcanzan 264
+direcciones y 245 targets unicos contando todos los pares dos-puertos.
+Restringido a relaciones no representables por un-puerto: 168 direcciones,
+158 targets y 67 componentes. La ausencia un-puerto se cotejo contra inventarios
+TS03 COMPLETE de las MISMAS identidades, sin limitarse a la lista de pares
+preseleccionados ni abrir labels de otros universos.
+
+DIFERENCIA RESPECTO A E08/SL05
+No se intenta reconstruir un objetivo conocido mediante reconexiones de un
+inventario fijo de atomos de la semilla. Se extraen bloques intercambiables con
+DOS correspondencias de puerto y cambios elementales observados en FIT; una
+regla puede cambiar la composicion conservando el resto del grafo. En esta
+fase las estructuras TRAIN permiten certificar las relaciones y el techo;
+su utilidad sin ese oracle permanece pendiente. Fragmentar/indexar pares
+moleculares es un metodo conocido, no una invencion de este proyecto.
+Antecedente primario: https://pubmed.ncbi.nlm.nih.gov/20121045/ .
+
+SIGUIENTE DECISION
+Preparar generacion con todos los queries de un split anchor/query VAL fijado
+por hash, sin filtrar por tener certificado, regla transferible o target en
+los productos. Vocabulario FIT sellado; referencia conocida y observaciones
+de masa/aducto, nunca grafo/formula verdadera de consulta. Mantener la evaluacion
+con vecino correcto como techo separado. No entrenar un juez para sustituir
+la comprobacion de cobertura y recuperacion real.
+
+PRUEBAS, INTEGRIDAD Y RECURSOS
+Toys PASS: conector O/N, puente de anillo, renombrado global de puertos, orden
+de atomos, rechazo de puerto duplicado y transferencia de una variable
+asimetrica aprendida en core simetrico a dos productos de core asimetrico.
+Cada descomposicion real reconstruye exactamente su parent; cada certificado
+comprueba delta elemental completo firmado, incluidos H y carga.
+
+Sesion 87823, exit0; CPU worker 1,445.0625 s, pared 1,486.078 s.
+Pico working set 253,702,144 bytes (aprox242 MiB). CPU1; GPU0; nube0; descargas0.
+Techo fase 1,800 CPU incluye auditoria150 y margen20. Auditoria independiente
+PASS en experiments/two_port_composition_review_20261117/VALIDATION.json:
+reprodujo conteos, DSU, split, soporte FIT y techo VAL sin quimica ni picos.
+Auditor CPU 16.75 s; total medido 1,461.8125 s, con reserva1s 1,462.8125 s.
+FREEZE SHA256:
+6bea2a9f0e0d37f7864407905cc2360c6bb9c52fcc07103a98094bd37bfcf3df
+fit_rules.jsonl SHA256:
+0dbccadf3a9828749f4ada6fefb6917310136bdcd2db1d0d5a9164426f6b1926
+SUMMARY contiene hashes de cache, SQLite, pares, particion y techo VAL.
+
+Comando usado desde raiz: .venv\Scripts\python.exe -B -X utf8
+experiments/two_port_composition_20261117/census.py
+No reejecutar sobre el freeze existente. Datos/caches estan en data/ privado;
+para reproducir conservar entradas fijadas y usar una copia de trabajo limpia.

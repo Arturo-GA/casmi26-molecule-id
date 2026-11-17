@@ -1,0 +1,33 @@
+TC01-GCORE — PASS_SYNTHETIC_ONLY, 17 November 2026
+
+Reusable core.py implements apply_rules(anchor_smiles, decompositions,
+canonical_rules, *, observations=None, metric_cache=None, guard=...).
+It consumes TC01 Va/Vb/frequency_train_pairs/port_orbit records and supplied
+core/variable decompositions; no target structure, key or gold formula input.
+
+Nine synthetic check groups passed on the first run. In particular:
+- A symmetric source variable on an asymmetric core retains BOTH distinct
+  products from the two compatible target orientations.
+- Global relabeling and duplicated input records leave the result invariant.
+  Duplicate records do not increase learned support frequency.
+- Symmetric-core paths merge to one product while both paths remain present.
+- Actual keto/enol aliases merge into one metric identity with two exact-text
+  aliases and all four paths; an edit changing only tautomer yields no new ID.
+- Complete elemental/H deltas, neutral exact-mass deltas and all seven TG01
+  adducts agree. Inconsistent measured masses and unknown adducts abstain.
+- Malformed ports, mismatching anchor decomposition and gold-input keywords
+  are rejected. Unknown metric keys never compare equal as identities.
+
+The wrapper returns unranked products with every unique path. It applies no
+topK, population selection, learned score or real vocabulary. The scope is
+ONLY supplied decompositions, not a certified exhaustive anchor inventory.
+A future caller must verify its own FIT-vocabulary provenance, full data gate,
+resource limits and ranking protocol. This engineering result does not permit
+rescinding TC01's prospective gate if that census is insufficient.
+
+Execution: CPU 0.375 s, wall 0.547 s, peak resident 51,200,000 bytes and peak
+commit 34,246,656 bytes. Enforced CPU1 (logical1/mask2) and RAM1GiB; PID10104.
+GPU/network/new datasets/real candidates all zero. No 186/301 labels, real
+rule dictionaries, caches or spectra opened; imported sources only.
+Code/protocol/helper pins and resource controls are in FREEZE.json; all check
+results are in SUMMARY.json. The running TC01 source and process were untouched.
