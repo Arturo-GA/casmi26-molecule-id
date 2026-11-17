@@ -1,0 +1,4232 @@
+{
+  "status": "complete_fit_only_representation_ceiling",
+  "selection": {
+    "status": "metadata_selection_frozen",
+    "selected_pairs": 179,
+    "selected_rows": 289,
+    "arms": {
+      "comparable": 76,
+      "matched_changed": 76,
+      "changed_only": 27
+    },
+    "target_identities": 103,
+    "wrong_controls_by_arm": {
+      "comparable": 5,
+      "matched_changed": 5,
+      "changed_only": 5
+    },
+    "unavailable_metadata_identities": 8,
+    "fit_only": true,
+    "heldout_peak_rows": 0,
+    "spectral_arrays_read": false,
+    "selection_sha256": "3ffcdec866e2db5f4c842f756adf8808955f14b5543c65e89897a0efed89e0aa",
+    "protocol_sha256": "5aebe57291972e527d8aceb41d89d40e81c469eda1864b51feb447ecefa2f35a",
+    "script_sha256": "d5c577e18528e7ab1401486c449b6042633c6ea6970dbb87dbd17cc18a7323f6",
+    "cpu_seconds": 1.453125,
+    "wall_seconds": 14.89100000000326,
+    "memory": {
+      "working_set_bytes": 190492672,
+      "peak_working_set_bytes": 199041024,
+      "private_commit_bytes": 223830016,
+      "peak_private_commit_bytes": 232456192
+    },
+    "resources": {
+      "cpu_affinity_enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "process_memory_limit_bytes": 2147483648,
+      "process_memory_limit_enforced": true
+    }
+  },
+  "audit": {
+    "status": "quality_duplicate_audit_frozen",
+    "selected_rows": 289,
+    "valid_rows": 289,
+    "included_by_arm_kind": {
+      "comparable|correct": 76,
+      "matched_changed|correct": 76,
+      "changed_only|correct": 27,
+      "comparable|wrong": 5,
+      "matched_changed|wrong": 5,
+      "changed_only|wrong": 5
+    },
+    "excluded_by_reason": {
+      "incorrect_reference_unavailable": 164
+    },
+    "duplicate_groups_by_hash": {
+      "raw": 0,
+      "sorted": 0,
+      "normalized": 0,
+      "rounded4_8": 0,
+      "rounded2_6": 0
+    },
+    "audit_sha256": "99955ae24b3d1fecfc4133b1848d7faf079a8e90fcc7278ece0bc8fba732e050",
+    "selection_sha256": "3ffcdec866e2db5f4c842f756adf8808955f14b5543c65e89897a0efed89e0aa",
+    "protocol_sha256": "5aebe57291972e527d8aceb41d89d40e81c469eda1864b51feb447ecefa2f35a",
+    "script_sha256": "e2f3a890a61ec3b61c0d502cd88b8b0372b905afc6e10fdce2356db30213590a",
+    "scores_computed": false,
+    "fit_only": true,
+    "heldout_rows_materialized": 0,
+    "cpu_seconds": 6.6875,
+    "cumulative_cpu_seconds": 8.140625,
+    "wall_seconds": 11.39100000000326,
+    "memory": {
+      "working_set_bytes": 125902848,
+      "peak_working_set_bytes": 508071936,
+      "private_commit_bytes": 119480320,
+      "peak_private_commit_bytes": 526389248
+    }
+  },
+  "summaries": {
+    "fragment|correct|comparable": {
+      "pairs_requested": 76,
+      "valid_identities": 76,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 64,
+      "values": {
+        "original_cosine": {
+          "mean": 0.3368763943230902,
+          "median": 0.17010533662963084,
+          "min": 0.0,
+          "max": 0.9753717175699553
+        },
+        "target_intensity_coverage": {
+          "mean": 0.3541948766400561,
+          "median": 0.06765771568410349,
+          "min": 0.0,
+          "max": 0.9786650022506744
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.6458051233599439,
+          "median": 0.9323422843158965,
+          "min": 0.021334997749325568,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.42467638972347643,
+          "median": 0.2590935660959667,
+          "min": 0.0,
+          "max": 0.9892749881861335
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.08779999540038626,
+          "median": 0.02683047398718784,
+          "min": 0.0,
+          "max": 0.7110263427078867
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8763839876535927,
+          "precursor_near_intensity": 0.012757673217328422,
+          "other_positive_intensity": 0.11085833912907866
+        },
+        "target": {
+          "fragment_intensity": 0.9570853179491704,
+          "precursor_near_intensity": 0.03518849806858598,
+          "other_positive_intensity": 0.007726183982243449
+        }
+      },
+      "identities_with_ambiguous_matching": 41
+    },
+    "fragment|correct|matched_changed": {
+      "pairs_requested": 76,
+      "valid_identities": 76,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 64,
+      "values": {
+        "original_cosine": {
+          "mean": 0.2553061378441526,
+          "median": 0.07906677676407109,
+          "min": 0.0,
+          "max": 0.9068692663925872
+        },
+        "target_intensity_coverage": {
+          "mean": 0.29660720105006033,
+          "median": 0.06336357638423482,
+          "min": 0.0,
+          "max": 0.9306565496430249
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.7033927989499397,
+          "median": 0.9366364236157652,
+          "min": 0.06934345035697509,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.3830646226646926,
+          "median": 0.25060967232687953,
+          "min": 0.0,
+          "max": 0.9647054211742696
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.12775848482053997,
+          "median": 0.03833693970503065,
+          "min": 0.0,
+          "max": 0.6868195035038795
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8763839876535927,
+          "precursor_near_intensity": 0.012757673217328422,
+          "other_positive_intensity": 0.11085833912907866
+        },
+        "target": {
+          "fragment_intensity": 0.9658469368631389,
+          "precursor_near_intensity": 0.028677366444833582,
+          "other_positive_intensity": 0.00547569669202737
+        }
+      },
+      "identities_with_ambiguous_matching": 41
+    },
+    "fragment|correct|changed_only": {
+      "pairs_requested": 27,
+      "valid_identities": 27,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 20,
+      "values": {
+        "original_cosine": {
+          "mean": 0.2955998257677961,
+          "median": 0.15959989030112767,
+          "min": 0.0,
+          "max": 0.8930491543966836
+        },
+        "target_intensity_coverage": {
+          "mean": 0.2842338055538891,
+          "median": 0.06989354250084318,
+          "min": 0.0,
+          "max": 0.9007091158264425
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.715766194446111,
+          "median": 0.9301064574991569,
+          "min": 0.09929088417355747,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.3979782040440616,
+          "median": 0.2643738687935008,
+          "min": 0.0,
+          "max": 0.9490569613181511
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.10237837827626552,
+          "median": 0.05600780692146745,
+          "min": 0.0,
+          "max": 0.47816963642795546
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5485332225940861,
+          "precursor_near_intensity": 0.24780810342811635,
+          "other_positive_intensity": 0.2036586739777976
+        },
+        "target": {
+          "fragment_intensity": 0.9647168066667993,
+          "precursor_near_intensity": 0.029744033493441496,
+          "other_positive_intensity": 0.005539159839759322
+        }
+      },
+      "identities_with_ambiguous_matching": 15
+    },
+    "fragment|wrong|comparable": {
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.12479999373301484,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.4109705971377182
+        },
+        "target_intensity_coverage": {
+          "mean": 0.09793056388232639,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.33076940397649235
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9020694361176738,
+          "median": 1.0,
+          "min": 0.6692305960235077,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.19474547612939563,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.5751255549673413
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06994548239638078,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.1855724541522808
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9814806079161237,
+          "precursor_near_intensity": 0.015126044609823702,
+          "other_positive_intensity": 0.0033933474740526484
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    "fragment|wrong|matched_changed": {
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.04864976573912126,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.18890308924870627
+        },
+        "target_intensity_coverage": {
+          "mean": 0.01683205593225045,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.06678540354628693
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9831679440677495,
+          "median": 1.0,
+          "min": 0.9332145964537131,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.07804850275545447,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.2584287204361909
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.029398737016333203,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.07746805389418138
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9483066415665835,
+          "precursor_near_intensity": 0.0439448862724782,
+          "other_positive_intensity": 0.007748472160938281
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    "fragment|wrong|changed_only": {
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.05626620720834966,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.27031071605070045
+        },
+        "target_intensity_coverage": {
+          "mean": 0.03614418191228953,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.17915192296536922
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9638558180877105,
+          "median": 1.0,
+          "min": 0.8208480770346308,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.09257477114914889,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.4232634203015531
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.036308563940799225,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.15295270425085267
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.6275712547963634,
+          "precursor_near_intensity": 0.16733668341708544,
+          "other_positive_intensity": 0.20509206178655118
+        },
+        "target": {
+          "fragment_intensity": 0.9980840713851562,
+          "precursor_near_intensity": 0.0005947650674232968,
+          "other_positive_intensity": 0.0013211635474204473
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    "complete|correct|comparable": {
+      "pairs_requested": 76,
+      "valid_identities": 76,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 64,
+      "values": {
+        "original_cosine": {
+          "mean": 0.33211044968640063,
+          "median": 0.16722466906207922,
+          "min": 0.0,
+          "max": 0.9683488059614981
+        },
+        "target_intensity_coverage": {
+          "mean": 0.3539366485316798,
+          "median": 0.06472138362532415,
+          "min": 0.0,
+          "max": 0.9786650022506744
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.6460633514683202,
+          "median": 0.9352786163746758,
+          "min": 0.021334997749325568,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.4245407638166879,
+          "median": 0.2537889698233923,
+          "min": 0.0,
+          "max": 0.9892749881861335
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.09243031413028724,
+          "median": 0.037899695396212796,
+          "min": 0.0,
+          "max": 0.7334179731599461
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8763839876535927,
+          "precursor_near_intensity": 0.012757673217328422,
+          "other_positive_intensity": 0.11085833912907866
+        },
+        "target": {
+          "fragment_intensity": 0.9570853179491704,
+          "precursor_near_intensity": 0.03518849806858598,
+          "other_positive_intensity": 0.007726183982243449
+        }
+      },
+      "identities_with_ambiguous_matching": 41
+    },
+    "complete|correct|matched_changed": {
+      "pairs_requested": 76,
+      "valid_identities": 76,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 64,
+      "values": {
+        "original_cosine": {
+          "mean": 0.24572535106659063,
+          "median": 0.07863322514344605,
+          "min": 0.0,
+          "max": 0.8920098667760126
+        },
+        "target_intensity_coverage": {
+          "mean": 0.28736470942563797,
+          "median": 0.06321943002820786,
+          "min": 0.0,
+          "max": 0.9306565496430249
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.712635290574362,
+          "median": 0.9367805699717922,
+          "min": 0.06934345035697509,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.37705195869867436,
+          "median": 0.25029169569915105,
+          "min": 0.0,
+          "max": 0.9647054211742696
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.13132660763208373,
+          "median": 0.04486117738930078,
+          "min": 0.0,
+          "max": 0.7002703129944295
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8763839876535927,
+          "precursor_near_intensity": 0.012757673217328422,
+          "other_positive_intensity": 0.11085833912907866
+        },
+        "target": {
+          "fragment_intensity": 0.9658469368631389,
+          "precursor_near_intensity": 0.028677366444833582,
+          "other_positive_intensity": 0.00547569669202737
+        }
+      },
+      "identities_with_ambiguous_matching": 41
+    },
+    "complete|correct|changed_only": {
+      "pairs_requested": 27,
+      "valid_identities": 27,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 20,
+      "values": {
+        "original_cosine": {
+          "mean": 0.2601666702197275,
+          "median": 0.19330079121051344,
+          "min": 0.0,
+          "max": 0.8930491543966836
+        },
+        "target_intensity_coverage": {
+          "mean": 0.2893108231757863,
+          "median": 0.10912037673106974,
+          "min": 0.0,
+          "max": 0.9007091158264425
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.7106891768242136,
+          "median": 0.8908796232689302,
+          "min": 0.09929088417355747,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.41685814763508566,
+          "median": 0.330333735381462,
+          "min": 0.0,
+          "max": 0.9490569613181511
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.15669147741535822,
+          "median": 0.11361430825085825,
+          "min": 0.0,
+          "max": 0.5377269681242008
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5485332225940861,
+          "precursor_near_intensity": 0.24780810342811635,
+          "other_positive_intensity": 0.2036586739777976
+        },
+        "target": {
+          "fragment_intensity": 0.9647168066667993,
+          "precursor_near_intensity": 0.029744033493441496,
+          "other_positive_intensity": 0.005539159839759322
+        }
+      },
+      "identities_with_ambiguous_matching": 15
+    },
+    "complete|wrong|comparable": {
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.12479999373301484,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.4109705971377182
+        },
+        "target_intensity_coverage": {
+          "mean": 0.09793056388232639,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.33076940397649235
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9020694361176738,
+          "median": 1.0,
+          "min": 0.6692305960235077,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.19474547612939563,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.5751255549673413
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06994548239638078,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.1855724541522808
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9814806079161237,
+          "precursor_near_intensity": 0.015126044609823702,
+          "other_positive_intensity": 0.0033933474740526484
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    "complete|wrong|matched_changed": {
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.047040880808373035,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.18815836919412846
+        },
+        "target_intensity_coverage": {
+          "mean": 0.015856126597805234,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.06625986009822891
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9841438734021948,
+          "median": 1.0,
+          "min": 0.9337401399017711,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.07430370161215014,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.2574099067600719
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.027262820803777094,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.06925153756594346
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9483066415665835,
+          "precursor_near_intensity": 0.0439448862724782,
+          "other_positive_intensity": 0.007748472160938281
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    "complete|wrong|changed_only": {
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.027155242720209576,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.12482254756668826
+        },
+        "target_intensity_coverage": {
+          "mean": 0.03622413742844955,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.17955170054616928
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9637758625715505,
+          "median": 1.0,
+          "min": 0.8204482994538307,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.09266916976338685,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.4237354133727429
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06551392704317727,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.29891286580605464
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.6275712547963634,
+          "precursor_near_intensity": 0.16733668341708544,
+          "other_positive_intensity": 0.20509206178655118
+        },
+        "target": {
+          "fragment_intensity": 0.9980840713851562,
+          "precursor_near_intensity": 0.0005947650674232968,
+          "other_positive_intensity": 0.0013211635474204473
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    }
+  },
+  "contrasts": {
+    "fragment|correct_minus_wrong|comparable": {
+      "identities": 5,
+      "mean_differences": {
+        "original_cosine": -0.12479999373301484,
+        "target_intensity_coverage": -0.09793056388232639,
+        "target_unreachable_intensity": 0.09793056388232639,
+        "reweighting_cosine_ceiling": -0.19474547612939563,
+        "oracle_reweighting_headroom": -0.06994548239638078
+      }
+    },
+    "fragment|correct_minus_wrong|matched_changed": {
+      "identities": 5,
+      "mean_differences": {
+        "original_cosine": -0.04864976573912126,
+        "target_intensity_coverage": -0.01683205593225045,
+        "target_unreachable_intensity": 0.016832055932250456,
+        "reweighting_cosine_ceiling": -0.07804850275545447,
+        "oracle_reweighting_headroom": -0.029398737016333203
+      }
+    },
+    "fragment|correct_minus_wrong|changed_only": {
+      "identities": 5,
+      "mean_differences": {
+        "original_cosine": 0.08301871598366062,
+        "target_intensity_coverage": 0.07074210098652148,
+        "target_unreachable_intensity": -0.07074210098652149,
+        "reweighting_cosine_ceiling": 0.09546737316551153,
+        "oracle_reweighting_headroom": 0.012448657181850916
+      }
+    },
+    "fragment|changed_minus_comparable": {
+      "identities": 76,
+      "same_source_row": true,
+      "mean_differences": {
+        "original_cosine": -0.0815702564789376,
+        "target_intensity_coverage": -0.05758767558999571,
+        "target_unreachable_intensity": 0.05758767558999571,
+        "reweighting_cosine_ceiling": -0.041611767058783874,
+        "oracle_reweighting_headroom": 0.039958489420153724
+      }
+    },
+    "complete|correct_minus_wrong|comparable": {
+      "identities": 5,
+      "mean_differences": {
+        "original_cosine": -0.12479999373301484,
+        "target_intensity_coverage": -0.09793056388232639,
+        "target_unreachable_intensity": 0.09793056388232639,
+        "reweighting_cosine_ceiling": -0.19474547612939563,
+        "oracle_reweighting_headroom": -0.06994548239638078
+      }
+    },
+    "complete|correct_minus_wrong|matched_changed": {
+      "identities": 5,
+      "mean_differences": {
+        "original_cosine": -0.047040880808373035,
+        "target_intensity_coverage": -0.015856126597805234,
+        "target_unreachable_intensity": 0.01585612659780524,
+        "reweighting_cosine_ceiling": -0.07430370161215014,
+        "oracle_reweighting_headroom": -0.027262820803777094
+      }
+    },
+    "complete|correct_minus_wrong|changed_only": {
+      "identities": 5,
+      "mean_differences": {
+        "original_cosine": 0.04519601053564509,
+        "target_intensity_coverage": 0.07071199938550851,
+        "target_unreachable_intensity": -0.0707119993855085,
+        "reweighting_cosine_ceiling": 0.09540709701530578,
+        "oracle_reweighting_headroom": 0.05021108647966068
+      }
+    },
+    "complete|changed_minus_comparable": {
+      "identities": 76,
+      "same_source_row": true,
+      "mean_differences": {
+        "original_cosine": -0.08638509861981007,
+        "target_intensity_coverage": -0.06657193910604181,
+        "target_unreachable_intensity": 0.06657193910604181,
+        "reweighting_cosine_ceiling": -0.04748880511801358,
+        "oracle_reweighting_headroom": 0.038896293501796485
+      }
+    }
+  },
+  "source_instrument_strata": [
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_unreachable_intensity": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5017456359102244,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.4982543640897755
+        },
+        "target": {
+          "fragment_intensity": 1.0,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 3,
+      "valid_identities": 3,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.40362624570544986,
+          "median": 0.22026379529022694,
+          "min": 0.0975657874294391,
+          "max": 0.8930491543966836
+        },
+        "target_intensity_coverage": {
+          "mean": 0.4734388247809727,
+          "median": 0.46960121525563286,
+          "min": 0.05000614326084285,
+          "max": 0.9007091158264425
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.5265611752190272,
+          "median": 0.5303987847443672,
+          "min": 0.09929088417355747,
+          "max": 0.9499938567391571
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.6193173500162068,
+          "median": 0.6852745546535585,
+          "min": 0.22362053407691085,
+          "max": 0.9490569613181511
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.21569110431075691,
+          "median": 0.12605474664747174,
+          "min": 0.05600780692146745,
+          "max": 0.4650107593633315
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.6996100451168731,
+          "precursor_near_intensity": 0.2843723313407344,
+          "other_positive_intensity": 0.016017623542392476
+        },
+        "target": {
+          "fragment_intensity": 0.9998376566902837,
+          "precursor_near_intensity": 0.0001623433097162471,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 2,
+      "valid_identities": 2,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.18139372169429924,
+          "median": 0.18139372169429924,
+          "min": 0.1014897816490449,
+          "max": 0.2612976617395536
+        },
+        "target_intensity_coverage": {
+          "mean": 0.09183050193212924,
+          "median": 0.09183050193212924,
+          "min": 0.0666574824844525,
+          "max": 0.11700352137980598
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9081694980678707,
+          "median": 0.9081694980678707,
+          "min": 0.882996478620194,
+          "max": 0.9333425175155475
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.30011943947860686,
+          "median": 0.30011943947860686,
+          "min": 0.2581811040422062,
+          "max": 0.34205777491500755
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.11872571778430761,
+          "median": 0.11872571778430761,
+          "min": 0.08076011317545395,
+          "max": 0.15669132239316128
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.35217766249932725,
+          "precursor_near_intensity": 0.508574362944787,
+          "other_positive_intensity": 0.1392479745558859
+        },
+        "target": {
+          "fragment_intensity": 0.9921606899029823,
+          "precursor_near_intensity": 0.005073086597197269,
+          "other_positive_intensity": 0.0027662234998203383
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-180",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.4213515132436271,
+          "median": 0.4213515132436271,
+          "min": 0.4213515132436271,
+          "max": 0.4213515132436271
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6323221583546531,
+          "median": 0.6323221583546531,
+          "min": 0.6323221583546531,
+          "max": 0.6323221583546531
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.3676778416453469,
+          "median": 0.3676778416453469,
+          "min": 0.3676778416453469,
+          "max": 0.3676778416453469
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.795186870084418,
+          "median": 0.795186870084418,
+          "min": 0.795186870084418,
+          "max": 0.795186870084418
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.37383535684079094,
+          "median": 0.37383535684079094,
+          "min": 0.37383535684079094,
+          "max": 0.37383535684079094
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.75,
+          "precursor_near_intensity": 0.25,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9999999999999998,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 10,
+      "valid_identities": 10,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 10,
+      "values": {
+        "original_cosine": {
+          "mean": 0.42762001237982056,
+          "median": 0.38927036414083616,
+          "min": 0.13715796510676748,
+          "max": 0.8218410976300068
+        },
+        "target_intensity_coverage": {
+          "mean": 0.5221316842070087,
+          "median": 0.6962095711360167,
+          "min": 0.056777356682962576,
+          "max": 0.874552165154731
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.47786831579299127,
+          "median": 0.30379042886398333,
+          "min": 0.125447834845269,
+          "max": 0.9432226433170374
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.6722607701495442,
+          "median": 0.8340840965491014,
+          "min": 0.2382799963970173,
+          "max": 0.9351749382627461
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.24464075776972374,
+          "median": 0.22119227102593864,
+          "min": 0.03489892573495956,
+          "max": 0.5377269681242008
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.6815789248679819,
+          "precursor_near_intensity": 0.31781368856444203,
+          "other_positive_intensity": 0.0006073865675760349
+        },
+        "target": {
+          "fragment_intensity": 0.92800907309607,
+          "precursor_near_intensity": 0.06075298336596689,
+          "other_positive_intensity": 0.011237943537963044
+        }
+      },
+      "identities_with_ambiguous_matching": 10
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 10,
+      "valid_identities": 10,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 7,
+      "values": {
+        "original_cosine": {
+          "mean": 0.07532822783858613,
+          "median": 0.006531517268818957,
+          "min": 0.0,
+          "max": 0.22965329609959928
+        },
+        "target_intensity_coverage": {
+          "mean": 0.03537757471143149,
+          "median": 0.014683056502114147,
+          "min": 0.0,
+          "max": 0.1184499156851033
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9646224252885685,
+          "median": 0.9853169434978859,
+          "min": 0.8815500843148967,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.1279184485561619,
+          "median": 0.08568271850879308,
+          "min": 0.0,
+          "max": 0.34416553529530425
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.05259022071757578,
+          "median": 0.0012201565391488645,
+          "min": 0.0,
+          "max": 0.15830240247994826
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.3939676665101005,
+          "precursor_near_intensity": 0.13924161870029442,
+          "other_positive_intensity": 0.46679071478960504
+        },
+        "target": {
+          "fragment_intensity": 0.9783428699166062,
+          "precursor_near_intensity": 0.018492586753970808,
+          "other_positive_intensity": 0.0031645433294230562
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 2,
+      "valid_identities": 2,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.015243369741227615,
+          "median": 0.015243369741227615,
+          "min": 0.0,
+          "max": 0.03048673948245523
+        },
+        "target_intensity_coverage": {
+          "mean": 0.013153002416806097,
+          "median": 0.013153002416806097,
+          "min": 0.0,
+          "max": 0.026306004833612194
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9868469975831939,
+          "median": 0.9868469975831939,
+          "min": 0.9736939951663878,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.08109563002038425,
+          "median": 0.08109563002038425,
+          "min": 0.0,
+          "max": 0.1621912600407685
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06585226027915664,
+          "median": 0.06585226027915664,
+          "min": 0.0,
+          "max": 0.13170452055831328
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9954785229841747,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.004521477015825169
+        },
+        "target": {
+          "fragment_intensity": 0.9079335385140657,
+          "precursor_near_intensity": 0.08166453961060086,
+          "other_positive_intensity": 0.010401921875333425
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 5,
+      "values": {
+        "original_cosine": {
+          "mean": 0.8324867058066848,
+          "median": 0.8925290636094317,
+          "min": 0.6285851630645407,
+          "max": 0.9683488059614981
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8158886159216712,
+          "median": 0.8577866529940363,
+          "min": 0.6524288444942696,
+          "max": 0.9662766738475375
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.18411138407832883,
+          "median": 0.14221334700596366,
+          "min": 0.03372332615246254,
+          "max": 0.34757115550573037
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9009669236370261,
+          "median": 0.9261677240079339,
+          "min": 0.8077306757170175,
+          "max": 0.9829937303195466
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06848021783034122,
+          "median": 0.048838905388051246,
+          "min": 0.014644924358048539,
+          "max": 0.1791455126524768
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9181182950356351,
+          "precursor_near_intensity": 0.0716634509961109,
+          "other_positive_intensity": 0.010218253968253967
+        },
+        "target": {
+          "fragment_intensity": 0.8656958210963802,
+          "precursor_near_intensity": 0.10849119465311592,
+          "other_positive_intensity": 0.02581298425050387
+        }
+      },
+      "identities_with_ambiguous_matching": 5
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.7962112714600961,
+          "median": 0.7962112714600961,
+          "min": 0.7962112714600961,
+          "max": 0.7962112714600961
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8680244462691376,
+          "median": 0.8680244462691376,
+          "min": 0.8680244462691376,
+          "max": 0.8680244462691376
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.13197555373086245,
+          "median": 0.13197555373086245,
+          "min": 0.13197555373086245,
+          "max": 0.13197555373086245
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9316782954803324,
+          "median": 0.9316782954803324,
+          "min": 0.9316782954803324,
+          "max": 0.9316782954803324
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.13546702402023636,
+          "median": 0.13546702402023636,
+          "min": 0.13546702402023636,
+          "max": 0.13546702402023636
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9804419150507426,
+          "precursor_near_intensity": 0.01708740381364271,
+          "other_positive_intensity": 0.0024706811356147696
+        },
+        "target": {
+          "fragment_intensity": 1.0,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 8,
+      "valid_identities": 8,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 8,
+      "values": {
+        "original_cosine": {
+          "mean": 0.7187124261313261,
+          "median": 0.8040837857046061,
+          "min": 0.16928595619363035,
+          "max": 0.8897212704689871
+        },
+        "target_intensity_coverage": {
+          "mean": 0.7082304640230229,
+          "median": 0.7979205638444993,
+          "min": 0.07369478770256979,
+          "max": 0.9307495396240115
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.2917695359769771,
+          "median": 0.20207943615550078,
+          "min": 0.06925046037598848,
+          "max": 0.9263052122974302
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8127232967190621,
+          "median": 0.893238314345991,
+          "min": 0.2714678391680491,
+          "max": 0.9647536160201793
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.09401087058773583,
+          "median": 0.09818335190959421,
+          "min": 0.010290346530204553,
+          "max": 0.18753435961904186
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9259263220407479,
+          "precursor_near_intensity": 0.07186312163868835,
+          "other_positive_intensity": 0.0022105563205637915
+        },
+        "target": {
+          "fragment_intensity": 0.9314208295993074,
+          "precursor_near_intensity": 0.05833085232364637,
+          "other_positive_intensity": 0.010248318077046108
+        }
+      },
+      "identities_with_ambiguous_matching": 8
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "msdial",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 3,
+      "valid_identities": 3,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.010227738197579874,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.03068321459273962
+        },
+        "target_intensity_coverage": {
+          "mean": 0.00041581134883698174,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0012474340465109452
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.999584188651163,
+          "median": 1.0,
+          "min": 0.998752565953489,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.011773010785082147,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.035319032355246444
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.001545272587502274,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.004635817762506822
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.983256351039261,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.016743648960739033
+        },
+        "target": {
+          "fragment_intensity": 0.9982459071166053,
+          "precursor_near_intensity": 0.0017540928833945874,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_unreachable_intensity": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5274654673947962,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.47253453260520406
+        },
+        "target": {
+          "fragment_intensity": 0.8471343131067232,
+          "precursor_near_intensity": 0.11268295615063263,
+          "other_positive_intensity": 0.040182730742644175
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.851528130815348,
+          "median": 0.851528130815348,
+          "min": 0.851528130815348,
+          "max": 0.851528130815348
+        },
+        "target_intensity_coverage": {
+          "mean": 0.7986797806495243,
+          "median": 0.7986797806495243,
+          "min": 0.7986797806495243,
+          "max": 0.7986797806495243
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.20132021935047573,
+          "median": 0.20132021935047573,
+          "min": 0.20132021935047573,
+          "max": 0.20132021935047573
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8936888612092714,
+          "median": 0.8936888612092714,
+          "min": 0.8936888612092714,
+          "max": 0.8936888612092714
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.04216073039392343,
+          "median": 0.04216073039392343,
+          "min": 0.04216073039392343,
+          "max": 0.04216073039392343
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9972507835266952,
+          "precursor_near_intensity": 0.0027492164733051087,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9979731153550233,
+          "precursor_near_intensity": 0.0018455627594250626,
+          "other_positive_intensity": 0.00018132188555158607
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 7,
+      "valid_identities": 7,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 7,
+      "values": {
+        "original_cosine": {
+          "mean": 0.6674460645762982,
+          "median": 0.7355270498617088,
+          "min": 0.2955430399819748,
+          "max": 0.8306080494584318
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6895411433085114,
+          "median": 0.7911054335091773,
+          "min": 0.1786356523171535,
+          "max": 0.9786650022506744
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.31045885669148865,
+          "median": 0.20889456649082272,
+          "min": 0.021334997749325568,
+          "max": 0.8213643476828465
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8106789931229171,
+          "median": 0.889441079279104,
+          "min": 0.4226531110936645,
+          "max": 0.9892749881861335
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.1432329285466189,
+          "median": 0.118224343248714,
+          "min": 0.08522248880334582,
+          "max": 0.31705690873134007
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9980807743658211,
+          "precursor_near_intensity": 0.0019192256341789055,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9547972315454091,
+          "precursor_near_intensity": 0.03967045524242504,
+          "other_positive_intensity": 0.005532313212165888
+        }
+      },
+      "identities_with_ambiguous_matching": 6
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-180",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.30748276392644724,
+          "median": 0.30748276392644724,
+          "min": 0.30748276392644724,
+          "max": 0.30748276392644724
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8740523480660506,
+          "median": 0.8740523480660506,
+          "min": 0.8740523480660506,
+          "max": 0.8740523480660506
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.1259476519339494,
+          "median": 0.1259476519339494,
+          "min": 0.1259476519339494,
+          "max": 0.1259476519339494
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9349076682036844,
+          "median": 0.9349076682036844,
+          "min": 0.9349076682036844,
+          "max": 0.9349076682036844
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.6274249042772372,
+          "median": 0.6274249042772372,
+          "min": 0.6274249042772372,
+          "max": 0.6274249042772372
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9999999999999999,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9823231818511882,
+          "precursor_near_intensity": 0.01538581242131327,
+          "other_positive_intensity": 0.0022910057274985814
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 47,
+      "valid_identities": 47,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 42,
+      "values": {
+        "original_cosine": {
+          "mean": 0.183824397144069,
+          "median": 0.0023174078813654017,
+          "min": 0.0,
+          "max": 0.9258847861318978
+        },
+        "target_intensity_coverage": {
+          "mean": 0.20763405275724917,
+          "median": 0.00022127714945416744,
+          "min": 0.0,
+          "max": 0.9465748889573841
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.792365947242751,
+          "median": 0.9997787228505458,
+          "min": 0.053425111042615936,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.26863699976555183,
+          "median": 0.014875387371566746,
+          "min": 0.0,
+          "max": 0.9729208030242668
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.08481260262148275,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.7334179731599461
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8335049217989317,
+          "precursor_near_intensity": 6.5739078738267e-05,
+          "other_positive_intensity": 0.16642933912233007
+        },
+        "target": {
+          "fragment_intensity": 0.9710004764330185,
+          "precursor_near_intensity": 0.023170727350171328,
+          "other_positive_intensity": 0.005828796216810457
+        }
+      },
+      "identities_with_ambiguous_matching": 18
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 2,
+      "valid_identities": 2,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.025905762282310087,
+          "median": 0.025905762282310087,
+          "min": 0.0,
+          "max": 0.051811524564620175
+        },
+        "target_intensity_coverage": {
+          "mean": 0.02561577971414037,
+          "median": 0.02561577971414037,
+          "min": 0.0,
+          "max": 0.05123155942828074
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9743842202858597,
+          "median": 0.9743842202858597,
+          "min": 0.9487684405717193,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.11317194818977971,
+          "median": 0.11317194818977971,
+          "min": 0.0,
+          "max": 0.22634389637955943
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.08726618590746962,
+          "median": 0.08726618590746962,
+          "min": 0.0,
+          "max": 0.17453237181493925
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9954785229841747,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.004521477015825169
+        },
+        "target": {
+          "fragment_intensity": 0.9967629074231956,
+          "precursor_near_intensity": 0.003237092576804415,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 5,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5504929093572767,
+          "median": 0.5584507626397254,
+          "min": 0.30728322787316426,
+          "max": 0.7007086777309786
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6779014200323809,
+          "median": 0.7589825565432793,
+          "min": 0.35199160608133734,
+          "max": 0.8294198895027625
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.32209857996761926,
+          "median": 0.24101744345672071,
+          "min": 0.17058011049723754,
+          "max": 0.6480083939186627
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8150088645534757,
+          "median": 0.8711960494304822,
+          "min": 0.5932888049519706,
+          "max": 0.9107249252670987
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.26451595519619886,
+          "median": 0.2860055770788063,
+          "min": 0.10371586348677175,
+          "max": 0.38450175339492854
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9181182950356351,
+          "precursor_near_intensity": 0.0716634509961109,
+          "other_positive_intensity": 0.010218253968253967
+        },
+        "target": {
+          "fragment_intensity": 0.9995847528807769,
+          "precursor_near_intensity": 0.0004152471192231104,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 4
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5403956295400408,
+          "median": 0.5403956295400408,
+          "min": 0.5403956295400408,
+          "max": 0.5403956295400408
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8275674179654391,
+          "median": 0.8275674179654391,
+          "min": 0.8275674179654391,
+          "max": 0.8275674179654391
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.1724325820345609,
+          "median": 0.1724325820345609,
+          "min": 0.1724325820345609,
+          "max": 0.1724325820345609
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9097073254434302,
+          "median": 0.9097073254434302,
+          "min": 0.9097073254434302,
+          "max": 0.9097073254434302
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.3693116959033894,
+          "median": 0.3693116959033894,
+          "min": 0.3693116959033894,
+          "max": 0.3693116959033894
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9804419150507426,
+          "precursor_near_intensity": 0.01708740381364271,
+          "other_positive_intensity": 0.0024706811356147696
+        },
+        "target": {
+          "fragment_intensity": 0.9999999999999999,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 8,
+      "valid_identities": 8,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 8,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5141416434714832,
+          "median": 0.547231282011029,
+          "min": 0.05628853963727991,
+          "max": 0.8904591383708477
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6090722412323502,
+          "median": 0.7322129132555872,
+          "min": 0.0999517112829142,
+          "max": 0.9306565496430249
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.39092775876764985,
+          "median": 0.2677870867444127,
+          "min": 0.06934345035697509,
+          "max": 0.9000482887170858
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.7443795711122905,
+          "median": 0.8532337010639737,
+          "min": 0.31615140563172295,
+          "max": 0.9647054211742696
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.23023792764080722,
+          "median": 0.20477194763961265,
+          "min": 0.03727419784742464,
+          "max": 0.4426391125763096
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9259263220407479,
+          "precursor_near_intensity": 0.07186312163868835,
+          "other_positive_intensity": 0.0022105563205637915
+        },
+        "target": {
+          "fragment_intensity": 0.9926150699002163,
+          "precursor_near_intensity": 0.006540626293005846,
+          "other_positive_intensity": 0.0008443038067779106
+        }
+      },
+      "identities_with_ambiguous_matching": 7
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "msdial",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 3,
+      "valid_identities": 3,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.016290122570361106,
+          "median": 0.020547975257424363,
+          "min": 0.0,
+          "max": 0.028322392453658952
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0006356251971728486,
+          "median": 0.000844016355072268,
+          "min": 0.0,
+          "max": 0.0010628592364462777
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9993643748028272,
+          "median": 0.9991559836449277,
+          "min": 0.9989371407635538,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.020551160523187426,
+          "median": 0.02905195957370635,
+          "min": 0.0,
+          "max": 0.03260152199585593
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.00426103795282632,
+          "median": 0.004279129542196974,
+          "min": 0.0,
+          "max": 0.008503984316281986
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.983256351039261,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.016743648960739033
+        },
+        "target": {
+          "fragment_intensity": 0.9822282101418275,
+          "precursor_near_intensity": 0.015234618582712309,
+          "other_positive_intensity": 0.0025371712754604946
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.002115053982414377,
+          "median": 0.002115053982414377,
+          "min": 0.002115053982414377,
+          "max": 0.002115053982414377
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0004492212991601383,
+          "median": 0.0004492212991601383,
+          "min": 0.0004492212991601383,
+          "max": 0.0004492212991601383
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9995507787008399,
+          "median": 0.9995507787008399,
+          "min": 0.9995507787008399,
+          "max": 0.9995507787008399
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.021194841333686324,
+          "median": 0.021194841333686324,
+          "min": 0.021194841333686324,
+          "max": 0.021194841333686324
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.019079787351271946,
+          "median": 0.019079787351271946,
+          "min": 0.019079787351271946,
+          "max": 0.019079787351271946
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5274654673947962,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.47253453260520406
+        },
+        "target": {
+          "fragment_intensity": 0.9999999999999998,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.6757375583490786,
+          "median": 0.6757375583490786,
+          "min": 0.6757375583490786,
+          "max": 0.6757375583490786
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8193115930464325,
+          "median": 0.8193115930464325,
+          "min": 0.8193115930464325,
+          "max": 0.8193115930464325
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.18068840695356747,
+          "median": 0.18068840695356747,
+          "min": 0.18068840695356747,
+          "max": 0.18068840695356747
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9051583248506487,
+          "median": 0.9051583248506487,
+          "min": 0.9051583248506487,
+          "max": 0.9051583248506487
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.22942076650157017,
+          "median": 0.22942076650157017,
+          "min": 0.22942076650157017,
+          "max": 0.22942076650157017
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9972507835266952,
+          "precursor_near_intensity": 0.0027492164733051087,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.6706229500166919,
+          "precursor_near_intensity": 0.26676326518239796,
+          "other_positive_intensity": 0.06261378480091011
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 7,
+      "valid_identities": 7,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 7,
+      "values": {
+        "original_cosine": {
+          "mean": 0.4939694035328469,
+          "median": 0.5001737042921653,
+          "min": 0.06857939399501634,
+          "max": 0.8472443822202731
+        },
+        "target_intensity_coverage": {
+          "mean": 0.5298639646238218,
+          "median": 0.5687535364013578,
+          "min": 0.014179938530315728,
+          "max": 0.8774225532356432
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.47013603537617815,
+          "median": 0.43124646359864216,
+          "min": 0.12257744676435678,
+          "max": 0.9858200614696843
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.6814526361055264,
+          "median": 0.7541575010575429,
+          "min": 0.11907954706966149,
+          "max": 0.9367083608229635
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.1874832325726795,
+          "median": 0.0894639786026904,
+          "min": 0.05050015307464516,
+          "max": 0.45627895222576614
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9980807743658211,
+          "precursor_near_intensity": 0.0019192256341789055,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9400000795594139,
+          "precursor_near_intensity": 0.05084795482263742,
+          "other_positive_intensity": 0.009151965617948565
+        }
+      },
+      "identities_with_ambiguous_matching": 7
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-180",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.23474489024005796,
+          "median": 0.23474489024005796,
+          "min": 0.23474489024005796,
+          "max": 0.23474489024005796
+        },
+        "target_intensity_coverage": {
+          "mean": 0.5941964111161796,
+          "median": 0.5941964111161796,
+          "min": 0.5941964111161796,
+          "max": 0.5941964111161796
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.4058035888838204,
+          "median": 0.4058035888838204,
+          "min": 0.4058035888838204,
+          "max": 0.4058035888838204
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.7708413657272031,
+          "median": 0.7708413657272031,
+          "min": 0.7708413657272031,
+          "max": 0.7708413657272031
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.5360964754871451,
+          "median": 0.5360964754871451,
+          "min": 0.5360964754871451,
+          "max": 0.5360964754871451
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9999999999999999,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 1.0,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 47,
+      "valid_identities": 47,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 42,
+      "values": {
+        "original_cosine": {
+          "mean": 0.14463974760394496,
+          "median": 0.0020896386361215517,
+          "min": 0.0,
+          "max": 0.8920098667760126
+        },
+        "target_intensity_coverage": {
+          "mean": 0.16114727777689397,
+          "median": 0.0002596156205298327,
+          "min": 0.0,
+          "max": 0.9185795389962732
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.8388527222231058,
+          "median": 0.9997403843794702,
+          "min": 0.0814204610037268,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.23320851662533562,
+          "median": 0.01611259198669887,
+          "min": 0.0,
+          "max": 0.9584255521407352
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.08856876902139063,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.7002703129944295
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8335049217989317,
+          "precursor_near_intensity": 6.5739078738267e-05,
+          "other_positive_intensity": 0.16642933912233007
+        },
+        "target": {
+          "fragment_intensity": 0.9632912537401808,
+          "precursor_near_intensity": 0.030855353489884777,
+          "other_positive_intensity": 0.00585339276993458
+        }
+      },
+      "identities_with_ambiguous_matching": 18
+    },
+    {
+      "representation": "complete",
+      "kind": "wrong",
+      "arm": "changed_only",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.12482254756668826,
+          "median": 0.12482254756668826,
+          "min": 0.12482254756668826,
+          "max": 0.12482254756668826
+        },
+        "target_intensity_coverage": {
+          "mean": 0.17955170054616928,
+          "median": 0.17955170054616928,
+          "min": 0.17955170054616928,
+          "max": 0.17955170054616928
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.8204482994538307,
+          "median": 0.8204482994538307,
+          "min": 0.8204482994538307,
+          "max": 0.8204482994538307
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.4237354133727429,
+          "median": 0.4237354133727429,
+          "min": 0.4237354133727429,
+          "max": 0.4237354133727429
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.29891286580605464,
+          "median": 0.29891286580605464,
+          "min": 0.29891286580605464,
+          "max": 0.29891286580605464
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.14991624790619762,
+          "precursor_near_intensity": 0.8366834170854272,
+          "other_positive_intensity": 0.01340033500837521
+        },
+        "target": {
+          "fragment_intensity": 0.9995129700708514,
+          "precursor_near_intensity": 0.0004870299291487413,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "complete",
+      "kind": "wrong",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 4,
+      "valid_identities": 4,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 3,
+      "values": {
+        "original_cosine": {
+          "mean": 0.002738416508589904,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.010953666034359617
+        },
+        "target_intensity_coverage": {
+          "mean": 0.00039224664901961215,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0015689865960784486
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9996077533509804,
+          "median": 1.0,
+          "min": 0.9984310134039216,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.009902608861047832,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.03961043544419133
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.007164192352457928,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.028656769409831712
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.7469850065189049,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.2530149934810952
+        },
+        "target": {
+          "fragment_intensity": 0.9977268467137324,
+          "precursor_near_intensity": 0.0006216988519919356,
+          "other_positive_intensity": 0.001651454434275559
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "complete",
+      "kind": "wrong",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.12479999373301484,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.4109705971377182
+        },
+        "target_intensity_coverage": {
+          "mean": 0.09793056388232639,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.33076940397649235
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9020694361176738,
+          "median": 1.0,
+          "min": 0.6692305960235077,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.19474547612939563,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.5751255549673413
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06994548239638078,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.1855724541522808
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9814806079161237,
+          "precursor_near_intensity": 0.015126044609823702,
+          "other_positive_intensity": 0.0033933474740526484
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "complete",
+      "kind": "wrong",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.047040880808373035,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.18815836919412846
+        },
+        "target_intensity_coverage": {
+          "mean": 0.015856126597805234,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.06625986009822891
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9841438734021948,
+          "median": 1.0,
+          "min": 0.9337401399017711,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.07430370161215014,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.2574099067600719
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.027262820803777094,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.06925153756594346
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9483066415665835,
+          "precursor_near_intensity": 0.0439448862724782,
+          "other_positive_intensity": 0.007748472160938281
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_unreachable_intensity": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5017456359102244,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.4982543640897755
+        },
+        "target": {
+          "fragment_intensity": 1.0,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 3,
+      "valid_identities": 3,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5156947058775355,
+          "median": 0.5549221699157523,
+          "min": 0.09911279332017076,
+          "max": 0.8930491543966836
+        },
+        "target_intensity_coverage": {
+          "mean": 0.47335267612981635,
+          "median": 0.46934276930216373,
+          "min": 0.05000614326084285,
+          "max": 0.9007091158264425
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.5266473238701836,
+          "median": 0.5306572306978363,
+          "min": 0.09929088417355747,
+          "max": 0.9499938567391571
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.6192544843320412,
+          "median": 0.6850859576010617,
+          "min": 0.22362053407691085,
+          "max": 0.9490569613181511
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.10355977845450566,
+          "median": 0.12450774075674009,
+          "min": 0.05600780692146745,
+          "max": 0.13016378768530945
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.6996100451168731,
+          "precursor_near_intensity": 0.2843723313407344,
+          "other_positive_intensity": 0.016017623542392476
+        },
+        "target": {
+          "fragment_intensity": 0.9998376566902837,
+          "precursor_near_intensity": 0.0001623433097162471,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 2,
+      "valid_identities": 2,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.22894687821308268,
+          "median": 0.22894687821308268,
+          "min": 0.15959989030112767,
+          "max": 0.2982938661250377
+        },
+        "target_intensity_coverage": {
+          "mean": 0.08491526869616597,
+          "median": 0.08491526869616597,
+          "min": 0.0666574824844525,
+          "max": 0.10317305490787944
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.915084731303834,
+          "median": 0.915084731303834,
+          "min": 0.8968269450921206,
+          "max": 0.9333425175155475
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.289693365592254,
+          "median": 0.289693365592254,
+          "min": 0.2581811040422062,
+          "max": 0.32120562714230183
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06074648737917131,
+          "median": 0.06074648737917131,
+          "min": 0.02291176101726411,
+          "max": 0.0985812137410785
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.35217766249932725,
+          "precursor_near_intensity": 0.508574362944787,
+          "other_positive_intensity": 0.1392479745558859
+        },
+        "target": {
+          "fragment_intensity": 0.9921606899029823,
+          "precursor_near_intensity": 0.005073086597197269,
+          "other_positive_intensity": 0.0027662234998203383
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-180",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.4865348191893285,
+          "median": 0.4865348191893285,
+          "min": 0.4865348191893285,
+          "max": 0.4865348191893285
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6323221583546531,
+          "median": 0.6323221583546531,
+          "min": 0.6323221583546531,
+          "max": 0.6323221583546531
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.3676778416453469,
+          "median": 0.3676778416453469,
+          "min": 0.3676778416453469,
+          "max": 0.3676778416453469
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.795186870084418,
+          "median": 0.795186870084418,
+          "min": 0.795186870084418,
+          "max": 0.795186870084418
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.3086520508950895,
+          "median": 0.3086520508950895,
+          "min": 0.3086520508950895,
+          "max": 0.3086520508950895
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.75,
+          "precursor_near_intensity": 0.25,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9999999999999998,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 10,
+      "valid_identities": 10,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 10,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5129319321525396,
+          "median": 0.4176996137409512,
+          "min": 0.137723186619527,
+          "max": 0.8567709952720444
+        },
+        "target_intensity_coverage": {
+          "mean": 0.5233001860386002,
+          "median": 0.6962348234330579,
+          "min": 0.06432746671093503,
+          "max": 0.8917057329177909
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.47669981396139977,
+          "median": 0.30376517656694213,
+          "min": 0.10829426708220913,
+          "max": 0.935672533289065
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.6733532689377352,
+          "median": 0.8340988337283994,
+          "min": 0.2536285999467233,
+          "max": 0.9443017170998848
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.16042133678519568,
+          "median": 0.0813756194071118,
+          "min": 0.025037264145317262,
+          "max": 0.47816963642795546
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.6815789248679819,
+          "precursor_near_intensity": 0.31781368856444203,
+          "other_positive_intensity": 0.0006073865675760349
+        },
+        "target": {
+          "fragment_intensity": 0.92800907309607,
+          "precursor_near_intensity": 0.06075298336596689,
+          "other_positive_intensity": 0.011237943537963044
+        }
+      },
+      "identities_with_ambiguous_matching": 10
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 10,
+      "valid_identities": 10,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 7,
+      "values": {
+        "original_cosine": {
+          "mean": 0.036036328095699656,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.19872383193552998
+        },
+        "target_intensity_coverage": {
+          "mean": 0.021910016543257072,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.12464540723645105
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.978089983456743,
+          "median": 1.0,
+          "min": 0.875354592763549,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.07795417655472592,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.3530515645574327
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.04191784845902626,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.15432773262190272
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.3939676665101005,
+          "precursor_near_intensity": 0.13924161870029442,
+          "other_positive_intensity": 0.46679071478960504
+        },
+        "target": {
+          "fragment_intensity": 0.9783428699166062,
+          "precursor_near_intensity": 0.018492586753970808,
+          "other_positive_intensity": 0.0031645433294230562
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 2,
+      "valid_identities": 2,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.015243369741227615,
+          "median": 0.015243369741227615,
+          "min": 0.0,
+          "max": 0.03048673948245523
+        },
+        "target_intensity_coverage": {
+          "mean": 0.013153002416806097,
+          "median": 0.013153002416806097,
+          "min": 0.0,
+          "max": 0.026306004833612194
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9868469975831939,
+          "median": 0.9868469975831939,
+          "min": 0.9736939951663878,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.08109563002038425,
+          "median": 0.08109563002038425,
+          "min": 0.0,
+          "max": 0.1621912600407685
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06585226027915664,
+          "median": 0.06585226027915664,
+          "min": 0.0,
+          "max": 0.13170452055831328
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9954785229841747,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.004521477015825169
+        },
+        "target": {
+          "fragment_intensity": 0.9079335385140657,
+          "precursor_near_intensity": 0.08166453961060086,
+          "other_positive_intensity": 0.010401921875333425
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 5,
+      "values": {
+        "original_cosine": {
+          "mean": 0.8547318940752586,
+          "median": 0.8925290636094317,
+          "min": 0.6657237334081336,
+          "max": 0.9753717175699553
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8020739545583186,
+          "median": 0.8577866529940363,
+          "min": 0.5932303826872252,
+          "max": 0.9545790383232376
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.19792604544168133,
+          "median": 0.14221334700596366,
+          "min": 0.04542096167676235,
+          "max": 0.40676961731277483
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8924635017657243,
+          "median": 0.9261677240079339,
+          "min": 0.7702145043344907,
+          "max": 0.977025607813448
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.037731607690465865,
+          "median": 0.03363866039850216,
+          "min": 0.0001772868504358316,
+          "max": 0.10449077092635706
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9181182950356351,
+          "precursor_near_intensity": 0.0716634509961109,
+          "other_positive_intensity": 0.010218253968253967
+        },
+        "target": {
+          "fragment_intensity": 0.8656958210963802,
+          "precursor_near_intensity": 0.10849119465311592,
+          "other_positive_intensity": 0.02581298425050387
+        }
+      },
+      "identities_with_ambiguous_matching": 5
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.8041135613387713,
+          "median": 0.8041135613387713,
+          "min": 0.8041135613387713,
+          "max": 0.8041135613387713
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8680244462691376,
+          "median": 0.8680244462691376,
+          "min": 0.8680244462691376,
+          "max": 0.8680244462691376
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.13197555373086245,
+          "median": 0.13197555373086245,
+          "min": 0.13197555373086245,
+          "max": 0.13197555373086245
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9316782954803324,
+          "median": 0.9316782954803324,
+          "min": 0.9316782954803324,
+          "max": 0.9316782954803324
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.1275647341415611,
+          "median": 0.1275647341415611,
+          "min": 0.1275647341415611,
+          "max": 0.1275647341415611
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9804419150507426,
+          "precursor_near_intensity": 0.01708740381364271,
+          "other_positive_intensity": 0.0024706811356147696
+        },
+        "target": {
+          "fragment_intensity": 1.0,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 8,
+      "valid_identities": 8,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 8,
+      "values": {
+        "original_cosine": {
+          "mean": 0.7244862762269106,
+          "median": 0.8288000594164033,
+          "min": 0.1796540418604467,
+          "max": 0.9054431655089689
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6966904830307032,
+          "median": 0.8062891409020949,
+          "min": 0.08299824227685343,
+          "max": 0.9391837780406964
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.3033095169692967,
+          "median": 0.19371085909790514,
+          "min": 0.060816221959303585,
+          "max": 0.9170017577231466
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.803982446703546,
+          "median": 0.8978643907340156,
+          "min": 0.2880941552285527,
+          "max": 0.9691149457317725
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.07949617047663529,
+          "median": 0.08317550396576834,
+          "min": 0.003764802876291551,
+          "max": 0.19818556699855483
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9259263220407479,
+          "precursor_near_intensity": 0.07186312163868835,
+          "other_positive_intensity": 0.0022105563205637915
+        },
+        "target": {
+          "fragment_intensity": 0.9314208295993074,
+          "precursor_near_intensity": 0.05833085232364637,
+          "other_positive_intensity": 0.010248318077046108
+        }
+      },
+      "identities_with_ambiguous_matching": 8
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "msdial",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 3,
+      "valid_identities": 3,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.010227738197579874,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.03068321459273962
+        },
+        "target_intensity_coverage": {
+          "mean": 0.00041581134883698174,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0012474340465109452
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.999584188651163,
+          "median": 1.0,
+          "min": 0.998752565953489,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.011773010785082147,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.035319032355246444
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.001545272587502274,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.004635817762506822
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.983256351039261,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.016743648960739033
+        },
+        "target": {
+          "fragment_intensity": 0.9982459071166053,
+          "precursor_near_intensity": 0.0017540928833945874,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "target_unreachable_intensity": {
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5274654673947962,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.47253453260520406
+        },
+        "target": {
+          "fragment_intensity": 0.8471343131067232,
+          "precursor_near_intensity": 0.11268295615063263,
+          "other_positive_intensity": 0.040182730742644175
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.8513774308801179,
+          "median": 0.8513774308801179,
+          "min": 0.8513774308801179,
+          "max": 0.8513774308801179
+        },
+        "target_intensity_coverage": {
+          "mean": 0.7985635674910161,
+          "median": 0.7985635674910161,
+          "min": 0.7985635674910161,
+          "max": 0.7985635674910161
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.2014364325089839,
+          "median": 0.2014364325089839,
+          "min": 0.2014364325089839,
+          "max": 0.2014364325089839
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8936238400417796,
+          "median": 0.8936238400417796,
+          "min": 0.8936238400417796,
+          "max": 0.8936238400417796
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.04224640916166178,
+          "median": 0.04224640916166178,
+          "min": 0.04224640916166178,
+          "max": 0.04224640916166178
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9972507835266952,
+          "precursor_near_intensity": 0.0027492164733051087,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9979731153550233,
+          "precursor_near_intensity": 0.0018455627594250626,
+          "other_positive_intensity": 0.00018132188555158607
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 7,
+      "valid_identities": 7,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 7,
+      "values": {
+        "original_cosine": {
+          "mean": 0.6801730908913829,
+          "median": 0.7355270498617088,
+          "min": 0.2955430399819748,
+          "max": 0.8385523241957177
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6891870864035715,
+          "median": 0.7930809486103062,
+          "min": 0.1786356523171535,
+          "max": 0.9786650022506744
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.31081291359642843,
+          "median": 0.2069190513896938,
+          "min": 0.021334997749325568,
+          "max": 0.8213643476828465
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8104938910624432,
+          "median": 0.8905509242094504,
+          "min": 0.4226531110936645,
+          "max": 0.9892749881861335
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.1303208001710603,
+          "median": 0.09043774427173301,
+          "min": 0.08522248880334582,
+          "max": 0.31705690873134007
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9980807743658211,
+          "precursor_near_intensity": 0.0019192256341789055,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9547972315454091,
+          "precursor_near_intensity": 0.03967045524242504,
+          "other_positive_intensity": 0.005532313212165888
+        }
+      },
+      "identities_with_ambiguous_matching": 6
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-180",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.31023699112641373,
+          "median": 0.31023699112641373,
+          "min": 0.31023699112641373,
+          "max": 0.31023699112641373
+        },
+        "target_intensity_coverage": {
+          "mean": 0.889780842206023,
+          "median": 0.889780842206023,
+          "min": 0.889780842206023,
+          "max": 0.889780842206023
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.11021915779397695,
+          "median": 0.11021915779397695,
+          "min": 0.11021915779397695,
+          "max": 0.11021915779397695
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9432819526557386,
+          "median": 0.9432819526557386,
+          "min": 0.9432819526557386,
+          "max": 0.9432819526557386
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.6330449615293248,
+          "median": 0.6330449615293248,
+          "min": 0.6330449615293248,
+          "max": 0.6330449615293248
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9999999999999999,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9823231818511882,
+          "precursor_near_intensity": 0.01538581242131327,
+          "other_positive_intensity": 0.0022910057274985814
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 47,
+      "valid_identities": 47,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 42,
+      "values": {
+        "original_cosine": {
+          "mean": 0.18606269605751274,
+          "median": 0.0023174078813654017,
+          "min": 0.0,
+          "max": 0.9258847861318978
+        },
+        "target_intensity_coverage": {
+          "mean": 0.21120606570076045,
+          "median": 0.00022127714945416744,
+          "min": 0.0,
+          "max": 0.9465748889573841
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.7887939342992396,
+          "median": 0.9997787228505458,
+          "min": 0.053425111042615936,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.27109950890460116,
+          "median": 0.014875387371566746,
+          "min": 0.0,
+          "max": 0.9729208030242668
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.08503681284708836,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.7110263427078867
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8335049217989317,
+          "precursor_near_intensity": 6.5739078738267e-05,
+          "other_positive_intensity": 0.16642933912233007
+        },
+        "target": {
+          "fragment_intensity": 0.9710004764330185,
+          "precursor_near_intensity": 0.023170727350171328,
+          "other_positive_intensity": 0.005828796216810457
+        }
+      },
+      "identities_with_ambiguous_matching": 18
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 2,
+      "valid_identities": 2,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.025978549108560102,
+          "median": 0.025978549108560102,
+          "min": 0.0,
+          "max": 0.051957098217120204
+        },
+        "target_intensity_coverage": {
+          "mean": 0.025759926070167333,
+          "median": 0.025759926070167333,
+          "min": 0.0,
+          "max": 0.051519852140334665
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9742400739298327,
+          "median": 0.9742400739298327,
+          "min": 0.9484801478596654,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.1134899248175082,
+          "median": 0.1134899248175082,
+          "min": 0.0,
+          "max": 0.2269798496350164
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.0875113757089481,
+          "median": 0.0875113757089481,
+          "min": 0.0,
+          "max": 0.1750227514178962
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9954785229841747,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.004521477015825169
+        },
+        "target": {
+          "fragment_intensity": 0.9967629074231956,
+          "precursor_near_intensity": 0.003237092576804415,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 5,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5745322169296936,
+          "median": 0.6056741481876683,
+          "min": 0.30754625902503363,
+          "max": 0.705281909307761
+        },
+        "target_intensity_coverage": {
+          "mean": 0.677950357210493,
+          "median": 0.7589825565432793,
+          "min": 0.35199160608133734,
+          "max": 0.8294198895027625
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.3220496427895071,
+          "median": 0.24101744345672071,
+          "min": 0.17058011049723754,
+          "max": 0.6480083939186627
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.8150393314834948,
+          "median": 0.8711960494304822,
+          "min": 0.5932888049519706,
+          "max": 0.9107249252670987
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.24050711455380128,
+          "median": 0.28574254592693693,
+          "min": 0.09791387133606866,
+          "max": 0.3177459590334559
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9181182950356351,
+          "precursor_near_intensity": 0.0716634509961109,
+          "other_positive_intensity": 0.010218253968253967
+        },
+        "target": {
+          "fragment_intensity": 0.9995847528807769,
+          "precursor_near_intensity": 0.0004152471192231104,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 4
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5457589835477825,
+          "median": 0.5457589835477825,
+          "min": 0.5457589835477825,
+          "max": 0.5457589835477825
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8275674179654391,
+          "median": 0.8275674179654391,
+          "min": 0.8275674179654391,
+          "max": 0.8275674179654391
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.1724325820345609,
+          "median": 0.1724325820345609,
+          "min": 0.1724325820345609,
+          "max": 0.1724325820345609
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9097073254434302,
+          "median": 0.9097073254434302,
+          "min": 0.9097073254434302,
+          "max": 0.9097073254434302
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.36394834189564773,
+          "median": 0.36394834189564773,
+          "min": 0.36394834189564773,
+          "max": 0.36394834189564773
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9804419150507426,
+          "precursor_near_intensity": 0.01708740381364271,
+          "other_positive_intensity": 0.0024706811356147696
+        },
+        "target": {
+          "fragment_intensity": 0.9999999999999999,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 8,
+      "valid_identities": 8,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 8,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5392723640738362,
+          "median": 0.6372934181101559,
+          "min": 0.05628853963727991,
+          "max": 0.9068692663925872
+        },
+        "target_intensity_coverage": {
+          "mean": 0.6089872961662941,
+          "median": 0.7324151180636707,
+          "min": 0.09928379390239758,
+          "max": 0.9306565496430249
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.3910127038337059,
+          "median": 0.2675848819363294,
+          "min": 0.06934345035697509,
+          "max": 0.9007162060976024
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.7442516284280054,
+          "median": 0.8533619198615577,
+          "min": 0.3150933098344006,
+          "max": 0.9647054211742696
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.20497926435416913,
+          "median": 0.19541911845476628,
+          "min": 0.03056853124889758,
+          "max": 0.417354054022842
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9259263220407479,
+          "precursor_near_intensity": 0.07186312163868835,
+          "other_positive_intensity": 0.0022105563205637915
+        },
+        "target": {
+          "fragment_intensity": 0.9926150699002163,
+          "precursor_near_intensity": 0.006540626293005846,
+          "other_positive_intensity": 0.0008443038067779106
+        }
+      },
+      "identities_with_ambiguous_matching": 7
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "msdial",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 3,
+      "valid_identities": 3,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 2,
+      "values": {
+        "original_cosine": {
+          "mean": 0.016523297020546456,
+          "median": 0.020739538534778012,
+          "min": 0.0,
+          "max": 0.02883035252686135
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0006537175047843523,
+          "median": 0.0008598267888124488,
+          "min": 0.0,
+          "max": 0.0011013257255406083
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9993462824952157,
+          "median": 0.9991401732111875,
+          "min": 0.9988986742744594,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.020836343724048776,
+          "median": 0.0293228032222782,
+          "min": 0.0,
+          "max": 0.03318622794986813
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.0043130467035023224,
+          "median": 0.0043558754230067775,
+          "min": 0.0,
+          "max": 0.008583264687500189
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.983256351039261,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.016743648960739033
+        },
+        "target": {
+          "fragment_intensity": 0.9822282101418275,
+          "precursor_near_intensity": 0.015234618582712309,
+          "other_positive_intensity": 0.0025371712754604946
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "Flow-injection QqQ/MS",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.0029122217445835103,
+          "median": 0.0029122217445835103,
+          "min": 0.0029122217445835103,
+          "max": 0.0029122217445835103
+        },
+        "target_intensity_coverage": {
+          "mean": 0.0004492212991601383,
+          "median": 0.0004492212991601383,
+          "min": 0.0004492212991601383,
+          "max": 0.0004492212991601383
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9995507787008399,
+          "median": 0.9995507787008399,
+          "min": 0.9995507787008399,
+          "max": 0.9995507787008399
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.021194841333686324,
+          "median": 0.021194841333686324,
+          "min": 0.021194841333686324,
+          "max": 0.021194841333686324
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.018282619589102815,
+          "median": 0.018282619589102815,
+          "min": 0.018282619589102815,
+          "max": 0.018282619589102815
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.5274654673947962,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.47253453260520406
+        },
+        "target": {
+          "fragment_intensity": 0.9999999999999998,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.7932006036988695,
+          "median": 0.7932006036988695,
+          "min": 0.7932006036988695,
+          "max": 0.7932006036988695
+        },
+        "target_intensity_coverage": {
+          "mean": 0.8243600834563127,
+          "median": 0.8243600834563127,
+          "min": 0.8243600834563127,
+          "max": 0.8243600834563127
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.17563991654368727,
+          "median": 0.17563991654368727,
+          "min": 0.17563991654368727,
+          "max": 0.17563991654368727
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.9079427754304302,
+          "median": 0.9079427754304302,
+          "min": 0.9079427754304302,
+          "max": 0.9079427754304302
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.11474217173156076,
+          "median": 0.11474217173156076,
+          "min": 0.11474217173156076,
+          "max": 0.11474217173156076
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9972507835266952,
+          "precursor_near_intensity": 0.0027492164733051087,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.6706229500166919,
+          "precursor_near_intensity": 0.26676326518239796,
+          "other_positive_intensity": 0.06261378480091011
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 7,
+      "valid_identities": 7,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 7,
+      "values": {
+        "original_cosine": {
+          "mean": 0.5155366623346084,
+          "median": 0.5001737042921653,
+          "min": 0.06877181691528285,
+          "max": 0.8472443822202731
+        },
+        "target_intensity_coverage": {
+          "mean": 0.582024931008483,
+          "median": 0.6490503400265583,
+          "min": 0.01425962348974431,
+          "max": 0.9174026714835766
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.4179750689915171,
+          "median": 0.35094965997344174,
+          "min": 0.08259732851642343,
+          "max": 0.9857403765102557
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.7123037119814418,
+          "median": 0.8056366054410377,
+          "min": 0.11941366542295027,
+          "max": 0.9578113966139559
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.19676704964683342,
+          "median": 0.0894639786026904,
+          "min": 0.050641848507667425,
+          "max": 0.45627895222576614
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9980807743658211,
+          "precursor_near_intensity": 0.0019192256341789055,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 0.9400000795594139,
+          "precursor_near_intensity": 0.05084795482263742,
+          "other_positive_intensity": 0.009151965617948565
+        }
+      },
+      "identities_with_ambiguous_matching": 7
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-180",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.23474489024005796,
+          "median": 0.23474489024005796,
+          "min": 0.23474489024005796,
+          "max": 0.23474489024005796
+        },
+        "target_intensity_coverage": {
+          "mean": 0.5941964111161796,
+          "median": 0.5941964111161796,
+          "min": 0.5941964111161796,
+          "max": 0.5941964111161796
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.4058035888838204,
+          "median": 0.4058035888838204,
+          "min": 0.4058035888838204,
+          "max": 0.4058035888838204
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.7708413657272031,
+          "median": 0.7708413657272031,
+          "min": 0.7708413657272031,
+          "max": 0.7708413657272031
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.5360964754871451,
+          "median": 0.5360964754871451,
+          "min": 0.5360964754871451,
+          "max": 0.5360964754871451
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9999999999999999,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        },
+        "target": {
+          "fragment_intensity": 1.0,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "correct",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 47,
+      "valid_identities": 47,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 42,
+      "values": {
+        "original_cosine": {
+          "mean": 0.1474367266822155,
+          "median": 0.002200123470093023,
+          "min": 0.0,
+          "max": 0.8920098667760126
+        },
+        "target_intensity_coverage": {
+          "mean": 0.16821847806107684,
+          "median": 0.00028779453873493114,
+          "min": 0.0,
+          "max": 0.9185795389962732
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.8317815219389231,
+          "median": 0.999712205461265,
+          "min": 0.0814204610037268,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.2382638396821939,
+          "median": 0.016964508207871255,
+          "min": 0.0,
+          "max": 0.9584255521407352
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.09082711299997841,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.6868195035038795
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.8335049217989317,
+          "precursor_near_intensity": 6.5739078738267e-05,
+          "other_positive_intensity": 0.16642933912233007
+        },
+        "target": {
+          "fragment_intensity": 0.9632912537401808,
+          "precursor_near_intensity": 0.030855353489884777,
+          "other_positive_intensity": 0.00585339276993458
+        }
+      },
+      "identities_with_ambiguous_matching": 18
+    },
+    {
+      "representation": "fragment",
+      "kind": "wrong",
+      "arm": "changed_only",
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 1,
+      "valid_identities": 1,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 1,
+      "values": {
+        "original_cosine": {
+          "mean": 0.27031071605070045,
+          "median": 0.27031071605070045,
+          "min": 0.27031071605070045,
+          "max": 0.27031071605070045
+        },
+        "target_intensity_coverage": {
+          "mean": 0.17915192296536922,
+          "median": 0.17915192296536922,
+          "min": 0.17915192296536922,
+          "max": 0.17915192296536922
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.8208480770346308,
+          "median": 0.8208480770346308,
+          "min": 0.8208480770346308,
+          "max": 0.8208480770346308
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.4232634203015531,
+          "median": 0.4232634203015531,
+          "min": 0.4232634203015531,
+          "max": 0.4232634203015531
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.15295270425085267,
+          "median": 0.15295270425085267,
+          "min": 0.15295270425085267,
+          "max": 0.15295270425085267
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.14991624790619762,
+          "precursor_near_intensity": 0.8366834170854272,
+          "other_positive_intensity": 0.01340033500837521
+        },
+        "target": {
+          "fragment_intensity": 0.9995129700708514,
+          "precursor_near_intensity": 0.0004870299291487413,
+          "other_positive_intensity": 0.0
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    },
+    {
+      "representation": "fragment",
+      "kind": "wrong",
+      "arm": "changed_only",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 4,
+      "valid_identities": 4,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 3,
+      "values": {
+        "original_cosine": {
+          "mean": 0.0027550799977619682,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.011020319991047873
+        },
+        "target_intensity_coverage": {
+          "mean": 0.00039224664901961215,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0015689865960784486
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9996077533509804,
+          "median": 1.0,
+          "min": 0.9984310134039216,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.009902608861047832,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.03961043544419133
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.007147528863285864,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.028590115453143456
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.7469850065189049,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.2530149934810952
+        },
+        "target": {
+          "fragment_intensity": 0.9977268467137324,
+          "precursor_near_intensity": 0.0006216988519919356,
+          "other_positive_intensity": 0.001651454434275559
+        }
+      },
+      "identities_with_ambiguous_matching": 0
+    },
+    {
+      "representation": "fragment",
+      "kind": "wrong",
+      "arm": "comparable",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.12479999373301484,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.4109705971377182
+        },
+        "target_intensity_coverage": {
+          "mean": 0.09793056388232639,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.33076940397649235
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9020694361176738,
+          "median": 1.0,
+          "min": 0.6692305960235077,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.19474547612939563,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.5751255549673413
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.06994548239638078,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.1855724541522808
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9814806079161237,
+          "precursor_near_intensity": 0.015126044609823702,
+          "other_positive_intensity": 0.0033933474740526484
+        }
+      },
+      "identities_with_ambiguous_matching": 2
+    },
+    {
+      "representation": "fragment",
+      "kind": "wrong",
+      "arm": "matched_changed",
+      "source": "riken",
+      "instrument": "QTOF",
+      "target_source": "enveda-np-examples",
+      "pairs_requested": 5,
+      "valid_identities": 5,
+      "no_target_peaks": 0,
+      "scaffold_blocks": 4,
+      "values": {
+        "original_cosine": {
+          "mean": 0.04864976573912126,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.18890308924870627
+        },
+        "target_intensity_coverage": {
+          "mean": 0.01683205593225045,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.06678540354628693
+        },
+        "target_unreachable_intensity": {
+          "mean": 0.9831679440677495,
+          "median": 1.0,
+          "min": 0.9332145964537131,
+          "max": 1.0
+        },
+        "reweighting_cosine_ceiling": {
+          "mean": 0.07804850275545447,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.2584287204361909
+        },
+        "oracle_reweighting_headroom": {
+          "mean": 0.029398737016333203,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.07746805389418138
+        }
+      },
+      "precursor_profile_mean": {
+        "source": {
+          "fragment_intensity": 0.9053423626787058,
+          "precursor_near_intensity": 0.0,
+          "other_positive_intensity": 0.0946576373212942
+        },
+        "target": {
+          "fragment_intensity": 0.9483066415665835,
+          "precursor_near_intensity": 0.0439448862724782,
+          "other_positive_intensity": 0.007748472160938281
+        }
+      },
+      "identities_with_ambiguous_matching": 1
+    }
+  ],
+  "fit_only": true,
+  "heldout_rows_materialized": 0,
+  "independent_of_base_training": false,
+  "inference": "Oracle mass-support/reweighting capacity, not a trained reconstruction or identification improvement; incorrect-control coverage is limited.",
+  "new_model_trained": false,
+  "predictor_efficacy_established": false,
+  "gpu": false,
+  "cloud_cost_usd": 0,
+  "tests": {
+    "status": "passed",
+    "distinct_objectives_witness": true,
+    "perfect_match": true,
+    "empty_cases": true,
+    "collision_one_to_one": true
+  },
+  "cpu_seconds": 1.640625,
+  "cumulative_cpu_seconds": 9.78125,
+  "wall_seconds": 1.75,
+  "memory": {
+    "working_set_bytes": 138248192,
+    "peak_working_set_bytes": 159956992,
+    "private_commit_bytes": 122216448,
+    "peak_private_commit_bytes": 144343040
+  },
+  "resources": {
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 0,
+    "original_mask": 4095,
+    "process_memory_limit_bytes": 2147483648,
+    "process_memory_limit_enforced": true
+  },
+  "score_freeze_sha256": "1184b657f59c2e3dfdde535e1e9f0f1736d518bdea1cb95b383b9f5e8e829d92"
+}

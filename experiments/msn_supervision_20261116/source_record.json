@@ -1,0 +1,776 @@
+{
+  "created": "2026-07-01T13:25:19.997518+00:00",
+  "modified": "2026-07-01T13:26:48.680765+00:00",
+  "id": 21105617,
+  "conceptrecid": "11163380",
+  "doi": "10.5281/zenodo.21105617",
+  "conceptdoi": "10.5281/zenodo.11163380",
+  "doi_url": "https://doi.org/10.5281/zenodo.21105617",
+  "metadata": {
+    "title": "MSnLib Mass spectral libraries (.mgf and .json)",
+    "doi": "10.5281/zenodo.21105617",
+    "publication_date": "2026-07-01",
+    "description": "<p>If you use the data of MSnLib, please cite the <a href=\"https://doi.org/10.1038/s41592-025-02813-0\">MSnLib </a>paper in any resulting publication (Brungs, C., Schmid, R., Heuckeroth, S. et al. MSnLib: efficient generation of open multi-stage fragmentation mass spectral libraries. Nat Methods 22, 2028&ndash;2031 (2025). https://doi.org/10.1038/s41592-025-02813-0)</p>\n<p>The data for&nbsp;<a href=\"https://doi.org/10.1038/s41592-025-02813-0\">MSnLib</a> are divided into several Zenodo records due to size constraints.&nbsp;</p>\n<p>raw positive: <a href=\"https://doi.org/10.5281/zenodo.10966404\">10966404</a><br>raw negative: <a href=\"https://doi.org/10.5281/zenodo.10967081\">10967081</a><br>mzml positive and negative: <a href=\"https://doi.org/10.5281/zenodo.10966280\">10966280</a><br>spectral libraries: <a href=\"https://doi.org/10.5281/zenodo.11163380\">11163380</a></p>\n<p>This record includes the automatically generated spectral libraries (MSnLib) within mzmine, acquired using a flow injection method on an Orbitrap ID-X instrument, for all compound libraries. There are multiple files for each compound library containing MS2 only or MSn in two data formats (.mgf or .json) for both polarities. Information about detected compounds are included in the .parquet file.&nbsp;</p>\n<p>MS2 contains next to all MS2 spectra all pseudo MS2 spectra (a full MSn tree merged into one spectrum per compound ion). MSn contains all individual MSn stages additionally. The first number for each file highlights the library building date.</p>\n<p>9 Compound Libraries:</p>\n<ul>\n<li>Short Name: Full name, Provider (Catalog number), total compounds (not all detected during library building)</li>\n<li>MCEBIO: Bioactive Compound Library, MedChemExpress (HY-L001), 10,315 compounds</li>\n<li>MCESAF: 5k Scaffold Library, MedChemExpress, (HY-L902), 4998 compounds</li>\n<li>NIHNP: NIH NPAC ACONN collection of NP, NIH/NCATS, 3988 compounds</li>\n<li>OTAVAPEP: Alpha-helix Peptiomimetic Library, OTAVAchemicals (a-helix-Peptido), 1298 compounds</li>\n<li>ENAMDISC: Discovery Diversity Set -10, Enamine (DDS-10), 10,240 compounds</li>\n<li>ENAMMOL: Carboxylic Acid Fragment Library + Random, Enamine and Molport, 4378 compounds</li>\n<li>MCEDRUG: FDA-Approved Drug Library, MedChemExpress (HY-L022), 2610 compounds</li>\n<li>MCEDIV_50k_Sub: Subset of 50K Diversity Library, MedChemExpress (HY-L901), 20000 compounds</li>\n<li>TargetMolHTSNP: Subset of Natural Product Library for HTS, TargetMol (L6000), 2175 compounds</li>\n</ul>\n<p>Information regarding the SPECTYPE</p>\n<ul>\n<li>no SPECTYPE or SINGLE_BEST_SCAN: Best spectrum for each precursor and energy (highest TIC)</li>\n<li>'SAME_ENERGY' = Additionally, if a spectrum was acquired multiple times for a precursor with the same energy, they are merged into one spectrum only with the same energy (max. signal height used for each fragment signal).</li>\n<li>'ALL_ENERGIES' = merged spectrum of all used energies (in our case 3 for each precursor, using the merged (same energy) if available).</li>\n<li>'ALL_MSN_TO_PSEUDO_MS2' = mzmine merges all MSn into one pseudo MS2.</li>\n</ul>\n<p>&nbsp;</p>\n<p>MCEDIV and TargetmolNPHTS&nbsp;</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Brungs, Corinna",
+        "affiliation": "Czech Academy of Sciences, Institute of Organic Chemistry and Biochemistry",
+        "orcid": "0000-0002-2571-5235"
+      },
+      {
+        "name": "Schmid, Robin",
+        "affiliation": "Czech Academy of Sciences, Institute of Organic Chemistry and Biochemistry"
+      },
+      {
+        "name": "Pluskal, Tomas",
+        "affiliation": "Czech Academy of Sciences, Institute of Organic Chemistry and Biochemistry"
+      }
+    ],
+    "keywords": [
+      "MSnLib",
+      "spectral database"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.1038/s41592-025-02813-0",
+        "relation": "isPublishedIn",
+        "resource_type": "publication",
+        "scheme": "doi"
+      }
+    ],
+    "resource_type": {
+      "title": "Dataset",
+      "type": "dataset"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 7,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "11163380"
+          }
+        }
+      ]
+    }
+  },
+  "title": "MSnLib Mass spectral libraries (.mgf and .json)",
+  "links": {
+    "self": "https://zenodo.org/api/records/21105617",
+    "self_html": "https://zenodo.org/records/21105617",
+    "preview_html": "https://zenodo.org/records/21105617?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.21105617",
+    "self_doi": "https://doi.org/10.5281/zenodo.21105617",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.21105617",
+    "reserve_doi": "https://zenodo.org/api/records/21105617/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/11163380",
+    "parent_html": "https://zenodo.org/records/11163380",
+    "parent_doi": "https://doi.org/10.5281/zenodo.11163380",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.11163380",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:21105617/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:21105617/sequence/default",
+    "files": "https://zenodo.org/api/records/21105617/files",
+    "media_files": "https://zenodo.org/api/records/21105617/media-files",
+    "latest": "https://zenodo.org/api/records/21105617/versions/latest",
+    "latest_html": "https://zenodo.org/records/21105617/latest",
+    "versions": "https://zenodo.org/api/records/21105617/versions",
+    "draft": "https://zenodo.org/api/records/21105617/draft",
+    "access_links": "https://zenodo.org/api/records/21105617/access/links",
+    "access_grants": "https://zenodo.org/api/records/21105617/access/grants",
+    "access_users": "https://zenodo.org/api/records/21105617/access/users",
+    "access_request": "https://zenodo.org/api/records/21105617/access/request",
+    "access": "https://zenodo.org/api/records/21105617/access",
+    "communities": "https://zenodo.org/api/records/21105617/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/21105617/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/21105617/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/21105617/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/21105617/quota-increase",
+    "requests": "https://zenodo.org/api/records/21105617/requests"
+  },
+  "updated": "2026-07-01T13:26:48.680765+00:00",
+  "recid": "21105617",
+  "revision": 6,
+  "files": [
+    {
+      "id": "25db2263-a62f-4aa3-b4ab-0be9dee2d747",
+      "key": "20250828_targetmol_hts_np_pos_msn.mgf",
+      "size": 108944735,
+      "checksum": "md5:954ff7dba644b12954724bc3d7be029d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "6fdaa38d-dff2-44d3-abd8-45c92aa4ad64",
+      "key": "20250828_targetmol_hts_np_neg_ms2.json",
+      "size": 20978224,
+      "checksum": "md5:40319ec152c79dc1686eaf2deffa0dbf",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "fe3c69e6-22fb-4e62-a995-377ff11f329f",
+      "key": "20250828_targetmol_hts_np_neg_msn.json",
+      "size": 106951918,
+      "checksum": "md5:8d56ff9a81d2d63d4806b11bbd7e3c5b",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "54a6b650-3969-4c5d-b107-1efc5b9917cb",
+      "key": "20250828_mcediv_50k_sub_pos_ms2.json",
+      "size": 323466977,
+      "checksum": "md5:c4b7a8e4348b6c4181fc51167cf453a3",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "1b707529-e0f1-4e9f-9ba9-e957a88af7f7",
+      "key": "20250828_mcediv_50k_sub_pos_msn.json",
+      "size": 2520069545,
+      "checksum": "md5:63831770f7bd4aaad6238cb9751edeb0",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "f97fb581-5a37-4214-a652-f6fba810cabe",
+      "key": "20250828_mcediv_50k_sub_neg_msn.mgf",
+      "size": 551040123,
+      "checksum": "md5:2d45272cc8879b15d1a397cfd0368bae",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "254b016f-a0e6-4fbe-b8a3-8e34aa6ae5c0",
+      "key": "20250828_mcediv_50k_sub_pos_ms2.mgf",
+      "size": 245268954,
+      "checksum": "md5:04bec4e884cbfe6f1c9265700b1d84ca",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "6871243f-ab30-42ca-8d10-59279feb3a98",
+      "key": "20250828_mcediv_50k_sub_neg_msn.json",
+      "size": 659713103,
+      "checksum": "md5:a32055d1f213703307bc204ceac7f85b",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "5c4b0977-e717-4e89-93c6-6b6ccffe6459",
+      "key": "20250828_mcediv_50k_sub_neg_ms2.json",
+      "size": 136421744,
+      "checksum": "md5:367ffe59b5f482729bbfdad61be69a11",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "046eaec6-3ab4-4d8c-a097-d88022d09d1b",
+      "key": "20241003_nihnp_pos_msn.mgf",
+      "size": 215152005,
+      "checksum": "md5:225e72c9a70489a279762f20448cbfc2",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "7a1776a0-defe-410d-b676-789fc27fbde7",
+      "key": "20241003_enammol_neg_msn.mgf",
+      "size": 81559020,
+      "checksum": "md5:3ad05a233d6b39a713f6ba130231d25a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "46ddeb5e-a05e-401f-9a6e-0fa6b4161cfa",
+      "key": "20241003_nihnp_neg_ms2.mgf",
+      "size": 35326037,
+      "checksum": "md5:c71a7a140b1246397b59805bdf6242be",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "d7f1f433-5710-4235-bf9a-092935ccc3ca",
+      "key": "20241003_otavapep_pos_ms2.mgf",
+      "size": 18659234,
+      "checksum": "md5:48e4fb00e3c4ccf3342a608c2907c960",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "da8d56a5-9116-4ff9-acbc-f9d251970a24",
+      "key": "20241003_enammol_neg_ms2.mgf",
+      "size": 21669287,
+      "checksum": "md5:9517d2bfe2c9136b1c70e079cbd873aa",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "da2eebfc-f41a-49c6-845b-1e1234d5170e",
+      "key": "20241003_enammol_pos_ms2.mgf",
+      "size": 59326043,
+      "checksum": "md5:4cc62abd8c88b7af8990fbc9fedbf9c8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "d9e1cc89-f857-4d37-ad00-d9b6bc5b858d",
+      "key": "20250828_targetmol_hts_np_neg_ms2.mgf",
+      "size": 16552003,
+      "checksum": "md5:1ec1b270f154da5e94bd66d91e8b1799",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "6e1daeee-cbef-499e-bbd8-58e427ed64c6",
+      "key": "20250828_mcediv_50k_sub_neg_ms2.mgf",
+      "size": 109745944,
+      "checksum": "md5:1174b181481bbea0b4b833adb9dbca58",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "05641013-b221-4ba7-8786-631389a5780b",
+      "key": "20241003_nihnp_neg_msn.mgf",
+      "size": 146191719,
+      "checksum": "md5:5efe6a20725fa6f8d5940e73e5a8c05a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "34722e52-876f-468a-859a-6ad36ddd2021",
+      "key": "20250828_mcediv_50k_sub_pos_msn.mgf",
+      "size": 2081998775,
+      "checksum": "md5:7e6261c8a5621747c9970ec417cf36e3",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_mcediv_50k_sub_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "6ac22374-dbf1-4915-8525-af67c43b13c7",
+      "key": "20250828_targetmol_hts_np_pos_ms2.json",
+      "size": 22877120,
+      "checksum": "md5:85ef1e2acfff3c4af019a0bacfddd65d",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "a874a6d3-73fa-4a03-beca-ed64c9eb76c3",
+      "key": "20250828_targetmol_hts_np_pos_msn.json",
+      "size": 131466271,
+      "checksum": "md5:e57e38241356e1eb14be31a55d131e09",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "bf9c89fb-47e5-4cb7-8d96-f0924894130b",
+      "key": "20250828_targetmol_hts_np_pos_ms2.mgf",
+      "size": 17756464,
+      "checksum": "md5:15ef1e68450e1ffb1f96fb4a2f58ad49",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "e9e9104d-6d99-4b1e-9e54-d59e74025d74",
+      "key": "20241003_otavapep_neg_msn.mgf",
+      "size": 52781633,
+      "checksum": "md5:7244fb797a1ded726b7c988d9de7679a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "de8c2300-4716-400d-b45b-eb822eef7dc9",
+      "key": "20241003_enamdisc_neg_ms2.json",
+      "size": 99777618,
+      "checksum": "md5:ad9c6e971a1902c091aeb4d555ca8db6",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "ac5590de-448a-415c-ad38-8a1f5d9edeaf",
+      "key": "20241003_otavapep_neg_msn.json",
+      "size": 62773800,
+      "checksum": "md5:37622117138b0b9e620438c845b2157f",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "bdc91489-9b4a-4022-bf5c-610aa458901c",
+      "key": "20241003_mcebio_neg_ms2.json",
+      "size": 72874032,
+      "checksum": "md5:f0b8490cd619c9ea7fdea8de95393c28",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "0167cb05-dcf6-4042-a913-d15652f31211",
+      "key": "20241003_otavapep_pos_msn.json",
+      "size": 138362982,
+      "checksum": "md5:a54dccaaadfd528cfd8f9d17fc9a1dce",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "19849916-a0f8-40c2-9b09-086feba7a0fa",
+      "key": "20241003_mcebio_pos_ms2.json",
+      "size": 144736395,
+      "checksum": "md5:806f33c9c60af74a0aa21fb66aeb84f3",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "3f44cb43-ff32-4d71-9436-f57fbb1b9040",
+      "key": "20241003_otavapep_pos_ms2.json",
+      "size": 23163213,
+      "checksum": "md5:748de9d811589b318fc0e248d5c56201",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "55fc0a81-45ba-4ffb-926c-e19b99aa1837",
+      "key": "20241003_otavapep_neg_ms2.json",
+      "size": 15109514,
+      "checksum": "md5:9e8072aad6074faa16ced061a1d59ecc",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "3790fee8-322e-46ba-9e1e-00c96d69095d",
+      "key": "20241003_enamdisc_pos_ms2.mgf",
+      "size": 173166537,
+      "checksum": "md5:e052a8e08518ebb225c023b215b4201e",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "a94c24f5-782e-4af0-9267-b694d524f2c2",
+      "key": "20241003_mcedrug_neg_msn.mgf",
+      "size": 73565513,
+      "checksum": "md5:b78a3642b113c8186e1f576320715c33",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "39df30ac-840b-4682-a47f-7c3f89769e53",
+      "key": "20241003_enammol_pos_msn.mgf",
+      "size": 327970223,
+      "checksum": "md5:7a424ff2b0fb49c351116485462bbfb6",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "cd385a31-3add-48b9-b79d-62223cb8344d",
+      "key": "20241003_mcebio_neg_msn.json",
+      "size": 224446861,
+      "checksum": "md5:a4d84a378706d116e7d7593f4bbc4712",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "0507de7a-811f-44d4-baa1-71b3d7dc3d32",
+      "key": "20241003_mcedrug_pos_msn.json",
+      "size": 257324876,
+      "checksum": "md5:f4c674dace3b9ae9dae7289f6df12eae",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "bceb6776-256f-449b-b824-e3df34c56db7",
+      "key": "20241003_enamdisc_pos_msn.mgf",
+      "size": 1008926222,
+      "checksum": "md5:b9cef7deb4377ad4fa50362f08987726",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "ebbdc2dd-521d-4c53-bc0b-13f1b43a2348",
+      "key": "20241003_otavapep_pos_msn.mgf",
+      "size": 114743339,
+      "checksum": "md5:9ebc9487ca6320b915dc13e60ee3b381",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "af84cafd-6f9d-43f1-8a7b-c3a306baa2b9",
+      "key": "20241003_mcescaf_pos_msn.json",
+      "size": 538553539,
+      "checksum": "md5:a6bc625b8f9dfb5e1f4a7ee8570d3cb1",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "00a80472-5b65-435e-a649-29932619db32",
+      "key": "20241003_mcescaf_neg_msn.json",
+      "size": 138519379,
+      "checksum": "md5:5704b34a3c8d4f25060a2d331b2307b1",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "d98d70b6-0d3b-406c-b7c0-50bc86f32695",
+      "key": "20241003_mcebio_pos_ms2.mgf",
+      "size": 115821305,
+      "checksum": "md5:b58a948ce447292e8525c683081f12db",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "30c07c10-057b-4916-af65-96b48e4ea41a",
+      "key": "20241003_mcescaf_pos_ms2.mgf",
+      "size": 73916484,
+      "checksum": "md5:f377baee86a1b8e29829bf3f0f37423c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "ea320692-1f20-4eb8-9994-09c343aa1415",
+      "key": "20241003_mcescaf_neg_ms2.mgf",
+      "size": 30979466,
+      "checksum": "md5:c5821147ba09ef68f904c62a1c0cdb19",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "c8318c49-cd55-49b6-897e-b51cc7268ad3",
+      "key": "20241003_nihnp_pos_ms2.mgf",
+      "size": 45098484,
+      "checksum": "md5:1cb5fd745af621178734bed257c41be0",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "b5c02e69-81de-4256-a959-8bea946d1557",
+      "key": "20241003_enamdisc_pos_ms2.json",
+      "size": 218220128,
+      "checksum": "md5:b02b3a996e25aa1ad1cb06e8ccebf816",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "26473d28-93e8-42f4-ad95-f9ac62a96ba4",
+      "key": "20241003_nihnp_pos_ms2.json",
+      "size": 54903512,
+      "checksum": "md5:a77cde9cff963c9ac6c92f1cdc5d0f3f",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "81d9169b-0a02-4b97-87aa-4998158952a8",
+      "key": "20241003_mcescaf_pos_ms2.json",
+      "size": 93167759,
+      "checksum": "md5:3ba52914a2f27239c5278c7d96888ecf",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "c834a871-0000-4cdf-852e-db1268ba1bb3",
+      "key": "20241003_mcebio_neg_msn.mgf",
+      "size": 197050998,
+      "checksum": "md5:4b082317d24462e3e6c80058582e738a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "c9d6fe9e-4c66-4943-9cda-c0f6e8fc734c",
+      "key": "20241003_mcedrug_pos_ms2.json",
+      "size": 49491910,
+      "checksum": "md5:c29a4b4c66abaaae0f30296dd486c224",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "7656b604-2741-4bc9-b1a7-ce6b84a4cb2e",
+      "key": "20241003_enamdisc_neg_ms2.mgf",
+      "size": 86101398,
+      "checksum": "md5:bcb99ea1f55e75598379cdd854c7e850",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "3950d882-4f6f-49ec-a9d5-0c0b98509a03",
+      "key": "20241003_mcescaf_neg_ms2.json",
+      "size": 35720629,
+      "checksum": "md5:dee26d6f05fb92cbccc99a5a343d9cfb",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "3e7058f6-d9d4-4337-accf-099847aebd7d",
+      "key": "20241003_mcedrug_pos_msn.mgf",
+      "size": 213608048,
+      "checksum": "md5:d97230dbe9ac43b548ecb384c151b25b",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "2849c17f-8c56-4089-94ad-0c49aef94b81",
+      "key": "20241003_mcedrug_pos_ms2.mgf",
+      "size": 39523164,
+      "checksum": "md5:960cdfd3a9f364c1157103c8026459af",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_pos_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "360add83-9d37-42bf-9dd9-1c600772381e",
+      "key": "20241003_enamdisc_neg_msn.mgf",
+      "size": 315992503,
+      "checksum": "md5:cfea5a153cd962b15b5d104aaa6ed634",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "f22ea0a9-86bc-496d-9495-01b0d64a9db0",
+      "key": "20241003_nihnp_neg_msn.json",
+      "size": 169708666,
+      "checksum": "md5:472481ab30aa2c74de355d1de39ee992",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "39a079f1-59ff-4dcf-b1ce-50de6ee10c8e",
+      "key": "20241003_mcebio_neg_ms2.mgf",
+      "size": 63144779,
+      "checksum": "md5:4dbe6b239aa8fbf9ddc1157fd5c5dc5e",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "9545d99b-4f6c-4ca2-803c-a5cef2e278e4",
+      "key": "20241003_nihnp_neg_ms2.json",
+      "size": 41462451,
+      "checksum": "md5:5952fdd2404f91b593dca3f252784f1a",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "f913ca7d-7020-4dd0-ad64-2036d5d0f716",
+      "key": "20241003_otavapep_neg_ms2.mgf",
+      "size": 12569818,
+      "checksum": "md5:818dab9276219a863b60e44cc7d5c1e9",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_otavapep_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "df2c7713-be61-4ae2-9d4a-8a93d83329be",
+      "key": "20241003_mcedrug_neg_ms2.mgf",
+      "size": 21275005,
+      "checksum": "md5:566d74b8c6a86d6576c22fd889cf6b07",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_neg_ms2.mgf/content"
+      }
+    },
+    {
+      "id": "a292cc29-eaaf-4955-b858-ba933bc524bf",
+      "key": "20241003_enammol_pos_msn.json",
+      "size": 395324781,
+      "checksum": "md5:c2fe460641c1cfc4c011007df3af0f83",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "ab5fe855-71c8-493f-9aa6-deaa692618e2",
+      "key": "20241003_enammol_pos_ms2.json",
+      "size": 74296873,
+      "checksum": "md5:ed6db189b4b5e1fc6a8cf3df211dbbe8",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_pos_ms2.json/content"
+      }
+    },
+    {
+      "id": "de8c5028-5a67-4895-b0b4-76d76567b5d6",
+      "key": "20241003_mcescaf_neg_msn.mgf",
+      "size": 121680942,
+      "checksum": "md5:c84b909d369c7477ecb62e65a9755bf7",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "79b3bab2-71a3-4464-a251-af34240b45e1",
+      "key": "20241003_enammol_neg_msn.json",
+      "size": 93285204,
+      "checksum": "md5:d0b174e4b594a5b641350e0e93b41c81",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "15b3a24b-5229-4ea1-8011-f575a0f30835",
+      "key": "20241003_mcescaf_pos_msn.mgf",
+      "size": 443486955,
+      "checksum": "md5:3307f47079717bd79f4b1bddc1db9439",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcescaf_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "44291491-6b22-4024-a490-4b9e129253c8",
+      "key": "20241003_enammol_neg_ms2.json",
+      "size": 25075514,
+      "checksum": "md5:88c934bd431582a346e486c8c14b76af",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enammol_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "0951900c-953a-49df-9e70-fef67a90b2a8",
+      "key": "20241003_nihnp_pos_msn.json",
+      "size": 253779835,
+      "checksum": "md5:6c05900c0b29230cc63f004fefd26eaa",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_nihnp_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "754a57de-e563-45b0-a154-ed7e4df21b64",
+      "key": "20241003_enamdisc_neg_msn.json",
+      "size": 361208813,
+      "checksum": "md5:aec05dcbad8a02e300fb9e3413ca8360",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "4cf81157-e0d2-4644-bfeb-412a8185ce22",
+      "key": "20241003_mcedrug_neg_msn.json",
+      "size": 84306455,
+      "checksum": "md5:cc2f3105633b8aae6b7430cc6d4b6d90",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_neg_msn.json/content"
+      }
+    },
+    {
+      "id": "c2f4a591-4422-4e69-a9d3-f0650db6f088",
+      "key": "20241003_enamdisc_pos_msn.json",
+      "size": 1215457053,
+      "checksum": "md5:6f61968ea7cd96559ce8d3e1dffa258f",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_enamdisc_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "fbb5ba07-e469-4aae-b51a-6aeb7ccf558c",
+      "key": "20241003_mcebio_pos_msn.json",
+      "size": 767561746,
+      "checksum": "md5:c583c69ef3f30601708e2f1831418f9c",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_pos_msn.json/content"
+      }
+    },
+    {
+      "id": "5b792022-1a59-47b9-8d7d-8e02d47af967",
+      "key": "20241003_mcebio_pos_msn.mgf",
+      "size": 635777507,
+      "checksum": "md5:8d5d90294f692ec0149cc918cfb1a8ac",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcebio_pos_msn.mgf/content"
+      }
+    },
+    {
+      "id": "b966d23f-4371-4c2f-98ee-f1f2ef1fb4b3",
+      "key": "20241003_mcedrug_neg_ms2.json",
+      "size": 24769181,
+      "checksum": "md5:863fe98f5343209205805f9e7c0f92a2",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20241003_mcedrug_neg_ms2.json/content"
+      }
+    },
+    {
+      "id": "bf24e2d6-7528-4e9a-ac23-4c914eaac587",
+      "key": "20250828_targetmol_hts_np_neg_msn.mgf",
+      "size": 87793533,
+      "checksum": "md5:2891f986185c202756de454f3d1d4cb4",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_targetmol_hts_np_neg_msn.mgf/content"
+      }
+    },
+    {
+      "id": "e86dcc83-f656-4954-b73b-78ad47927958",
+      "key": "20250828_9libraries_only_detected_cleaned.parquet",
+      "size": 57597860,
+      "checksum": "md5:fe0fd40f75eebe8a09247a370da81c86",
+      "links": {
+        "self": "https://zenodo.org/api/records/21105617/files/20250828_9libraries_only_detected_cleaned.parquet/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "448308"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 267452,
+    "unique_downloads": 202387,
+    "views": 15087,
+    "unique_views": 12798,
+    "version_downloads": 52583,
+    "version_unique_downloads": 32967,
+    "version_unique_views": 1686,
+    "version_views": 2122
+  },
+  "state": "done",
+  "submitted": true
+}

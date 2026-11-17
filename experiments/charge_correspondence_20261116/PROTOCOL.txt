@@ -1,0 +1,71 @@
+CH01 / E05 — Censo previo de cobertura entre formas iónicas
+17nov2026UTC. Antes de leer picos o puntuar. CPU1<=600s, RAM<2GiB.
+
+PREGUNTA
+¿Hay pares de distinta identidad/igual fórmula ya observados con al menos
+dos vistas iónicas para AMBOS miembros, metadata comparable, y dos fuentes
+documentadas que permitan consulta/referencia distintas? La prueba posterior
+preguntaría por productos/pérdidas complementarios que discriminen cuando
+la mejor vista no basta. No probar presencia de aductos, concatenación de
+polaridades, tuning ni entrenamiento. No denominar carga localizada a una
+masa alineada; correspondencia atómica y mecanismo siguen desconocidos.
+
+HISTORIAL CONSULTADO
+E05 en docs/DIEZ_RUTAS_SENAL_20261116.txt. R80/R81 resumidos en STATUS y
+RESULTS públicos: correcciones por polaridad/presencia aductos dañaron líderes.
+R21 únicamente por su resumen histórico en experiments/STATUS.txt: cortes
+simples/consistencia no establecieron conectividad por encima del control
+de calidad. No se abre carpeta/panel/etiquetas selladas R21/R22/R27/R32.
+
+POBLACIÓN Y FUENTES
+Exactos76pares de fórmula igual de AC01/data/pairs.json; conocidos antes de
+esta tanda. No añadir nuevos errores ni consultar otras etiquetas. Metadata
+por registro AC01/reference_metadata.parquet (train/MassBank públicos), con
+exclusión de los registros de consulta identificados por AC01. Reusar sus
+hashes/procedencia; no asumir independientes train/massbank/mona/riken frente
+a las bibliotecas originales. Identidades/aliases son el cierre parcial de
+AC01; ausencia significa sin cobertura en estas representaciones.
+Para los candidatos institucionales que surjan, nombres/cabeceras originales
+del parquet y del ZIPMassBank2026.11 local son admisibles; sin matrices de
+picos en el censo. Cada fuente externa nueva deberá curarse antes de usarla.
+
+DEFINICIÓN DE VISTA
+Exigir fuente e instrumento conocidos, CE simple positiva con unidadeV,
+aducto y polaridad conocidos. Dos aductos/polaridades diferentes dentro de
+misma identidad, fuente, tipo instrumental y CE. Ambos isómeros deben tener
+las MISMAS dos vistas bajo esas condiciones; no elegir mejor energía por
+separabilidad. Prioridad interpretable: [M+H]+/[M-H]-; reportar aparte las
+combinaciones de monómeros H+,Na+,K+,NH4+,H-,Cl-. Dimerizaciones/pérdidas de
+agua/aductos desconocidos se cuentan como cobertura amplia, no como diseño
+mínimo conservador ni estados de carga/protonación demostrados.
+
+NIVELES DE COBERTURA
+1. Dos vistas comunes de ambos miembros en un estrato de metadata.
+2. El mismo par de vistas y CE común en dos fuentes del corpus; este nivel
+   puede contar copias o bibliotecas agregadas y NO acredita independencia.
+3. Dos instituciones MassBank explícitas, con sus cuatro celdas cada una,
+   para consulta/referencia entre instituciones (mínimo8registros por CE).
+   No convertir train.massbank y MassBank original en dos instituciones.
+4. Auditoría de licencia, cabeceras/modelo instrumental real y origen para
+   candidatos de nivel3 antes de decidir si hay prueba identificable.
+   CC BY/CC BY-SA se documentan; BS/CC BY-NC-SA no se usa para entrenamiento
+   ni se adopta en un piloto. Si sólo existe una fuente, no comparar un
+   espectro consigo mismo ni usar CE distintas como réplicas independientes.
+
+SALIDAS/DECISIÓN
+Reporte por par y combinación de vistas, fuentes, CE, registros, licencias,
+familias/nombres cuando estén disponibles y confusión fuente/instrumento.
+No certificar regioisomería por fórmula ni por mismoMurcko. Los índices por
+registro van a data/ ignorado; código/agregados pequeños se guardan aquí.
+Sin git, GPU, red, modelos retirados, pesos o modificación de fuentes.
+
+Antes de cualquier puntuación posterior, enviar a raíz un protocolo breve:
+productos bajo hipótesis explícita de portador de carga, pérdidas precursor-
+producto para carga compatible, asignación1a1 y evidencia complementaria;
+controles mejor vista, promedio independiente y vista contraria del OTRO
+miembro de igual fórmula. El control debe conservar fuente/instrumento/CE,
+masa y número de vistas. No neutralizar todos los productos por el aducto del
+precursor como si la retención de ese portador estuviese demostrada.
+Si no hay diseño pequeño entre fuentes con esas condiciones, NO_GO_DATOS,
+sin puntuar ni gastar. Proponer E09: inventario MSnLib de árboles padre-hijo,
+licencias y MS2 verdaderos, excluyendo pseudoMS2; no descargar raw ni entrenar.

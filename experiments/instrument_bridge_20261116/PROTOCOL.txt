@@ -1,0 +1,78 @@
+IB01 / E07: metadata ceiling for a real paired acquisition translator
+17 Nov 2026 UTC. Written before any train metadata census or SMILES processing.
+
+Question: reproduce the previously reported2538 shared identities/3517
+identity-adduct pairs, then determine how many pairs have comparable reported
+CE, matched polarity/adduct, and diverse structural blocks. This is eligibility
+only, not a spectrum-prediction/ranking experiment or independent validation.
+
+Prior work, summaries/code only: R9 generic spectrum augmentation failed its
+transfer gate; R39 condition-dropout improved missing-metadata robustness but
+did not establish additional transfer to the strong base. Neither establishes
+that a translator trained on real cross-acquisition pairs will generalize.
+Do not reopen historical predictions, model weights or evaluation reserves.
+
+Input exclusively data/train.parquet, public competition train already local.
+Read file metadata/schema first; record bytes/mtime/rowgroups/footer and sample
+hashes, not an unnecessary full3GB rehash. No test, reserve, labels, external
+catalogue, learned feature or spectrum intensity/mass-list array is read.
+Allowed phase1 columns: ingest_lib,inchikey14,instrument_type,ionization_mode,
+adduct,adduct_orig,collision_energy_ev,collision_energy_orig_units,
+collision_energy_orig,precursor_mz,molecular_formula,num_peaks.
+
+PHASE1 — PUBLISHED-KEY METADATA, NO SMILES
+Stream at most32768 rows/batch into a disk-backed aggregation of published
+identity,source,instrument,polarity,adduct,CE conditions and row count. Preserve
+unknowns and multiplicity. Dataset row identity is ordinal, not a model input.
+tims group: instrument_type contains tims, case-insensitive; report actual
+instrument strings. non-tims includes all remaining rows for reproducing broad
+historical counts, then separate known instrument from unknown/empty.
+Count shared published inchikey14, shared identity+literal adduct, then strict
+identity+adduct+polarity. These are unique groups, not Cartesian spectrum pairs.
+Report source×instrument table to expose timsTOF/Enveda confounding directly.
+Primary informative spectra additionally have num_peaks>0 and finite precursor.
+
+CE comparable is only a numerical metadata proxy, not equal internal energy.
+Strict CE: positive finite SINGLE collision_energy_ev and original units
+explicitly eV (case/whitespace normalized; never equate NCE or percent to eV).
+Report exact CE equality and abs difference<=2eV as fixed descriptive counts;
+<=5eV secondary sensitivity. Do not select the threshold yielding most pairs.
+Unknown units with a provided eV field are reported separately, not primary.
+Multi-energy records/ramps are separate; exact sorted energy-vector equality
+may be counted descriptively, never converted to a single average CE.
+Match same literal adduct and polarity; no adduct conversion or missing-value
+imputation. Report precursor disagreement descriptively, not as a new filter.
+
+PHASE2 — BOUNDED IDENTITY AND SCAFFOLD AUDIT
+After reporting phase1, collect normalized_smiles ONLY for the published-key
+cross-instrument overlap and all its observed variants; never all corpus SMILES.
+The plan/scope must be communicated before that read. Canonicalize distinct
+selected SMILES using local metric RDKit2026.03.3 (remove stereochemistry,
+canonical tautomer, InChIKey14); preserve failures and one-to-many mappings.
+Then recompute pair counts within this selected overlap with canonical keys.
+This does NOT discover metric-only overlaps among disjoint published keys;
+global canonical overlap is unknown and selected-scope counts must say so.
+No external alias table is substituted for train.
+
+Use canonical nonstereo Murcko scaffolds as a grouping proxy, not chemical
+families certified by an expert. Report acyclic/empty scaffold separately,
+multicomponent and parsing failures. Conservatively keep all empty scaffolds
+in one block for split feasibility rather than inventing independent families.
+For scaffold blocks with strict comparable paired metadata, report distribution,
+largest-block share and counts of distinct molecular identities and source/
+instrument strata. A prospective hash-by-scaffold80/20 partition is a census
+only: no training/evaluation/model selection, all views/aliases of an identity
+stay together. If canonical aliases span scaffold blocks, union them.
+
+Public train was available to B* and inherited teachers. A split constructed
+here can be held out from a FUTURE translator fit, not declared unseen by B*,
+pretrained models or previous experiments. Exact identity reference ceiling is
+privileged and distinct from prediction for unknown structures or analogues.
+No ceiling score is computed in this census; only eligible coverage is bounded.
+
+Resources: one logicalCPU, process commit<2GiB and observedRSS<2GiB; cumulative
+analysis CPU<=900s. No GPU/cloud/network/download/git. Store intermediate data
+only under ignored data/; public summaries contain counts, not molecule keys.
+Stop on resource/schema/identity ambiguity rather than silently sample cases.
+Outputs: provenance, metadata counts, fixed selected keyset hash, selected-scope
+canonical/scaffold counts, limitations and concrete next/stop decision.

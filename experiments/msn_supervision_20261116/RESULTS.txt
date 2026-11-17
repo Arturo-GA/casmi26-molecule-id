@@ -1,0 +1,59 @@
+E09-P0/P1 — MSn público: formato utilizable, ninguna ganancia aún
+17 noviembre 2026 UTC. Descarga y censo completados, sin entrenamiento.
+
+La biblioteca seleccionada por menor tamaño, antes de ver moléculas, fue
+OTAVAPEP negativa de MSnLib v8. 62.773.800 bytes; MD5 coincide con Zenodo;
+SHA256 148342547150d8e5c9840b4dfd8523fd6e4184143e185fd4b9b74f3c1cfde45e.
+CC BY 4.0 verificada en API, autores Brungs/Schmid/Pluskal y colaboradores.
+Fuente: https://zenodo.org/records/21105617
+Interpretación: https://pmc.ncbi.nlm.nih.gov/articles/PMC12510872/
+
+31.927 registros: 6.040 MS2, 16.622 MS3, 8.731 MS4 y 534 MS5.
+De MS2, 1.082 son pseudoMS2 y quedan fuera de las entradas limpias. Restan
+4.958 filas MS2 limpias de distintos tipos de fusión/selección, NO réplicas.
+919 SMILES y claves publicadas corresponden a 915 identidades de métrica
+local y 425 bloques Murcko. Cuatro convergencias impiden separar sólo por
+InChIKey publicado. Todos los registros proceden de Orbitrap ID-X; colección
+de peptidomiméticos negativa, sin representatividad general de CASMI.
+
+1.110 árboles de exportación; 1.063 tienen raíz limpia y nodos MSn. Hay
+6.940 nodos de ruta, 6.931 con padre directo y 6.930 conectados a raíz limpia.
+Nueve no tienen padre directo y otro depende de una cadena no conectada.
+No se repararon rutas buscando masas cercanas. Los enlaces son caminos de
+aislamiento exportados, no mapeos atómicos ni el scan padre exacto acreditado.
+900 identidades publicadas tienen algún nodo conectado; esto no equivale
+a 900 identidades naturalmente ausentes ni a 900 réplicas independientes.
+
+Los 497.158 pares m/z-intensidad son finitos/positivos y concuerdan con
+num_peaks. Hay 930 grupos de hashes espectrales exactos repetidos, también
+930 tras normalizar. De 28.827 USI distintos, 26.167 aparecen en varias filas.
+3.900 USI se comparten entre MS2 limpio y pseudoMS2. Separar por fila causaría
+fuga de la misma evidencia. Las ocho asignaciones múltiples de feature_id
+se mantuvieron separadas por identidad/ion para no fusionarlas arbitrariamente.
+
+Advertencia de esquema: precursor_mz en MS3–5 todavía describe el precursor
+molecular; el ion inmediatamente aislado está al final de msn_precursor_mzs.
+SMILES/fórmula y quality_explained_* no son estructura anotada de cada ion
+ni entradas CASMI disponibles. La diferencia entre primer elemento de ruta
+y precursor de raíz llega a 0,005640 Da; el enlace raíz usa identidad/feature,
+no igualdad exacta de esos floats.
+
+La puerta de formato PASA: se pueden preparar controles de relaciones MSn.
+No autoriza por sí sola entrenamiento, integración, gasto ni afirmaciones
+sobre moléculas nuevas. MSnLib ya aparece en train como pluskal_ms2. Faltan
+control de exposición, separación de scans/identidades/familias, demostración
+de nulls efectivos y una prueba A/B con idénticas entradas MS2 al evaluar.
+Un oráculo que recibe hijos MSn no demostraría que un alumno MS2 recupere
+esa información. La siguiente fase censará si es posible alterar relaciones
+manteniendo nodos, masas, grados y niveles, antes de construir un aprendiz.
+
+Exploración adicional SOLO metadata, después del censo: 125 grupos de fórmula
+publicada reúnen 338 identidades locales, con 2–8 identidades por grupo.
+174 identidades aparecen en varios pares feature/aducto; no se certificaron
+como réplicas. No son un panel seleccionado ni un score. Futuro uso exigirá
+fórmula canónica, cierre de aliases y protocolo antes de picos/puntuaciones.
+
+Recursos del censo completo: 39,265625 s CPU, 39,328 s pared, 350.126.080 bytes
+de pico de memoria; CPU1, GPU0, alquiler US$0. Descarga separada de 62,8 MB.
+Matrices y metadata por registro quedan locales en data/ ignorado, con hashes
+en summary.json. Se publican código, protocolos, inventario y agregados.

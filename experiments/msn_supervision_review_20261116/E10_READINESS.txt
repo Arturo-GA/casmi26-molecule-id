@@ -1,0 +1,32 @@
+E10 — Comprobación readonly de disponibilidad, posterior a la propuesta
+17nov2026UTC. No se lanzó una distro, cálculo, instalación o descarga.
+
+Comandos permitidos ejecutados:
+-Get-Command qcxms2,xtb,crest,orca,molbar,wsl: sólo resuelvewsl.exe.
+-wsl --list --quiet y --list --running --quiet:exit1,devuelvenayuda de instalación.
+-wsl --list:exit1,mismaayuda. wsl --status:exit50,sinsalida.
+-HKCU\Software\Microsoft\Windows\CurrentVersion\Lxss:no existe para esteusuario.
+-Inspección sólo de nombres de directorio directamente en C:\,C:\ProgramFiles
+ yC:\ProgramFiles(x86):ningúnnombre comienzaorca/qcxms/xtb/crest.
+No hubo búsqueda recursiva deldisco ni acceso a secretos/licencias ajenas.
+
+Conclusión limitada: no hay entornoQCxMS2 operativo acreditado, ni distribución
+WSL registrada para este usuario encontrada por estas consultas. No se afirma
+ausencia absoluta de ejecutables en cualquier otra ruta/cuenta/entorno. Por
+esa razón no se intentó entrar en Linux a buscar ORCA. No se aceptaron términos
+ni se buscó una vía para descargar ORCA sin su procedimiento oficial.
+
+Alternativa inmediata sin instalar física:
+Revisión reproducible de un ejemplo publicado enQCxMS2-CID-data: entradasXYZ,
+protomers,archivos calculados y referencias experimentales. Se pueden verificar
+composición/carga,unidades,m/z/intensidades y repetir sólo la COMPARACIÓN de
+salidas publicadas. Eso verifica el contrato del evaluador y material de
+referencia, NO reproduce el cálculoQM ni mide rendimiento de nuestraCPU.
+El caso/condición se debe fijar antes de leer similitudes; no escoger el archivo
+anotado como bestmatching y presentarlo como predicción ciega.
+https://github.com/grimme-lab/QCxMS2-CID-data
+
+No implementar un sustituto heurístico bajo el nombreQCxMS2. El benchmark
+físicoP1 de E10_PROPOSAL queda pendiente de entorno/versiones/ORCA legítimo.
+No rentaGPU: no hay aceleraciónGPU acreditada para esta instalación inexistente.
+Coste realizadoUS$0; ningún entrenamiento o simulación iniciado.

@@ -1,0 +1,101 @@
+SL05/E08 faseB: certificados de alcance por una/dos reconexiones
+2026-11-16. Posterior al censo de composicion, ANTES de calcular certificados.
+
+PANEL Y ESTADO CONOCIDO
+Mismos11otrosC3 y275puestos top25historicos R10 congelados en faseA; no B*.
+Seis objetivos ya estan en el pool a0ediciones. De los5ausentes, solo2 tienen
+semillas de composicion completa compatible, y solo1 de esos2 mantiene formula
+inferida correcta. Esos hechos ya fueron observados en faseA; no esconderlos.
+Los3incompatibles no se salvaran expandiendo el universo ni anadiendo metales.
+No R77,pesos retirados,+O/+CH2,entrenamiento,GPU,nube ni reservas nuevas.
+
+PREGUNTA Y ORACULO
+Puede alguna semilla NOidentica al objetivo alcanzar su grafo mediante borrar
+y volver a insertar1 o2enlaces simples pesados, conservando composicion?
+La estructuraobjetivo se proporciona para buscar y verificar coincidencias
+de fragmentos: techo privilegiado de alcance, NO generacion ciega ni ranking.
+Una coincidencia con formula solamente nunca es un certificado.
+
+OPERADOR Y REPRESENTACION FIJOS
+Usar moleculas completas canonicas sin estereo ya congeladas por metric_smiles
+local/RDKit2026.03.3. No canonicalizar tautomeros de fragmentos separados.
+Elementos,isotopos,carga formal poratomo,tipo de enlaces no editados y numero
+total de atomos/H se conservan. Hidrogenos ordinarios pueden redistribuirse
+entre atomos al reconectar; NO fijar H poratomo del precursor.
+Elegibles: enlaces SINGLE no aromaticos entre atomos pesados, incluidos anillos.
+Un paso elimina1enlace y anade1SINGLE; dos pasos eliminan hasta2 y anadenhasta2.
+El conteo es distancia de edicion en lote: no se exige que cada intermedio de
+una secuencia de dos operaciones sea una molecula estable o saneada porseparado.
+No cambiarorden de enlaces dobles/aromaticos, atomos,isotopos,cargas ni estereo.
+Registrar numero de enlaces realmente eliminados/anadidos despues de cancelar
+enlaces que se restauren, separadamente del numero de cortes usado en busqueda.
+
+BUSQUEDA EXACTA DENTRO DEL OPERADOR
+Enumerar todos los subconjuntos de1y2enlaces elegibles del objetivo y semilla,
+con orden determinista de indices de la representacion canonica congelada.
+Despues de cortar, saturar vacantes con H ordinarios SOLO como ayuda de
+comparacion. Verificar inventario original+2H porenlace cortado, misma carga,
+cero radicales y sanitizacion. Si saturacion no representa un estado, registrarlo
+como no examinado para alcance: no convertir limitacion del descriptor en nulo.
+Clave=grafo COMPLETO de todos los fragmentos, con atomos/enlaces exactos,
+isotopos,carga y H saturados; SMILES canonico sin estereo. Nada de Morgan/MCS
+aproximado, igualdad de formulas o tautomerizacion individual de fragmentos.
+
+Una clave coincidente solo propone una correspondencia. Conservar extremos,
+ordenes, grafo cortado y mapeo atomico. Verificar biyeccion exacta de atomos/
+isotopos/cargas/enlaces en los grafos cortados, sin confiar solo en hashes.
+Reconstruir desde la semilla cortada insertando los enlaces del objetivo bajo
+ese mapeo. Quitar2H auxiliares porenlace nuevo en los endpoints correspondientes;
+H ordinarios indistinguibles pueden cambiar de sitio, isotopicos no se quitan.
+Exigir producto saneado,radicales0,formula/inventario/carga iguales a semilla y
+objetivo, grafo completo exacto y metric_key del objetivo. Ningun positivo sin
+reconstruccion guardada. No afirmar mecanismo quimico plausible por esta prueba.
+
+LIMITES Y COMPLETITUD
+Hasta25puestos originales porquery. Porsemilla:4000estados de corte, y por
+objetivo4000estados, compartidos entre todos los brazos. Porquery100000estados
+de semilla; limiteCPU global1200s yRSS<1900MiB, unCPU. No redistribuir presupuesto
+de semillas filtradas a otras. Maximo32mapeos porpar de grafos coincidentes;
+guardar si se alcanza limite sin certificado. Sin seleccion por acierto.
+Detener una semilla al obtener primercertificado valido, buscando1antesde2;
+esto prueba alcanzabilidad sin necesitar agotar otras rutas. Procesar todas
+las semillas permitidas aunque otra ya haya alcanzado el objetivo.
+Todo noacierto con truncamiento,timeout,fallo de saturacion/mapeo o validacion
+es UNKNOWN, no fueraalcance. Solo declarar OUTSIDE_UP_TO_2 si ambas enumeraciones
+necesarias se completaron sin fallos. Formula/inventario incompatible es
+IMPOSSIBLE_COMPOSITION para este operador, sin gastar/reasignar estados.
+Semilla con claveobjetivo es ALREADY_PRESENT_0_EDITS y nunca nuevo acierto.
+
+BRAZOS Y DENOMINADORES
+M: todos los25puestos, sin formulaoracle para seleccion. I: solo puestos cuya
+formula coincide con Fhat ya congelada. O: solo puestos con formulaoro.
+Mismos puestos originales y mismos limites de estados porpuesto; no biblioteca
+adicional ni relleno de puestos. Cada certificado de una semilla se reutiliza
+identicamente en los brazos que la incluyen. Saltar por invariantes en el motor
+oracle no equivale a una politica de generacion ciega y se declara como tal.
+Con enumeracion completa, O no puede ampliar el alcance matematico de M sobre
+este universo; solo reducir busqueda. I puede perderlo por formula equivocada.
+Reportar los11; ademas5ausentes frente a6yacubiertos. Ganancia nueva cuenta SOLO
+en los5ausentes, excluyendo0ediciones. Separarcomposicion,1/2reconexiones,UNKNOWN.
+El presupuesto es de estados del techo, NO de un conjunto de productos emitido
+por un generador ciego; no calcular MRR de una lista que conoce el objetivo.
+
+PRUEBAS Y DECISION
+Tests pequeños fijados antes de datos: regioisomeros de sustitucion con1borrado/
+1adicion; caso de2reconexiones certificado; formula incompatible; coincidencia
+de formula sin grafo igual no certifica; mismaidentidad0ediciones no es generada;
+H totales/isotopos/cargas/valencia y reconstruccion correctos. Simetrias no deben
+convertir una coincidencia de fragmentos en producto distinto del objetivo.
+Si hay al menos2nuevas identidades alcanzables en los5ausentes desde semillas
+congeladas, justificar SOLO un posterior piloto ciego de generacion/juez con
+presupuesto de productos igualado y familias revisadas. No training grande por
+el oraculo. Si solo1es alcanzable o soloO funciona, registrar techo estrecho y
+cuello de formula/semilla; si0completos, cerrar esta gramatica en este universo.
+UNKNOWN no refuta la ruta. No ampliar reglas/cortes despues de conocer aciertos.
+
+SALIDAS Y RECURSOS
+Protocolo/codigo revisados antes de ejecutar; hashes de semillas/faseA/labels.
+Inventarios de cortes, certificados positivos reconstruidos, conteos porseed,
+estadoscompletos/censurados, resumen porbrazo y fallos tecnicos. No nuevoenvio.
+Tiempo faseA37.203125sCPU; faseB se suma al totalE08, topeprograma12h sin ampliar
+presupuesto o recursos inadvertidamente. Este primerpilotoB<=20minCPU.

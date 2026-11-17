@@ -1,0 +1,47 @@
+E09-P2 — Factibilidad de nulls de relaciones, antes de aprendizaje
+17 noviembre 2026 UTC; posterior al censo P1, antes de calcular swaps.
+
+Objetivo: medir si un control de aristas alteradas realmente cambia relaciones
+sin introducir más nodos, masas, grados, niveles o familias. No puntuar
+identificación ni interpretar capacidad de permutar como evidencia química.
+
+Entradas: metadata.jsonl congelada en P1 y sus hashes. Sin peaks. Universo:
+todos los árboles de exportación ya censados, sin escoger por acierto/score.
+Raíz=ion molecular del árbol, masa mediana de sus filas MS2 limpias. Nodo
+MS3–5=camino completo exacto de masas; etiqueta de masa=última masa de ruta.
+Múltiples CE/fusiones del mismo nodo cuentan una vez. Sólo nodos conectados
+a raíz limpia. No reparar padres ausentes. Nodo de MS3 representa ion aislado
+para MS3 (producto de MS2), no molécula nueva ni estructura conocida del ion.
+
+Control permitido: dos aristas a→x y b→y entre los mismos niveles, a!=b,
+x!=y, reemplazadas por a→y y b→x. Cada nodo conserva sus grados de entrada
+y salida, nivel, masa y árbol. No cruces entre moléculas, aductos o fuentes.
+Exigir que masa(a)>masa(y), masa(b)>masa(x) y no existan aristas nuevas.
+Para cambio observable de relaciones, exigir masas(a)!=masas(b) y masas(x)!=
+masas(y). Raíces, cadenas huérfanas y nodos sin oportunidades permanecen fijos.
+No exigir identidad de pérdida neutra ni mecanismo del nuevo enlace: el null
+rompe la relación química, conservando sólo estas condiciones de oportunidad.
+Registrar aristas originales que ya no satisfacen descenso de masa; no usarlas
+para swaps. Profundidad fija evita ciclos, y un padre por nodo conserva árbol.
+
+Censar oportunidades iniciales por árbol enumerando pares de aristas hasta
+100.000 comparaciones/árbol. Si se supera, el censo es incompleto, no cero.
+Para cada árbol, generar 19 nulls con semillas SHA256 de treekey y entero0–18.
+Cada null parte del grafo real y realiza como máximo5swaps consecutivos;
+selección uniforme por índice sobre oportunidades disponibles deterministas.
+Si una etapa excede100.000pares, detener ese null como censurado. Un intento
+sin oportunidad produce grafo sin cambio, explícito, no réplica independiente.
+Las semillas no se eligen por efecto. Permitir vuelta al original y contarlo
+como tal: no rechazar después para conseguir artificialmente19controles.
+
+Comprobar conteo nodos/aristas, grados, niveles, descenso de nuevas aristas,
+conectividad y cambios tanto por IDs como por descriptor multiconjunto
+(nivelparent,nivelchild,masaparent,masachild). Conservar hashes de grafos,
+oportunidades, número de nulls efectivos/distintos y denominadores por árbol
+e identidad canónica. Ningún p-value ni afirmación de19réplicas biológicas.
+
+Si el control altera evidencia en una fracción suficiente del corpus, sólo
+habilita diseñar comparación con/sin relaciones. Si muchos árboles no cambian,
+reportar el estrato sin null eficaz; no interpretar empate como ausencia de
+información. No añadir datos/energías/umbrales después para mejorar el censo.
+CPU1<=600s/RAM<1.8GiB, 0GPU/US$0. Código/protocolo antes de ejecución.

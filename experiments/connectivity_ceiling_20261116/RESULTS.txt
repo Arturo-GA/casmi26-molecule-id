@@ -1,0 +1,97 @@
+SL05/E08 — un nuevo objetivo alcanzable; techo insuficiente para generacion amplia
+2026-11-16. Dos fases CPU y verificacion, sin entrenamiento ni nuevos envios.
+
+DECISION: NO_GO para escalar esta gramatica de hasta2reconexiones con estas
+semillas. No ampliar beam,cortes o pool tras el resultado. Un certificado
+positivo de alcance NO es un generador ciego ni una mejora de identificacion.
+
+DENOMINADORES QUE IMPORTAN
+Panel fijo:11otrosC3 ya observados en SL01;275puestos top25baselineR10 historico,
+no B*. Seis objetivos YA estaban en esas propuestas a0ediciones, en puestos
+1,1,1,4,7,18. Que faltaran al ensambladorAA E01 no significaba que faltaran al
+baseline. Cinco objetivos estaban ausentes: solo esos cuentan como nueva cobertura.
+Fhat=sum1/rank porformula entre semillas, fijada antes de labels, acerto5/11.
+
+CENSO DE COMPOSICION
+Ocho consultas tenian al menos una semilla con composicion/inventario compatible.
+Entre las5ausentes: solo2podian ser alcanzables conservando los atomos; solo1
+de esas2retenia formula inferida correcta. Las3restantes son incompatibles en
+este universo, aunque ampliar nucleos/atomos o formular otra hipotesis pudiera
+ser util. No se agregaron semillas con metales para salvarlas.
+
+Ausente                    Formulaoro          Semillascompatibles Resultado
+R10Q_114f92105d42860af4ae    C23H35NaO7                  0          composicion
+R10Q_443d3437296f46596607    C30H40O6                   11          fuera<=2
+R10Q_4e0d9d27da61c65b8b69   C14H11BO6                   0          composicion
+R10Q_57ab2c864b484a6cd1f1   C34H36MgN6O6S2              0          composicion
+R10Q_a165a82e4994402722f1   C15H18N2O4                 25          certificado2
+
+ALCANCE DEL OPERADOR
+Moleculas completas canonicas, sin estereo segun contrato; no tautomerizacion
+de fragmentos. Hasta2enlaces SINGLE no aromaticos pesados borrados y hasta2
+anadidos; incluidos anillos. Se preservan elemento,isotopo,cargaformal poratomo,
+formula,Htotales y enlaces no editados. Hordinarios pueden redistribuirse.
+CapsH solo auxiliares para comparar grafos exactos. Cada positivo se reconstruyo
+desde la semilla con mapeo completo y conexiones del objetivo, y paso sanitizacion,
+cero radicales, inventario/formula/carga, grafo exacto y clave de metrica local.
+Es distancia de edicion en lote, no trayectoria quimica demostrada ni prueba
+de que intermedios de una secuencia sean estables o accesibles experimentalmente.
+
+UNICO NUEVO CERTIFICADO
+Objetivo R10Q_a165a82e4994402722f1, claveMPVWGGXCBZEUAE, formulaC15H18N2O4.
+Semilla historica puesto7, claveLKWCWWVFNCCOED:
+COCCC(NC(=O)Cc1c[nH]c2ccccc12)C(=O)O
+Producto reconstruido exacto:
+CC(C)C(NC(=O)Cc1c(O)[nH]c2ccccc12)C(=O)O
+Dos enlaces realmente borrados y dos anadidos, conservando todos los atomos;
+el certificado guarda indices, puertos, mapa y reconstruccion. Los fragmentos
+intermedios saturados coinciden, pero no se acepto ese hecho sin reconstruir.
+La busqueda de1reconexion para ESA semilla fue completa y negativa;2dio un
+certificado. No se afirma distancia minima global2 desde todo el universo.
+
+BRAZOS IGUALADOS EN SEMILLAS/PRESUPUESTO
+M sin filtroformula, I con Fhat y O con formulaoro reutilizan los mismos275
+puestos y mismos limites porpuesto, sin rellenar ni reasignar presupuesto.
+Los tres alcanzan exactamente1/5objetivos nuevos. O no amplia el universo.
+La estructuraobjetivo es proporcionada para la busqueda de certificados en
+TODOS los brazos: I solo separa efecto de formula inferida, no vuelve ciego el
+generador. No se calcula MRR de productos seleccionados con el objetivo.
+
+CONTABILIDAD DE SEMILLAS Y DESCONOCIDOS
+De275puestos:179incompatibles porcomposicion;6identidad ya presente;
+21certificados desde otrassemillas;59negativos completos dentro de la gramatica;
+10UNKNOWN. Los21certificados son21paresquery-semilla distintos, pero20 no
+aportan una nuevaidentidad: sus objetivos ya estaban en el baseline.
+Los10UNKNOWN vienen de KekulizeException al saturar estados cortados, no de
+timeout/truncamiento:2en un objetivo ya cubierto y8en el objetivo ya alcanzado.
+No se convirtieron en negativos. No dejan un segundo objetivo nuevo incierto:
+C30H40O6 se agoto completamente para sus11semillas y el objetivo, sin fallos;
+los otros3ausentes carecen de composicion compatible. La cota de consultas
+nuevas para este universo/operador queda en1, pese a semillas UNKNOWN en ese caso.
+Se examinaron10716estados de semilla y1179del objetivo; ninguno alcanzo limites.
+
+VALIDACION Y LIMITES
+Tests previos:1reconexion en cresoles;2en caso de software conisotopos para
+asegurar correspondencia; formulaigual no basta; mismakey=0ediciones.
+Verificacion independiente posterior: diferencias entre conjuntos de enlaces
+originales y objetivo bajo el mapa, invariantes atomicas y grafo de producto,
+claves y hashes de fuentes.21/21certificadosPASS; no se repitio la busqueda.
+No se utilizaron R77,pesos retirados,GPU,nube,otrasreservas ni busquedas externas.
+No se prueba novedad frente a todas las bases, generalizacion ni rendimientoB*.
+R77/E5 anteriores sirven como antecedente: este techo conserva composicion,
+y no hereda sus cifras de generacion o formula/analogo proporcionados.
+
+RECURSOS Y REPRODUCCION
+FaseA37.203125sCPU/38.844spared,54.633MiB. FaseB12.359375sCPU/12.375spared,
+36.582MiB. Verificacion0.796875sCPU,35.195MiB. TotalE08=50.359375sCPU,
+afinidad1CPU ycoste0USD. Sin intentos cientificos fallidos; estadosUNKNOWN
+preservados expresamente. Fuentes/protocolos de ejecucion sin cambios.
+Desde la raiz con insumosR10 locales:
+.venv\Scripts\python.exe -B -X utf8 experiments\connectivity_ceiling_20261116\census.py
+.venv\Scripts\python.exe -B -X utf8 experiments\connectivity_ceiling_20261116\run.py
+.venv\Scripts\python.exe -B -X utf8 experiments\connectivity_ceiling_20261116\verify_certificates.py
+Resultados: seeds,inferred_formula,SEEDS_FREEZE,per_query_census,
+CERTIFICATE_MANIFEST,CERTIFICATE_TESTS,certificates,certificate_summary,
+VERIFICATION. Mapas/estados/fallos completos se conservan en JSON.
+CertificadosSHA256:841ebf0965b75e7ff00c5331e683d809041795012250935abeff859dff28cec3
+ResumenSHA256:4bda029305194363b7c0c3d2b2ca1220bc94589ebded785dae875493d3f3b1cc

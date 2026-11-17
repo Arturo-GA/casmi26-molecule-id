@@ -1,0 +1,43 @@
+Phase2 scope frozen after metadata census, before any SMILES processing.
+17 Nov 2026 UTC.
+
+Phase1 reproduces2538 published-key identities and3517 identity/adduct groups.
+The2538 also include compounds whose two acquisition sides have different
+adducts; group counts and distinct identity counts must always be separate.
+Strict single CE in explicit eV yields136 groups/102 identities at exact or
+<=2eV difference,162/117 at<=5eV. Equal eV is not equal internal energy.
+
+Read public train in32768-row Arrow batches, columns inchikey14,
+normalized_smiles and the SAME metadata columns as phase1. Physical column
+decompression spans rowgroups; filter against the fixed2538-key set in Arrow
+before materializing Python records. Retain only selected variants/conditions.
+No protected or external data. No full-corpus canonicalization.
+This extra selected-condition map prevents a published key with multiple
+canonical variants from being silently assigned to only one metric identity.
+Canonicalize each distinct selected exact SMILES once with RDKit2026.03.3.
+Retain null/invalid SMILES and published-vs-SMILES key mismatch counts; report
+one-to-many mappings and aliases collapsed by the metric without hiding them.
+
+Recompute shared identities/groups and CE eligibility EXACTLY within the
+selected published-overlap scope, using variant-specific metadata conditions.
+Counts remain partial for global metric-only cross-instrument aliases outside
+this selected scope. No extrapolation to all train or test.
+
+Also separate potential translator pairs with CE differences: both sides have
+explicit single eV, and at least one pair differs by>2eV; report this alongside
+comparable<=2eV pairs. These groups may overlap when several CE are present;
+report overlap, unique identities and condition-spectrum pair multiplicities.
+Unknown units/NCE remain separate, not treated as equivalent eV. A CE-changing
+pair is potential conditional-translation supervision, not automatically
+discarded, but cannot measure a pure instrumental effect at matched CE.
+
+Murcko blocks and prospective80/20 hash split are computed only after metric
+mapping. Union all scaffold aliases of an identity; put all empty scaffolds
+in a single conservative block. Partition by SHA256 of a fixed prefix plus
+block signature (<0.20 heldout). Never select a favorable partition. Report
+split sizes, source coverage and largest-block concentration; source/instrument
+confounding cannot be removed by this split. These are possible future fit/
+heldout groups, not independent of B* or inherited pretrained exposure.
+
+Cumulative CPU phase1+phase2<=900s, oneCPU, RAM<2GiB. No spectrum scoring,
+learning, parameter tuning, paid resources, downloads, submission or git.

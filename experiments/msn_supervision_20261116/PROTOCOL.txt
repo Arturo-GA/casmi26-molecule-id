@@ -1,0 +1,48 @@
+E09-P0 — Inventario de supervisión MSn y contrato de entradas MS2
+17 noviembre 2026 UTC. Censo antes de entrenamientos o scores.
+
+Pregunta: ¿hay árboles padre-hijo exportados y raíces MS2 limpias suficientes
+para comparar una supervisión MSn con las mismas entradas MS2 en inferencia?
+Esta fase no mide ganancia ni prepara un panel naturalmente desconocido.
+MSnLib ya está parcialmente en train como pluskal_ms2: no asumir novedad,
+independencia respecto de B* ni ausencia en sus modelos por ser descarga nueva.
+
+Fuente primaria: https://zenodo.org/records/21105617 (v8, 1 julio 2026).
+El cronograma citaba v7/16984129; la consulta de versiones lleva a v8.
+Fijar la metadata completa, lista de archivos, tamaños y MD5 antes de descargar.
+Elegir UN archivo JSON terminado en _msn.json, el menor por bytes (desempate
+lexicográfico), límite 100 MB. No elegirlo por moléculas, aciertos o peaks.
+El archivo MSn incluye raíces MS2; no hace falta duplicar por ahora los MS2.
+Si el archivo o licencia no corresponde al registro, detener esa descarga.
+Datos CC BY 4.0: verificar también el campo de licencia de la API; atribuir
+a Brungs, Schmid, Pluskal y colaboradores. No redistribuir spectra en GitHub.
+
+Primero inspeccionar esquema de un registro, luego congelar reglas de censo:
+MS_LEVEL, SPECTYPE, rutas de precursor/CE, identidad, aducto, polaridad,
+instrumento, raw/scan/USI y estructura de los campos realmente disponibles.
+Separar SINGLE_BEST_SCAN, SAME_ENERGY, ALL_ENERGIES y
+ALL_MSN_TO_PSEUDO_MS2. Un pseudo-MS2 nunca es raíz de evaluación MS2 limpia.
+Registros ausentes/ambiguos se cuantifican; no inventar enlaces padre-hijo
+por mera proximidad de masas ni independencia entre espectros fusionados.
+
+Después del esquema, documentar censo de raíces, hijos, rutas conectables,
+identidades y familias; ningún ranking ni entrenamiento en esta fase.
+Picos se pueden parsear para integridad/hashes, no para seleccionar casos o
+evaluar separabilidad antes de un protocolo nuevo. Todas las particiones
+posteriores deben mantener identidad, árbol entero y réplicas juntos.
+
+Diseño posterior mínimo: A entrenado con MS2, B con MS2 y relaciones MSn,
+mismas entradas MS2 para ambos al evaluar; C recibe MSn en evaluación y es
+oráculo separado. Controles sin aristas y con aristas permutadas conservando
+masas/grados; no confundir ventaja de C con posibilidad de aprender B.
+El catálogo cerrado y la recuperación de identidades ausentes son objetivos
+distintos; esta fase no justifica integración o alquiler GPU por sí sola.
+
+Límites: CPU1, 600 s de CPU por censo, memoria <1.8 GiB, descarga <=100 MB,
+sin reservas R21/R22/R27fold0/R32, modelos retirados ni pesos. Alquiler US$0.
+Código, protocolo, manifiestos y resúmenes compactos al repositorio privado;
+archivo externo en data/ ignorado, MD5 y SHA256 registrados.
+
+Referencias de interpretación (no evidencia de ganancia propia):
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12510872/
+https://zenodo.org/records/21105617

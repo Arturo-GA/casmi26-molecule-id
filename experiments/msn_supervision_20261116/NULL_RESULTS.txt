@@ -1,0 +1,37 @@
+E09-P2 — El control de relaciones cambia evidencia en parte del corpus
+17 noviembre 2026 UTC. Resultado de factibilidad; ningún score de identificación.
+
+Se examinaron los 1.063 árboles con raíz limpia e hijos conectados: 7.993 nodos
+incluyendo raíces y 6.930 aristas. Oportunidades iniciales: 2.801 swaps válidos,
+distribuidos entre 465 árboles. La enumeración fue completa: cero censurados.
+598 árboles no admiten este control con niveles, masas y grados conservados.
+Hay seis aristas originales sin descenso estricto de masa; se conservaron,
+pero no se emplearon para swaps. No se cambiaron umbrales ni se repararon.
+
+Los 19 controles, con cinco swaps como máximo cada uno, alteraron entre
+1.235 y 1.325 aristas por semilla (17,82%–19,12% de las 6.930 originales).
+El descriptor de relaciones masa-parental/masa-hija cambió en 425–441 árboles
+por semilla. La unión de árboles efectivamente alterados es 465, equivalente
+a 449 de 896 identidades canónicas con caminos conectados. No son réplicas.
+Sólo 40 árboles produjeron 19 controles efectivos distintos. En 106 árboles
+hubo una sola alternativa efectiva, y en 74 hubo dos. Los nulls repetidos o
+que volvieron al original se conservaron y se cuentan explícitamente.
+
+Todos los controles conservaron nodos, masas, profundidad, grados dirigidos,
+número de aristas y conexión con la raíz. Cada nueva arista desciende en masa;
+esto no acredita una pérdida neutra o reacción químicamente plausible. Las
+pérdidas parent−child cambian intencionalmente. No se tocaron los espectros.
+La comparación futura debe reportar por separado los 598 árboles sin control
+eficaz: un empate en ellos no prueba irrelevancia de las relaciones.
+
+Puerta siguiente: es viable diseñar un ensayo de aprendizaje con relaciones
+reales y controles que realmente alteran una parte sustancial de ellas.
+Todavía falta probar que ayudan a identificar estructuras y que esa ventaja
+puede recuperarse usando sólo MS2. No se entrenó ni se integró nada en B*.
+Una entrada del futuro modelo no debe contener feature_id, ruta completa,
+CE ancestrales u otros campos que revelen las aristas originales mientras
+se afirma haberlas quitado/permutado. Exposición a train sigue sin cerrarse.
+
+Recursos: 2,515625 s CPU1, 2,532 s pared, 74.543.104 bytes de memoria pico,
+GPU0, alquiler US$0. E09 P1+P2: 41,78125 s CPU medidos. Metadatos y árboles
+por caso permanecen locales; null_summary.json fija sus hashes y protocolos.

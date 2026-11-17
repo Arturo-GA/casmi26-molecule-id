@@ -1,0 +1,89 @@
+IB02 / E07 — FIT-only representation ceiling, complete with acquisition caveats
+17 Nov2026UTC. No predictor trained; no identification improvement established.
+
+SELECTION AND AUDIT
+Metadata-only fixed hashes selected76 matched source→target pairs at comparable
+single CE and76 at changed CE using the SAME source row/instrument/target class.
+Eight of the original84 FIT comparable identities lacked that matched metadata
+opportunity and were not replaced. A separate changed-only extension has27
+identities. Total179 correct pairs/103 identities;289 distinct FIT spectra
+including incorrect references. No heldout spectra selected, inspected, saved
+or scored. Parquet buffers spanning unselected rows were decompressed during
+row selection; only frozen FIT row ordinals were materialized as working arrays.
+
+All289 selected spectra pass array/positive-intensity checks. No raw, sorted,
+normalized or rounded hash duplicates were found. That does not prove every
+acquisition independent. Incorrect-reference controls at fixed20ppm/same
+source+instrument+adduct+polarity/sourceCE±2eV exist for only5 identities in the
+matched cohort and5 in the extension. Missing controls were not relaxed.
+
+CRITICAL TARGET-SOURCE SCOPE
+176 of179 selected targets are enveda-np-examples; only3 are enveda-180.
+The explicit single-CE metadata selection therefore mostly describes a small
+NP-example ingest, not the main Enveda180 acquisition distribution. Do not
+generalize this ceiling to all timsTOF or to unseen competition queries.
+
+PRIMARY FRAGMENTS: m/z<measured precursor−0.5; direct0.01Da1a1 matching
+All values below are equal-weight means per target identity in each arm.
+                        n    original cosine  targetI coverage  max reweight cosine
+CE comparable           76       0.336876          0.354195          0.424676
+Matched CE changed      76       0.255306          0.296607          0.383065
+Changed-only extension  27       0.295600          0.284234          0.397978
+
+Comparable cohort:64 Murcko blocks; median target-intensity coverage0.067658;
+mean unreachable target fragment intensity0.645805. The oracle reweighting gap
+is0.087800 mean,0.026830 median. Source masses are fixed; assignments for
+original cosine and maximum target-intensity coverage are separately solved.
+The attainable free-reweighting cosine is sqrt(coverage), not sqrt(mean coverage).
+41/76 comparable and41/76 matched-changed identities have ambiguous mass
+windows; assignments still enforce1a1. Extension has15/27. No peak reuse.
+
+Paired changed-minus-comparable, same76 sources: cosine−0.081570; targetI
+coverage−0.057588; reweight ceiling−0.041612. CE is not a calibrated common
+internal-energy scale, so this is not a pure physical instrumental contrast.
+
+Complete-positive secondary (includes precursor/other peaks): mean original
+cosine0.332110 /0.245725 /0.260167; mean reweight ceiling0.424541 /0.377052 /
+0.416858 for comparable/matched-changed/extension. In the comparable cohort,
+mean target intensity near measured precursor±0.02Da is0.035188; target
+fragment intensity is0.957085. Per-pair precursor components remain separate.
+
+INCORRECT REFERENCES — paired means, ONLY5identities per arm
+Correct−incorrect original cosine: comparable−0.124800; matched-changed−0.048650;
+extension+0.083019. Correct−incorrect ceiling:−0.194745 /−0.078049 /+0.095467.
+The first two use the same5 identities, not10 independent replicates. These
+small, mixed contrasts do not establish specificity of a learned translator.
+
+HETEROGENEITY AND POSTHOC QUALITY DIAGNOSTIC
+Predeclared strata differ substantially. Comparable MassBank LC-ESI-QTOF n5:
+coverage0.802074; MoNA LC-ESI-QTOF n8:0.696690; RIKEN QTOF→enveda-np-examples
+n47:0.211206. These are descriptions, not newly selected success cohorts.
+The fixed0.01Da window may interact with resolution/rounding/source conventions.
+
+Independent lineage verification confirmed all289 row IDs and public SMILES/
+adduct/source/CE fields. It also found precursor metadata disagreement in23/179
+pairs (13 identities) at>20ppm,15 pairs(8 identities) at>100ppm; maximum335117ppm.
+Comparable and matched-changed each contain10>20ppm pairs; extension contains3.
+No scores, exclusions, selection or tolerances were changed after seeing this.
+It is a quality limitation requiring IB03 across ALL179 pairs, not grounds to
+claim the missing mass support necessarily reflects different fragment chemistry.
+
+CONCLUSION
+Under this fixed FIT selection/representation, intensity-only reweighting has
+limited capacity for many pairs and incorrect controls are scarce/inconsistent.
+This is not a global rejection of acquisition translation, not evidence that
+every useful translator must generate new masses, and not an identification
+or leaderboard gain. Mandatory next step is acquisition/precursor/rounding
+audit IB03 before considering any predictor or revised coherent-cohort test.
+IB02 remains immutable; a later filtered cohort is a new posthoc-informed
+development experiment, not rescued independent validation.
+
+VALIDATION AND COST
+Synthetic checks distinguish the two matching objectives, perfect/empty/collision
+cases pass, all cosine<=sqrt(F) bounds pass. Independent agent reviewed the
+mathematical ceiling. Metadata lineage, FIT isolation, incorrect-control
+criteria, per-molecule weights and all summary arithmetic independently verified.
+Selection+audit+scoring+verification10.875s CPU1; peak audit RSS508071936bytes.
+No GPU, network, new download, cloud, model, heldout inspection, submit or git.
+Protocols/freezes/IB02_VALIDATION.json and full source strata are retained;
+per-spectrum data and identities remain under ignored data/ib02/.

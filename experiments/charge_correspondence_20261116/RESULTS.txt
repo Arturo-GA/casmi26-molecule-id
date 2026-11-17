@@ -1,0 +1,71 @@
+CH01/E05 — NO_GO_DATOS para el contraste multivista entre fuentes
+17nov2026UTC. No se puntuaron espectros, neutralizaron productos ni entrenó.
+
+Cobertura exacta sobre76pares de fórmula igual ya observados:
+-18 tienen ambos miembros con>=2formas monoméricas comunes a la mismaCE,
+ fuente y tipo instrumental, excluyendo registros de consulta identificados.
+-11 incluyen [M+H]+/[M-H]-.
+-4 tienen una fuenteMassBank identificada con las cuatro celdas requeridas.
+-6 aparentan tener dosfuentes si se cuentan por separado los agregados
+ train.massbank/mona/riken y la biblioteca original.
+-0 tienen dosfuentesMassBank identificadas con AMBAS identidades, MISMAS
+ dosvistas y MISMA CE. Por tanto no hay contraste primario listo que evite
+ autoreferencia y confusión de agregados/copias bajo este protocolo.
+
+Los4candidatos documentados son:
+1. R80_52abf0bf45997f0e, deoxiadenosinas,C10H13N5O3:
+   mFam,30eV,H+/H-,Q-ExactiveOrbitrap,CC BY.4registros,1porcelda.
+   Nombrepublicado5'-DEOXYADENOSINE vsDEOXYADENOSINE; el segundo nombre por
+   sísolo no certifica una posición concreta. MismoMurcko sólo cribado.
+2. R80_6a74f81ca19fc029, nucleótidos cíclicos,C10H12N5O6P:
+   mFam,30eV,H+/H-,Q-ExactiveOrbitrap,CC BY.4registros.
+   CYCLICAMP vsADENOSINE2',3'-CYCLICPHOSPHATE; distintoMurcko.
+3. R80_90315724a7501681, éteres metílicos de luteolina,C16H12O6:
+   mFam,50eV,H+/H-,TIMS-TOFProBruker,CC BY.4registros.
+   Luteolin4'-methylether vs3'-methylether. MismoMurcko.
+4. R80_b4ae5dc419641091, naringenin/chalcone,C15H12O5:
+   IPB_Halle,15/25/40/55eV,H+/H-,APIQSTARPulsari,CC BY-SA.
+  16registros,1poridentidad/CE/polaridad. Cambio anillo/cadena y distinto
+ Murcko; no incluirlo como regioisómero estricto por compartir fórmula.
+
+Cabeceras de28registros verificadas contra originales localesMassBank2026.11:
+accession,clave publicada y licencia corresponden. Los modelos instrumentales
+anteriores provienen deAC$INSTRUMENT, no sólo la claseQFT/QTOF. Institución o
+carpeta fuente tampoco equivale a lote/corrida. Licencias/atribuciones y
+origen/hashdearchivo están endata/header_records.json, sin matricespicos.
+
+Los seis cruces aparentes son:
+-Deoxiadenosinas:mFamoriginal frente a train.massbank,30eV.
+-cAMPs:mFamoriginal/train.massbank30eV; también agregadosmassbank/mona
+  a10/20/40eV, sin laboratorio/corrida reconciliados.
+-R80_7075fc43d9f3d22e,C15H10O5:agregadosmassbank/mona/riken10/20/40eV.
+-Éteresluteolina:mFamoriginal frente a train.massbank50eV.
+-Naringenin/chalcone:IPBoriginal frente a train.riken15/25/40/55eV.
+-R94_84f132cb22101a84,C6H11NO4:agregadosmona/riken35eV.
+No se declara que sean duplicados demostrados, ni que sean fuentes distintas
+independientes. No se leyeron picos para forzar una comparación sin procedencia.
+Duplicados espectrales:NOAUDITADOS enCH01; ausencia de auditoría NO significa0.
+
+No hay regla defendible aquí para afirmar que un producto retiene el portador
+de carga del precursor o que m/z-H/m/z+H establezca correspondencia atómica.
+Tampoco se conoce sitio de protonación/deprotonación. Incluso un techo futuro
+con referencias exactas seguiría siendo distinto de inferencia sin referencia.
+El null deseado es reemplazar sólo la vista contraria por la delotroisómero
+de igual fórmula, conservando fuente/instrumento/CE/picos; faltan fuentes
+separadas acreditadas para medir ese efecto sin autoreferencia en este censo.
+
+Limitación exacta: las76parejas y susaliases parciales deAC01. No es prueba
+de ausencia universal de datos, ni cierre de E05 o de físicaCID. No se propone
+rescatar el censo cambiando CE, contando agregados como réplicas, concatenando
+vistas o reentrenandoR80/R81. R21 sólo se consultó mediante resumen histórico
+enSTATUS; no se abrieron reservas o carpetasR21/R22/R27/R32.
+
+Siguiente ruta:E09 inventario de árboles MSnLib con parentesco medido,
+licencias/identidad/duplicados y MS2genuinos separados de pseudoMS2. El
+beneficio de observarMSn al evaluar no demostrará que MS2sola pueda inferirlo.
+Raíz ya prepara inventarioMSnLibv8 por separado; CH01 no descarga ni instala.
+
+Recursos:inventory.py0.453125sCPU;headers.py1.3125sCPU;total1.765625sCPU1.
+Pico222986240bytes(<213MiB). GPU0h,red0,alquilerUS$0.0modelos/0entrenamientos,
+0puntuaciones nuevas/0labels nuevos. Código/agregados sólo esta carpeta;
+metadata porregistro en data/ ignorado; no git ni edición de documentos comunes.

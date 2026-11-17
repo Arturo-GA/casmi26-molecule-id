@@ -1,0 +1,66 @@
+IB03 — Complete acquisition/structure audit; E07 design closed without training
+17 Nov2026UTC. ALL179 frozen correct pairs/289 authorized FIT spectra audited.
+IB02 scores/selections/freezes are unchanged; no similarity or ceiling rerun.
+
+STRUCTURE / FORMULA / ADDUCT
+All289 actual row SMILES parse, match their published raw and selected metric
+keys, and have the expected neutral single-component formula. Four explicitly
+mapped adducts cover all rows:245[M+H]+,19[M-H]-,12[M+Na]+,
+13[M+CH2O2-H]-. Public formula matches actual SMILES in all289; polarity agrees
+with declared charge everywhere. Every correct source/target pair has equal
+elemental/isotopic composition, formal charge and neutral exact mass. No
+collapsed metric-alias chemistry difference explains the precursor mismatch.
+
+PRECURSOR CONSISTENCY
+262/289 rows are within10ppm of their declared theoretical ion;275/289 within
+20ppm. All179 target rows are within10ppm. The14 rows outside20ppm are non-tims
+references, including incorrect controls; they produce13 affected correct-pair
+identities in IB02. A precursor field matching theory is metadata consistency,
+not proof of an experimentally measured accurate precursor.
+Two inconsistent rows exactly match a rounded theoretical precursor. The
+predeclared neutral-mono,neutral-average and other ion-convention alternatives
+add no extra10ppm matches beyond the stated adduct. No convention was selected
+or used to repair any input. No corrected score was computed.
+
+NUMERICAL MASS PRECISION, NOT RESOLVING POWER
+4/289 spectra are coarsely quantized under the prespecified>=5peak/95%-at0or1
+decimal rule.32 have fewer than5 positive unique masses, so their numerical
+precision classification remains unknown. Every spectrum has a calculable
+95% decimal level; the unknown flag here is sample-size related.
+The dominant RIKEN/QTOF source usually stores3 decimal places, not integer
+masses; coarse rounding cannot globally explain its poor IB02 mass support.
+Many of those spectra have<5 peaks (22 of56 correct-source-only rows plus
+2 of2 correct-and-wrong-source rows). Sparse reference coverage remains a
+distinct limitation from instrumental chemistry or mass quantization.
+
+Fixed pair-level flags (not rescored subsets):
+                            n   metadata coherent   coherent/noncoarse/known
+CE comparable              76          66                       47
+Matched CE changed         76          66                       47
+Changed-only extension     27          24                       20
+The paired76 arms share the same source; their47 flags select the same identities.
+These47+20 are only a posthoc-informed data-quality census. They are NOT a new
+validation set, a corrected IB02 result, or evidence supporting a predictor.
+
+SOURCE LIMITATION
+Of179 targets,176 are enveda-np-examples and3 are enveda-180. NP-example targets
+store6 decimal mass values; the3 main Enveda180 targets have95% mass precision
+at4 decimals. Numerical precision and a declared timsTOF label do not establish
+common acquisition provenance, calibration or a pure instrument effect.
+Source-specific rows/roles/CE originals/formula and alternative mass residuals
+are retained privately for review; no adduct or acquisition claim is repaired.
+
+DECISION
+Pause scientific expansion of E07 in this design. Do not rerun IB02 on47+20,
+open heldout spectra, train a model or repeat R9/R39 augmentations from these
+results. There is no newly fixed predictor hypothesis or suitable independent
+confirmation to justify that step. This does not conclude acquisition
+translation is globally useless or that all translators must create masses.
+
+VALIDATION / RESOURCES
+Explicit atom and charge algebra validated, all row identities/formulas and
+pair accounting checked, original IB02 hashes before/after identical. No
+IB02 score file was parsed by this audit; hashes only. Full details in
+IB03_summary.json, IB03_VALIDATION.json and ignored data/ib03/.
+CPU7.1875s,one logical CPU,peak working set220102656bytes; within300s/2GiB cap.
+No heldout/test/reserves, new spectra, downloads, GPU, models, cloud or git.

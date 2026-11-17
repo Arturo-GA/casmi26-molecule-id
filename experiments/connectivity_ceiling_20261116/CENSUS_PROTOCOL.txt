@@ -1,0 +1,48 @@
+SL05/E08 faseA: censo de composicion y semillas, previo a certificados de edicion
+2026-11-16. Desarrollo ya observado; 11otrosC3 fijos de SL01.
+
+Proposito: determinar si el poolhistorico siquiera contiene semillas con los
+atomos/composicion necesarios para un techo de reconexiones. No generar nuevas
+estructuras, puntuar espectros ni entrenar en esta fase. No R77/modelos retirados.
+R77/R78 fue generacion de cambios de composicion y fallo la confirmacion0/19;
+no se reactiva. E5 anterior tenia formula/analogo adecuados proporcionados y
+casi todos los casos pocos candidatos: no extrapolar su55/55 a esta pregunta.
+
+Semillas: top25 ORIGINAL por molecule_id de output/r10_baseline_0479.csv,
+panel R10 historico, no B*. Lista de11 fijada en MANIFEST SL01 c3_other.
+Conservar todos los puestos, validez, claves, formulas y duplicaciones; no
+elegir semillas por cercania a la verdad. Mismo universo y hasta25puestos para
+todos los brazos. No rellenar puestos filtrados con candidatos externos.
+
+Normalizar molecula completa segun metric_smiles local/RDKit2026.03.3, sin
+estereo y tautomeria canonica; conservar fuente exacta y comprobar formula y
+carga invariantes. Registrar composición por elemento/isotopo/carga atomica,
+numero de atomos pesados, enlaces simples no aromaticos y conteo teorico de
+estados al quitar0/1/2 de esos enlaces. Incluir enlaces de anillos en el censo.
+
+Formula inferida Fhat: formula con mayor suma1/rank entre las25semillas validas,
+desempate por primerpuesto y formula lexicografica. Es un proxy del baseline,
+no un predictor nuevo ni formula leida de labels. Registrar tambien formula
+del lider solo como dato, sin escoger entre reglas al ver el resultado.
+Guardar semillas, Fhat y hashes ANTES de asociar las respuestas R10 conocidas.
+
+Despues del freeze: solo para estos11casos, obtener estructura/formula real de
+labels.json R10 ya observado. Reportar identidad alcanzada a0ediciones, cantidad
+de semillas conformula exacta, con inventario pesado/isotopo/carga compatible y
+si Fhat coincide. Registrar los11, incluidos faciles/cubiertos; no eliminarlos
+del denominador para buscar una historia favorable.
+BrazoM:25semillas sin filtrodeformula; brazoI:las mismas que coinciden conFhat;
+brazoO:las mismas que coinciden con formulaoro (privilegiado). Misma lista y
+presupuesto por puesto original, sin reasignar presupuesto de puestos vacios.
+La formulaoro no puede ampliar el universo ni hacer una nueva identidad.
+
+No se afirmara que fueraalcance significa fueraBD/novedad natural; el estado
+C3 viene del historial, no una auditoria global nueva. Si no hay semillas de
+composicion correcta, el techo de cualquier edicion que conserve esa composicion
+es0 para ese universo; no refuta generacion desde otro nucleo o por bloques.
+Si las hay, la faseB necesitara protocolo/codigo revisados y certificados exactos
+de1/2reconexiones, distinguiendo negativos completos de estados no explorados.
+
+Validaciones: todos los11 IDs, mismo25puestos, clavescanonicas, formula/carga
+preservadas y Fhat calculada sin labels; outputs y freeze conhashes. CPU1,
+<=120sCPU yRSS<1900MiB para esta fase. SinGPU,nube,gasto,reservas nuevas/git.

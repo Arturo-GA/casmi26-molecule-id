@@ -1,0 +1,85 @@
+IB01 / E07 — Public-train paired-acquisition metadata ceiling
+17 Nov2026UTC. Census complete; no model or spectral score computed.
+
+RESULT
+The historical2538 shared identities and3517 identity-adduct groups reproduce
+exactly using published inchikey14. The3517 groups also have matching polarity
+and belong to2472 distinct identities. Another66 shared identities have no
+matching adduct/polarity group; do not conflate those denominators.
+Known instruments, finite positive precursor and nonempty spectra leave3511
+groups/2471 identities. All counts are groups/identities, not independent scans.
+
+CANONICAL AUDIT, EXPLICITLY LIMITED SCOPE
+Selected99014 public train rows belonging to those2538 published-overlap keys;
+canonicalized2704 distinct exact SMILES with RDKit2026.03.3. No parse failure,
+no mismatch between published key and SMILES raw key, no published key maps to
+multiple metric identities.30 published keys change under metric tautomer
+normalization, but the selected universe still contains2538 metric identities.
+Canonical group/CE counts below therefore reproduce the published-scope census.
+Metric-only overlap outside these2538 published keys was NOT searched. This is
+not the global canonical overlap of the full corpus and cannot establish one.
+
+FIXED CE STRATA — groups / metric identities / scaffold blocks
+All same-adduct/polarity:3517 /2472 /2255.
+Known usable:3511 /2471 /2255.
+Explicit single eV on both sides, any values:184 /131 /100.
+Exact eV equality:136 /102 /85.
+Difference<=2eV:136 /102 /85 (same as exact; threshold not selected by outcome).
+Difference<=5eV sensitivity:162 /117 /93.
+At least one explicit single-eV pair differing>2eV:184 /131 /100.
+Identical reported multi-energy vector:2 /2 /2, kept separate from single CE.
+
+The CE-changing stratum contains all comparable groups plus48 further groups
+and29 further identities. The136 comparable groups also have OTHER measured
+views at different CE. Do not sum these overlapping strata or interpret their
+unpaired averages as a pure CE effect. Changed-CE pairs are potential conditional
+translation data, not automatically discarded; unknown units/NCE are not eV.
+Equal numerical eV does not establish equal internal energy across instruments.
+
+DIVERSITY AND PROSPECTIVE PARTITION
+The fixed scaffold-hash80/20 assignment gives:
+ - comparable<=2eV:84 fit /18 heldout identities,68 /17 scaffold blocks;
+   largest scaffold5 identities. All102 have nonempty Murcko scaffolds.
+ - single-eV both /CE-changing:111 fit /20 heldout identities,82 /18 blocks;
+   largest scaffold10 identities;2 acyclic identities share one empty block.
+ - all matched groups:2002 fit /470 heldout identities,1813 /442 blocks.
+All views and canonical aliases stay together; identity and scaffold block
+intersection across fit/heldout is zero. Murcko is only a grouping proxy for
+structural families, not expert-certified chemical diversity. This partition
+could exclude families from a FUTURE translator fit; these molecules already
+belong to public train and are not proven unseen by B* or inherited teachers.
+
+SOURCE / INSTRUMENT CONFUSION
+Every tims row is Enveda:1153785 enveda-180 and1184 enveda-np-examples.
+There is no crossed source/instrument design to identify a pure tims effect.
+Strict comparable pairs use non-tims ingests massbank,mona,msdial,riken and
+9 recorded instrument strings, including QTOF/ITFT/QFT/QQ/TOF.26 qualified
+source-instrument combinations are recorded in VALIDATION.json; these are not
+26 independent acquisitions or experiments. Reingestion of the same external
+measurement across libraries was not audited by metadata alone. That requires
+hashing selected original spectra before any representation ceiling.
+
+INTERPRETATION / NEXT STEP
+There is enough structural variety to justify a SMALL representation ceiling
+using preselected real pairs. There is not a clean2538-identity equal-condition
+training set: strict explicit comparable CE gives only102 identities. Do not
+repeat generic augmentation R9 or missing-condition dropout R39 without a new
+paired-data hypothesis. R9 failed its external-transfer gate; R39 robustified
+missing metadata but did not establish increment over the stronger base.
+
+Separate the privileged ceiling with an exact reference for the same compound
+from unknown-structure or analogue inference. No spectrum-reconstruction gain,
+identification gain or leaderboard score follows from metadata availability.
+Next authorized step is IB02: fixed FIT-only measured source→tims coverage/
+reweighting ceiling with incorrect-reference controls and duplicate audit,
+under a new protocol, not training. Keep heldout spectra uninspected for now.
+
+RESOURCES / ISOLATION
+Only data/train.parquet (2539608 rows/21 rowgroups) and summaries of R9/R39
+were read; no test, protected reserve, labels, learned feature or model.
+Metadata CPU40.484375s; selected canonicalization26.078125s; verification1.28125s;
+total67.84375s CPU1. Peak working set277594112bytes; process limit2GiB.
+No GPU, network, download, cloud cost, training, scoring, submit or git.
+SOURCE.json preserves metadata/head-tail provenance; all original intermediate
+identities/SMILES/SQLite data are under ignored data/. Protocol and amendment
+precede each stage. VALIDATION.json verifies accounting and split isolation.

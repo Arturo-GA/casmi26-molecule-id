@@ -1,0 +1,3740 @@
+{
+  "status": "complete_published_metadata",
+  "source": {
+    "path": "data\\train.parquet",
+    "bytes": 3033286496,
+    "mtime_ns": 1789504415000000000,
+    "rows": 2539608,
+    "row_groups": 21,
+    "sha256_head_tail_4MiB": "df3579eb4bd7f3b55f6f39f769fd3137abb7cb1ff2e6d9243297f38273ed2fa1",
+    "hash_is_full": false,
+    "columns": [
+      "ingest_lib",
+      "inchikey14",
+      "instrument_type",
+      "ionization_mode",
+      "adduct",
+      "collision_energy_ev",
+      "collision_energy_orig_units",
+      "precursor_mz",
+      "num_peaks"
+    ],
+    "protocol_sha256": "f6e3e4ee423a901ea0b3dc9532f8e3f15ee75f161857e316794a741032035193",
+    "script_sha256": "ba5a845c6a9b53311186f1760b4b9c9aaf2f1fc7e804574fc3117ad4b350226b"
+  },
+  "rows": 2539608,
+  "counts": {
+    "all_rows": 2539608,
+    "ce_missing": 337443,
+    "ce_single": 1706669,
+    "ce_multi": 495480,
+    "ce_invalid": 16
+  },
+  "conditions": 1997490,
+  "tims_published_identities": 183191,
+  "non_tims_published_identities": 95157,
+  "shared_published_identities": 2538,
+  "shared_named_instrument_published_identities": 2538,
+  "shared_identity_adduct_groups": 3517,
+  "shared_identity_adduct_polarity_groups": 3517,
+  "known_usable": {
+    "identity_adduct_polarity_groups": 3511,
+    "published_identities": 2471
+  },
+  "strict_ce_exact": {
+    "identity_adduct_polarity_groups": 136,
+    "published_identities": 102
+  },
+  "strict_ce_within2": {
+    "identity_adduct_polarity_groups": 136,
+    "published_identities": 102
+  },
+  "strict_ce_within5": {
+    "identity_adduct_polarity_groups": 162,
+    "published_identities": 117
+  },
+  "exact_multi_energy_vector": {
+    "identity_adduct_polarity_groups": 2,
+    "published_identities": 2
+  },
+  "historical_counts": {
+    "reported_identities": 2538,
+    "reported_identity_adducts": 3517,
+    "identity_count_reproduced": true,
+    "identity_adduct_count_reproduced": true
+  },
+  "source_instrument_rows": [
+    {
+      "source": "drug_plus",
+      "instrument": "",
+      "tims_group": false,
+      "rows": 2544
+    },
+    {
+      "source": "drug_plus",
+      "instrument": "nan",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "enveda-180",
+      "instrument": "timsTOF",
+      "tims_group": true,
+      "rows": 1153785
+    },
+    {
+      "source": "enveda-np-examples",
+      "instrument": "timsTOF",
+      "tims_group": true,
+      "rows": 1184
+    },
+    {
+      "source": "gnps",
+      "instrument": "DIRECT INFUSION NANOESI-ION TRAP",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "gnps",
+      "instrument": "ESI-QFT",
+      "tims_group": false,
+      "rows": 21164
+    },
+    {
+      "source": "gnps",
+      "instrument": "ESI-QTOF",
+      "tims_group": false,
+      "rows": 2062
+    },
+    {
+      "source": "gnps",
+      "instrument": "FAB-EBEB",
+      "tims_group": false,
+      "rows": 165
+    },
+    {
+      "source": "gnps",
+      "instrument": "Flow-injection QqQ/MS",
+      "tims_group": false,
+      "rows": 3165
+    },
+    {
+      "source": "gnps",
+      "instrument": "Hybrid FT",
+      "tims_group": false,
+      "rows": 9038
+    },
+    {
+      "source": "gnps",
+      "instrument": "Ion Trap",
+      "tims_group": false,
+      "rows": 1773
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-ITFT",
+      "tims_group": false,
+      "rows": 630
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-ITTOF",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-QFT",
+      "tims_group": false,
+      "rows": 305
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-QQ",
+      "tims_group": false,
+      "rows": 22
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-QTOF",
+      "tims_group": false,
+      "rows": 259
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-Q-TOF/MS",
+      "tims_group": false,
+      "rows": 807
+    },
+    {
+      "source": "gnps",
+      "instrument": "LIT",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "gnps",
+      "instrument": "Linear Ion Trap",
+      "tims_group": false,
+      "rows": 105
+    },
+    {
+      "source": "gnps",
+      "instrument": "Maxis HD qTOF",
+      "tims_group": false,
+      "rows": 128
+    },
+    {
+      "source": "gnps",
+      "instrument": "Maxis II HD Q-TOF Bruker",
+      "tims_group": false,
+      "rows": 6
+    },
+    {
+      "source": "gnps",
+      "instrument": "N/A",
+      "tims_group": false,
+      "rows": 376
+    },
+    {
+      "source": "gnps",
+      "instrument": "Orbitrap",
+      "tims_group": false,
+      "rows": 118223
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive Plus",
+      "tims_group": false,
+      "rows": 49
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+      "tims_group": false,
+      "rows": 116
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+      "tims_group": false,
+      "rows": 154
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-TOF",
+      "tims_group": false,
+      "rows": 13
+    },
+    {
+      "source": "gnps",
+      "instrument": "QIT",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "gnps",
+      "instrument": "QQQ",
+      "tims_group": false,
+      "rows": 1270
+    },
+    {
+      "source": "gnps",
+      "instrument": "QqQ",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "gnps",
+      "instrument": "Qtof",
+      "tims_group": false,
+      "rows": 10
+    },
+    {
+      "source": "gnps",
+      "instrument": "Quattro_QQQ:10eV",
+      "tims_group": false,
+      "rows": 728
+    },
+    {
+      "source": "gnps",
+      "instrument": "Quattro_QQQ:25eV",
+      "tims_group": false,
+      "rows": 722
+    },
+    {
+      "source": "gnps",
+      "instrument": "Quattro_QQQ:40eV",
+      "tims_group": false,
+      "rows": 715
+    },
+    {
+      "source": "gnps",
+      "instrument": "ToF",
+      "tims_group": false,
+      "rows": 26534
+    },
+    {
+      "source": "gnps",
+      "instrument": "impact HD",
+      "tims_group": false,
+      "rows": 284
+    },
+    {
+      "source": "gnps",
+      "instrument": "qTOF",
+      "tims_group": false,
+      "rows": 18
+    },
+    {
+      "source": "gnps",
+      "instrument": "qToF",
+      "tims_group": false,
+      "rows": 2671
+    },
+    {
+      "source": "gnps",
+      "instrument": "qTof",
+      "tims_group": false,
+      "rows": 29328
+    },
+    {
+      "source": "masaryk",
+      "instrument": "",
+      "tims_group": false,
+      "rows": 297
+    },
+    {
+      "source": "masaryk",
+      "instrument": "LC-Orbitrap MS",
+      "tims_group": false,
+      "rows": 347
+    },
+    {
+      "source": "masaryk",
+      "instrument": "LC-Orbitrap MSLC-Orbitrap MS",
+      "tims_group": false,
+      "rows": 8
+    },
+    {
+      "source": "massbank",
+      "instrument": "APCI-ITFT",
+      "tims_group": false,
+      "rows": 179
+    },
+    {
+      "source": "massbank",
+      "instrument": "APCI-ITTOF",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-ITFT",
+      "tims_group": false,
+      "rows": 51
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-ITTOF",
+      "tims_group": false,
+      "rows": 5
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-QQ",
+      "tims_group": false,
+      "rows": 6
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-QTOF",
+      "tims_group": false,
+      "rows": 3423
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-TOF",
+      "tims_group": false,
+      "rows": 1149
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-APCI-ITFT",
+      "tims_group": false,
+      "rows": 50
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-APCI-QFT",
+      "tims_group": false,
+      "rows": 130
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-APPI-QQ",
+      "tims_group": false,
+      "rows": 246
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-FT",
+      "tims_group": false,
+      "rows": 152
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-IT",
+      "tims_group": false,
+      "rows": 664
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-ITFT",
+      "tims_group": false,
+      "rows": 20080
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-ITTOF",
+      "tims_group": false,
+      "rows": 21
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-Q",
+      "tims_group": false,
+      "rows": 18
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QFT",
+      "tims_group": false,
+      "rows": 21066
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QIT",
+      "tims_group": false,
+      "rows": 35
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "tims_group": false,
+      "rows": 7879
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "tims_group": false,
+      "rows": 46569
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-TOF",
+      "tims_group": false,
+      "rows": 3
+    },
+    {
+      "source": "mona",
+      "instrument": "",
+      "tims_group": false,
+      "rows": 578
+    },
+    {
+      "source": "mona",
+      "instrument": "APCI-ITFT",
+      "tims_group": false,
+      "rows": 37
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-FT",
+      "tims_group": false,
+      "rows": 122
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-ITFT",
+      "tims_group": false,
+      "rows": 33
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-QFT",
+      "tims_group": false,
+      "rows": 27555
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-QTOF",
+      "tims_group": false,
+      "rows": 18
+    },
+    {
+      "source": "mona",
+      "instrument": "Hybrid FT",
+      "tims_group": false,
+      "rows": 41
+    },
+    {
+      "source": "mona",
+      "instrument": "Hybrid Ft",
+      "tims_group": false,
+      "rows": 4
+    },
+    {
+      "source": "mona",
+      "instrument": "Ion Trap",
+      "tims_group": false,
+      "rows": 166
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-APCI-ITFT",
+      "tims_group": false,
+      "rows": 28
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-APPI-QQ",
+      "tims_group": false,
+      "rows": 246
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-HRMS",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-HRMS-FT",
+      "tims_group": false,
+      "rows": 3
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-IT",
+      "tims_group": false,
+      "rows": 150
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-ITFT",
+      "tims_group": false,
+      "rows": 8458
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-ITTOF",
+      "tims_group": false,
+      "rows": 30
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-Orbitrap",
+      "tims_group": false,
+      "rows": 531
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-Q-Orbitrap",
+      "tims_group": false,
+      "rows": 111
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QEHF",
+      "tims_group": false,
+      "rows": 238
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "tims_group": false,
+      "rows": 15327
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QIT",
+      "tims_group": false,
+      "rows": 207
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QQ",
+      "tims_group": false,
+      "rows": 2293
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QQQ",
+      "tims_group": false,
+      "rows": 1340
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "tims_group": false,
+      "rows": 22407
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-Q-TOF/MS",
+      "tims_group": false,
+      "rows": 171
+    },
+    {
+      "source": "mona",
+      "instrument": "Linear Ion Trap",
+      "tims_group": false,
+      "rows": 660
+    },
+    {
+      "source": "mona",
+      "instrument": "MALDI-QITTOF",
+      "tims_group": false,
+      "rows": 10
+    },
+    {
+      "source": "mona",
+      "instrument": "Maxis HD qTOF",
+      "tims_group": false,
+      "rows": 104
+    },
+    {
+      "source": "mona",
+      "instrument": "Maxis II HD Q-TOF Bruker",
+      "tims_group": false,
+      "rows": 6022
+    },
+    {
+      "source": "mona",
+      "instrument": "Orbitrap",
+      "tims_group": false,
+      "rows": 1559
+    },
+    {
+      "source": "mona",
+      "instrument": "Q Exactive Focus Hybrid Quadrupole Orbitrap Mass Spectrometer (Thermo Fisher Scientific)",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "mona",
+      "instrument": "Q Exactive HF",
+      "tims_group": false,
+      "rows": 7
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-Exactive Plus",
+      "tims_group": false,
+      "rows": 338
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+      "tims_group": false,
+      "rows": 81
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+      "tims_group": false,
+      "rows": 119
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-TOF",
+      "tims_group": false,
+      "rows": 9
+    },
+    {
+      "source": "mona",
+      "instrument": "QIT",
+      "tims_group": false,
+      "rows": 4
+    },
+    {
+      "source": "mona",
+      "instrument": "QQQ",
+      "tims_group": false,
+      "rows": 11
+    },
+    {
+      "source": "mona",
+      "instrument": "SYNAPT QTOF, Waters",
+      "tims_group": false,
+      "rows": 8
+    },
+    {
+      "source": "mona",
+      "instrument": "Thermo LTQ",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "Waters SYNAPT",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "orbitrap",
+      "tims_group": false,
+      "rows": 5
+    },
+    {
+      "source": "mona",
+      "instrument": "qTOF",
+      "tims_group": false,
+      "rows": 136
+    },
+    {
+      "source": "mona",
+      "instrument": "qToF",
+      "tims_group": false,
+      "rows": 138
+    },
+    {
+      "source": "mona",
+      "instrument": "qTof",
+      "tims_group": false,
+      "rows": 3092
+    },
+    {
+      "source": "mona",
+      "instrument": "qtof",
+      "tims_group": false,
+      "rows": 14
+    },
+    {
+      "source": "msdial",
+      "instrument": "",
+      "tims_group": false,
+      "rows": 13448
+    },
+    {
+      "source": "msdial",
+      "instrument": "APCI-ITFT",
+      "tims_group": false,
+      "rows": 6
+    },
+    {
+      "source": "msdial",
+      "instrument": "APCI-ITTOF",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-ITFT",
+      "tims_group": false,
+      "rows": 9
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-ITTOF",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-QFT",
+      "tims_group": false,
+      "rows": 369
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-QTOF",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-TOF",
+      "tims_group": false,
+      "rows": 49
+    },
+    {
+      "source": "msdial",
+      "instrument": "FAB-EBEB",
+      "tims_group": false,
+      "rows": 3
+    },
+    {
+      "source": "msdial",
+      "instrument": "Flow-injection QqQ/MS",
+      "tims_group": false,
+      "rows": 3479
+    },
+    {
+      "source": "msdial",
+      "instrument": "GC-APCI-QTOF",
+      "tims_group": false,
+      "rows": 6
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-APCI-ITFT",
+      "tims_group": false,
+      "rows": 26
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-APPI-QQ",
+      "tims_group": false,
+      "rows": 241
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-IT",
+      "tims_group": false,
+      "rows": 286
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-ITFT",
+      "tims_group": false,
+      "rows": 2892
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-ITTOF",
+      "tims_group": false,
+      "rows": 41
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QFT",
+      "tims_group": false,
+      "rows": 2140
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QQ",
+      "tims_group": false,
+      "rows": 4635
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QQQ",
+      "tims_group": false,
+      "rows": 5
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QTOF",
+      "tims_group": false,
+      "rows": 7890
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-TOF",
+      "tims_group": false,
+      "rows": 643
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-Q-TOF/MS",
+      "tims_group": false,
+      "rows": 9
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-QTOF",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "msdial",
+      "instrument": "LIT",
+      "tims_group": false,
+      "rows": 5
+    },
+    {
+      "source": "msdial",
+      "instrument": "Linear Ion Trap",
+      "tims_group": false,
+      "rows": 3122
+    },
+    {
+      "source": "msdial",
+      "instrument": "MALDI-QIT",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "MALDI-TOFTOF",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "Orbitrap",
+      "tims_group": false,
+      "rows": 375
+    },
+    {
+      "source": "msdial",
+      "instrument": "Q-TOF",
+      "tims_group": false,
+      "rows": 73
+    },
+    {
+      "source": "msdial",
+      "instrument": "QIT",
+      "tims_group": false,
+      "rows": 604
+    },
+    {
+      "source": "msdial",
+      "instrument": "QqQ",
+      "tims_group": false,
+      "rows": 388
+    },
+    {
+      "source": "msdial",
+      "instrument": "ToF",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "in source CID",
+      "tims_group": false,
+      "rows": 9
+    },
+    {
+      "source": "msdial",
+      "instrument": "qTof",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "qtof",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "pluskal_ms2",
+      "instrument": "Orbitrap",
+      "tims_group": false,
+      "rows": 527581
+    },
+    {
+      "source": "riken",
+      "instrument": "",
+      "tims_group": false,
+      "rows": 16483
+    },
+    {
+      "source": "riken",
+      "instrument": "APCI-ITFT",
+      "tims_group": false,
+      "rows": 54
+    },
+    {
+      "source": "riken",
+      "instrument": "APCI-ITTOF",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-ITFT",
+      "tims_group": false,
+      "rows": 47
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-ITTOF",
+      "tims_group": false,
+      "rows": 2
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-QFT",
+      "tims_group": false,
+      "rows": 28254
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-QTOF",
+      "tims_group": false,
+      "rows": 203
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-TOF",
+      "tims_group": false,
+      "rows": 21
+    },
+    {
+      "source": "riken",
+      "instrument": "FAB-BE",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "FAB-EBEB",
+      "tims_group": false,
+      "rows": 172
+    },
+    {
+      "source": "riken",
+      "instrument": "Flow-injection QqQ/MS",
+      "tims_group": false,
+      "rows": 2077
+    },
+    {
+      "source": "riken",
+      "instrument": "GC-APCI-QTOF",
+      "tims_group": false,
+      "rows": 72
+    },
+    {
+      "source": "riken",
+      "instrument": "GC-EI-Q",
+      "tims_group": false,
+      "rows": 35
+    },
+    {
+      "source": "riken",
+      "instrument": "Hybrid FT",
+      "tims_group": false,
+      "rows": 58
+    },
+    {
+      "source": "riken",
+      "instrument": "Hybrid Ft",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "Ion Trap",
+      "tims_group": false,
+      "rows": 19
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-APCI-ITFT",
+      "tims_group": false,
+      "rows": 49
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-APPI-QQ",
+      "tims_group": false,
+      "rows": 253
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-IT",
+      "tims_group": false,
+      "rows": 614
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-ITFT",
+      "tims_group": false,
+      "rows": 13049
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-ITTOF",
+      "tims_group": false,
+      "rows": 52
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-Q",
+      "tims_group": false,
+      "rows": 39
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "tims_group": false,
+      "rows": 16186
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QIT",
+      "tims_group": false,
+      "rows": 378
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QQ",
+      "tims_group": false,
+      "rows": 4454
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QQQ",
+      "tims_group": false,
+      "rows": 1752
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "tims_group": false,
+      "rows": 27357
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-TOF",
+      "tims_group": false,
+      "rows": 675
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-Q-TOF/MS",
+      "tims_group": false,
+      "rows": 19
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-QTOF",
+      "tims_group": false,
+      "rows": 386
+    },
+    {
+      "source": "riken",
+      "instrument": "LIT",
+      "tims_group": false,
+      "rows": 5
+    },
+    {
+      "source": "riken",
+      "instrument": "Linear Ion Trap",
+      "tims_group": false,
+      "rows": 6354
+    },
+    {
+      "source": "riken",
+      "instrument": "MALDI-QIT",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "MALDI-QITTOF",
+      "tims_group": false,
+      "rows": 12
+    },
+    {
+      "source": "riken",
+      "instrument": "MALDI-TOFTOF",
+      "tims_group": false,
+      "rows": 45
+    },
+    {
+      "source": "riken",
+      "instrument": "Maxis HD qTOF",
+      "tims_group": false,
+      "rows": 20
+    },
+    {
+      "source": "riken",
+      "instrument": "Maxis II HD Q-TOF Bruker",
+      "tims_group": false,
+      "rows": 1561
+    },
+    {
+      "source": "riken",
+      "instrument": "Orbitrap",
+      "tims_group": false,
+      "rows": 97824
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-Exactive Plus",
+      "tims_group": false,
+      "rows": 14
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+      "tims_group": false,
+      "rows": 3
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+      "tims_group": false,
+      "rows": 4
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-TOF",
+      "tims_group": false,
+      "rows": 108
+    },
+    {
+      "source": "riken",
+      "instrument": "QIT",
+      "tims_group": false,
+      "rows": 651
+    },
+    {
+      "source": "riken",
+      "instrument": "QIT-FT",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "QTOF",
+      "tims_group": false,
+      "rows": 125936
+    },
+    {
+      "source": "riken",
+      "instrument": "QqQ",
+      "tims_group": false,
+      "rows": 343
+    },
+    {
+      "source": "riken",
+      "instrument": "SI-BE",
+      "tims_group": false,
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "in source CID",
+      "tims_group": false,
+      "rows": 33
+    },
+    {
+      "source": "riken",
+      "instrument": "orbitrap",
+      "tims_group": false,
+      "rows": 19
+    },
+    {
+      "source": "riken",
+      "instrument": "qTOF",
+      "tims_group": false,
+      "rows": 7
+    },
+    {
+      "source": "riken",
+      "instrument": "qToF",
+      "tims_group": false,
+      "rows": 44
+    },
+    {
+      "source": "riken",
+      "instrument": "qTof",
+      "tims_group": false,
+      "rows": 1356
+    },
+    {
+      "source": "riken",
+      "instrument": "qtof",
+      "tims_group": false,
+      "rows": 66
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "iontrap",
+      "tims_group": false,
+      "rows": 8595
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "nan",
+      "tims_group": false,
+      "rows": 971
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "orbitrap",
+      "tims_group": false,
+      "rows": 15337
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "qtof",
+      "tims_group": false,
+      "rows": 26030
+    }
+  ],
+  "source_instrument_ce_units": [
+    {
+      "source": "drug_plus",
+      "instrument": "",
+      "unit": "unknown",
+      "rows": 2544
+    },
+    {
+      "source": "drug_plus",
+      "instrument": "nan",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "enveda-180",
+      "instrument": "timsTOF",
+      "unit": "eV",
+      "rows": 1153785
+    },
+    {
+      "source": "enveda-np-examples",
+      "instrument": "timsTOF",
+      "unit": "eV",
+      "rows": 1184
+    },
+    {
+      "source": "gnps",
+      "instrument": "DIRECT INFUSION NANOESI-ION TRAP",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "gnps",
+      "instrument": "ESI-QFT",
+      "unit": "unknown",
+      "rows": 21164
+    },
+    {
+      "source": "gnps",
+      "instrument": "ESI-QTOF",
+      "unit": "unknown",
+      "rows": 2062
+    },
+    {
+      "source": "gnps",
+      "instrument": "FAB-EBEB",
+      "unit": "unknown",
+      "rows": 165
+    },
+    {
+      "source": "gnps",
+      "instrument": "Flow-injection QqQ/MS",
+      "unit": "unknown",
+      "rows": 3165
+    },
+    {
+      "source": "gnps",
+      "instrument": "Hybrid FT",
+      "unit": "unknown",
+      "rows": 9038
+    },
+    {
+      "source": "gnps",
+      "instrument": "Ion Trap",
+      "unit": "unknown",
+      "rows": 1773
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "unknown",
+      "rows": 630
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "unknown",
+      "rows": 2
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-QFT",
+      "unit": "unknown",
+      "rows": 305
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-QQ",
+      "unit": "unknown",
+      "rows": 22
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "unknown",
+      "rows": 259
+    },
+    {
+      "source": "gnps",
+      "instrument": "LC-Q-TOF/MS",
+      "unit": "unknown",
+      "rows": 807
+    },
+    {
+      "source": "gnps",
+      "instrument": "LIT",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "gnps",
+      "instrument": "Linear Ion Trap",
+      "unit": "unknown",
+      "rows": 105
+    },
+    {
+      "source": "gnps",
+      "instrument": "Maxis HD qTOF",
+      "unit": "unknown",
+      "rows": 128
+    },
+    {
+      "source": "gnps",
+      "instrument": "Maxis II HD Q-TOF Bruker",
+      "unit": "unknown",
+      "rows": 6
+    },
+    {
+      "source": "gnps",
+      "instrument": "N/A",
+      "unit": "unknown",
+      "rows": 376
+    },
+    {
+      "source": "gnps",
+      "instrument": "Orbitrap",
+      "unit": "unknown",
+      "rows": 118223
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive Plus",
+      "unit": "unknown",
+      "rows": 49
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+      "unit": "unknown",
+      "rows": 116
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+      "unit": "unknown",
+      "rows": 154
+    },
+    {
+      "source": "gnps",
+      "instrument": "Q-TOF",
+      "unit": "unknown",
+      "rows": 13
+    },
+    {
+      "source": "gnps",
+      "instrument": "QIT",
+      "unit": "unknown",
+      "rows": 2
+    },
+    {
+      "source": "gnps",
+      "instrument": "QQQ",
+      "unit": "unknown",
+      "rows": 1270
+    },
+    {
+      "source": "gnps",
+      "instrument": "QqQ",
+      "unit": "unknown",
+      "rows": 2
+    },
+    {
+      "source": "gnps",
+      "instrument": "Qtof",
+      "unit": "unknown",
+      "rows": 10
+    },
+    {
+      "source": "gnps",
+      "instrument": "Quattro_QQQ:10eV",
+      "unit": "unknown",
+      "rows": 728
+    },
+    {
+      "source": "gnps",
+      "instrument": "Quattro_QQQ:25eV",
+      "unit": "unknown",
+      "rows": 722
+    },
+    {
+      "source": "gnps",
+      "instrument": "Quattro_QQQ:40eV",
+      "unit": "unknown",
+      "rows": 715
+    },
+    {
+      "source": "gnps",
+      "instrument": "ToF",
+      "unit": "unknown",
+      "rows": 26534
+    },
+    {
+      "source": "gnps",
+      "instrument": "impact HD",
+      "unit": "unknown",
+      "rows": 284
+    },
+    {
+      "source": "gnps",
+      "instrument": "qTOF",
+      "unit": "unknown",
+      "rows": 18
+    },
+    {
+      "source": "gnps",
+      "instrument": "qToF",
+      "unit": "unknown",
+      "rows": 2671
+    },
+    {
+      "source": "gnps",
+      "instrument": "qTof",
+      "unit": "unknown",
+      "rows": 29328
+    },
+    {
+      "source": "masaryk",
+      "instrument": "",
+      "unit": "unknown",
+      "rows": 297
+    },
+    {
+      "source": "masaryk",
+      "instrument": "LC-Orbitrap MS",
+      "unit": "unknown",
+      "rows": 347
+    },
+    {
+      "source": "masaryk",
+      "instrument": "LC-Orbitrap MSLC-Orbitrap MS",
+      "unit": "unknown",
+      "rows": 8
+    },
+    {
+      "source": "massbank",
+      "instrument": "APCI-ITFT",
+      "unit": "NCE",
+      "rows": 179
+    },
+    {
+      "source": "massbank",
+      "instrument": "APCI-ITTOF",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-ITFT",
+      "unit": "NCE",
+      "rows": 43
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-ITFT",
+      "unit": "V",
+      "rows": 5
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-ITFT",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-ITTOF",
+      "unit": "NCE",
+      "rows": 2
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-ITTOF",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-QQ",
+      "unit": "eV",
+      "rows": 6
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-QTOF",
+      "unit": "V",
+      "rows": 620
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-QTOF",
+      "unit": "eV",
+      "rows": 2802
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-QTOF",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-TOF",
+      "unit": "eV",
+      "rows": 602
+    },
+    {
+      "source": "massbank",
+      "instrument": "ESI-TOF",
+      "unit": "unknown",
+      "rows": 547
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-APCI-ITFT",
+      "unit": "NCE",
+      "rows": 50
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-APCI-QFT",
+      "unit": "NCE",
+      "rows": 130
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-APPI-QQ",
+      "unit": "V",
+      "rows": 8
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-APPI-QQ",
+      "unit": "unknown",
+      "rows": 238
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-FT",
+      "unit": "NCE",
+      "rows": 44
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-FT",
+      "unit": "eV",
+      "rows": 71
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-FT",
+      "unit": "unknown",
+      "rows": 37
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-IT",
+      "unit": "NCE",
+      "rows": 215
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-IT",
+      "unit": "unknown",
+      "rows": 449
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "NCE",
+      "rows": 18464
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "eV",
+      "rows": 1439
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "unknown",
+      "rows": 177
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "NCE",
+      "rows": 3
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "unknown",
+      "rows": 18
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-Q",
+      "unit": "V",
+      "rows": 18
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QFT",
+      "unit": "NCE",
+      "rows": 20501
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QFT",
+      "unit": "eV",
+      "rows": 415
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QFT",
+      "unit": "unknown",
+      "rows": 150
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QIT",
+      "unit": "NCE",
+      "rows": 28
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QIT",
+      "unit": "unknown",
+      "rows": 7
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "unit": "V",
+      "rows": 5501
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "unit": "eV",
+      "rows": 2375
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QQ",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "V",
+      "rows": 12517
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "eV",
+      "rows": 34016
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "unknown",
+      "rows": 36
+    },
+    {
+      "source": "massbank",
+      "instrument": "LC-ESI-TOF",
+      "unit": "V",
+      "rows": 3
+    },
+    {
+      "source": "mona",
+      "instrument": "",
+      "unit": "NCE",
+      "rows": 25
+    },
+    {
+      "source": "mona",
+      "instrument": "",
+      "unit": "V",
+      "rows": 31
+    },
+    {
+      "source": "mona",
+      "instrument": "",
+      "unit": "eV",
+      "rows": 51
+    },
+    {
+      "source": "mona",
+      "instrument": "",
+      "unit": "unknown",
+      "rows": 471
+    },
+    {
+      "source": "mona",
+      "instrument": "APCI-ITFT",
+      "unit": "NCE",
+      "rows": 37
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-FT",
+      "unit": "NCE",
+      "rows": 112
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-FT",
+      "unit": "unknown",
+      "rows": 10
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-ITFT",
+      "unit": "NCE",
+      "rows": 29
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-ITFT",
+      "unit": "V",
+      "rows": 2
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-ITFT",
+      "unit": "unknown",
+      "rows": 2
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-QFT",
+      "unit": "NCE",
+      "rows": 27555
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-QTOF",
+      "unit": "V",
+      "rows": 16
+    },
+    {
+      "source": "mona",
+      "instrument": "ESI-QTOF",
+      "unit": "eV",
+      "rows": 2
+    },
+    {
+      "source": "mona",
+      "instrument": "Hybrid FT",
+      "unit": "unknown",
+      "rows": 41
+    },
+    {
+      "source": "mona",
+      "instrument": "Hybrid Ft",
+      "unit": "unknown",
+      "rows": 4
+    },
+    {
+      "source": "mona",
+      "instrument": "Ion Trap",
+      "unit": "unknown",
+      "rows": 166
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-APCI-ITFT",
+      "unit": "NCE",
+      "rows": 28
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-APPI-QQ",
+      "unit": "V",
+      "rows": 8
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-APPI-QQ",
+      "unit": "unknown",
+      "rows": 238
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-HRMS",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-HRMS-FT",
+      "unit": "NCE",
+      "rows": 3
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-IT",
+      "unit": "NCE",
+      "rows": 14
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-IT",
+      "unit": "unknown",
+      "rows": 136
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "NCE",
+      "rows": 8039
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "eV",
+      "rows": 411
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "unknown",
+      "rows": 8
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "unknown",
+      "rows": 30
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-Orbitrap",
+      "unit": "NCE",
+      "rows": 531
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-Q-Orbitrap",
+      "unit": "NCE",
+      "rows": 111
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QEHF",
+      "unit": "eV",
+      "rows": 2
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QEHF",
+      "unit": "unknown",
+      "rows": 236
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "unit": "NCE",
+      "rows": 14083
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "unit": "eV",
+      "rows": 1112
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QFT",
+      "unit": "unknown",
+      "rows": 132
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QIT",
+      "unit": "V",
+      "rows": 207
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QQ",
+      "unit": "V",
+      "rows": 2230
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QQ",
+      "unit": "eV",
+      "rows": 63
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QQQ",
+      "unit": "unknown",
+      "rows": 1340
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "V",
+      "rows": 7147
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "eV",
+      "rows": 14846
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "unknown",
+      "rows": 413
+    },
+    {
+      "source": "mona",
+      "instrument": "LC-Q-TOF/MS",
+      "unit": "V",
+      "rows": 171
+    },
+    {
+      "source": "mona",
+      "instrument": "Linear Ion Trap",
+      "unit": "NCE",
+      "rows": 660
+    },
+    {
+      "source": "mona",
+      "instrument": "MALDI-QITTOF",
+      "unit": "unknown",
+      "rows": 10
+    },
+    {
+      "source": "mona",
+      "instrument": "Maxis HD qTOF",
+      "unit": "unknown",
+      "rows": 104
+    },
+    {
+      "source": "mona",
+      "instrument": "Maxis II HD Q-TOF Bruker",
+      "unit": "unknown",
+      "rows": 6022
+    },
+    {
+      "source": "mona",
+      "instrument": "Orbitrap",
+      "unit": "eV",
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "Orbitrap",
+      "unit": "unknown",
+      "rows": 1558
+    },
+    {
+      "source": "mona",
+      "instrument": "Q Exactive Focus Hybrid Quadrupole Orbitrap Mass Spectrometer (Thermo Fisher Scientific)",
+      "unit": "unknown",
+      "rows": 2
+    },
+    {
+      "source": "mona",
+      "instrument": "Q Exactive HF",
+      "unit": "unknown",
+      "rows": 7
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-Exactive Plus",
+      "unit": "unknown",
+      "rows": 338
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+      "unit": "unknown",
+      "rows": 81
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+      "unit": "unknown",
+      "rows": 119
+    },
+    {
+      "source": "mona",
+      "instrument": "Q-TOF",
+      "unit": "V",
+      "rows": 9
+    },
+    {
+      "source": "mona",
+      "instrument": "QIT",
+      "unit": "NCE",
+      "rows": 4
+    },
+    {
+      "source": "mona",
+      "instrument": "QQQ",
+      "unit": "unknown",
+      "rows": 11
+    },
+    {
+      "source": "mona",
+      "instrument": "SYNAPT QTOF, Waters",
+      "unit": "eV",
+      "rows": 8
+    },
+    {
+      "source": "mona",
+      "instrument": "Thermo LTQ",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "Waters SYNAPT",
+      "unit": "eV",
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "orbitrap",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "mona",
+      "instrument": "orbitrap",
+      "unit": "unknown",
+      "rows": 4
+    },
+    {
+      "source": "mona",
+      "instrument": "qTOF",
+      "unit": "unknown",
+      "rows": 136
+    },
+    {
+      "source": "mona",
+      "instrument": "qToF",
+      "unit": "unknown",
+      "rows": 138
+    },
+    {
+      "source": "mona",
+      "instrument": "qTof",
+      "unit": "unknown",
+      "rows": 3092
+    },
+    {
+      "source": "mona",
+      "instrument": "qtof",
+      "unit": "eV",
+      "rows": 4
+    },
+    {
+      "source": "mona",
+      "instrument": "qtof",
+      "unit": "unknown",
+      "rows": 10
+    },
+    {
+      "source": "msdial",
+      "instrument": "",
+      "unit": "NCE",
+      "rows": 1309
+    },
+    {
+      "source": "msdial",
+      "instrument": "",
+      "unit": "unknown",
+      "rows": 12139
+    },
+    {
+      "source": "msdial",
+      "instrument": "APCI-ITFT",
+      "unit": "NCE",
+      "rows": 6
+    },
+    {
+      "source": "msdial",
+      "instrument": "APCI-ITTOF",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-ITFT",
+      "unit": "NCE",
+      "rows": 3
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-ITFT",
+      "unit": "V",
+      "rows": 3
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-ITFT",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-ITTOF",
+      "unit": "NCE",
+      "rows": 2
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-QFT",
+      "unit": "NCE",
+      "rows": 369
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-QTOF",
+      "unit": "V",
+      "rows": 2
+    },
+    {
+      "source": "msdial",
+      "instrument": "ESI-TOF",
+      "unit": "eV",
+      "rows": 49
+    },
+    {
+      "source": "msdial",
+      "instrument": "FAB-EBEB",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "msdial",
+      "instrument": "Flow-injection QqQ/MS",
+      "unit": "eV",
+      "rows": 3479
+    },
+    {
+      "source": "msdial",
+      "instrument": "GC-APCI-QTOF",
+      "unit": "eV",
+      "rows": 6
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-APCI-ITFT",
+      "unit": "NCE",
+      "rows": 26
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-APPI-QQ",
+      "unit": "V",
+      "rows": 8
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-APPI-QQ",
+      "unit": "unknown",
+      "rows": 233
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-IT",
+      "unit": "NCE",
+      "rows": 153
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-IT",
+      "unit": "unknown",
+      "rows": 133
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "NCE",
+      "rows": 2428
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "eV",
+      "rows": 455
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "unknown",
+      "rows": 9
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "NCE",
+      "rows": 3
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "unknown",
+      "rows": 38
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QFT",
+      "unit": "NCE",
+      "rows": 1381
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QFT",
+      "unit": "eV",
+      "rows": 754
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QFT",
+      "unit": "unknown",
+      "rows": 5
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QQ",
+      "unit": "V",
+      "rows": 4432
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QQ",
+      "unit": "eV",
+      "rows": 203
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QQQ",
+      "unit": "unknown",
+      "rows": 5
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "V",
+      "rows": 6225
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "eV",
+      "rows": 1661
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "unknown",
+      "rows": 4
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-TOF",
+      "unit": "eV",
+      "rows": 523
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-ESI-TOF",
+      "unit": "unknown",
+      "rows": 120
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-Q-TOF/MS",
+      "unit": "V",
+      "rows": 9
+    },
+    {
+      "source": "msdial",
+      "instrument": "LC-QTOF",
+      "unit": "eV",
+      "rows": 2
+    },
+    {
+      "source": "msdial",
+      "instrument": "LIT",
+      "unit": "V",
+      "rows": 3
+    },
+    {
+      "source": "msdial",
+      "instrument": "LIT",
+      "unit": "unknown",
+      "rows": 2
+    },
+    {
+      "source": "msdial",
+      "instrument": "Linear Ion Trap",
+      "unit": "NCE",
+      "rows": 3111
+    },
+    {
+      "source": "msdial",
+      "instrument": "Linear Ion Trap",
+      "unit": "unknown",
+      "rows": 11
+    },
+    {
+      "source": "msdial",
+      "instrument": "MALDI-QIT",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "MALDI-TOFTOF",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "Orbitrap",
+      "unit": "unknown",
+      "rows": 375
+    },
+    {
+      "source": "msdial",
+      "instrument": "Q-TOF",
+      "unit": "V",
+      "rows": 73
+    },
+    {
+      "source": "msdial",
+      "instrument": "QIT",
+      "unit": "NCE",
+      "rows": 361
+    },
+    {
+      "source": "msdial",
+      "instrument": "QIT",
+      "unit": "V",
+      "rows": 135
+    },
+    {
+      "source": "msdial",
+      "instrument": "QIT",
+      "unit": "unknown",
+      "rows": 108
+    },
+    {
+      "source": "msdial",
+      "instrument": "QqQ",
+      "unit": "NCE",
+      "rows": 11
+    },
+    {
+      "source": "msdial",
+      "instrument": "QqQ",
+      "unit": "V",
+      "rows": 126
+    },
+    {
+      "source": "msdial",
+      "instrument": "QqQ",
+      "unit": "eV",
+      "rows": 222
+    },
+    {
+      "source": "msdial",
+      "instrument": "QqQ",
+      "unit": "unknown",
+      "rows": 29
+    },
+    {
+      "source": "msdial",
+      "instrument": "ToF",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "in source CID",
+      "unit": "V",
+      "rows": 9
+    },
+    {
+      "source": "msdial",
+      "instrument": "qTof",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "msdial",
+      "instrument": "qtof",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "pluskal_ms2",
+      "instrument": "Orbitrap",
+      "unit": "NCE",
+      "rows": 527581
+    },
+    {
+      "source": "riken",
+      "instrument": "",
+      "unit": "NCE",
+      "rows": 59
+    },
+    {
+      "source": "riken",
+      "instrument": "",
+      "unit": "eV",
+      "rows": 4
+    },
+    {
+      "source": "riken",
+      "instrument": "",
+      "unit": "unknown",
+      "rows": 16420
+    },
+    {
+      "source": "riken",
+      "instrument": "APCI-ITFT",
+      "unit": "NCE",
+      "rows": 54
+    },
+    {
+      "source": "riken",
+      "instrument": "APCI-ITTOF",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-ITFT",
+      "unit": "NCE",
+      "rows": 39
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-ITFT",
+      "unit": "V",
+      "rows": 5
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-ITFT",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-ITTOF",
+      "unit": "NCE",
+      "rows": 2
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-QFT",
+      "unit": "NCE",
+      "rows": 28254
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-QTOF",
+      "unit": "V",
+      "rows": 53
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-QTOF",
+      "unit": "eV",
+      "rows": 149
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-QTOF",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "ESI-TOF",
+      "unit": "eV",
+      "rows": 21
+    },
+    {
+      "source": "riken",
+      "instrument": "FAB-BE",
+      "unit": "eV",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "FAB-EBEB",
+      "unit": "unknown",
+      "rows": 172
+    },
+    {
+      "source": "riken",
+      "instrument": "Flow-injection QqQ/MS",
+      "unit": "eV",
+      "rows": 2077
+    },
+    {
+      "source": "riken",
+      "instrument": "GC-APCI-QTOF",
+      "unit": "eV",
+      "rows": 72
+    },
+    {
+      "source": "riken",
+      "instrument": "GC-EI-Q",
+      "unit": "unknown",
+      "rows": 35
+    },
+    {
+      "source": "riken",
+      "instrument": "Hybrid FT",
+      "unit": "unknown",
+      "rows": 58
+    },
+    {
+      "source": "riken",
+      "instrument": "Hybrid Ft",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "Ion Trap",
+      "unit": "unknown",
+      "rows": 19
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-APCI-ITFT",
+      "unit": "NCE",
+      "rows": 49
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-APPI-QQ",
+      "unit": "V",
+      "rows": 8
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-APPI-QQ",
+      "unit": "unknown",
+      "rows": 245
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-IT",
+      "unit": "NCE",
+      "rows": 200
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-IT",
+      "unit": "unknown",
+      "rows": 414
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "NCE",
+      "rows": 12148
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "eV",
+      "rows": 887
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-ITFT",
+      "unit": "unknown",
+      "rows": 14
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "NCE",
+      "rows": 2
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-ITTOF",
+      "unit": "unknown",
+      "rows": 50
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-Q",
+      "unit": "V",
+      "rows": 15
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-Q",
+      "unit": "unknown",
+      "rows": 24
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "unit": "NCE",
+      "rows": 14738
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "unit": "eV",
+      "rows": 1302
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QFT",
+      "unit": "unknown",
+      "rows": 146
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QIT",
+      "unit": "V",
+      "rows": 378
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QQ",
+      "unit": "V",
+      "rows": 4238
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QQ",
+      "unit": "eV",
+      "rows": 216
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QQQ",
+      "unit": "unknown",
+      "rows": 1752
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "NCE",
+      "rows": 2
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "V",
+      "rows": 11891
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "eV",
+      "rows": 15459
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-QTOF",
+      "unit": "unknown",
+      "rows": 5
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-TOF",
+      "unit": "V",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-TOF",
+      "unit": "eV",
+      "rows": 414
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-ESI-TOF",
+      "unit": "unknown",
+      "rows": 260
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-Q-TOF/MS",
+      "unit": "V",
+      "rows": 19
+    },
+    {
+      "source": "riken",
+      "instrument": "LC-QTOF",
+      "unit": "eV",
+      "rows": 386
+    },
+    {
+      "source": "riken",
+      "instrument": "LIT",
+      "unit": "V",
+      "rows": 3
+    },
+    {
+      "source": "riken",
+      "instrument": "LIT",
+      "unit": "unknown",
+      "rows": 2
+    },
+    {
+      "source": "riken",
+      "instrument": "Linear Ion Trap",
+      "unit": "NCE",
+      "rows": 6338
+    },
+    {
+      "source": "riken",
+      "instrument": "Linear Ion Trap",
+      "unit": "unknown",
+      "rows": 16
+    },
+    {
+      "source": "riken",
+      "instrument": "MALDI-QIT",
+      "unit": "NCE",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "MALDI-QITTOF",
+      "unit": "unknown",
+      "rows": 12
+    },
+    {
+      "source": "riken",
+      "instrument": "MALDI-TOFTOF",
+      "unit": "unknown",
+      "rows": 45
+    },
+    {
+      "source": "riken",
+      "instrument": "Maxis HD qTOF",
+      "unit": "unknown",
+      "rows": 20
+    },
+    {
+      "source": "riken",
+      "instrument": "Maxis II HD Q-TOF Bruker",
+      "unit": "unknown",
+      "rows": 1561
+    },
+    {
+      "source": "riken",
+      "instrument": "Orbitrap",
+      "unit": "NCE",
+      "rows": 96540
+    },
+    {
+      "source": "riken",
+      "instrument": "Orbitrap",
+      "unit": "unknown",
+      "rows": 1284
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-Exactive Plus",
+      "unit": "unknown",
+      "rows": 14
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-Exactive Plus Orbitrap Res 14k",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-Exactive Plus Orbitrap Res 70k",
+      "unit": "unknown",
+      "rows": 4
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-TOF",
+      "unit": "V",
+      "rows": 105
+    },
+    {
+      "source": "riken",
+      "instrument": "Q-TOF",
+      "unit": "unknown",
+      "rows": 3
+    },
+    {
+      "source": "riken",
+      "instrument": "QIT",
+      "unit": "NCE",
+      "rows": 368
+    },
+    {
+      "source": "riken",
+      "instrument": "QIT",
+      "unit": "V",
+      "rows": 176
+    },
+    {
+      "source": "riken",
+      "instrument": "QIT",
+      "unit": "unknown",
+      "rows": 107
+    },
+    {
+      "source": "riken",
+      "instrument": "QIT-FT",
+      "unit": "V",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "QTOF",
+      "unit": "eV",
+      "rows": 125936
+    },
+    {
+      "source": "riken",
+      "instrument": "QqQ",
+      "unit": "NCE",
+      "rows": 12
+    },
+    {
+      "source": "riken",
+      "instrument": "QqQ",
+      "unit": "V",
+      "rows": 112
+    },
+    {
+      "source": "riken",
+      "instrument": "QqQ",
+      "unit": "eV",
+      "rows": 186
+    },
+    {
+      "source": "riken",
+      "instrument": "QqQ",
+      "unit": "unknown",
+      "rows": 33
+    },
+    {
+      "source": "riken",
+      "instrument": "SI-BE",
+      "unit": "unknown",
+      "rows": 1
+    },
+    {
+      "source": "riken",
+      "instrument": "in source CID",
+      "unit": "V",
+      "rows": 33
+    },
+    {
+      "source": "riken",
+      "instrument": "orbitrap",
+      "unit": "unknown",
+      "rows": 19
+    },
+    {
+      "source": "riken",
+      "instrument": "qTOF",
+      "unit": "unknown",
+      "rows": 7
+    },
+    {
+      "source": "riken",
+      "instrument": "qToF",
+      "unit": "unknown",
+      "rows": 44
+    },
+    {
+      "source": "riken",
+      "instrument": "qTof",
+      "unit": "unknown",
+      "rows": 1356
+    },
+    {
+      "source": "riken",
+      "instrument": "qtof",
+      "unit": "unknown",
+      "rows": 66
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "iontrap",
+      "unit": "NCE",
+      "rows": 9
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "iontrap",
+      "unit": "unknown",
+      "rows": 8586
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "nan",
+      "unit": "unknown",
+      "rows": 971
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "orbitrap",
+      "unit": "NCE",
+      "rows": 2610
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "orbitrap",
+      "unit": "unknown",
+      "rows": 12727
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "qtof",
+      "unit": "eV",
+      "rows": 1248
+    },
+    {
+      "source": "spectraverse",
+      "instrument": "qtof",
+      "unit": "unknown",
+      "rows": 24782
+    }
+  ],
+  "adduct_polarity_rows": [
+    {
+      "adduct": "[2M+C2H4N]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[2M+C2H4O2-H]-",
+      "polarity": "negative",
+      "rows": 187
+    },
+    {
+      "adduct": "[2M+CH2O2-H]-",
+      "polarity": "negative",
+      "rows": 665
+    },
+    {
+      "adduct": "[2M+Ca-H]+",
+      "polarity": "positive",
+      "rows": 5
+    },
+    {
+      "adduct": "[2M+Ca]2+",
+      "polarity": "positive",
+      "rows": 33
+    },
+    {
+      "adduct": "[2M+H-O2]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[2M+H]+",
+      "polarity": "positive",
+      "rows": 92041
+    },
+    {
+      "adduct": "[2M+K]+",
+      "polarity": "positive",
+      "rows": 109
+    },
+    {
+      "adduct": "[2M+NH4]+",
+      "polarity": "positive",
+      "rows": 378
+    },
+    {
+      "adduct": "[2M+Na-2H]-",
+      "polarity": "negative",
+      "rows": 1431
+    },
+    {
+      "adduct": "[2M+Na-H2O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M+Na-H5N]-",
+      "polarity": "negative",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M+Na-O2]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M+Na-O3]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M+Na2-H3]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M+Na2-H]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[2M+Na3-H4]-",
+      "polarity": "negative",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M+Na]+",
+      "polarity": "positive",
+      "rows": 190033
+    },
+    {
+      "adduct": "[2M-H3O2]+",
+      "polarity": "positive",
+      "rows": 14
+    },
+    {
+      "adduct": "[2M-H3]-",
+      "polarity": "negative",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M-H5O3]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[2M-HO]+",
+      "polarity": "positive",
+      "rows": 19
+    },
+    {
+      "adduct": "[2M-H]+",
+      "polarity": "positive",
+      "rows": 4
+    },
+    {
+      "adduct": "[2M-H]-",
+      "polarity": "negative",
+      "rows": 56172
+    },
+    {
+      "adduct": "[3M+Ca-H]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[3M+Ca]2+",
+      "polarity": "positive",
+      "rows": 9
+    },
+    {
+      "adduct": "[3M+H4N]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[3M+K]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[3M+Na-H4O2]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[3M+Na]+",
+      "polarity": "positive",
+      "rows": 15
+    },
+    {
+      "adduct": "[3M-H]-",
+      "polarity": "negative",
+      "rows": 6
+    },
+    {
+      "adduct": "[4M+Ca]2+",
+      "polarity": "positive",
+      "rows": 10
+    },
+    {
+      "adduct": "[5M+Ca]2+",
+      "polarity": "positive",
+      "rows": 4
+    },
+    {
+      "adduct": "[Cat]2+",
+      "polarity": "positive",
+      "rows": 15
+    },
+    {
+      "adduct": "[M+2H]2+",
+      "polarity": "positive",
+      "rows": 1717
+    },
+    {
+      "adduct": "[M+2Na-H]+",
+      "polarity": "positive",
+      "rows": 110
+    },
+    {
+      "adduct": "[M+3H]3+",
+      "polarity": "positive",
+      "rows": 138
+    },
+    {
+      "adduct": "[M+Br]-",
+      "polarity": "negative",
+      "rows": 45
+    },
+    {
+      "adduct": "[M+C2F3O2]-",
+      "polarity": "negative",
+      "rows": 25
+    },
+    {
+      "adduct": "[M+C2H2NaO2]-",
+      "polarity": "negative",
+      "rows": 15
+    },
+    {
+      "adduct": "[M+C2H3NNa]+",
+      "polarity": "positive",
+      "rows": 24
+    },
+    {
+      "adduct": "[M+C2H4N]+",
+      "polarity": "positive",
+      "rows": 158
+    },
+    {
+      "adduct": "[M+C2H4O2-H]-",
+      "polarity": "negative",
+      "rows": 7436
+    },
+    {
+      "adduct": "[M+C2H5N]2+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[M+C2H7N2]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[M+C2H7OS]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+C2HO]-",
+      "polarity": "negative",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+C4H8N2]+",
+      "polarity": "positive",
+      "rows": 3
+    },
+    {
+      "adduct": "[M+C6H11N3]+",
+      "polarity": "positive",
+      "rows": 7
+    },
+    {
+      "adduct": "[M+CH2O2-H]-",
+      "polarity": "negative",
+      "rows": 83188
+    },
+    {
+      "adduct": "[M+CH3O2]+",
+      "polarity": "positive",
+      "rows": 9
+    },
+    {
+      "adduct": "[M+CH3]+",
+      "polarity": "positive",
+      "rows": 18
+    },
+    {
+      "adduct": "[M+CH5O]+",
+      "polarity": "positive",
+      "rows": 67
+    },
+    {
+      "adduct": "[M+Ca-H]+",
+      "polarity": "positive",
+      "rows": 12
+    },
+    {
+      "adduct": "[M+Ca]2+",
+      "polarity": "positive",
+      "rows": 85
+    },
+    {
+      "adduct": "[M+Cl]-",
+      "polarity": "negative",
+      "rows": 27493
+    },
+    {
+      "adduct": "[M+Cl]-",
+      "polarity": "positive",
+      "rows": 18
+    },
+    {
+      "adduct": "[M+H-CO2]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[M+H-CO]+",
+      "polarity": "positive",
+      "rows": 3
+    },
+    {
+      "adduct": "[M+H-O3S]+",
+      "polarity": "positive",
+      "rows": 17
+    },
+    {
+      "adduct": "[M+H-O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+H3O]+",
+      "polarity": "negative",
+      "rows": 3
+    },
+    {
+      "adduct": "[M+H3O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+H3]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+HNa]2+",
+      "polarity": "positive",
+      "rows": 44
+    },
+    {
+      "adduct": "[M+HO]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+HO]-",
+      "polarity": "negative",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+H]+",
+      "polarity": "negative",
+      "rows": 675
+    },
+    {
+      "adduct": "[M+H]+",
+      "polarity": "positive",
+      "rows": 1323910
+    },
+    {
+      "adduct": "[M+K-H2]-",
+      "polarity": "negative",
+      "rows": 32
+    },
+    {
+      "adduct": "[M+K]+",
+      "polarity": "positive",
+      "rows": 18955
+    },
+    {
+      "adduct": "[M+Li-H]+",
+      "polarity": "positive",
+      "rows": 4
+    },
+    {
+      "adduct": "[M+Li]+",
+      "polarity": "positive",
+      "rows": 6
+    },
+    {
+      "adduct": "[M+N-O2]+",
+      "polarity": "positive",
+      "rows": 3
+    },
+    {
+      "adduct": "[M+NH4]+",
+      "polarity": "negative",
+      "rows": 10
+    },
+    {
+      "adduct": "[M+NH4]+",
+      "polarity": "positive",
+      "rows": 53442
+    },
+    {
+      "adduct": "[M+Na-H2O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+Na-H2]-",
+      "polarity": "negative",
+      "rows": 29
+    },
+    {
+      "adduct": "[M+Na-H2]-",
+      "polarity": "positive",
+      "rows": 3
+    },
+    {
+      "adduct": "[M+Na-H]+",
+      "polarity": "positive",
+      "rows": 4
+    },
+    {
+      "adduct": "[M+Na2]2+",
+      "polarity": "positive",
+      "rows": 14
+    },
+    {
+      "adduct": "[M+Na3]3+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M+Na]+",
+      "polarity": "negative",
+      "rows": 18
+    },
+    {
+      "adduct": "[M+Na]+",
+      "polarity": "positive",
+      "rows": 178074
+    },
+    {
+      "adduct": "[M-2H2O+H]+",
+      "polarity": "positive",
+      "rows": 3439
+    },
+    {
+      "adduct": "[M-2H]-",
+      "polarity": "negative",
+      "rows": 454
+    },
+    {
+      "adduct": "[M-C12H19O9]+",
+      "polarity": "positive",
+      "rows": 6
+    },
+    {
+      "adduct": "[M-C18H29O14]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C2H3O]-",
+      "polarity": "negative",
+      "rows": 2
+    },
+    {
+      "adduct": "[M-C3H5]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C3H6NO2]-",
+      "polarity": "negative",
+      "rows": 72
+    },
+    {
+      "adduct": "[M-C3H7O2]-",
+      "polarity": "negative",
+      "rows": 4
+    },
+    {
+      "adduct": "[M-C4H11O2]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C4H7]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C5H7O3]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C5H9N2O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C6H11O5]-",
+      "polarity": "negative",
+      "rows": 8
+    },
+    {
+      "adduct": "[M-C6H11O6]+",
+      "polarity": "positive",
+      "rows": 3
+    },
+    {
+      "adduct": "[M-C6H13O2]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C6H9O4]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C6H9O5]+",
+      "polarity": "positive",
+      "rows": 8
+    },
+    {
+      "adduct": "[M-C6H9O8S]+",
+      "polarity": "positive",
+      "rows": 6
+    },
+    {
+      "adduct": "[M-C7H11O6]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C7H5O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C8H9O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-C9H9O5]+",
+      "polarity": "positive",
+      "rows": 3
+    },
+    {
+      "adduct": "[M-CH3F2O2]-",
+      "polarity": "negative",
+      "rows": 11
+    },
+    {
+      "adduct": "[M-CH3O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-CH3]-",
+      "polarity": "negative",
+      "rows": 619
+    },
+    {
+      "adduct": "[M-CH4]-",
+      "polarity": "negative",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-CO2-H]-",
+      "polarity": "negative",
+      "rows": 7
+    },
+    {
+      "adduct": "[M-H21]-",
+      "polarity": "negative",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-H2N]+",
+      "polarity": "positive",
+      "rows": 61
+    },
+    {
+      "adduct": "[M-H2O+H]+",
+      "polarity": "negative",
+      "rows": 70
+    },
+    {
+      "adduct": "[M-H2O+H]+",
+      "polarity": "positive",
+      "rows": 21612
+    },
+    {
+      "adduct": "[M-H2O-H]-",
+      "polarity": "negative",
+      "rows": 280
+    },
+    {
+      "adduct": "[M-H2O-H]-",
+      "polarity": "positive",
+      "rows": 5
+    },
+    {
+      "adduct": "[M-H2O2]2+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-H2O]+",
+      "polarity": "positive",
+      "rows": 624
+    },
+    {
+      "adduct": "[M-H2]2-",
+      "polarity": "negative",
+      "rows": 102
+    },
+    {
+      "adduct": "[M-H2]2-",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M-H4O3]2+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[M-H5O3]+",
+      "polarity": "positive",
+      "rows": 230
+    },
+    {
+      "adduct": "[M-H7O4]+",
+      "polarity": "positive",
+      "rows": 7
+    },
+    {
+      "adduct": "[M-H9O5]+",
+      "polarity": "positive",
+      "rows": 3
+    },
+    {
+      "adduct": "[M-H]-",
+      "polarity": "negative",
+      "rows": 460430
+    },
+    {
+      "adduct": "[M-H]-",
+      "polarity": "positive",
+      "rows": 5258
+    },
+    {
+      "adduct": "[M-O3P]+",
+      "polarity": "positive",
+      "rows": 2
+    },
+    {
+      "adduct": "[M-O]+",
+      "polarity": "positive",
+      "rows": 1
+    },
+    {
+      "adduct": "[M]+",
+      "polarity": "negative",
+      "rows": 26
+    },
+    {
+      "adduct": "[M]+",
+      "polarity": "positive",
+      "rows": 8792
+    },
+    {
+      "adduct": "[M]-",
+      "polarity": "negative",
+      "rows": 446
+    }
+  ],
+  "shared_keyset_sha256": "58714f7c9fed30fa44ddfac4e6d38e48ff50e94be7ab776ec527e9a18e39aa77",
+  "cpu_seconds": 40.484375,
+  "wall_seconds": 52.17199999996228,
+  "resources": {
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 0,
+    "original_mask": 4095,
+    "process_memory_limit_bytes": 2147483648,
+    "process_memory_limit_enforced": true
+  },
+  "memory": {
+    "working_set_bytes": 257503232,
+    "peak_working_set_bytes": 259723264,
+    "private_commit_bytes": 281382912,
+    "peak_private_commit_bytes": 284708864
+  },
+  "smiles_read": false,
+  "spectral_arrays_read": false,
+  "model_scored": false,
+  "independent_validation": false
+}

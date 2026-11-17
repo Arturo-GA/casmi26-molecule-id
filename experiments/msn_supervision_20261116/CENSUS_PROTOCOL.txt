@@ -1,0 +1,43 @@
+E09-P1 — Reglas tras inspección de esquema, antes del censo completo
+La inspección tomó el primer registro de cada nivel2–5 entre los primeros
+5000; no puntuó espectros ni eligió moléculas. Archivo NDJSON, no arrayJSON.
+SCHEMA.json conserva ejemplos sin peaks. Campo real de fusión: merge_type.
+
+Contar todas las filas, niveles, merge_type (incluida ausencia), instrumentos,
+aductos, identidades, feature_id y campos faltantes. MS2 limpio: ms_level==2
+y merge_type ausente/SINGLE_BEST_SCAN/SAME_ENERGY/ALL_ENERGIES. Reportar cada
+clase separada; no tratar fusiones como réplicas. PseudoMS2 se excluye aunque
+su ms_level sea2. Tipos desconocidos no se admiten por defecto.
+
+Árbol de exportación: (dataset_id, feature_id, inchikey completo, adduct,
+polarity, charge). No es prueba de independencia de preparaciones físicas.
+Contar conflictos de identidad/aducto dentro de feature_id sin fusionarlos.
+Un nodoMSn se define por nivel y msn_precursor_mzs completo exacto, que debe
+tener longitud nivel−1 y valores finitos positivos. Contar CE/merge alternativos
+dentro del nodo. PadresMS4/5: prefijo EXACTO existente en nivel inferior de
+ese árbol; ausencia es no resuelta, sin tolerancia adaptativa/reparación.
+PadreMS3: raízMS2 limpia en ese mismo árbol. Reportar diferencias entre masa
+de raíz declarada y primer elemento de ruta; no inferir enlaces desde peaks.
+No se conoce el scan padre exacto sólo por compartir feature_id/ruta. Los
+enlaces son rutas del árbol exportado, no correspondencia de cada ion/átomo.
+
+USI/scan_number: contar multiplicidad, uso compartido entre filas y en especial
+entre raíces limpias y pseudoMS2. Esto detecta vistas dependientes y evita
+particiones por fila. No llamar réplicas a SINGLE_BEST_SCAN de un mismo raw.
+
+Picos sólo para integridad: longitud num_peaks, finitud, m/z e intensidad
+positivas, hash exacto y hash normalizadoL1 de pares ordenados. Ningún coseno,
+ranking, umbral de separabilidad ni selección espectral. Conservar metadata
+sin peaks por fila en data/ para reproducción sin reanalizar el archivo.
+
+Canonicalizar cada SMILES única mediante metric_smiles/metric_key local
+(helper de R10 usado en SL01, no pesos ni dataset de reserva). Contar claves
+publicadas, de métrica, colisiones y Murcko como diversidad. No certificar
+ausencia de train o de bases; las particiones por árbol sin identidad global
+pueden filtrar aunque todas las rutas estén bien formadas.
+
+Puerta de datos: se requiere al menos alguna identidad con raíz limpia y
+descendientes conectados para diseñar prueba posterior. Número suficiente,
+representatividad, incrementalidad y exposición siguen preguntas separadas.
+No entrenar automáticamente por superar esta puerta mínima de formato.
+CPU1<=600s/RAM<1.8GiB; hash de todo input/protocolo/código, US$0/GPU0.

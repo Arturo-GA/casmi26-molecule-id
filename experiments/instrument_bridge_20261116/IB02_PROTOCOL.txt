@@ -1,0 +1,87 @@
+IB02 / E07 — FIT-only source→tims mass-support and intensity ceiling
+17 Nov2026UTC; fixed before pair selection and before reading spectral arrays.
+Parent review approved FIT only and separate maximum-coverage matching.
+
+Scope: public train only; same canonical aliases/scaffold split as IB01.
+FIT candidates:84 identities with comparable single CE,111 with single eV on
+both sides. Heldout spectra are NOT materialized or scored. No learned model.
+Parquet decompression may read buffers spanning other rows; only preselected
+FIT rows enter Python/output arrays. No data from protected reserves/test.
+
+SELECTION BY METADATA ONLY
+Re-read metadata with train row ordinals and existing SMILES→metric mapping;
+no new canonicalization. Restrict to FIT metric identities, known instruments,
+positive precursor/num_peaks, explicit original eV, one positive CE, and same
+literal adduct/polarity. Never use number/intensity/pattern of matched peaks.
+Each metric identity contributes at most one pair per stratum.
+
+Matched cohort: choose by SHA256('IB02-pair-v1|'+identity+source_row+target_class)
+one non-tims source row and target ingest/instrument class that admits BOTH
+CE_comparable(abs(CEsource-CEtarget)<=2eV) and CE_changed(>2eV). Target class
+shares adduct/polarity. For each arm choose one target row by fixed SHA256 of
+identity,arm,source_row,target_row. The SAME source row is used for both arms.
+If a comparable pair lacks a matched changed view, report and do not replace
+it using spectral outcome. Extra FIT identities with no comparable pair but
+explicit CE-changing pair form a separate changed-only extension, hash chosen.
+All rows/metadata, cohort status and hash selection are frozen before picos.
+
+INCORRECT-REFERENCE CONTROL
+For each selected correct source, choose by fixed hash one other FIT identity
+from the original canonicalized published-overlap scope, same ingest/source,
+instrument,adduct,polarity, explicit single source CE within2eV and precursor
+within20ppm of the correct source. Different metric identity is mandatory.
+Reuse that wrong source across the corresponding two tims targets. No SMILES
+or mass shift substitution. If absent, mark control unavailable; never widen
+the window afterward. Control inference is descriptive, not calibrated null.
+
+DUPLICATE/QUALITY AUDIT BEFORE SCORING
+Retrieve only frozen row ordinals. Hash original float64 mass/intensity arrays,
+sorted valid pairs and L1-normalized pairs; also rounded mass/intensity forms
+(4decimals/8decimals and2decimals/6decimals). Report possible copies across
+source/target. Exact/raw/normalized or rounded equality excludes that pair
+from primary summaries, without selecting a replacement. A hash mismatch
+does not prove acquisition independence. Missing/invalid or zero-intensity
+spectra likewise excluded. Preserve reasons and counts before any score.
+Coalesce exact duplicate m/z values by summed intensity for representation;
+record duplicates. Do not bin near masses or select topK/peak thresholds.
+
+REPRESENTATIONS AND FIXED MASS TOLERANCE
+Valid m/z>0 and finite intensity>0. Primary fragments:m/z<measured precursor−0.5.
+Secondary complete-positive spectrum; report precursor-near intensity within
+0.02Da of the measured precursor and other removed intensity separately.
+Direct mass match only, abs(delta)<=0.01Da, inherited local high-resolution
+diagnostic tolerance. No precursor-shift alignment or tolerance optimization;
+reported instrument strata preserve limitations of low-resolution sources.
+Each source/target peak used at most once. Record ambiguous nodes/edges and
+overlapping match windows. Refuse>5000000 matrix cells rather than truncate.
+
+Original similarity: exact maximum-weight1a1 assignment of sqrt(sourceL1)*
+sqrt(targetL1), i.e. cosine between sqrt-L1 vectors with norm1.
+Mass-support ceiling uses a SEPARATE assignment maximizing SUM target L1
+intensity over admissible1a1 matches. Let that fraction beF. A source that can
+freely reweight/delete its existing masses but cannot create a new mass has
+oracle maximum cosine sqrt(F). No source-intensity weights enter this second
+objective. ReportF,1−F,target unmatched peak count,m/z/intensity distribution,
+sqrt(F),original cosine and their gap; this is representational capacity,
+not a learnable predictor, reconstruction success or identification gain.
+Use identical matching/normalization/tolerance for incorrect references.
+
+AGGREGATION AND LIMITS
+Equal weight per metric identity, separately for comparable, matched changed
+and changed-only extension. Compare comparable/changed only on their common
+non-excluded identities and same source; report exclusions and denominators.
+Wrong-reference contrast only where eligible and nonduplicate, both original
+cosine and capacity ceiling; missing controls never counted as failures.
+Report source/instrument strata and molecule/scaffold counts. CE numerical
+agreement is not equal internal energy. tims/source remains Enveda-confounded.
+No p-values, spectrum-combination pseudoreplicates or gain claims for B*.
+No training decision from an untested control: if reasonable wrong references
+are too scarce, mark specificity unresolved even if representational headroom
+exists. A future predictor requires a separately reviewed protocol.
+
+Validation: synthetic case where max-cosine matching differs from max-target-
+coverage matching, perfect/empty/collision cases,1a1 uniqueness, originalcos<=
+sqrt(F), coverage in[0,1], fixed FIT-only row selection/metric identities and
+all source-target duplicate flags frozen before scores. Save full hashes.
+CPU1<=600s cumulative selection+array/audit/scoring, process/RSS<2GiB.
+NoGPU/network/download/cloud/learnedmodel/test/reserve/submit/git.

@@ -1,0 +1,68 @@
+IB03 — Acquisition/structure metadata audit of ALL frozen IB02 pairs
+17 Nov2026UTC, before calculating theoretical masses or precision diagnostics.
+Motivated by IB02 quality concerns, but all rules below ignore its scores and
+all179 correct pairs/289 already authorized FIT rows are retained. Not only
+the23 flagged precursor-gap pairs. No replacement, corrected input, new pair,
+new matching window, spectrum similarity or ceiling calculation is permitted.
+
+INPUT AND ISOLATION
+Frozen IB02 selection/audit/arrays plus public train metadata at the exact289
+row ordinals. Read normalized_smiles,molecular_formula,inchikey14,adduct,
+adduct_orig,ionization_mode,precursor_mz,precursor_error_ppm,ingest_lib,
+instrument_type,collision_energy_ev/orig/orig_units. No heldout/test/reserve,
+no additional spectral arrays, network, model, learned features or labels.
+Use actual row SMILES, not a representative from a collapsed metric identity.
+Verify each row's metric identity using the already audited local convention;
+record isotopes, disconnected structures, formal charge, formula/mass aliases.
+
+EXPLICIT ION MAP — NEUTRAL SINGLE-COMPONENT M ONLY
+Use RDKit2026.03.3 exact neutral monoisotopic mass. Atomic monoisotopic masses
+from its periodic table; electron mass0.000548579909065Da. Observed adducts:
+ [M+H]+: add H atom, charge+1; m/z=M+H−electron.
+ [M-H]-: remove H atom, charge−1; m/z=M−H+electron.
+ [M+Na]+: add Na atom, charge+1; m/z=M+Na−electron.
+ [M+CH2O2-H]-: net add C+H+2O, charge−1; m/z=M+C+H+2O+electron.
+No implicit conversion for other adducts, intrinsic charged base, insufficient
+atoms, invalid SMILES or multi-component M: mark unsupported/unknown explicitly.
+Compare ion sign with ionization_mode. Parse public molecular_formula only as
+unambiguous element+count notation; otherwise unknown. Compare elemental count
+vector to actual SMILES including H. Record isotope labels separately.
+
+PRECURSOR CONVENTION DIAGNOSTICS, NEVER CORRECTIONS
+Primary residual is observed precursor minus declared-ion theoretical m/z;
+report signedDa/ppm and within10ppm/20ppm. Independently report distances to
+neutral monoisotopic M, neutral average molecular weight and ALL FOUR fixed
+ion mappings above. List hypotheses matching within10ppm/20ppm and multiple
+matches; do not select a convention by cosine or automatically relabel data.
+Record whether the declared theoretical m/z rounded to0..6 decimal places
+equals reported precursor within1e-6Da. A low-resolution rounding explanation
+does not count as high-accuracy precursor consistency.
+Across each correct pair compare actual row formula, neutral exact mass,
+isotopic composition, formal charge and stated adduct. Metric-key equality
+alone may not guarantee identical acquisition chemistry. Public train aliases
+with identical metric key but differing formula/mass remain visible.
+
+MASS-PRINTING/RESOLUTION DIAGNOSTICS ON EXISTING ARRAYS
+For every frozen row, use all valid positive/coalesced masses already saved.
+Report min/max m/z, peak count, fraction of masses and fraction of total
+intensity within1e-6Da of rounding to0,1,2,3,4,5,6 decimals. Determine smallest
+decimal count containing>=95% of peak masses; keep unknown if no such count.
+This is stored numerical quantization, NOT a measurement of resolving power.
+Report fractions above precursor+0.5 and near precursor±0.02. Stratify every
+row by ingest/source,instrument,adduct,polarity and source/target role.
+
+PROSPECTIVE COHERENCE FLAGS (DESCRIPTIVE, NO RE-SCORING)
+Per row: supported neutral structure/adduct; correct polarity; known matching
+formula; declared precursor within20ppm. Formula unknown stays separate.
+Pair coherent requires both rows pass, same row formula/mass/charge/isotopes.
+Also separately flag numerical mass precision:>=5peaks and >=95% concentration
+at0or1decimals means coarse for the fixed0.01Da representation; insufficient
+peaks means unknown. No claim that a coherent group is independent validation.
+Report any coherent subset as a candidate for a NEW predeclared experiment,
+never compute its IB02 score or call a posthoc filter a corrected result.
+
+OUTPUTS/RESOURCES
+Protocol/row+pair audits/source strata, independent identity/elemental checks,
+summary and limitations. Row identities/structures stay under ignored data/.
+Pin IB02 scores/freeze hashes before and after to prove immutability.
+CPU1<=300s,RAM/process<2GiB. No training/GPU/cloud/download/git or new data.

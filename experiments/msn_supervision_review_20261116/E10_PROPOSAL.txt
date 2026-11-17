@@ -1,0 +1,91 @@
+E10 — Propuesta de benchmark físico mínimo, NO ejecutado
+17 noviembre 2026 UTC. Sin instalación, descarga de software, renta ni jobs.
+
+DECISIÓN
+AC02 sí acredita separabilidad con referencias exactas entre dos fuentes para
+5-/8-methoxypsoralen, pero promedio ya acertó4/4. No hay ganancia incremental
+del observableCEensayado. E10 tendría otra pregunta:¿una simulación, dada sólo
+la estructura candidata, puede predecir esa diferencia sin proporcionar una
+referencia medida exacta? Merece como máximo verificar factibilidad/coste;
+AC02 no justifica una campaña física ni un gasto grande.
+
+REQUISITOS REALES CONSULTADOS
+QCxMS2 v1.2.0 incorpora CID con -cid; ejecutar sin esa selección usa EI.
+Su modelo no calcula choques explícitos. -esiatom fija energía interna media
+por átomo; no equivale a los10/20/40eV de laboratorio de AC02. -esim permite
+reevaluar intensidades sobre una red ya calculada, sin repetir toda la QM.
+Fuentes: repositorio oficial, releasev1.2.0, documentación y comentario del
+autor enissue18. Valores publicados0.3(CID)/0.45(HCD) son condiciones de su
+estudio y no calibración automática Bruker/Agilent; no escoger energía mirando
+qué candidata gana ni ajustar cada protómero a su verdad experimental.
+
+Dependencias declaradas en README: xTB>6.7.1,CREST>=3.0.2,molbar>=1.1.3,
+ORCA>=6.0.0; geodesic_interpolate1.0.0 opcional. La release advierte sobre
+compatibilidad CREST/xTB y multiplicidad de sistemas cerrados. Fijar versiones
+y reproducir un caso publicado; no asumir que instalar cualquier última
+versión basta. Acceso/licenciaORCA debe verificarse por su vía oficial antes
+de prepararlo; no descargarlo ni distribuirlo automáticamente.
+
+HARDWARE OBSERVADO, NO PROMETIDO
+Consulta local readonly: IntelCorei5-10400,12hilos lógicos;31.872GiB deRAM,
+19.421GiB libres en la lectura. El futuro Ryzen/RAM/2TB aún no se usa para
+estimar rendimiento. Get-Command sólo localiza wsl.exe; qcxms2/xtb/crest/
+orca/molbar no resuelven enPATHWindows. Esto no prueba ausencia en todoslos
+entornos. No se abrió una distroWSL ni se verificó su configuración.
+Propuesta de entorno futuro: Linux/WSL2 aislado con versiones fijadas y
+límites explícitosCPU/RAM/disco; soporteWindowsnativo no certificado aquí.
+La ruta documentada usa cálculos de química cuántica enCPU: la GPU16GB o
+alquilarT4 no constituye por sí solo una aceleración demostrada para este flujo.
+
+PILOTO PROPUESTO EN DOS ESCALONES
+P0 ahora:documentación/dependencias/hardware, completado sin instalar.
+
+P1 posterior:un caso pequeño del repositorioQCxMS2-CID-data, por ejemplo
+histamina, con XYZ/protómero publicado elegido por orden fijo antes de mirar
+similitudes. Reproducir una configuración publicada; registrar versiones,
+carga,multiplicidad,convergencias,nodos/reacciones,tiempoCPU/parederror/RAM.
+Una sola conformación/protómero aquí sólo mide funcionamiento ycoste: no
+concluye cobertura física de todaslas rutas. Presupuesto de referencia a
+confirmar:4hCPU agregadas para primerintento,4hilos como máximo(aprox1hpared
+si se ocupan los4),8GiBRAM. Tiempo límite no es promesa de finalización;
+si no acaba, reportar observación censurada y revisar coste antes de ampliar.
+No usar -nots como si reprodujera el modelo de barreras: sustituye barreras
+por energías de reacción, cambiando la pregunta física.
+
+P2 sólo siP1funciona y el coste estimado permite un techo agregado<=24hCPU:
+dos estructuraspsoralen congeladas; mismo protocolo de protómeros/conformeros,
+carga+1 y configuración cerrada coherente. Un XYZprotonado debe incluir el H
+adicional: cargar+1 un XYZneutral no lo convierte en[M+H]+. Comprobar fórmula,
+número de electrones,geometría y productos con balance de masa/carga.
+Enumerar protómeros por criterio energético previo e idéntico, sin elegir el
+que mejor encaja con el espectro. La química publicada puede requerir estados
+por encima del mínimo; si la enumeración excede presupuesto, declarar alcance
+incompleto en vez de seleccionar retrospectivamente ganadores.
+Evaluar ambos sentidos instrumentales deAC02 por separado con los mismos
+scores1a1/control de masas y presupuesto; comparar física completa contra
+cortes simples y contra mismo inventario sin tasas/reordenamientos. Un único
+par es diagnóstico de existencia, no mejoraCASMI ni generalización.
+
+NO HACER
+No simular400consultas, no estimar horas/estructuras sin medición, no rentarGPU
+por disponibilidad de saldo, no tunear-esiatom/umbrales/protómeros con la
+respuesta del par, no transferir resultadosHCDOrbitrap como si fueranCIDQTOF.
+Si no reproduce el caso publicado o la predicción no distingue ambosisómeros
+con reglas congeladas, cerrar este alcance sin rescate posthoc.
+
+FUENTES PRIMARIAS
+Código/dependencias/licencia:
+https://github.com/grimme-lab/QCxMS2
+ReleaseCID:
+https://github.com/grimme-lab/QCxMS2/releases/tag/v1.2.0
+Opciones oficiales:
+https://xtb-docs.readthedocs.io/en/latest/qcxms2_doc/qcxms2_run.html
+Explicación del autor sobre energía interna y-esim:
+https://github.com/grimme-lab/QCxMS2/issues/18
+Artículo finalCID(13compuestos; no validaciónCASMI):
+https://pubmed.ncbi.nlm.nih.gov/40905445/
+https://pubs.acs.org/doi/10.1021/jasms.5c00234
+Entradas/protómeros y resultados publicados:
+https://github.com/grimme-lab/QCxMS2-CID-data
+Observación:el preprint y el artículo final tienen cifras de similitud distintas;
+no usar una cifra del preprint como resultado final ni extrapolarla al reto.

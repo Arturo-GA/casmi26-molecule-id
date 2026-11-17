@@ -1,0 +1,92 @@
+Revisión independiente E09-P0 — 17 noviembre 2026 UTC
+Alcance: PROTOCOL.txt y SCHEMA.json de msn_supervision_20261116, más fuentes
+primarias. No se ejecutó el censo de raíz ni se modificaron sus archivos.
+
+DICTAMEN
+PASS para inventario, condicionado a conservar los límites ya declarados.
+No es autorización científica de entrenamiento, panel nuevo o gasto GPU.
+El archivo menor elegido antes de ver moléculas evita escoger por resultados,
+pero OTAVAPEP negativo no representa la mezcla CASMI ni toda MSnLib.
+
+CONTRATO QUE DEBE PRESERVARSE
+1. La documentación de MSnLib distingue espectros individuales y fusiones:
+SINGLE_BEST_SCAN selecciona altaTIC; SAME_ENERGY combina adquisiciones del
+mismo precursor/energía; ALL_ENERGIES combina energías; pseudoMS2 mezcla
+etapas del árbol. Son formas distintas de la misma evidencia, no réplicas.
+También los archivos llamados _ms2 contienen pseudoMS2: el sufijo nunca
+basta para garantizar una entrada limpia. Fuente: artículo/Zenodo abajo.
+
+2. El campo real del archivo v8 inspeccionado es merge_type, no SPECTYPE.
+Requerir ms_level=2 Y merge_type admitido explícitamente para raíceslimpias;
+tipos desconocidos/ambiguos quedan fuera hasta resolver su significado.
+El primer registro SCHEMA es ALL_MSN_TO_PSEUDO_MS2: filtrarlo es esencial.
+Una futura entradaCASMI debe excluir además cualquier predictor derivado
+de hijosMS3-5, incluso si se empaqueta con nombre de entradaMS2.
+
+3. Treekey compuesto(dataset_id,feature_id completo,identidad,aducto,polaridad,
+carga) es conservador. Mantener el raw basename dentro de feature_id; los
+índices msn trees:0 se reutilizan entre archivos. USI completo para identidad
+de scans; scan_number solo no es global. Agrupar toda evidencia que comparte
+USIs entre SINGLE_BEST/merged/pseudo y árboles antes de particionar.
+
+4. En SCHEMA, precursor_mz en MS3-5 conserva la masa del precursor molecular.
+El ion aislado inmediato está en el último msn_precursor_mzs. MS3: path tiene
+2masas; MS4:3; MS5:4. Verificar longitudes/validez y conservar todoslos
+msn_collision_energies/msn_isolation_windows/métodos, no sólo el último CE.
+Ejemplo molecular361.122752 vs primer elemento361.121551513672: raízMS2 se
+conecta por feature/identidad, no por igualdad de esos floats. Prefixexacto
+entre caminosMSn evita inventar parentesco por cercanía de masas; reportar
+huérfanos/alternativas sin relajar tolerancias retrospectivamente.
+
+5. Un nodo de camino puede tener varias realizaciones energéticas o fusiones.
+Contar topología de camino por separado de número de registros; no llamar
+árbol independiente a cada energía. Una arista de aislamiento documentada
+no aporta por sí sola estructura atómica o un mecanismo único del fragmento.
+SMILES/fórmula del registro son del compuesto original, no de cada producto.
+quality_explained_signals/intensity pueden usar anotaciones del compuesto:
+curatoría/supervisión declarada, nunca entrada disponible en CASMI por defecto.
+
+6. Futuro A/B/C: A yB deben recibir exactamente las mismas entradasMS2 y
+candidatos al evaluar. Para atribuir mejora a relaciones MSn, el controlBsin
+aristas debe recibir los mismos nodos/ejemplos/presupuesto que Bconaristas.
+El oráculoC que recibe hijos al evaluar sólo mide informaciónprivilegiada.
+Aristas permutadas deberán ser admisibles bajo el protocolo y conservar
+oportunidades; contar cuántas permutaciones diferentes existen, sin fingir
+replicación cuando el grafo/massas dejan pocos swaps posibles.
+
+7. Separación futura por identidad local de métrica, árbol, scans compartidos
+y familia/fuente; no sólo InChI completo que separa estereoisómeros de la misma
+identidad evaluada. No seleccionar panel nuevo ni entrenar antes de resolver
+la exclusión opaca de reservas y exposición. pluskal_ms2/otros pesos pueden
+haber visto MSnLib; descarga nueva no certifica moléculas naturalmente nuevas.
+
+LÍMITE DE REVISIÓN
+Revisión de contrato/esquema; no verificación de todoslos registros ni de
+resultados del censo en ejecución. Sin picos procesados, etiquetasreservadas,
+training, instalación, renta o git por este revisor.
+
+ADENDA: CENSO DE NULLS PROPUESTO POR RAÍZ
+Intercambiar dos aristas entre iguales niveles del mismo árbol conserva
+nodos/grados/profundidad si se evitan duplicados y se dejan raíz/huérfanos.
+Exigir masas de padres diferentes e hijos diferentes evita swaps triviales.
+La condición parent_mass>child_mass evita pérdidas negativas para carga
+compatible, pero no certifica química. Se conservan masas de NODOS, no las
+pérdidas por arista: el null altera esas relaciones deliberadamente.
+Contar primero las oportunidades válidas de forma exhaustiva; cero propuestas
+posibles no equivale a RNG que no encuentra cambio. Por cada una de19semillas,
+guardar hash del grafo y número/fracción de árboles/aristas realmente cambiados,
+incluido contraste contra grafo real. No derivar p-valores de19permutaciones.
+En una prueba posterior, rutas ancestrales, IDs derivados de ellas y listas
+deCEancestral no pueden entrar comofeatures mientras se afirma quitar las
+aristas: revelarían el árbol real aun en el brazo permutado. Conservarlos
+como metadatos de auditoría, separados de las entradas del predictor.
+
+FUENTES PRIMARIAS CONSULTADAS
+Brungs,Schmid,Heuckeroth ycol.,NatureMethods2025:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12510872/
+https://www.nature.com/articles/s41592-025-02813-0
+Depósito documenta pseudoMS2 y tipos de fusión; el inventario actual fija v8:
+https://zenodo.org/records/16984129
+https://zenodo.org/records/21105617
+Documento local revisado: experiments/msn_supervision_20261116/PROTOCOL.txt
+Ejemplos locales revisados: experiments/msn_supervision_20261116/SCHEMA.json
