@@ -1,0 +1,29 @@
+TG02 full-development query export, prospective 17 November 2026.
+
+Use exactly the existing301-ID allowlist and1452views from the pinned query
+parquet. Filter in Arrow before materializing non-ID fields. Never read query
+structures/keys/formulas or protected199spectra. No query selection based on
+editable-reference availability or prior scores. Existing groups are opaque
+integers for the later evaluator; no labels are exported.
+
+Preserve ALL1452views, including21with unsupported adducts. Acquisition absent
+from the reference is encoded-1; supported adduct IDs follow the TS03 bundle,
+unknown=-1. Per-query TG01 domain abstention is copied from the frozen metadata
+preparation, without dropping observations or replacing its current operator.
+
+Use exactly the same top96 selection as the TS03 reference bundle: descending
+intensity, m/z then original index for ties; retained peaks in ascending m/z,
+normalize selected intensities by their sum. Preserve retained-intensity ratios
+and original peak counts. No candidate structure affects peak selection.
+Validate raw-spectrum exact andL1 hashes against the prior301all-adduct audit.
+Check all exported metadata against the separately frozen1452metadata rows.
+
+Files: query_spectra.npz follows TS03 fields, identity=localquery index0..300;
+query_metadata.npz contains group,domain_ok,global-compatible-reference counts;
+query_ids.json stores private original IDs in index order. Acquisition map is
+the exact25-code map reproduced by the previous metadata check. No scores.
+
+Budget60CPU,1CPU,1GiB,0GPU/network. Charge this NEW export to TG02's3600CPU
+total (all workers+audit), including1s allowance for the preceding group-schema
+inspection (0.149s observed wall). The prior metadata check5.375s remains a
+separate historical cost, not erased or charged twice. Freeze before peaks.

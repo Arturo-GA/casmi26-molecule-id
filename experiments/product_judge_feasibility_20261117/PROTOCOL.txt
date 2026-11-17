@@ -1,0 +1,72 @@
+PJ01 — FACTIBILIDAD DEL JUEZ DE PRODUCTOS CON REFERENCIA, TRAIN-ONLY
+17nov2026. Protocolo previo a candidatos/etiquetas de esta nueva prueba.
+
+TG01 mostró composición exacta conCOS fijo. No cambiar sus productos/reglas ni
+elegir FULL por sus83aciertos. Esta fase pregunta si hay suficientes productos
+deigualmasa del MISMOanchor para entrenar unjuez condicionado a espectros.
+Es una prueba conanchorpositivo provisto, no recuperación deanchor ni nueva
+validaciónCASMI. Sin leer las186verdades/listasdefallos deTG01 ni reservas.
+
+Población exclusivamente1958paresTRAIN TS03 (3043identidades), vocab/certificados
+TG01 y paquete product_judge_train_views_20261117 con6317vistasTRAIN. No abrir
+eval_labels ni los productosheldoutTG01. Padres de estos endpoints se materializan
+sólo después de prefiltro poríndice antesJSONdecode. Ningún otroparentinterpreta.
+
+PARTICION ANTES DE VOCAB
+Usar IDscomponentes enteros originales delbundleTS03. SHA256 COMPLETO
+('PJ01|component|'+str(component_id))mod5==0 => validación interna, restoFIT.
+Todo un componente conserva rol; pares inversos/tríadas/vistas no cruzan.
+Componentes no se seleccionan por conteos/rendimiento. Vocab/prior se vuelve a
+construir EXCLUSIVAMENTE de certificados de paresFIT; certificados devalidación
+se saltan antesJSONdecode por pair_index. Frecuencia porparessrc/tgtúnicos,
+preservando todasalternativas core/variables. No usar vocabTG01completo enval.
+
+CASOS Y PRODUCTOS
+Cada parcompatible produce ambasdirecciones (sourceanchor,targetconsulta).
+En generación sólo se entrega SMILESanchor conocido, vocabFIT y precursores/
+aductos de laconsulta. Todas susobservaciones de masas deben ser consistentes;
+ninguna fórmula ni SMILEStarget entra al operador. Se conservan los caps4096
+intentoslógicos y25productos, misma química/7aductos/domainneutral deTG01.
+Cada caso tiene UNanchor provisto, no25anchors elegidos conoracle. No rellenar
+productos ni ampliar gramática si faltanrivales. Losdosroles deunparent pueden
+existir en casos inversos, pero nunca se pasa eltargetSMILES a su generador.
+Preservar TODOSloscaminos únicos (core,Va,Vb,token,productoexacto) que producen
+unamisma identidad métrica; no seleccionar camino por etiqueta. Frecuencia/
+masa/hash definen orden de presentación, no evidencia de verdad.
+
+AISLAMIENTO DE ETIQUETAS
+Congelar candidates.jsonl ysuSHA antes de unir la keytarget. LaskeysTRAIN para
+esta fase se usan sólo después para medir targetpresente y rivales. Guardarlas
+en archivo de labels separado, nofeatures. QueryIDs son sólo agrupación; modelo
+no recibe identidad,component,key,coreID ni frecuencia deetiquetasheldout.
+No confundir esta validación interna con novedadnatural o reserva intacta.
+
+PUERTA PROSPECTIVA YA PREVISTA EN NEXT_BRANCH_DESIGN (ANTESRESULTADOTG01)
+>=300identidadesTARGET FIT conalmenosuncaso targetgenerado y>=4productos
+incorrectos compatibles enmasa; >=100TARGETS devalidación interna en>=20
+componentes con esa misma propiedad. Contar identidadobjetivo única; no sumar
+inversos/vistas/múltiplesanchors comoobservacionesindependientes.
+Si no pasa, no entrenar eljuez ni cambiar elumbral. Reportar si falta cobertura
+del vocabFIT o ambigüedad real deproductosdelmismoanchor. Otros mecanismos
+(elegiranchor vs validarproducto) se estudian aparte, no se confunden conéste.
+
+SEPARABILIDAD ESTRUCTURAL BASICA, SIN FIT
+Entre productoscompetidores guardar firmas de todoslospares(Va,Vb) yvariable
+target. Verificar que no sean representacionesidénticas bajoelcontextodeedición;
+esta es condición necesaria, no evidencia de que espectros los discriminen.
+Si hay suficienteambigüedad, el modelo siguiente necesitará features de cambios
+de picos/fragmentos condicionados alanchor ycontrol marginal/permutado efectivos.
+No inferir ausencia de señal porque un descriptor genérico no distingueisómeros.
+SL03 tuvo2casos/envolvente; FS01 espectroúnico sinreferenciaexperimental. Este
+mecanismo nuevo usa edicióncertificada ycomparaciónentre2espectros de adquisición
+idéntica, manteniendo mismosproductos entre brazos; no consiste en másparámetros.
+
+RECURSOS
+Fase nueva1800CPU TOTAL: incluir exportraíz1.015625s +1s de reserva deesquema,
+El diseño inicial NEXT_BRANCH estimaba300CPU para una puerta corta; raíz amplió
+prospectivamente el tope a1800 antes de la corrida concreta de3916casos. No se
+amplían población, caps ni puertas por resultados de esta fase.
+auditoría150s y margen10s. Guardworker=1800−2.015625−150−10. CPU1lógica2,
+RAM2GiB,GPU0/$0. Censura/fallosUNKNOWN conservan caches/prefijos yno equivalen
+a ausencia. Sólo si pasapuerta se escribirá protocolo/modelo concreto antesfit;
+GPUlocal futuro≤30min/host5GiB permitido, pero ningunaGPU en este censo.

@@ -1,0 +1,49 @@
+PJ01 — INSUFICIENTE AMBIGÜEDAD TRAIN PARA EL JUEZ PROPUESTO
+17nov2026. COMPLETE_DATA_INSUFFICIENT; ningún modelo/featuresGPU entrenado.
+
+La partición nueva por componentes se fijó antes de vocab:1584paresFIT y374
+pares devalidación interna, dentro de los1958paresTRAIN originalesTS03.
+Se reconstruyó vocab sóloFIT:2704reglasdirigidas y3858certificados verificados.
+Ambasdirecciones producen3916casos con unanchorpositivo provisto. Esto no
+es selección deanchor ni identificación abierta. Se preservaron todaslasrutas
+de generación porproducto yse sellaron candidatos antes de unirlabels.
+
+FIT:3168casos, todos con targetgenerado;5844productos.205casos tienenademás>=4
+rivales, equivalentes a190TARGETIDs únicos en136componentes. Puerta300IDs:FAIL.
+Validación interna:748casos,354con targetgenerado,940productos;267sinproductos.
+22casos/22TARGETIDs en19componentes cumplen targetpresente+4rivales.
+Puertas100IDs/20componentes:FAIL.0casos truncados por4096intentos; no censuraCPU.
+Targets cubiertos:2464IDs FIT y307IDs validación; no convertir esta cobertura
+condicional conanchorprovisto en recuperación delbank ni CASMIscore.
+
+El cuello medido no justifica entrenar unjuez para este contraste: la mayoría
+de los productos deigualmasa delmismoanchor no ofrece cuatro rivales yelvocab
+FIT no cubre todos los targets internos. No bajar4rivales,300/100/20, cambiar
+split ni ampliar reglas tras estos números. No significa que una referencia
+equivocada sea imposible de detectar ni que los espectros carezcan de señal.
+Validar elcore/anchor y escoger entreproductosdelmismoanchor son problemas
+distintos; aquí se midió el segundo con referencia positiva proporcionada.
+
+Las3043estructurasTRAIN se cargan como posiblesanchors porque hay casos
+inversos; no afirmar que ninguna estructuratarget se materializó jamás.
+generate(anchor,target) sólo usa del target contextos de masa, nuncasuSMILES
+o key. La uniónlabels sucede después de CANDIDATES_FREEZE. No se leyeron las
+186queries/verdades/fallos TG01 ni lasreservas; ninguna selección por susmétricas.
+El campo delrunner sobre resultadosTG01 no usados se refiere a sus entradas
+de datos; la motivación de avanzar a esta rama sí fue el éxito agregadoTG01.
+Puertas y mecanismo estaban escritos antes de recibir ese resultado agregado.
+
+Recursos:worker64.578125CPU +exportraíz1.015625CPU=65.59375medidos;
+66.59375incluye1sreservado deinspecciónesquema. Pared64.796s, pico149127168B,
+unaCPU lógica2,GPU0/$0. Se reservaron150sauditor+10margen dentro1800.
+7764reconstrucciones nuevas y325reusadas, todosloscaches conservados privados.
+Sesión31667exit0. SUMMARY/CANDIDATES_FREEZE contienen fuentes/salidasSHA.
+Auditor independiente añadirá su recibo sinrecanonicalizar ni reentrenar.
+Auditoría final PASS/NO_GATE en product_judge_review_20261117:0.5CPU;
+total66.09375CPU medidos,68.09375 incluyendolasdosreservas explícitas de1s
+(esquemaexport yfinalizaciónauditor). Ningunaquímica/modelo repetido.
+
+Siguiente ruta coordinada porraíz: evaluar COS+composición en las301consultas
+de desarrollo completas, sin seleccionar por existencia deanchor editable.
+Es una prueba independiente de alcance/cobertura concontroles congelados,
+sin ampliar25productos ni rescatar laredTS03 que falló.
