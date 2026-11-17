@@ -1,0 +1,62 @@
+CASMI — DEPÓSITOS, LÍMITES Y ARRANQUE
+16 noviembre 2026, hora de Ciudad de México; comprobaciones API 17nov00:04–00:07UTC.
+Actualiza la ampliación de recursos y el cronograma. No cambia la congelación del6dic ni el cierre del14dic.
+
+DECISIÓN
+
+Depósito necesario hoy: US$0. Arturo confirmó US$15.68 disponibles en Runpod, tras consultar su cuenta. Ese saldo alcanza el primer microbenchmark con tope de US$5 cuando esté preparado. La preparación G0 actual es CPU, sin alquiler.
+Planificar US$100 de gasto total de campaña, del16nov al14dic. Con US$15.68 iniciales destinados íntegramente a CASMI, completar ese techo requiere US$84.32 de dinero nuevo. No depositarlo de una vez. No es una obligación de gasto ni una predicción del coste de entrenar un modelo todavía no medido.
+Primera recarga práctica sugerida: US$25 cuando el ensayo técnico esté cerrado y el piloto científico listo. Si el ensayo consume los US$5 completos, quedarían US$10.68 y la recarga dejaría US$35.68. El piloto completo sigue limitado a US$20 acumulados; disponer de saldo no aumenta ese límite.
+Después mantener aproximadamente US$30–50 de saldo operativo sólo para trabajos aprobados por las puertas científicas. Registrar gasto acumulado, no confundirlo con saldo restante.
+
+TECHO TOTAL / DINERO NUEVO MÁXIMO NECESARIO PARA ALCANZARLO
+
+US$100 / US$84.32: primera campaña; no precisa demostrar una medalla para empezar el piloto.
+US$200 / US$184.32: ampliación condicionada a señal espectral reproducible y varias familias.
+US$400 / US$384.32: techo excepcional, condicionado a ganancia sustancial, réplica y un cuello de cómputo concreto.
+Los techos de200 y400 son opciones que Arturo decidirá tras ver los resultados y el trabajo concreto propuesto; su disposición condicional no autoriza a gastarlos ahora.
+Las cifras son acumuladas desde el saldo inicial, no recargas adicionales por fila. Si se redondean depósitos, el sobrante permanece como crédito; el tope de gasto no sube. Son diferencias contables respecto del crédito inicial, no una cotización del pago. Los impuestos, comisiones, conversión de moneda y almacenamiento atribuibles a CASMI cuentan DENTRO del techo y reducen el presupuesto disponible para GPU. Sólo los cargos ajenos a CASMI se registran aparte. No se conoce todo el almacenamiento residual de la cuenta.
+
+QUÉ HABILITA CADA TRAMO
+
+Hasta US$20: US$5 técnicos incluidos, no añadidos. Primero demostrar entorno, memoria, velocidad, checkpoint/reanudación y recuperación de resultados. Luego piloto de una ruta generativa y un juez de evidencia. Detener si no supera controles de masa/prior y espectros permutados con presupuesto equivalente.
+Hasta US$100: mantener el reparto 20 piloto +45 escalado +20 réplica/confirmación +15 reserva. Los45 se liberan en25+20 al acreditar aciertos propios y el cuello que requiere ampliar cobertura o vistas.
+Hasta US$200: añadir60 de entrenamiento dirigido +25 de réplica/ablación +15 de reserva. Exigir aciertos exactos C∩T∩L en varias familias en desarrollo, señal que desaparezca al retirar la evidencia pertinente y mejora incremental frente al control B* con las limitaciones de exposición explicitadas.
+Hasta US$400: añadir120 a la ruta ganadora +50 a evidencia independiente +30 de reserva. Exigir mejora sustancial reproducida en desarrollo independiente, próxima a la meta de selección de +0.02 MRR o valor amplio y claro en el panel de novedad, con incertidumbre y daño cuantificados. El +0.02 es una meta de inversión, no un pronóstico de leaderboard ni promesa de oro.
+La confirmación final permanece cerrada hasta congelar. No se utiliza su resultado para comprar más entrenamiento ni para ajustar el modelo. Las réplicas que cambien entrenamiento terminan antes del6dic.
+No abrir diez entrenamientos a la vez. Mantener una ruta generativa principal y un juez, con máximo dos trabajos GPU activos globales, contando Kaggle, local y nube.
+
+PLATAFORMAS
+
+PC RTX5070Ti16GB: preparación de datos, normalización/índices, prototipos y controles que quepan. La próxima Ryzen/RAM/SSD mejora CPU, carga y almacenamiento; no convierte16GB deVRAM en48GB. Hay aproximadamente94GiB libres después de la limpieza selectiva realizada.
+Kaggle: reproducción e integración final sin internet; la cuota verificada es30h semanales, no30h mensuales. A17nov00:04:51UTC quedaban13.89249h; renovación21nov00UTC. Compartida con los demás trabajos de la misma cuenta. El notebook base autorizado sigue RUNNING; no iniciar otra copia.
+Runpod: memoria extra o menor tiempo de completar un ensayo cuyo coste se haya medido. Referencias públicas: A40 48GB0.59USD/h, A6000 48GB0.69, L40S48GB1.09, RTX409024GB0.89, A100PCIe80GB2.09. Cotización/disponibilidad final aún no verificadas para la cuenta; catálogo API devuelve403. No empezar por80GB niH100 sin necesidad medida.
+Ejemplo de capacidad, no rendimiento prometido: reservando25USD del primer techo100 para contingencia/otros costes,75USD compran unas109h deA6000 o69h deL40S a esas tarifas. LaL40S tendría que completar la misma carga unas1.58veces más rápido para compensar su precio. Las horas no son intercambiables entre GPU.
+Colab de pago: presupuesto inicial US$0. Su FAQ describe unidades de cómputo, hardware y disponibilidad variables; no garantiza30horas GPU mensuales. Verificar oferta de la cuenta, posibles beneficios de una suscripción existente y consumo en unidades/hora antes de comprar. Añadirlo sólo si reduce un cuello medido frente a las otras tres opciones; su coste cuenta dentro del techo, no se suma por fuera.
+
+ARRANQUE REAL Y ORDEN DE TRABAJO
+
+Ya iniciado: G0, inventario CPU de fuentes locales y definición de evidencia de novedad. Se ejecutó inventory_sources.py: ochoParquet y cuatroJSON de metadatos,1.07segundos,40.96MiB máximos, sin leer filas, pesos o reservas. Protocolo, manifiesto reproducible y resultados en experiments/g0_novelty_20261116/. La puerta G0 sigue pendiente; no hay modelo nuevo entrenándose ni Pod contratado.
+1. Cerrar el manifiesto de todos los catálogos, referencias y exposiciones de entrenamiento; conservar desconocidos como desconocidos. Preparar exclusiones sin abrir reservas históricas. No basta con quitar la respuesta del top25.
+2. Formar un panel independiente y comprobar cuántos casos son naturalmente C∩T∩L. Una retirada artificial de biblioteca se informa por separado. Si faltan casos, priorizar una fuente externa con procedencia/licencia elegibles; no encender unaGPU para resolver un problema de datos.
+3. Medir enCPU el techo de E01 (ensamblaje de bloques), E02 (localización por fragmentos diferenciales) y E08 (conectividades nuevas). Elegir una ruta generativa y un juez. E03 sólo si el censo muestra relaciones/anclas útiles.
+4. Preparar paquete portable y controles en laRTX local. Sólo entonces ensayo rentado≤US$5, con plazo remoto, checkpoint y artefactos recuperables. Este ensayo no queda lanzado por el documento.
+5. Ejecutar piloto científico≤US$20 acumulados. Comparar mismo número de propuestas con/sin señal, fórmula inferida y ausencia exacta auditada. Medir cobertura del generador y ranking del juez por separado. Continuar a100/200/400 según evidencia, sin selección retrospectiva de la mejor semilla.
+6. Conservar calendario: preparación17–19nov; techos20–22; piloto23–26; escalado dirigido27nov–3dic; réplica/final4–6dic; confirmación7–9; reproducción10–11; margen12–13. Se puede adelantar trabajo si pasa la puerta anterior; las fechas no obligan a gastar antes de tener datos.
+
+ESTADO DE ACCESO Y COSTE
+
+Se localizó la configuración de Runpod utilizada porGemma4. La credencial existente está protegida localmente; se usó sólo para lectura y no se copió ni imprimió.
+GET /v2/pods: HTTP200, cero Pods. Consulta de saldo:401. Volúmenes de red y catálogo:403. Por eso no se puede certificar desde nuestra API el saldo ni la ausencia de todo cargo residual.
+La consulta por navegador llegó a la autenticación institucional. Arturo consultó su cuenta y comunicó15.68USD; se toma ese valor con esa procedencia. No se cambiaron permisos ni credenciales, no se hizo ningún depósito, no se creó ningún Pod.
+Gasto de alquiler nuevo en esta preparación: US$0. La corrida deKaggle existente consume su cuota gratuita y sigue pendiente de validación final.
+El stream consultado una vez a17nov00:13:34UTC confirmó listas para400moléculas y la etapa Engine2 con dos modelos terminada a45.3min de ejecución. Quedan las etapas posteriores y la auditoría de la salida completa; no hay aún score propio del test oculto.
+
+FUENTES
+
+Saldo y disposición hasta400USD: mensajes deArturo16nov2026.
+Runpodprecios: https://www.runpod.io/pricing (página actualizada12nov; consultada16nov).
+Almacenamiento: https://docs.runpod.io/pods/storage/types
+Colab: https://research.google.com/colaboratory/faq.html y https://colab.research.google.com/signup
+API: https://docs.runpod.io/api-reference-v2/overview
+Evidencia local: research/planning_20261116/runpod_access_receipt.json y submissions/public_best_20261116/RUN_STATUS.json.

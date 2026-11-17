@@ -1,10 +1,10 @@
 CASMI — AMPLIACIÓN DE RECURSOS Y PRESUPUESTO
 Actualización del16nov2026 al cronograma CRONOGRAMA_MODELO_GENERATIVO_20261116.txt.
-Estado: planificación y preparación de capacidad. No se contrata GPU ni se inician experimentos por este documento.
+Estado actualizado: preparación G0 iniciada por la nueva instrucción de Arturo; sin alquiler nuevo ni entrenamiento. Presupuesto y depósitos actualizados en docs/PRESUPUESTO_Y_ARRANQUE_20261116.txt. El techo de US$400 es condicionado a resultados, no un gasto automático.
 
 NUEVA INFORMACIÓN DE ARTURO
 
-Puede utilizar GPU rentada; indica más deUS$15 de saldo tras los experimentos deGemma4 y dispone deUS$100 paraCASMI, con posibilidad de ampliación si hay avances. El historial del chat deGemma mencionaRunpod. El saldo se toma como información del usuario, no como balance verificado en el proveedor.
+Puede utilizar GPU rentada; confirma US$15.68 de saldo en Runpod después de entrar a su cuenta. Propone hasta US$400 si ve potencial. La consulta autenticada permite listar Pods (cero), pero saldo devuelve401 y volúmenes/catálogo403. El saldo es una confirmación directa del usuario, no una lectura de nuestra API. No puede afirmarse ausencia de todo cargo residual.
 Para evitar doble contabilización, planificar un primer techo total deUS$100 y aplicar el crédito utilizable existente a ese techo; no asumirUS$115 ni recargar automáticamente. Una ampliación posterior será un tramo concreto respaldado por resultados, no un gasto abierto por la frase«más si hay avances».
 Este fin de semana21–22nov está prevista la actualización aRyzen, másRAM y2TB de capacidad. ModeloCPU, RAM definitiva, volumen/ruta y espacio libre efectivo se verificarán después del cambio. La ampliación deRAM/SSD no aumenta laVRAM de laRTX5070Ti actual.
 Arturo autoriza liberar archivos no usados, especialmenteRSNA. Su instrucción actual sustituye la prohibición histórica de tocarRSNA para esta limpieza. El alcance práctico será eliminar cachés voluminosas no usadas que hagan falta paraCASMI; conservar código, informes pequeños, dependencias compartidas y artefactos necesarios para reproducirCASMI. No hace falta vaciar otros proyectos para aprovechar esta autorización.
@@ -72,13 +72,13 @@ Conservar manifestos, código, configuraciones, métricas y predicciones necesar
 CONTROL DE COSTE PARA LA FUTURA EJECUCIÓN
 
 Cada trabajo llevará pregunta científica, commit/datos, GPU/tarifa, tope de gasto y tiempo, criterio de parada, checkpoint y destino de artefactos. Medir coste real por ensayo completado; registrar estado dePod y almacenamiento al terminar. Los pesos evaluados deben coincidir con sus hashes descargados.
-Preparación, descarga y entornos se resuelven antes de ocupar unaGPU cara cuando sea viable. No copiar credenciales generales deGitHub/Kaggle a instancias. Reutilizar el acceso del proveedor dentro del alcance autorizado cuando llegue la ejecución; no se accede ahora a secretos, no se recarga saldo ni se desplieganPods.
+Preparación, descarga y entornos se resuelven antes de ocupar unaGPU cara cuando sea viable. No copiar credenciales generales deGitHub/Kaggle a instancias. Se reutilizó la credencial local protegida deRunpod para consultas de lectura autorizadas, sin mostrarla, exportarla ni modificar permisos. No se recargó saldo ni se desplegaronPods.
 Más deUS$100: sólo plantear un tramo adicional cuantificado si hay aciertos nuevos de varias familias, mejora incremental respaldada, ablación favorable y una pregunta concreta que requiera más cómputo. Una pequeña oscilación deleaderboard no es evidencia suficiente. Mantener congelación6dic incluso con más dinero.
 
 FUENTES
 
 Información de presupuesto yPC: mensaje deArturo16nov2026.
-Proveedor usado: historial del chatGemma4«Evalúa competencia y estancamiento», consultado sólo para contexto; saldo no consultado en cuenta.
+Proveedor usado: historial y configuración deGemma4«Evalúa competencia y estancamiento». Comprobaciones de acceso y saldo reportado en research/planning_20261116/runpod_access_receipt.json.
 Tarifas: https://www.runpod.io/pricing
 Community/Secure: https://www.runpod.io/gpu-models/rtx-a6000 y https://www.runpod.io/gpu-models/rtx-4090
 Persistencia/facturación: https://docs.runpod.io/pods/storage/types y https://docs.runpod.io/pods/manage-pods

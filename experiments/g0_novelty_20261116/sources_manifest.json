@@ -1,0 +1,729 @@
+{
+  "status": "inventory_complete_G0_not_passed",
+  "started_utc": "2026-11-17T00:15:35.086104+00:00",
+  "finished_utc": "2026-11-17T00:15:36.160645+00:00",
+  "script_sha256": "93c672dd5cef9d9be68adae37dcfa34aa95aadf8a08a4485024a749e47bb4f4e",
+  "scope": {
+    "network_used": false,
+    "gpu_used": false,
+    "training_performed": false,
+    "model_weights_read": false,
+    "protected_panels_opened": false,
+    "rows_read": 0,
+    "large_data_hashed": false,
+    "structure_normalization_run": false,
+    "protected_panels_excluded_from_allowlist": [
+      "R21",
+      "R22",
+      "R27 fold0",
+      "R32"
+    ]
+  },
+  "resources": {
+    "cpu_affinity": {
+      "enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "selected_mask": 1
+    },
+    "pyarrow_cpu_threads": 1,
+    "pyarrow_io_threads": 1,
+    "elapsed_seconds": 1.074190399958752,
+    "process_cpu_seconds": 0.0625,
+    "peak_working_set_bytes": 42950656,
+    "rental_cost_usd": 0,
+    "gpu_hours_new": 0,
+    "python": "3.12.15",
+    "pyarrow": "25.0.1",
+    "executable": "C:\\Kaggle\\CASMI 2026\\.venv\\Scripts\\python.exe",
+    "limits": {
+      "seconds": 1800,
+      "memory_bytes": 2147483648,
+      "output_bytes": 10485760
+    }
+  },
+  "parquet_file_count": 8,
+  "parquet_bytes_declared": 3202681847,
+  "parquet_rows_declared": 5200800,
+  "row_count_note": "Sum across heterogeneous overlapping files, not unique identities or eligible examples",
+  "parquet_sources": [
+    {
+      "id": "official_train",
+      "relative_path": "data/train.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\data\\train.parquet",
+      "bytes": 3033286496,
+      "mtime_ns": 1789504415000000000,
+      "rows": 2539608,
+      "row_groups": 21,
+      "footer_serialized_bytes": 50891,
+      "schema": [
+        {
+          "name": "ingest_lib",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "normalized_smiles",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "inchikey",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "inchikey14",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "molecular_formula",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ionization_mode",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "instrument_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "adduct",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "adduct_orig",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "precursor_mz",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "precursor_error_ppm",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "ms2_mzs",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "ms2_normalized_intensities",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "num_peaks",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "base_peak_intensity",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_ev",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_orig",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_orig_units",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "role": "training_and_reference",
+      "declared_origin": "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown"
+    },
+    {
+      "id": "visible_test",
+      "relative_path": "data/test.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\data\\test.parquet",
+      "bytes": 4848729,
+      "mtime_ns": 1789504351000000000,
+      "rows": 1213,
+      "row_groups": 1,
+      "footer_serialized_bytes": 7242,
+      "schema": [
+        {
+          "name": "molecule_id",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "spectrum_id",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "ms2_mzs",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "ms2_normalized_intensities",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "base_peak_intensity",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "adduct",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "ionization_mode",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "instrument_type",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "precursor_mz",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_orig",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_ev",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy_orig_units",
+          "type": "large_string",
+          "nullable": true
+        }
+      ],
+      "role": "format_and_execution_only",
+      "declared_origin": "competition:enveda-CASMI26-molecule-id-mass-spectra",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown"
+    },
+    {
+      "id": "coconut_2026_09",
+      "relative_path": "data/external/coconut/coconut_structures.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\data\\external\\coconut\\coconut_structures.parquet",
+      "bytes": 43721495,
+      "mtime_ns": 1791255954237117000,
+      "rows": 738827,
+      "row_groups": 91,
+      "footer_serialized_bytes": 72701,
+      "schema": [
+        {
+          "name": "identifier",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "canonical_smiles",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "exact_mass",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "inchikey",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "formula",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "annotation_level",
+          "type": "float",
+          "nullable": true
+        }
+      ],
+      "role": "structure_catalogue",
+      "declared_origin": "COCONUT:2026-09-local-derived",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown"
+    },
+    {
+      "id": "r35_public_catalogue",
+      "relative_path": "experiments/r35_open_retrieval/catalogue/representations.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\experiments\\r35_open_retrieval\\catalogue\\representations.parquet",
+      "bytes": 25090270,
+      "mtime_ns": 1793762380444976000,
+      "rows": 725059,
+      "row_groups": 1,
+      "footer_serialized_bytes": 2471,
+      "schema": [
+        {
+          "name": "smiles",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "key",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "mass",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "source",
+          "type": "int64",
+          "nullable": true
+        }
+      ],
+      "role": "historical_public_catalogue_cache",
+      "declared_origin": "local:train-plus-COCONUT",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown"
+    },
+    {
+      "id": "v589_pool_cache",
+      "relative_path": ".cache/r79_v589_core_v1/pool_meta.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\.cache\\r79_v589_core_v1\\pool_meta.parquet",
+      "bytes": 36692358,
+      "mtime_ns": 1794437222339085200,
+      "rows": 710701,
+      "row_groups": 1,
+      "footer_serialized_bytes": 4765,
+      "schema": [
+        {
+          "name": "key",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "smiles",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "formula",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "mass",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "n_heavy",
+          "type": "int16",
+          "nullable": true
+        },
+        {
+          "name": "src",
+          "type": "int8",
+          "nullable": true
+        },
+        {
+          "name": "train_sid",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "np_likeness",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "pid",
+          "type": "int64",
+          "nullable": true
+        }
+      ],
+      "role": "historical_candidate_pool",
+      "declared_origin": "local:V589-pool-current-Bstar-equivalence-unknown",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown"
+    },
+    {
+      "id": "massbank_harmonized",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi-2026-spectral-library-massbankharmonized/spectra.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\.cache\\r80_polarity\\recovery_v1\\mounts\\casmi-2026-spectral-library-massbankharmonized\\spectra.parquet",
+      "bytes": 43941912,
+      "mtime_ns": 1794485392026402000,
+      "rows": 139744,
+      "row_groups": 1,
+      "footer_serialized_bytes": 12821,
+      "schema": [
+        {
+          "name": "spectrum_id",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "source",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "smiles",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "inchikey",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "formula",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "exact_mass",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "precursor_mz",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "adduct",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "ion_mode",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "ms_type",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "instrument_type",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "collision_energy",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "resolution",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "retention_time_min",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "num_peaks",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "mzs",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "intensities",
+          "type": "list<element: double>",
+          "nullable": true
+        },
+        {
+          "name": "license",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "authors",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "publication",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "copyright",
+          "type": "large_string",
+          "nullable": true
+        },
+        {
+          "name": "is_casmi_subset",
+          "type": "bool",
+          "nullable": true
+        }
+      ],
+      "role": "accessible_spectral_reference",
+      "declared_origin": "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "remote_version_metadata_only": {
+        "ref": "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+        "current_version_reported": 1,
+        "available_at_snapshot": true,
+        "snapshot_checked_utc": "2026-11-16T22:57:26.901257+00:00",
+        "local_bytes_match_reported_version": "unknown",
+        "live_network_verification_performed": false
+      }
+    },
+    {
+      "id": "extlib_spectra_metadata",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi26-extlib/ext_meta.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\.cache\\r80_polarity\\recovery_v1\\mounts\\casmi26-extlib\\ext_meta.parquet",
+      "bytes": 7120766,
+      "mtime_ns": 1794485271057127000,
+      "rows": 200724,
+      "row_groups": 1,
+      "footer_serialized_bytes": 4631,
+      "schema": [
+        {
+          "name": "inchikey14",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "normalized_smiles",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "adduct",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "ionization_mode",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "instrument_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "precursor_mz",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "formula",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "role": "accessible_spectral_reference_metadata",
+      "declared_origin": "takumuhata/casmi26-extlib",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "remote_version_metadata_only": {
+        "ref": "takumuhata/casmi26-extlib",
+        "current_version_reported": 2,
+        "available_at_snapshot": true,
+        "snapshot_checked_utc": "2026-11-16T22:57:26.901257+00:00",
+        "local_bytes_match_reported_version": "unknown",
+        "live_network_verification_performed": false
+      }
+    },
+    {
+      "id": "extlib_mass_catalogue",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi26-extlib/ext_mass.parquet",
+      "absolute_path": "C:\\Kaggle\\CASMI 2026\\.cache\\r80_polarity\\recovery_v1\\mounts\\casmi26-extlib\\ext_mass.parquet",
+      "bytes": 7979821,
+      "mtime_ns": 1794485271119607100,
+      "rows": 144924,
+      "row_groups": 1,
+      "footer_serialized_bytes": 3124,
+      "schema": [
+        {
+          "name": "inchikey14",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "normalized_smiles",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "mono_mass",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "formula",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "role": "accessible_structure_catalogue",
+      "declared_origin": "takumuhata/casmi26-extlib",
+      "rows_read": 0,
+      "data_sha256": null,
+      "data_sha256_note": "Not computed: footer/stat-only operation",
+      "identity_normalization_verified": false,
+      "novelty_C_T_L_assessed": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "remote_version_metadata_only": {
+        "ref": "takumuhata/casmi26-extlib",
+        "current_version_reported": 2,
+        "available_at_snapshot": true,
+        "snapshot_checked_utc": "2026-11-16T22:57:26.901257+00:00",
+        "local_bytes_match_reported_version": "unknown",
+        "live_network_verification_performed": false
+      }
+    }
+  ],
+  "small_metadata_inputs": [
+    {
+      "label": "attachments",
+      "relative_path": "submissions/public_best_20261116/ready/kernel-metadata.json",
+      "bytes": 1239,
+      "sha256": "40138c3d2722099b5eddbae619a2fbdac85f712c178b8d6e3eda7f8b3834824a"
+    },
+    {
+      "label": "dependency_versions",
+      "relative_path": "submissions/public_best_20261116/selected_source/dependency_versions.json",
+      "bytes": 12284,
+      "sha256": "65627229c6c35bc40ae0727898dfb965cd64d5ef9b2066aa496c3631b888e703"
+    },
+    {
+      "label": "code_parity",
+      "relative_path": "submissions/public_best_20261116/ready/code_parity_manifest.json",
+      "bytes": 11807,
+      "sha256": "2f20e629b9cbdc20eb387a854bc023a03f94dfe47e4c31fa650798a08ba71e38"
+    },
+    {
+      "label": "build_audit",
+      "relative_path": "submissions/public_best_20261116/BUILD_AUDIT.json",
+      "bytes": 1006,
+      "sha256": "839c1ab877f720d073bdcd84e21936f59fa01e3e0b8523a5c67b5905e439c8be"
+    }
+  ],
+  "Bstar": {
+    "kernel": "jarturo/casmi26-public-0-492-base-full-visible-audit",
+    "upstream": "mathleteutd/casmi26-0-492-test-set-network-rerank",
+    "upstream_sha256_declared": "75fdf3f700b65d880952292755d713035f04d65a4431f98b022fb6bef652671e",
+    "payload_sha256_declared": "4afe98971549fdc3bd32d298dd4a6d1a364bccf5723cc3969e4568bfa26215f1",
+    "dataset_sources_declared": [
+      "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "sanpier/casmi-spectrum-model-v1",
+      "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "takumuhata/casmi26-extlib",
+      "sanpier/catalogue-experiment-saner",
+      "metric/rdkit-2026-3-3-wheel"
+    ],
+    "kernel_sources_declared": [
+      "popwenman/casmi26-scorer-train-v80"
+    ],
+    "catalogue_closure_complete": false,
+    "spectral_reference_closure_complete": false,
+    "training_exposure_closure_complete": false,
+    "scored_historical_version_equivalence": "unknown",
+    "metadata_availability_is_not_version_equivalence": true
+  },
+  "G0": {
+    "passed": false,
+    "natural_C_T_L_eligible_count": null,
+    "diverse_families_count": null,
+    "new_evaluation_panel_created": false,
+    "training_identity_exclusion_does_not_prove_natural_C": true,
+    "pending": [
+      "Close the exact Bstar catalogue and spectral-reference universe with source/version provenance",
+      "Validate official identity normalization before membership joins",
+      "Obtain opaque exclusions without opening historical reserved labels",
+      "Select an external evaluation source not already incorporated into the system",
+      "Measure aggregate natural C/T/L membership and diversity before training"
+    ]
+  }
+}

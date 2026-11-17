@@ -1,0 +1,38 @@
+G0 — INVENTARIO REPRODUCIBLE DE FUENTES PUBLICAS
+Estado: inventario CPU completado; G0 NO SUPERADO.
+Inicio UTC: 2026-11-17T00:15:35.086104+00:00
+Fin UTC: 2026-11-17T00:15:36.160645+00:00
+
+Se inspeccionaron ocho Parquet mediante stat/footers/esquemas y cuatro JSON
+pequeños de metadatos B*. No se leyeron filas, pesos ni etiquetas reservadas.
+No se abrió R21/R22/R27 fold0/R32. No hubo red, GPU, entrenamiento,
+normalización de estructuras ni hash de datos grandes. Los hashes registrados
+corresponden únicamente al script y a los cuatro JSON pequeños.
+
+Parquet: 8 archivos, 3,202,681,847 bytes declarados,
+5,200,800 filas declaradas en sus footers. Esta suma
+mezcla archivos solapados de funciones distintas: no son identidades únicas,
+ejemplos independientes ni casos elegibles C∩T∩L.
+
+Tiempo transcurrido de importación/lectura/preparación: 1.074190 segundos.
+CPU del proceso: 0.062500 segundos.
+Un CPU lógico por afinidad; PyArrow CPU/IO=1/1.
+Pico de memoria del proceso: 42,950,656 bytes (40.96 MiB).
+Coste nuevo de alquiler: US$0. GPU-h nuevas:0.
+Manifiesto: sources_manifest.json (21,553 bytes).
+Los tiempos se toman antes de las escrituras pequeñas finales.
+
+El cierre de catálogos, bibliotecas y exposición de entrenamiento de B* sigue
+incompleto. La coincidencia entre montajes locales y versiones remotas actuales
+se registra DESCONOCIDA. Los metadatos de disponibilidad no demuestran que
+sean los bytes que obtuvieron el score histórico. No se creó un panel nuevo ni
+se contó su elegibilidad: esos campos son null, no cero casos demostrados.
+
+Siguiente operación: completar un manifiesto de cierre de estructuras/referencias
+accesibles y exclusiones opacas; validar identidad oficial; después censar una
+fuente externa aún no incorporada. Excluir identidades del entrenamiento nuevo
+puede demostrar T cuando esté auditado, pero no garantiza C natural. No iniciar
+una campaña grande ni convertir una exclusión artificial en novedad natural.
+
+Ejecución: .venv/Scripts/python.exe -B experiments/g0_novelty_20261116/inventory_sources.py
+El script preserva recibos existentes y rechaza sobrescribirlos.

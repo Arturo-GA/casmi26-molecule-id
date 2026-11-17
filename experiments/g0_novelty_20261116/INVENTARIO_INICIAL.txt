@@ -1,0 +1,211 @@
+G0 — INVENTARIO INICIAL DE DATOS Y FACTIBILIDAD DE NOVEDAD
+Preparado: 17-nov-2026 00:06 UTC / 16-nov-2026 18:06 Ciudad de México.
+Estado: PREPARACION_CPU; inventario terminado, puerta científica G0 pendiente.
+
+CONCLUSION
+
+Hay datos y herramientas locales suficientes para iniciar un contrato de identidad, exposición y novedad sin GPU. No se ha demostrado todavía que exista un panel útil de C∩T∩L natural, y no corresponde habilitar por este inventario una campaña grande de entrenamiento.
+
+C significa ausencia de estructura en TODOS los catálogos congelados accesibles al sistema; L, ausencia de referencia espectral exacta accesible; T, ausencia en TODO entrenamiento auditado. Excluir identidades del entrenamiento nuevo puede demostrar T después de auditarlo, pero no demuestra C natural. Retirar estructuras de una biblioteca/catálogo ya disponible sólo construye una prueba de exclusión artificial. La ruta hacia C natural requiere una fuente externa de evaluación aún no incorporada al sistema, seguida de un cruce contra el catálogo y las referencias congelados antes de examinar su rendimiento.
+
+El train oficial y las bibliotecas ya usadas por B* son recursos de entrenamiento/referencia, no una reserva natural C∩T∩L por el hecho de elegir filas nuevas. B* puede seguir como control competitivo con exposición declarada desconocida en componentes heredados; el generador que fundamente la afirmación científica deberá ser nuevo y tener entrenamiento trazable. No se reutilizaron modelos propios retirados.
+
+ALCANCE Y LIMITES DE ESTA OPERACION
+
+Se leyeron docs/CRONOGRAMA_MODELO_GENERATIVO_20261116.txt, docs/AMPLIACION_RECURSOS_GPU_20261116.txt, instrucciones del proyecto y manifiestos públicos/locales pertinentes. Se inspeccionaron nombres/tamaños de archivos, footers/esquemas Parquet y cabeceras de dos arrays espectrales públicos. No se ejecutó código histórico: se leyó únicamente para localizar recursos.
+
+No se abrieron directorios ni etiquetas reservadas R21/R22/R27 fold0/R32, ni se seleccionaron consultas de esos paneles. No se inspeccionaron contenidos de pesos, no hubo entrenamiento, GPU, inferencia, notebooks, push, submissions, descargas, secretos, acceso al saldo de Runpod ni indexación masiva. No se generó ningún panel ni se extrajeron SMILES de evaluación. El único archivo creado por esta operación es este informe. Leer el código antiguo que menciona una ruta protegida no habilita abrir esa ruta.
+
+DATOS LOCALES VERIFICADOS — ESQUEMAS Y TAMANOS
+
+Todas las rutas relativas siguientes parten de C:\Kaggle\CASMI 2026.
+Los tamaños son bytes lógicos; filas no equivale a identidades únicas.
+
+1. data/train.parquet
+   3,033,286,496 bytes; 2,539,608 filas; 21 row groups.
+   Esquema: ingest_lib, normalized_smiles, inchikey, inchikey14,
+   molecular_formula, ionization_mode, instrument_type, adduct, adduct_orig,
+   precursor_mz, precursor_error_ppm, ms2_mzs, ms2_normalized_intensities,
+   num_peaks, base_peak_intensity, collision_energy_ev,
+   collision_energy_orig, collision_energy_orig_units.
+   Los picos/intensidades y CE son arrays; masas e intensidades son double.
+   Uso posible: futuros datos de ajuste con exclusiones auditadas; ahora sólo footer.
+   No usar molecular_formula, precursor_error_ppm ni ingest_lib como entradas
+   disponibles en inferencia. No seleccionar un nuevo panel hasta disponer
+   del mecanismo de exclusión de reservas históricas sin revelar sus etiquetas.
+
+2. data/test.parquet
+   4,848,729 bytes; 1,213 filas; 1 row group.
+   Columnas: molecule_id, spectrum_id, ms2_mzs, ms2_normalized_intensities,
+   base_peak_intensity, adduct, ionization_mode, instrument_type, precursor_mz,
+   collision_energy_orig, collision_energy_ev, collision_energy_orig_units.
+   data/sample_submission.csv: 43,619 bytes.
+   El inventario previo documenta 400 moléculas visibles procedentes del train.
+   Es una comprobación de formato/ejecución, no confirmación científica nueva.
+   No contiene RT, CCS, movilidad, MS1 completo, MS3 o identificador de corrida.
+
+3. data/external/coconut/coconut_structures.parquet
+   43,721,495 bytes; 738,827 filas; 91 row groups.
+   Columnas: identifier, canonical_smiles, exact_mass, inchikey, formula,
+   annotation_level. Es un catálogo de estructuras, no espectros.
+   Procedencia local: COCONUT CSV Lite septiembre 2026, filtrado y convertido.
+   Atribución: data/external/coconut/COCONUT_ATTRIBUTION.md, CC BY 4.0 según
+   el registro conservado. No se volvió a consultar en red su disponibilidad.
+   Debe formar parte del universo de exclusión C si es accesible al sistema.
+
+4. experiments/r35_open_retrieval/catalogue/representations.parquet
+   25,090,270 bytes; 725,059 filas; columnas smiles, key, mass, source.
+   manifest.json declara catálogo público train+COCONUT, 707,716 identidades,
+   273,282 identidades train y 460,120 COCONUT, con solapamiento.
+   Declara query_or_label_access=false; hashes de Parquet/fingerprints guardados.
+   representations.sqlite: 540,762,112 bytes; fingerprints.npy: 371,230,336 bytes.
+   No se abrieron esos dos últimos archivos ni se leyeron filas del catálogo.
+   Puede ahorrar una reconstrucción, pero no sustituye el universo completo B*.
+   Sus filtros descartan cargas, radicales, componentes múltiples y otros casos:
+   ausencia de ese catálogo filtrado no basta para afirmar C natural.
+
+5. .cache/r79_v589_core_v1/pool_meta.parquet
+   36,692,358 bytes; 710,701 filas.
+   Columnas: key, smiles, formula, mass, n_heavy, src, train_sid, np_likeness, pid.
+   Se leyó sólo el footer. Es un pool histórico V589, no se certificó como
+   cierre del catálogo de B* versión actual ni se reinterpretó como panel nuevo.
+   pool_popularity.csv presente: 180,875,134 bytes; no se leyó su contenido.
+
+6. .cache/r80_polarity/recovery_v1/mounts/
+   casmi-2026-spectral-library-massbankharmonized/spectra.parquet
+   43,941,912 bytes; 139,744 filas.
+   Columnas: spectrum_id, source, source_institution, name, smiles, inchikey,
+   formula, exact_mass, precursor_mz, adduct, ion_mode, ms_type, instrument_type,
+   collision_energy, resolution, retention_time_min, num_peaks, mzs, intensities,
+   license, authors, publication, copyright, is_casmi_subset.
+   Buena procedencia documental potencial para auditar fuentes y duplicados.
+   RT existe en esta biblioteca, pero no en el test CASMI; no habilita una
+   entrada RT observada en el predictor de la competición.
+   La biblioteca ya está adjunta a B*: sus identidades no son automáticamente L.
+
+7. .cache/r80_polarity/recovery_v1/mounts/casmi26-extlib/
+   ext_meta.parquet: 7,120,766 bytes; 200,724 filas.
+   Columnas: inchikey14, normalized_smiles, adduct, ionization_mode,
+   instrument_type, precursor_mz, formula.
+   ext_mass.parquet: 7,979,821 bytes; 144,924 filas.
+   Columnas: inchikey14, normalized_smiles, mono_mass, formula.
+   ext_mz.npy y ext_in.npy: 102,770,816 bytes cada uno; shape (200724,128),
+   dtype float32, leídos sólo mediante cabecera/mmap en modo lectura.
+   Son espectros representados con 128 posiciones; no equivalen a conservar
+   todos los picos originales. No se verificó aquí orden de filas, padding,
+   unidades ni procedencia por registro; deben comprobarse antes del cruce L.
+   Esta biblioteca también está accesible a B*: no es una nueva reserva natural.
+
+FUENTES REMOTAS/CIERRE DE B* — EVIDENCIA DISPONIBLE, NO DESCARGAS NUEVAS
+
+submissions/public_best_20261116/selected_source/dependency_versions.json
+conserva el inventario API consultado el16nov22:57UTC, con disponibilidad,
+versiones y licencias reportadas. No demuestra equivalencia entre versiones
+actuales y las que produjeron el score histórico. El código seleccionado es
+mathleteutd/casmi26-0-492-test-set-network-rerank, versión API7.
+
+kernel-metadata.json declara diez datasets y el kernel de pesos v80:
+  samartalwar/casmi-2026-spectral-library-massbankharmonized
+  sanpier/casmi-spectrum-model-v1
+  dmitriigluzdov/casmi26-fold-safe-fpnet
+  dmitriigluzdov/casmi26-natural-product-knowledge-table
+  dmitriigluzdov/casmi26-natural-product-panel-benchmark
+  dmitriigluzdov/casmi26-pubchem-popularity-prior
+  dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+  takumuhata/casmi26-extlib
+  sanpier/catalogue-experiment-saner
+  metric/rdkit-2026-3-3-wheel
+  kernel: popwenman/casmi26-scorer-train-v80
+
+No todos esos árboles están disponibles completos en los dos mounts locales
+inspeccionados. research/b416/inventories contiene listados históricos de
+PubChem-tier, pools, ChEBI/LipidMaps, COCONUT y otros assets; esos listados
+no equivalen a sus datos. research/b416/external contiene algunos paquetes
+públicos, pero no se abrieron modelos ni se atribuyó a ellos exposición ausente.
+
+El inventario API de la NP knowledge table declara LOTUS y referencias
+MassBank/MoNA/GNPS. Esas estructuras también cuentan en C y L si son
+accesibles, aunque no figuren en las primeras25 respuestas ni en pool_meta.
+Falta cerrar y fijar por hashes el conjunto de estructuras/referencias
+efectivamente accesibles, incluidos intermedios y bibliotecas suplementarias.
+rank_train.npz/sim_rank_rows_nofp.npz conservan una cuestión de procedencia
+pendiente en los informes; no se investigaron sus contenidos en esta operación.
+
+Actualización coordinada: B* se consultó por API el17nov00:04:51UTC y seguía
+RUNNING, sin error reportado; consta en RUN_STATUS.json. El inventario de
+fuentes no ejecutó esa consulta. La ejecución técnica no establece un nuevo
+MRR ni pasa G0; su auditoría final sigue pendiente.
+
+ENTORNOS Y RECURSOS OBSERVADOS
+
+Intérprete usado para esta preparación:
+  C:\Kaggle\CASMI 2026\.venv\Scripts\python.exe
+  CPython3.12.15; pyarrow25.0.1; numpy2.5.3; pandas3.0.6; RDKit2026.3.3.
+  Torch no se encuentra en este entorno. No se importó ninguna biblioteca GPU.
+
+Entorno histórico conservado, sólo identificado aquí:
+  C:\Users\Arturo\Documents\Codex\2026-10-04\https-github-com-arturo-ga-https\work\rsna-active\.venv
+  La inspección previa leyó su versión Torch2.11.0+cu128 y verificó python.exe.
+  No se ejecutó ni se modificó; su funcionamiento GPU/portabilidad queda pendiente.
+  No confundir reutilizar un intérprete con reutilizar pesos propios retirados.
+
+También existe C:\Kaggle\CASMI 2026\.cache\casmi-gpu con pyvenv.cfg Python3.12.
+En esta lectura no apareció torch/version.py; puede ser preparación concurrente.
+No asumir instalación terminada ni modificarlo desde esta subtarea.
+
+Espacio libre medido: 101,001,637,888 bytes =94.065GiB.
+La ampliación fija hasta40GiB de trabajo nuevo y mantener≥30GiB libres antes
+del SSD nuevo. Es suficiente para índices de identidades y manifiestos compactos;
+no justifica descargar todos los raw MSn ni duplicar el train. Los2TB y Ryzen/RAM
+son capacidad futura no verificada. Este informe no cambia presupuesto Runpod.
+
+BLOQUEOS CONCRETOS DE G0
+
+1. Cierre incompleto del catálogo/bibliotecas B*: un resultado no presente en
+   COCONUT o en el pool histórico puede seguir estando en PubChem/LOTUS/ChEBI,
+   una biblioteca externa o candidatos intermedios. C no está certificado.
+2. No hay aún una fuente externa nueva seleccionada, versionada y cruzada
+   contra ese cierre. No se ha contado C∩T∩L natural ni su diversidad.
+3. T de profesores/pesos públicos e intermedios heredados no está cerrado.
+   DESCONOCIDO no debe codificarse como AUSENTE. La salida viable es un
+   brazo nuevo con datos trazables, no volver a entrenar modelos retirados.
+4. Falta un mecanismo opaco de exclusión de paneles protegidos/ya observados
+   que pueda consumirse sin abrir sus etiquetas. Ningún candidato de panel
+   se ha elegido mientras esta condición siga pendiente.
+5. Los key/inchikey14 de fuentes distintas no deben mezclarse sin comprobar
+   su contrato de normalización oficial. El historial R60 ya mostró diferencias
+   entre representación y equivalencia; el hash de un archivo no las corrige.
+6. Fuente e instrumento están confundidos en timsTOF/Enveda. Un panel nuevo
+   de otra fuente no demuestra automáticamente transferencia al test oculto.
+
+SIGUIENTE OPERACION EJECUTABLE RECOMENDADA — CPU, SIN GPU
+
+Preparar bajo el protocolo G0 un INVENTARIO DE CIERRE, antes de cualquier
+índice masivo o selección de consultas. Un script nuevo debe aceptar una
+allowlist explícita de archivos públicos, usar sólo metadatos y producir:
+  a) fuente/version/ruta/tamaño/esquema/rol de cada catálogo y biblioteca;
+  b) columnas que contienen estructuras, identidades, picos y procedencia;
+  c) recursos declarados por B* que faltan localmente y dónde se consultarán;
+  d) estado de exposición de cada componente: documentado o desconocido;
+  e) exclusiones protegidas requeridas, sin abrirlas ni imprimir sus claves.
+
+Primera ejecución: CPU1, sin red ni GPU, tope30min, RAM≤2GiB y salida≤10MiB.
+Se espera que el inventario de archivos conocidos tarde segundos/minutos;
+el tope es operativo, no una estimación medida de un futuro programa.
+No hacer hash completo de decenas de GB ni normalizar estructuras en este paso.
+Detener con lista de faltantes si el cierre requiere archivos no disponibles;
+no sustituirlos silenciosamente por el pool histórico o por masas sin SMILES.
+
+Después, y como operación distinta, acordar un manifiesto compacto de
+identidades de B* desde los assets públicos realmente montados, validar el
+contrato oficial con ejemplos públicos no reservados y congelarlo. Sólo con
+ese universo y las exclusiones opacas preparar un censo de una fuente externa
+no incorporada: primero metadatos/licencia/procedencia, luego intersecciones
+agregadas C/T/L y familias, sin entregar etiquetas al modelo/generador.
+
+Una fuente externa nueva puede resultar completamente cubierta por los
+catálogos. Ese resultado cierra la candidatura de esa fuente; no habilita
+renombrar exclusiones artificiales como novedad natural. Si no hay soporte
+suficiente, G0 debe informar el alcance reducido y buscar otra fuente antes
+de gastar en entrenamiento. Los objetivos de≥100 casos/≥4 familias siguen
+siendo aspiraciones del cronograma, no cifras verificadas por este inventario.
