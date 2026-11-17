@@ -1,0 +1,45 @@
+{
+  "reviewed_utc": "2026-11-17T01:37:07.604031+00:00",
+  "status": "static_chemistry_and_scoring_review_pass",
+  "protocol_sha256": "580fd378b886aebc637c43649a0eb76f12be90541d810cc13118e5568151639e",
+  "code_snapshot_sha256": "88f57d7f37411a0d6153bd77d456cfebe88473fce7d26203e08be32bd922e096",
+  "critical_functions": [
+    "add",
+    "assign_options",
+    "counterpart",
+    "decision",
+    "exclusivity",
+    "glu_mapping",
+    "inventory",
+    "normalize",
+    "partition",
+    "reconstruct_parent",
+    "score_arm",
+    "trial"
+  ],
+  "critical_functions_ast_sha256": "2beffd497910a4243532b121ec37da1fbea298e5a2534fe7d360b15afb1f8453",
+  "review_type": "read-only source and prior fixed structures; no SL03 execution by reviewer",
+  "findings_material": [],
+  "pre_execution_conditions": [
+    "Pin RDKit2026.03.3 with assertion; already confirmed active environment",
+    "Complete root-requested synthetic assignment/gate checks without changing frozen chemistry/scoring rules"
+  ],
+  "approved_scope": "One-cut Glu stoichiometric carbocation envelope; no validated CID mechanism or general site identification claim",
+  "checked": [
+    "Signed element differences preserve negatives",
+    "Exact ion+neutral precursor elemental balance and explicit hydrogen accounting",
+    "Charge+1/0 and zero radical sanitized graphs",
+    "Gly tautomer normalization independent of scores with direct metric equivalence",
+    "Reconstructed parent graph and mapped counterpart partition",
+    "AA residue difference required for joint support",
+    "Formula/mass collisions excluded before scores; one-to-one matching",
+    "Conservative minimum distinct cut families",
+    "Fixed adduct channels, aggregation and null controls"
+  ],
+  "limitations": [
+    "Gly dehydration counterpart is algebraic formula compatibility only",
+    "Exclusive only within this limited inventory",
+    "Negative result cannot exclude CID connectivity information outside the model",
+    "Known retrospective cases; freezing does not make experiment blind"
+  ]
+}

@@ -1,0 +1,146 @@
+SL03 / E02: falsacion de un juez limitado de conectividad local
+2026-11-16. Protocolo previo a puntuar inventarios contra espectros.
+
+ALCANCE
+Dos pares Met/Gly y cuatro vistas ya observados en SL01/SL02. Seleccion posthoc
+conocida; no panel ciego ni inferencia de generalizacion. Cortes de grafo son
+un diagnostico conocido, no algoritmo novedoso. Este experimento pregunta si
+particiones locales exclusivas, junto con su contraparte en el padre, aportan
+evidencia de sitio que el parecido global y reconocer AA no aportan.
+No entrenar; no usar R77, otras reservas, GPU, nube ni nuevas estructuras.
+
+CASOS FIJOS
+Met R10Q_65b04a7d752eebf0e33f: UQPQIRGNAGAUEP / WVKLQKJFDAQFSA;
+padre ZDFLHZVTXWIGQV, fila1369489, [M+H]+, una vista.
+Gly R10Q_fe47b6e206248f76469d: LWLKRYQQMUAOPP / RAHDFOOCLQOHGB;
+padre MHOZNCAVRHAOKT, fila1260112, [M-H2O+H]+, tres vistas.
+Datos completos de results/query_rows.json y reference_rows.json de SL02;
+productos exactos de candidate_scores.json SL01. Conservar SMILES originales.
+El otro padre congelado es el control de analogo intercambiado; misma formula,
+no estructura aleatoria ni control independiente de toda la biblioteca.
+
+NORMALIZACION Y ATOMOS
+En una copia transformar BA-C(OH)=N-Glu a BA-C(=O)-NH-Glu, sin elegir tautomero
+por score. Verificar formula elemental, carga, cero radicales y metric_key
+de la implementacion local del contrato publicado de metrica iguales antes/
+despues. Si falla, detener y registrar intento tecnico.
+Mapear el esqueleto Glu carboxiloalpha--Calpha--Cbeta--Cgamma--carboxilogamma;
+exactamente una carboxamida AA y un COOH libre en sus extremos. Etiquetar todos
+los atomos de AA mediante su componente tras cortar el enlace amida nuevo.
+Reconstruir el padre por retirar esa AA y restaurar OH en el carbonilo; validar
+isomorfismo exacto de grafo normalizado con padre congelado, ademas de su clave.
+Conservar mapeo de los carbonos para comparar la MISMA particion en el padre.
+
+INVENTARIO QUIMICO FIJO
+Solo un corte a la vez en los cuatro enlaces C--C de ese camino Glu; enlaces
+simples no anillo. Ambas orientaciones de cada corte: el carbono expuesto del
+ion recibe carga+1 y conserva los H originales; el otro componente, neutro,
+recibe el H del precursor [M+H]+. Fijar H explicitos ANTES del corte.
+Exigir estructuras saneadas, cero radicales, carga ion+1/complemento0 y suma
+VECTORIAL exacta de todos los elementos ion+complemento = molecula+H.
+Es una envolvente de carbocationes compatible estequiometricamente, no una
+afirmacion de que esos canales ocurran o de sus intensidades en CID.
+No cortes dobles, cortes de anillos, iones b/y, extensiones +/-H, perdidas CO,
+H2O/CO2 del QUERY ni reglas de piroglutamato sin mecanismo independiente.
+Se usa la misma regla en el padre con el mismo enlace/orientacion mapeados.
+En una particion que retiene toda AA, exigir diferencia vectorial exacta
+ionQuery-ionPadre=AA-H2O. Contrapartes sin AA no son soporte de sitio nuevo.
+
+MASAS Y EXCLUSIVIDAD
+Masas monoisotopicas exactas, restar masa de electron para carga+1. Todas las
+queries son [M+H]+. Tolerancia absoluta0.01Da; sin optimizar ppm ni umbrales.
+Deduplicar por vector de formula y carga ANTES del score, conservando todas
+las procedencias de corte. Excluir del brazo exclusivo formulas compartidas
+entre los dos sitios y cualquier masa cuya ventana +/-0.01Da se solape con
+una ventana de la otra candidata (distancia<=0.02Da). Reportar comunes aparte.
+Exclusividad SOLO bajo este inventario; otro mecanismo puede dar misma formula.
+Antes de puntuar verificar tambien que ventanas de formulas exclusivas de una
+misma candidata no se solapan; si falla, abortar sin adaptar el inventario.
+Usar todos los picos finitos positivos por debajo de precursor-0.5 de SL02.
+Inventarios/controles se recortan al rango (0, precursor-0.5); no top16 ni1%.
+
+BRAZOS Y PUNTUACION FIJOS
+G: evidencia generica de formulas exclusivas sin padre, asignacion1a1 ion/pico.
+J: evidencia conjunta requiere pico query exclusivo, ausencia de pico a esa
+MISMA masa en el padre, y pico contraparte de la MISMA particion mapeada.
+Enumerar asignaciones maximas de suma de intensidad query, sin reutilizar
+pico query, formula ni pico del padre. Dos filas de exactamente la misma masa
+observada cuentan como una sola evidencia, tambien en padre. Empates: orden
+lexicografico de indices.
+Intensidad normalizada por SUMA de todos los fragmentos query, no por maximo.
+Score de cada candidata = intensidad cubierta / longitudDa de UNION de todas
+sus ventanas exclusivas recortadas al rango; si longitud0, score0/abstencion.
+Reportar tambien suma sin corregir, #formulas, #ventanas y longitud, numero de
+picos y enlaces, ventanas de contraparte y picos disponibles en el padre.
+La normalizacion por ventanas corrige oportunidad geometrica, no produce
+probabilidad ni elimina densidad desigual de picos/errores quimicos.
+
+ADUCTO DEL PADRE
+Met: J usa el ion de la particion nativa del padre, sin shift de precursor.
+Gly: separar J_intacto y J_deshidratado. El segundo resta H2O al VECTOR del ion
+padre solo si no produce elementos negativos. Es envolvente de compatibilidad
+de masa para el ion precursor deshidratado, NO un grafo/mecanismo adicional
+validado y NO nuevas perdidas del query. No restar75Da indiscriminadamente.
+J_Gly = (J_intacto + J_deshidratado)/2, fijado antes de puntuar; no elegir mejor.
+Un canal nulo no invalida el otro; margenes de signos opuestos obligan abstenerse.
+Aplicar reglas del aducto de la referencia tambien al padre intercambiado.
+En intercambio, Met usa los DOS canales del espectro padre Gly deshidratado
+y Gly usa SOLO el canal intacto del espectro padre Met. No mantener ni elegir
+la envolvente original. Este control no es un nulo igualado en distribucion;
+registrar canales y oportunidades de contraparte de cada brazo.
+
+VISTAS Y CONTROLES
+Met: una vista. Gly: promedio igual de sus tres scores por candidata/brazo,
+incluyendo vistas sin evidencia. Una molecula, no tres observaciones libres.
+Reportar resultados por vista, ambos canales de Gly y agregados de molecula.
+Controles desplazados: offsetsDa exactamente
+-5.117,-3.173,-2.231,-1.619,-1.113,-0.827,-0.613,-0.419,-0.271,-0.137,
++0.137,+0.271,+0.419,+0.613,+0.827,+1.113,+1.619,+2.231,+3.173,+5.117.
+Mover conjuntamente masas query y sus contrapartes padre por mismo offset;
+aplicar tambien veto directo al centro query desplazado. Mantener asignacion,
+canales y agregacion. Recalcular ventanas/longitudes tras recorte y guardar
+oportunidades de TODOS los controles; no seleccionar seed/shift favorable.
+Intercambiar los dos padres fijos, manteniendo inventarios query y particiones
+de su propio padre estructural como hipotesis, pero contrastando contra el
+espectro del otro padre. No regenerar inventario para favorecer al control.
+Los20desplazamientos son controles de falsacion, NO p-valores ni significancia.
+
+GATE GO / ABSTENCION, ANTES DE VER SCORES
+Comparar las dos candidatas por margen agregado J. Empate o ningun soporte:
+abstenerse. GO provisional de ESTE caso solo si se cumplen TODOS:
+1) margen observado absoluto > maximo margen absoluto de20shifts de J;
+2) margen observado absoluto > margen absoluto con padre intercambiado;
+3) al menos dos picos/fomulas distintos de la ganadora, atribuibles a al menos
+   dos enlaces distintos en una misma vista y canal. Para formulas con varios
+   cortes posibles, usar MINIMO numero de enlaces requerido por sus anotaciones,
+   no contar dos veces una masa o ambas orientaciones del mismo corte;
+4) Gly: al menos dos de tres vistas dan margen del mismo signo; ninguna da
+   signo opuesto. Margenes agregados de sus dos canales tampoco pueden oponerse.
+La regla es identica para los dos candidatos y todos los controles. Reportar
+Todos los margenes de controles entran a la comparacion SIN filtrar por gate
+de soporte; su elegibilidad se registra aparte. Los gates numericos1/2 son
+exclusivamente decisiones real-vs-controles, no comparar cada shift consigo
+mismo. Asignacion, normalizacion y soporte se aplican igual a real/controles.
+G aparte; NO usar G para rescatar un J fallido. Ningun ajuste despues del nulo.
+Informar si G separa ya el mismo par: un J favorable no prueba por si solo
+aporte incremental frente al brazo generico, y no exigir scoreJ>G (subconjunto).
+Un GO justificaria revisar anotaciones/mecanismos competidores y ampliar solo
+desarrollo retrospectivo; no basta para proclamar sitio, novedad o mejoraLB.
+Un nulo descarta este juez de un corte; no prueba que MS/MS carezca de informacion.
+
+CONGELACION, VALIDACION Y RECURSOS
+Revisar protocolo/codigo con columns antes de ejecutar. Congelar inventario,
+predicciones, scores y gates con hashes ANTES de volver a asociar las respuestas
+R10 conocidas. Declarar expresamente que casos/verdades ya eran conocidos.
+Tests relevantes: balance elemental/carga/radicales de cada corte, equivalencia
+amida/imidato, padre reconstruido isomorfo, todas particiones AA conservadas,
+asignaciones sin reuso, colisiones excluidas, scores inalterados por invertir
+el orden de las dos candidatas e inventarios deterministas. Prueba sintetica
+positiva del gate con dos picos/dos cortes/contrapartes fijados a mano; duplicar
+una masa observada frente a dos formulas solapadas no debe fabricar dos apoyos.
+Fijar RDKit2026.03.3 antes de puntuar. Ningun score de intensidad
+corregido por oportunidades es coseno: puede superar1 y se etiqueta como tal.
+Guardar intento tecnico si falla; no cambiar reglas por resultados.
+CPU1 por afinidad, <=600s CPU, RSS<1900MiB. Sin GPU/nube/gastos/git.
+Salidas: protocolo, run.py, manifest, inventario/formulas, scores por vista y
+control, predicciones congeladas, resumen post-freeze, tablas y RESULTS.txt.

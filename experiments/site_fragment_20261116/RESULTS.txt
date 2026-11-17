@@ -1,0 +1,159 @@
+SL03: resultado negativo del juez de conectividad de un corte local
+2026-11-16. Dos pares retrospectivos ya observados, cuatro espectros query.
+
+DECISION
+ABSTAIN en Met y Gly. No hay evidencia suficiente para seleccionar el sitio
+de enlace con el juez conjunto preespecificado. No se ha demostrado mejora
+Top1, identificacion de sitio, novedad molecular ni ganancia en leaderboard.
+Se cierra ESTE juez de un corte sin cambiar pesos, masas, cortes o controles.
+Un nulo no implica que el MS/MS carezca de informacion de conectividad.
+
+HALLAZGO NUEVO Y CONCRETO
+El brazo generico G encuentra un pico compatible con C5H8NO3+ y favorece Gly
+gamma en dos vistas. Pero un pico a la misma masa aparece en el padre, que no contiene
+el nuevo Gly: por tanto no es un marcador exclusivo del nuevo sitio. El brazo
+conjunto J lo veta, tal como establecia el protocolo antes de puntuar.
+Este es un ejemplo medido de por que exclusividad en una lista restringida
+de fragmentos teoricos no equivale a exclusividad estructural experimental.
+No demuestra que ese ion nunca pueda ser informativo por intensidades o
+condiciones de adquisicion; esas hipotesis no se probaron aqui.
+
+DISENO EJECUTADO
+Para cada uno de cuatro productos se normalizo la representacion amida/imidato
+sin cambiar formula, carga ni clave de la implementacion local del contrato
+publicado de metrica. Las dos formasGly requirieron el cambio BA-C(OH)=N-Glu
+a BA-C(=O)-NH-Glu; las dos Met ya eran amidas. No se escogio forma por score.
+Se reconstruyo el padre retirando AA y restaurando OH; coincidencia exacta del
+grafo normalizado con la referencia congelada, con los carbonos Glu mapeados.
+
+Se cortaron, por separado, cuatro enlaces C-C del camino de cinco carbonos Glu.
+Ambas orientaciones: carbocation con H originales y complemento neutro que
+recibe el H de[M+H]+. Todas las particiones saneadas, sin radicales, cargas+1/0,
+balance vectorial exacto ion+neutral=molecula+H. No cortes de anillos/dobles ni
+perdidas adicionales del query, ionesb/y o reglas escogidas tras ver resultados.
+La particion de contraparte usa el MISMO corte/orientacion en el padre mapeado;
+cuando retiene AA, la diferencia elemental es exactamente AA-H2O.
+
+Esta envolvente describe particiones estequiometricas, NO canales CID ni
+probabilidades de fragmentacion demostrados. Enumerar cortes es un diagnostico
+conocido; no se presenta como un algoritmo nuevo. La pregunta fue si aportaba
+evidencia de sitio al exigir exclusividad y concordancia con el padre.
+
+INVENTARIO Y OPORTUNIDADES
+Cada producto:8formulas distintas,4compartidas con su regioisomero y4exclusivas
+dentro de este modelo. Ninguna exclusion adicional por colision de ventanas
+entre formulas diferentes; ventanas exclusivas internas tambien separadas.
+Los cortes de extremos aportan las formulas compartidas; los exclusivos vienen
+de los dos cortes internos Calpha-Cbeta y Cbeta-Cgamma.
+
+Masas m/z exclusivas, carga+1:
+Met alpha UQPQIRGNAGAUEP: 59.012756,73.028406,579.346235,593.361885.
+Met gamma WVKLQKJFDAQFSA:190.053241,204.068891,448.305750,462.321400.
+Gly alpha LWLKRYQQMUAOPP:59.012756,73.028406,505.327214,519.342864.
+Gly gamma RAHDFOOCLQOHGB:116.034219,130.049870,448.305750,462.321400.
+
+Para cada candidata/vista/control hay4oportunidadesquery y union de ventanas
+aproximadamente0.08Da (4x0.02Da), salvo redondeo de coma flotante. Dos de las
+cuatro particiones exclusivas retienen AA y habilitan contraparte conjunta:
+union de ventanas de contraparte aproximadamente0.04Da por canal. Los offsets
+fijados no recortaron estas ventanas. Estos numeros se guardan por comparacion.
+Un score es fraccion de intensidad query cubierta dividida por0.08Da; su unidad
+es Da^-1, NO es coseno ni probabilidad y puede superar1 legitimamente.
+
+RESULTADOS POR VISTA
+El denominador de intensidad es la suma de TODOS los fragmentos query finitos
+positivos por debajo de precursor-0.5Da; no top16, ni normalizacion por maximo.
+
+Caso/vista   G_alpha   G_gamma   Fraccion cubierta gamma   J_alpha J_gamma
+Met0         0         0             0                      0       0
+Gly0         0         1.111668      0.08893343              0       0
+Gly1         0         1.017245      0.08137956              0       0
+Gly2         0         0             0                      0       0
+
+Gly se agrego como promedio igual de sus3vistas, incluidos los ceros:
+G_gamma=0.70963748Da^-1 y fraccion media cubierta0.0567709984; G_alpha=0.
+Las tres vistas son una molecula, no tres pruebas independientes.
+Met no produjo coincidencias exclusivas. Las cuatro formulas compartidas de
+este inventario tampoco dieron matches en ninguna vista: esto no significa
+ausencia general de fragmentos comunes, que SL02 ya habia medido.
+
+El unico ion exclusivo compatible observado es C5H8NO3+, teorico130.04986955:
+- Glyvista0:130.04980469,8.893343% de intensidad de fragmentos.
+- Glyvista1:130.04974365,8.137956% de intensidad de fragmentos.
+- Referencia padreGly:130.0501; tambien coincide en el padre intercambiado.
+G le asigna una unica formula y UN unico corte interno. Nunca hubo dos picos
+y dos enlaces distintos en una misma vista; repetirlo entre vistas no duplica
+la evidencia de conectividad. J lo veta por su presencia directa en padre.
+
+ADUCTOS Y CONTROLES
+Todas las queries son[M+H]+. PadreMet:[M+H]+. PadreGly:[M-H2O+H]+.
+J_Gly usa promedio fijo de canales intacto y deshidratado, ambos guardados:
+los dos fueron0 en todas las vistas. El segundo canal solo prueba compatibilidad
+algebraica de formula padre-H2O; no es un mecanismo/grafo adicional validado.
+No se uso el delta de precursores75.034 como si fuese residuoGly57.021.
+
+Los20desplazamientos fijos y el padre intercambiado produjeron J=0 para ambas
+candidatas en los dos casos. Por tanto el margen real0 no supera controles0.
+Son controles de falsacion, no un nulo aleatorio calibrado ni p-valores.
+Al intercambiar padres, Met usa dos canales porque recibe el espectro del padre
+deshidratado; Gly usa uno porque recibe el padre intacto. Se conservaron todos
+los canales y se reportaron; no es un control igualado en distribucion.
+
+Como contexto, el brazo generico de controles si tuvo matches accidentales:
+Met offset+0.827: margenalpha-gamma+0.17278517Da^-1;
+Gly offset+0.613:-0.04982974 y+2.231:+0.04826391Da^-1.
+Los demas margenesG de shifts fueron0. No se selecciono un offset favorable.
+Aunque el G real favorece la respuestaGly conocida, no demuestra aporte nuevo
+de J: J queda0, falla el soporte de dos cortes y no produce una llamada.
+
+VERIFICACION Y FRONTERA DE ETIQUETAS
+64registros de particion query/padre en inventario (32+32), con formulas/carga
+balanceadas; la repeticion para comprobar determinismo ejecuta mas calculos,
+no mas experimentos ni mas ejemplos independientes.
+RDKit fijado2026.03.3; transformacion tautomerica y padre reconstruido validados.
+Asignacion exacta de pequenas tripletas sin reusar formula, pico o valor m/z
+observado identico en query/padre. Invertir el orden de candidatas conserva
+scores y cambia solo el signo del margen. Longitudes de ventanas explicitas.
+
+Prueba positiva sintetica, fijada a mano ANTES de datos:dos picos/dos cortes,
+0.8de intensidad y score20Da^-1, GO para A; los controles no tienen soporte.
+Prueba adversarial:dos formulas/cortes y dos filas de la MISMA masa observada;
+solo una evidencia puede usarse, resultadoABSTAIN. No es fallo de un gate que
+jamás pueda activarse. Son pruebas del motor, no evidencia quimica real.
+
+Inventario congelado antes de puntuar. Predicciones/scores/gates congelados
+antes de volver a asociar respuestasR10 ya conocidas; hash de labels guardado
+despues. Esta frontera es de auditoria, NO convierte casos conocidos en ciegos.
+Respuestas historicas:Metgamma/Glygamma. Predicciones finales:ninguna en ambos.
+
+DECISION DE CONTINUACION
+No ampliar este juez con mas pesos, ventanas ajustadas o candidatos tras ver
+este nulo. Una siguiente hipotesis necesitaría mecanismos competidores capaces
+de explicar tambien130.05 en el padre, y evidencia de al menos otra particion
+o relacion medible. Aqui no se inicio esa ampliacion ni se entreno un modelo.
+CE sigue faltante, ambas parejas fueron elegidas por resultados anteriores y
+el inventario es estrecho. La ausencia de sus iones no refuta otras perdidas,
+reordenamientos, diferencias de intensidad o informacion de adquisicion.
+
+RECURSOS Y ARTIFACTOS
+Una sola ejecucion cientifica correcta:2.0625sCPU,2.125spared,RSSobservado52.199MiB,
+afinidad1CPU. Sin GPU,nube,gasto,instalaciones,git o nuevas reservas. Ningun
+intento de analisis fallo. Las pruebas sinteticas estan incluidas en ese tiempo.
+44trials a nivelmolecula (real+20shifts+swap por caso),88vistas evaluadas;
+656filas de scores_compact.csv. No son44moleculas ni88observaciones independientes.
+PROTOCOL.txt y run.py permanecen sin cambios desde la corrida congelada.
+
+results/inventories.json:formulas/grafos/mapeos, balance y exclusividad.
+results/scores_compact.csv:todos scores, oportunidades, canales y controles.
+results/predictions.json, summary.json y VERIFICATION.json:decisiones y auditoria.
+results/SYNTHETIC_TESTS.json:positivo y duplicacion adversarial.
+results/MANIFEST.json, INVENTORY_FREEZE.json, PREDICTIONS_FREEZE.json:hashes.
+El detalle completo results/trials.json se conserva LOCAL en esta carpeta;
+se omite del push por repeticion/tamano, conservando hash y salida compacta.
+Reproducirlo desde la raiz con datos originales locales:
+.venv\Scripts\python.exe -B -X utf8 experiments\site_fragment_20261116\run.py
+
+SHA256 inventario:43e9a52dd90ee5e7207de0d18be32c3c7f6a71691bf042b80a482c214ad60b96
+SHA256 predicciones:149ea4d0b5208ac0648899761262d6b09cf1dcaa369dd19515038ec730303c9c
+SHA256 trials local:20a238671b51dbaaaa852a4d2f4db63ee13fadcc98c2b1f3cb6ccf7a3253a563
+SHA256 summary:0f52ee757849fe561e290e207712e0190cc381b987fbb6dcfd5a71dc0f5d7823

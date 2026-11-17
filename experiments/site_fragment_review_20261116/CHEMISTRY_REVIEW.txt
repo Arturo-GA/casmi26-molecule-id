@@ -1,0 +1,129 @@
+SL03 — revisión química independiente previa a ejecución
+16 noviembre 2026 CDMX / 17 noviembre UTC.
+Alcance: cuatro estructuras congeladas de SL01 y propuesta de protocolo SL03.
+Sin etiquetas nuevas, normalización masiva, entrenamiento ni cálculos sobre
+espectros. Se inspeccionaron los SMILES de las cuatro candidatas ya conocidas.
+El revisor no conoce aquí un resultado SL03 ni selecciona reglas por aciertos.
+
+CONCLUSIÓN DE LA PROPUESTA
+Es defendible un ensayo pequeño de ENVOLVENTE ESTEQUIOMÉTRICA de un corte C–C
+en el espaciador Glu, con carbono cargado +1 de un lado y complemento neutral
+que incorpora el H del precursor. Su validez depende de conservación elemental
+exacta, carga, ausencia de radicales y grafos saneados. Esto NO demuestra
+que la escisión tenga una barrera accesible ni que ese carbocatión sobreviva
+durante CID. Un resultado negativo descarta este juez limitado, no E02 ni
+la existencia de información de conectividad en el espectro completo.
+
+ESTRUCTURAS OBSERVADAS Y REPRESENTACIÓN
+Met: UQPQIRGNAGAUEP es α; WVKLQKJFDAQFSA es γ.
+Gly: LWLKRYQQMUAOPP es α; RAHDFOOCLQOHGB es γ.
+Aquí α/γ nombran el carboxilo de Glu al que se añade el aminoácido; no son
+etiquetas de qué estructura es verdadera. Ambos miembros de cada par tienen
+la misma fórmula y el mismo bloque AA, por construcción.
+Los cuatro compuestos tienen el nitrógeno de Glu acilado por el ácido biliar.
+Por tanto NO son simplemente H-Glu-AA con NH2 libre en el extremo de Glu.
+
+En los SMILES congelados, Met representa BA-C(=O)-NH-Glu, mientras Gly escribe
+el tautómero BA-C(OH)=N-Glu. Un detector exclusivo de C(=O)-N introduciría un
+sesgo de representación al omitir esa unión en Gly. Una conversión explícita
+del tautómero a amida es admisible en una COPIA para fragmentación, conservando
+átomos, fórmula, carga y correspondencia de átomos, sin consultar picos.
+Conservar texto/hash originales; verificar la clave de métrica calculada
+directamente antes/después. Si difiere, detener y diagnosticar; no heredar una
+clave de otra serialización. El criterio no debe depender del score resultante.
+
+QUÉ CORTES PUEDEN APORTAR DIFERENCIAS
+La nueva unión amida C(O)-N-AA separa las mismas composiciones de AA y BA-Glu
+en ambos isómeros. Cortar la unión BA-Glu también deja los mismos balances
+de composición BA y Glu-AA. Incluso cortar ambas amidas no localiza por sí
+solo el carboxilo amidado mediante fórmulas: los bloques son comunes.
+Puede existir información en intensidades o fragmentación secundaria de
+estos iones isoméricos, pero el cálculo de masas de esos bloques no la modela.
+
+Un corte Cα(Glu)-Cβ(Glu) cambia la partición elemental: en α, el AA queda en
+el lado unido al núcleo BA; en γ, queda en el lado de la cadena lateral.
+Los otros cortes C–C del camino entre los dos carbonilos ofrecen particiones
+análogas. Son candidatos de observabilidad bajo la regla; no iones asignados.
+Dos cortes permitirían fragmentos internos adicionales, pero también más
+fórmulas oportunistas y decisiones de transferencia de H/carga. No incluirlos
+en este primer ensayo sin un mecanismo/conservación preespecificados.
+
+FRONTERA DE BALANCE QUE NO DEBE OMITIRSE
+Capear independientemente ambos extremos con H y luego protonar un producto
+no conserva automáticamente [M+H]+: puede inventar hidrógenos. Es obligatorio:
+1. Fijar explícitamente los H originales antes de editar el grafo.
+2. Para cada orientación de un corte C–C, conservar esos H en el fragmento
+   catiónico y poner +1 en el C expuesto; en el complemento añadir exactamente
+   el H del precursor al otro C expuesto y conservar carga cero.
+3. Afirmar igualdad vectorial, elemento a elemento:
+   fórmula(ion,+1) + fórmula(complemento,0) = fórmula(molécula neutra)+H.
+   Comprobar carga total+1, conteos no negativos y cero electrones radicalarios
+   en ambos grafos saneados. No basta igualdad de masa aproximada.
+4. Guardar fórmulas de ambas partes y el enlace/orientación que las produce.
+   La masa del ion se obtiene con carga/electrón correctos; no añadir otro H.
+
+Un carbocatión de carbono alifático primario puede pasar estas comprobaciones
+y ser un canal poco favorable. Saneamiento/estequiometría son necesarios,
+no suficientes para plausibilidad energética ni para asignar abundancia.
+No añadir libremente ±H, pérdidas H2O/CO/NH3 o ciclos según los picos vistos.
+
+CONTROLES CONTRA ESPECIFICIDAD ARTIFICIAL
+- Deduplicar por fórmula y carga antes de mirar el espectro; múltiples cortes
+  con la misma fórmula son anotaciones alternativas, no votos adicionales.
+- Quitar las fórmulas comunes a las dos candidatas y cualquier colisión de
+  masas dentro de la tolerancia fija, aunque las fórmulas sean diferentes.
+- Un pico observado sólo puede aportar una vez a la asignación. La prueba
+  de dos familias exige al menos dos picos/fórmulas distintos y dos enlaces
+  distintos; las dos orientaciones de un enlace no son dos familias. Una
+  masa con dos posibles anotaciones tampoco satisface esa condición sola.
+- Normalizar por oportunidades de coincidencia con ventanas de masa, además
+  de documentar intensidad cubierta. Reportar número de fórmulas y longitud
+  de la unión de ventanas; no favorecer el conjunto con más hipótesis.
+- Controles de desplazamiento fijados antes de puntuar, preservando o
+  recalculando oportunidades y límites del rango. Veinte controles son un
+  diagnóstico de especificidad, no un p-valor calibrado ni una validación.
+- Informar todas las vistas; fijar antes cómo se agregan. Las tres vistas Gly
+  no son tres moléculas independientes. No elegir una vista tras ver soporte.
+- «Exclusiva» sólo significa exclusiva bajo el modelo de un corte del Glu.
+  Otros cortes, pérdidas neutras, rearreglos o isomerizaciones no enumerados
+  podrían generar esa fórmula en la otra candidata o en el núcleo compartido.
+  Una coincidencia positiva requerirá revisar esas alternativas antes de
+  afirmar localización. No asignar estructura a una mera coincidencia de masa.
+
+METADATOS Y TRANSFERENCIA DE MECANISMOS
+Los queries son [M+H]+. La referencia Gly de SL02 era [M-H2O+H]+, de modo
+que delta≈75.034Da no era la adición simple de residuo Gly≈57.021Da. SL03
+debe usar el precursor de cada query para balance, no esa referencia como
+si fuera el mismo ion. CE no está disponible: no imponer orden por energía.
+
+La literatura apoya que α/γ-Glu pueden diferir en fragmentación, pero no
+permite importar una razón de intensidad universal a estos N-acil-Glu.
+Lloyd y colaboradores (1988) distinguieron enlaces mediante pérdida CO de
+iones B y razones B/A en FAB/activación colisional, dependientes de presión
+de celda. No es una validación directa de ESI-Orbitrap ni de estas estructuras.
+Fuente primaria: https://pubmed.ncbi.nlm.nih.gov/3390619/
+
+Harrison (2004) estudió CID de dipeptidos desprotonados H-Glu-X. Describe
+eliminación de aminoácido más marcada para el enlace γ y un ion atribuible
+a piroglutamato, además de experimentos MS3 con pérdidas de agua. La carga
+negativa, el N de Glu libre y el estudio MS3 difieren de nuestro caso. Esto
+motiva buscar mecanismos, no introducir esos iones como marcadores universales.
+Fuente primaria: https://pubmed.ncbi.nlm.nih.gov/14991682/
+
+Tsugawa y colaboradores (2016, MS-FINDER) separan reglas regulares de
+reorganización de H, excepciones y asignaciones sólo por fórmula; también
+reconocen procesos fuera de sus reglas. Sus clases no autorizan a llamar
+físicamente demostrado a todo fragmento de corte que cuadre en masa.
+Este artículo refuerza la separación entre balance, regla y mecanismo.
+Fuente primaria: https://doi.org/10.1021/acs.analchem.6b00770
+Texto del autor: https://pmc.ncbi.nlm.nih.gov/articles/PMC7063832/
+
+Wolf y colaboradores (2010, MetFrag) introducen fragmentación combinatoria
+con heurísticas y manejo de rearreglos. El recorte de un grafo es un modelo
+de anotación, no una enumeración exhaustiva de productos experimentales.
+Fuente primaria: https://doi.org/10.1186/1471-2105-11-148
+
+ESTADO DE REVISIÓN
+Recomendaciones comunicadas al implementador y a raíz ANTES del protocolo
+final y de la ejecución. Este archivo registra revisión de la propuesta;
+la inspección del protocolo final se documentará por separado cuando exista.
