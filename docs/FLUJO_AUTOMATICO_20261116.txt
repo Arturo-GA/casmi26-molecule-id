@@ -139,3 +139,27 @@ B5 ya inició sólo el diccionario con un límite total de fase1.000.000.000byte
 CPU1<=1200s/RAM<1.8GiB, sin GPU. Revisará el censo antes de leer IDs/status;
 fórmulas truncadas, desconocidas y errores se conservan como posibles casos.
 No hay nuevo alquiler, modelo, score ni apertura de reservas por esta fase.
+
+ACTUALIZACIÓN G0 — 17 NOVIEMBRE, 04:37 UTC
+B5 terminó el censo de105875489filas/202partes:257924posibles, de las cuales
+243514 tienen composición compatible y14410 conservan anotaciones desconocidas.
+No hay IDs fuera de rango. Se verificaron todos sus offsets, sin omitir excepciones.
+La lectura de SMILES completos requiere12972198bytes útiles; con gaps16384B,
+27598766bytes/10011peticiones. Descarga prevista con8peticiones concurrentes y
+CPU1, manteniendo1GBglobal de transferencia y todos los rangos bajo data/privado.
+Ningún censo de fórmula/offset demuestra todavía una coincidencia de identidad.
+B6 examinó31567de47480filas de los suplementos en su pasada original: cero
+coincidencias observadas,15913pendientesUNKNOWN al límiteCPU. Se conserva ese
+resultado incompleto. La estimación de coste fue baja: se autorizó completar
+exactamente el sufijo pendiente con el mismo helper, sin repetir el prefijo,
+en una etapaCPU1<=3600s,0descargas. Enmienda separada, sin borrar el límite original.
+La canonicalización completa posterior B5 tiene una asignaciónCPU1<=7200s,
+incluidos transporte/curación/validación nuevos. El censo y offsets anteriores
+conservan sus58.265625s medidos y su protocolo1200s. No cambian filas, métrica,
+selección o techo de bytes. Son ampliaciones de cálculo local, no variantes
+de modelo ni gasto rentado. Ver las enmiendas CPU en los dos experimentos.
+B7 está recorriendo2061923registros de ocho catálogos locales. Calcula composición
+desde el SMILES original y canonicaliza los compatibles/fallback, sin depender
+de fórmulas almacenadas. TopeCPU1800s propio y watchdog del intérprete real;
+la verificación de PID+nonce precede a leer fuentes. A esta hora700000filas.
+Nuevos pesos/modelos/GPU/alquiler durante estos censos:0. G0 sigue sin superarse.

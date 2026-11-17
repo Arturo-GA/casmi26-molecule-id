@@ -1,0 +1,25 @@
+Revisión independiente del cliente Range, fase1
+17 noviembre 2026 UTC. Autor del cliente: large_signal_designs.
+Revisor: public_baseline_review; autorización comunicada antes de la descarga.
+Columns y raíz revisaron la semántica/parser; no se atribuye al autor una
+revisión independiente de su propio código.
+
+PASS estático del CLI dictionary: whitelist contra plan de rangos, versión13,
+Content-Range/Content-Length exactos y HTTP206 antes de consumir cuerpo;
+rechazo HTTP200, compresión, ETag débil/cambiante y generación cambiante.
+Lectura64KiB, máximo4MiB por petición más1byte sentinel de exceso. Reserva
+bytes antes de cada GET; fallos siguen consumiendo reserva. Cierre/fallo
+conserva ledger y parcial, sin reintentos ocultos ni borrado de evidencia.
+URLs firmadas sólo en memoria; errores persistidos sin texto de URL.
+Rutas de salida dentro de la fase; caché reutilizable sólo con tamaño/hash y
+especificación coincidentes. No se importa el lector público de fingerprints.
+
+El cliente añadió allow_redirects=False antes del inicio; es coherente con
+rechazar cualquier respuesta distinta de206 sin leer cuerpos indirectos.
+El recibo registra hash observado de los bytes descargados, no lo denomina
+hash completo del contenedor verificado. La fase usa el ledgercharged para
+presupuestar futuros bloques y conserva received como cantidad observada.
+
+Alcance de este PASS: sólo CLI de diccionario y sus controles de transporte,
+no validez química del índice, prueba de asociación fila-a-fila ni permiso
+para descargar IDs/status. Esas columnas esperan el censo del diccionario.

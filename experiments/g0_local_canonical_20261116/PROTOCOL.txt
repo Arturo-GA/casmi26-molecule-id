@@ -1,0 +1,69 @@
+G0-B7: censo curador de estructuras locales, sin nuevas descargas
+17 noviembre2026 UTC. Preparado antes de leer SMILES de estas fuentes.
+Continúa la auditoría G0 autorizada. No modelo, score, reserva ni selección
+según los resultados pendientes de B5/B6. GPU0, alquilerUS$0.
+
+Objetivos fijos
+Las mismas20 identidades negativas de G0-B3, no un subconjunto escogido después
+de B5/B6. Reutilizar exclusivamente claves métricas y firmas de composición
+de data/target_signature_aliases.parquet de B5, cuyo hash se fija en el censo
+y cuya derivación directa del SMILES original ya está auditada. No volver a
+abrir los espectros, fórmulas oro o estructuras originales de esos objetivos.
+19firmas para20identidades; no confundir composición con identidad.
+
+Fuentes y cobertura
+Leer todos los SMILES de ocho fuentes locales congeladas por B3:
+COCONUT436389, PubChemLite385760, bio_parquet98433, pool710701,
+train_structs275810, natural_products153964, coverage782, additions84.
+Total2061923 filas, NO identidades independientes. Hashes completos locales,
+esquemas, equivalencia métrica y código congelados antes de abrir sus valores.
+El bio_pickle no aporta otra secuencia: B3 ya verificó claves/SMILES idénticos
+al Parquet en orden y contenido. Conservar esa evidencia y verificar su hash.
+Joins, enlaces y calidad sin SMILES conservan su auditoría anterior de aliases;
+no atribuirles normalización independiente por este censo.
+
+Procedimiento conservador
+Parsear cada texto original con RDKit2026.03.3, sin strip, reparación,
+desalado, neutralización, cambio de isótopos ni serialización intermedia.
+La firma se calcula directamente del Mol: conteo de TODOS los átomos con Z!=1
+en TODOS los componentes; no depende de la columna formula de la fuente.
+Si el Mol contiene átomos no especificados(Z0), tratarlo como fallback.
+Si firma coincide con alguna de las19 firmas, aplicar tools/metric_key.py
+DIRECTAMENTE al texto original y comparar sólo claves no vacías válidas.
+El mismo helper se aplica a fallback parseado; parse failure, tipo inválido,
+texto vacío, fallo de decodificación y helperNone se conservan por separado
+como no interpretables, no se transforman en negativos químicos certificados.
+Una composición distinta sólo excluye bajo el contrato de conservación de
+elementos de esta métrica. No se usan masa, popularidad, rango, fórmula oro,
+similitud, topK, calidad espectral ni ningún resultado de identificación.
+
+Salida y límites
+Guardar coincidencias, posibles y errores con coordenadas/hashes sólo en data/.
+Público: cobertura/conteos por fuente, hashes, recursos y estado por alcance.
+No divulgar claves, firmas, SMILES o filas de las20 identidades. Contabilizar
+solapamientos por identidad; no sumar coincidencias por fuente como personas
+o moléculas nuevas. Cada fuente se recorre completa; sin parada al primer hit.
+No cache global de millones de objetos: Parquet por lotes, pickle restringido
+a la whitelist NumPy revisada en B3. Nunca pickle.load arbitrario.
+CPU1<=1800s total de esta corrida, RAM<1.8GiB, artefactos nuevos<300MB;
+launch.ps1 vigila CPU total del proceso cada250ms y lo termina desde1795s;
+el intérprete real se identifica con PID+nonce y espera ACK antes de acceder
+a fuentes. Se verifican parentesco/tiempo de inicio y se aplica afinidad al
+trabajador, no al redirector de .venv. Se suma CPU del redirector al watchdog.
+el curador comprueba CPU antes de cada fila y reserva30s para cerrar. Un
+JobObject limita commit a1.6GB antes de cargar pickle; RSS se vigila porfuera
+y cada2048filas por dentro. No se confunde commit con RSS ni se promete que
+un watchdog muestreado sea un límite temporal de precisión infinitesimal.
+parar antes del tope, conservar progreso y declarar INCOMPLETE/UNKNOWN si no
+se termina toda la cobertura. No aumentar límites por el resultado observado.
+La importación original del helper desactiva logs RDKit; sus decisiones y
+límites no se cambian aquí. Registrar categorías de fallo, sin afirmar que
+se auditaron todos los warnings o el agotamiento global de tautómeros.
+
+Interpretación
+Un positivo exacto acredita presencia en el archivo normalizado examinado.
+No es rendimiento de un modelo ni una predicción ciega. Un negativo depende
+de cobertura, parseabilidad, helper y procedencia. COCONUT y pool mantienen
+su vínculo histórico al montaje B* por extremos, no hash completo del montaje.
+T visible de train_structs no prueba T de profesores/preentrenamientos públicos.
+No declarar G0passed ni C/T/L universal, aun cuando no aparezca un objetivo.

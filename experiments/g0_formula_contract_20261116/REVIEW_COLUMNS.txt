@@ -1,0 +1,242 @@
+G0-B5: revisión semántica independiente del prefiltro elemental
+17 noviembre2026 UTC. Sin leer las20 estructuras objetivo, arrays de fórmulas,
+identity_map, reservas, picos, pesos o fingerprints. No censo ejecutado aquí.
+No se modifica curador/cliente. Revisión del parser pendiente cuando esté listo.
+
+DICTAMEN DE DISEÑO: APTO CON CONDICIONES
+F(m)=multiconjunto de números atómicos Z!=1, sumado sobre TODOS los átomos y
+componentes del SMILES original. Ignorar masa isotópica, H y carga. F es una
+condición necesaria de equivalencia química bajo el helper local congelado,
+no una clave suficiente. Para un positivo hay que obtener el SMILES exacto y
+comparar metric_key; los negativos siguen condicionados a integridad/alineación
+del índice y a procesar exhaustivamente las excepciones. No frenar esta fase
+por el riesgo teórico de colisión del hash; no se afirma un teorema del hash.
+
+Por qué conserva los equivalentes relevantes
+- Quitar estereo no cambia átomos; aromaticidad/Kekulé cambia enlaces.
+- Las transformaciones tautómeras del helper conservan elementos no-H;
+  la posible eliminación de H isotópicos tampoco cambia F.
+- /p de InChI describe protones añadidos/quitados: sólo cambia H.
+- La isotopía no cambia Z. Carbono13 sigue sumando C, deuterio sigue siendo H.
+- InChI puede desconectar metales/sales y redistribuir protones, pero mantiene
+  los elementos no-H de sus componentes. No se debe comparar sólo el fragmento
+  orgánico mayor ni eliminar contraiones. No exigir número de componentes igual.
+- Radicales/electrones/carga pueden cambiar masa o representación, pero no F.
+No identifiqué un contraejemplo químico ordinario para el helper especificado.
+Esto NO cubre un builder que haya desalinizado, tomado otro CID/parent o perdido
+átomos antes de generar las anotaciones: esa sería una falla real de alineación.
+
+Contrato de fórmula y parser
+La fuente RDKit2026.03.3 MolProps.cpp getMolFormula recorre todos los átomos,
+agrega conteos por símbolo; separateIsotopes=False no separa isotopía y la carga
+se agrega al final como +, -, +n, -n. Con ese contrato no produce componentes
+con puntos, paréntesis, D/T ni corchetes de isótopos. Es preferible enviar esas
+sintaxis inesperadas a fallback que reinterpretarlas sin evidencia.
+1. Consumir el string COMPLETO. Reconocer símbolos completos y cotejarlos con
+   elementos válidos; borrar únicamente el token H, nunca la letra H global.
+2. Admitir conteos positivos del contrato. Cero, signo interno, basura, elementos
+   desconocidos o encoding inválido son UNKNOWN. Si se admiten tokens repetidos,
+   sumar sus conteos; nunca sobreescribir el valor de un elemento repetido.
+3. Sufijo de carga con signo ANTES del número. En este contrato Fe+2 tiene
+   un Fe; Fe2+ tiene dos Fe con carga+1. No borrar el2 antes de un signo final.
+4. Verificar bytes S64 sin truncación potencial: longitud64 sin terminador,
+   NUL interno seguido de datos, vacío o sintaxis no acreditada => fallback.
+   Las fórmulas largas posiblemente truncadas no se vuelven válidas por regex.
+5. Leer status e IDs sin indexar primero fuera de rango. status!=0, ID fuera
+   del diccionario, fórmula UNKNOWN o dato faltante conservan la fila posible,
+   aunque otra anotación pareciera excluirla. Incluye14410 fallos declarados.
+6. Calcular F objetivo directamente de átomos en el proceso opaco, no reparsando
+   una cadena de fórmula posiblemente truncada. Ninguna tabla privada debe salir
+   del subdirectorio ignorado. No registrar ejemplos de objetivos.
+
+Tests sintéticos mínimos, sin targets
+- C2H4O / C2H5O+ / C2H3O- => mismo F(C2,O1).
+- Fe+2 => Fe1; Fe2+ => Fe2; H4N+ => N1; H3N => N1.
+- CH4Hg => C1,Hg1; H2He => He1; H4Hf => Hf1; Ho/Hs no son H.
+- Cl2 distinto de C2; símbolos de dos letras no se separan en letras.
+- C2H4C: si se acepta => C3; si no => UNKNOWN, jamás C1/C2.
+- '', C0H2, C2H6junk, C2H6++, C2H6+0, [13C]H4, D2O,
+  C2H6.O, 2H2O, C2H6\x00Na, longitud64 => fallback conservador.
+- Dos fixtures derivados por RDKit, isotope y sal desconectada: F por átomos
+  debe coincidir con parse(CalcMolFormula(..., separateIsotopes=False)); el
+  fixture de sal incluye todos los contraiones. No necesita clave de objetivos.
+- Row valid/igual => seleccionado; valid/distinto => excluible condicional;
+  status!=0 o ID inválido => fallback incluso con fórmula distinta.
+- Sumas de categorías disjuntas de filas = cobertura total; unión/de-duplicación
+  de coincidencias y fallback, sin topK ni cortes por masa.
+
+Lectura del censo posterior
+El scan de diccionario/IDs/status sólo identifica posibles filas y coste; no
+prueba todavía membresía canónica. Falta recuperar todos los SMILES seleccionados
+y fallback, aplicar el helper, y auditar discrepancias entre fórmula y SMILES.
+Una discrepancia invalida usar anotaciones para excluir; concordancia del subset
+no certifica por sí sola los millones de filas excluidas. La declaración del
+productor sobre alineación debe distinguirse de verificación independiente.
+Mantener negativos UNKNOWN/condicionales y C/T/L global sin cerrar.
+
+Fuentes primarias consultadas
+RDKit2026.03.3: generación de fórmula, isotopía/carga y conteo elemental:
+https://raw.githubusercontent.com/rdkit/rdkit/Release_2026_03_3/Code/GraphMol/MolProps.cpp
+RDKit2026.03.3: CalcMolFormula delega en MolOps::getMolFormula:
+https://raw.githubusercontent.com/rdkit/rdkit/Release_2026_03_3/Code/GraphMol/Descriptors/MolDescriptors.cpp
+InChI Trust: §§5.1/5.4/5.5 composición y componentes,7.1/7.2 sales,
+10.1/10.2 carga/protones y13.1 bloques de la clave:
+https://www.inchi-trust.org/technical-faq/
+Helper local leído, sin ejecutarlo:
+experiments/r10_r8_confirmation_0479_gpu/upload/metric_key.py
+Metadatos públicos leídos:
+experiments/g0_canonical_feasibility_20261116/data/FORMULA_COUNTS.json
+experiments/g0_canonical_feasibility_20261116/data/fingerprint_index.py
+
+REVISIÓN DE IMPLEMENTACIÓN, ANTES DE FASE1
+PROTOCOL.txt y formula_parser.py de g0_formula_census_20261116 revisados.
+PASS semántico del parser y protocolo para censar el diccionario, manteniendo
+las condiciones anteriores. Esto no autoriza por sí solo IDs/status ni cierre.
+SHA256 del parser revisado:
+a9009744e6a34230927c023d56c7287efeec1374cc83a9e48e4de6fd09d103d3
+
+Se detectó que el ancla regex '$' aceptaba carga antes de newline final; autor
+la cambió a '\Z' y añadió fixture 'Fe+2\n' => UNKNOWN. Revalidado PASS.
+Ejecuté únicamente self_checks del parser y7 fixtures sintéticos del químico:
+[13CH3]CO, [2H]OC, [Na+].CC(=O)[O-], [NH4+].[Cl-], C[N+](C)(C)C,
+C1=CC=CC=C1 y c1ccccc1. Con RDKit2026.03.3, en los7 se verificó igualdad
+de tuple(sorted(Counter(Z para cada átomo si Z!=1).items())) con
+signature(CalcMolFormula(mol,separateIsotopes=False)). No lectura del catálogo
+o targets; sin red/GPU durante esas comprobaciones, sin archivos privados.
+Los fixtures no son un censo de química real ni acreditan la alineación global.
+
+REVISIÓN ESTÁTICA DEL CURADOR Y CLIENTE, ANTES DE CENSAR TARGETS
+PASS sin bloqueo material para fase1 dictionary_only. No se ejecutó ninguna
+función de lectura de objetivos, red o diccionario en esta revisión adicional.
+dictionary_census.py revisado SHA256:
+07be00faa3c58a4f3b9e76b6a922d8d7f7b638441da52b814e369ffaee64d64b
+remote_reader.py revisado SHA256:
+96771ee446d47f1bb8fc186b93549ef85bb6a802adaab08c7f57021f892ffcf4
+PROTOCOL.txt revisado SHA256:
+65d3145e8f4277d9e7ddb61171e98bbe73ef315adcee660ffe010d84faa7667b
+
+Curador: hashes de B3/identity_records fijados; filtro20 antes de materializar
+SMILES en la tabla Python; texto original verificado y metric_key directo;
+aliases/F consistentes; arrays de flags sólo privados; .tobytes() conserva los
+64bytes de cada fórmula, por lo que no oculta truncaciones/NULs al parser.
+Cada entrada de diccionario obtiene una categoría; contador total2,844,546.
+Flags desconocidos se suman a posibles. No leeIDs/status/SMILES PubChem ni scores.
+Salidas públicas sólo agregados; todas las firmas/claves por target en data/.
+common.census importado aplica afinidad a1CPU; guard combina CPU previa de la
+descarga con curador y comprueba picoRAM. Los20SMILES pueden usar datos ya
+autorizados dentro del proceso opaco; mi revisión no los abrió.
+
+Cliente: CLI sólo formula_dictionary, rango[128,182051072),182,050,944bytes;
+sin loaderFP. Valida que rangos pertenezcan a whitelist, HTTP206, longitud y
+Content-Range exactos, encodingidentity, ETag fuerte estable y generación si
+existente. HTTP200 se rechaza antes de leer cuerpo. Reserva chunk+sentinel
+antes delGET y conserva el cargo en errores; no reintenta automáticamente.
+Secretos/URLs firmadas sólo memoria; errores emitidos por tipo sinURL.
+Guarda SHA observado del rango, sin presentarlo como verificación criptográfica
+del contenedor completo. Cache exige rango,plan,versión,tamaño y hash iguales.
+No autorización implícita de fase2: sigue requiriendo revisar el censo/coste.
+
+CHEQUEO AGREGADO FASE1 Y DISEÑO FASE2
+DICTIONARY_CENSUS y recibo leídos, sin arrays ni firmas privadas. Contabilidad:
+2,844,247 no coincidentes +298 compatibles +1vacío =2,844,546 entradas;
+299 posibles conservadas.127registros fuente corresponden a20SMILES exactos,
+20identidades/19firmas; no son127 observaciones moleculares independientes.
+CPU acumulada3.203125+20.28125=23.484375s. Bytes observados182,050,944 y
+reservados182,050,988 concuerdan con44chunks y1sentinel reservado porchunk.
+No se interpretó298IDs como298filas ni membresía. Las frecuencias de filas
+todavía son desconocidas. Raíz autorizó después fase2 sóloIDs/status.
+
+PHASE2_PROTOCOL y diseño de download_ids_status.py revisados estáticamente:
+202partes/404arrays/105,875,489filas,529,377,445bytes adicionales; ledger
+acumulado y CPU previa conservados. El driver sólo permite formula_ids/status;
+no offsets,SMILES o fingerprints. Guarda caches/recibos porarray y selecciona
+rangos contiguos de filas según geometría fijada, sin cruzar gaps decontendores.
+Sin bloqueo material en ese diseño. Firma/hashes finales y curador de filas
+se revisarán antes de ejecutar el censo; no se amplía el cierre científico.
+
+PASS ESTÁTICO FINAL FASE2, ANTES DE DESCARGA Y CENSO
+Sin bloqueos materiales. No ejecuté datos, objetivos, red ni el censo.
+row_census.py:
+a5baec0c25bda2fc3ce5c62410701bba78485ae722020ad87f91b02938e2f410
+download_ids_status.py:
+adcf458634704fae0e4c6615c45153406b4c979343805fbca996902d3fea819f
+PHASE2_PROTOCOL.txt:
+08eaa96b9ab955d177ec124423ede8566ee4b43ed44d26b2ce3ea567a59d09b0
+
+Verificado por lectura: sólo se indexan flags conIDs válidos; selección por
+unión de compatible/unknown/status!=0/IDfuera, manteniendo también status>1.
+Los motivos pueden solaparse pero cada fila sale una sola vez. Layout y dtypes
+se cruzan conINDEX; cobertura exacta202partes/105,875,489filas,404arrays y
+sus hashes se comprueban. Las filas source_row son globales y crecientes; el
+dtypeu4 tiene rango suficiente y el registro estructurado mide11bytes.
+Conteos de razones/status cubren todas las filas, flags válidos+IDs fuera=N.
+Los runs continúan mediante last_selected entre chunks/partes: estimación de
+offsets únicos nseleccionadas+nruns es correcta sin leer ningún offset.
+Curador usa CPU acumulada del recibo de descarga y5s de reserva; guardas antes
+del tope global. El driver congela también el curador antes de primerbody.
+Sólo agregados fuera de data/, sin targets niSMILES/fingerprints/scores.
+Los futuros negativos siguen relativos a índice y pendientes de identidad/
+alineación; la fase se detiene antes de recuperar estructuras.
+
+INCIDENCIA TÉCNICA FASE2, EVIDENCIA LEÍDA SIN RED
+El primer array se recibió completo y el fallo ocurrió al guardar su recibo
+porque data/receipts no existía. Ledger request44 conserva HTTP206, rango
+[389164224,391261376),2,097,152bytes recibidos y2,097,153reservados.
+Verifiqué SHA256 del archivo local sin interpretar sus valores:
+cd0753edd039ed731ced038f26f36c419d17826ba55c10509ab4bfed7b58b931
+Coincide con hash de request44; tamaño local2,097,152bytes. Por tanto es posible
+reconstruir el sidecar desde evidencia existente sin volver a descargar.
+PHASE2_PROGRESS conserva STOPPED,CPUintento0.515625s ytotalprevio24.0s.
+Driver/protocolo originales aún coinciden con los hashes del freeze inicial.
+Revisión de reparación/resume pendiente al momento de esta nota: no se autorizan
+nuevos rangos ni se resetea el ledger/CPU por esta incidencia.
+
+REPARACIÓN LOCAL: PASS ESTÁTICO ANTES DE EJECUTAR
+repair_phase2_receipt.py yTECHNICAL_REPAIR_01 revisados. Valida cada hash del
+freeze inicial y el request206 completo contra selección; comprueba hash local
+fijo del array2MiB. Copia driver/selección/freeze/progreso/ledger iniciales a
+attempts/phase2_attempt01 antes de cambiar el driver. Crea directorio de recibos
+y reconstruye el sidecar con reconstructed_from_ledger=True; CPU/RAM de la
+request original se mantienenNone porque no se midieron individualmente.
+Ledger queda idéntico y la reparación no usa red ni interpreta IDs. Se aprobó
+esta reparación local; reanudación aún sujeta a revisar el driver actualizado.
+
+REANUDACIÓN: PASS FINAL POR DIFF
+Driver resume revisado frente a copia original del intento01; SHA256 final:
+f6112cdc0bf22db50e4a2c16f6953e64bfd12bd092a0a10345dd46b2dac7e073
+Recibo reconstruido verificado SHA256:
+aa981674115a82ed464489353be1ac11f57690e32b8f4300e1c211c1cad05364
+RemoteReader,row_census yPHASE2_PROTOCOL siguen iguales a sus hashes previos.
+El driver crea receipts antes de cada etapa y la ruta de caché valida array/
+sidecar sinGET. Selección se exige idéntica; freeze/progreso/driver/ledger
+originales están preservados y el freeze resume enlaza al inicial.
+CPU prior_phase_cpu_seconds se mantiene23.484375 para el contrato del curador;
+el total agrega failed.515625+repair0.0 medido+resume. Repair0.0 refleja la
+granularidad del reloj, no una afirmación de trabajo gratuito; reserva5s sigue.
+Bytes delta parten del recibo del diccionario, por lo que incluyen el array del
+intento fallido sin duplicar payload. La precomprobación de presupuesto es
+conservadora al reservar el conjunto completo además del cache ya cargado;
+no cambia el consumo registrado. PASS para reanudar mismo conjunto/contrato,
+sin ampliar rangos ni ciencia. Se avisó aLarge/Public/raíz; yo no ejecuté red.
+
+FASE3A OFFSETS: PASS ESTÁTICO ANTES DE EJECUTAR
+Revisados protocolo, plan, cliente y verificador; no se ejecutaron datos ni red
+durante esta revisión. Hashes SHA256 de las versiones revisadas:
+download_offsets.py dab08a545b7fb6cb954d0cb083c25eb54e62e2017b8cc8fd463ba7d24c1a78cf
+make_offset_plan.py f29bf4d8d28980325eb0dad40623f6de64c503559ebe0ab5924f408eda8ed59c
+verify_offsets.py 877a490f5e3c6e645f674d122823237c063a243ff81548bdc48b926d209bf2b5
+PHASE3A_PROTOCOL.txt ed979022039b9e0b3b3fec9e5096da84bae00b596d00ead09e7eab8fd8aeb8f5
+El cliente reserva todos los 6,269 requests de forma duradera antes de obtener
+URL o iniciar workers. Los workers no mutan el ledger ni el plan; el hilo
+principal escribe destinos disjuntos y eventos. Hay como máximo ocho requests
+en vuelo, sin reintentos; se verifica 206/Content-Range/longitud/ETag/generation
+antes de leer cuerpos. Fallos conservan reservas y parciales y bloquean la
+finalización. La reserva heredada no se resetea; el recibo sólo finaliza tras
+37,679,496 bytes y todos los requests completos, con hashes observados.
+El plan conserva las 257,924 filas y ambos offsets i/i+1. El verificador valida
+monotonía y bounds de todos los valores observados, reconstruye cada par y
+preserva las razones de selección, incluidos los 14,410 status desconocidos.
+Las filas vacías se conservan; sólo sus cuerpos de longitud cero no cuestan
+transferencia en la curva. La curva no elige un gap operativo ni lee SMILES.
+Alcance: geometría de acceso; no identidad, normalización o ausencia certificada.
+PASS comunicado a Large, Public y raíz antes de la descarga autorizada.

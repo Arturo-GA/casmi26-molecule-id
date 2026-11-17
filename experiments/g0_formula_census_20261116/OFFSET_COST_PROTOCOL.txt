@@ -1,0 +1,11 @@
+Fase2 suplementaria: curva de coste de offsets, sin leer offsets
+17 noviembre 2026 UTC. Ejecutar sólo después de ROW_CENSUS completo.
+Entradaúnica: selected_rows.bin y suhash/dtype; ninguna fórmula/clave/score.
+Gaps prefijados por raíz:0,256,1024,4096,16384bytes. Coalescer intervalos de
+entradas i/i+1 necesarias cuando el gap entre ellos no excede ese valor.
+Los intervalos se dividen conceptualmente en peticiones de máximo4MiB.
+Contar bytes,intervalos,peticiones,sentinels y sobrelectura; no elegir aún parámetro
+operativo ni hacer descargas. Gap0 debe costar exactamente8*(n+r)bytes, siendo
+r los runs GLOBALMENTE consecutivos de source_row. No publicar rangos concretos.
+Mantener CPU1, memoria<1.8GiB y contabilizar CPU después del ROW_CENSUS+5sreserva.
+No se altera ningún conjunto de filas: todas participan en las cinco estimaciones.

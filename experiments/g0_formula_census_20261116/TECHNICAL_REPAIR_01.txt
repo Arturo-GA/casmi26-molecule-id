@@ -1,0 +1,16 @@
+17 noviembre 2026 UTC. Reparación técnica antes de reanudar fase2.
+El primer array formula_ids se recibió completo HTTP206 y quedó renombrado;
+guardar su recibo falló porque data/receipts/ no existía. No se escanearon IDs
+ni objetivos. Ledger conserva el rango,2,097,152bytes,ETag/generation ySHA256;
+el proceso fallido midió0.515625sCPU. No se borra ni resetea ese consumo.
+
+repair_phase2_receipt.py verifica tamaño/hash local contra la request completa
+y la selección congelada, conserva fuentes/freezes/progreso/ledger del intento
+en attempts/phase2_attempt01/, crea el directoriofaltante y reconstruye sólo ese
+sidecar con marca explícita. No descarga nada ni atribuye RAM no medida al fallo.
+El nuevo driver crea los directorios de recibos antes de llamar al cliente,
+reutiliza el cache verificado sin red, mantiene selección/curador/protocolos/
+RemoteReader inmutables y fija un freeze de reanudación. Suma0.515625sCPU yCPU
+de reparación al contador global, separando la reserva no medida de5segundos.
+Los siguientes404arrays conceptuales y529377445bytes de payload no cambian.
+Paradaantesoffsets/SMILES, UNKNOWN y privacidad del contrato se mantienen.

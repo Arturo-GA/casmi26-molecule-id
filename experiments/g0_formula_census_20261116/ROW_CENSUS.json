@@ -1,0 +1,84 @@
+{
+  "status": "COMPLETE_INDEX_RELATIVE_ROW_CENSUS_NO_IDENTITY_DECISION",
+  "source_rows": 105875489,
+  "parts_examined": 202,
+  "source_arrays_verified": 404,
+  "selected_possible_rows": 257924,
+  "excluded_known_nonmatching_success_rows": 105617565,
+  "counts_by_reason_overlapping": {
+    "composition_match": 243514,
+    "dictionary_unknown": 14410,
+    "status_non_success": 14410,
+    "formula_id_out_of_range": 0,
+    "status_unrecognized": 0
+  },
+  "reason_combination_histogram": {
+    "0": 105617565,
+    "1": 243514,
+    "6": 14410
+  },
+  "status_histogram": {
+    "0": 105861079,
+    "1": 14410
+  },
+  "dictionary_flag_histogram_valid_ids": {
+    "0": 105617565,
+    "1": 243514,
+    "2": 14410
+  },
+  "possible_dictionary_ids_observed": 299,
+  "selected_consecutive_runs": 13696,
+  "longest_selected_run_rows": 13165,
+  "unique_offset_entries_needed_exact": 271620,
+  "offset_value_bytes_minimum_without_transport_overhead": 2172960,
+  "selected_rows_file_bytes": 2837164,
+  "selected_rows_dtype": [
+    [
+      "source_row",
+      "<u4"
+    ],
+    [
+      "formula_id",
+      "<u4"
+    ],
+    [
+      "status",
+      "|u1"
+    ],
+    [
+      "dictionary_flag",
+      "|u1"
+    ],
+    [
+      "reason",
+      "|u1"
+    ]
+  ],
+  "selected_rows_sha256": "e133676f191b07a6d3e8d47fa37f3484609db5218edd5fc82ce48f8ca19049f8",
+  "coverage_sha256": "e0acdfdc3fe206f7d07ea7f062b490312ad89b1d625d5f4f2a0a9ac91490a526",
+  "raw_ids_concatenated_sha256": "6f2e592de42f9525052e691f83e50af7c25786f8fee461515c0333351730f39a",
+  "raw_status_concatenated_sha256": "9e11035b64e6ea7b4fa2abf2361f3e37df338149959b0ef1b10f306628a4793e",
+  "freeze_sha256": "52f0556bdce0222ca9e2f048e1df133e00dfd3a111c06a0687b321da0faab3f9",
+  "phase_received_body_bytes": 711428389,
+  "phase_charged_body_bytes": 711428837,
+  "remaining_transfer_budget_bytes": 288571163,
+  "offsets_read": false,
+  "source_smiles_read": false,
+  "structure_membership_determined": false,
+  "G0_passed": false,
+  "T_Bstar_status": "UNKNOWN",
+  "trained_models_new": 0,
+  "scores_computed": 0,
+  "resources": {
+    "curator_cpu_seconds": 5.328125,
+    "prior_phase_cpu_seconds": 40.734375,
+    "measured_phase_cpu_seconds": 46.0625,
+    "unmeasured_cpu_reserve_seconds": 5.0,
+    "wall_seconds": 7.657000000006519,
+    "peak_working_set_bytes": 46002176,
+    "cpu_cores": 1,
+    "gpu_hours": 0,
+    "cloud_usd": 0
+  },
+  "interpretation": "Selection exhaustively covers this declared index only; pending exact original SMILES/metric and annotation-alignment closure."
+}

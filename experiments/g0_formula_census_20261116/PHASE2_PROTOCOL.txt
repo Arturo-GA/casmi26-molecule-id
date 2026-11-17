@@ -1,0 +1,67 @@
+G0-B5 fase2: censo completo de filas vía IDs y status, antes de leer columnas
+17 noviembre 2026 UTC. Ampliación técnica raíz después del censo de diccionario.
+No se modifica el protocolo/cliente/censo congelado de fase1.
+
+Punto de partida y límites globales
+Diccionario2844546entradas:298 IDs de composición compatible +1vacíoUNKNOWN,
+299 posibles. Eso NO determina frecuencia de filas ni pertenencia de estructuras.
+Saldo consumido:182050944bytes observados,182050988reservados. CPU previo
+23.484375s (descarga3.203125+censo20.28125). Mantenerlo acumulado: fase total
+CPU1<=1200s, RAM<1.8GiB y bytes nuevos recibidos/reservados<=1,000,000,000.
+Las guardas añaden5s de reserva por trabajo de revisión no medido; se reporta
+separada del CPU efectivamente medido, sin presentarla como tiempo consumido.
+
+Lectura autorizada
+TODAS las202 partes de la colecciónpubchem, filas contiguas[0,105875489),
+sólo formula_ids<u4 y status<u1, offsets/shapes/bytes exactos de INDEX.json.
+Total fuente529377445bytes adicionales,404 arrays. Una petición por array
+actual cabe en4MiB; cada petición añade1byte de reserva para detector de exceso.
+Sin fallos:chargedfinal711428837, saldo288571163. Las reservas reales del ledger
+mandan sobre esa estimación. Todo retry/partial sigue debitado, no resetear.
+No fingerprints, offsets de SMILES, masas, picos, estructuras ni scores.
+
+Transporte separado, con cliente base inmutable
+Driverphase2 importa/subclasifica RemoteReader y agrega CPU previo. Mantiene
+HTTP206/Content-Range/tamaño exactos, no redirects, ETag/generation estable,
+version13, whitelist de columnas yhashes locales. No extender rangos a gaps.
+Guardar404 caches independientes y recibos porarray bajo data/parts/, para
+evitar repetir las descargas completas si un array falla. PHASE2_LAYOUT.json
+describe start/rows porparte, paths/bytes/hash/recibo de cada array; PHASE2_DOWNLOAD
+resume ledger, recursos ysha del layout. Freeze de driver/protocolo/curador antes
+de primerbody. No llamar .get()/_part() del lector público de fingerprints.
+
+Curador de filas (sin volver a abrir los20 objetivos)
+Verificar diccionario_flags.npy contra DICTIONARY_CENSUS/FREEZE. Escanear por
+bloques cada array, conservando namespace source_row original y orden global.
+Cada fila se conserva si cualquiera:
+ - formula_id válido y flag bit1: composición compatible;
+ - formula_id válido y cualquier otro flag: diccionario desconocido;
+ - status!=0: no exitoso/UNKNOWN (status>1 además anomalía);
+ - formula_id>=2844546: fuera de rango/UNKNOWN.
+Combinaciones cuentan una sola fila seleccionada. Reportar cada motivo y sus
+solapamientos; no sumar conteos de motivos como número de estructuras.
+Status inválido con fórmula conocida no se descarta. ID fuera de rango nunca
+indexa el diccionario accidentalmente ni se convierte en ausencia. Status y
+formula son anotaciones, no identidad química validada.
+
+Salida privada exacta
+Guardar todas las filas seleccionadas, sin límite topK, en selected_rows.bin:
+dtype estructurado sinpadding [('source_row','<u4'),('formula_id','<u4'),
+('status','u1'),('dictionary_flag','u1'),('reason','u1')],11bytes/fila.
+Reason bits:1=match,2=dictunknown,4=status!=0,8=IDfuera,16=status>1.
+Guardar cobertura porparte/rangos contiguos y hashes crudos completos de ambos
+arrays; hashes locales no equivalen a full-hash de contenedores fuente.
+IDs de filas y selecciones sólo data/ ignorado; agregados públicos sin ejemplos.
+
+Auditorías y parada fijadas
+Exigir202partes contiguas,105875489filas examinadas,bytes/dtypes exactos,
+coincidencia de hashes de cada cache/recibo yningún rowduplicado/noordenado.
+Hash SHA256 del output, conteos porreason/dictionaryflag/status, número de IDs
+compatibles observados, longitud de runs consecutivos/bytes teóricos offsets
+seleccionados (8bytes por cada índice i/i+1 único), sin leer esos offsets.
+No usar estos conteos para afirmar coincidencia canónica; siguesinSMILES.
+Si schema/cobertura/hash falla, detener y marcar incompletoUNKNOWN. No reparar
+filas ni relajar contratos. Si status/ID son anómalos conservarlos y señalarlos.
+Al completar, detener ANTES de solicitar offsets o SMILES; raíz revisará coste
+y elegibilidad de esa siguiente fase. Ninguna fila omitida/censurada es negativa.
+G0 no superado; exposición globalB* desconocida, asociaciónquímicaíndice pendiente.

@@ -1,0 +1,46 @@
+G0-B5 fase3B: nueva asignación CPU para completar el universo prescrito
+17 noviembre2026UTC, antes de recibir/interpretar SMILES seleccionados.
+Autorización raíz: CPU1<=7200s para fase3B,RAM<1.8GiB,GPU0,alquiler0.
+El límite de transferencia global sigue1000000000B, sinreiniciar contadores.
+
+Originales inmutables
+Fases1/2/3A se ejecutaron bajo su límite original1200sCPU yconsumieron
+58.265625smedidos+5sreserva no medida. Se conservan todos protocolos, fuentes,
+freezes, informes yrecibos. La nueva asignaciónCPU no se aplica retrospectivamente.
+Motivo: B6 evidenció coste de canonicalizaciónsubestimado; la población fija
+deB5 contiene257924filas, ysu cobertura no debe rescatarse mediante filtros
+adicionales o selección porhits. La ampliación es computación local,$0.
+
+Transporte autorizado completo antes de química
+TODAS las257924filas, incluidas14410statusUNKNOWN, de selected_smiles_ranges.npy
+SHA75479ef64602849de514289296eb0e12f3d7fe514b09d828b1250f0a99995841.
+Archivo público v13 dmitriigluzdov/casmi26-pubchem-popularity-prior:
+casmi26-pubchem-tier/pc_smiles.npy,total5520120190B,uint8[5520120062],header128.
+Segmentos completos;0vacíos observados. Gap16384B fijo autorizado raíz:
+27598766B/10011rangos, max4MiB/request,8HTTP concurrentes/afinidadCPU1.
+Plan, rangos,ledger,recibos ybytes bajo data/ ignorado; sóloagregados públicos.
+Cliente no decodifica texto, canonicaliza, compara claves ni elige filas.
+Range206/Content-Range/ETag/generation exactos fijados alobjeto observadoC1,
+sin redirects/retry/lecturasextras. Reserva duradera totalantesworkers;
+heredar749107885Brecibidos y749114602Breservados de3A. Recibidos/reservados
+no se reinician al crearledger privado3B. SinFP/masas/pesos/espectros.
+
+CPU nueva separada
+Contar plan+cliente+curador+validación dentro7200sCPU nuevos, reportar también
+total histórico58.265625+nuevo. Reserva adicional5s no se hace pasar por medida.
+El transporte además conserva la guarda más estricta1200sCPU acumulados de
+la ruta técnica anterior; no necesita agotar la nueva asignación para descargar.
+Curador ycontrato se congelarán antes de interpretar cualquiertexto nuevo.
+Ninguna medición de throughput puede seleccionar candidatos o cambiar helper;
+si el tiempo vuelve a ser insuficiente, el sufijo restante seguiráUNKNOWN.
+
+Canonicalización científica pendiente de implementación/revisión
+Mismohelper métrica exacta/RDKit2026.03.3/textooriginal; comparar composición
+real del texto con fórmula declarada para auditar asociación delíndice.
+Todos status desconocidos siguen posibles, no se omiten. None/error/censura
+se distingue deausencia. Claves, fórmulas ypositivos individuales sólo privados.
+No modificar objetivo20, deduplicación sólo porbytesoriginalesidénticos con
+contabilidad total de filas. Positivos exactos pueden sostenerse aun cuando
+negativos sigan condicionados al índice yfilas realmente cubiertas.
+Este contrato autoriza transporte; implementación curadora tendrá freeze propio.
+G0false,T_B*UNKNOWN; másCPU no resuelve exposición de entrenamiento ni C/T/L.

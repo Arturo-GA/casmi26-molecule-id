@@ -1,0 +1,123 @@
+CASMI 2026 — RESULTADOS DE LA CONTINUACIÓN AUTOMÁTICA
+Actualización de trabajo:17 noviembre2026,04:37UTC. G0-B5/B6/B7 en ejecución.
+Estado operativo:docs/FLUJO_AUTOMATICO_20261116.txt.
+
+CONCLUSIÓN EXPERIMENTAL HASTA ESTE PUNTO
+Ninguna de las variantes probadas acredita una mejora que justifique integrarla
+en B* o escalar un entrenamiento. Esto limita las variantes y datos estudiados;
+no demuestra que se hayan agotado las señales de la competición. Tampoco son
+diez pruebas completas del modelo final: hay censos de disponibilidad, techos
+con información privilegiada y un piloto aprendido, con alcances diferentes.
+
+La reproducción privada de B* terminó y sus400listas de25candidatos son válidas.
+El0.492 es el resultado publicado por el autor de la base, no un score propio.
+No hubo envío a la competición. Las pruebas de señal anteriores no reemplazan
+una comparación futura del híbrido completo frente a B*.
+
+RESULTADOS POR RUTA Y DECISIÓN
+
+E01/E02 — Generación por bloques y reconocimiento del sitio.
+Los experimentos SL01–SL03 precedían a esta continuación: la evidencia residual
+no mejoró el ranking y los fragmentos específicos se abstuvieron en los dos
+pares auditados. Recuperar picos descartados no bastó para localizar la unión.
+Decisión: no aumentar propuestas mientras el juez no distinga los sitios.
+experiments/signal_limits_20261116/RESULTS.txt
+experiments/site_localization_20261116/RESULTS.txt
+experiments/site_fragment_20261116/RESULTS.txt
+
+E03 — Relaciones entre moléculas.
+La red inferida produjo5aristas y no recuperó ninguno de los3pares químicos
+correctos. Relaciones y anclas verdaderas rescataron6primeros en el oráculo,
+sin trasladarse a inferencia. Los controles de sitio no alteraron las
+compatibilidades usadas; por ello no aportan un contraste causal válido.
+Decisión: no integrar esa red. El techo proporcionado no es un resultado ciego.
+experiments/reaction_network_20261116/RESULTS.txt
+
+E04 — Trayectorias de energía de colisión.
+Un par de isómeros, dos fuentes/instrumentos y12registros. Trayectoria4/4,
+promedio de vistas4/4; al quitar precursor,3/4 frente a mejor vista4/4.
+Decisión: no entrenar este descriptor. Un par no acredita diversidad química.
+experiments/acquisition_ceiling_20261116/AC02_RESULTS.txt
+
+E05 — Correspondencia entre cargas y aductos.
+El censo no encontró pares con ambas vistas, CE y dos instituciones primarias
+bajo el diseño fijado. Agrupadores de datos no cuentan como fuentes distintas.
+Decisión: falta el conjunto apropiado; no presentar la carencia como fracaso
+de toda la hipótesis multivista.
+experiments/charge_correspondence_20261116/RESULTS.txt
+
+E06 — Ausencia de fragmentos y detectabilidad.
+8485grupos multirregistro y nueve grupos con fechas distintas examinados.
+La procedencia no certificó inyecciones independientes para calibrar detección.
+Decisión: no entrenar probabilidades de ausencia a partir de pseudorreplicas.
+experiments/detectability_provenance_20261116/RESULTS.txt
+experiments/detectability_provenance_20261116/DATED_GROUPS_RESULTS.txt
+
+E07 — Transferencia entre adquisiciones.
+76identidades con comparaciones emparejadas y27de extensión; el soporte de
+masas e intensidades limita el techo. Auditoría de289filas:14precursores de
+referencia incoherentes a20ppm.176/179destinos son enveda-np-examples.
+Decisión: no rescatar subconjuntos por resultado ni abrir el heldout. El diseño
+actual no justifica el predictor; tampoco aísla un efecto instrumental puro.
+experiments/instrument_bridge_20261116/IB02_RESULTS.txt
+experiments/instrument_bridge_20261116/IB03_RESULTS.txt
+
+E08 — Generación por reconexión de enlaces.
+De11casos históricos,6ya estaban en top25. Sólo1de los5ausentes es alcanzable
+con hasta dos reconexiones bajo la gramática fijada, con certificado exacto.
+Decisión: no ampliar esa gramática sobre estas semillas. Conocer la estructura
+para medir el techo no equivale a generar la respuesta desde el espectro.
+experiments/connectivity_ceiling_20261116/RESULTS.txt
+
+E09 — Supervisión mediante MSn.
+MSnLib aportó915identidades y1063árboles utilizables. Los controles alteraron
+realmente las relaciones. Se ajustaron seis modelos desde cero, con731
+identidades de ajuste y165apartadas;59consultas tenían rivales de igual fórmula.
+Primeros puestos: MS2solo20; mismos nodos sin relaciones23; relaciones reales21;
+relaciones alteradas22en cada control. MRR de relaciones0.610876 frente a
+0.642090sin ellas: cero rescates y dos pérdidas. También falla el contraste
+en27consultas con cambios efectivos después de construir las variables.
+La auditoría independiente reproduce métricas, empates, intervalos y decisión.
+Decisión: NO_PASS para este piloto; no habilita un alumno que sólo reciba MS2.
+No refuta toda señalMSn. El corpus pequeño es de peptidomiméticos negativos,
+la fórmula verdadera es privilegiada y esto no acredita novedad natural.
+experiments/msn_supervision_20261116/
+experiments/msn_oracle_20261116/RESULTS.txt
+experiments/msn_oracle_review_20261116/RESULTS.txt
+
+E10 — Simulación física.
+Se auditaron outputs públicos de15compuestos; no hay pares de igual composición
+y distinta identidad. El CID medido de histamina tiene dos picos y97.347% de
+intensidad en el precursor: su coseno alto no prueba distinguir conectividades.
+Decisión: auditoría terminada, sin simulación QM propia ni entorno QCxMS2/ORCA
+acreditado. No extrapolar tiempos del comparador al coste del simulador.
+experiments/physics_outputs_20261116/RESULTS.txt
+
+EVALUACIÓN DE NOVEDAD Y SIGUIENTE DEPENDENCIA
+De112candidatas externas,92reaparecieron en los catálogos examinados. Las20
+restantes son ausencias parciales, no moléculas certificadas como nuevas.
+G0-B4 no encontró coincidencias de estas20 en el corpus MSn recién añadido ni
+en las731identidades de ajuste. T de los modelos públicos de B* sigue UNKNOWN.
+G0-C1 verificó la posibilidad de lectura selectiva del catálogo principal.
+G0-B5 encontró298fórmulas compatibles y1entrada vacía conservada; examinó los
+105875489registros del índice y preservó257924posibles, incluidos14410errores.
+Todos sus offsets están verificados; la recuperación y comparación de sus
+SMILES siguen pendientes. La composición no establece identidad.
+G0-B6 comprobó31567de47480estructuras de suplementos: cero coincidencias
+observadas y15913pendientes. El coste de normalización superó la estimación;
+se conserva el resultado censurado y se completa sólo el sufijo con una
+ampliaciónCPU documentada, mismo método y sin nuevas descargas.
+G0-B7 está revisando2061923filas de ocho fuentes locales desde sus SMILES.
+Su prefiltro calcula composición del propio grafo, no de metadata independiente.
+Las ampliaciones de CPU no modifican respuestas, criterios, límites de descarga
+ni autorizan gasto en nube. Todavía no hay un panel C/T/L certificado.
+
+RECURSOS Y AFIRMACIONES
+Nuevo alquilerUS$0; ninguna GPU nueva para estos pilotos. La corrida Kaggle
+de B* ya autorizada terminó. No se compró Colab ni se inició otro Pod.
+No se abrieron las reservas históricas protegidas ni se reactivaron pesos
+propios retirados. Los datos grandes y tablas privadas se conservan localmente
+con hashes; GitHub recibe código, protocolos y resultados compactos.
+Los tramos de inversión siguen condicionados a evidencia y a un cuello medido.
+El calendario no convierte un NO_PASS en permiso para entrenar la siguiente
+fase dependiente ni permite afirmar mejora competitiva o un modelo nuevo útil.

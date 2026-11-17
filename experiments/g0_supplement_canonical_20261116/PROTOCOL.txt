@@ -1,0 +1,62 @@
+G0-B6: canonicalización completa de suplementos delta/growth, antes de datos
+17 noviembre 2026 UTC. Independiente de B5; no seleccionar según resultados B5.
+
+Alcance fijo
+TODAS las36303 filas delta y11177 growth del dataset público
+dmitriigluzdov/casmi26-pubchem-popularity-prior, versión13:47480 filas.
+Fuente original de cada SMILES por off[i]:off[i+1]. Canonicalización directa
+del texto original con tools/metric_key.py/RDKit2026.03.3; sin normalizar a SMILES
+intermedio, filtros de fórmula/masa, topK, reparaciones, neutralización o desalado.
+No modelos, picos, reservas, paneles, scores ni identity_map.
+Prioridad: si termina descarga B5, ejecutar antes su ROW_CENSUS/estimación.
+
+Targets y privacidad
+Los mismos20 objetivos fijos de B3, no modificados por B5: seleccionar filas
+any_remaining_catalogue_present=False del archivo de21filas con SHA256
+b0c143cd87f863ccf6c8b83544b6f8188a21d0852d6b543181ef94680629a666.
+Sólo raw_key14/local_metric_key14, sin abrir sus SMILES/espectros de nuevo.
+Por cada fuente comparar claves publicadas/raw derivadas/métrica directa contra
+ambos tokens target; positivo canónico principal exige métricas directas iguales.
+Unión conservadora de aliases se registra por separado, sin doble conteo.
+Claves, texto, resultados por fila/objetivo exclusivamente data/ ignorado.
+Logs públicos sólo agregados/recursos/hashes; no imprimir errores con SMILES.
+
+Entradas y pins
+Clavesya locales en data/external/pubchem_membership_20261116:
+delta_pc_ik14.npy,S14[36303],508370B; growth_pc_ik14.npy,S14[11177],156606B.
+MANIFEST_DELTA.json SHA952f5499372d2c50f463e2dd04f5622c5611ec61006cd23079a62cb016740376;
+GROWTH_MANIFEST.json SHAcae173a5ab7e21c4d86a57579ce1bd106f96502a11fbbac8cdf1205a07e5e73c.
+Descargar SÓLO delta_pc_off.npy,delta_pc_smiles.npy,growth_pc_off.npy,
+growth_pc_smiles.npy; tamaños originales suman3260011B. Validar SHA completo
+contra los manifiestos antes de interpretar. NPY sin pickle: off entero8B[N+1],
+SMILES1Duint8; las shapes/dtypes observadas se registran, no se infieren de nombres.
+Contador/ledger propio B6: no añadir estas peticiones al presupuesto de B5.
+
+Validaciones previas a identidad
+Verificar tamaño/hash/version de los4 archivos ykeys2 locales, arraysalineadas,
+off[0]=0, off no decreciente, off[N]=longitudblob. Cada segmento completo se
+decodificaASCII estricto. No strip/reemplazo/saltos de bytes. Leer TODAS las filas
+en orden fuente delta y luego growth, sin selección por composición/resultados.
+Parse error, decode error, metric_keyNone/vacía, excepción o censuraCPU son
+estados no puntuables/UNKNOWN; nunca comparar None==None para generar positivos.
+La función de métrica permanece exacta: no aumentar límites de tautomerización
+ni cambiar algoritmo para completar una fila. Registrar diferencia raw/publicada
+y métrica/publicada sin reinterpretar el namespace de la fuente.
+
+Cobertura, recursos y parada
+CapB6 independiente: bytes nuevos recibidos<=10000000; CPU1<=600s total
+descarga+curador; RAM<512MiB; GPU0,nubeUS$0. GuardasCPU antes de cada molécula y
+margen final; si no cabe completar, conservar salida parcialycontar TODAS las
+filas restantes comoUNEXAMINED_UNKNOWN. Nunca llamar completa a una muestra.
+Guardar progreso privado incremental, conteos por fuente yhashes; permitir
+positivos válidos observados aun si existe censura, manteniendo el negativo
+condicionado. No reejecutar automáticamente con otro orden o presupuesto.
+
+Salida
+Si completa47480, sólo cierra esta equivalencia operacional en estos dos
+suplementos y bajo su contrato, salvo estadosUNKNOWN explícitos. No cierra
+otros catálogos, referencias, entrenamiento B* ni C/T/L natural; G0false.
+Publicar conteos exactos porfuente/union, fallos, discrepancies yrecursos;
+datos individuales sólo privados. No evaluar ni integrar nada en B*.
+Revisión del cliente porpublic_baseline_review ycurador porColumns antes de red/
+curación respectivamente. Ninguna consulta extra al usuario por el resultado.

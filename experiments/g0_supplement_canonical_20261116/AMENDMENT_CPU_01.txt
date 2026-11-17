@@ -1,0 +1,45 @@
+G0-B6 AMENDMENT_CPU_01: continuación técnica de cobertura fija
+17 noviembre2026UTC, posterior a primer censo y anterior a nuevas moléculas.
+Autorización explícita raíz: CPU1<=3600s adicionales,RAM512MiB,0descargas,$0.
+
+Motivo y preservación
+El coste de canonicalización se subestimó. El censo original fijó47480filas,
+completó31567delta en590.265625sCPU y cerró con15913UNKNOWN; auditoría elevó
+el total original a591.375s. No se reemplazan PROTOCOL,curate.py,FREEZE,
+SUMMARY,VALIDATION,RESULTS ni la salida privada original. La etapa inicial
+permanece INCOMPLETE porCPU; esta enmienda no reescribe su estado histórico.
+
+Población pendiente exacta, antes de nuevos resultados
+Sólo source_row31567..36302 de delta (4736filas), luego0..11176growth
+(11177filas):15913enordenoriginal. Los mismos20targets B3 yhelper exacto
+RDKit2026.03.3. Sin filtrosquímicos, topK, selección poraciertos, nuevosmodelos,
+scores, reservas ni objetivo distinto. Se preserva la unión conservadora de
+aliases y el endpoint principal metric_direct==target_metric.
+
+Cache original31567: verificar SHA ysecuencia/estados; reconstruir conjuntos
+de claves sólo leyendo el auditJSONL. NO llamar helper ni parsear susSMILES
+de nuevo. El texto fuente sólo se decodifica/canonicaliza para filas pendientes.
+Offsets/blobs/keys completos ya descargados; verificarhashes antes de usarlos.
+El source_key publicado no reemplaza una canonicalización pendiente.
+
+Mismo método
+ASCII estricto sinstrip/reparar/roundtrip; plain_key ymetric_key directamente
+sobretexto original. Misma función sin modificar límites de tautomerización.
+Errores/None/clavevacía/estado no puntuable→UNKNOWN, nuncaNone==None positivo.
+Conservar porfila claves/estado ysource_row únicamente en data/ ignorado.
+Nuevos archivos con sufijoRESUME_01; no modificar el cache ni resúmenes previos.
+
+Recursos
+Nueva etapaCPU1<=3600s incluyendo imports, lectura decache, continuación y
+validación; parar nuevasmoléculas cerca3590s ypreservarrestoUNKNOWN si no cabe.
+Histórico591.375s se reporta separado ysumado, sin fingir que cabe en600s.
+RAM512MiB,GPU0,descargas0,alquiler0. La nueva ampliación se justifica por
+cobertura del mismo censo, no porresultado competitivo ni cambio dehipótesis.
+
+Salida
+RESUME_01_SUMMARY informa cobertura incremental ycombinada, cache_recomputed0,
+fallos, matches primarios/aliases yrecursos nuevos+históricos. Validar cobertura,
+hashes,denominadores ycruces desdeartefactos sin nueva canonicalización.
+Si completa toda fila, sólo cierra estos dos suplementos bajohelper declarado
+yfallosUNKNOWN. Otroscatálogos/alineacióníndice/T_B* siguen separados. G0false.
+Revisión independiente del código antes de ejecución; no otra consulta usuario.

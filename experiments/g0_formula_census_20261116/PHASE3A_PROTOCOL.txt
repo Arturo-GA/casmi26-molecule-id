@@ -1,0 +1,58 @@
+G0-B5 fase3A: offsets completos de selección fija, antes de valores
+17 noviembre2026UTC. Autorización raíz después de ROW_CENSUS/curva.
+
+Universo inmutable:257924filas source_row del selected_rows.bin SHA
+e133676f191b07a6d3e8d47fa37f3484609db5218edd5fc82ce48f8ca19049f8.
+Incluye243514con composición compatible y14410desconocidas/status!=0.
+No recortar, reordenar por química, limitar candidatos ni descartar excepciones.
+Entrada offsets v13 dmitriigluzdov/casmi26-pubchem-popularity-prior:
+casmi26-pubchem-tier/pc_off.npy,847004048B,<i8[105875490],NPYheader128.
+Cabecera y geometría observadas previamente en PROBE/SUMMARY C1. Hashes de
+metadatos fijados; transferencia parcial no equivale a SHA íntegro de847MB.
+
+Plan sólo con índices seleccionados; ningún valor offset todavía.
+Cada fila i requiere i,i+1; unión exacta271620 entradas=2172960B.
+Coalescer gap<=16384B fijo, conforme autorización raíz:6269rangos disjuntos,
+37679496B de offsets incluyendo overread. Chunk máximo4MiB,8HTTP en vuelo,
+afinidad CPU1; son paralelas esperas de red, no8CPUs de cómputo.
+Nada de FP, pc_mass, pc_ik14 ni pc_smiles. Los valores overread sólo geometría,
+no añaden filas al universo ni permiten seleccionar según resultado.
+
+Interfaz privada data/PHASE3A_PLAN.json: dataset/version/source_file,
+source_total_bytes,intervals[{start,stop,destination_start,destination_stop}],
+expected_output_bytes. Todos intervalos half-open, concatenados sin gaps en
+destino data/selected_offsets.bin. Ninguna coordenada/filas en salida pública.
+El cliente verifica Range206,Content-Range exacto/total,ETag/generation estable,
+Content-Length y codificación; sinredirect/silenciosos200/reintentos automáticos.
+Reservar TODOS6269requests duraderamente antesworkers=37685765B consentinels.
+Errores dejan reservas/cuerpos recibidos y parciales; no se reinicia presupuesto.
+Ledger privado hereda snapshotSHA y contador B5:711428389B recibidos,
+711428837B reservados. Total global nunca>1000000000B.
+CPU medida previa46.140625s +plan+descarga+verificador; reserva adicional5s
+separada, no inventar medición. Toda faseB5 CPU1<=1200s,RAM<1.8GiB,GPU0,$0.
+
+Privacidad: todos planes, snapshots, ledger, mapas, recibos detallados y datos
+bajo data/ ignorado. Público sólo conteos/costes/hashes/recursos. El ledger
+público de fases1/2 permanece inalterado, no recibe rangos curados.
+
+Verificación después de transferencia y antes de SMILES
+Verificar SHA completo del cuerpo concatenado, cobertura exacta del plan y
+reconstrucción de ambos offsets de TODAS257924filas sin truncamiento. Auditar
+0<=off[i]<=off[i+1]<=5520120062, orden entre filas ymonotonía de todo overread
+observado, dtype/alineación. Conservar longitudes0 como UNKNOWNposterior,
+no convertirlas en matches ni descartar su fila. Congelar verificador antesvalores.
+Guardar offsets por fila privadamente; output público sólo filas ylongitudes
+agregadas, nunca valores/ejemplos.
+
+Coste siguiente sin descargarSMILES
+Fijar curva determinista de gaps0,256,1024,4096,16384B sobre unión de segmentos
+completos de TODASfilas seleccionadas (excepciones incluidas). Intervalos
+pc_smiles.npy suman header128 a cada offset. Registrar bytes/ranges/requests
+conmáximo4MiB, saldo, tamañosmínimo/máximo/promedio porfila yvacíos; ningúntexto.
+No elegir gap ni comenzar fase3B por cuenta propia. Raíz decidirá nuevoalcance
+CPU/benchmark después de esta evidencia;250kcanonicalizaciones pueden superar
+presupuesto y no se presumen completables. No cambio de algoritmo/helper.
+
+Alcance científico: se obtiene acceso geométrico, no identidad ni ausencia.
+G0false,T_B*UNKNOWN, cero modelos/scores/reservas. Negativos futuros seguirían
+condicionados a alineación semántica del índice yfilas realmente examinadas.

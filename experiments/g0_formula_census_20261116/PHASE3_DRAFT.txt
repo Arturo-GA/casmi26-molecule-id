@@ -1,0 +1,68 @@
+BORRADOR fase3, sin ejecución ni costes finales congelados
+17 noviembre 2026 UTC. Preparado mientras se completa fase2. No se han leído
+offsets/SMILES de PubChem. ROW_CENSUS y autorización raíz deben preceder acceso.
+
+Objetivo
+Examinar TODAS las filas posibles de fase2, incluidas las excepciones. Encontrar
+una coincidencia métrica exacta sería evidencia positiva de catálogo; un negativo
+seguiría condicionado por procedencia/asociación del índice y filas censuradas.
+No producir entrenamiento, candidatos para competir, panel, score ni G0passed.
+
+Primera etapa propuesta: sólo offsets
+Tomar selected_rows.bin con su dtype/hash y cobertura202partes. Orden estricto,
+sin duplicados. Toda fila i necesita los offsets i e i+1; si hay n filas en r runs
+globales, existen exactamente n+r entradas de offset distintas. Cabeceo NPY128B,
+dtype<i8, forma105875490, tamaño847004048 deben coincidir con metadata fijada.
+No descargarpc_off completo. Crear rangos para todos los índices necesarios,
+coalesciendo sólo con una regla determinista que dependa de gaps/bytes y saldo,
+nunca de masas, scores, identidades o qué hipótesis parezca más favorable.
+
+Parámetros todavía NO fijados: límite de gap coalescible y longitud máxima de
+petición. Se elegirán y congelarán a partir de n/runs/coste de offsets antes de
+leer valores. Si una regla con gaps no cabe, puede predeclararse fallback a gap0;
+no se omite ninguna fila. Los rangos, cobertura, coste exacto yhash se fijan antes
+de transporte. Falta de capacidad implica faseincompletaUNKNOWN, noausencia.
+
+Después de los offsets, todavía sin pedir SMILES
+Auditar0<=off[i]<=off[i+1]<=5520120062 para todas las filas; orden coherente
+entre filas seleccionadas ylongitudes por fila. Conocer entonces bytes exactos
+de SMILES requeridos y coste de una regla fija de coalescencia, agregando todo
+fallback. Una cadena vacía no se transforma en match ni se reemplaza por otra.
+En esta segunda puerta, si no cabe el conjunto completo bajo bytes/CPU, registrar
+estimación/UNKNOWN ydetener sin topK. No prometer que pocos IDs implican poco coste.
+
+Canonicalización propuesta, sólo tras autorización específica
+Recuperar cada segmento completo conformeoffsets. Decodificación estricta del
+texto original; no strip/reparación/desalado/neutralización/serialización previa.
+Calcular métrica directamente con helper/RDKit fijados. Sólo claves válidas y
+no vacías comparan con claves target auditadas; None nunca iguala a None para
+crear un positivo. Separar parse failure, errorhelper, llavevacía, censuraCPU,
+lecturaincompleta yexcepción; guardar posibles filas no puntuables aparte.
+La métrica aplicada debe ser exactamente la registrada; no cambiar límites de
+enumeración ni reglas porque una estructura falle. Cualquier warning pertinente
+queda registrado privadamente si puede capturarse sin alterar la función.
+
+Para cada molécula parseada, comparar su composición real por conteo Z!=1 con
+la fórmula del índice cuando ésta sea interpretable. Una discrepancia invalida
+la garantía de exclusión de ese índice; no anula un positivo exacto obtenido de
+los bytes originales. Reportar discrepancias, status yfallback como categorías.
+No usar concordancia del subset para afirmar que las filas excluidas también
+están bien anotadas. Deduplicación sólo de cálculos por texto original byte-a-byte
+idéntico conhash verificado; todas las filas conservan su resultado/receipts.
+
+Privacidad obligatoria
+Rangos pc_off/pc_smiles revelarían indirectamente posiciones seleccionadas.
+TODOS los planes, ledger, recibos yarchivos con rangos/filas/targets en fase3
+quedan bajo data/ ignorado. Público sólo agregados yhashes, sin ejemplos, fórmulas,
+masas, claves, SMILES, coordenadas de rangos o errores que los incluyan.
+No extender el TRANSFER_LEDGER.json público con rangoscurados. El ledger privado
+hereda snapshot/hash ycontadores finales de fase2, incluyendo bytes reservados,
+fallos yCPU acumulado: cambiar de ubicación no resetea el techo global.
+La ruta segura requiere un lector fase3 separado del cliente fase1 congelado,
+con whitelist específica yreceipts privados; no habilitar lectura arbitraria.
+
+Entrega al completar etapas futuras
+Totales de filas requeridas/examinadas/censuradas/no puntuables, alias deduplicados,
+positivos únicos por target, concordancia de fórmula, excepciones, bytes reales/
+reservados yCPU acumulado. El alcance negativo será sólo el efectivamente cubierto
+ycondicionado al índice. Delta/growth,otros catálogos yT_B* siguen fuera del cierre.

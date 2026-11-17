@@ -1,0 +1,100 @@
+G0: contrato del prefiltro de composición elemental antes de canonicalizar
+17 noviembre 2026 UTC. Revisión/propuesta; objetivos leídos0, arrays leídos0,
+descargas0, censo0. No se abrió identity_map ni datos de reservas/paneles.
+
+DICTAMEN
+Sí puede reducir el trabajo sin el defecto del filtro de masa, bajo un contrato
+explícito de composición/alineación y una vía exhaustiva para excepciones.
+NO acredita todavía cierre canónico: el diccionario/IDs aún no se leyeron,
+falta demostrar su asociación química fila-a-fila y recuperar todos los SMILES
+seleccionados. El resultado sólo cerraría esta fuente principal, no todo C/T/L.
+
+Invariante químico propuesto
+Firma F = multiconjunto TOTAL de elementos con Z!=1, sin distinguir isótopos,
+sumado sobre TODOS los componentes/sales; excluir H y carga del prefiltro.
+El helper actual quita estereo, canonicaliza tautómero y calcula InChIKey14,
+sin neutralizar, desalar o elegir fragmento. Esas operaciones conservan los
+átomos no-H. La normalización InChI puede desconectar metales y mover protones,
+pero no elimina sus elementos. Por tanto F igual es condición necesaria de
+equivalencia química del esqueleto, no suficiente. No exigir fórmula completa,
+carga, masa, número de componentes o patrón de H iguales.
+En metadatos de RDKit separateIsotopes=False ya suma los isótopos por elemento;
+el parser debe reconocer elementos completos (He/Hf/Hg no son H), no borrar la
+letra H con una sustitución global. Sintaxis desconocida nunca genera exclusión.
+
+Matiz literal de la métrica
+InChIKey14 es un hash truncado a65bits. Una colisión podría igualar claves de
+composiciones distintas. El filtro conserva equivalencia química, pero no
+garantiza matemáticamente todas las colisiones del hash que la métrica trata
+como igualdad. Registrar explícitamente el supuesto operativo de no colisión
+entre composiciones; para cierre literal sin ese supuesto haría falta un índice
+canónico completo o calcular todas las claves. No confundir este detalle con
+la omisión real de /p o isótopos, que sí resuelve la firma propuesta.
+
+Qué dice realmente el índice
+INDEX.json pubchem:105875489 filas,202 partes contiguas. Diccionario
+S64[2844546],182050944bytes, offset128 en fingerprints-000.bin. IDs<u4:
+423501956bytes. Sólo diccionario+IDs suma605552900bytes, sin overhead.
+Status<u1 añade105875489bytes: total711428389bytes antes de offsets/SMILES.
+Son rangos sin compresión; la compresión de fingerprints no es necesaria aquí.
+NO usar FingerprintIndex.get(): _part() abre todas las arrays de fingerprints.
+El futuro lector debe solicitar únicamente formula_ids/dictionary/status.
+
+FORMULA_COUNTS.json declara CalcMolFormula con RDKit2026.03.3,
+separateIsotopes=False/carga incluida;14410 fallos de valencia. Sin embargo,
+documenta pc_formula_isomers.npy y sus fuentes, no prueba por sí mismo que
+dictionary[formula_ids[row]] sea exactamente esa fórmula del SMILES de row.
+FILE_DESCRIPTIONS declara las anotaciones base-tier sin pérdida; es evidencia
+del productor, no validación independiente de todas las filas. INDEX/loader
+verifican layouts/longitudes, no asociación química o truncación de fórmulas.
+El benchmark parcial de1,875,318 filas no demuestra la cobertura de exclusión.
+
+Contrato mínimo antes del censo
+1. Fijar builder/provenance o garantía explícita del productor que conecte
+   diccionario+IDs+status con EXACTAMENTE pc_off/pc_smiles y su orden, versión
+   y hashes. Indicar qué se acepta como declaración y qué se verificó localmente.
+2. Procesar todo el diccionario y TODOS los IDs por bloques, sin límite topK,
+   ventanas de masa, priors o submuestreo. Verificar cobertura202partes, rangos,
+   dtype/endian y alcance IDs; una discrepancia de schema no es un negativo.
+3. Toda fórmula vacía/no interpretable, sinNUL de64bytes, status!=0 o referencia
+   inválida debe quedar en fallback: canonicalizar su SMILES original o UNKNOWN.
+   Los14410 fallos declarados no se descartan por su nombre; comprobar el helper
+   real sobre sus entradas si se pretende decidir su elegibilidad métrica.
+4. Recuperar offsets i/i+1 y bytes exactos de TODAS las filas cuya F coincida,
+   además del fallback. Coalescer rangos no autoriza truncar filas. Decodificar
+   texto original y aplicar metric_key(original), sin serialización intermedia.
+   Guardar fallos/timeouts/truncación como UNKNOWN, no completar por inferencia.
+5. Validar fórmula/clave contra cada SMILES recuperado; cualquier discrepancia
+   invalida el contrato de exclusión. Pasar esa auditoría del subset no prueba
+   por sí solo la asociación de todas las filas que fueron excluidas.
+6. Rangos HTTP206 exactos, versión/ETag estables y hash de cada fragmento. Los
+   SHA publicados son de contenedores completos, no de sus rangos. Sólo un hash
+   por rango autorizado o payload completo permite verificación criptográfica
+   contra origen; un hash recién calculado, ETag o head+tail no la sustituye.
+   Puede registrarse trazabilidad parcial, pero no llamarla full-hash verificada.
+
+Alcance/coste restante
+El scan de IDs+diccionario sólo produce una selección exhaustiva condicionada
+al contrato, no un resultado de membresía. El volumen de offsets/SMILES y tiempo
+de canonicalización depende del conjunto seleccionado/fallback y todavía no se
+ha medido. No prometer que todo el trabajo cabe en600MB/120s. Puede hacerse una
+fase posterior de coste/elegibilidad antes de comprometer la canonicalización.
+El índice pubchem no cubre delta/growth: sus source_row son namespaces distintos.
+Tampoco cierra catálogos anexos, referencias o exposición de modelos B*.
+No iniciar censo ni nuevas descargas a partir de esta revisión.
+
+Evidencia local leída
+docs/VALIDATION.md §1; tools/metric_key.py.
+g0_canonical_feasibility_20261116/data/{INDEX.json,fingerprint_index.py,
+FORMULA_COUNTS.json,MANIFEST_FP_V1.json,FILE_DESCRIPTIONS.json}.
+
+Fuentes primarias
+InChI Technical Manual, §§III/IV y comparación de conectividad: componentes,
+protones/isótopos y desconexión de sales/metales. Sustenta el invariante químico;
+no certifica este dataset ni su alineación.
+https://www.inchi-trust.org/wp/download/104/InChI_TechMan.pdf
+Heller et al.2015, InChI, the IUPAC International Chemical Identifier:
+secciones InChIKey/Hash codes: primer bloque y65bits, colisiones posibles.
+https://link.springer.com/article/10.1186/s13321-015-0068-4
+RDKit MolDescriptors.h: calcMolFormula y separateIsotopes=False.
+https://rdkit.org/docs/cppapi/MolDescriptors_8h_source.html

@@ -1,0 +1,45 @@
+G0-B6: descarga acotada de suplementos, contrato previo al código/lectura
+Fase independiente de B5: su ledger, CPU, freezes y archivos no se modifican.
+Fuente única: dmitriigluzdov/casmi26-pubchem-popularity-prior, versión13.
+Autorizado raíz:4arrays completos, máximo10,000,000bytes de transferencia de
+datos, CPU1 faseB6<=600s, RAM512MiB, GPU0, nubeUS$0. Sin fingerprints ni targets
+en el cliente. Curador separado y protocolo general a cargo dePublic.
+
+Origen fijado por manifiestos previamente descargados de v13:
+data/external/pubchem_membership_20261116/MANIFEST_DELTA.json
+SHA256952f5499372d2c50f463e2dd04f5622c5611ec61006cd23079a62cb016740376
+data/external/pubchem_membership_20261116/GROWTH_MANIFEST.json
+SHA256cae173a5ab7e21c4d86a57579ce1bd106f96502a11fbbac8cdf1205a07e5e73c
+Verificar además recibos locales dataset/version13 y hash íntegro del manifiesto.
+
+Cuatro archivos exactos, sin escoger por objetivos:
+delta_pc_off.npy290,560bytes; delta_pc_smiles.npy2,320,603bytes;
+growth_pc_off.npy89,552bytes; growth_pc_smiles.npy559,296bytes.
+Total3,260,011bytes,47,480estructuras (36,303delta+11,177growth).
+No se necesita descargar masas, claves nuevamente, fingerprints ni pesos.
+Claves existentes verificables en data/external/pubchem_membership_20261116;
+el cliente no abre sus valores. Su cruce anterior fue bruto, no normalización.
+
+Cada solicitud Kaggle fija dataset_version_number13 y file_name exacto; cuerpos
+HTTP200 únicamente con Content-Length exacto y sin Content-Encoding distinto
+deidentity. No redirects, ZIP/extracción, scripts remotos ni dataset completo.
+Reservar longitud+1sentinel antes delGET en ledgerB6; fallos no devuelven cargo.
+Mantener262,144bytes de reserva para llamadas de controlSDK; cuerpos de esos
+metadatos no se presentan como medidos. Sin reintento automático. Parciales y
+ledger se conservan ante error; una repetición requiere revisión técnica.
+URLs firmadas/credenciales sólo memoria, nunca logs/recibos/excepciones públicas.
+Todo archivo completo debe coincidir en tamaño y SHA256 publicado antes de usarse.
+
+NPY: leer sólo cabecera, no estructuras. Arrays1D/C-order/noobject. Offsets con
+N+1 enteros de8bytes (delta dtype exacto no declarado; verificar signed/unsigned
+en cabecera, little-endian); growth manifiestaint64[11178]. Blobs uint8 y tamaño
+coherente con cabecera+payload. Growth manifiesta[559168]. No inferir estas
+estructuras a partir del nombre; fallos de schema detienen la fase.
+Contenido semántico de offsets/SMILES, canonicalización y objetivos son tarea
+del curador posterior. No truncar a un topK: todos los47,480 son el universo.
+
+Guardar download_supplements.py, DOWNLOAD_FREEZE.json, DOWNLOADS.json y ledger
+con hashes/contadores agregados; arrays bajo data/ ignorado. Congelar código,
+ambos protocolos, manifiestos y helper de límites antes de red. Public debe
+revisar cliente y tener PROTOCOL.txt listo antes de ejecutarlo. Transferencia
+no equivale a cierre canónico, G0 global sigue sin superarse.

@@ -1,0 +1,79 @@
+G0-B5: diagnóstico curador por composición, antes de leer diccionario
+17 noviembre 2026 UTC. No cierre global, evaluación, modelo, score o reserva.
+Autorización raíz: máximo1,000,000,000 bytes recibidos NUEVOS en esta fase,
+CPU1<=1200s, RAM<1.8GiB, GPU0, nubeUS$0. ClienteRange separado del curador.
+
+Objetivos fijos y privacidad
+Las20 filas con any_remaining_catalogue_present=False del archivo B3
+g0_remaining_catalogues_20261116/data/target_membership_remaining_catalogues.parquet,
+SHA256 b0c143cd87f863ccf6c8b83544b6f8188a21d0852d6b543181ef94680629a666.
+Única fuente de SMILES exactos: identity_audit/data/identity_records.parquet,
+SHA256 3186c1ea7b26e295d6455f7d1e135a88af0acdefe59bbf163f390e42e769c3f7,
+filtrada por esas20 raw_key14. Leer sólo claves,SMILES,hash original; nada de
+picos/etiquetas de reservas. Verificar hash del texto y métrica directa con
+tools/metric_key.py/RDKit2026.03.3. No serializar antes de calcular identidad.
+Fórmulas, firmas, claves y coincidencias por objetivo sólo en data/ ignorado.
+Nunca imprimir ejemplos, fórmulas,SMILES o claves en logs/chat/resultados públicos.
+
+Firma curadora
+F es el conteo total de átomos con Z!=1, sobre TODOS los componentes, ignorando
+carga e isótopos. Computarla de los SMILES exactos seleccionados. Todos los
+aliases de un mismo objetivo deben concordar; discrepancia es UNKNOWN/abort,
+no elegir una representación favorable. Verificar F contra CalcMolFormula
+separateIsotopes=False interpretada por el parser fijado, sin exigir H/carga.
+La igualdad final de identidad sigue siendo metric_key del SMILES ORIGINAL;
+F sólo selecciona posibilidades. No usar masa, topK, scoring o priors.
+
+Fase1 autorizada primero
+Únicamente diccionario pubchem de INDEX.json de la versión13 fija:
+fingerprints-000.bin bytes[128,182051072),182050944bytes, S64[2844546].
+Cliente exige HTTP206,Content-Range/longitud exactos, ETag estable y techo global
+contando cuerpos recibidos/reintentos; si responde200 cierra sin leer el cuerpo.
+Nunca usar FingerprintIndex.get/_part ni abrir arrays de fingerprints.
+El hash de rango se registra como integridad local, NO hash completo validado
+del contenedor. Fuente/INDEX/manifiestos se fijan con sus hashes ya observados.
+
+Parser estricto de CalcMolFormula (contrato RDKit2026.03.3)
+ASCII; secuencia completa de símbolos elementales válidos y conteos enteros
+positivos opcionales; carga final opcional +,-,+n,-n (signo antes del número).
+Fe2+ se interpreta dosFe/carga+1; Fe+2 unoFe/carga+2. No eliminar dígitos previos
+al signo. H se reconoce como símbolo entero; He,Hf,Hg,Ho,Hs se conservan.
+No interpretar D/T,[13C],puntos,paréntesis ni otros formatos no declarados:
+son excepciones conservadas. Rechazar gramática incompleta, símbolos repetidos
+o elemento desconocido (CalcMolFormula ya agrupa cada elemento una sola vez).
+H y sufijo de carga no participan en F; isótopos ya sumados por separateIsotopes=False.
+
+Flags por ID:1=firma coincide;2=vacío;4=gramática desconocida;8=64bytes sinNUL;
+16=bytes noNUL después del primerNUL;32=ASCII inválido. Todo flag!=0 se conserva
+como POSIBLE. Un ID válido no coincidente es excluible sólo relativo al índice.
+No reconstruir/truncar/corregir fórmulas para fabricar un negativo.
+Leer todo el diccionario por bloques, registrar conteos de anomalías y selección,
+sin exportar texto del diccionario ni firmas target. Guardar bitmapflags privado.
+
+Puerta antes de IDs/status
+Publicar DICTIONARY_CENSUS.json: cantidades, presupuesto gastado/restante,
+hashes y estimación. No hay índice invertido ni frecuencia por ID observada:
+número de IDs elegidos no revela número de filas. Cota segura:0..105875489;
+no inferir coste canónico bajo por pocos IDs. IDs+status requieren exactamente
+529377445bytes adicionales, antes de overhead. Diccionario+IDs+status:
+711428389bytes, deja288571611bytes del techo para otras lecturas si no hubo
+reintentos. Detener esta fase tras el censo y entregar decisión técnica a raíz;
+no descargar IDs/status hasta que su estimación y anomalías estén revisadas.
+
+Fase2 posterior, todavía no iniciada por este protocolo
+Si se continúa, escanearTODOS IDs ystatus de202partes: cualquier ID fuera rango,
+status no exitoso o flagdesconocido es posible/fallback, nunca negativo. Registrar
+cobertura exacta de todas las filas; anomalía de layout/censura produce UNKNOWN.
+Recuperar/canonicalizar posteriormente TODAS SMILES seleccionadas y excepciones,
+sin topK. Offsets/SMILES y nueva canonicalización tendrán presupuesto y protocolo
+fijos antes de acceso; un negativo del diccionario no cierra pertenencia química.
+
+Limitaciones registradas
+FILE_DESCRIPTIONS declara anotaciones sin pérdida de base-tier; INDEX no aporta
+prueba independiente de asociación química fórmula-ID-SMILES. Esa limitación
+sigue abierta. Fórmulas S64 ambiguas y fallos no se descartan. Igualdad de hash14
+tiene el límite usual de colisión, sin usarlo como único bloqueo de este diagnóstico
+químico. Pubchemprincipal no incluye delta/growth ni otros catálogos o modelos.
+Negativos sólo relativos a índice/filas efectivamente examinadas; G0 permanece
+no superado y T_B* desconocido. No nuevas consultas al usuario por el resultado.
+Revisión de cliente porLarge y semántica porColumns antes de ejecutar fase1.
