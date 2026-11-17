@@ -1,0 +1,30 @@
+FS01 curation: technical continuation, 2026-11-17
+
+Attempt 01 (source SHA256 e91ec2202752c5f840b4015faa3835db64fe5a9ef544a58f7ab67d8a3c951391)
+ended with ArrowMemoryError. Its last confirmed stage was development structure
+isolation (301 identities, 258 Murcko groups). The original exception handler
+recorded only the exception type; the exact failing allocation and source line
+therefore remain UNKNOWN. No exact cause is inferred from the last stage.
+The original private freeze, process receipt and logs remain unchanged in data/.
+The receipt records 70.3125 CPU seconds; this entire amount is carried forward.
+
+Attempt 02 is the same authorized curation population and chemical method.
+Its state is isolated under data/attempt02/. The following changes affect only
+bounded reading, accounting, persistence and diagnostics:
+- Train reads inspect row-group metadata and skip row groups without selected
+  indices. Selected row groups stream batches of 256 with pre_buffer=False,
+  memory_map=True and use_threads=False. Only allowed rows become Python values.
+- The two small development Parquet sources use the same bounded ParquetFile
+  batches instead of the dataset read_table frontend. ID filtering precedes
+  Python materialization of the remaining columns.
+- Chemical results are appended to a private cache immediately after computation.
+- Failure reports expose only exception class, source basename/line/function
+  and numeric allocation sizes, never chemical strings or complete exceptions.
+- The original 600-second aggregate CPU cap and 3-GiB process-memory cap remain.
+  The supervisor and worker guards include the prior 70.3125 CPU seconds.
+
+No source, proposal, exclusion, metric, scaffold, spectrum, candidate-order or
+deduplication rule changed. There is no refill, score, model fitting, download,
+GPU use or reserve access in this continuation. The lost attempt-01 in-memory
+development chemistry is recomputed and charged again; it is not reported as
+reused. The first attempt's failure does not constitute a scientific result.

@@ -1,0 +1,46 @@
+FS01 curation complete, 2026-11-17. Independent artifact audit: PASS.
+
+The fixed SHA256 selection of 4,096 distinct raw H+ roster texts produced
+4,096 metric identities and 4,387 H+ training views. There was no refill.
+The permitted development population remains 301 identities, with 833 H+
+views and 258 Murcko groups (including the single acyclic group). Thirty-four
+development queries have no H+ view; they remain in the fixed population.
+There are 30,743 development candidates, exactly the original permitted pool:
+zero inserted candidates, metric-key changes, metric duplicates or invalid keys.
+No usable-view filtering removed an identity; all selected views were valid.
+
+The independent audit reconstructed the artifact hashes, exact aliases,
+Murcko groups, exact spectral hashes and L1-normalized spectral hashes.
+It found zero fit/development intersections under those frozen checks. It
+also checked restoration of the 29,530 exact chemical cache entries and the
+preserved source/receipts for attempt 02. It did not recanonicalize chemicals.
+Audit evidence:
+experiments/fragment_subgraph_review_20261117/CURATION_VALIDATION.json
+
+All final structured inputs remain private under data/:
+curated_train.jsonl, dev_queries.jsonl, dev_pool.jsonl, dev_truth.json,
+dev_groups.json and curation_manifest.json. The truth mapping is reserved for
+curation exclusions and later evaluation; feature generation receives only
+the opaque development group mapping. No protected global identity map,
+retired model, reserve, new download, GPU job or model score was accessed here.
+
+Manifest SHA256:
+e77186e24756c484c30dc71352a7c4ffc048d461b3d2150da53d64f5be3e4d5f
+Final freeze SHA256:
+2df0a50f4313f20b7f36e92bd45413e768a0a98db838e9ed9022b060ed3e19f5
+Final curator source SHA256:
+d1c34a1c3edc7b4e8896cc2eca6d9c80504afa31e1bfeafba718886b270a8a90
+
+Attempt 01 encountered ArrowMemoryError (exact original allocation unknown).
+Attempt 02 repaired bounded Parquet reading, then stopped at its CPU safety
+margin; these are preserved as incomplete technical attempts. Attempt 03
+restored the cache and computed only its missing fixed pool suffix, finishing
+with exit code 0. Worker PID 6648 has ended. Attempts consumed 644.515625 CPU
+seconds cumulatively; the independent audit adds 4.390625, totaling 648.90625.
+The curation limit was 800 seconds within the unchanged 1,800-second global
+preparation envelope. One CPU and the same 3-GiB hard memory limit were used.
+
+This is a verified data preparation result, not evidence of predictive gain,
+independent CASMI generalization, natural novelty or absence from B* training.
+Exposure to B* remains UNKNOWN. Subsequent feature and model stages retain
+their own frozen comparisons and gates.

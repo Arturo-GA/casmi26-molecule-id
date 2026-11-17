@@ -1,0 +1,18 @@
+B5 — auditoría independiente de artefactos terminados
+Resultado: PASS_INDEPENDENT_B5_ARTIFACT_AUDIT.
+
+Se reconstruyeron las 257,924 filas seleccionadas, sin coordenadas duplicadas ni filas pendientes, verificando por fila SHA256 de los bytes originales y uso de la caché sólo para textos exactamente iguales. Las sumas por motivo de selección y los cuatro cruces de alias coinciden con los artefactos del productor.
+
+243,514 filas permiten comparación de composición: todas concuerdan y ninguna discrepa. Las otras 14,410 filas, cuyo índice fuente ya tenía estado no satisfactorio, conservan UNKNOWN; no se convierten en ausencias. Hay 23,346 usos de caché exacta y 234,578 textos distintos computados. Las 8,357 diferencias entre clave derivada directa y clave métrica se mantienen contabilizadas.
+
+No se encontraron coincidencias para los 20 objetivos en ninguno de los cuatro cruces de clave publicada/métrica del objetivo contra clave derivada/métrica de fuente. Este resultado sólo cubre el catálogo examinado bajo su contrato: no certifica la alineación del índice en las filas excluidas, no resuelve los 14,410 UNKNOWN ni la exposición al entrenamiento B*. G0 continúa NO SUPERADO; los 20 objetivos conservan ausencia parcial, no novedad natural certificada.
+
+El auditor no decodificó SMILES ni invocó química/canonicalización, modelos, GPU o red. Verificó hashes del productor, entradas, congelación y salidas; control de PID real, nonce y afinidad; y contabilidad final de CPU.
+
+CPU de la fase nueva al cierre del launcher, incluidos 27.71875 s previos y supervisor: 3063.875 s.
+CPU del auditor: 19.59375 s. Total nuevo con auditor: 3083.46875 s, inferior al límite 7200 s.
+Histórico de fases anteriores: 58.265625 s, declarado por separado; total histórico+nuevo+auditor: 3141.734375 s.
+Pico de memoria del auditor: 324,030,464 bytes; una CPU, límite 768 MiB; GPU 0, gasto cloud USD 0.
+
+Evidencia: B5_AUDIT.json y B5_AUDIT_FREEZE.json, junto con los artefactos congelados del productor en experiments/g0_formula_census_20261116.
+SHA256 de la congelación del auditor: c0afcfd8f249f0ec679f43710191cec80b5423e254356107fb759b864588c654.

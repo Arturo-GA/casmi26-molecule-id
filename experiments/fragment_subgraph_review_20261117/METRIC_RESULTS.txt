@@ -1,0 +1,21 @@
+FS01 — revisión independiente de las métricas congeladas
+Auditoría técnica: PASS. Criterio científico prefijado: NO_PASS.
+
+Sobre las mismas 301 identidades de desarrollo y 30,743 candidatas:
+FULL: 76 Top1; MRR25 0.393541379.
+BAG: 81 Top1; MRR25 0.402854593.
+PERM: 73 Top1; MRR25 0.390652940.
+FULL_NO_SPECTRUM: 28 Top1; MRR25 0.151421434.
+
+FULL pierde frente a BAG: -5 Top1 y -0.009313215 MRR25. Frente a PERM gana3 Top1, pero +0.002888439 MRR25 no alcanza el mínimo prefijado de0.005. Por tanto no supera ambos controles y candidate_spectral_signal permanece false. El contraste positivo frente a NoSpec indica dependencia de las observaciones en esta ablación fuera de distribución; no demuestra una ventaja del emparejamiento fragmento-contexto, que BAG no necesitó para obtener mayor resultado.
+
+La permutación fue efectiva en267 consultas de230 grupos Murcko antes del entrenamiento; el resultado no se explica por un null globalmente inerte. Las34 consultas sin candidatos válidos/vista H+ permanecen en el denominador y usan el fallback fijado. Ninguna verdad quedó en un bloque empatado en estos cuatro brazos, por lo que los Top1 esperados coinciden aquí con los aciertos estrictos.
+
+Se verificaron los cuatro hashes de predicciones, la asociación exacta entre fila/candidata/consulta/grupo,1,505 comparaciones de métricas por identidad (cuatro brazos y baseline del pool), agregados, subconjunto efectivo, criterios de avance y bootstrap descriptivo por Murcko. La referencia histórica V589 sólo se reagrupó desde las métricas ya producidas; no se recalculó su química. No se leyeron pesos ni espectros originales ni se ejecutaron modelos.
+
+Este piloto no respalda una mejora por el emparejamiento local probado. Su alcance es esta arquitectura, entrenamiento y desarrollo ya observado; no prueba ausencia general de información estructural en los espectros. No se seleccionaron variantes, parámetros ni subgrupos posteriores para cambiar la conclusión. No hay afirmación de novedad natural, integración, ganancia de leaderboard o exposición cerrada de B*.
+
+CPU del evaluador:189.765625s. Auditor real:0.4375s. Pruebas sintéticas previas:0.125s. Con reserva de finalización5s, total195.328125s<600. Una CPU, pico del auditor77,553,664bytes, cero GPU/red/gasto adicional.
+
+Evidencia: METRIC_VALIDATION.json, METRIC_AUDIT_FREEZE.json, METRIC_TOY_CHECK.json.
+SHA256 de congelación de auditoría: f00c8c416cf2c967bfe9ac46545ce3a5cadc4e6674e4817246898c67df5bac41.

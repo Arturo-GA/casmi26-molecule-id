@@ -1,0 +1,18 @@
+FS01 — auditoría independiente de curación terminada
+PASS_INDEPENDENT_CURATION_ARTIFACT_AUDIT.
+
+Entrenamiento: 4,096 identidades, 4,387 vistas H+.
+Desarrollo ya observado: 301 identidades, 833 vistas H+, 258 grupos Murcko; 34 consultas no tienen vista H+ y permanecen en el denominador con la política de abstención/fallback fijada.
+Pool: 30,743 candidatos, mismo conjunto de entrada y salida en esta curación; ningún cambio de clave, duplicado métrico o clave inválida reportado por el productor.
+
+El auditor verificó hashes de artefactos y la cadena de congelación, pins y tamaños de fuentes frente al productor, helper/protocolo, recibos de CPU/PID real/nonce y la caché restaurada de attempt02. No reabrió datos originales, no recalculó química y no ejecutó features, entrenamiento ni puntuaciones.
+
+Los artefactos curados tienen cero intersecciones entre fit y desarrollo de clave/alias o scaffold Murcko, cero duplicados espectrales exactos o tras normalización L1 según el contrato fijado y cero identificadores de espectro repetidos en fit. Esto verifica esas exclusiones declaradas; no prueba ausencia de duplicados aproximados ni novedad natural.
+
+Curación acumulada, incluyendo los dos intentos previos: 644.515625 s CPU.
+Auditor: 4.390625 s CPU; combinado 648.90625 s. Una CPU, pico del auditor 219,107,328 bytes, límite 512 MiB, GPU y gasto cloud cero.
+
+La muestra sigue siendo desarrollo observado, no un panel ciego. La exposición al entrenamiento de B* continúa UNKNOWN. PASS habilita únicamente consumir los artefactos fijados en el piloto ya autorizado; no implica mejora de precisión.
+
+Evidencia: CURATION_VALIDATION.json y CURATION_AUDIT_FREEZE.json.
+SHA256 de congelación del auditor: 66ef83cddd5b954218d62b2bb049be67639a844469c81b728950ee6b3ff665c5.

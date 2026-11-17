@@ -18,6 +18,7 @@ from rdkit.Chem import rdMolDescriptors
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = HERE / 'data'
+FEATURE_CPU_LIMIT = 1100.0
 sys.path.insert(0, str(ROOT / 'experiments/pubchem_membership_20261116'))
 import check_membership as limits
 from fragments import describe, observations, MAX_FRAGMENTS
@@ -43,7 +44,7 @@ def load_rows(path):
 
 
 def guard():
-    if time.process_time() - CPU0 >= 1080:
+    if time.process_time() - CPU0 >= FEATURE_CPU_LIMIT - 20:
         raise TimeoutError('Fixed feature preparation CPU budget approached')
     limits.memory()
 
@@ -81,6 +82,7 @@ def feature(smiles, spectra, key, domain):
 
 
 def main():
+    global FEATURE_CPU_LIMIT
     controls = limits.resource_limits()
     assert not (HERE / 'FEATURE_FREEZE.json').exists(), 'Preserve prior preparation attempt'
     sources = {name: DATA / name for name in ('curated_train.jsonl', 'dev_queries.jsonl',
@@ -88,11 +90,30 @@ def main():
     pins = {name: sha(path) for name, path in sources.items()}
     curation = json.loads((HERE / 'CURATION_SUMMARY.json').read_text(encoding='utf-8'))
     assert curation['status'].startswith('COMPLETE'), 'Curator must finish before feature construction'
+    curator_manifest_path = DATA / 'curation_manifest.json'
+    assert sha(curator_manifest_path) == curation['curation_manifest_sha256']
+    curator_manifest = json.loads(curator_manifest_path.read_text(encoding='utf-8'))
+    curator_state = (HERE / curator_manifest['state_directory']).resolve()
+    assert curator_state.is_relative_to(DATA.resolve())
+    curator_receipt_path = curator_state / 'CURATION_LAUNCH.json'
+    curator_receipt = json.loads(curator_receipt_path.read_text(encoding='utf-8'))
+    assert curator_receipt['exit_code'] == 0 and not curator_receipt['stop_reason']
+    curation_cpu = float(curator_receipt['total_cpu_seconds'])
+    assert 0 < curation_cpu <= 800
+    FEATURE_CPU_LIMIT = min(1100.0, 1800.0 - curation_cpu - 100.0)
+    assert FEATURE_CPU_LIMIT >= 300
+    assert curation['dev_pool_input_rows'] == 30743
+    expected_dev_rows = int(curation['dev_pool_output_candidates'])
+    assert 0 < expected_dev_rows <= 30743
     freeze = dict(before_values=True, inputs=pins, code_sha256=sha(__file__),
                   fragments_sha256=sha(HERE / 'fragments.py'),
                   curation_summary_sha256=sha(HERE / 'CURATION_SUMMARY.json'),
                   protocol_sha256=sha(ROOT / 'docs/REANUDACION_CIENTIFICA_20261117.txt'),
-                  cpu_limit_seconds=1100, resource_controls=controls, development_truth_read=False,
+                  cpu_limit_seconds=FEATURE_CPU_LIMIT, resource_controls=controls, development_truth_read=False,
+                  curation_cpu_seconds_including_prior_attempts=curation_cpu,
+                  curation_launch_receipt_sha256=sha(curator_receipt_path),
+                  global_preparation_cpu_cap_seconds=1800, cpu_reserved_for_audit_seconds=100,
+                  development_input_rows=30743, development_rows_after_metric_deduplication=expected_dev_rows,
                   negative_policy='Four other fit identities: exact formula first, then absolute neutral mass difference, then SHA256.',
                   train_negatives_from_curated_fit_only=True, dtype='float16', fragment_slots=64,
                   feature_order='Fcontext32,Ccontext32,observations12',
@@ -140,7 +161,7 @@ def main():
         assert len({c['key'] for c in candidates}) == len(candidates), 'Frozen pool must have unique metric keys'
         for candidate in candidates:
             dev_rows.append((qi, qid, candidate))
-    assert len(dev_rows) == 30743, 'Do not silently alter frozen candidate pool'
+    assert len(dev_rows) == expected_dev_rows, 'Do not silently alter the curator-frozen candidate pool'
     paths = {}
     counters = {}
     for domain, rows in (('train', fit_rows), ('dev', dev_rows)):

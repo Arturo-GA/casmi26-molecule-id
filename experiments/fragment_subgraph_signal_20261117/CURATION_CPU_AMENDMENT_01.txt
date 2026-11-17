@@ -1,0 +1,32 @@
+Technical continuation of the fixed FS01 curation, authorized 2026-11-17.
+
+Attempt 01 failed with ArrowMemoryError; attempt 02 fixed bounded I/O and stopped
+at its aggregate CPU safety margin while processing the fixed development pool.
+The measured cumulative cost is 570.375 CPU seconds. Both receipts, freezes,
+logs and the exact attempt-02 source remain preserved. No complete curated
+dataset, model fit or score was produced by those attempts.
+
+Root authorizes an accumulated curation limit of 800 CPU seconds, retaining
+570.375 seconds already used and leaving at most 229.625 seconds. This remains
+inside the existing 1800-second preparation envelope. Subsequent features use
+min(1100, 1800 - actual_total_curation_CPU - 100) seconds; the remaining 100
+seconds are reserved for preparation audits. This amendment changes only the
+cost allowance needed to finish the already fixed population.
+
+Attempt 03 reconstructs metadata and spectra under identical source hashes,
+helper, RDKit, selection, ordering and exclusions. It restores the exact
+29,530 completed chemical records from attempt 02 (4,398 structural records
+and 25,132 pool-only keys), verifies cache SHA256 and source provenance, and
+does not recanonicalize those records. Only previously uncomputed pool texts
+may invoke the unchanged metric helper. No refill, new population, relaxed
+filter, score or model is authorized by this continuation.
+
+The cache SHA256 is
+d4809544c41702333827afe085c9f9d1332ea75f9d30d8d9efc987ac4315ba76.
+The frozen attempt-02 source SHA256 is
+66f572f480e6131e1b33504d4200cb3c3225f32048a9891d9859c121aea4919d.
+
+Private state is data/attempt03/. The worker remains on one CPU with the same
+3-GiB hard memory cap. Worker safety margin, supervisor pause and termination
+thresholds all use the accumulated cost. New chemical cache entries remain
+private. No download, reserve access, rental or GPU use is introduced.

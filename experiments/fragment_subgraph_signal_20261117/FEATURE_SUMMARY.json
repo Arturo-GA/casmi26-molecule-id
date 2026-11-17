@@ -1,0 +1,73 @@
+{
+  "status": "COMPLETE_FEATURES_NO_MODEL_SCORES",
+  "fit_proposed": 4096,
+  "fit_eligible": 4096,
+  "development_identities": 301,
+  "development_candidate_rows": 30743,
+  "same_formula_negative_count_histogram": {
+    "0": 1950,
+    "2": 432,
+    "1": 886,
+    "3": 320,
+    "4": 508
+  },
+  "preparation_counts": {},
+  "counters": {
+    "train": {
+      "rows": 20480,
+      "status_OK": 20480,
+      "zero_spectral_support": 273,
+      "context_permutation_changed": 20480,
+      "inventory_censored": 19236,
+      "cut_enumeration_censored": 0
+    },
+    "dev": {
+      "rows": 30743,
+      "status_OK": 30733,
+      "zero_spectral_support": 3341,
+      "context_permutation_changed": 27518,
+      "inventory_censored": 25706,
+      "cut_enumeration_censored": 934,
+      "status_UNSUPPORTED_FORMAL_CHARGE": 10
+    }
+  },
+  "cpu_seconds": 436.078125,
+  "wall_seconds": 438.75,
+  "memory": {
+    "working_set_bytes": 335351808,
+    "peak_working_set_bytes": 657965056,
+    "private_commit_bytes": 321605632,
+    "peak_private_commit_bytes": 347885568
+  },
+  "controls": {
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 0,
+    "original_mask": 4095,
+    "process_memory_limit_bytes": 2147483648,
+    "process_memory_limit_enforced": true
+  },
+  "inputs": {
+    "curated_train.jsonl": "4155b772debf09aed83cd552f8e9e9121435d11ddca7fb06b998bb36556d45dd",
+    "dev_queries.jsonl": "dcb591e09c2f877743d33a6716ff1469727fd03c75018d3154fab00a041ebde0",
+    "dev_pool.jsonl": "05f20bc0bd2f74c4e7aea8538fec0f3ccf752f85549ec33712ccba363a7bbce5",
+    "dev_groups.json": "997367003294474936eb8a480d34e7e98e041b931de6cf2ef0b31514e6fbe1c0"
+  },
+  "outputs": {
+    "train_targets": {
+      "path": "data/train_targets.npz",
+      "sha256": "eb63cd5f7a7b7791bbc0af3e17477d3d644862e294d2a0d17590313066643290"
+    },
+    "train_features": {
+      "path": "data/train_features.npz",
+      "sha256": "3f2f15b8b854ab250e298282418e85ffda841eddaae9541c1f5be75eeb10469e"
+    },
+    "dev_features": {
+      "path": "data/dev_features.npz",
+      "sha256": "7d748fe879c08218b3ab4222849357db1855e4b9dc3656eaa09fb3a1a794e020"
+    }
+  },
+  "manifest_sha256": "20b1cca77a82a7a3fc988a3b498887c436802054aca4b0f841707e1ee25c1dad",
+  "development_truth_read": false,
+  "gpu_hours": 0,
+  "cloud_usd": 0
+}

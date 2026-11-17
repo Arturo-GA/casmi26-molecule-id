@@ -1,0 +1,85 @@
+FS01 — JUEZ DE FRAGMENTO Y COMPLEMENTO, 17 NOVIEMBRE 2026
+
+Resultado: NO_PASS. Auditorías de curación y métricas: PASS.
+No integrar este piloto, ampliar su entrenamiento ni alquilar GPU para él.
+No se eligieron variantes posteriores para rescatarlo sobre estas 301 consultas.
+
+HIPÓTESIS Y COMPARACIÓN
+La correspondencia local entre el contexto de un fragmento y el de su resto
+molecular debería aportar información por encima de sus marginales. FULL,
+BAG y PERM comparten arquitectura, inicialización, ejemplos y 512 pasos de
+entrenamiento; sólo cambia el término de asociación. Se entrenaron desde cero.
+La ablación FULL_NO_SPECTRUM usa los pesos FULL, poniendo a cero las diez
+variables de intensidad. Es un diagnóstico fuera de distribución, no otro ajuste.
+Protocolo fijado antes de observar scores:
+docs/REANUDACION_CIENTIFICA_20261117.txt.
+
+DATOS Y ALCANCE
+4,096 identidades fit / 4,387 vistas H+, seleccionadas por hash sin reposición.
+301 identidades de desarrollo histórico / 833 vistas H+ / 258 grupos Murcko.
+30,743 candidatas, con la verdad presente para 293 de las 301 consultas.
+Cero intersecciones fit/dev según identidad métrica, alias, Murcko y los
+controles de espectros exactos y normalizados L1. Esto no cierra exposición B*.
+Las 34 consultas sin vista H+ utilizable permanecen con el fallback común.
+La alteración PERM fue efectiva antes del ajuste en 267 consultas / 230 grupos;
+no se seleccionó este subconjunto usando resultados del modelo.
+
+RESULTADOS SOBRE LAS MISMAS 301 CONSULTAS
+Brazo                         Top1       MRR@25
+FULL                            76       0.393541379
+BAG, marginales                  81       0.402854593
+PERM, asociación alterada        73       0.390652940
+FULL_NO_SPECTRUM                 28       0.151421434
+Orden original del pool         119       0.471570198
+V589 histórico completo         250       0.898477298
+
+La comparación controlada principal es FULL frente a BAG y PERM; las dos últimas
+filas son referencias del sistema y tienen un alcance de información distinto.
+FULL menos BAG: -5 Top1, -0.009313215 MRR; 3 rescates y 8 pérdidas.
+FULL menos PERM: +3 Top1, +0.002888439 MRR; 6 rescates y 3 pérdidas.
+El criterio exigía superar AMBOS controles con al menos +0.005 MRR, +3 Top1
+netos y rescates en tres grupos Murcko. No se cumple. Tampoco cambia la
+conclusión en las 267 consultas con alteración efectiva prefijada.
+Los intervalos descriptivos por Murcko incluyen cero en ambos contrastes.
+
+Quitar intensidades empeora FULL: los picos afectan este modelo. Ese diagnóstico
+no demuestra ventaja de la correspondencia fragmento/complemento, pues BAG
+obtiene mayor resultado. Los seis rescates frente a V589 vienen acompañados
+de 180 pérdidas; no justifican escoger retrospectivamente dónde usar FULL.
+No hay mejora competitiva validada, afirmación generativa o novedad natural.
+
+LIMITACIONES CONCRETAS
+Es un piloto pequeño y sólo H+, sobre desarrollo previamente observado.
+Los contextos usan fingerprints de átomos dentro del grafo padre; pueden cruzar
+el corte y no constituyen una simulación física de iones aislados. Los canales
+protonados de cada lado son alternativas, no dos cargas creadas simultáneamente.
+La transferencia de H es una hipótesis latente, no un mecanismo certificado.
+Se limita a 64 fragmentos orientados y 1,024 estados de corte por candidata;
+25,706 filas dev alcanzaron el primer límite y 934 el segundo. No se amplían
+estos límites tras observar el resultado. Sólo 4,742/16,384 negativos fit
+comparten fórmula; los demás pueden ser más fáciles. El fracaso no refuta
+todas las representaciones de fragmentación ni toda señal de conectividad.
+
+RECURSOS Y EJECUCIÓN
+Curación, incluidos intentos técnicos conservados: 644.515625 s CPU.
+Auditoría de curación: 4.390625 s. Features: 436.078125 s.
+Preparación total: 1,084.984375 s CPU, dentro del límite de 1,800 s.
+GPU local RTX 5070 Ti: tres ajustes de 512 pasos / 19,521 parámetros cada uno.
+Ejecución: 59.578 s de reloj; incluida prueba técnica previa: 85.766 s.
+Pico de memoria CUDA asignada: 104,272,384 bytes; CPU host: 124.28125 s.
+Evaluador: 189.765625 s CPU. Auditor y pruebas: 0.5625 s.
+Con reserva de finalización de 5 s, evaluación: 195.328125 s < 600 s.
+El recibo distingue el PID del redirector Windows del trabajador no observado;
+la terminación se acredita por sesión y artefactos completos con hashes.
+Alquiler nuevo: US$0. Sin nuevo job Kaggle/Runpod, compra Colab ni submission.
+No se abrió ninguna reserva protegida ni se cargaron pesos propios retirados.
+
+EVIDENCIA Y CONTINUACIÓN
+CURATION_SUMMARY.json, FEATURE_FREEZE.json, FEATURE_SUMMARY.json,
+GPU_LAUNCH.json, GPU_COMPLETION.json y EVALUATION_SUMMARY.json.
+Auditorías: experiments/fragment_subgraph_review_20261117/.
+METRIC_VALIDATION.json reproduce 1,505 métricas individuales y los agregados.
+Los datos por identidad, estructuras, arrays, scores y pesos permanecen bajo
+data/ privado. GitHub conserva código, protocolos y resultados agregados.
+No repetir FS01 ni su curación. Una hipótesis posterior necesita un protocolo
+distinto y una puerta de datos/señal antes de entrenar o escalar recursos.

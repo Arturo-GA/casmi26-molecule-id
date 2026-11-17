@@ -56,6 +56,27 @@ def ranking_blocks(rows,scores,valid):
     blocks.extend([[r['candidate_key']] for r in bad])
     return blocks
 
+def verify_row_mapping(rows,pool_records,families,query_index,family_index):
+    """Reconstruct the producer's ordering from its frozen pre-score inputs."""
+    pool={r['id']:r for r in pool_records}
+    assert len(pool)==len(pool_records) and set(pool)==set(families)
+    actual={r['row']:r for r in rows}
+    assert len(actual)==len(rows)==len(query_index)==len(family_index)
+    expected_row=0
+    for qi,q in enumerate(sorted(pool)):
+        candidates=sorted(pool[q]['candidates'],key=lambda c:(c['baseline_rank'],c['key']))
+        assert len({c['key'] for c in candidates})==len(candidates)
+        for candidate in candidates:
+            r=actual[expected_row]
+            assert (r['row'],r['query'],r['candidate_key'],r['baseline_rank'])==(
+                expected_row,q,candidate['key'],candidate['baseline_rank'])
+            assert int(query_index[expected_row])==qi
+            assert int(family_index[expected_row])==int(families[q])
+            expected_row+=1
+    assert expected_row==len(actual)
+    return {'rows_reconstructed':expected_row,'queries_reconstructed':len(pool),
+            'score_candidate_mapping_exact':True,'prefit_family_mapping_exact':True}
+
 def synthetic_checks():
     assert rank_expectation([['a','b']], 'a')['top1']==.5
     assert math.isclose(rank_expectation([['a','b']], 'a')['mrr25'],.75)
@@ -69,8 +90,17 @@ def synthetic_checks():
     # Anchoring forbids transitive chains of pairwise-near scores.
     assert list(map(len,ranking_blocks(rows,np.array([0.,-.75e-7,-1.5e-7]),np.ones(3,bool))))==[2,1]
     assert rank_expectation([['other']],'absent')['mrr25']==0
+    pool=[{'id':'q','candidates':[{'key':'b','baseline_rank':2},{'key':'a','baseline_rank':1}]}]
+    mapped=[{'row':i,'query':'q','candidate_key':k,'baseline_rank':i+1} for i,k in enumerate(('a','b'))]
+    verify_row_mapping(mapped,pool,{'q':7},np.array([0,0]),np.array([7,7]))
+    for bad_rows,bad_families in (([dict(mapped[0],candidate_key='b'),mapped[1]],np.array([7,7])),
+                                  (mapped,np.array([7,8]))):
+        try:verify_row_mapping(bad_rows,pool,{'q':7},np.array([0,0]),bad_families)
+        except AssertionError:pass
+        else:raise AssertionError('Altered candidate/family mapping was accepted')
     return {'expected_ties':True,'rank25_boundary':True,'invalid_tail_and_fallback':True,
-            'nontransitive_tie_chain':True,'absent_target_zero':True}
+            'nontransitive_tie_chain':True,'absent_target_zero':True,
+            'reconstructed_mapping_rejects_candidate_or_family_changes':True}
 
 def aggregate(records,arm,ids):
     if not ids:return {'n':0,'mrr25':None,'top1_expected':None,'top1_rate':None}
@@ -120,7 +150,7 @@ def main():
         p=trainer/f'{arm}_scores.npz';assert sha(p)==summary['predictions'][arm]
         with np.load(p,allow_pickle=False) as z:
             score=z['score'];rid=z['row_id'];vv=z['valid'].astype(bool)
-        assert score.shape==rid.shape==vv.shape==(30743,) and np.isfinite(score).all()
+        assert score.shape==rid.shape==vv.shape==(summary['development_rows'],) and np.isfinite(score).all()
         assert np.array_equal(rid,np.arange(len(rid)))
         if row_ids is not None:assert np.array_equal(rid,row_ids) and np.array_equal(vv,valid)
         row_ids,valid=rid,vv;predictions[arm]=score
@@ -131,20 +161,40 @@ def main():
         effective=z['effective'];effective_query=z['query_id'];effective_family=z['family_id']
         assert np.array_equal(z['row_id'],row_ids)
     assert effective.shape==effective_query.shape==effective_family.shape==valid.shape
+    # Seal the full producer chain before trusting an evaluator-side row map.
+    linked={}
+    def pinned_json(path,expected_hash):
+        assert sha(path)==expected_hash;linked[str(path.relative_to(HERE))]=expected_hash
+        return json.loads(path.read_text(encoding='utf-8'))
+    producer_manifest=pinned_json(HERE/'data/trainer_manifest.json',freeze['manifest_sha256'])
+    feature_freeze=pinned_json(HERE/'FEATURE_FREEZE.json',producer_manifest['feature_freeze_sha256'])
+    curation_summary=pinned_json(HERE/'CURATION_SUMMARY.json',feature_freeze['curation_summary_sha256'])
+    curation_manifest=pinned_json(HERE/'data/curation_manifest.json',curation_summary['curation_manifest_sha256'])
+    for name in ('dev_pool.jsonl','dev_groups.json','dev_truth.json'):
+        p=HERE/'data'/name;expected=curation_manifest['artifacts'][name]['sha256']
+        assert sha(p)==expected;linked[str(p.relative_to(HERE))]=expected
+        if name!='dev_truth.json':assert expected==feature_freeze['inputs'][name]
+    rows=[json.loads(line) for line in inputs['dev_feature_rows'].read_text(encoding='utf-8').splitlines() if line]
+    pool_records=[json.loads(line) for line in (HERE/'data/dev_pool.jsonl').read_text(encoding='utf-8').splitlines() if line]
+    frozen_families=json.loads((HERE/'data/dev_groups.json').read_text(encoding='utf-8'))
+    mapping_check=verify_row_mapping(rows,pool_records,frozen_families,effective_query,effective_family)
+    assert curation_summary['dev_pool_input_rows']==30743
+    assert mapping_check['rows_reconstructed']==curation_summary['dev_pool_output_candidates']==summary['development_rows']
+    assert mapping_check['queries_reconstructed']==301
     out=HERE/'data/evaluation';assert not out.exists(),'Preserve earlier evaluated attempt';out.mkdir(parents=True)
     evalfreeze={'manifest_sha256':sha(manifest_path),'code_sha256':sha(__file__),
                 'trainer_summary_sha256':sha(summary_path),'inputs':{k:sha(v) for k,v in inputs.items()},
                 'prediction_hashes':summary['predictions'],'prefit_mask_sha256':gate['mask_sha256'],
                 'before_reading_development_truth':True,'synthetic_checks':synthetic_checks(),
                 'tie_tolerance':TOL,'gate_delta_mrr25':.005,'gate_net_top1':3,'gate_rescue_murcko':3,
-                'metric_helper_sha256':sha(ROOT/'tools/metric_key.py')}
+                'metric_helper_sha256':sha(ROOT/'tools/metric_key.py'),
+                'frozen_producer_chain':linked,'row_mapping_check':mapping_check}
     save(out/'FREEZE.json',evalfreeze)
     # New metrics are associated with the previously observed truths only here.
     truth=json.loads(inputs['dev_truth'].read_text(encoding='utf-8'))
     assert len(truth)==301 and all(isinstance(r['key'],str) and len(r['key'])==14 for r in truth.values())
     assert len({r['key'] for r in truth.values()})==301,'Do not count multiple views of one identity as independent'
     truth={q:dict(r,family=(r.get('family') or r.get('scaffold') or 'ACYCLIC')) for q,r in truth.items()}
-    rows=[json.loads(line) for line in inputs['dev_feature_rows'].read_text(encoding='utf-8').splitlines() if line]
     assert len(rows)==len(row_ids) and {r['row'] for r in rows}==set(row_ids.tolist())
     by_query=collections.defaultdict(list)
     for r in rows:by_query[r['query']].append(r)
@@ -211,6 +261,7 @@ def main():
             'cpu_seconds':time.process_time()-CPU0,'freeze_sha256':sha(out/'FREEZE.json'),
             'private_rows_sha256':sha(out/'per_identity.jsonl'),'cloud_usd':0}
     for role,p in inputs.items():assert sha(p)==evalfreeze['inputs'][role]
+    for relative,expected in linked.items():assert sha(HERE/relative)==expected
     assert sha(__file__)==evalfreeze['code_sha256'] and sha(ROOT/'tools/metric_key.py')==evalfreeze['metric_helper_sha256']
     save(HERE/'EVALUATION_SUMMARY.json',result);print(json.dumps(result),flush=True)
 

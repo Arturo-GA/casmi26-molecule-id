@@ -1,0 +1,86 @@
+{
+  "status": "COMPLETE_SELECTED_CANONICAL_CENSUS_G0_NOT_PASSED",
+  "selected_rows": 257924,
+  "examined_rows": 257924,
+  "unexamined_unknown_rows": 0,
+  "source_counts": {
+    "examined_rows": 257924,
+    "unique_exact_texts_computed": 234578,
+    "exact_text_cache_hits": 23346,
+    "metric_unknown_rows": 14410,
+    "raw_unknown_rows": 14410,
+    "parse_unknown_rows": 14410,
+    "actual_composition_unknown_rows": 14410,
+    "declared_composition_unknown_rows": 14410,
+    "composition_comparable_rows": 243514,
+    "composition_agree_rows": 243514,
+    "composition_disagree_rows": 0,
+    "raw_vs_metric_changed_rows": 8357,
+    "target_alias_matching_rows": 0,
+    "source_index_non_success_rows": 14410,
+    "OK": 243514,
+    "EMPTY_UNKNOWN": 0,
+    "METRIC_UNKNOWN": 14410,
+    "DECODE_UNKNOWN": 0,
+    "EXCEPTION_UNKNOWN": 0
+  },
+  "counts_by_selection_reason": {
+    "6": {
+      "examined_rows": 14410,
+      "metric_unknown_rows": 14410,
+      "composition_disagree_rows": 0,
+      "target_alias_matching_rows": 0
+    },
+    "1": {
+      "examined_rows": 243514,
+      "metric_unknown_rows": 0,
+      "composition_disagree_rows": 0,
+      "target_alias_matching_rows": 0
+    }
+  },
+  "distinct_derived_raw_keys": 201472,
+  "distinct_direct_metric_keys": 200926,
+  "target_identities": 20,
+  "target_counts": {
+    "raw_vs_derived_raw": 0,
+    "raw_vs_direct_metric": 0,
+    "metric_vs_derived_raw": 0,
+    "metric_vs_direct_metric": 0,
+    "canonical_match": 0,
+    "conservative_alias_match": 0,
+    "remaining_partial_absence": 20
+  },
+  "G0_passed": false,
+  "C_T_L_global_absence_certified": false,
+  "T_Bstar_unknown_identities": 20,
+  "excluded_index_rows_certified": false,
+  "phase_received_body_bytes": 776706651,
+  "phase_charged_body_bytes": 776723379,
+  "source_audit_sha256": "bcb97c3d09129094c7c152061af73ec5f025811b1992ad03194d1173f2a32842",
+  "target_output_sha256": "24ea98aa75e1ce2e08a8cf7b0f733e46876116d2192051ccc72ec62dcb1b9f4a",
+  "freeze_sha256": "687513121e7ce9f7067e7eee4722f59ae1741ce801259f8dabd0ef59ada508ca",
+  "resources": {
+    "historical_cpu_seconds": 58.265625,
+    "prior_new_phase_cpu_seconds": 27.71875,
+    "curator_cpu_seconds": 3028.0,
+    "new_phase_cpu_seconds": 3055.71875,
+    "total_historical_plus_new_cpu_seconds": 3113.984375,
+    "wall_seconds": 3042.125,
+    "working_set_bytes": 310628352,
+    "peak_working_set_bytes": 334950400,
+    "private_commit_bytes": 250437632,
+    "peak_private_commit_bytes": 274309120,
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 2,
+    "original_mask": 4,
+    "process_memory_limit_bytes": 1932735283,
+    "process_memory_limit_enforced": true,
+    "gpu_hours": 0,
+    "cloud_usd": 0
+  },
+  "limits": [
+    "All prescribed rows remain counted; errors and censored rows remain UNKNOWN.",
+    "Composition agreement on selected rows does not establish alignment of excluded rows.",
+    "Only operational membership in examined public catalogue; hidden training remains UNKNOWN."
+  ]
+}

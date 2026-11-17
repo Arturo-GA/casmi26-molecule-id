@@ -1,5 +1,17 @@
 CASMI — REANUDACION LOCAL, 17 NOVIEMBRE 2026
 
+ESTADO VIGENTE: B5, B6 Y FS01 TERMINADOS Y AUDITADOS
+Se reanudó el trabajo local y no se apagó ni se programó apagar la PC.
+B5 y B6 cerraron sus censos; las 20 identidades siguen siendo ausencias
+parciales, no novedad natural certificada. FS01 se entrenó en la RTX 5070 Ti
+local y no superó sus controles: FULL 76 Top1 frente a BAG 81 y PERM 73.
+FULL-PERM mejora MRR sólo 0.002888, por debajo del mínimo fijado de 0.005.
+Auditorías técnicas PASS; decisión científica FS01 NO_PASS. No integrarlo.
+Informe completo: experiments/fragment_subgraph_signal_20261117/RESULTS.txt.
+Alquiler nuevo US$0; no submission ni nueva ejecución remota. Ninguna reserva
+protegida abierta. No hace falta depositar dinero para este trabajo local.
+Los apartados siguientes conservan la secuencia y los contadores del día.
+
 Arturo indicó que regresó internet y pidió reanudar los experimentos; revocó
 expresamente la instrucción de apagar la PC. No se programará un apagado.
 La comprobación inicial no encontró procesos Python antiguos ni apagado
@@ -43,3 +55,39 @@ Modelo y controles: docs/REANUDACION_CIENTIFICA_20261117.txt.
 El entrenamiento todavía requiere terminar y verificar la curación y los
 inputs. La prueba usa desarrollo histórico, no es confirmación nueva ni prueba
 de novedad natural. Las decisiones del protocolo preceden a los scores.
+
+B5 COMPLETADO Y VERIFICADO
+257924filas examinadas, sin sufijo pendiente:243514textos interpretables con
+composición concordante y14410UNKNOWN ya presentes en el origen. No se borran
+esos casos ni se convierten en ausencia. Cero coincidencias métricas o de alias
+con los20objetivos. Auditoría independiente PASS sin repetir química.
+CPU de la fase nueva, supervisor y auditor:3083.46875s (<7200). Histórico
+58.265625s separado. PicoRAM334950400bytes; alquiler/GPU0.
+Resultado: experiments/g0_canonical_review_20261117/B5RESULTS.txt.
+Esto cierra el censo prescrito, no certifica novedad natural: quedan los casos
+ilegibles, alineación no verificada de filas excluidas y exposiciónB*desconocida.
+
+FS01 — PREPARACIÓN TÉCNICA, TODAVÍA SIN ENTRENAMIENTO
+Intento1: ArrowMemoryError;70.3125sCPU. Se conservó y reparó sólo la lectura
+por bloques, sin alterar selección ni picos. No fue falta de RAM libre del PC.
+Intento2: produjo4096identidades fit/4387vistasH+ y dejó cacheada gran parte
+del pool, pero alcanzó el margenCPU. Total acumulado570.375s, sin scores.
+Continuación autorizada desde caches exactas: tope curación800sACUMULADOS,
+manteniendo1800sCPU para preparación completa. El constructor de features
+recibirá min(1100,1800-CPUcuraciónreal-100reservaauditoría). No se reinician
+contadores, no se repite química cacheada, no se cambia la población ni el juez.
+La primera copia revisada de código/resultados ya se respaldó enGitHub59050ba.
+
+FS01 — CIERRE DE LA EJECUCIÓN
+Curación concluida con 644.515625 s CPU; auditoría 4.390625 s. Restauró las
+29,530 entradas exactas de caché, sin repetir química ni cambiar población.
+4096fit/4387vistas H+,301dev/833vistas,30743candidatas; auditoría PASS.
+Features:436.078125 s CPU. Preparación total1084.984375<1800 s.
+Tres brazos entrenados desde cero, mismos512pasos/inicialización/ejemplos.
+GPU local59.578 s; con prueba técnica85.766 s. Predicciones congeladas antes
+de leer etiquetas para evaluar. Evaluación+auditoría+reserva195.328125<600 s.
+Auditoría independiente reproduce1505métricas individuales y decisiónNO_PASS.
+FULL MRR0.393541 frente a BAG0.402855 y PERM0.390653; V589histórico0.898477.
+El deterioro al quitar intensidades muestra dependencia de picos en la ablación,
+pero no una mejora de correspondencia fragmento/complemento ni de identificación.
+No repetir este piloto con otros límites/H/semillas sobre las mismas301.
