@@ -1,0 +1,69 @@
+TG02 — GENERACION Y EVALUACION COMPLETA301, PREVIO A PRODUCTOS/TRUTH
+17nov2026. Complementa REFERENCE_PROTOCOL sin cambiar grupos/caps/población.
+
+Entradas: reference_manifest ymapaestructural sellados; bundlequeries301 raíz;
+scorebank completoCOS de Public conquerylocal0..300/refglobal0..52188, promedio
+ALLvistas compatibles exactas. Sólo scripts propios/hashes fijos; no modelos
+aprendidosTS03, V589, fórmulasgold, querySMILES ni truth para generar.
+
+Arms exactamente COSINE_1TO1,PRIOR_MASS,GRAPH_ASSOC_CONTROL. COS/GRAPH comparten
+mismasreferencias espectrales, scores, top25 yprioridades deempate. GRAPH usa
+grafoj=permutation[i] ysu inventario/cortes, pero masaobservada, disponibilidad,
+adquisición yscore de la referenciaESPECTRALi. Nunca el error/masaobservada de j.
+PRIOR_MASS ordena por−abs(Mneutralquery−Mneutralreferencia), mismaelegibilidad.
+Los3 compartenTODObanco compatible porconsulta; no consultaoracleeditable.
+
+Rankear anclas por scoredescendente, grupos de empate anclados1e−7; presentación
+dentrogrupo porSHA256('TG02|anchor|'+refID). Tomar25, conservarprioridadcomún
+delgrupo. No cambiarorden porcontrol ni porexistencia deproductovalido.
+Todos301 generanrecord encadaarm, incluidos metadatadesconocida/sinreferencia.
+No ignorar vistas de aductosdesconocidos ni seleccionarenergía favorable.
+Para masas usarTODASlasobservacionesquery; dominio/tolerancias7aductos deTG01.
+
+Operador/vocab/caps idénticosTG01: reglasTRAIN3170/4756certificadosvalidados,
+unpuertoSINGLE,4096intentoslógicos porarm/query y25productos finales. Frecuencia
+TRAIN/prior, masaioncorrecta, grafo neutro conectado sinradical/isótopo/dummy.
+Elcache comparte grafos/recetas entrearms/queries; el prefiltroexacto elemental
+cuenta el mismo intento que una reconstrucción física. No adicionales cuando
+una regla no coincide en masa. Masa/carga finales verificadas;UNKNOWN técnico
+no equivale afallo químico. Preservar motivos deabstención ytruncamientos.
+
+Ordenproductos:(prioridadanchor,errornormalizadomáximodemasa,−frecuenciaTRAIN,
+SHA(metric_key|SMILES)). ranking_tuple no incluyehash. Dedupmetric_key; preservar
+TODASrutas que producirían cada productoemitido dentrodelcap deintentos.
+Cada ruta guarda refespectral,refestructural,core,Va,Vb,token,SMILESproducto,
+ordinalanchor. SóloexcluirkeyigualalanchorORIGENestructural; no filtrarproductos
+contraFIT/BANK ni afirmar que todossean novedosos. No usaroráculo deidentidad.
+
+EFECTIVIDAD ANTES DE TRUTH
+Guardar data/ranked_anchors.jsonl con301records, COS25ids/mapped25ids/PRIOR25ids,
+prioridades yconteosmovidos; selloantesde productos. Mapafijo previamente.
+EfectividadGRAPHrequiere>=50queries con25COSanchors y>=13 cambiados. También
+reportar cambio deconjuntos deproductos como diagnóstico sinretocarcontrol.
+Root confirmó ANTESde observarconteos: incluso si esa puerta falla, se evalúan
+TODAS301 descriptivamente tras903listasseal. Gateglobal forzadoFALSE/estado
+CONTROL_INSUFICIENTE; noafirmar ausencia de señal ni rescatarconCOS/PRIOR.
+No nuevo seed/grupos/subconjunto por resultados.
+
+903records privados data/products.jsonl, mismoscamposTG01másrutas; vacíos y
+abstencionesincluidos. Cache exactoSMILES→metric_key en data/metric_cache.jsonl.
+data/query_indices.npy=0..300; se hashquery_ids.json original sin decodificarlo
+enelgenerador. PRODUCTS_FREEZE enlazaqueryexport/metadata/ids, referencias/
+permutación, COSscoresfreeze, helpers/código/protocolos, archivos yCPU acumulada.
+Evaluador independiente sólo entonces unequerytruth301 yV589secundariohistórico.
+V589 no esB*. Empates neutrales entreproductos emitidos, no fuera decaps.
+
+PUERTA GLOBAL301 FIJA
+EficaciaGRAPH segúnarriba Y COS>=10exactascoverage25 en>=4gruposdev Yganancia
+neta>=5coverage25 Y>=0.01MRR25 frente aCADAcontrol. Reportar Top1,MRR,coverage,
+rescates/pérdidas, todosdenominadores yabstenciones; ningúnajusteporresultado.
+Hay301consultas, no186condicionadas a referenciaeditable. Desarrollo histórico,
+exclusión artificial de identidades, no novedadglobal ni validaciónciega.
+
+PRESUPUESTO
+Referencias51.6875CPU ya medidas. Referencias+generación máximo1500CPU; guard
+de generación=1500−51.6875−10margen, noreset si falla. COS Public≤1800CPU,
+queryexport1.921875inclschema, eval/audit150CPU yreserva148.078125. Total3600.
+CPU1lógica2/RAM2GiB,GPU0/$0. Prefijos/caches perseveran si se agota; no903seal
+parcial ni imputarproductosnoexplorados comoausentes. Reusar controles
+químicosTRAIN deTG01 conhashes idénticos, sinrecorrer verdades301.

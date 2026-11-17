@@ -1,0 +1,92 @@
+TG02 — GENERACION COMPLETA SOBRE LAS 301 CONSULTAS DE DESARROLLO
+17nov2026. COMPLETO / NO_PASS. Evaluacion independiente en carpeta separada.
+
+RESULTADO PRINCIPAL
+COS recupera exactamente 2/301 identidades en 2 grupos; GRAPH recupera las
+mismas dos y PRIOR ninguna. MRR@25: COS 0.004152824, GRAPH 0.004983389,
+PRIOR 0. Top1 esperado: COS y GRAPH 1/301. Falla la puerta absoluta y la
+comparacion con ambos controles, pese a que GRAPH fue suficientemente efectivo.
+No integrar ni entrenar otro juez sobre estas listas por este resultado.
+
+El V589 historico ya contenia ambos aciertos entre sus 297/301 identidades
+cubiertas: aporte adicional de cobertura observado, cero. Esta comparacion
+no es una reproduccion de B*, ni se probo una mezcla ejecutable de rankings.
+El resultado condicionado TG01 (81/186) no se generalizo a las 301 consultas
+completas. No atribuir este fallo a Murcko sin otra prueba: un diagnostico
+TRAIN independiente encontro cambio de Murcko en 1,088/1,958 pares (55.57%).
+La exclusion estricta de scaffolds sigue siendo parte del alcance experimental;
+no se demuestra imposibilidad de la composicion terminal en otros dominios.
+
+Evaluacion: experiments/generator_full_development_evaluation_20261117/
+SUMMARY.json, decision NO_PASS; 3,469 SMILES emitidos cotejados con cache,
+cero discrepancias y ninguna quimica recalculada. Eval CPU 0.421875 s;
+fase acumulada 876.3125 s antes de la auditoria independiente final.
+
+Se construyeron las tres listas para TODAS las 301 consultas, sin seleccionar
+por existencia de una referencia editable. Ninguna verdad, formula verdadera,
+estructura de consulta ni V589 entro al generador. Las listas y el cache exacto
+SMILES -> metric_key quedaron sellados antes de evaluar identidades.
+
+Referencias: 52,189 identidades y 85,142 vistas, aisladas de estas 301 consultas
+por la curacion TS03. La permutacion estructural conserva composicion elemental
+incluido H y el conjunto COMPLETO de adquisiciones exactas de cada referencia.
+Hay 41,282 grupos; 6,374 tienen al menos dos miembros. Cambian 17,281 grafos;
+34,908 referencias singleton permanecen fijas. Es una permutacion biyectiva.
+
+COS y GRAPH usan las mismas puntuaciones y referencias espectrales. GRAPH
+cambia solamente el grafo asociado: sigue usando masa observada, disponibilidad
+y adquisicion de la referencia original. PRIOR_MASS usa el mismo banco completo
+y ordena por diferencia absoluta de masa neutral. No se uso la red TS03 fallida.
+
+La recuperacion independiente puntuo los 5,217,568 pares de identidades y los
+5,979,604 pares de vistas compatibles. Las tres listas mantienen los caps TG01:
+25 anclas, 4,096 intentos logicos, 25 productos; reglas exclusivamente TRAIN.
+Se conserva cada ruta producto/core/Va/Vb/referencia espectral y estructural.
+
+CONTROL ANTES DE VERDAD
+71/301 consultas tienen 25 anclas y al menos 13 grafos cambiados: supera el
+minimo prospectivo de 50. Despues de generar, COS y GRAPH difieren en su conjunto
+de productos en 109/301 consultas. No se busco otra semilla ni se ajustaron los
+grupos. El primer conteo es el gate congelado; el segundo es descriptivo.
+
+SALIDAS COMPLETAS
+Brazo                  Productos  Consultas no vacias  Intentos truncados
+COSINE_1TO1                  601                 140                  11
+PRIOR_MASS                  2689                 176                   7
+GRAPH_ASSOC_CONTROL         653                 141                   2
+
+Los tres brazos incluyen 56 consultas sin referencia compatible y 12 con aducto
+desconocido. Adicionalmente, no hubo producto valido en 93/57/92 consultas de
+COS/PRIOR/GRAPH. Estas abstenciones permanecen en el denominador 301.
+Se realizaron 4,342 reconstrucciones nuevas y se reutilizaron 622 resultados.
+Los truncamientos limitan la busqueda; no certifican ausencia fuera del cap.
+
+INTEGRIDAD Y COSTE
+Sesion local 81414, exit0. PRODUCTS_FREEZE SHA256:
+0703df3c05ceda2c31a0943a76b6bb555f8471e4b4775e42a598fe715e0b6c66
+903 registros (301 x 3), cache y mapa de anclas/estructuras sellados.
+CPU referencias 51.6875 s; generacion 160.703125 s; COS 661.578125 s;
+export consultas con margen de esquema 1.921875 s. Acumulado antes de evaluacion
+y auditoria: 875.890625 s de un techo de fase de 3,600 s.
+Referencias+generacion 212.390625 s < 1,500 s asignados. Pico de generacion
+518,905,856 bytes de working set. CPU1; GPU0; nube0; gasto0.
+
+LIMITES
+Desarrollo historico observado, no evaluacion ciega ni novedad natural global.
+La exclusion de identidades es artificial. Los productos incorrectos pueden
+coincidir con otras estructuras conocidas del banco/FIT; solo se excluye la
+identidad del ancla estructural de origen. No se identifica V589 con B*.
+El control conserva todas las oportunidades por presupuesto, pero un grafo
+distinto puede tener diferente numero de sustituciones terminales aplicables.
+El resultado global, cobertura y empates se evaluan sobre las listas emitidas;
+no se infiere cobertura exhaustiva de todos los isomeros.
+
+REPRODUCCION
+Fuentes y entradas estan fijadas por REFERENCE_FREEZE y GENERATION_FREEZE.
+Comandos desde la raiz del repositorio, en una carpeta de salida limpia que
+preserve estas evidencias y sin sobrescribir resultados:
+  .venv\Scripts\python.exe -B -X utf8 experiments/transform_compositional_all301_20261117/prepare_references.py
+  .venv\Scripts\python.exe -B -X utf8 experiments/transform_compositional_all301_20261117/generate.py
+Requiere primero el banco COS completo y el export de consultas sellados.
+El programa rechaza reejecutar sobre un freeze existente. Datos y coordenadas
+privados quedan en data/, excluidos de Git. No hubo descargas ni entrenamiento.

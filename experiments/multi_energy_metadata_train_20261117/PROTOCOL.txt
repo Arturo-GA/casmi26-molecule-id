@@ -1,0 +1,25 @@
+TRAIN-only availability of energy/adduct comparisons, 17 November 2026.
+Independent resource diagnostic while TG02 runs; it does not change TG02.
+
+Use the pinned TS03 numeric bundle and exact25-acquisition map already checked.
+Select original split==TRAIN before forming metadata groups. Read only opaque
+identity/acquisition/component membership and TRAIN positive-pair labels. No
+peaks, structures, query truth, 301development values or fitted scores.
+
+Count distinct single-energy acquisitions at fixed identity/adduct/instrument.
+An observation with energy tuple[20,40,60] is ONE stepped acquisition, never
+three observed single-energy spectra. Duplicate rows at an identical code do
+not create extra energy points or independent replicates. Separately count
+multiple adducts sharing an identical complete energy tuple.
+
+For the1,958certified TRAIN edit pairs, count whether both endpoints have at
+least two distinct single-energy points in common for the SAME adduct. These
+are edit-pair opportunities, not exact-formula isomer pairs, independent sources,
+or measured benefits of energy information. Do not infer molecule recognition
+or pure instrumental transfer from metadata availability alone.
+
+No pass threshold, fitting or query selection in this inventory. If support is
+large, a later experiment must freeze its own mechanism, split and controls;
+if small, preserve the count without inventing observations. Budget30CPU,
+1CPU/1GiB/GPU0/network0, separate diagnostic budget, no additional TG02 cost.
+Freeze all input/code/protocol pins before calculating metadata counts.

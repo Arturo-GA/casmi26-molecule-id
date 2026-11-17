@@ -1,0 +1,54 @@
+TG02 all-301 complete-bank modified-cosine retrieval. Prospective, 2026-11-17.
+
+Population: ALL 301 permitted development queries, without requiring a known
+editable anchor. Preserve all 1452 exported views and the fixed top96
+representation from generator_full_development_queries_20261117. The untouched
+reference pool is all 52189 TS03 identities / 85142 views, previously excluded
+from the development301 by identity, scaffold and exact/L1 spectrum audits.
+No query truth, formula, structure, historical protected reserve, or V589
+comparison is read during retrieval or generation. This historical development
+set is not newly blind independent confirmation and is not a reproduced B* run.
+
+Exact acquisition equality follows the frozen bridge acquisition_map.json:
+instrument, literal adduct, full sorted CE tuple and units. No H+ conversion,
+CE averaging, best-view selection, source-ID features, or candidate top-K search.
+Root's prospective domain mask checks ALL query precursor/adduct observations;
+unsupported adducts cause declared query abstention. Query views with no matching
+reference acquisition contribute no comparison, without selecting a favorable
+view. Report all 301 query denominators, including 12 outside the mass domain
+and all zero-reference queries. All compatible view pairs for each retained
+query/reference identity pair receive equal weight in the average.
+
+Exact same comparator as TS03: sqrt(L1 retained intensity), union of direct
+and precursor-shifted peak windows, tolerance max(0.01Da,10ppm*larger peak m/z).
+Hungarian maximum-weight one-to-one assignment prevents reusing peaks or
+double-counting direct/shifted edges. Finite score in [0,1]. No learned weights.
+Expected complete workload from metadata: 233 domain-compatible queries,
+5,217,568 identity pairs, 5,979,604 view pairs. Any discrepancy is a technical
+failure; never drop a difficult comparison or truncate the bank.
+
+Before spectral scoring, freeze this code/protocol, query export and metadata
+bridge pins, and the original reference bundle. Build the entire deterministic
+bank ordered by local query index then global reference index. Benchmark exactly
+256 view pairs selected by lowest SplitMix64 hashes of their fixed view-row
+indices (seed20261117), without query labels. Cache those results and never
+recalculate them during the full pass. Use measured CPU per sampled pair times
+ALL view pairs times1.5 as the prospective full-pass estimate. Require elapsed
+CPU plus this estimate plus60s reporting margin <=1800s before full scoring.
+If it fails, preserve the sample/mapping and report budget infeasible before
+full retrieval; only an explicit technical reallocation may continue.
+
+Outputs remain private: bank_q.npy [local query0..300], bank_r.npy [global
+reference0..52188], COSINE_1TO1_scores.npy [float32, higher is better], and all
+view mappings. SCORES_FREEZE.json hashes the complete source/order/score chain.
+Generation applies the same fixed 25-anchor/4096-attempt/25-product caps after
+retrieval, not as a retrieval shortcut. PRIOR_MASS and structure-association
+controls belong to the independent generator. All three lists and the metric
+cache must be sealed before the separate evaluator may access query truth.
+
+Resources allocated prospectively across TG02: this worker <=1800 CPU seconds;
+reference preparation plus generation <=1500; evaluator plus audit <=150;
+root query export1.921875; remaining148.078125 reserve. Total<=3600 CPU seconds,
+one CPU per worker, this worker RAM<=2GiB, GPU0, downloads0. The earlier bridge
+metadata5.375s is separately historical. No resume resets an allocation.
+Data/code failures and censored suffixes are UNKNOWN, not negative chemistry.

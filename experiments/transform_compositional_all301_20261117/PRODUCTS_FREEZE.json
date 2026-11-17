@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETE_PRODUCTS_NO_QUERY_TRUTH",
+  "files": {
+    "products.jsonl": {
+      "sha256": "e6c01608f233dab1dd74097165d64d9a2ec856d1dab6981572da5a1b6b98ab0f",
+      "bytes": 2399246
+    },
+    "query_indices.npy": {
+      "sha256": "1efec2d0965adf3be34172a84ff945a13408f4da41a567f0b7440bf20e3664ff",
+      "bytes": 1332
+    },
+    "metric_cache.jsonl": {
+      "sha256": "f75bde63c23ad1ea36b67b509397c93f008705d84d26776643ff28d17348527b",
+      "bytes": 1185740
+    },
+    "ranked_anchors.jsonl": {
+      "sha256": "908ee6137fb2731eb7becf10437114a222ef929d3a9fe2ce5ff63372a14c665e",
+      "bytes": 180853
+    },
+    "structure_permutation.npy": {
+      "sha256": "232ddbdf4ce96d692e31814c4b9dab8e929f9941e6db46815545298484ec6e82",
+      "bytes": 208884
+    }
+  },
+  "queries": 301,
+  "records": 903,
+  "arms": [
+    "COSINE_1TO1",
+    "PRIOR_MASS",
+    "GRAPH_ASSOC_CONTROL"
+  ],
+  "query_export_summary_sha256": "8ebfa062ba5a3d45c7dfff90bfc12a249bb8ca5cde82c7ab2e3bea2e40a87154",
+  "query_ids_sha256": "3efb22200be63ba2f6861e113fe6f95fabdd547c7cc9bd8dbf5f868abe44fe26",
+  "query_metadata_sha256": "d2bba4866e2444c024237ab6fd87ef7b4b22a49631d4fbe1412c8aba9f449b06",
+  "reference_manifest_sha256": "9d1adace2927feede8cc50324a1a8c31dce83ee41c81b496ed311f88422c5b76",
+  "structure_permutation_sha256": "3f842bba154663f94d32e8a841f6ef3517e4efe91454a73edef1c5d50af0b26b",
+  "cos_scores_freeze_sha256": "974814d6b49ce5646630b2dbaac89b136b72afd287c29184405d17cd9f68cd89",
+  "cos_summary_sha256": "8eaa046554a7625e83a47b8e4f3b142b9421357f6c3545fea180653a3efbd64f",
+  "helper_sha256": "1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681",
+  "code_sha256": "fc58303b2618d160ac2ca3a075c6cea58c494ada10db7f09e46c4fc61b80f32c",
+  "protocol_sha256": "7c41fff7c453b6f90c5509b042dc57055400991ae86e670f83726499bb6d0275",
+  "phase2_freeze_sha256": "0b857f56fc110210d0aac7e3bb2efa646d43924c36422ec07bd6d49219631235",
+  "graph_effectiveness": {
+    "queries_with_at_least13_changed_of25": 71,
+    "gate_pass": true,
+    "queries_total": 301,
+    "threshold_queries": 50,
+    "threshold_changed_of25": 13,
+    "measured_before_truth": true
+  },
+  "measured_phase_cpu_seconds": 875.890625,
+  "query_structures_or_truth_read": false
+}

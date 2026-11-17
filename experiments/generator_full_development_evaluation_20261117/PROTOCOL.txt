@@ -1,0 +1,75 @@
+TG02 all-301 product evaluation. Prospective, 2026-11-17.
+
+Evaluate ALL 301 permitted historical-development queries, including every
+domain, acquisition, no-reference and no-product abstention. No oracle editable-
+anchor selection. These queries have been evaluated historically, so this is
+broader development validation, not newly blind confirmation or a B* rerun.
+The three arms are COSINE_1TO1 (primary), PRIOR_MASS, GRAPH_ASSOC_CONTROL.
+Same 25 anchors / 4096 attempts / 25 products; no learned model or reranking.
+
+All 903 arm/query records, exact-SMILES metric cache, query-index roster and
+ranked-anchor records must be complete and sealed by PRODUCTS_FREEZE before
+this evaluator opens any truth or historical V589 outcome. Check all output
+hashes, exact emitted SMILES-to-metric-key cache matches, helper pin, query
+export/IDs/metadata, reference manifest/permutation and complete COS score bank
+provenance before opening truth. Query index0..300 follows frozen query_ids.json.
+Missing or censored records yield INCOMPLETE, never invented negative chemistry.
+
+GRAPH control preserves each selected spectral anchor's ID, spectrum, score,
+mass metadata and acquisition availability, but assigns a different known graph
+by one fixed permutation within exactly equal neutral elemental formula and
+complete acquisition-set groups. Singleton groups remain unchanged. Validate
+mapped IDs against the sealed permutation and count actual reassigned graphs
+among the 25 COS anchors, not changed array positions. Effectiveness requires
+at least 50 queries with at least 13 of 25 anchors reassigned. This was fixed
+before effectiveness or outcomes. Root's prospective decision: if ineffective,
+still evaluate ALL 301 after all lists are sealed, but force overall gate FALSE
+and report CONTROL_INSUFFICIENT/descriptive scope. Never change seed, grouping,
+query subgroup or control after seeing the result. An ineffective control does
+not establish either causal spectral information or its absence.
+
+Identity: tools/metric_key.py SHA256
+1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681,
+RDKit2026.03.3, remove stereo -> canonical tautomer -> InChIKey14. Product cache
+is sealed by the generator. Deduplicate valid metric aliases, retain minimum
+ranking tuple and presentation hash, never insert truth. Hash is presentation,
+not scientific ranking. Reuse the audited TG01 pure metric functions: exact
+ranking_tuple ties within emitted lists get neutral Top1 and average reciprocal
+ranks for MRR25. Do not infer ties over products excluded by fixed caps.
+
+Only after all three lists/cache/control mapping are validated and the evaluator
+freeze is written, open the already permitted 301-only FS01 data/dev_truth.json,
+SHA8be9f8f77ea6cf3f4b7a133ccfc69c72195a3e12567ee9c58625b6577f00f15e.
+Require exactly the frozen 301 IDs and 301 distinct valid metric keys. Groups
+come from the pinned query_metadata NPZ, checked against FS01 dev_groups cache
+SHA997367003294474936eb8a480d34e7e98e041b931de6cf2ef0b31514e6fbe1c0.
+No global identity map, protected199 values or query structure is decoded.
+
+Primary metrics: exact coverage25, expected Top1, MRR25, equal query weights
+over ALL301. Gate: COS covers >=10 queries in >=4 frozen dev groups, gains >=5
+net covered queries AND >=0.01 MRR versus EACH control, and GRAPH effectiveness
+passes. Report all rescues/losses, abstentions, truncations and paired whole-group
+bootstrap95% intervals (1000 replicates, seed20261117), descriptive only.
+No successful subgroup, new threshold, or branch is selected from these results.
+
+Historical secondary comparison, opened only after the same three-list seal:
+reuse FS01 data/evaluation/per_identity.jsonl SHA
+c526cb01781a086d1b55550acb957d57af8b608c76467277b7864b8d2693d685,
+which stores the 301 previously audited V589 outcomes. Its historical freeze
+SHA393eaded697d1392071c0e086f57345640cf81b9231c6dca5202e3c8e9bbd0c5
+links the same truth/helper and the baseline CSV SHA
+695c19a89a119f3e33a10b8d0dedd88bf13ad846d7fe21ca3e5d8ddc27c92f1c.
+Check this chain; do not reopen/canonicalize the 500-row historical CSV or read
+its other199 records. Cached outcomes support historical coverage and the oracle
+union-of-hits ceiling, including generated hits missing historically. They do
+NOT support an executable merged ranking, a delta to B*, or global catalogue
+novelty. If that secondary chain fails, mark it unavailable without altering the
+primary result. No baseline choice based on which comparison looks favorable.
+
+Resources: evaluator<=120 CPU seconds, independent audit reserve30, one CPU,
+RAM<=2GiB, GPU0, downloads0, no chemistry recomputation. Total TG02<=3600:
+COS<=1800; references+generation<=1500; eval+audit<=150; query export1.921875;
+148.078125 reserve. Verify aggregate receipts and preserve all prior consumption.
+The bridge metadata5.375s is historical/separate. Private per-query files stay
+under data/. Passing is a development generation signal, not competition gain
+or authorization to integrate into B*.

@@ -1,0 +1,34 @@
+TG02 independent audit: PASS technical; generation gate NO_PASS.
+
+Reconstructed all 903 sealed lists across all 301 historical development queries
+and 258 groups. No chemistry, model, spectrum rescoring or new generation.
+COSINE_1TO1 covers 2/301 (2 groups), PRIOR_MASS 0, GRAPH_ASSOC_CONTROL the same 2.
+Expected Top1: COS 1/301, PRIOR 0, GRAPH 1/301. MRR25: COS 0.004152823920265781,
+PRIOR 0, GRAPH 0.004983388704318937. COS gains only 2 coverage versus PRIOR and
+none versus GRAPH; neither predeclared comparison passes.
+
+GRAPH is effective by its frozen test: 71 queries change at least 13/25 anchors,
+2394 assignments move, and 109 queries have changed product sets. The cyclic
+mapping, cached composition/acquisition group membership, mass equality and each
+emitted path's spectral-reference/structure-reference assignment were checked.
+The result is not an ineffective-control exception. It is a negative result for
+this fixed one-port generator and full-development transfer experiment.
+
+COS emitted 601 products and abstained on 161 queries; 11 hit the attempt cap.
+PRIOR: 2689 products, 125 abstentions, 7 capped. GRAPH: 653, 160, 2 respectively.
+All cases remain in the 301 denominator. No post-hoc subgroup or cap change.
+Product/key cache, neutral tie metrics E[1/r], per-query metric arrays, all
+aggregate counts and fixed 1000 group-bootstrap intervals reproduce exactly.
+
+Secondary historical V589 cache covers 297/301; COS adds zero missing identities.
+The oracle union remains 297/301. This is not a reproduced B* comparison, an
+executable merged ranking, a Kaggle score or a global natural-novelty claim.
+The earlier TG01 result used a different conditional sample with editable anchors;
+it does not substitute for this all301 transfer result. Cached TRAIN diagnostics
+showed 55.57% of certified pairs change Murcko, so Murcko preservation alone cannot
+be asserted as the explanation for this outcome.
+
+Audit CPU 1.09375 s; preceding phase 876.3125 s; total with 1 s closeout reserve
+878.40625 s, below the 3600 s phase cap. Peak working set 56,668,160 bytes.
+One CPU, no GPU/network/cloud spend; no protected199 or new query structures read.
+Audit FREEZE SHA256: 16a8913251a48312767f4e0fc628014fd3ff4fae085aa68f5726249b49f806d4.

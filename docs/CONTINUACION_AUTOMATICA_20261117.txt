@@ -192,6 +192,11 @@ Antes de vertruths deben sellarse las3listas completas sobre301(inclabstenciones
 PuertaCOS:>=10exactas en>=4grupos,>=5netcoverage y>=.01MRR frente aCADAcontrol.
 No se usa el modeloTS03fallido. Todos los pesos/decisiones del mecanismo quedan
 fijos; cualquier control insuficiente se declara, sin sustituirlo por otro.
+Decisión prospectiva antes de conocer eficaciaGRAPH: si faltan50queriesefectivas,
+se evaluarán igual las903listas completas sólo descriptivamente, con puerta
+global forzadaFALSE/CONTROL_INSUFICIENTE. Esto no se interpreta como ausencia
+de señal ni permite elegir otrocontrol/seed/subconjunto. Si faltan listas, no
+se abre verdad ni se convierte la censura en errores de identificación.
 
 PresupuestoTG02:3600CPU TOTAL/2GiB/GPU0:export1.921875,recuperación<=1800,
 referencias+generación<=1500,evaluación+auditor150,reserva148.078125. Benchmark
@@ -204,3 +209,47 @@ No hay reproducciónB* para301; sólo400visibles. V589 histórico301 es otro
 pipeline y no se renombraB*. Cualquier comparación con sus rankings será
 posterior al sello y descriptiva de cobertura/techo; todavía no integración.
 Dev301 ya observado, no nueva confirmación ciega ni prueba de novedad natural.
+
+CIERRE TG02: LA SEÑAL CONDICIONAL NO SE TRASLADÓ AL PANEL COMPLETO
+Recuperación completa:5217568pares deidentidades/5979604pares devistas,
+661.578125sCPU; muestra256/proyección1.5 pasó y se reutilizó. Referencias:
+52189 válidas,41282grupos fórmula+adquisición,17281grafos reasignados y34908
+singletons. Control eficaz en71queries (mínimo50);109listas de productos cambian.
+Generación completa903listas:3brazos por301queries. COS601productos/140listas
+no vacías;PRIOR2689/176;GRAPH653/141. Todos conservan56sinreferencia y12aductos
+desconocidos. Truncamientos4096intentos:COS11,PRIOR7,GRAPH2, sin completarlos.
+
+Resultado con auditoríaPASS: COS2/301identidades cubiertas,Top1=1/301,
+MRR=.0041528239. PRIOR0;GRAPH las mismas2identidades,MRR=.0049833887.
+Puerta NO_PASS. V589 histórico cubre297/301;COS aporta0cobertura nueva frente
+a él. V589 sigue siendo un comparador distinto deB*. No se integrará TG02,
+no se entrenará el juez sobre este pool ni se buscarán pesos para rescatarlo.
+CPUfase878.40625inclauditoría1.09375 y reserva1s, dentro de3600;GPU0/US$0.
+
+El panel301 excluye también Murcko del banco, un alcance más duro queTG01.
+No inferir que ésta sea la causa única del resultado: diagnósticoTRAIN separado
+halló1088/1958pares(55.57%) con Murcko distinto y870conservado,0química nueva.
+La gramática no está universalmente impedida de cambiar núcleos. Su rendimiento
+amplio medido fue insuficiente, pese al81/186del panel condicional anterior.
+
+OTRA PREPARACIÓN INDEPENDIENTE, AÚN SIN PRUEBA DE SEÑAL
+Censo metadata sóloTRAIN41854IDs/68290vistas:8621IDs con>=2energíasSINGLE
+delmismoaducto,1839con>=3;3020con>=2aductos almismoCEcompleto. Entre1958pares
+deedición,372comparten>=2singleCE almismoaducto y75>=3. Principal soporte:
+formiato258pares yNa91 (estratos solapados);H+0. Los espectros escalonados no se
+separaron ficticiamente en observaciones. CPU3.109375; no picos/estructuras/
+301truths. Es disponibilidad para una futura señal energética, no un efecto,
+una prueba entre isómeros ni replicación independiente. TG02 no cambió.
+
+SIGUIENTE ETAPA INICIADA: TC01, CAMBIO DE OPERADOR A DOS PUERTOS
+Protocolo/código de una sustitución interna con dos conexiones en preparación,
+con posibilidad de cambiar composición y conectividad mediante bloquesTRAIN.
+Población: TODOS los41854IDs TS03TRAIN, no sólo los3043endpoints deunpuerto;
+ordenhash fijo antescenso. Puertos canonicalizados conjuntamente con simetrías,
+reconstrucción exacta, core eventualmente formado por dos flancos. Inicializar
+grupos con componentesTS03 y unir también nuevos cores2puertos antes delsplit
+TC01 y del vocabFIT. No abrir fallos301 ni usar fórmulaverdadera deconsulta.
+Primera asignación1800CPU/2GiB/GPU0 con cachés yprefijos; si no termina, marcar
+UNKNOWN/censurado y decidir continuación por throughput, nunca ausencia falsa.
+El siguiente experimento empieza automáticamente; no hay nueva solicitud de
+permiso ni apagado dePC. Sigue sin haber gasto nuevo en nube.

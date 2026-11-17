@@ -1,0 +1,203 @@
+{
+  "status": "COMPLETE",
+  "query_truth_opened": true,
+  "decision": "NO_PASS",
+  "generation_gate_pass": false,
+  "numerical_outcome_gate_pass": false,
+  "graph_effectiveness_gate_pass": true,
+  "graph_effective_queries": 71,
+  "graph_changed_anchor_assignments": 2394,
+  "graph_queries_with_changed_product_set": 109,
+  "queries": 301,
+  "groups": 258,
+  "cosine_covered_queries": 2,
+  "cosine_covered_groups": 2,
+  "cosine_absolute_gate_pass": false,
+  "metric_order": [
+    "coverage25",
+    "top1",
+    "mrr25"
+  ],
+  "arms": {
+    "COSINE_1TO1": {
+      "means": [
+        0.006644518272425249,
+        0.0033222591362126247,
+        0.004152823920265781
+      ],
+      "counts": {
+        "queries": 301,
+        "products_emitted": 601,
+        "unique_products": 601,
+        "alias_duplicates": 0,
+        "abstentions": 161,
+        "truncated_queries": 11,
+        "attempts": 722929
+      }
+    },
+    "PRIOR_MASS": {
+      "means": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts": {
+        "queries": 301,
+        "products_emitted": 2689,
+        "unique_products": 2689,
+        "alias_duplicates": 0,
+        "abstentions": 125,
+        "truncated_queries": 7,
+        "attempts": 688692
+      }
+    },
+    "GRAPH_ASSOC_CONTROL": {
+      "means": [
+        0.006644518272425249,
+        0.0033222591362126247,
+        0.0049833887043189366
+      ],
+      "counts": {
+        "queries": 301,
+        "products_emitted": 653,
+        "unique_products": 653,
+        "alias_duplicates": 0,
+        "abstentions": 160,
+        "truncated_queries": 2,
+        "attempts": 728052
+      }
+    }
+  },
+  "comparisons": {
+    "PRIOR_MASS": {
+      "net_coverage_queries": 2,
+      "coverage_rescues": 2,
+      "coverage_losses": 0,
+      "mean_metric_differences": [
+        0.006644518272425249,
+        0.0033222591362126247,
+        0.004152823920265781
+      ],
+      "paired_group_bootstrap95": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.017009714844842046,
+          0.01060070671378092,
+          0.011824324324324325
+        ]
+      ],
+      "numeric_gate_pass": false
+    },
+    "GRAPH_ASSOC_CONTROL": {
+      "net_coverage_queries": 0,
+      "coverage_rescues": 0,
+      "coverage_losses": 0,
+      "mean_metric_differences": [
+        0.0,
+        0.0,
+        -0.0008305647840531562
+      ],
+      "paired_group_bootstrap95": [
+        [
+          0.0,
+          0.0,
+          -0.002586430616871495
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "numeric_gate_pass": false
+    }
+  },
+  "descriptive_group_bootstrap95": [
+    [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    [
+      [
+        0.017009714844842046,
+        0.01060070671378092,
+        0.011824324324324325
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.017009714844842046,
+        0.01060070671378092,
+        0.013425086159985486
+      ]
+    ]
+  ],
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 20261117,
+  "product_cache_audit": {
+    "cache_rows_scanned": 14107,
+    "emitted_unique_exact_smiles": 3469,
+    "matched_entries": 3469,
+    "mismatches": 0,
+    "chemistry_recomputed": 0
+  },
+  "query_domain_valid": 289,
+  "all301_in_denominator": true,
+  "oracle_editable_anchor_filter": false,
+  "query_key_scalars_decoded": 301,
+  "protected199_values_decoded": 0,
+  "query_full_smiles_or_scaffold_decoded": false,
+  "query_truth_outside_reference_by_prior_exclusion": true,
+  "external_catalogue_novelty_audited": false,
+  "scope": "Historical301 development, not newly blind confirmation or a reproduced B* run",
+  "private_metrics_sha256": "abdeeb2155ff3bab5ab2e5ee9ab2ce147c209fe502f812c463ed3b287c296324",
+  "historical_V589": {
+    "status": "VALIDATED_HISTORICAL301_CACHE",
+    "historical_covered_queries": 297,
+    "historical_coverage25": 0.9867109634551495,
+    "COS_covered_historically_missing": 0,
+    "historical_only_covered": 295,
+    "oracle_union_covered_queries": 297,
+    "oracle_union_coverage25": 0.9867109634551495,
+    "executable_merged_ranking_tested": false,
+    "B_star_comparison": false,
+    "baseline500_rows_decoded": 0,
+    "baseline_chemistry_recomputed": 0,
+    "cached_rows_sha256": "c526cb01781a086d1b55550acb957d57af8b608c76467277b7864b8d2693d685",
+    "cached_freeze_sha256": "393eaded697d1392071c0e086f57345640cf81b9231c6dca5202e3c8e9bbd0c5",
+    "original_baseline_sha256": "695c19a89a119f3e33a10b8d0dedd88bf13ad846d7fe21ca3e5d8ddc27c92f1c"
+  },
+  "cpu_seconds": 0.421875,
+  "measured_current_phase_cpu_seconds": 876.3125,
+  "historical_bridge_cpu_seconds_separate": 5.375,
+  "memory": {
+    "working_set_bytes": 45973504,
+    "peak_working_set_bytes": 45977600,
+    "private_commit_bytes": 34557952,
+    "peak_private_commit_bytes": 34557952
+  },
+  "wall_seconds": 0.5309999999990396,
+  "freeze_sha256": "6d5c37a219d15d8cae2362d619f95fc5d57128780be61274a36f27327150ba30",
+  "gpu_used": false,
+  "new_downloads": 0
+}

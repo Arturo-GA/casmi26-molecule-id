@@ -1,0 +1,92 @@
+{
+  "status": "PASS_INDEPENDENT_ALL301_ENDPOINT_AUDIT",
+  "decision": "NO_PASS",
+  "generation_gate_pass": false,
+  "numeric_gate_pass": false,
+  "queries": 301,
+  "groups": 258,
+  "records": 903,
+  "covered_queries": {
+    "COSINE_1TO1": 2,
+    "PRIOR_MASS": 0,
+    "GRAPH_ASSOC_CONTROL": 2
+  },
+  "means": {
+    "COSINE_1TO1": [
+      0.006644518272425249,
+      0.0033222591362126247,
+      0.004152823920265781
+    ],
+    "PRIOR_MASS": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "GRAPH_ASSOC_CONTROL": [
+      0.006644518272425249,
+      0.0033222591362126247,
+      0.0049833887043189366
+    ]
+  },
+  "comparisons": {
+    "PRIOR_MASS": {
+      "net_coverage": 2,
+      "rescues": 2,
+      "losses": 0,
+      "delta_mrr": 0.004152823920265781,
+      "numeric_gate_pass": false
+    },
+    "GRAPH_ASSOC_CONTROL": {
+      "net_coverage": 0,
+      "rescues": 0,
+      "losses": 0,
+      "delta_mrr": -0.0008305647840531562,
+      "numeric_gate_pass": false
+    }
+  },
+  "cosine_covered_groups": 2,
+  "graph_effective_queries": 71,
+  "graph_changed_anchor_assignments": 2394,
+  "queries_with_changed_product_set": 109,
+  "abstentions": {
+    "COSINE_1TO1": 161,
+    "PRIOR_MASS": 125,
+    "GRAPH_ASSOC_CONTROL": 160
+  },
+  "truncations": {
+    "COSINE_1TO1": 11,
+    "PRIOR_MASS": 7,
+    "GRAPH_ASSOC_CONTROL": 2
+  },
+  "bootstrap_reproduced": true,
+  "historical_V589_secondary_verified": true,
+  "historical_V589": {
+    "status": "VALIDATED_HISTORICAL301_CACHE",
+    "historical_covered_queries": 297,
+    "historical_coverage25": 0.9867109634551495,
+    "COS_covered_historically_missing": 0,
+    "historical_only_covered": 295,
+    "oracle_union_covered_queries": 297,
+    "oracle_union_coverage25": 0.9867109634551495,
+    "executable_merged_ranking_tested": false,
+    "B_star_comparison": false,
+    "baseline500_rows_decoded": 0,
+    "baseline_chemistry_recomputed": 0,
+    "cached_rows_sha256": "c526cb01781a086d1b55550acb957d57af8b608c76467277b7864b8d2693d685",
+    "cached_freeze_sha256": "393eaded697d1392071c0e086f57345640cf81b9231c6dca5202e3c8e9bbd0c5",
+    "original_baseline_sha256": "695c19a89a119f3e33a10b8d0dedd88bf13ad846d7fe21ca3e5d8ddc27c92f1c"
+  },
+  "cpu_seconds": 1.09375,
+  "prior_current_phase_cpu_seconds": 876.3125,
+  "phase_cpu_with_one_second_reserve": 878.40625,
+  "memory": {
+    "working_set_bytes": 50241536,
+    "peak_working_set_bytes": 56668160,
+    "private_commit_bytes": 73003008,
+    "peak_private_commit_bytes": 79540224
+  },
+  "freeze_sha256": "16a8913251a48312767f4e0fc628014fd3ff4fae085aa68f5726249b49f806d4",
+  "chemistry_calls": 0,
+  "gpu_used": false,
+  "cloud_usd": 0
+}
