@@ -1,0 +1,101 @@
+EC01 — TRANSFERENCIA DE RESPUESTA ENERGETICA CONDICIONADA POR ESTRUCTURA
+17 noviembre 2026. DISEÑO PROSPECTIVO, NO IMPLEMENTADO NI EJECUTADO.
+
+HIPOTESIS CONCRETA
+La conectividad candidata puede explicar COMO se redistribuye la intensidad
+entre masas al cambiar CE, una vez conocidas las mismas masas y vistas. Esa
+dependencia deberia transferirse a una estructura generada que nunca tuvo
+espectro de referencia. No basta que dos espectros reconozcan mejor una
+identidad conocida, ni que una red identifique la energia por su apariencia.
+
+Proponemos un operador compartido: espectro observado en CE_a + grafo
+candidato + aducto + (CE_a,CE_b) -> intensidades relativas en CE_b. Durante
+el juicio se conoce el espectro de la consulta, nunca su estructura verdadera.
+Cada producto candidato sustituye el grafo y recibe una compatibilidad de
+sus predicciones con las otras vistas de esa misma consulta.
+
+REALIZACION PEQUEÑA PERO APRENDIDA
+Un GNN fresco y compartido codifica atomos, enlaces y vecindades locales;
+un bloque de interaccion cruza esos contextos con tokens de masa/perdida,
+intensidad de origen y las dos CE. Predice la distribucion relativa sobre
+un conjunto de masas observado y comun a TODAS las candidatas. Ese conjunto
+se alinea de manera determinista entre las vistas de la consulta, sin usar
+estructura ni intensidad objetivo para elegir la correspondencia. El predictor
+recibe las masas objetivo, pero NO sus intensidades: es un modelo condicional
+de intensidad sobre soporte observado, no un generador de masas nuevas.
+
+Usar todas las direcciones CE_a -> CE_b entre puntos simples distintos;
+promediar direcciones y vistas antes de dar peso unitario a cada identidad.
+No imponer intensidad monotona a cada fragmento: puede aumentar y disminuir.
+Las variaciones de intensidad normalizada no son tasas cineticas ni aristas
+causales precursor-fragmento. Esta primera prueba no asigna formulas ionicas
+ni supone que un aducto de precursor se conserve en todos los fragmentos.
+La posible evidencia fisica seria la dependencia reproducible de respuesta
+energetica respecto de conectividad local, no una certificacion mecanistica.
+
+CONTROLES INVALIDADORES, MISMAS VISTAS Y PRESUPUESTO
+1. Sin correspondencia CE-vista: mismo modelo, grafos, masas, numero de vistas
+   y ajuste; elimina las CE asociadas y agrega sin orden. No sustituirlo por
+   una sola vista o un promedio excesivamente debil.
+2. Asociacion CE-vista alterada: mismo modelo completo, entrenamiento nuevo,
+   una permutacion por identidad/aducto fijada por hash antes de valores.
+   Mantener el conjunto de CE y todas las vistas, tambien en evaluacion.
+   Para dos energias, intercambiar en una mitad fijada por hash y conservar
+   la otra: invertir TODAS permitiria aprender una convencion global inversa.
+   Reportar cambios reales y no tratar permutaciones como replicas.
+3. Sin conectividad: conserva CE, masas, precursor/aducto y formula elemental
+   candidata; retira las interacciones de vecindades. Misma exposicion y coste.
+   Distingue informacion estructural de una respuesta energetica generica.
+Los tres controles deben recibir los mismos productos/candidatos y soporte
+de masas; ni uno puede tener menos espectros o un banco mas facil.
+
+POBLACION Y TRANSFERENCIA
+Usar exclusivamente el TRAIN TS03 ya disponible: 8,621 identidades tienen
+>=2 CE simples a aducto fijo y 1,839 tienen >=3. Los 372 pares de edicion con
+>=2 CE compartidas son un diagnostico secundario de transferencia local;
+75 tienen >=3. No son 372 isomeros ni replicas. Formate y Na dominan por
+disponibilidad medida; incluir todos los aductos elegibles antes de resultados.
+H+ tiene 637 identidades multienergia pero CERO pares de edicion multienergia
+en este roster. No usarlo como respaldo de una prueba de ediciones H+.
+
+Separacion por componentes completos heredados de identidad/Murcko/copias
+y cores, cerrada antes de ajustar. Si TC01 aporta nuevos cores, incorporar
+su cierre antes de congelar el split; no reparar componentes grandes.
+CE simple en eV, mismo aducto e instrumento dentro de cada serie. Una CE
+escalonada es una sola vista, nunca varias mediciones inventadas. El modelo
+condiciona por forma ionica; no transforma sus masas a H+. Peso igual por
+identidad y resultados por aducto, sin contarlos como replicas independientes.
+No afirmar transferencia entre instituciones: fuente/instrumento siguen
+confundidos y no se conocen lotes independientes.
+
+PRUEBA QUE DECIDE, NO OTRA CADENA DE CENSOS
+Si la siguiente gramatica proporciona cobertura y rivales de masa suficientes,
+congelar sus productos TRAIN internos antes de etiquetas y ajustar este unico
+operador, sin tocar 186/301. Evaluar TODAS las identidades internas prescritas,
+incluidas abstenciones; reportar el estrato con rival como potencia, no rescate.
+Ranking de estructuras nuevas y MRR/Top1 son el endpoint de utilidad; el error
+de intensidad es secundario. Siempre que existan, rivales de formula igual
+aislan mejor conectividad; los demas necesitan el control masa/formula.
+
+Puerta propuesta para esa corrida, a fijar antes de ajustes: mejorar Top1
+>=5 puntos y MRR>=0.03 sobre CADA control, con >=10 rescates netos repartidos
+en >=4 componentes; presupuesto y suficiencia del banco deben fijarse antes
+del fit. Si CE real empata con bolsa o asociacion alterada, esta hipotesis de
+aporte del orden/valor CE queda rechazada en este alcance, aunque reconstruya
+espectros. Si mejora reconstruccion sin ranking, no autoriza juez ni B*.
+Si la gramatica aun no incluye las estructuras correctas, no entrenar este
+ranker para maquillar una falta de cobertura: TC01 sigue siendo el cuello.
+
+DIFERENCIA MEDIDA FRENTE A E04/AC02
+AC02 comparo un unico par de isomeros con referencias exactas, 12 registros,
+dos instituciones y tres energias. La trayectoria obtuvo 4/4, pero la bolsa
+sin orden tambien 4/4: no hubo beneficio incremental. Aqui se propone aprender
+parametros entre miles de estructuras y probarlos en componentes nuevos;
+la candidata generada es entrada y no dispone de referencia exacta propia.
+La mayor muestra no prueba señal por si misma: los controles deben demostrar
+la ventaja de la asociacion energia-vista, usando exactamente los mismos datos.
+
+FUENTES LOCALES LEIDAS: multi_energy_metadata_train_20261117/{PROTOCOL,RESULTS,
+SUMMARY}; acquisition_ceiling_20261116/{RESULTS,AC02_RESULTS,NEXT_ELIGIBILITY}.
+No se leyeron picos, estructuras, verdades o listas de fallos 301 para este diseño.
+Nueva ruta de nuestro proyecto; no se afirma originalidad mundial de GNN+CE.

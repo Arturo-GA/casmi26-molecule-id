@@ -1,0 +1,41 @@
+TC01 independent material review, before new TRAIN chemistry.
+Reviewed PROTOCOL.txt and census.py in two_port_composition_20261117.
+
+Chemical/operator review PASS: two eligible SINGLE heavy-atom cuts; variable is
+connected and crossed by both cuts; core is one component or exactly two with a
+port in each. Dummy ports replace bonds without hydrogen caps. Parent inventory
+including H and charge is checked against the sum of fragments, and all accepted
+descriptions reconstruct the exact canonical parent with valid valence,
+aromaticity, zero radicals and prescribed connected neutral domain. Global port
+renaming preserves core/variable correspondence; symmetric cores retain both
+variable orientations. These are graph-edit certificates, not fragmentation or
+synthetic-pathway evidence.
+
+Partition review PASS: all 41854 historical TRAIN identities, index-filtered
+before parent JSON decoding; no301 truth or heldout TG01 structures. Inherited
+components and every new two-port core are united before FIT/VAL partition.
+Unknown inventories block global closure. Complete original one-port caches
+provide the structural overlap comparator. Fit support counts directed pairs,
+and VAL opportunity is explicitly an oracle with a correct neighbor supplied.
+
+One material correction required before launch, also found independently by
+Public: the rule Va->Vb must be canonical under simultaneous global port swap
+of BOTH variables. Core-minimization alone gives a core-local orientation, so
+raw strings from different cores would otherwise create false absent rules.
+Canonicalize min((Va,Vb),(swap(Va),swap(Vb))) for FIT support and VAL lookup;
+deduplicate support by (canonical rule, source identity, target identity).
+Independent swaps of the two variables would instead destroy correspondence.
+
+Resource correction requested: SQLite progress-handler should enforce the
+1630 CPU guard inside CREATE INDEX/GROUP BY/UNION and other long SQL operations;
+hashing blocks should also call guard. Interruption remains UNKNOWN, never a
+negative or a completed partition. No new threshold, population or model change.
+
+PASS to execute after these bounded fixes; no repeated chemistry requested.
+
+Final check: both fixes implemented and independently inspected. Canonical
+rule_key is used in UNIQUE rule/source/target support and in VAL lookup;
+SQLite progress-handler and per-block SHA guard are present. Final PASS sent
+to Large and root before the new chemistry census.
+Reviewed census SHA256:
+524322a0a10c614ff6b8f8591169d5c70cab2013cd98d26440e371c0fee34b26.

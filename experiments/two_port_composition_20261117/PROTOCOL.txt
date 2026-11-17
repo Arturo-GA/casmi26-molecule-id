@@ -1,0 +1,97 @@
+TC01 — SOPORTE Y TECHO COMPOSICIONAL DE DOS PUERTOS, TRAIN EXCLUSIVAMENTE
+17nov2026. Protocolo previo a la nueva enumeracion; sin puntuacion espectral.
+
+Motivo: TG02 completo301 NO_PASS. Se cambia el operador, no sus pesos, anclas,
+resultados o cortes sobre esas consultas. Ninguna lista de fallos/SMILES301 ni
+consulta TG01 heldout entra aqui. El censo mide si bloques internos y puentes
+aportan relaciones transferibles que el vocabulario terminal no representaba.
+
+POBLACION FIJA
+TODAS las 41,854 identidades TS03 split==0 de identity_metadata.npz, con el
+parent canonico y key de su cache congelado. Filtrar index antes de JSONdecode
+de parents.jsonl. Nunca limitar a los 3,043 endpoints ya seleccionados por
+relaciones terminales. Orden completo SHA256('TC01|parent|'+metric_key), sin
+submuestreo, relleno ni seleccion por composicion/picos/ranking.
+Solo campos identity/acquisition de spectra.npz para compatibilidad; ninguna
+intensidad/mz se decodifica. Identidades fuera split0 no se usan como datos.
+Componentes heredados TS03 cierran alias/Murcko/duplicados/cores de un puerto;
+esas uniones se mantienen y se amplian con todos los cores nuevos dos-puertos.
+
+OPERADOR CERRADO
+Parent conectado neutro, sin isotopos explicitos, radicales o dummies; RDKit
+2026.03.3, representacion completa TS03 sin tautomerizar fragmentos. Enumerar
+pares de enlaces SINGLE entre atomos pesados, no aromaticos (pueden ser de
+anillo). Tras eliminar ambos enlaces, la variable es una componente conectada
+de 1..6 atomos pesados y ambos cortes cruzan variable/core. El core tiene >=10
+pesados y >=70% del parent. Core de una componente para un puente de anillo,
+o exactamente dos componentes, ambas con un puerto, para un conector.
+No cortar enlaces aromaticos ni inventar aromaticidad/neutralizacion/H-caps.
+
+Puertos dummy[1*],[2*] sustituyen exactamente enlaces SINGLE. Canonicalizar el
+PAR core-variable bajo las dos permutaciones globales de etiquetas, sin
+renombrarlas independientemente. Escoger core minimo; conservar todas las
+variables orientadas compatibles con ese core minimo (incluida simetria).
+Unir cada etiqueta una vez, quitar exactamente sus dos dummies y restaurar
+SINGLE; exigir sanitizacion, conectividad, radicales/carga e igualdad exacta
+del parent canonico. Inventario elemental completo incluido H de core+variable
+(ignorando solo dummies) debe sumar parent, sin cambios de H ocultos.
+Certificar ambos sentidos de cada relacion y delta(variable) == delta(parent)
+con diferencias firmadas; cero tolerancia a discrepancias. No afirmar mecanismo
+de fragmentacion fisica ni trayectoria sintetica por esta reconstruccion.
+
+CENSURA Y CACHE
+Maximo 8,192 pares de enlaces elegibles por parent, fijo antes de enumerar.
+Si lo supera, parent UNKNOWN sin afirmar ausencia de relaciones. No truncar
+el inventario valido silenciosamente ni escoger cortes por picos/verdades.
+Cache JSONL por parent y SQLite de descomposiciones/certificados en disco,
+transacciones cortas. Maximo 500,000 pares estructurales distintos; alcanzar
+ese limite o CPU implica censo incompleto/UNKNOWN y preservacion de prefijos.
+Toda poblacion no examinada sigue desconocida, no negativa.
+
+PARTICION Y VOCABULARIO
+Unir componentes heredados y nuevos cores dos-puertos ANTES de particionar.
+Identificador de nuevo componente = menor metric_key de sus miembros.
+VALIDACION si SHA256('TC01|split|'+componente) entero completo mod5==0;
+FIT en los demas. No separar pares inversos/triadas/aliases entre roles.
+Pareja estructural: dos identidades distintas, mismo core dos-puertos,
+variables distintas. Pareja compatible: al menos una adquisicion EXACTA
+comun (mismo aducto literal/instrumento/CE/unidad, IDs congelados TS03).
+Contabilizar todos los certificados y alternativas, pero soporte/frecuencia
+por pares dirigidos UNICOS, no por numero de cortes u orientaciones.
+Vocabulario Va->Vb solamente de parejas compatibles FIT, despues del split.
+Cada REGLA se canoniza bajo intercambio global simultaneo de sus dos variables
+(Va,Vb) <-> (swap(Va),swap(Vb)); consultar VAL con la misma clave. La etiqueta
+es un convenio de mapeo, no una diferencia quimica. Se guarda su orbita completa
+y soporte UNIQUE(regla canonica,identidad fuente,identidad destino), sin inflar
+frecuencia por renombrado. Esta simetria de regla es adicional a la del core.
+Dos cortes/indexacion no son invencion: antecedente Hussain/Rea 2010,
+https://pubmed.ncbi.nlm.nih.gov/20121045/ . Esta prueba estudia transferibilidad
+composicional en nuestro corpus y futura condicion espectral, no originalidad.
+
+TECHO INTERNO, EXPLICITAMENTE ORACULAR
+Se conocen las estructuras TRAIN para certificar pares. En VAL preguntar si
+ALGUN certificado de un par compatible usa una regla Va->Vb aprendida solo
+en FIT. Se proporciona el vecino correcto; no es recuperacion espectral,
+generacion sin oracle ni ranking Top25. No usar cobertura para afirmar ganancia
+en CASMI o novedad natural. Reportar ambas direcciones y target IDs unicos.
+Comparador estructural un-puerto: descomposiciones TS03 ya congeladas de esas
+mismas identidades. Un par two-only no tiene ningun certificado un-puerto;
+su ausencia se afirma solo si ambos inventarios originales son COMPLETE.
+
+PUERTA PARA PREPARAR UNA PRUEBA GENERATIVA POSTERIOR
+Inventario completo sin UNKNOWN, >=300 parejas compatibles FIT, >=50 cores
+FIT, y >=100 targets VAL en >=20 componentes alcanzables por vocabFIT a traves
+de pares two-only. Esta puerta requiere oportunidad NUEVA frente a un puerto;
+no basta reproduccion de TG01. Si falta, informar cuello medido, sin nuevo fit
+ni cambiar umbrales. Presentar tambien todas las relaciones/overlap/VAL sin
+transferencia para distinguir falta de datos de falta de vocabulario.
+
+PRUEBAS Y PRESUPUESTO
+Toys prefijados: conector O/N entre dos fenilos, puente de ciclohexano, renombrado
+global 1<->2, parent con orden de atomos invertido, cambio ilegal de puerto y
+reconstruccion exacta de todas descomposiciones admitidas. Ningun toy se obtiene
+de consultas. Formula y carga comprobadas con vectores completos incluidos H.
+CPU1 logico2, RAM2GiB, GPU0, descargas0. Fase<=1800CPU: worker guard1630s,
+auditoria150s y20s margen. No reset de intentos ni imputar censura como negativo.
+Protocol/source/code hashes antes de abrir valores nuevos; resumen CPU/ram,
+estados por parent y conteos agregados. Ningun modelo ni evaluacion301 aqui.
