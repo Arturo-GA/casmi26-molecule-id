@@ -1,0 +1,50 @@
+Auditoría E09-C2: PASS_AUDIT. Resultado experimental original: NO_PASS.
+
+audit.py ejecutado con .venv/Scripts/python.exe; CPU1 0.140625s, GPU0,
+nubeUS$0. Sin ejecutar el runner, reentrenar, leer pesos/picos ni reservas.
+AUDIT.json conserva hashes de inputs, protocolo/código propios y resultados.
+El auditor se escribió después del resultado y comprueba criterios previamente
+congelados; no se presenta como un nuevo prerregistro.
+
+Se reprodujeron todas las métricas individuales y agregadas, diferencias,
+ganancias/pérdidas e intervalos bootstrap publicados a tolerancia1e-12.
+Cada remuestra independiente del auditor expande filas de los componentes
+seleccionados; concuerda con la implementación por sumas ponderadas del runner.
+Los índices se comparten entre brazos. La media es por identidad, no por
+componente, vista, espectro, semilla o remuestra.
+
+Controles algebraicos por enumeración PASS: un empate superior de2 tiene
+MRR esperado3/4, no2/3. Un empate en rangos2 y3 tiene5/12, no2/5.
+Un empate en rangos2,3,4 tiene13/36, no1/3. Referencia uniforme H_K/K,
+promedio por identidad con K distintos, y remuestreo de grupos desiguales PASS.
+No hubo empates con la verdad en ninguno de los6 brazos del conjunto real.
+
+Primario:59 identidades,25 componentes,207 posiciones de candidatos.
+A:20/59 top1; MRR0.6203389831.
+Cbag:23/59; MRR0.6420903955.
+Cedge:21/59; MRR0.6108757062.
+Cperm0/1/2:22/59; MRR0.6165254237/0.6193502825/0.6193502825.
+Uniforme:top1 esperado0.3603107345; MRR0.6132823850.
+
+Cedge frente Cbag no mejora ninguna identidad en top1 ni MRR; empeora2
+top1 y9 MRR. DeltaMRR=-0.0312146893; intervalo por componente descriptivo
+[-0.0607737241,-0.0046296296]. No convertirlo en prueba confirmatoria.
+
+Subgrupo efectivo tras features:27 identidades,14 componentes; el umbral
+de tamaño mínimo sí se cumple. Cedge y Cbag empatan13/27 top1; MRR Cedge
+0.7172839506, Cbag0.7253086420. Cedge coincide en ambos endpoints con
+Cperm1 y Cperm2. No cumple dominancia de ambos endpoints sobre los controles.
+Gate reproducido NO_PASS en primario y efectivo. La versión >0 matemática
+y la tolerancia1e-12 del runner coinciden en este resultado.
+
+Integridad: hashes publicados concuerdan; queries únicas, pools iguales entre
+brazos y pools iguales a partición. Ninguna query/componente aparece en fit.
+37/59 queries sí tienen rivales train:64 posiciones de207. Esto está permitido
+en el contrato del catálogo completo915; no es un pool de candidatos todos
+desconocidos. Fórmula verdadera y MSn heldout siguen siendo información
+privilegiada. El auditor verifica metadatos de partición, no recensa USIs/picos.
+
+Conclusión delimitada: este diagnóstico no justifica diseñar el alumno MS2
+bajo el gate fijado. No prueba ausencia universal de información relacional,
+no establece una cota matemática de los espectros, no valida B* ni predice
+ganancia competitiva. No se propone modificar brazos ni umbrales tras mirar.

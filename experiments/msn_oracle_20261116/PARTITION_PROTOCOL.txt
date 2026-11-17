@@ -1,0 +1,42 @@
+E09-C1: partición y elegibilidad antes de features o scores
+17 noviembre 2026 UTC. Desarrollo público aislado; exposición a B* DESCONOCIDA.
+Autorizado CPU1 <=900 s y RAM<2GiB para el piloto completo. GPU0/red0/reservas0.
+Este protocolo reemplaza para esta corrida el split sugerido en el diseño previo.
+
+Entradas únicas: metadata.jsonl, structure_mapping.json, null_census_per_tree.json
+y receipts del censo congelado experiments/msn_supervision_20261116. Validar SHA.
+No leer picos en esta etapa; no objetivos ni calidad de predicción calculados.
+
+Unidad: clave métrica publicada por el helper ya congelado del censo. Obtener
+fórmula canónica RDKit de sus SMILES métricos; todos los aliases deben concordar
+en fórmula y representación canónica sin estereo. Identidades ambiguas quedan
+marcadas no elegibles para entrenamiento/evaluación; no escoger alias por resultado.
+Construir componentes conexas por identidad, full InChIKey publicado, SMILES
+publicado, USI, hash espectral exacto/normalizado (espectros no vacíos), y Murcko.
+Usar todos los registros, incluidos pseudo-MS2, sólo para cerrar esta separación.
+Los pseudo-MS2 nunca son inputs del futuro modelo. Murcko vacío es un solo bloque.
+
+ID componente = SHA256(JSON de claves métricas ordenadas). Asignación fija:
+SHA256('E09-C1-split-v1|' + ID componente) módulo 5 == 0 => heldout; resto train.
+No cambiar semilla, proporción, componentes ni partir gigantes tras ver el censo.
+Agrupar árboles/vistas/iones de una misma identidad en el mismo lado.
+
+Población de ajuste: identidades con raíz MS2 limpia e hijos conectados válidos.
+Población de ranking: mismas identidades, con >=2 candidatos de idéntica fórmula
+canónica en el catálogo local completo de 915 identidades no ambiguas. Candidatos
+conocidos o heldout son estructuras, no espectros de referencia ni etiquetas
+adicionales para entrenar. Reportar tamaños de pool y trivialidad por fórmula.
+Etiquetas de heldout se usan sólo para auditar identidad/fórmula/split aquí y
+para métricas posteriores; nunca para ajuste/selección de modelo.
+
+Definir null de metadata efectivo por descriptor alterado en semilla 0, 1 o 2.
+Reportar también la unión previa de 19 semillas, sin tratar controles como réplicas.
+El scoring deberá contar nuevamente efectividad DESPUÉS de binning/hashing.
+Publicar intersecciones train/heldout, conectadas, ranking y null efectivo,
+número de componentes y tamaños. No imprimir claves, SMILES o filas individuales.
+
+Factibilidad previa: >=100 identidades train conectadas, >=20 heldout con pool
+no trivial en >=5 componentes y >=10 de ellas con algún null metadata efectivo.
+Si falla, terminar INFEASIBLE sin reparar el split. Ninguna condición demuestra
+potencia estadística ni validación externa. La puerta C posterior será descriptiva
+y deberá exigir dominancia top1/MRR sobre todos los brazos en la misma población.

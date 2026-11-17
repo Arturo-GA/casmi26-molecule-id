@@ -1,0 +1,79 @@
+E09-C cerrado: las relaciones no superan la bolsa de espectros
+17 noviembre 2026 UTC. NO_PASS; no alumno, integración en B* ni nueva corrida.
+
+El diagnóstico privilegiado no pasó su puerta prefijada. En59 identidades con
+candidatos de la misma fórmula, Cedge no superó a Cbag, a los tres controles
+permutados ni a la referencia uniforme en top1/MRR. Frente a la bolsa no produjo
+ningún rescate top1 y perdió dos aciertos. Este resultado no justifica destilar
+un alumno MS2 de relaciones con esta configuración.
+
+Brazo                 Top1 esperado       MRR esperado
+A sólo MS2            20/59 =0.338983      0.620339
+Cbag mismos nodos     23/59 =0.389831      0.642090
+Cedge relaciones      21/59 =0.355932      0.610876
+Cperm0                22/59 =0.372881      0.616525
+Cperm1                22/59 =0.372881      0.619350
+Cperm2                22/59 =0.372881      0.619350
+Uniforme por lista          =0.360311      0.613282
+
+Cada identidad pesa igual. Las59 queries pertenecen a25 componentes; los pools
+contienen2--8 identidades. No hubo empate del candidato verdadero en ningún brazo.
+Sí existe un par de identidades con fingerprint idéntico y misma fórmula en el
+catálogo completo: se conservó. MRR de un empate es media de los recíprocos de
+todos sus rangos, nunca recíproco del rango promedio. Todos los scores se guardaron
+antes de métricas y puerta; no se seleccionó modelo por accuracy de fingerprints.
+
+Subgrupo con null efectivo DESPUÉS de pooling/hashing:27 identidades en14
+componentes, frente a30 elegibles por metadata. Cedge, Cbag y los tres Cperm
+empatan13/27 en top1. MRR: Cbag0.725309; Cedge0.717284; Cperm0 0.711111;
+Cperm1/2 0.717284. Por tanto también falla la puerta relacional en ese subgrupo.
+
+Los controles sí cambiaron el problema aprendido. En las896 identidades
+conectadas,380 cambian en alguna semilla y258 en las tres. Máxima diferencia de
+kernel Cedge/Cperm en heldout×train:0.149715/0.171875/0.191287; en train×train
+también es positiva. Se reconstruyeron exactamente los hashes de los nulls
+congelados, no se aplicó una permutación sólo en inferencia. Se entrenó de nuevo
+cada brazo. Los cambios afectaron1,282/1,270/1,272 aristas, respectivamente.
+Son perturbaciones parciales, no tres réplicas ni reacciones químicas certificadas.
+
+Partición y alcance
+El cierre por identidad/aliases, USI, hash espectral y Murcko dejó419 componentes
+(la mayor tiene73 identidades), sin romperlas. Train contiene731 identidades
+conectadas y heldout165. El catálogo fijo contiene915 estructuras locales;
+37 de las59 queries tienen al menos un rival que pertenece al fit. La query
+y toda su componente permanecen fuera del fit. No se eliminaron rivales después
+de ver resultados. Fórmula verdadera y nodos MSn de evaluación son información
+privilegiada explícita, por lo que no es identificación sólo-MS2 ni fuera catálogo.
+
+Se procesaron30,718 vistas autorizadas,7,993 nodos y1,063 árboles. Pseudo-MS2
+excluido de features, conservado sólo para cerrar separación.908 grupos de hash
+exacto se repiten entre vistas; no se trataron como observaciones independientes.
+Una fila de ajuste por identidad. A y Cbag comparten exactamente los cuatro
+resúmenes media/máximo de raíz; Cbag añade nodos por profundidad y todos los
+pares entre niveles adyacentes. Todos usan masa fina/coarse y pérdida local;
+A incluye además las pérdidas pico-pico disponibles en sus propios MS2.
+No CE, identidad, estructura, fórmula, ruta, calidad explicada o nombres como
+features espectrales. No preentrenamiento ni ajuste de hiperparámetros.
+
+Interpretación limitada
+Es un ridge fijo con descriptores finitos y hashing sobre una biblioteca pública
+OTAVAPEP negativa de Orbitrap. No es una cota matemática de toda la información
+MSn. Una ventaja observacional de rutas podría contener selección instrumental
+del ion aislado, además de química. Esta corrida no demuestra inutilidad global
+de MSn ni ganancia CASMI, exposición nueva C/T/L, independencia de B* o transferencia
+a timsTOF. Los intervalos por componente son descriptivos, no otra puerta.
+El contraste Cedge-Cbag en MRR fue-0.031215; intervalo bootstrap descriptivo
+[-0.060774,-0.004630]. No se empleó para cambiar el protocolo o elegir otro modelo.
+
+Coste y trazabilidad
+44.953125s CPU1 incluyendo partición,43.891s pared del runner,
+337,760,256bytes de memoria pico (322.11MiB),GPU0,nubeUS$0. Sin reservas,
+descargas, nuevas ejecuciones Kaggle ni cambios en la base pública.
+Validación de artefactos/población:VALIDATION.json PASS. Revisión preejecución
+independiente:msn_learning_design_20261116/ORACLE_C_REVIEW.txt. Auditoría métrica
+independiente PASS_AUDIT en msn_oracle_review_20261116: reprodujo métricas,
+ganancias/pérdidas, bootstrap por expansión explícita de filas y gate a1e-12,
+sin entrenar ni abrir picos. Coste adicional de esa auditoría:0.140625s CPU1.
+FREEZE.json fija código, protocolos e inputs; SUMMARY.json fija hashes de todos
+los scores y métricas. Los datos por identidad, picos derivados y scores quedan
+en data/ ignorado. Ninguna repetición o rescate está autorizado por este informe.

@@ -1,0 +1,51 @@
+E09-C — Revisión independiente antes de puntuación
+17 noviembre 2026 UTC. Revisor: large_signal_designs. Resultado: PASS.
+
+Revisados PARTITION_PROTOCOL.txt, partition.py, PARTITION.json, PROTOCOL.txt
+y run.py de experiments/msn_oracle_20261116. Ningún entrenamiento ni consulta
+de scores realizado por este revisor. Revisión estática de ciencia y código.
+
+La separación cierra alias/identidad, USI, hash exacto/normalizado y Murcko;
+pseudo-MS2 sólo contribuye al cierre. Un split hash fijo produjo 731 train,
+165 heldout conectadas, 59 elegibles para ranking en25 componentes y30 con
+null efectivo por metadata. No se reparó ni escogió otro split por resultados.
+
+El encoder no consume identidad, SMILES, fórmula ni rutas ancestrales como
+features. Las rutas construyen grafos/nulls y el precursor local es su última
+masa. Cbag contiene todos los pares adyacentes, incluso no descendentes, para
+no regalar las seis aristas no descendentes sólo al brazo real. Cedge/Cperm
+usan mismo pool, nodos, kernels, regularización y ajuste completo desde train.
+Los objetivos de heldout no entran a cho_solve; los candidatos son estructuras
+en un catálogo igual fórmula explícitamente privilegiado. El cierre se comprueba
+también antes del ajuste. Hay una sola fila y peso por identidad.
+
+La mezcla (cos+cos^2)/2 y promedios/normalización de diagonal mantienen kernel
+PSD. Las escalas no ajustan etiquetas. Scores completos se serializan antes
+de métricas/gate. Top1/MRR esperan rangos de empate correctamente; no convierten
+una colisión Morgan en señal mediante desempate arbitrario. Los tres controles
+se conservan, sin selección, y no se interpretan como réplicas independientes.
+
+Antes del freeze se alineó A a las cuatro combinaciones de pooling raíz que
+también ve Cbag. Se fijó bootstrap por componente1000/seed20261117, descriptivo.
+Se agregó auditoría de diferencias de kernels train×train/heldout×train para
+comprobar que cambios de features alcanzan al modelo. Se renombró la salida
+student_design_gate_passed: PASS permite diseñar el siguiente paso, no equivale
+a haber entrenado alumno ni demostrado ganancia CASMI.
+
+Checks sintéticos revisados: swap conservando bag pero alterando relación,
+duplicación de una vista no altera pooling, empates K2/K3 y empate en rangos2/3.
+Los checks se ejecutarán con el runner. Las invariantes de null deben replicar
+exactamente los hashes del censo; Cholesky valida residuo y predicciones finitas.
+Permiso para ejecutar comunicado al implementador tras revisión; ninguna regla
+científica pendiente. No hace falta otra ronda por los ajustes de auditoría.
+
+Snapshots revisados:
+PROTOCOL.txt c84b729e401f2f4b66fc387afbb7f6ad8b85b8c15c7ab65c4b05fb82c56ad421
+run.py a28d36db8ce8e4589adb98263f749c34dbf898c0215fcb4bade21e9b5b86f007
+PARTITION.json 802e279c870f1026f358f5514f8e78a8f09863c80a132018c630d89778a4e821
+
+Limitaciones que permanecen: colección peptidomimética negativa Orbitrap,
+exposición B* desconocida, oráculo de fórmula/MSn y catálogo cerrado. C mide
+información observacional de rutas (posiblemente también selección de iones
+por el instrumento), no valida un mecanismo causal. Ridge y hashes limitados
+no dan una cota superior matemática de toda la información MSn disponible.

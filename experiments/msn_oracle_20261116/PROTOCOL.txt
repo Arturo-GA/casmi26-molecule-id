@@ -1,0 +1,97 @@
+E09-C2: diagnóstico privilegiado de relaciones MSn, antes de ajuste
+17 noviembre 2026 UTC. Desarrollo público; exposición B* DESCONOCIDA.
+Partición congelada en PARTITION.json: 731 train conectadas, 165 heldout
+conectadas; 59 heldout con >=2 candidatos, en 25 componentes; 30 nulls metadata.
+No reservas, modelos previos, nube, GPU, descargas ni integración en B*.
+El ridge privilegiado no es una cota matemática de información.
+
+Datos/inputs
+Validar hashes originales, censo, partición y mapa canónico; RDKit2026.03.3.
+Reconstruir exactamente árboles y nulls semillas0/1/2 del censo: mismos hashes,
+nodos, cinco swaps máximo, grados/niveles/masas conservados. Sólo nodos conectados.
+Excluir pseudo-MS2 como input. Todas las vistas limpias de un nodo contribuyen;
+repeticiones no son observaciones independientes. Una fila final por identidad.
+Hash/vista agrupada para auditoría; no seleccionar por señal o etiquetas.
+No CE: su representación mezcla listas/escalars y no se necesita interpretar
+historiales para este diagnóstico. Sin rutas, IDs, USIs, calidad explicada,
+fórmula, estructura, nombre, tiempo de retención ni orden de adquisición como features.
+Usar sólo picos, m/z del precursor LOCAL (última masa de ruta para MSn; precursor
+original para MS2), profundidad y relaciones en los brazos declarados.
+
+Encoder fijo y bolsa fuerte
+L1 normalizar intensidades positivas por espectro y tomar raíz cuadrada.
+Canales absolutos m/z y pérdida local precursor-pico en resoluciones fijas
+0.01,0.1,1 Da; bin=floor(valor/resolución+0.5), incluidos bins negativos.
+MS2 añade pérdidas de todos los pares de picos, peso sqrt(p_i*p_j), mismas
+resoluciones. Son 1,646,331 pares entre4,958 vistas limpias según metadata.
+Cada uno de nueve canales usa CRC32 del bin decimal módulo16,384; canales
+separados, signo positivo. Colisiones posibles: reportar efectividad tras hash.
+Añadir precursor local a los canales absolutos con peso1, sin canal de identidad.
+Normalizar L2 cada canal no vacío y después el vector del espectro.
+Por nodo: media y máximo de sus vistas (cada vista peso igual). Por identidad y
+profundidad: media y máximo de todos sus nodos, por separado para cada resumen
+de vistas. Árboles grandes aportan más nodos al pooling; una identidad sigue
+siendo una sola observación. No ponderar el ajuste por número de nodos/árboles.
+
+Descriptor de pares de nodos: para cada resolución, tupla(profundidad padre,
+bin masa padre, bin masa hija, bin pérdida padre-hija), CRC32 módulo65,536.
+Tres canales separados y L2 normalizados. Frecuencia de pares, no intensidades.
+Bolsa incluye TODOS los pares entre niveles adyacentes de un mismo árbol,
+independientemente del signo de pérdida; así incluye también las6 aristas
+originales no descendentes, sin revelarlas. No usar rutas para esa bolsa.
+Relacional usa sólo pares que son aristas reales o de su null. Agregar conteos
+por identidad antes de normalizar; comparar features finales reales/nulls.
+
+Seis brazos
+A: sólo raíz MS2, cuatro combinaciones media/máximo sobre vistas/nodos, mismos canales finos/coarse
+y pérdidas indicados. Conserva toda raíz de los mismos árboles conectados.
+Cbag: A + pooling de nodos de cada profundidad + descriptor de todos los pares
+adyacentes. No es una media pobre: mantiene máximos e interacción no lineal.
+Cedge: Cbag + descriptor relacional real.
+Cperm0/Cperm1/Cperm2: Cbag + descriptor de cada null, ajustado desde cero en train
+y evaluado con ese null; misma dimensión, regularización y presupuesto.
+
+Kernel/ridge, sin tuning
+Cada bloque de features usa cosine kernel k, transformado a (k+k^2)/2, PSD.
+Promediar bloques por igual y normalizar diagonal del kernel resultante a1
+(ceros permanecen0). A promedia los cuatro bloques raíz; nodo-bag promedia sus16
+bloques (4profundidades x2vistas x2pooling). Cbag promedia A/nodo-bag/todos-pares;
+Cedge y cada Cperm promedian Cbag/relación, luego normalizan diagonal.
+Ridge dual alpha=1.0, fit sin intercepto, float64, solución Cholesky única.
+Target auxiliar Morgan radius2,2048bits, sin estereo, normalizado L2.
+No accuracy de bits para elegir brazo. Kernel/normalización no usan etiquetas.
+Scores=coseno continuo predicción/FP candidato; no clipping ni calibración.
+Guardar TODOS los scores por identidad/candidato/brazo antes de calcular gates.
+
+Métricas y puerta descriptiva
+Pool fijo incluye todas las estructuras locales con fórmula canónica igual;
+formula verdadera y MSn de heldout son información privilegiada explícita de C.
+Ranking no demuestra identificación fuera de ese catálogo ni uso sólo-MS2.
+Empate si diferencia absoluta de score <=1e-12 respecto al candidato verdadero.
+Top1 esperado:1/t si ningún candidato estrictamente mayor;0 en otro caso.
+MRR esperado: promedio de1/r en TODOS los rangos ocupados por el empate,
+no recíproco del rango medio. Reportar además top1 estricto y desempate SHA fijo.
+FP idénticos entre candidatos distintos se cuentan, no se excluyen.
+Referencia uniforme por lista: top1=1/K, MRR=H_K/K; cada identidad peso1.
+Reportar59 primarias y subgrupo con al menos un null realmente efectivo tras
+pooling/hashing. Efectividad por semilla y número de alternativas distintas;
+los3 controles no son réplicas estadísticas ni reacciones químicas certificadas.
+Gate C requiere >=10 identidades efectivas en >=5 componentes y que Cedge supere
+estrictamente top1 esperado Y MRR esperado de A,Cbag,Cperm0/1/2 Y uniforme,
+tanto en toda la población primaria como en el subgrupo efectivo. Sin escoger
+brazo por score. Publicar ganancias y pérdidas fraccionales y estrictas por
+comparador; incertidumbre por componente, sin usarla para cambiar el gate.
+Intervalos descriptivos: bootstrap de componentes,1000 remuestras con reemplazo,
+semilla20261117; cada remuestra conserva todas sus identidades y calcula la media
+por identidad. Mismos pesos remuestreados para todos los brazos de cada población;
+percentiles2.5/97.5 de diferencias pareadas. No prueba confirmatoria ni gate extra.
+Un PASS sólo permite diseñar alumno MS2; no es confirmación externa. No PASS
+significa que este diagnóstico no justifica la siguiente etapa, no prueba que
+las relaciones sean inútiles. No entrenar alumno en esta corrida.
+
+Recursos y auditoría
+CPU1 total <=900s incluyendo censo1.125s, RAM<2GiB; guardas1,800MiB/895s.
+Guardar freeze de código/protocolos/inputs antes de leer picos. Ninguna salida
+de ranking previa se usa para selección. Revisar protocolo/runner con agente
+independiente antes de correr. La representación es diagnóstico económico;
+hashing y descriptores finitos limitan lo que puede concluir un resultado nulo.

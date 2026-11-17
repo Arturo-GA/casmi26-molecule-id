@@ -1,0 +1,43 @@
+Auditoría matemática independiente E09-C2
+Alcance: sólo scores congelados, metadatos de partición y documentos públicos
+de experiments/msn_oracle_20261116. No importar ni ejecutar su runner, leer
+pesos/picos/reservas, ajustar parámetros, cambiar candidatos o reentrenar.
+
+El protocolo científico y su bootstrap se fijaron antes del ajuste según
+FREEZE.json y el orden del runner. Este auditor se escribe después de recibir
+los resultados; NO constituye un segundo prerregistro ni certifica por sí
+solo la cronología del freeze. Reproduce el criterio ya declarado, sin cambios.
+
+Por identidad y brazo: candidato verdadero único, scores finitos, seis brazos
+con el mismo pool. Empate absoluto respecto a verdad <=1e-12. Si b candidatos
+superan verdad+1e-12 y t empatan, top1 esperado=(b==0)/t;
+MRR esperado=(sum_{r=b+1}^{b+t}1/r)/t. Top1 estricto requiere b=0,t=1.
+Desempate auxiliar SHA256('E09-tie|'+clave) entre máximos a tolerancia1e-12.
+Uniforme por lista de K: 1/K y H_K/K, luego media de identidades, nunca
+1/media(K), ni 1/media(rango). No excluir colisiones de fingerprints.
+
+Validar 59 identidades/25 componentes frente a PARTITION.json y las 6 listas
+de scores, efectividad ANY sobre semillas0/1/2; no sumar seeds ni vistas.
+Partición: query y componente fuera del fit; los rivales pertenecen al catálogo
+local completo915 y PUEDEN ser train. Verificar identidad/fórmula y registrar
+esa composición sin modificar el pool. No afirmar todo el pool unseen.
+
+Bootstrap original: 1000 remuestras de componentes con reemplazo, semilla
+NumPy default_rng20261117, componentes ordenados, tamaño igual al número de
+componentes de cada población. Expandir explícitamente todas las identidades
+por componente seleccionado, con multiplicidad; reutilizar los mismos índices
+en todos los brazos/comparaciones. Percentiles lineales2.5/97.5 descriptivos.
+Este auditor usa expansión de filas, no la suma ponderada del runner.
+
+Gate: >=10 identidades efectivas en >=5 componentes, y mejora estricta de
+top1 esperado Y MRR esperado frente A,Cbag,Cperm0,Cperm1,Cperm2,uniforme,
+en primario59 y effectiveANY. Contrastar >0 matemático y >1e-12 de código;
+documentar si difieren. Los intervalos no participan del gate.
+
+Controles toy independientes: enumerar permutaciones de bloque empatado;
+verdad en empate superior2 y empate detrás de un candidato mayor; contraste
+explícito E[1/r] vs1/E[r]; uniformes con K distintos; bootstrap con componentes
+de tamaños distintos que distingue media por identidad de media por grupo.
+Auditar hashes, métricas individuales, agregados, diferencias, ganancias,
+pérdidas e intervalos frente a archivos publicados; tolerancia aritmética1e-12.
+Recursos: CPU1, sin red/GPU, archivos pequeños sólo en esta carpeta.
