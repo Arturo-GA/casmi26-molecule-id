@@ -1,0 +1,57 @@
+PH02 — comparación técnica prefijada de outputs publicados de histamina
+17nov2026UTC. Antes de descargar/leer scores de los8archivos espectrales.
+
+PH01 encontró15compuestos/54XYZ y ninguna pareja de distintos directorios
+con el mismo inventario elemental. No hay techo de isómeros en este alcance.
+Commit fijado:d7a210ca0f789cbe10b043367aec5d9d62f8a807.
+Licencia API=null,ningúnarchivoLICENSE/COPYING; permaneceUNKNOWN. Análisis
+técnico local autorizado, sin redistribuir datos, formar biblioteca o entrenar.
+
+ARCHIVOS EXACTOS YCONDICIONES
+ReferenciaCID:histamine/exp_cid25.dat.csv.
+ReferenciaHCD:histamine/exp_hcd70.dat.csv.
+Para cada protómero1,2,3:
+histamine/{p}/qcxms2_wb97x3c_gfn2_0.3eV_mthr50.csv frente aCID25.
+histamine/{p}/qcxms2_wb97x3c_gfn2_0.45eV_mthr50.csv frente aHCD70.
+Tresprotomeros publicados; su igualdad de fórmula NO crea3isómeros distintos.
+Principal=protómero1, por orden numérico fijado. Reportar las6comparaciones
+separadamente; no escoger ganador ni mezclar protómeros por ajuste observado.
+No descargar archivo *_annotated ni condición bestmatching seleccionada por
+autores. Energía interna0.30/0.45eVporátomo no equivale a25/70eVlaboratorio;
+son dos condiciones publicadas fijadas de antemano, no calibración CASMI.
+
+INTEGRIDAD/FORMATO
+Fijar path,tamaño,blobSHA1,SHA256,urlcommit de cada archivo antes de puntuar.
+Parsear columnas numéricas m/z/intensidad, aceptar cabecera no numérica
+explícita si aparece; parar si formato ambiguo. Cuantificar filas, valores
+nofinitos/negativos, masas repetidas y valores sobreprecursor. No ejecutar
+código remoto ni corregir intensidades/m/z para mejorar ajuste.
+Usar sólo m/z>50 e intensidadpositiva, como el alcance mthr50 de simulación;
+reportar descartes de cada lado. Sumar intensidad de masas exactamente iguales
+si existen; no agrupar ni desplazar otras masas. L1normalizar cadaespectro.
+
+SIMILITUD FIJA
+Coseno entre raíces cuadradas de intensidadesL1, matching bipartito1a1
+de máximo peso dentro±0.01Da, sin desplazamiento precursor ni recalibración.
+Reportar número de matches, fracción de intensidad medida ysimulada asignada,
+coseno. Matricesvacías se declaran no comparables; no score inventado.
+Esta métrica NO pretende reproducir el ESS del artículo; no comparar los
+números como si fueran idénticos ni inferir exactitud de un modelo entrenado.
+
+CONTROL ELEMENTAL CONDICIONAL
+Los3XYZ tienen inventarioC5H10N3. Para una revisión contable, suponer carga+1
+monoisotópica y restar masa del electrón al sumar átomos. Comparar masa máxima
+y buscar fórmulas subinventario C<=5,H<=10,N<=3 con m/zcompatible a±0.005Da.
+Registrar número de fórmulas admisibles y complemento elemental no negativo.
+Es una envolvente estequiométrica bajo+1; no identifica fragmento/protómero,
+radicales,valencia ni mecanismo, y XYZ por sí solo no declara carga/espín.
+No usar este control para filtrar picos antes del coseno.
+
+INTERPRETACIÓN YRECURSOS
+PH02 valida lectura, unidades, comparación y contabilidad de OUTPUTSAJENOS.
+No calcula redQM, no mideCPUdel simulador, no validaB*, no demuestra mejora
+en CASMI ni separabilidadisómeros. Softwarefísico no disponible comoentorno
+operativo aquí; no se sustituye por heurísticas con nombreQCxMS2.
+CPU1<=600s,RAM<1GiB,descarga acumulada20MB,GPU0,rentaUS$0.
+Guardar scores antes de redactar resumen; mantener6comparaciones incluso si
+malas. No nuevos parámetros, archivos o compuestos tras observar el resultado.

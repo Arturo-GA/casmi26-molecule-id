@@ -1,0 +1,35 @@
+PH01 / E10 — inventario y lectura de resultados físicos publicados
+17nov2026UTC. Sin instalar software, ejecutar código remoto o aceptar licencias.
+
+Fuente primaria:https://github.com/grimme-lab/QCxMS2-CID-data
+Primero API GitHub readonly: versión/commit, árbol de archivos,tamaños y
+licencia. Fijar manifiesto antes de descargar. Máximo20MB acumulados,
+sin clon completo ni ejecución de scripts del repositorio.
+
+Pregunta inicial de metadata:¿hay compuestos de igual fórmula con identidades
+distintas y outputs simulados/medidos comparables bajo condiciones declaradas?
+Usar inventario elemental de XYZ publicados; distinguir protómeros del mismo
+compuesto de verdaderos isómeros diferentes. Las coordenadas de protonados
+incluyen Hextra; no mezclar fórmulas neutrales/cargadas ni inferir InChI sólo
+por fórmula. Identidad/carga procede de metadata publicada, si está disponible.
+No elegir moléculas,energías o archivos por ajuste/espectro/acierto observado.
+
+Si no hay contraste entre isómeros de la misma fórmula, no fabricar uno.
+Caso de lectura/formatofijado:HISTAMINA. Antes de puntuar, escribir protocolo
+complementario con archivos exactos,hashes,condición simulada,espectro medido,
+tratamiento de protómeros/corte de masas/intensidad y métrica1a1/tolerancia.
+Elegir una condición publicada fijada, no el archivo bestmatching/anotado.
+Las energías internas de simulación no equivalen a eV de laboratorio.
+
+Resultados posibles:integridad/formatos,balance de inventarioXYZ,m/z y masas
+químicamente admisibles,comparación de outputs PUBLICADOS con mediciones.
+No es reproducciónQM,no mide runtime del simulador enCPUlocal,no demuestra
+techoisómeros ni gananciaCASMI. Si faltan metadatos críticos, reportar límites
+o no calcular la comparación; no escribir sustituto heurístico deQCxMS2.
+
+Licencia del repositorio se reporta literalmente, incluyendo ausente/desconocida.
+No asumir uso para entrenar/redistribuir por ser público. Los outputs fuente
+quedan en data/ ignorado; sólo código propio/manifiestos/agregados alrepositorio.
+HerramientasQCxMS2/xTB/CREST/molbar/ORCA no localizadas enPATH; WSLnoacreditado.
+No reservas,pesos,modelos retirados,nuevas etiquetasCASMI,git o docscompartidos.
+CPU1<=600s,RAM<1GiB,descarga20MB,GPU0,rentaUS$0.

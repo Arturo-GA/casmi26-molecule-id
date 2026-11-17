@@ -1,0 +1,127 @@
+{
+  "status": "PUBLISHED_OUTPUT_FORMAT_COMPARISON_COMPLETE",
+  "commit": "d7a210ca0f789cbe10b043367aec5d9d62f8a807",
+  "repository_license": "UNKNOWN",
+  "comparisons": [
+    {
+      "mode": "CID",
+      "protomer": 1,
+      "primary_protomer": true,
+      "simulation_energy_eV_per_atom": 0.3,
+      "measured_collision_energy_eV": 25,
+      "simulated_file": "histamine/1/qcxms2_wb97x3c_gfn2_0.3eV_mthr50.csv",
+      "measured_file": "histamine/exp_cid25.dat.csv",
+      "cosine": 0.9236371619578765,
+      "matched_peaks": 2,
+      "simulated_intensity_matched": 0.9536502262325735,
+      "measured_intensity_matched": 1.0
+    },
+    {
+      "mode": "CID",
+      "protomer": 2,
+      "primary_protomer": false,
+      "simulation_energy_eV_per_atom": 0.3,
+      "measured_collision_energy_eV": 25,
+      "simulated_file": "histamine/2/qcxms2_wb97x3c_gfn2_0.3eV_mthr50.csv",
+      "measured_file": "histamine/exp_cid25.dat.csv",
+      "cosine": 0.9802698927072299,
+      "matched_peaks": 2,
+      "simulated_intensity_matched": 0.9697602000444883,
+      "measured_intensity_matched": 1.0
+    },
+    {
+      "mode": "CID",
+      "protomer": 3,
+      "primary_protomer": false,
+      "simulation_energy_eV_per_atom": 0.3,
+      "measured_collision_energy_eV": 25,
+      "simulated_file": "histamine/3/qcxms2_wb97x3c_gfn2_0.3eV_mthr50.csv",
+      "measured_file": "histamine/exp_cid25.dat.csv",
+      "cosine": 0.9807134016340546,
+      "matched_peaks": 2,
+      "simulated_intensity_matched": 0.985769490148721,
+      "measured_intensity_matched": 1.0
+    },
+    {
+      "mode": "HCD",
+      "protomer": 1,
+      "primary_protomer": true,
+      "simulation_energy_eV_per_atom": 0.45,
+      "measured_collision_energy_eV": 70,
+      "simulated_file": "histamine/1/qcxms2_wb97x3c_gfn2_0.45eV_mthr50.csv",
+      "measured_file": "histamine/exp_hcd70.dat.csv",
+      "cosine": 0.6145815940760742,
+      "matched_peaks": 3,
+      "simulated_intensity_matched": 0.5809209296269526,
+      "measured_intensity_matched": 0.930798288010711
+    },
+    {
+      "mode": "HCD",
+      "protomer": 2,
+      "primary_protomer": false,
+      "simulation_energy_eV_per_atom": 0.45,
+      "measured_collision_energy_eV": 70,
+      "simulated_file": "histamine/2/qcxms2_wb97x3c_gfn2_0.45eV_mthr50.csv",
+      "measured_file": "histamine/exp_hcd70.dat.csv",
+      "cosine": 0.7571236012318356,
+      "matched_peaks": 2,
+      "simulated_intensity_matched": 0.8610309899198894,
+      "measured_intensity_matched": 0.8957530564499507
+    },
+    {
+      "mode": "HCD",
+      "protomer": 3,
+      "primary_protomer": false,
+      "simulation_energy_eV_per_atom": 0.45,
+      "measured_collision_energy_eV": 70,
+      "simulated_file": "histamine/3/qcxms2_wb97x3c_gfn2_0.45eV_mthr50.csv",
+      "measured_file": "histamine/exp_hcd70.dat.csv",
+      "cosine": 0.40657064061711234,
+      "matched_peaks": 2,
+      "simulated_intensity_matched": 0.9622765681121673,
+      "measured_intensity_matched": 0.8957530564499507
+    }
+  ],
+  "per_file_peak_counts": {
+    "histamine/exp_cid25.dat.csv": 2,
+    "histamine/exp_hcd70.dat.csv": 4,
+    "histamine/1/qcxms2_wb97x3c_gfn2_0.3eV_mthr50.csv": 11,
+    "histamine/1/qcxms2_wb97x3c_gfn2_0.45eV_mthr50.csv": 19,
+    "histamine/2/qcxms2_wb97x3c_gfn2_0.3eV_mthr50.csv": 14,
+    "histamine/2/qcxms2_wb97x3c_gfn2_0.45eV_mthr50.csv": 14,
+    "histamine/3/qcxms2_wb97x3c_gfn2_0.3eV_mthr50.csv": 11,
+    "histamine/3/qcxms2_wb97x3c_gfn2_0.45eV_mthr50.csv": 11
+  },
+  "measured_precursor_fractions": {
+    "histamine/exp_cid25.dat.csv": 0.9734728884357229,
+    "histamine/exp_hcd70.dat.csv": 0.0981853542182511
+  },
+  "all_eight_files_elementally_admissible_under_assumption": true,
+  "experimental_isomer_pairs": 0,
+  "physical_qm_reproduced": false,
+  "local_simulator_runtime_benchmarked": false,
+  "competitive_improvement_measured": false,
+  "parameters_fitted": 0,
+  "total_downloaded_bytes": 846156,
+  "limits": [
+    "One published compound and three protomers; not different structural isomers",
+    "Six fixed comparisons; no posthoc winning protomer or energy selected",
+    "Conditional elemental accounting is not a mechanism or confirmed charge assignment",
+    "Published measured files are sparse and may be precursor-dominated; not raw acquisitions",
+    "Cosine defined here is not paper ESS; no direct comparison to published aggregate accuracy",
+    "License absent in repository API/files; no spectra/XYZ redistribution or training"
+  ],
+  "resources": {
+    "cpu_seconds": 0.015625,
+    "wall_seconds": 0.0470000000204891,
+    "peak_working_set_bytes": 71327744,
+    "affinity": {
+      "enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "selected_mask": 1
+    },
+    "gpu_hours": 0,
+    "rental_usd": 0
+  }
+}

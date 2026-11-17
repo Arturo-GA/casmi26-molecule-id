@@ -1,0 +1,104 @@
+E09: propuesta mínima de docente MSn y alumno MS2
+17 noviembre 2026 UTC. DISEÑO, no autorización de implementación por este archivo.
+No entrenamiento, nuevos datos, GPU, pesos externos ni cambios a B*.
+
+Pregunta y alcance
+¿Las relaciones observadas de MSn añaden información de identificación a los
+mismos espectros sin esas relaciones, y puede aprenderla un predictor que sólo
+recibe MS2 en inferencia? La segunda pregunta sólo se abre si pasa la primera.
+Es desarrollo público de exposición DESCONOCIDA; no acredita novedad C/T/L,
+independencia de B*, ganancia Kaggle ni transferencia a timsTOF.
+
+Población y separación antes de puntuar
+El censo raíz contiene 915 identidades métricas/425 Murcko; 896 identidades tienen
+caminos conectados y 449 algún control efectivo. Los 338 miembros de 125 grupos
+de fórmula publicada son un techo preliminar de elegibilidad, no el tamaño final.
+Recalcular fórmula canónica, candidatos y denominadores antes de entrenar.
+Construir componentes por identidad canónica, alias, USI compartida, hash
+espectral exacto/normalizado y Murcko. Una componente completa pertenece a un
+solo fold. Los números de bloques pueden disminuir: si el split colapsa o deja
+muy pocos casos, declarar no factible; no sustituirlo por un split por registros.
+Fijar tres folds por hash de componente, todas las vistas/árboles de cada molécula
+juntas, y candidatos de igual fórmula canónica idénticos para todos los brazos.
+La fórmula es una condición de recuperación explícita, no una predicción lograda.
+Todas las estructuras candidatas pueden describirse, pero ninguna etiqueta o
+espectro del fold de evaluación entra al ajuste. No tocar reservas de la campaña.
+Publicar tamaños de candidato, fórmulas, componentes y casos con >=2 candidatos;
+no dejar que singleton, repetidos o 19 controles cuenten como réplicas.
+
+Etapa C: diagnóstico pequeño antes de destilar
+A: sólo MS2, con masas y pérdidas precursor-pico, más relaciones pico-pico
+disponibles en ese mismo MS2. No reducir A a intensidades en bins absolutos.
+C_bag: mismos nodos MSn que C_edge, espectro de cada nodo y pérdidas respecto a
+su precursor LOCAL, profundidad, CE propia cuando conocida y máscara de faltante.
+Pooling fijo por profundidad, media y máximo; incluir una interacción no lineal
+fija o resumen de todos los pares factibles de nodos. Este control evita atribuir
+a la arista una ventaja causada sólo por masas/pérdidas que la bolsa ya contiene.
+C_edge: C_bag más descriptor conjunto padre-hijo, con las relaciones exportadas.
+C_perm: idéntico algoritmo/capacidad; recalcular sus descriptores con cada control
+fijado. No basta entrenar con aristas correctas y permutar sólo al evaluar.
+Nodos, espectros, CE propias, profundidad, masas, muestras y presupuesto de ajuste
+son iguales. Prohibidos feature_id, USI, ruta completa, orden de recorrido, CE
+ancestral y calidad explicada de la estructura como entradas. La identidad sólo
+sirve para grupos/etiquetas, nunca como feature. Los campos de nodo que permiten
+inferir una relación físicamente deben estar también en C_bag; no ocultarlos
+para facilitar una victoria artificial de C_edge.
+
+Estimador mínimo sugerido: ridge en espacio dual/kernel fijo, con la misma
+representación estructural objetivo y regularización fijada para todos los brazos.
+Sin DreaMS/preentrenamiento, sin búsqueda de hiperparámetros. Normalizar cada
+bloque/kernel antes de una mezcla fija para evitar que dimensión/norma expliquen
+la diferencia. Un objetivo auxiliar de fingerprint es admisible, pero no es la
+puerta científica: el resultado principal es el ranking de candidatos reales.
+El protocolo ejecutable deberá congelar bins/tolerancias, kernel, objetivos,
+regularización, vistas, seeds, empates y fórmula de mezcla antes del primer score.
+
+Evaluación y puerta
+Una contribución por identidad; agregar vistas con regla fija, nunca mejor vista.
+Top1 con empates explícitos, MRR, ganancias/pérdidas netas contra cada control;
+reportar todos los casos elegibles y la subpoblación con null realmente efectivo.
+Los nulls sólo cambian ~18-19% de aristas por semilla: no son mundos químicos
+equivalentes ni 19 observaciones independientes. Contar distintos resultados,
+controles que restauran el original, y controles que no alteran el descriptor.
+Para seguir a B, C_edge debe mejorar top1 neto y MRR frente a A, C_bag y C_perm
+en la misma población efectiva. Exigir consistencia entre folds y publicar
+incertidumbre por componente, además de conteos. La regla exacta de suficiencia
+de casos debe fijarse por censo, sin mirar scores. Resultado escaso/ambiguo implica
+INCONCLUSO; derrota de este estimador no prueba ausencia general de información.
+Si C_bag mejora pero C_edge no lo supera, estudiar nodos extra sería otra hipótesis;
+no vender ese resultado como señal específica de relaciones.
+
+Etapa B, sólo tras puerta C y nueva especificación
+Alumno A/B con el mismo encoder MS2, capacidad, datos y presupuesto. Comparar
+supervisión estructural sola, destilación de C_bag, C_edge y C_perm; mismas
+temperaturas/pesos fijados, ningún cambio elegido por evaluación. Objetivos del
+docente generados fuera de su fold de ajuste dentro del corpus de entrenamiento
+(cross-fitting); jamás usar MSn de evaluación para producir targets del alumno.
+En evaluación B sólo abre MS2 y sus metadatos disponibles: nada de descendientes,
+número de nodos, rutas, CE de hijos ni etiqueta de elegibilidad del árbol.
+La puerta de B exige mejora neta en recuperación sobre A y sobre la destilación
+bag/perm, no aproximación al embedding docente ni mejor accuracy de bits.
+Una ventaja de C no se atribuye automáticamente a B.
+
+Presupuesto propuesto
+C: CPU1 <=900 s, RAM <2 GiB, GPU0, red0, reservas0. Precalcular una sola vez
+features/nodos; resolver kernels pequeños por fold, no enumerar espectros como
+ejemplos independientes. Guardar recursos y detener por presupuesto sin cambiar
+método. Si los 19 controles no caben, decidir el número mediante metadata/coste
+antes de puntuar; no escoger controles por su resultado. B queda sin presupuesto
+de ejecución hasta comprobar C. Nada de este documento modifica los censos raíz.
+
+Antecedentes primarios revisados
+Jozefov (2025), secciones 5.1/5.3/6.1 y conclusión: GAT sobre árboles de espectros,
+bins o DreaMS, pooling medio, predicción de fingerprints y recuperación, incluyendo
+candidatos de igual fórmula. Compara profundidad MS2--MS5 y representación.
+No encontré en esas secciones ni mediante búsqueda textual distillation, ablation,
+permut, without edges un experimento bag/noedges/permutación o alumno MS2.
+Esto no demuestra que no exista en otro trabajo o versión. No reclamar novedad
+global de GNN+MSn, ni atribuir causalmente a las aristas su mejora por profundidad.
+https://www.itspy.cz/wp-content/uploads/2025/09/it_spy_2025_diplomova_prace_9.pdf
+Registro: https://is.muni.cz/th/tw6fl/?lang=en
+De Waele et al., arXiv:2602.16507v2 (9 noviembre 2026), resumen: optimizar
+similitud de fingerprints puede diferir de optimizar recuperación molecular.
+Por eso se conserva ranking de candidatos como puerta, no precisión de bits.
+https://arxiv.org/abs/2602.16507v2

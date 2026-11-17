@@ -1,0 +1,99 @@
+E09-C — Propuesta del comparador de información MSn
+17 noviembre 2026 UTC. Diseño independiente; no modelo ni entrenamiento.
+
+Decisión que debe resolver
+¿Las relaciones de fragmentación aportan identificación estructural por encima
+de los mismos nodos, masas y espectros sin esas relaciones? C recibe MSn en
+evaluación y es información privilegiada, no una solución aplicable al test
+CASMI MS2. Un resultado positivo sólo habilita probar transferencia MSn en
+train -> MS2 en test; ese diseño se documenta en TEACHER_STUDENT.txt.
+"Oráculo" indica acceso privilegiado a MSn: el rendimiento de este ridge no
+es una cota superior matemática de todo lo que podría extraerse de MSn.
+
+Antecedente y alcance
+Jozefov (2025), Predicting molecular structures from multi-stage MSn
+fragmentation trees using graph neural networks and DreaMS foundation model,
+ya estudia MSn con GNN y DreaMS. No se propone como novedad usar un grafo MSn.
+Fuente primaria: https://is.muni.cz/th/tw6fl/?lang=en
+El piloto usa MSnLib v8, OTAVAPEP negativo, Orbitrap ID-X, seleccionado antes
+de examinar moléculas. CC BY 4.0, Brungs, Schmid, Pluskal y colaboradores:
+https://zenodo.org/records/21105617
+915 identidades locales / 425 Murcko en el censo general; 896 identidades con
+caminos conectados, 449 con algún control efectivo entre los 19 censados.
+Estos últimos números NO garantizan efectividad para las tres semillas del
+piloto ni después de discretizar/hash. No son moléculas naturalmente nuevas
+para CASMI: hay exposición parcial a train mediante pluskal_ms2.
+
+Comparación mínima recomendada
+Un solo ridge multisalida con target Morgan radio2/2048, sin búsqueda de
+regularización ni selección de bits por evaluación. Predicción de huella es
+un intermediario para puntuar candidatos; bitaccuracy no prueba identificación.
+Misma arquitectura, dimensiones, normalización y regularización en cada brazo:
+ A: MS2 limpio, masa absoluta y pérdidas precursor->pico; contrastes entre
+    picos disponibles sin MSn, con regla fija antes de scores.
+ Cbag: todos los nodos MSn, sin aristas. Masa absoluta, masa del precursor
+    LOCAL, pérdidas local->pico, profundidad; pooling media/máximo. Añadir
+    resumen de TODOS los pares factibles entre niveles consecutivos con
+    descenso de masa. Evita regalar pérdidas computables sólo a Crel.
+ Crel: exactamente Cbag más un bloque de las relaciones padre-hijo reales.
+ Cperm0/1/2: exactamente Cbag más ese bloque con los tres grafos de control
+    prefijados (semillas 0,1,2 del censo), reentrenando el modelo completo.
+El bloque ausente de Cbag se rellena con ceros; Crel y Cperm tienen idénticas
+oportunidades y número de parámetros. La ventaja de capacidad sobre Cbag
+se contrasta también contra Cperm. Se informan los tres resultados, sin elegir
+semilla favorable. No se presenta esta selección económica de tres controles
+como prueba de significancia ni como 19 repeticiones independientes.
+
+El precursor molecular constante de las filas MS3-5 NO es el precursor local:
+éste es la última masa de msn_precursor_mzs. La ruta completa sirve únicamente
+para construir/verificar aristas y luego se elimina de entradas. Prohibir
+feature_id, USI, nombres, estructuras, fórmula verdadera, rutas ancestrales,
+CE ancestrales y quality_explained_* como features. Adducto, instrumento y
+nivel pueden usarse sólo según regla idéntica congelada en todos los brazos.
+Ni el bag ni los controles pueden reconstruir las aristas originales mediante
+un campo accidentalmente conservado. Los espectros/nodos no se permutan.
+
+Partición y unidad
+Antes de ajustar: componentes conexas que cierran identidad de métrica local,
+alias estructurales, USI compartida, hash espectral normalizado compartido y
+Murcko. Todos los árboles/aductos/vistas de una identidad permanecen juntos.
+Los scans pseudo-MS2 no entran a ningún brazo limpio. Congelar hashes y la
+regla determinista de split sin buscar un split favorable. Si una componente
+gigante impide el mínimo de entrenamiento/evaluación fijado en el protocolo,
+declarar INFEASIBLE; no relajar el cierre tras ver la dificultad.
+Ponderar/agrupar por identidad, no por número de nodos o vistas. Los parámetros
+de escala y cualquier selección de features se ajustan sólo en entrenamiento.
+Conservar componente/identidad/fórmula del test únicamente para evaluación,
+sin consultas del modelo a la verdad para buscar teacher, candidato o ancla.
+
+Endpoint principal y controles de interpretación
+Ranking entre identidades diferentes de igual fórmula normalizada, al menos
+dos candidatas, con pool determinista completo e idéntico en todos los brazos.
+La fórmula real y garantía de que el pool contiene la respuesta son oráculos
+del ensayo; no implican fórmula inferida ni generación de moléculas nuevas.
+Reportar Top1 y MRR por identidad, ganadas/perdidas y empates, tamaño del pool,
+número de componentes y candidatos/huellas indistinguibles. Un desempate por
+clave determinista no constituye evidencia; informar también rendimiento con
+empates valorados de forma neutral. Reportar exposición de candidatos a train.
+Evaluar por separado: (i) todas las identidades elegibles; (ii) aquellas cuyo
+bloque relacional cambia realmente al pasar por bins/hash/normalización;
+(iii) aquellas sin control efectivo. Selección del estrato (ii) sólo por
+entradas, antes de scores, indicando qué semillas lo modifican.
+
+Puerta propuesta para el protocolo ejecutable
+Congelar primero mínimos de tamaño/efectividad por split sin scores. Después,
+el avance requiere Crel por encima de Cbag y de Cperm0/1/2 en MRR y ganancia
+neta Top1, con daños, componentes y magnitud absolutos visibles. Debe ocurrir
+en el estrato con control efectivo; un empate en grafos inalterados no
+demuestra irrelevancia de relaciones. Si sólo mejora huella o sólo supera A,
+no se atribuye información a caminos. Si Crel falla, el negativo se limita a
+esta representación y ridge: no invalida todo MSn ni autoriza rescatarlo con
+hiperparámetros. Si pasa, autoriza únicamente un piloto de transferencia.
+La evaluación no acredita diversidad química general: una sola colección de
+peptidomiméticos y dominio instrumental/polaridad restringidos.
+
+Ejecución autorizada por root en carpeta independiente msn_oracle_20261116:
+censo de factibilidad antes de fit, CPU1 <=900s, RAM <2GiB, sin GPU/nube,
+sin pesos B*/R77, sin reservas protegidas. Protocolo numérico, tests sintéticos,
+hashes de entradas/split/features y revisión preejecución antes de puntuar.
+Esta propuesta no sustituye ese protocolo ni inicia un experimento.

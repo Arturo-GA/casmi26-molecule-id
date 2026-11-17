@@ -1,0 +1,81 @@
+PH01/PH02 — comparación técnica de outputs publicados, sin reproducciónQM
+17nov2026UTC. Finalizado. Ninguna mejora estructural/competitiva demostrada.
+
+HALLAZGO DECISIVO
+El archivo medidoCID dehistamina tiene sólo2picos;97.3472888% de suintensidad
+está en la vecindad delprecursor. Un cosenoalto aquí puede reflejar sobre todo
+supervivencia delprecursor, no discriminación de conectividad. No se seleccionó
+el protómero2/3 por su mayor ajuste ni se recalibró energía,masas o tolerancia.
+
+PROCEDENCIA/INVENTARIO
+Repositorio primario:grimme-lab/QCxMS2-CID-data.
+Commit:d7a210ca0f789cbe10b043367aec5d9d62f8a807,19agosto2025.
+1527archivos,1,771,117bytes decontenido total declarados por árbolAPI.
+Se descargaron sólo metadata,54coord.xyz,metadatos deprotómeros y8archivos
+espectralesfijados. Tamaños,blobSHA1Git ySHA256 verificados porarchivo.
+15directorios decompuestos;0pares de distintosdirectorios comparten el mismo
+inventarioelementalXYZ. Dentro de cada compuesto losXYZ conservan inventario.
+No se encontró contraste de isómeros deigualfórmula en este alcance. Los3
+protómeros dehistamina no son3moléculas de distinta conectividad pesada.
+No se reconstruyó identidad completa desdeXYZ; carga/espín no se verifican
+por su formato. No se eligieron archivos anotadosbestmatching.
+
+LICENCIA
+CampoAPIlicense:null;ningúnarchivoLICENSE/LICENCE/COPYING en árbolfijado.
+EstadoUNKNOWN, sin asumir derechos de entrenamiento/redistribución. Todos
+los espectros/XYZ descargados están en data/ ignorado, no incorporados a una
+biblioteca, modelo o repositorioGit. Informes/código propios conservan origen.
+
+SEIS COMPARACIONES PREFIJADAS
+Método publicado:wB97X-3cenergías/GFN2geometrías;simulacionesprecalculadas.
+CID25eVmedido frente a0.30eV/átomointerno;HCD70eV frente a0.45eV/átomo.
+Son condiciones publicadas diferentes, no conversión de energía de laboratorio.
+Principal=protómero1 por ordenprefijado. Ninguna mezcla/selección por resultado.
+
+Modo Protómero Coseno1a1 Matches Picosmedidos Intensidadmedidaasignada
+CID      1     0.923637    2        2              100.000%
+CID      2     0.980270    2        2              100.000%
+CID      3     0.980713    2        2              100.000%
+HCD      1     0.614582    3        4               93.080%
+HCD      2     0.757124    2        4               89.575%
+HCD      3     0.406571    2        4               89.575%
+
+Coseno sobre raíces deintensidadL1,matchingbipartito de máximopeso1a1 a0.01Da,
+sin desplazamientos ni ajuste. Es nuestra comparación definida, NO ESSdelpaper.
+Simulaciones tienen11–19picos después de m/z>50; medidas2CID y4HCD.
+HCD concentra9.8185354% envecindad delprecursor. Publicaciones exportadas
+escasas no equivalen alraw completo ni a réplicas experimentales independientes.
+No se eliminaron picos según balance para mejorar elcoseno.
+
+CONTROL CONTABLE
+Los3XYZhistamina tienenC5H10N3. Suponiendo+1,la masa monoisotópica calculada
+resta masa delelectrón. Enlos8archivos,cada m/z conservado admite almenosuna
+fórmula subinventarioC<=5,H<=10,N<=3 a±0.005Da,y ningúnpico supera alprecursor
+asumido dentrodetolerancia. Es una envolvente elemental: NO valida valencia,
+radicales,mecanismo,carga observada,protómero verdadero o estructura deproducto.
+
+QUÉ SE HA VALIDADO YQUÉ FALTA
+Se validaron descargasporhash,lectura numérica,reglas de comparación y
+contabilidadcondicional de outputs calculados por losautores. No se ejecutó
+QCxMS2,xTB,CREST,molbar,ORCA ni código remoto;ningún modelo entrenado.
+No se calculó redQM ni se midió costeCPUlocal del simulador. El tiempo del
+parser/comparador NO es tiempo de simulación. No se midió B*,identificación
+de moléculas nuevas,headroomisomérico ni leaderboard.
+QCxMS2 ydependencias no resuelven enPATH; WSL no devolvió distrooperativa
+en la comprobaciónreadonly yORCA noestáacreditado. No instalar/rentar por
+este resultado ni sustituir física por una heurística bajo el mismo nombre.
+
+RECURSOS/ARTEFACTOS
+Descargaacumulada846,156bytes(<0.85MB). GPU0h,nubeUS$0.
+Comparador:0.015625sCPU1,0.047spared,71,327,744bytes pico. Es sólo cálculo
+de métricas sobre outputsajenos. CensoXYZ:0.328125sCPU1;no benchmarkQM.
+CASE_SELECTION/CASE_FREEZE fijan8archivos antes de puntuar;SCORES_FREEZE fija
+6comparaciones,código,protocolo ySHA256 antes deresumir.0parámetrosajustados.
+No se tocaron modelosretirados,reservas,docs compartidos ni git.
+
+FUENTES EXACTAS
+https://github.com/grimme-lab/QCxMS2-CID-data/tree/d7a210ca0f789cbe10b043367aec5d9d62f8a807
+https://pubmed.ncbi.nlm.nih.gov/40905445/
+https://pubs.acs.org/doi/10.1021/jasms.5c00234
+Cada URLraw y hash porarchivo está en SOURCE_MANIFEST,COORDINATE_CENSUS y
+CASE_FREEZE. Condiciones ylimitaciones fueron fijadas enCOMPARISON_PROTOCOL.
