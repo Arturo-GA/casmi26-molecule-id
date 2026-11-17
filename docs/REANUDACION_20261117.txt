@@ -1,0 +1,45 @@
+CASMI — REANUDACION LOCAL, 17 NOVIEMBRE 2026
+
+Arturo indicó que regresó internet y pidió reanudar los experimentos; revocó
+expresamente la instrucción de apagar la PC. No se programará un apagado.
+La comprobación inicial no encontró procesos Python antiguos ni apagado
+pendiente (shutdown /a devolvió1116: no había apagado que cancelar).
+
+B5: iniciada la primera canonicalización local de257924filas ya descargadas.
+Se conservan todos los14410casos UNKNOWN del índice. El proceso utiliza un
+núcleo lógico, límiteRAM1.8GiB ywatchdog delPID real. Preparación previa
+27.71875sCPU, incluida la preparación portátil; presupuesto nuevo total7200s.
+Primer control observado:5000filas,36.5sCPU acumulada de la nueva fase.
+Todavía no es un resultado de pertenencia ni evidencia de mejora del modelo.
+
+B6: continuación prevista exclusivamente desde33431filas ya persistidas,
+14049pendientes. Límite de la nueva sesión3000sCPU, preservando la cota
+conservadora de la sesión interrumpida y sin repetir canonicalizaciones.
+Se registra el lanzamiento real y el resultado en el directorio del experimento.
+
+B7 y la base B* ya terminaron y no se vuelven a ejecutar. Ninguna ejecución
+nocturna se inició en Kaggle/Runpod. La subida privada rechazada sigue pendiente
+de permiso específico; se continúa localmente sin transferir ese paquete.
+No se alquila GPU ni se compra Colab en esta reanudación.
+
+En paralelo se prepara la siguiente prueba de señal, con hipótesis y controles
+explícitos, a partir de los fallos de los pilotos. Completar un censo no acredita
+un modelo nuevo ni justifica por sí solo escalar entrenamiento.
+
+B6 COMPLETADO Y VERIFICADO
+47,480/47,480filas procesadas; cero pendientes, errores métricos o coincidencias
+con los20objetivos. Prefijos31567+1864reutilizados;14049filas nuevas.
+Auditoría independiente PASS sin recalcular química. Sesión resume02 y auditor:
+1034.609375sCPU; cota conservadora de ambas continuaciones1628.609375<3600s.
+PicoRAM182.96MB, GPU0, alquilerUS$0. B6 no se repetirá.
+Resultado: experiments/g0_supplement_canonical_20261116/RESUME_02_RESULTS.txt.
+Auditoría: experiments/g0_canonical_review_20261117/B6_AUDIT.json.
+
+PILOTO FS01 EN PREPARACIÓN
+La GPU local RTX5070Ti pasó forward/backward sintético conTorch2.11.0+cu128.
+No se cargaron datos ni pesos en esa prueba. Entorno de química y deTorch se
+comunican mediante arrays; no hace falta instalar paquetes ni rentar GPU.
+Modelo y controles: docs/REANUDACION_CIENTIFICA_20261117.txt.
+El entrenamiento todavía requiere terminar y verificar la curación y los
+inputs. La prueba usa desarrollo histórico, no es confirmación nueva ni prueba
+de novedad natural. Las decisiones del protocolo preceden a los scores.

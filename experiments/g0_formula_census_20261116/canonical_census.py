@@ -75,7 +75,11 @@ def main():
     assert receipt['version']==13 and receipt['file_bytes']==27598766
     assert receipt['phase_charged_body_bytes']==776723379 and receipt['phase_received_body_bytes']==776706651
     assert receipt['resources']['total_phase_cpu_seconds']>=HISTORY_CPU
-    prior_new=receipt['resources']['total_phase_cpu_seconds']-HISTORY_CPU
+    package_summary=load(HERE/'PORTABLE_PACKAGE_SUMMARY.json')
+    fixture_summary=load(HERE/'PORTABLE_FIXTURES.json')
+    prior_new=(receipt['resources']['total_phase_cpu_seconds']-HISTORY_CPU
+               +package_summary['pack_cpu_seconds']+fixture_summary['fixture_cpu_seconds'])
+    assert prior_new==27.71875
     body=HERE/'data/selected_smiles.bin';assert body.stat().st_size==27598766 and sha(body)==receipt['observed_sha256']
     plan_path=HERE/'data/PHASE3B_PLAN.json';plan=load(plan_path)
     assert sha(plan_path)==receipt['plan_sha256']
@@ -89,7 +93,8 @@ def main():
     flags=HERE/'data/dictionary_flags.npy';dc=load(HERE/'DICTIONARY_CENSUS.json')
     assert sha(flags)=='44bd639caeee896b0516d22150dcfe9ee287d834ffd4569045af6175a7c3a55e'
     original_names=('PROTOCOL.txt','PHASE2_PROTOCOL.txt','PHASE3A_PROTOCOL.txt','ROW_CENSUS.json',
-                    'OFFSETS_VERIFIED.json','DICTIONARY_CENSUS.json','DICTIONARY_FREEZE.json')
+                    'OFFSETS_VERIFIED.json','DICTIONARY_CENSUS.json','DICTIONARY_FREEZE.json',
+                    'PORTABLE_PACKAGE_SUMMARY.json','PORTABLE_FIXTURES.json')
     original_pins={name:sha(HERE/name) for name in original_names}
     assert not (HERE/'CANONICAL_FREEZE.json').exists()
     frozen={'phase':'before_selected_smiles_decode','code_sha256':sha(__file__),

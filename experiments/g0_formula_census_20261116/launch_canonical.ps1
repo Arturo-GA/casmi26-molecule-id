@@ -6,7 +6,10 @@ $prior = Get-Content -LiteralPath (Join-Path $taskData 'PHASE3B_DOWNLOAD.json') 
 if ($prior.status -ne 'COMPLETE_SELECTED_SMILES_ONLY') { throw 'Complete byte receipt required' }
 $historicalCpu = 58.265625
 $priorNewCpu = [double]$prior.resources.total_phase_cpu_seconds - $historicalCpu
-if ($priorNewCpu -lt 0) { throw 'Invalid CPU history' }
+$packageSummary = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'PORTABLE_PACKAGE_SUMMARY.json') -Raw | ConvertFrom-Json
+$fixtureSummary = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'PORTABLE_FIXTURES.json') -Raw | ConvertFrom-Json
+$priorNewCpu += [double]$packageSummary.pack_cpu_seconds + [double]$fixtureSummary.fixture_cpu_seconds
+if ($priorNewCpu -ne 27.71875) { throw 'Invalid CPU history' }
 $selfProcess = [System.Diagnostics.Process]::GetCurrentProcess()
 $selfCpuStart = $selfProcess.TotalProcessorTime.TotalSeconds
 $receiptPath = Join-Path $taskData 'CANONICAL_LAUNCH_RECEIPT.json'

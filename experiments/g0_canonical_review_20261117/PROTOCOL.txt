@@ -1,0 +1,75 @@
+Auditoría independiente posterior B5/B6; preparada antes de resultados finales
+17 noviembre2026. No cambiar runners, protocolos, freezes o caches originales.
+No ejecutar auditoría hasta tener recibo final y resumen del correspondiente
+proceso; un archivo parcial no constituye resultado completo. No entrenar,
+usar GPU/red, tocar reservas o recalcular la métrica de estructuras.
+
+Revisión previa B5 local cerrada PASS
+AST y parser PowerShell pasan. Helper y parser exactos, RDKit2026.03.3.
+Se corrigió antes del primer lanzamiento una omisión de preparación portátil:
+23.84375s transporte +3.765625s pack +0.109375s fixtures =27.71875s previos.
+Quedan7172.28125s del nuevo límite7200 antes de márgenes. La historia58.265625s
+se reporta aparte. Recibos del pack/fixtures quedan congelados; no nueva ciencia.
+Hashes revisados:
+canonical_census.py f77302adc198c98c8be69e8646bc54756ff3c458cdcbd357b065a36d39dbb1ae
+launch_canonical.ps1 0057257a9aeb409ca4598beba08c36766fab46c2386367e536c8ed4532f4e764
+CANONICAL_PROTOCOL.txt 638fa6fb8d8976699798e27db3e613ca1b89c9030e0b9e3ea012430e2e7c881e
+Launcher captura Handle del worker, comprueba nonce/parent/inicio y fija
+afinidad antes del ACK. limits.resource_limits toma el único bit actual y
+no reasigna CPU0. Watchdog suma CPU worker+redirector+supervisor+previo.
+
+B5: invariantes de salida
+- Fijar hashes de SUMMARY/FREEZE/recibo/código/helper/parser/inputs antes de
+  leer el cache; no importar el runner.
+- Reconstruir exactamente el prefijo source_row de 257924 filas prescritas;
+  14410 status desconocidos permanecen en el universo aunque se censure sufijo.
+- Categorías OK/EMPTY_UNKNOWN/METRIC_UNKNOWN/DECODE_UNKNOWN/EXCEPTION_UNKNOWN
+  suman filas examinadas. Cache/parse/composición/aliases son contadores
+  auxiliares y no añaden filas. Examinadas+no examinadas=257924.
+- Verificar metadata/razón/status por fila contra el mapa de rangos fijado;
+  reextraer sólo bytes de segmentos para verificar SHA/cache, sin decode ni
+  nuevo cálculo químico. Repetición de bytes debe conservar todos los resultados.
+- Recalcular contadores globales/por razón y concordancia de firmas ya
+  registradas; esta auditoría de artefactos no valida de nuevo la química.
+- Reconstruir conjuntos de raw/métrica válidas y las cuatro intersecciones
+  con 20 tokens fijos. Principal=target_metric vs source_metric; alias-unión
+  separado. Ningún positivo por None. UNKNOWN = helper no puntuable + sufijo.
+- Comparar salida privada de membership, hashes y denominadores; no divulgar
+  claves/firmas/coordenadas/textos. Concordancia seleccionada no certifica
+  anotaciones de los105.6M descartados. G0false y T_Bstar UNKNOWN.
+- Comprobar PID/nonce/ACK y recibo de CPU final real, límites de memoria y
+  afinidad. Tiempo de auditoría se suma aparte al saldo autorizado; si no
+  alcanza, declarar auditoría pendiente/incompleta, no ampliar automáticamente.
+
+B6: invariantes de continuación
+Public prepara resume02: prefijo original31567 + resume01 persistido1864
+=33431delta; sólo delta[33431,36303) y growth[0,11177) quedan pendientes.
+La auditoría reconstruirá la unión de los tres JSONL, hashes/pins y secuencia
+exacta de source_row por fuente, sin recalcular moléculas cacheadas. Verificar
+que no haya filas repetidas, huecos o cambios de claves en cache original.
+Comparar conteos/aliases/membership de20tokens y el presupuesto histórico,
+incluyendo tiempo medido o cota conservadora de la pausa explícitamente.
+Esperar la interfaz/recibo final de resume02 antes de ejecutar ese auditor.
+
+Recursos de auditoría: CPU1, lectura local por streaming, RAM acotada; no GPU
+ni gasto. Código nuevo sólo en esta carpeta y salidas agregadas committables.
+Datos por fila, si hacen falta, únicamente bajo data/ ignorado. No Git.
+
+Auditores preparados sin leer salidas de las corridas activas
+audit_b5.py: streaming del JSONL y comprobación de bytes/cache sin decode o
+RDKit; CPU máximo min(60s,7200-CPUfinaldelrecibo-5s), RAM768MiB. Si no quedan
+al menos2s autorizados, no empieza la lectura del cache y declara pendiente.
+audit_b6.py: unión exacta de tres JSONL sin abrir SMILES; CPU máximo
+min(60s,3000-CPUresume02final-5s), RAM512MiB. Su tiempo conserva también la
+cota total589+5+resume02+auditoría<3600. Ninguna ampliación automática.
+Ambos requieren resumen y recibo final, congelan hashes antes de leer valores,
+reconstruyen membership, guardan sólo agregados y nunca importan los runners.
+AST de ambos pasa; no ejecutados al escribir esta nota.
+
+B6 resume02: PASS estático previo
+Runner b41d35e55af0d1272653fe4922dc7f52863975218714beeacb70c59420e45121
+Launcher 7154a74ac68a7c9e1c0b7b8080f737d4f7313beb5a602d5c91a89dec1f5c5add
+Protocolo 4661170c81db6d8dc03c1d5c740015e87ac4146f2df17d92f16bbf043d47047d
+Contadores/pausa/next_rows y guardas mantienen exactamente14,049 pendientes.
+PIDreal/nonce/parent, máscara distinta de4 y cota previa589+5 declarados.
+Ninguna lectura de identidades ni ejecución se realizó durante esta revisión.

@@ -1,0 +1,183 @@
+REANUDACIÓN CIENTÍFICA — 17 NOVIEMBRE2026
+Propuesta de un piloto nuevo; este documento no ejecuta preparación ni modelos.
+
+DECISIÓN
+Probar un juez aprendido de compatibilidad conjunta entre un fragmento y el
+subgrafo complementario perdido. La pregunta es si la CORRESPONDENCIA local
+entre ambos lados aporta evidencia espectral sobre sus descriptores marginales.
+Es el siguiente paso E02/E08; no depende de terminar el censo PubChem ni de
+certificar C natural. B5/B6 continúan como curación separada.
+
+SL03 ensayó una regla estequiométrica en dos pares, R76 sumó explicaciones por
+cortes sin aprendizaje y R86 predijo Morgan global. Ninguno prueba este juez
+aprendido sobre familias excluidas. Tampoco son resultados que autoricen una
+campaña grande: proponemos una sola arquitectura pequeña y dos controles.
+La contribución candidata es el contraste conjunto/complementario, trazable
+y con null algebraico que conserva evidencias y marginales; no inventar una GNN.
+
+DATOS EXISTENTES Y LÍMITES DE ACCESO
+Entrenamiento público ya autorizado:
+ data/train.parquet, SHA256
+ 9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98.
+ Roster .cache/r85_selective/net_plan.npz, SHA256
+ 44e6b236d404f6a3bffe4d73a95b5cd06daf8522fe772bb45748cdcac9269942.
+ Arrays row/cond/names/validation;85154 filas previstas antes de parseabilidad,
+ enveda-180/timsTOF. Leer solamente sus filas; ningún peso/modelo antiguo.
+ Columnas necesarias: normalized_smiles,precursor_mz,adduct,ms2_mzs,
+ ms2_normalized_intensities,collision_energy_ev,collision_energy_orig_units.
+ Fuente sólo para exclusión/informe, nunca feature de ranking.
+
+Desarrollo observado, exactamente301identidades:
+ experiments/r90_r91_v589_transfer/results/dev_por_consulta.csv y
+ experiments/r81_r82_parallel/catalog_by_query.csv: intersección debe ser301
+ e igual a ambos conjuntos declarados. Etiquetas ya observadas, no ceguera.
+ .cache/r90_transfer/dev_queries.parquet:1452vistas, SHA256
+ 96cbb71ff738ad25b69dd9b03d735440ed641eb7413d4d40bf427fa9d87fabd4.
+ Campos molecule_id,spectrum_id,ms2_mzs,ms2_normalized_intensities,
+ precursor_mz,adduct,ionization_mode,instrument_type,CEev/lista yunidad.
+ .cache/r90_transfer/dev_pool.parquet:30743pares consulta/candidata;
+ campos molecule_id,baseline_rank,processed,smiles,key. Es el pool histórico
+ R91, NO top25B* ni catálogo exhaustivo. Conservar íntegro y deduplicar sólo
+ según equivalencia fijada, igual en los tres brazos. No insertar la verdad.
+ Pins del desarrollo: results/r91_inputs.json del mismo experimento.
+ El V589 histórico completo se lee sólo por un evaluador y filtrando esos301
+ IDs antes de materializar rankings de .cache/r80_polarity/remote_v1/
+ r80_blind_rankings.csv. Los otros199 no se abren. V589 es diagnóstico separado.
+
+No R21/R22/R27fold0/R32, mapas globales protegidos, modelos retirados, corpus
+de objetivos G0 ni paquete Kaggle privado rechazado. No importar los scripts
+históricos: varios tienen efectos laterales. Sólo datos permitidos y código nuevo.
+
+SEPARACIÓN ANTES DE ENTRENAR
+Canonicalizar identidades con helperlocal/RDKit2026.03.3, incluyendo aliases
+raw/métricos. Excluir del fit todas las identidades301, todos sus Murcko
+canónicos no vacíos y duplicados exactos/normalizados de sus espectros.
+La exclusión incluye positivos, NEGATIVOS y todos los pares derivados del fit.
+Acíclicos: un solo bloque vacío; si aparece en desarrollo, todos los acíclicos
+del roster quedan fuera del fit. No convertir cada vacío en familia diferente.
+Esto mide exclusión por identidad/Murcko, no distancia universal ni C/T/L.
+No usar un SMILES verdadero de desarrollo para crear sus fragmentos/seleccionar
+picos/cortes/nulls. Cada candidata aporta exclusivamente su propio grafo.
+
+Preparación: seleccionar primero4096textos RAW distintos del roster H+ por
+SHA256(tag|rawtext); canonicalizar sólo ellos, deduplicar por métrica y aplicar
+exclusiones SIN rellenar los eliminados. N final<=4096. Conservar todas las
+vistas del roster de esos textos. Primera variante sólo[M+H]+; las otras vistas
+no se convierten artificialmente a protonadas. Desarrollo conserva todas sus
+vistasH+ y promedia por identidad, no cuenta vistas como casos. Ninguna etiqueta
+de desarrollo interviene en selección de pasos/arquitectura/checkpoint.
+
+SUPERVISIÓN Y MODELO MÍNIMO
+Ranking contrastivo: positivo=grafo de la identidad de fit; cuatro rivales de
+OTRAS identidades permitidas de fit, priorizando igual fórmula y después masa
+más cercana, desempate fijo. Excluir todos los aliases/verdades Dev también de
+estos negativos. Las fórmulas son propiedades de candidatas, no datos oro
+adicionales de la consulta. Reportar fracción de listas con rivales isoméricos:
+los negativos de masa diferente pueden ser más fáciles y no acreditan por sí
+solos discriminación de isómeros. Cross-entropy sobre la lista; igual peso por
+identidad. Mínimo300identidades con rival para factibilidad, sin ampliar el
+roster para obtener un resultado favorable.
+
+Inventario fijo compartido, implementado en fragments.py: uno/dos cortes de
+enlaces entre átomos pesados que produzcan exactamente dos componentes; ambas
+orientaciones. Máximo1024estados examinados y64componentes seleccionados por
+hash ANTES de ver picos. Registrar truncamiento, sin llamarlo exhaustivo.
+Particiones conservan inventario elemental; hipótesis de transferencia H
+[-2,-1,0,1,2] entre lados, sólo si los conteos H no son negativos. No certifican
+valencia de iones ni mecanismo CID. Fragmento y complemento protonados son
+canales alternativos de un conjunto de hipótesis; NO un evento que produzca
+simultáneamente dos cargas+1 desde [M+H]+. No sanear fragmentos aromáticos
+aislados como si eso demostrara o refutara su mecanismo.
+
+Contrato NPZ (sin RDKit en trainer): X[N,64,76], mask[N,64], perm[N,64].
+Cada fila N es consulta/candidata. X concatena Fcontext32,Ccontext32,Obs12.
+F/C son Morgan radius2,32coordenadas de conteos de entornos del PADRE con
+fromAtoms en ese lado y normaL2; no grafos fragmentarios saneados ni GNN.
+Obs12: cinco soportes de intensidad para F con H[-2..2], cinco para C con H
+opuesto, ncortes/2 y masaF/masaPadre. Todos los picos positivos finitos H+;
+normalizarL1 cada vista y promediar vistas. Ventanas max(0.01Da,10ppm).
+Un pico puede apoyar varias hipótesis: no llamar independientes esos votos ni
+afirmar asignación1a1. Sin BPI, IDs, popularidad o procedencia como features.
+Targets y/group/identity están en otro bundle sólo de fit. IDs para evaluación
+y agrupación no entran a la red. Candidatas y orden iguales para los tres brazos.
+
+Arquitectura: encoderF(F32+Obs12),44→64→32; encoderC(C32),32→64→32, ReLU.
+Marginal128=[meanF,maxF,meanC,maxC], idéntico en tres brazos. Relación32:
+FULL=mean(F_i*C_i); BAG=meanF*meanC; PERM=mean(F_i*C_perm_i). Concatenar
+marginal y relación; ScoreMLP160→64→1. No MLP por pareja en BAG que restaure
+la correspondencia retirada. Mismos parámetros, inicialización, ejemplos y
+pasos. C no recibe Obs: tampoco puede conservar esa asociación por otra vía.
+No pesos públicos ni modelos retirados. La evidencia ya promedia las vistas
+antes de inferir. Candidatas no representables o sin vistas H+ válidas se marcan
+inválidas. Ordenar primero candidatas válidas por score; inválidas van al final
+por baseline_rank/key, sin mezclar logits con rango. Si ninguna es válida, usar
+el orden baseline_rank/key de todo el pool. Empates válidos: bloques descendentes
+con max(score)-min(score)<=1e-7, anclados en el primer score del bloque; Top1/MRR
+esperados bajo orden uniforme dentro de cada bloque, incluida frontera25.
+Todos los301 cuentan; ausencia del target en el pool es cero.
+
+LOS DOS CONTROLES
+BAG conserva todos los marginales y la evidencia, pero usa sólo el producto de
+medias indicado arriba, sin correspondencia local. PERM desplaza cíclicamente
+los contextos C dentro de los tokens válidos de CADA candidata. Mantiene F,
+Obs, máscara y multiconjunto C, pero no bins de fórmula ni plausibilidad iónica:
+es una ablación ALGEBRAICA de correspondencia, no un conjunto de iones físicos
+ni una permutación de espectros. No importa información entre particiones o
+candidatas. Entrenar desde cero también ambos controles; no usar etiquetas.
+Antes de scores exigir cambios efectivos en la representación final de almenos
+50identidades/20grupos, no sólo índices; además informar efectividad entre301.
+Medir diferencia de relación con pesos iniciales fijos seed20261117 ANTES de fit;
+congelar esa máscara. Cambios posteriores al fit son sólo diagnóstico, nunca
+selección de subconjunto o nueva puerta de avance.
+Si no se alcanza, resultado CONTROL_INSUFICIENTE, no refutación informativa.
+Diagnóstico sin cuarto entrenamiento: inferir FULL_NO_SPECTRUM con exactamente
+los pesos FULL, poniendo a cero sólo Obs[:10] de intensidades y conservando
+Obs[10:12], contextos y máscaras. Es una ablación de inferencia fuera de la
+distribución entrenada, no una prueba causal definitiva. Guardar sus scores
+antes de etiquetas junto a los tres brazos. Reportar queries con soporte
+espectral nulo; no confundir mejora estructural con evidencia del espectro.
+
+PUERTA Y PRESUPUESTO
+No confundir gate de mecanismo con integración competitiva. Primario: MRR@25
+por identidad sobre301incluyendo respuestas fuera del pool/abstenciones (cero
+cuando ausente), FULL frente a BAG yPERM. Techo de cobertura delpool se reporta
+porseparado; no usar subconjunto con respuesta presente como cifra principal.
+Avance exploratorio de mecanismo: FULL supera AMBOS controles en>=0.005MRR@25
+y Top1neto esperado>=3 sobre301; dirección positiva de MRR y Top1 en el mismo
+subconjunto prefit efectivo y rescates Top1 en>=3grupos Murcko frente a cada
+control. Murcko no equivale a tres clases químicas. Reportar pérdida/ganancia
+por molécula y fuente cuando disponible, sin seleccionar
+familias trasver scores; intervalos descriptivos agrupados porfamilia.
+V589 sólo diagnóstico; este scratch4k no tiene que superarlo para detectar
+señal complementaria. Llamarlo señal espectral candidata exige además FULL
+superior a FULL_NO_SPECTRUM en MRR y Top1neto positivo. Si pasa, autoriza UN siguiente ensayo de integración
+con abstención/calibración independiente, no nube ni afirmación de medalla.
+Si falla, cerrar FS01 sin buscar otrocap/H/umbral en301; no proclamar agotada
+la hipótesis completa. Si sólo queda cobertura débil/controlinerte, distinguir
+inconcluso de NO_PASS. No asignar rendimiento de leaderboard.
+
+CPUpreparación<=1800s, RAMobjetivo<4GiB, sin descargas. GPUlocal<=30min TOTAL,
+incluido chequeo técnico ya realizado, tres ajustes de pasos iguales y scoring.
+Una RTX5070Ti16GiB, memoriaobjetivo<=8GiB;0GPUcloud/$0. Pasos comunes fijos
+512 antes de scores; no benchmark para seleccionarlos ni búsqueda de LR;
+AdamW1e-3,weight_decay1e-4,batch32grupos,512pasos,seed20261117,
+fixed-final checkpoint. Descontar26.188s del chequeo GPU ya realizado del techo
+30min total; el gate técnico prefit también consume ese mismo presupuesto.
+Si no caben512pasos de los tres brazos, declarar TECH_INCOMPLETE y conservar artefactos.
+Química/NPZ en .venvCASMI; entrenamiento usa entorno rsna-active con
+Torch2.11.0+cu128 ya verificado, sin RDKit/pyarrow ni instalaciones.
+Fechaobjetivo: una tanda, un informe comparativo, sin una nueva cadena de censos.
+
+NOVEDAD Y SIGUIENTE RUTA
+SCARF/ICEBERG/FraGNNet ya trabajan fragmentos/subgrafos; GLACIER aprende su
+detección conjunta. La combinación propuesta todavía NO acredita originalidad
+mundial. GEMS ya aprende ediciones2-switch y usa MIST; la fórmula suministrada,
+semillas y errores de fingerprint son relevantes, sin importar sus porcentajes
+como CASMI. Nuestro SL05 de dos reconexiones no invalida GEMS en otro universo,
+pero tampoco justifica copiarlo antes de tener un juez con señal.
+Primarias consultadas17nov: https://arxiv.org/abs/2610.23617 (GEMS,16oct2026),
+https://arxiv.org/abs/2606.29161 (GLACIER,v2,5oct2026). ICEBERG PMC12573212
+no devolvió contenido porreCAPTCHA en esta revisión; no se finge lectura íntegra.
+El próximo aprendizaje no depende de apertura de una reserva ni certificación
+C/T/L. Una confirmación realmente nueva se diseñaría después, con evaluador
+separado y fuera de los bloques ya vistos, manteniendo reservas históricas cerradas.
