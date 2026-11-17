@@ -1,0 +1,38 @@
+G0 — CENSO PRACTICO DE EXPOSICION PUBLICA, CIERRE PARCIAL
+Inicio UTC:2026-11-17T00:31:44.386088+00:00; fin UTC:2026-11-17T00:32:20.416140+00:00.
+Estado: censo técnico completado. G0 científico NO SUPERADO.
+
+RESULTADO REAL
+Ocho fuentes reconciliadas; siete columnas de claves leídas; 5,199,587 filas públicas de claves.
+Unión de tokens observados:923,916. NO es una unión de identidades oficiales normalizadas.
+Índice SQLite:21,647,360bytes; quick_check=ok; SHA256:5e9edc72be31f685f47e37c8919827f1ccb505abe8b04173eda93d8980117b0c.
+No se leyeron columnas SMILES, espectros, pesos ni archivos de paneles protegidos.
+
+FUENTES (tokens distintos; claves inválidas/vacías)
+official_train: 275,810; 0. Campo:inchikey14.
+visible_test: 0; 0. Campo:None.
+coconut_2026_09: 479,721; 0. Campo:inchikey.
+r35_public_catalogue: 707,716; 0. Campo:key.
+v589_pool_cache: 710,701; 0. Campo:key.
+massbank_harmonized: 18,316; 0. Campo:inchikey.
+extlib_spectra_metadata: 151,338; 0. Campo:inchikey14.
+extlib_mass_catalogue: 144,924; 0. Campo:inchikey14.
+
+RESERVAS Y NOVEDAD
+El código revisado no aporta un guard global opaco certificado para R21/R22/R27fold0/R32.
+La máscara R70 es de un fixture específico; R32 depende de tablas de identidad/scaffold.
+No se abrieron esas tablas o reservas. No se eligió ningún nuevo panel.
+La unión incluye train como universo público de exposición, no como consultas.
+La ausencia en este índice sólo nomina candidatos a revisar; no prueba C natural, T o L.
+Los tokens históricos pueden usar normalización distinta del InChIKey publicado.
+Faltan cierre completo de B*, contrato oficial, exclusiones opacas y fuente externa nueva.
+
+RECURSOS
+Tiempo:36.033s; CPUproceso:19.047s; pico:124.62MiB.
+Un CPU lógico por afinidad; PyArrow CPU/IO1/1. Límites:600s,2GiBRAM,1GiBnuevosdatos.
+Sin red/GPU/entrenamiento/normalización molecular; alquilerUS$0.
+
+USO SIGUIENTE
+Cruzar una fuente externa separada mediante SELECT source_mask FROM tokens WHERE key_token=? en modo read-only.
+Los raw-ausentes requieren después verificar equivalencia oficial y el universo de referencias completo.
+El índice permanece en data/ ignorado por Git; fuentes_summary conserva sólo agregados.

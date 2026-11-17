@@ -1,0 +1,17 @@
+G0-B — Censo de una fuente externa reciente
+Fecha:16nov2026CDMX. Protocolo previo a descarga y análisis.
+Autorización: Arturo pidió empezar los experimentos, con piloto total hasta20USD y fase técnica hasta5USD incluidos. Esta operación usa0USD de alquiler y0GPU.
+
+Pregunta: ¿la publicación oficial MassBank2026.11 aporta identidades MS/MS no presentes en el universo público LOCAL auditado, con licencia y procedencia utilizables, para investigar una evaluación independiente?
+Fuente fijada antes del cruce: https://zenodo.org/records/24082491, publicada9nov2026; archivo MassBank/MassBank-data-2026.11.zip,249795019bytes,MD5d82fe03140b1d86f1cddf59577ef5bad segúnZenodo. Repositorio original MassBank/MassBank-data,tag2026.11.
+Selección por fecha/procedencia y tamaño manejable; no por rendimiento de ningún modelo.
+
+Operación: descargar el archivo público, verificar tamaño/checksum y leer cabeceras de registros sin ejecutar código del archivo. No extraer árboles al disco ni cargar modelos. Guardar una tabla de metadatos de curación local ignorada porGit: identificador público, claveInChI publicada,SMILES publicado,licencia,fuente,modoMS,aducto/instrumento/precursor cuando existan. No imprimir identidades oSMILES al chat. No incorporar esta fuente al entrenamiento ni a la recuperación de candidatos.
+Cruce: comparar claves publicadas de14caracteres contra índices de exposición local deG0. Esta igualdad no sustituye la normalización oficial; la ausencia medida es un candidato de ausencia RAW frente a una unión PARCIAL, no una certificación deC/T/L ni de novedad enPubChem.
+Registrar por separado fuentes conocidas, cobertura parcial,licencias y campos faltantes. No usar espectrosEI/MSncomoMS2; excluir registros con trazabilidad NIST no resuelta del conjunto candidato. Documentar la política exacta antes del cruce.
+
+No abrir ni modificar reservas históricasR21/R22/R27fold0/R32. No crear un panel de evaluación mientras no estén cerradas las exclusiones y la equivalencia de identidad. Ningún resultado de un modelo guiará la selección de esta fuente o sus registros.
+Métricas del censo: archivos/registros por tipo; identidadesRAWúnicas;solapamientosporfuente;identidadesRAWausentesdeluniversoparcial;licencias/fuentesdeestoscasos. SinMRR ni predicciones.
+Puerta: si no quedan candidatos, cerrar esta fuente para novedad y buscar otra; si quedan, validar identidad, cierre completo y exclusiones antes de declarar elegibilidad. Una nueva versión de biblioteca puede contener sólo moléculas ya conocidas.
+
+Límites: descarga≤400MB; almacenamiento nuevo≤1GB; CPUunhilo≤10min paraanálisis,RAM≤2GB. Archivosgrandes/parquet/cache fuera deGit; código,protocolo,metadatosdeorigen y agregadoJSON/texto enGit. Sin compras niGPU.

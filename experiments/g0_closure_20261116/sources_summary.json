@@ -1,0 +1,479 @@
+{
+  "status": "partial_public_token_closure_complete_G0_not_passed",
+  "started_utc": "2026-11-17T00:31:44.386088+00:00",
+  "finished_utc": "2026-11-17T00:32:20.416140+00:00",
+  "G0_passed": false,
+  "sources_count": 8,
+  "sources_with_identity_columns": 7,
+  "public_rows_read": 5199587,
+  "observed_key_token_union": 923916,
+  "identity_contract": "First InChIKey block extracted syntactically from source fields; derived historical keys preserved. Not an official-normalized identity union.",
+  "scope": {
+    "gpu": false,
+    "network": false,
+    "model_weights_read": false,
+    "SMILES_columns_read": false,
+    "spectra_read": false,
+    "protected_panel_files_opened": false,
+    "query_panel_selected": false,
+    "structure_normalization_run": false
+  },
+  "opaque_reserve_exclusion": {
+    "certified_global_guard_found": false,
+    "query_selection_enabled": false,
+    "finding": "Reviewed R32 code consumes identity/scaffold tables and writes sealed confirmation; R70 mask covers a particular40-query/24-withdrawal retrieval fixture, not a demonstrated global protected-panel guard.",
+    "reviewed_code_sha256": {
+      "experiments/r32_representation_foundation/census.py": "e44943325a8b5c8da19bce231d15b665591a327c1a04d746771b052ebe456a15",
+      "experiments/r32_representation_foundation/prepare.py": "939a3e4b065a7ae4aa90caa41d70e9cd79bb7b417536cf3e98b58a052acc4dd7",
+      "experiments/r70_parent_feasibility_census/upload/component_mask.py": "1ab9ab6138350ed7ae4805867440f8ddfb0b63e13eea1a23a345c98c6326879d",
+      "tools/metric_key.py": "1e0382afba554c23d35771205ae1c35976617ceee32c9d2ab639e3013d883681"
+    },
+    "reserve_data_files_read": [],
+    "next_step": "A custodian must supply opaque identity/alias/spectral exclusion membership with documented coverage before any new train-derived query panel is selected."
+  },
+  "sources": [
+    {
+      "source_index": 0,
+      "source_bit": 1,
+      "id": "official_train",
+      "relative_path": "data/train.parquet",
+      "bytes": 3033286496,
+      "mtime_ns": 1789504415000000000,
+      "footer_rows": 2539608,
+      "key_column_read": "inchikey14",
+      "key_semantics": "published_raw_inchikey14",
+      "counts": {
+        "rows_read": 2539608,
+        "valid_14_rows": 2539608,
+        "valid_rows": 2539608
+      },
+      "unique_observed_key_tokens": 275810,
+      "duplicate_valid_rows": 2263798,
+      "elapsed_seconds": 8.799166399985552,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 2241
+    },
+    {
+      "source_index": 1,
+      "source_bit": 2,
+      "id": "visible_test",
+      "relative_path": "data/test.parquet",
+      "bytes": 4848729,
+      "mtime_ns": 1789504351000000000,
+      "footer_rows": 1213,
+      "key_column_read": null,
+      "key_semantics": "no_chemical_identity_column_read",
+      "counts": {},
+      "unique_observed_key_tokens": 0,
+      "duplicate_valid_rows": 0,
+      "elapsed_seconds": 0.01168400002643466,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 0
+    },
+    {
+      "source_index": 2,
+      "source_bit": 4,
+      "id": "coconut_2026_09",
+      "relative_path": "data/external/coconut/coconut_structures.parquet",
+      "bytes": 43721495,
+      "mtime_ns": 1791255954237117000,
+      "footer_rows": 738827,
+      "key_column_read": "inchikey",
+      "key_semantics": "first_block_of_published_inchikey",
+      "counts": {
+        "rows_read": 738827,
+        "valid_27_rows": 738827,
+        "valid_rows": 738827
+      },
+      "unique_observed_key_tokens": 479721,
+      "duplicate_valid_rows": 259106,
+      "elapsed_seconds": 6.2259220000123605,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 58584
+    },
+    {
+      "source_index": 3,
+      "source_bit": 8,
+      "id": "r35_public_catalogue",
+      "relative_path": "experiments/r35_open_retrieval/catalogue/representations.parquet",
+      "bytes": 25090270,
+      "mtime_ns": 1793762380444976000,
+      "footer_rows": 725059,
+      "key_column_read": "key",
+      "key_semantics": "historical_metric_key_claim_not_revalidated",
+      "counts": {
+        "rows_read": 725059,
+        "valid_14_rows": 725059,
+        "valid_rows": 725059
+      },
+      "unique_observed_key_tokens": 707716,
+      "duplicate_valid_rows": 17343,
+      "elapsed_seconds": 7.4381075000273995,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 19
+    },
+    {
+      "source_index": 4,
+      "source_bit": 16,
+      "id": "v589_pool_cache",
+      "relative_path": ".cache/r79_v589_core_v1/pool_meta.parquet",
+      "bytes": 36692358,
+      "mtime_ns": 1794437222339085200,
+      "footer_rows": 710701,
+      "key_column_read": "key",
+      "key_semantics": "historical_pool_key_contract_not_revalidated",
+      "counts": {
+        "rows_read": 710701,
+        "valid_14_rows": 710701,
+        "valid_rows": 710701
+      },
+      "unique_observed_key_tokens": 710701,
+      "duplicate_valid_rows": 0,
+      "elapsed_seconds": 8.50147250003647,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 1205
+    },
+    {
+      "source_index": 5,
+      "source_bit": 32,
+      "id": "massbank_harmonized",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi-2026-spectral-library-massbankharmonized/spectra.parquet",
+      "bytes": 43941912,
+      "mtime_ns": 1794485392026402000,
+      "footer_rows": 139744,
+      "key_column_read": "inchikey",
+      "key_semantics": "first_block_of_published_inchikey",
+      "counts": {
+        "rows_read": 139744,
+        "valid_27_rows": 139744,
+        "valid_rows": 139744
+      },
+      "unique_observed_key_tokens": 18316,
+      "duplicate_valid_rows": 121428,
+      "elapsed_seconds": 0.929032499960158,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 5503
+    },
+    {
+      "source_index": 6,
+      "source_bit": 64,
+      "id": "extlib_spectra_metadata",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi26-extlib/ext_meta.parquet",
+      "bytes": 7120766,
+      "mtime_ns": 1794485271057127000,
+      "footer_rows": 200724,
+      "key_column_read": "inchikey14",
+      "key_semantics": "published_raw_inchikey14",
+      "counts": {
+        "rows_read": 200724,
+        "valid_14_rows": 200724,
+        "valid_rows": 200724
+      },
+      "unique_observed_key_tokens": 151338,
+      "duplicate_valid_rows": 49386,
+      "elapsed_seconds": 2.107338299974799,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 0
+    },
+    {
+      "source_index": 7,
+      "source_bit": 128,
+      "id": "extlib_mass_catalogue",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi26-extlib/ext_mass.parquet",
+      "bytes": 7979821,
+      "mtime_ns": 1794485271119607100,
+      "footer_rows": 144924,
+      "key_column_read": "inchikey14",
+      "key_semantics": "published_raw_inchikey14",
+      "counts": {
+        "rows_read": 144924,
+        "valid_14_rows": 144924,
+        "valid_rows": 144924
+      },
+      "unique_observed_key_tokens": 144924,
+      "duplicate_valid_rows": 0,
+      "elapsed_seconds": 1.2228760999860242,
+      "official_normalization_verified": false,
+      "model_training_exposure": "unknown",
+      "equivalence_to_current_Bstar_mount": "unknown",
+      "tokens_exclusive_to_this_allowlisted_source": 0
+    }
+  ],
+  "source_mask_distribution": {
+    "1": 2241,
+    "4": 58584,
+    "5": 1139,
+    "8": 19,
+    "12": 552,
+    "16": 1205,
+    "17": 342,
+    "20": 1712,
+    "21": 229,
+    "24": 44249,
+    "25": 240191,
+    "28": 389222,
+    "29": 16576,
+    "32": 5503,
+    "33": 93,
+    "36": 44,
+    "37": 305,
+    "44": 200,
+    "48": 1,
+    "49": 130,
+    "52": 1,
+    "53": 92,
+    "56": 1,
+    "57": 2848,
+    "60": 1889,
+    "61": 5210,
+    "65": 167,
+    "69": 297,
+    "81": 4,
+    "85": 13,
+    "89": 3193,
+    "93": 1017,
+    "97": 7,
+    "101": 98,
+    "113": 1,
+    "117": 16,
+    "121": 453,
+    "125": 1148,
+    "192": 143457,
+    "196": 407,
+    "204": 1,
+    "208": 4,
+    "212": 8,
+    "216": 8,
+    "220": 763,
+    "224": 78,
+    "228": 22,
+    "236": 1,
+    "252": 175
+  },
+  "intersection_matrix_order": [
+    "official_train",
+    "visible_test",
+    "coconut_2026_09",
+    "r35_public_catalogue",
+    "v589_pool_cache",
+    "massbank_harmonized",
+    "extlib_spectra_metadata",
+    "extlib_mass_catalogue"
+  ],
+  "intersection_matrix": [
+    [
+      275810,
+      0,
+      26140,
+      270636,
+      271463,
+      10401,
+      6414,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      26140,
+      0,
+      479721,
+      416754,
+      418071,
+      9201,
+      3966,
+      1377
+    ],
+    [
+      270636,
+      0,
+      416754,
+      707716,
+      706943,
+      11925,
+      6759,
+      948
+    ],
+    [
+      271463,
+      0,
+      418071,
+      706943,
+      710701,
+      11965,
+      6803,
+      958
+    ],
+    [
+      10401,
+      0,
+      9201,
+      11925,
+      11965,
+      18316,
+      1999,
+      276
+    ],
+    [
+      6414,
+      0,
+      3966,
+      6759,
+      6803,
+      1999,
+      151338,
+      144924
+    ],
+    [
+      0,
+      0,
+      1377,
+      948,
+      958,
+      276,
+      144924,
+      144924
+    ]
+  ],
+  "intersection_caveat": "Equal observed tokens only; tautomer/alias differences and malformed source keys prevent certification of absence under the official metric.",
+  "index": {
+    "relative_path": "experiments\\g0_closure_20261116\\data\\identities.sqlite",
+    "bytes": 21647360,
+    "sha256": "5e9edc72be31f685f47e37c8919827f1ccb505abe8b04173eda93d8980117b0c",
+    "sqlite_quick_check": "ok",
+    "lookup": "SELECT source_mask FROM tokens WHERE key_token = ?",
+    "read_only_connection": "sqlite3.connect('file:.../identities.sqlite?mode=ro', uri=True)",
+    "version_equivalence_to_Bstar": "unknown",
+    "git_ignored": true
+  },
+  "Bstar_partial_map": [
+    {
+      "dataset": "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+      "directly_named_sources_in_this_index": [
+        "massbank_harmonized"
+      ],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "sanpier/casmi-spectrum-model-v1",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-fold-safe-fpnet",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "takumuhata/casmi26-extlib",
+      "directly_named_sources_in_this_index": [
+        "extlib_spectra_metadata",
+        "extlib_mass_catalogue"
+      ],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "sanpier/catalogue-experiment-saner",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Identity/exposure closure not established by this partial index"
+    },
+    {
+      "dataset": "metric/rdkit-2026-3-3-wheel",
+      "directly_named_sources_in_this_index": [],
+      "current_mounted_version_equivalence": "unknown",
+      "identity_catalogue_or_model_exposure_closed": false,
+      "note": "Runtime-only attachment; no chemical identity index needed"
+    }
+  ],
+  "Bstar_kernel_sources": [
+    "popwenman/casmi26-scorer-train-v80"
+  ],
+  "Bstar_catalogue_closure_complete": false,
+  "Bstar_spectral_reference_closure_complete": false,
+  "Bstar_training_exposure_closure_complete": false,
+  "natural_C_T_L_eligible_count": null,
+  "new_external_source_assessed": false,
+  "pins": {
+    "protocol_sha256": "dc167fc3f5794b8b43c13717e0583123e55b3b18cecc7dc1af53f462b9d9d696",
+    "script_sha256": "6bc9ef2dd42a41e14362596fe40df227be44177f5592bb514fbe93cf4cbdd539",
+    "previous_manifest_sha256": "534e0b567b1db31f259cc249be18f2c85626d73a137f12aedf324995e988dd91",
+    "CPU_helper_sha256": "93c672dd5cef9d9be68adae37dcfa34aa95aadf8a08a4485024a749e47bb4f4e",
+    "Bstar_attachment_metadata_sha256": "40138c3d2722099b5eddbae619a2fbdac85f712c178b8d6e3eda7f8b3834824a"
+  },
+  "resources": {
+    "cpu_affinity": {
+      "enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "selected_mask": 1
+    },
+    "elapsed_seconds": 36.033084800001234,
+    "process_cpu_seconds": 19.046875,
+    "peak_working_set_bytes": 130670592,
+    "new_data_bytes": 21647360,
+    "max_seconds": 600,
+    "max_memory_bytes": 2147483648,
+    "max_new_data_bytes": 1073741824,
+    "rental_cost_usd": 0,
+    "GPU_hours_new": 0
+  }
+}

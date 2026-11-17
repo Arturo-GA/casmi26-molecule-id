@@ -1,0 +1,49 @@
+G0-B1 — Auditoría de identidad de ausentes RAW, antes de código y resultados
+Fecha: 16 noviembre 2026 CDMX / 17 noviembre UTC.
+Autorización: refinamiento CPU de los 112 tokens RAW ausentes identificados por
+el censo ya cerrado de MassBank 2026.11. No es una evaluación de modelos.
+
+Entrada exclusiva: curator_metadata.parquet del censo anterior, filas con
+preliminary_metadata_usable=True, ms_type=MS2 y local_source_mask=0. Se esperan
+112 raw_key14 distintos; comprobar sin seleccionar por resultado de identidad.
+Sólo se materializan esas filas. No se abren reservas ni tablas de evaluación.
+
+Preguntas fijadas:
+1. ¿Qué licencias, instituciones, aductos, modos de ionización, precursores e
+instrumentos describen estas filas? Registrar información faltante, sin usar
+la presencia de metadatos como prueba de elegibilidad para CASMI.
+2. ¿Coincide el primer bloque InChIKey publicado con el derivado del SMILES
+exacto por RDKit? ¿Cambia al aplicar directamente la identidad de la métrica?
+3. ¿Cuántas claves así derivadas coinciden con el índice público local parcial?
+Estos cruces sólo descartan falsos novedosos por coincidencia positiva. Ni una
+ausencia ni una muestra validan el cierre global del universo de B*.
+
+Contrato de identidad: conservar el texto SMILES exacto sin serializar/releer
+antes de normalizar. Guardar SHA256 del texto UTF-8, clave completa y bloque14
+derivados directamente, y clave de métrica: quitar estereoquímica, enumerador
+de tautómero canónico RDKit, InChIKey14. Exigir RDKit 2026.03.3, versión de la
+métrica pública usada en este proyecto; fijar código y versión. Se usa la
+implementación local tools/metric_key.py del contrato público documentado en
+research/nist_update/COMPETITION.md; no se certifica equivalencia byte a byte
+con un paquete oficial no localizado en esta preparación. Conservar
+errores y límites de enumeración como estados explícitos. No neutralizar,
+separar sales, quitar isótopos ni elegir fragmento mayor de forma añadida.
+La discrepancia histórica de R60 obliga a no heredar identidad de un SMILES
+intermedio. Las claves de catálogos históricos continúan sin revalidarse.
+
+ESI se detecta explícitamente como token ESI del tipo de instrumento; EI,
+APCI, APPI, MALDI, DESI y desconocido quedan separados si aparecen. Masa de
+precursor válida significa número finito positivo, sin control de ppm ni
+validación de estructura. Licencias se resumen literalmente y por fuente;
+la evaluación jurídica completa no forma parte del ensayo. Sin score/filtro
+de rendimiento. No crear candidatos para entrenamiento/recuperación/panel.
+
+Salida por registro: sólo en data/ ignorado por Git; contiene procedencia,
+SMILES exacto y hash, identidades y estados/máscaras del cruce. Código,
+agregados, protocolo y RESULTS.txt sí son pequeños y revisables. No imprimir
+SMILES ni claves de moléculas en el chat. No modificar archivos del censo raíz.
+
+Límites: CPU1, 120 s de análisis, RAM2 GiB, sin GPU/red/pesos. Índice SQLite en
+modo sólo lectura, exigir status=complete y comprobar huella/estadística de
+entradas. G0 sigue no superado y C/T/L natural sigue sin certificarse, aun si
+todas las filas se normalizan con éxito.

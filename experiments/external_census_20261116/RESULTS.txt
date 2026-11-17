@@ -1,0 +1,24 @@
+G0-B — RESULTADO DEL CENSO MASSBANK2026.11
+Ejecutado17nov00:33:19–00:34:03UTC /16novCDMX. Censo completado; G0 científico pendiente.
+
+La descarga oficial contiene249,795,019bytes. MD5 coincide con el publicado porZenodo; SHA256 completo conservado en source_metadata.json. No se ejecutó código del archivo ni se incorporó la fuente al entrenamiento o a la recuperación de candidatos.
+
+Se analizaron144,947registros:122,728MS2;21,201MS;929MS3;70MS4 y19MSn. Hay18,291claves publicadas distintas de14caracteres.2,083registros no tienen una clave completa válida.255registros están marcados como obsoletos.
+La política preliminar retuvo MS2 con clave, SMILES y licenciaCCBY/CCBY-SA/CC0, excluyendo variantesNC/ND y cualquier cabecera que mencioneNIST. Es una preselección de curación, no una certificación legal o de procedencia para entrenamiento.1,884cabeceras mencionanNIST; una mención puede ser sólo una referencia cruzada, por lo que su exclusión aquí es conservadora.
+
+Quedaron96,093registros y8,627claves únicas bajo esa política.8,252deesasclaves aparecen en train;8,467en MassBankharmonizado local. Los solapamientos por fuente no se suman porque las fuentes se cruzan.
+112claves no aparecen en la unión local parcial de923,916tokens. Corresponden a1,494registros:1,449Eawag,40BAFG y5MSSJ. No equivalen a112identidades nuevas certificadas, ni esos tres laboratorios a tres familias químicas.
+
+La ausencia es sólo una comparación entre primeros bloques deInChIKey publicados y claves históricas. Faltan el tierPubChem completo y otros componentes deB*, la normalización oficial de todas las fuentes, la exposición de profesores y las exclusiones de reservas. No se ha creado un panel de evaluación ni se ha demostrado ausencia dePubChem, C∩T∩L o novedad natural.
+La preselección tampoco exige aún aducto, modo deionización, precursor ni compatibilidadESI completos. El refinamiento de identidad/metadatos y el crucePubChem se documentan como operaciones separadas, sin alterar este resultado.
+
+RECURSOS Y COMPROBACIONES
+Análisis:44.31segundos, un CPU;0GPU-h y0USD de alquiler.
+Tabla de curación ignorada porGit:2,717,651bytes en data/external/massbank202611_census/curator_metadata.parquet. No se imprimieron SMILES ni claves individuales.
+Prueba del parser: conserva MS_TYPE, reconoce deprecated/NIST y termina al comenzarPK$PEAK. Se verificó agregación de112claves y ausencia raw; no se presenta como prueba de identidad química.
+Script: census.py; agregado: census_summary.json. La descarga se realizó mediante un bloque equivalente a download_source.py; ese script queda como reproducción y verificación de checksum. No se volvió a descargar para registrar otro recibo.
+
+DECISIÓN
+No gastar en entrenamiento grande basándose en estos112casos. Primero medir cuántos reaparecen al usar el catálogo completo y la equivalencia química correcta. Los que sobrevivan necesitarán además exclusiones y procedencia antes de convertirse en consultas científicas.
+
+Fuente primaria: https://zenodo.org/records/24082491, publicación9nov2026,tag2026.11. Política de licencias registrada por archivo, sin redistribuir datos individuales enGit.

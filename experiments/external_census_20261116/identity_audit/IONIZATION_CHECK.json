@@ -1,0 +1,135 @@
+{
+  "status": "complete_charge_fragment_interpretation_check",
+  "started_utc": "2026-11-17T00:54:33.370801+00:00",
+  "finished_utc": "2026-11-17T00:54:33.839459+00:00",
+  "identities": 21,
+  "counts": {
+    "net_positive": 0,
+    "net_negative": 0,
+    "net_zero": 21,
+    "net_zero_with_positive_and_negative_atoms": 0,
+    "any_formally_charged_atom": 0,
+    "multiple_components": 0,
+    "smiles_contains_dot": 0,
+    "mass_below_157_Da": 1,
+    "mass_above_1159_Da": 0
+  },
+  "net_formal_charge_histogram": {
+    "0": 21
+  },
+  "component_histogram": {
+    "1": 21
+  },
+  "ranges": {
+    "heavy_atoms": {
+      "min": 7,
+      "median": 31,
+      "max": 56
+    },
+    "positive_atoms": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "negative_atoms": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "exact_mass": {
+      "min": 103.11094741599999,
+      "median": 420.216140756,
+      "max": 771.3176031719997
+    },
+    "explicit_hydrogen_atoms": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    }
+  },
+  "charge_by_ring_presence": {
+    "acyclic": {
+      "0": 13
+    },
+    "cyclic": {
+      "0": 8
+    }
+  },
+  "within_identity_exact_smiles_variant_findings": {
+    "net_formal_charge_varies_between_exact_smiles": 0,
+    "positive_atoms_varies_between_exact_smiles": 0,
+    "negative_atoms_varies_between_exact_smiles": 0,
+    "components_varies_between_exact_smiles": 0,
+    "dot_in_smiles_varies_between_exact_smiles": 0,
+    "heavy_atoms_varies_between_exact_smiles": 0
+  },
+  "catalogue_metadata_scope": {
+    "requested_dataset_version": 13,
+    "annotation_manifest_internal_version": 2,
+    "annotation_manifest_pubchem_release": "PubChem Compound Extras 2026-09-27",
+    "tier_row_count_declared": 105875489,
+    "filters_found": "Dataset v4 notes explicitly say delta structures pass tier filters within157-1159Da; v9 notes growth passing tier rules",
+    "full_tier_filter_specification_observed": false,
+    "neutrality_or_component_filters_observed": false,
+    "global_pubchem_completeness_established": false,
+    "mass_cutoff_use": "Context from delta release notes only, not proof of the cause of any individual absence"
+  },
+  "interpretation": {
+    "G0_passed": false,
+    "natural_C_T_L_eligible_count": null,
+    "evaluation_panel_created": false,
+    "structure_modifications_performed": false,
+    "protected_reserves_accessed": false,
+    "causal_explanation_established": false,
+    "claim": "Descriptive flags only. Net charge/components/size may motivate checking catalogue inclusion rules; no inferred novelty or causal explanation"
+  },
+  "rdkit": "2026.03.3",
+  "pins": {
+    "experiments\\external_census_20261116\\identity_audit\\data\\identity_records.parquet": {
+      "bytes": 38233,
+      "sha256": "3186c1ea7b26e295d6455f7d1e135a88af0acdefe59bbf163f390e42e769c3f7"
+    },
+    "data\\external\\pubchem_membership_20261116\\target_membership_all_raw_sources.parquet": {
+      "bytes": 6125,
+      "sha256": "886ae3850601a24644300282f27ef0c2ed936afef8d08d22c0ac20c73c908d44"
+    },
+    "experiments\\external_census_20261116\\identity_audit\\diversity_summary.json": {
+      "bytes": 4603,
+      "sha256": "7c24d0096b16a1ac8245ff12795e0be5b528a2ca992af2e913be632e3a2b74fb"
+    },
+    "experiments\\external_census_20261116\\identity_audit\\diversity.py": {
+      "bytes": 11062,
+      "sha256": "7eeebba086ab1758bc242560c2386050d91d6347b44b9025ce1806a2ba0a9b7d"
+    },
+    "data\\external\\pubchem_membership_20261116\\MANIFEST_ANNOTATIONS.json": {
+      "bytes": 1789,
+      "sha256": "f3d175e500794dad35c7dc0bf81130765528a2814cd5704d0364ff563e849743"
+    },
+    "experiments\\pubchem_membership_20261116\\dataset_metadata.json": {
+      "bytes": 2913,
+      "sha256": "55d851161fab763eb391417d637e3db026da1f0af7168c8e03962a677daa5bcc"
+    },
+    "experiments\\external_census_20261116\\identity_audit\\IONIZATION_PROTOCOL.txt": {
+      "bytes": 1595,
+      "sha256": "af974018dc1ded5bb2e588e4735587e55d6be39d3f35f1dd3e9ad1694a70aae5"
+    },
+    "experiments\\external_census_20261116\\identity_audit\\ionization_check.py": {
+      "bytes": 9729,
+      "sha256": "dcb730f05858b89cc77501056289dfa12e44ad54ccc4b49f049d294ff8375c7a"
+    }
+  },
+  "resources": {
+    "elapsed_seconds": 0.46899999998277053,
+    "process_cpu_seconds": 0.40625,
+    "peak_working_set_bytes": 107401216,
+    "affinity": {
+      "enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "selected_mask": 1
+    },
+    "max_seconds": 30,
+    "gpu_hours": 0,
+    "rental_usd": 0
+  }
+}

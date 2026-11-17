@@ -1,0 +1,121 @@
+SL02 / E02: observabilidad y perdida de informacion; NO localizador de sitio
+2026-11-16. Dos pares retrospectivos conocidos; cuatro espectros query.
+
+RESULTADO PRINCIPAL
+El resumen top16 elimina informacion observable y el espectro completo recupera
+coincidencias con el padre. Eso NO discrimina los dos sitios de enlace: ambas
+candidatas de cada par siguen utilizando exactamente el mismo padre, AA y
+comparador. No se ha demostrado identificabilidad de sitio ni mejora Top1.
+La unica pareja desplazada de estas cuatro vistas ya estaba en top16. En las
+dos vistas elegidas previamente por SL01 todas las coincidencias son directas,
+tanto antes como despues de recuperar los fragmentos completos.
+
+DATOS Y METADATOS
+Caso Met: R10Q_65b04a7d752eebf0e33f, una vista; padreZDFLHZVTXWIGQV,
+fila1369489. Query[M+H]+, precursor653.3850098; padre[M+H]+,522.343.
+Delta131.0420098Da con datos originales. AmbosOrbitrap; padreGNPS.
+
+Caso Gly: R10Q_fe47b6e206248f76469d, tres vistas; padreMHOZNCAVRHAOKT,
+fila1260112. Queries[M+H]+, precursor579.3649902; padre[M-H2O+H]+,504.331.
+Delta75.0339902Da incluye la diferencia de deshidratacion del ion del padre:
+no puede interpretarse como una adicion simple de residuoGly~57.021Da.
+AmbosOrbitrap; padreGNPS. El filtro previo solo exigia igual polaridad.
+
+No hay energia de colision util: queries collision_energy_ev=[], orig="";
+referencias null/null y unidades unknown. No se pueden ordenar estas vistas
+por energia, ni atribuir sus diferencias a energia conocida. Las tres vistas
+Gly son de una molecula, no tres casos independientes.
+
+CUANTA INFORMACION CONSERVA TOP16
+Los porcentajes siguientes usan como denominador la suma de intensidades de
+TODOS los picos positivos finitos por debajo de precursor-0.5Da. No son porcentajes
+de intensidad absoluta ni de informacion molecular. El JSON tambien conserva
+el denominador de espectro completo, incluido el pico de precursor.
+
+Espectro                  Ncompleto Nfragmentos N>=1% Ntop16 Intensidad retenida
+Met query vista0             33         33       33    16       78.0877%
+Met padre                    94         93       75    16       68.7868%
+Gly query vista0             24         23       23    16       91.5930%
+Gly query vista1(SL01)       31         30       30    16       82.2386%
+Gly query vista2             25         24       24    16       89.5817%
+Gly padre                    55         54       54    16       76.7957%
+
+En queries el umbral1% no quita picos: la perdida de fragmentos se debe solo al
+truncamiento: Met21.9123%; Gly8.4070%,17.7614%,10.4183%.
+En padreMet el umbral1% elimina18picos/3.1442% de intensidad de fragmentos y
+top16 elimina otros59picos/28.0690%: perdida combinada31.2132%.
+En padreGly el umbral1% no elimina picos y top16 quita38/23.2043%.
+El filtro de precursor elimina un pico en cada padre y cada vistaGly, ninguno
+en Metquery; representa respectivamente0.4842%,0.9197% del completo de padres,
+y1.4913%,1.2188%,1.8612% del completo de las tres vistasGly.
+
+ASIGNACION1a1: TOP16 VS TODOS LOS FRAGMENTOS POSITIVOS
+Vista       Matches16->full  Directosfull Desplazadosfull  Cos16->full
+Met0              9->11          11           0          0.771115->0.583063
+Gly0              5->5            4           1          0.382464->0.320744
+Gly1             15->22          22           0          0.978225->0.849573
+Gly2              7->9            9           0          0.493469->0.431068
+
+El coseno baja por cambiar el denominador al incluir picos antes descartados;
+esto no demuestra que agregar picos perjudique la identificacion.
+En Met el numero de matches aumenta en2; la asignacion completa usa2picos del
+padre fuera de top16;
+ninguno requiere pico query fuera de top16. La fraccion de intensidad QUERY
+COMPLETA emparejada pasa54.0543%->57.4691%. Quedan22de33fragmentos sin emparejar,
+42.5309% de intensidad de fragmentos, incluyendo los picosAA150.0581/104.0534.
+Su presencia no localiza por si sola que COOH del espaciador esta amidado.
+
+En Gly vista1 el numero de matches aumenta en7: la asignacion completa usa
+6picos query fuera de top16 y7del padre fuera de top16. La asignacion optima
+puede reasignar parejas; incremento neto no implica conservar todas las previas.
+La fraccion de intensidad QUERY COMPLETA emparejada pasa
+79.7119%->89.4191%. Quedan8de30fragmentos query sin emparejar,9.4777% de
+intensidad de fragmentos; no se les ha asignado formula, mecanismo ni sitio.
+En Gly vistas0/2 las fracciones de intensidad QUERY COMPLETA emparejada son
+40.0222%->40.0222% y54.6584%->58.2074%, respectivamente.
+
+La unica coincidencia desplazada aparece en Glyvista0:
+query205.0816956 frente a padre130.0501, diferencia75.0315956Da,
+error respecto al delta de precursores-0.0023947Da. Perdidas desde precursor:
+374.2832947/374.2809Da. Ya estaba en top16 y no es prueba de conexion especifica.
+Se conserva como pareja cuantitativa para una futura hipotesis quimica fijada.
+No se ha reinterpretado su delta para elegir una candidata ganadora.
+
+VERIFICACION REALIZADA EN LA EJECUCION
+Las dos filastrain reproducen identidad, aducto, polaridad, precursorfloat32,
+masasfloat32 y pesosfloat16 del indice historico. Coincidencia exacta.
+Las vistas previamente seleccionadas reproducen scoresSL01 con diferencia0:
+Met0=0.7711146542343605; Gly1=0.9782248711966807.
+Se calcularon tambien scores top16 con precision original, sin elegir el mayor:
+Met0=0.7711131906765257; Gly1=0.9782248671976455.
+Todos los scores1a1 estan en[0,1]; ningun pico se reutiliza; cada pareja cumple
+la tolerancia preespecificada0.01Da; repetir la asignacion dio indices identicos.
+Conteos e intensidades de etapas conservan su suma. Sin etiquetas nuevas.
+
+LIMITES Y DECISION
+Solo dos pares elegidos por sus empates despues de SL01; no estiman efecto de
+generalizacion, significacion ni distribucion CASMI. Recuperar picos no permite
+decir que pertenecen al espaciadorGlu, y un match de masa no identifica estructura.
+La quimica del aducto limita especialmente Gly; CE no disponible en ambos casos.
+Estos resultados justifican formular, antes de probar, restricciones de sitio
+con iones correctamente definidos, fragmentos locales y controles regioisomericos.
+No justifican entrenar un modelo grande, subir pesoAA ni declarar ganadorE02.
+No se ha implementado ni iniciado esa siguiente prueba quimica.
+
+RECURSOS Y REPRODUCCION
+Una ejecucion correcta:2.109375sCPU,3.078spared,RSSmaxobservado468.301MiB,
+afinidad a1CPU. CeroGPU, nube, gasto, instalaciones, escrituras compartidas o git.
+No se consultaron R21/R22/R27fold0/R32, modelosR77 ni nuevas reservas.
+Se leyeron bloquesparquet necesarios para extraer SOLO las dos referencias;
+otros registros del bloque no se utilizaron ni se conservaron como ejemplos.
+Comando desde la raiz: .venv\Scripts\python.exe -B -X utf8 experiments\site_localization_20261116\run.py
+Protocolo previo enPROTOCOL.txt; fuente enrun.py.
+results/summary.json: toda cobertura por vista, scores y residuos.
+results/peaks.csv:262picos, niveles de filtrado y rangos.
+results/matches.csv:130filas de parejas, incluyendo repeticion entre niveles;
+NO son130parejas independientes. Masas, intensidades, errores, perdidas y top16.
+results/reference_rows.json y query_rows.json:6espectros completos usados.
+results/MANIFEST.json:hashes de fuentes pequenas, protocolo/codigo, filasextraidas,
+tamano/mtime/esquema de train; no se recalculo hash del parquettrain completo.
+results/VERIFICATION.json:registro de assertions ya ejecutadas; no segundo run.
+summarySHA256:fd4f89d4c0db5d6661f67f3e29ebac591ed0ef9c45e2caf1701006bb9118f5ae.

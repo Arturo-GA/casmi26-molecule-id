@@ -1,0 +1,43 @@
+CASMI — PRIMERA TANDA EXPERIMENTAL AUTORIZADA
+16 noviembre 2026 CDMX /17 noviembre UTC.
+Estado: censos, piloto SL01 y diagnóstico SL02/E02 ejecutados. Sin alquiler nuevo ni entrenamiento GPU.
+
+DECISIÓN A PARTIR DE DATOS
+
+La regla simple de iones del aminoácido no justifica entrenamiento ni escalado. En los16conjugados de desarrollo, el comparador corregido obtiene MRR0.133408 y la regla nueva0.127852; el promedio de19controles de permutación es0.145835. La regla pierde0.005556 y no aporta primeros puestos.
+La pista que queda es específica: el generador histórico alcanzaba11de16respuestas, pero no reconoce bien su conectividad. En dos casos el supuesto acierto primero histórico era un empate entre unir el mismo bloque a uno u otro COOH de un glutamato. El orden de enumeración resolvía el empate; ni el comparador del padre ni los iones del AA distinguen los sitios.
+Esto orienta el siguiente experimento a localización diferencial del enlace y al uso de las vistas/picos descartados. No autoriza afirmar que ya exista esa señal ni aumentar pesos o umbrales para rescatar este mismo panel.
+
+SL01 — GENERACIÓN CONGELADA Y JUEZ DE BLOQUE
+
+67consultas prefijadas,1,820productos y37,412parejas espectrales. Se usó exclusivamente desarrollo ya observado. Predicciones y sus hashes se congelaron antes de unir respuestas por consulta. No se regeneró el pool ni se reutilizaron modelos retirados.
+16conjugados: cobertura histórica11; coseno corregido0Top1/9Top25; juezAA0Top1/9Top25. Masa/prior fijo1Top1/11Top25. Los11casos deotras familiasC3 no tienen respuesta en el pool: requieren ampliar generación, no sólo ordenar.
+La auditoría con pesos idénticos confirma37scores muchos-a-uno mayores que1, máximo1.454257. La asignación1a1 queda acotada, máximo0.978225; corregir el defecto no demuestra una mejora competitiva. Los cambios respecto del orden histórico incluyen reconstrucción de padres y desempates, no se atribuyen automáticamente al coseno.
+Límites: una familia estrecha, selección heredada de candidatos, reconstrucción de procedencia del padre y tratamiento incompleto del aducto. No se ejecutóB* sobre este panel; ninguna diferencia es una mejora sobre0.492 ni una estimación del leaderboard.
+Código, protocolos, intentos y métricas: experiments/signal_limits_20261116/. La primera preparación agotó el límite; se conservó y se resolvió con caché y poda exacta por masa antes de canonicalizar, manteniendo panel, hipótesis y desempates. La segunda corrida y auditoría tardaron unos197s con un CPU, sin alquiler.
+
+SL02 / E02 — QUÉ INFORMACIÓN SE PIERDE Y QUÉ NO DISTINGUE EL SITIO
+
+Se examinaron los dos pares de productos empatados en SL01, con cuatro espectros de consulta y dos referencias. Es un diagnóstico retrospectivo seleccionado por su resultado, sin estimación de generalización.
+El resumen de 16 picos descarta el 21.91% de la intensidad de fragmentos de la consulta Met y entre el 8.41% y el 17.76% en las tres vistas Gly. Con todos los fragmentos, las coincidencias en las vistas elegidas previamente pasan de 9 a 11 y de 15 a 22. Son coincidencias directas con el padre: ninguna localiza el sitio de enlace.
+En Gly, la referencia es [M-H2O+H]+ y la consulta [M+H]+. La diferencia de precursores de 75.034 Da incluye esa deshidratación; no se puede interpretar como una adición simple de residuo Gly de 57.021 Da. No hay energía de colisión utilizable en estos casos. La única coincidencia desplazada entre las cuatro vistas ya estaba entre los 16 picos y tampoco demuestra conectividad.
+Las referencias y los dos scores congelados de SL01 se reprodujeron exactamente. Se verificaron asignaciones uno a uno, tolerancias, conservación de intensidades y límites de recursos; una revisión independiente no encontró errores materiales. Ejecución: 2.11 s de CPU, 3.08 s de pared y 468 MiB, sin GPU.
+La siguiente hipótesis prioritaria exige fragmentos y pérdidas que distingan sitios del grafo molecular, con química de aductos explícita y controles de regioisómeros. Recuperar más picos, por sí solo, aún no proporciona esa señal. El localizador químico no se ha implementado ni ejecutado.
+Protocolo, código, tablas y verificación: experiments/site_localization_20261116/.
+
+G0 — QUÉ PODRÍAMOS EVALUAR COMO DESCONOCIDO
+
+1. Unión local:923,916tokens de identidad de ochofuentes. Es una unión parcial de claves publicadas/históricas; no un catálogo oficial canónico completo.
+2. MassBank2026.11:144,947registros; preselección de8,627clavesMS2 con licencia/metadatos preliminares y exclusión conservadora de mencionesNIST.112claves no aparecen en la unión local.
+3. Auditoría química:112claves/122SMILES exactos; cero discrepancias de la clave publicada con el SMILES. La tautomerización cambia cincoidentidades. No confundir versiones de la misma molécula con novedad.
+4. PubChem usado porB*, versión13:105,875,489entradas principales y dos suplementos.87identidades aparecen por clave bruta y cuatro adicionales al consultar también la clave de métrica local; total91. Los suplementos no añaden coincidencias. Los tres archivos coinciden con sus hashes publicados.
+5. Quedan21casos sin coincidencia en ese filtro. Son neutros, deuncomponente;13acíclicos y8cíclicos con7esqueletosMurcko. Proceden sólo deBAFG/Eawag. Uno está por debajo de157Da, fuera del intervalo mencionado en notas del suplemento. No hay evidencia de sales/iones como explicación general, pero falta revisar filtros/catálogos adicionales.
+
+G0 NO ESTÁ SUPERADO. Esos21casos no son todavía moléculas nuevas certificadas: faltan el cierre exacto de todos los catálogos/referencias, la equivalencia canónica global, procedencia de entrenamiento y exclusiones de reservas. Tampoco constituyen un panel amplio o representativo. Ningún dato de esta nueva fuente se incorporó a entrenamiento/recuperación ni se abrió una reserva histórica.
+Informes y código: experiments/g0_closure_20261116/, experiments/external_census_20261116/ y experiments/pubchem_membership_20261116/. Los binarios, las estructuras y pertenencias por registro de la fuente nueva quedan fuera deGit, para curación.
+
+RECURSOS Y BASE
+
+Alquiler nuevo US$0;0GPU-h nuevas de esta tanda. Se usó CPU local con límites por operación, y se descargaron sólo el archivo público MassBank y los índices necesarios dePubChem, sin modelos/fingerprints masivos.
+La corrida privada de B* previamente autorizada sigue RUNNING en su última consulta del 17 de noviembre a las 01:10:01 UTC. PubChem terminó las 400 listas a los 93 min; biblioteca/caché y carga de modelos principales llegaron a los 94.9 min. Auditoría final pendiente. No hubo otro push a Kaggle ni envío a la competencia.
+Se conservan el piloto futuro máximo20USD incluyendo5técnicos, el techo inicial100USD y ampliaciones200/400sólo tras resultados y decisión deArturo. Los resultados actuales no justifican liberar esos tramos mayores.

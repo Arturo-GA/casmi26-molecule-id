@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "scope": "Assertions executed inline in the sole SL02 run, plus descriptive readback of its outputs. No second scientific run.",
+  "reference_rows_checked": 2,
+  "query_spectra": 4,
+  "selected_sl01_views_reproduced": 2,
+  "selected_sl01_score_differences": [0.0, 0.0],
+  "checks": [
+    "Exact reference train row identity, adduct, polarity and float32 precursor match frozen index",
+    "Exact reference top16 float32 masses and float16 weights match frozen index",
+    "All assignment scores between zero and one",
+    "Each selected query/reference peak index used at most once per assignment",
+    "Every assignment edge satisfies direct or precursor-shifted 0.01Da tolerance",
+    "Repeated assignment on the same matrix returns exactly the same indices",
+    "Filtered peak counts and summed intensities monotone and conserved",
+    "CPU below120 seconds, resident memory below1900MiB, one CPU affinity"
+  ],
+  "peak_table_rows": 262,
+  "match_table_rows_across_repeated_levels": 130,
+  "cpu_seconds": 2.109375,
+  "summary_sha256": "fd4f89d4c0db5d6661f67f3e29ebac591ed0ef9c45e2caf1701006bb9118f5ae",
+  "manifest_sha256": "d80e38ecb401fbb006af412cc77d10f183263b87cb07f530139365c153532326",
+  "site_identification_tested": false,
+  "new_holdout_labels_accessed": false,
+  "gpu_or_cloud_used": false
+}

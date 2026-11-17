@@ -1,0 +1,38 @@
+G0-B2 — Diversidad curatoria, protocolo antes de código/resultados
+Fecha: 16 noviembre 2026 CDMX / 17 noviembre UTC.
+
+Pregunta: ¿los candidatos de ausencia RAW/local que sobreviven al cruce
+PubChem disponible cubren estructuras diversas o una familia estrecha?
+No se entrenan ni evalúan modelos, no se forma panel y no se certifica C/T/L.
+
+Entrada química permitida: identity_audit/data/identity_records.parquet del
+ensayo previo (sólo 112 identidades públicas, 1494 registros). Entrada de
+exclusión: salida cerrada de public_baseline_review en
+data/external/pubchem_membership_20261116. Usar su unión de coincidencias de
+clave RAW publicada y clave de métrica local frente a tier principal,
+delta y growth. Toda clave con cualquiera de esas coincidencias se excluye
+conservadoramente del grupo descrito. No filtrar por scores ni por resultados
+de un modelo. Si falta cierre del cruce, el resultado debe decir que describe
+el grupo original de112 y no afirmar25 sobrevivientes finales.
+
+Unidad: identidad RAW publicada. Un SMILES exacto representativo por identidad,
+seleccionado determinísticamente por SHA256 mínimo entre sus textos exactos,
+sin escoger por descriptores. Confirmar que todos los textos de cada identidad
+tienen la misma clave de métrica local; documentar discrepancias si aparecieran.
+No serializar/releer ni agregar normalizaciones para calcular descriptores.
+
+RDKit2026.03.3, CPU1. Describir masa monoisotópica, átomos pesados, número de
+anillos, presencia de elementos, esqueletos Bemis-Murcko sin estereoquímica,
+y número de estructuras acíclicas (anillos=0). El esqueleto vacío no cuenta
+como esqueleto químico distinto, se reporta por separado. Las sales o múltiples
+componentes se cuentan explícitamente sin eliminar fragmentos.
+
+Rasgos solapados, NO taxonomía certificada: al menos4F, al menos2 enlaces amida
+(SMARTS de C(=O)-N), y algún átomo aromático. Un compuesto puede contribuir a
+varios rasgos. No convertir estos rasgos en etiquetas PFAS/peptídico/natural.
+
+Agregados pequeños: rangos/mediana y conteos, sin SMILES/claves/scaffolds en
+el texto público. Tabla por identidad opcional sólo en data/ ignorado porGit.
+Fijar hashes de código, protocolo y entradas. No abrir reservas históricas,
+pesos, espectros ni red. Sin fingerprints grandes, GPU, panel o entrenamiento.
+Límite del análisis:60s wall, CPU1, RAM2GiB. No tocar archivos de otros ensayos.

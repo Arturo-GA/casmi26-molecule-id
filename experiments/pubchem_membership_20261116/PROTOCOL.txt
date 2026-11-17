@@ -1,0 +1,49 @@
+G0 — PERTENENCIA BRUTA A PUBCHEM DEL GRUPO MASSBANK 2026.11
+Protocolo previo a descarga/ejecución. 16nov2026CDMX /17novUTC.
+
+Pregunta: ¿cuántas de las112 identidades brutas preliminares de MassBank2026.11,
+ausentes de la unión local parcial, aparecen en el tier PubChem usado por B*?
+Este filtro no mide rendimiento de un modelo ni prueba novedad C natural.
+
+Entradas cerradas
+- data/external/massbank202611_census/curator_metadata.parquet.
+- Sólo filas preliminary_metadata_usable=True y local_source_mask==0;
+  deduplicar raw_key14, exigir112 claves válidas de14 caracteres mayúsculos.
+- Dataset dmitriigluzdov/casmi26-pubchem-popularity-prior, versión13 explícita,
+  archivo único pc_ik14.npy, tamaño anunciado1,482,256,974bytes.
+  Es la versión inventariada para B* al preparar el lanzamiento. El adjunto
+  original de B* usa slug; igualdad bytea byte con su montaje requiere cotejar
+  el recibo del run cuando esté disponible. No afirmar ese cotejo anticipado.
+- Se permiten únicamente metadatos de versión y manifiestos JSON pequeños
+  relacionados con pc_ik14.npy para verificar procedencia/hash.
+
+Recursos y límites
+- Cero GPU, entrenamiento, notebooks nuevos, repush y envíos a competencia.
+- Descarga por Kaggle API con file_name='pc_ik14.npy' y dataset_version_number=13.
+  Si exige el dataset completo, detenerse; no descargarlo.
+- Máximo4GiB nuevos en carpeta de datos, incluyendo descarga ZIP/temporales.
+- RAM≤2GiB; un CPU lógico; NumPy/PyArrow/BLAS con un hilo.
+- Escaneo memmap por bloques, límite600s desde apertura/scan.
+- No descargar pc_smiles.npy5.52GB, fingerprints, espectros ni pesos.
+- No imprimir ni versionar claves individuales, SMILES o URLs firmadas.
+
+Procedimiento
+1. Registrar versión/tamaño y hash SHA256 del código/protocolo/entrada pequeña.
+2. Obtener archivo específico. Limitar bytes transferidos y comprobar archivo
+   directo o ZIP que contenga exclusivamente pc_ik14.npy; validar tamaño,
+   calcular SHA256 íntegro durante descarga/extracción y contrastar con
+   manifiesto si éste aporta hash. No deserializar pickle ni object arrays.
+3. Abrir np.load(..., mmap_mode='r', allow_pickle=False); registrar shape/dtype.
+4. Intersección exacta de claves brutas en bloques, sin cambiar normalización.
+5. Guardar summary.json/RESULTS.txt con conteos y límites observados; guardar
+   pertenencia por clave sólo bajo data/external/pubchem_membership_20261116/,
+   que ya está ignorada por Git. No hacer git add/commit/push.
+
+Interpretación predeclarada
+Coincidencia => la clave está en el tier fijo; no es una prueba de etiqueta
+correcta, exposición de entrenamiento T ni referencia espectral exacta L.
+Ausencia => no se encontró esa clave bruta en este archivo/version; no es
+C natural oficial. Faltan suplementos delta/growth, otros catálogos accesibles,
+normalización oficial de tautómeros/protómeros y la auditoría de T/L.
+No sustituir ausencias por exclusiones artificiales ni elegir umbrales mirando
+las respuestas. No se evalúan ni abren paneles reservados.

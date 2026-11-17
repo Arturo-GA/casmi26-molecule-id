@@ -1,0 +1,195 @@
+{
+  "started_utc": "2026-11-17T00:33:19.604111+00:00",
+  "finished_utc": "2026-11-17T00:34:03.917744+00:00",
+  "script_sha256": "a9792bdbf18b597d044f476be36af9b723b38a56a67196ea9d4ee0031f4d39c5",
+  "source_receipt": "source_metadata.json",
+  "source_index": "experiments\\g0_closure_20261116\\data\\identities.sqlite",
+  "metadata_table": "data\\external\\massbank202611_census\\curator_metadata.parquet",
+  "metadata_table_bytes": 2717651,
+  "counts": {
+    "records": 144947,
+    "missing_or_malformed_key": 2083,
+    "nist_mentioned": 1884,
+    "deprecated": 255,
+    "preliminary_usable_records": 96093
+  },
+  "ms_types": {
+    "MS2": 122728,
+    "MS": 21201,
+    "MS3": 929,
+    "MS4": 70,
+    "MSn": 19
+  },
+  "licenses": {
+    "CC BY-SA": 23717,
+    "CC BY": 72117,
+    "dl-de/by-2-0": 21,
+    "CC BY-NC-SA": 33478,
+    "CC BY-NC": 8434,
+    "CC0": 7031,
+    "CC BY-NC-ND": 149
+  },
+  "institutions_record_counts": {
+    "AAFC": 950,
+    "ACES_SU": 1778,
+    "Agilent": 63,
+    "Antwerp_Univ": 1762,
+    "Athens_Univ": 5633,
+    "BAFG": 21922,
+    "BGC_Munich": 903,
+    "BS": 1318,
+    "Boise_State_Univ": 4,
+    "CASMI_2012": 26,
+    "CASMI_2016": 622,
+    "CPU": 7,
+    "Chubu_Univ": 2563,
+    "ENTACT_AGILENT": 2507,
+    "Eawag": 23348,
+    "Eawag_Additional_Specs": 968,
+    "Empa_Air_Pollution": 107,
+    "Env_Anal_Chem_U_Tuebingen": 128,
+    "Fac_Eng_Univ_Tokyo": 12379,
+    "Fiocruz": 1107,
+    "Fukuyama_Univ": 340,
+    "GL_Sciences_Inc": 174,
+    "HBM4EU": 3204,
+    "IPB_Halle": 677,
+    "ISAS_Dortmund": 513,
+    "JEOL_Ltd": 45,
+    "KWR": 207,
+    "Kazusa": 273,
+    "Keio_Univ": 4780,
+    "Kyoto_Univ": 184,
+    "LCSB": 5582,
+    "Literature_Specs": 39,
+    "MPI_for_Chemical_Ecology": 691,
+    "MSSJ": 3757,
+    "MUI": 1100,
+    "MetaboLights": 58,
+    "Metabolon": 149,
+    "NAIST": 621,
+    "NILU": 610,
+    "NaToxAq": 3756,
+    "Nihon_Univ": 706,
+    "Osaka_MCHRI": 20,
+    "Osaka_Univ": 449,
+    "PFOS_research_group": 413,
+    "Qingdao_University": 14,
+    "RIKEN": 11935,
+    "RIKEN_IMS": 1140,
+    "RIKEN_NPDepo": 1956,
+    "RIKEN_ReSpect": 4642,
+    "SMB_Measured": 1150,
+    "Tolmar": 7,
+    "Tottori_Univ": 16,
+    "UFZ": 3279,
+    "UOEH": 35,
+    "UPAO": 12,
+    "Univ_Connecticut": 510,
+    "Univ_Toyama": 253,
+    "UoB": 56,
+    "UvA_IBED": 9,
+    "Washington_State_Univ": 2626,
+    "Waters": 2992,
+    "mFam": 7872
+  },
+  "all_raw_keys": 18291,
+  "preliminary_usable_raw_keys": 8627,
+  "usable_raw_keys_absent_from_partial_local_union": 112,
+  "usable_raw_keys_overlap_by_source": {
+    "official_train": 8252,
+    "coconut_2026_09": 5496,
+    "r35_public_catalogue": 7747,
+    "v589_pool_cache": 7955,
+    "massbank_harmonized": 8467,
+    "extlib_spectra_metadata": 1498,
+    "extlib_mass_catalogue": 155
+  },
+  "absent_candidate_records_by_institution": {
+    "BAFG": 40,
+    "Eawag": 1449,
+    "MSSJ": 5
+  },
+  "source_index_map": [
+    {
+      "source_index": 0,
+      "id": "official_train",
+      "relative_path": "data/train.parquet",
+      "key_column": "inchikey14",
+      "key_semantics": "published_raw_inchikey14"
+    },
+    {
+      "source_index": 1,
+      "id": "visible_test",
+      "relative_path": "data/test.parquet",
+      "key_column": null,
+      "key_semantics": "no_chemical_identity_column_read"
+    },
+    {
+      "source_index": 2,
+      "id": "coconut_2026_09",
+      "relative_path": "data/external/coconut/coconut_structures.parquet",
+      "key_column": "inchikey",
+      "key_semantics": "first_block_of_published_inchikey"
+    },
+    {
+      "source_index": 3,
+      "id": "r35_public_catalogue",
+      "relative_path": "experiments/r35_open_retrieval/catalogue/representations.parquet",
+      "key_column": "key",
+      "key_semantics": "historical_metric_key_claim_not_revalidated"
+    },
+    {
+      "source_index": 4,
+      "id": "v589_pool_cache",
+      "relative_path": ".cache/r79_v589_core_v1/pool_meta.parquet",
+      "key_column": "key",
+      "key_semantics": "historical_pool_key_contract_not_revalidated"
+    },
+    {
+      "source_index": 5,
+      "id": "massbank_harmonized",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi-2026-spectral-library-massbankharmonized/spectra.parquet",
+      "key_column": "inchikey",
+      "key_semantics": "first_block_of_published_inchikey"
+    },
+    {
+      "source_index": 6,
+      "id": "extlib_spectra_metadata",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi26-extlib/ext_meta.parquet",
+      "key_column": "inchikey14",
+      "key_semantics": "published_raw_inchikey14"
+    },
+    {
+      "source_index": 7,
+      "id": "extlib_mass_catalogue",
+      "relative_path": ".cache/r80_polarity/recovery_v1/mounts/casmi26-extlib/ext_mass.parquet",
+      "key_column": "inchikey14",
+      "key_semantics": "published_raw_inchikey14"
+    }
+  ],
+  "interpretation": {
+    "G0_passed": false,
+    "official_identity_normalization_done": false,
+    "complete_Bstar_closure": false,
+    "historical_reserve_exclusions_applied": false,
+    "natural_C_T_L_eligible_count": null,
+    "evaluation_panel_created": false,
+    "new_source_ingested_into_training_or_retrieval": false,
+    "license_screen_is_preliminary": true,
+    "nist_policy": "Conservatively exclude every header mentioning NIST; cross-references alone do not establish NIST training provenance",
+    "absence_meaning": "Published raw first InChIKey block absent in a partial local token union; neither official metric identity absence nor PubChem absence established"
+  },
+  "resources": {
+    "elapsed_seconds": 44.31300000002375,
+    "peak_memory_bytes": 1374306304,
+    "affinity": {
+      "enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "selected_mask": 1
+    },
+    "gpu_hours": 0,
+    "rental_usd": 0
+  }
+}

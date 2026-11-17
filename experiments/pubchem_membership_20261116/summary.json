@@ -1,0 +1,82 @@
+{
+  "status": "complete_raw_membership_only",
+  "started_utc": "2026-11-17T00:41:17.900945+00:00",
+  "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+  "dataset_version": 13,
+  "file_name": "pc_ik14.npy",
+  "script_sha256": "fd72c3a7982b1bc6bd30d62b75e19a3b014bef18121577d1800de831fab5c1f7",
+  "protocol_sha256": "7403496ac7335fa2385ccabb7ad6cc488eceeffd3563d0a9635924c0de2728bc",
+  "source_path": "data\\external\\massbank202611_census\\curator_metadata.parquet",
+  "source_sha256": "7244623e3cd57d9d1835745593c5028d10ac47870b8a393305f79329046ec2d0",
+  "gpu_hours_new": 0,
+  "training_performed": false,
+  "new_notebook_launched": false,
+  "storage_limit_bytes": 4294967296,
+  "scan_limit_seconds": 600,
+  "resources": {
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 0,
+    "original_mask": 4095,
+    "process_memory_limit_bytes": 2147483648,
+    "process_memory_limit_enforced": true
+  },
+  "target_unique_keys": 112,
+  "target_keyset_sha256": "d08279c5faf245453abc0a4852e513a724f3761f8568264eaf7840bb82c92ffc",
+  "peak_data_storage_bytes": 1482261995,
+  "manifest": {
+    "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "version": 13,
+    "file_name": "MANIFEST_ANNOTATIONS.json",
+    "file_bytes": 1789,
+    "file_sha256": "f3d175e500794dad35c7dc0bf81130765528a2814cd5704d0364ff563e849743",
+    "download_bytes": 1789,
+    "download_sha256": "f3d175e500794dad35c7dc0bf81130765528a2814cd5704d0364ff563e849743",
+    "zip": false,
+    "elapsed_seconds": 0.39,
+    "completed_utc": "2026-11-17T00:41:31.183738+00:00"
+  },
+  "manifest_expected_array_sha256": [
+    "b76a593259aec37be3900a77538251ec3de76e721ea253c30be47b9a63379562"
+  ],
+  "download": {
+    "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "version": 13,
+    "file_name": "pc_ik14.npy",
+    "file_bytes": 1482256974,
+    "file_sha256": "b76a593259aec37be3900a77538251ec3de76e721ea253c30be47b9a63379562",
+    "download_bytes": 1482256974,
+    "download_sha256": "b76a593259aec37be3900a77538251ec3de76e721ea253c30be47b9a63379562",
+    "zip": false,
+    "elapsed_seconds": 79.922,
+    "completed_utc": "2026-11-17T00:42:52.667766+00:00"
+  },
+  "published_manifest_hash_verified": true,
+  "array": {
+    "shape": [
+      105875489
+    ],
+    "dtype": "|S14",
+    "nbytes": 1482256846,
+    "header_bytes": 128,
+    "memmap": true
+  },
+  "finished_utc": "2026-11-17T00:43:16.650866+00:00",
+  "rows_scanned": 105875489,
+  "in_pubchem_raw_tier": 87,
+  "outside_pubchem_raw_tier": 25,
+  "matching_tier_rows": 202,
+  "scan_elapsed_seconds": 23.969,
+  "scan_cpu_seconds": 12.0,
+  "block_rows": 1000000,
+  "total_elapsed_seconds": 118.75,
+  "process_cpu_seconds": 19.359375,
+  "memory": {
+    "working_set_bytes": 1632456704,
+    "peak_working_set_bytes": 1659068416,
+    "private_commit_bytes": 130359296,
+    "peak_private_commit_bytes": 168566784
+  },
+  "data_storage_bytes": 1482261995,
+  "per_key_output_ignored": "data\\external\\pubchem_membership_20261116\\target_membership.parquet",
+  "interpretation": "Exact raw-key membership in version13 main tier only. Absence is not Cnatural; delta/growth, official identity, T and L remain unresolved."
+}

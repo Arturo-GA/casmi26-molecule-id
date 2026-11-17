@@ -1,0 +1,71 @@
+SL02 / E02: informacion descartada en dos pares de regioisomeros ya observados
+2026-11-16. Protocolo escrito antes de leer espectros completos de estos padres.
+
+OBJETIVO Y ALCANCE
+Cuantificar informacion observable que el resumen top16 de SL01 no utiliza.
+No entrenar, no generar candidatos, no ajustar pesos, no identificar el sitio.
+Dos casos seleccionados DESPUES de ver resultados de SL01: antiguos Top1 que
+empatan exactamente en todas las puntuaciones espectrales entre dos productos
+del mismo padre y AA, con distinto COOH del espaciador Glu amidado. No son panel
+ciego, muestras aleatorias ni prueba de generalizacion. Etiquetas ya conocidas;
+este runner no vuelve a leer labels.json ni nuevas reservas.
+
+CASOS Y REFERENCIAS CONGELADAS
+R10Q_65b04a7d752eebf0e33f: Met; padre226651/ZDFLHZVTXWIGQV;
+referencia fila1369489; productos UQPQIRGNAGAUEP/WVKLQKJFDAQFSA.
+R10Q_fe47b6e206248f76469d: Gly; padre205351/MHOZNCAVRHAOKT;
+referencia fila1260112; productos LWLKRYQQMUAOPP/RAHDFOOCLQOHGB.
+Se incluyen TODAS las vistas query de queries.parquet R10 de estos dos IDs,
+no solo la vista seleccionada en SL01. No buscar otra referencia al ver datos.
+
+FUENTES AUTORIZADAS
+experiments/r10_r8_confirmation_0479_gpu/upload/queries.parquet;
+experiments/signal_limits_20261116/results/candidate_scores.json;
+experiments/claude_ciego_clase3_20261106/tools/analog_index;
+data/train.parquet: SOLO las dos filas de referencia y metadatos del parquet.
+El constructor publico local del indice conserva orden original de train.
+Validar fila, precursor float32, polaridad, aducto, identidad y top16/weights
+contra los arrays congelados; si no coincide, detener con diagnostico.
+
+DEFINICIONES FIJAS
+Pico valido: masa e intensidad finitas, intensidad>0. Informar descartes.
+Nivel complete_positive: todos los picos validos, solo para cobertura.
+Nivel fragment_positive: validos y m/z<precursor-0.5; sin umbral de intensidad.
+Nivel fragment_1pct: anterior y intensidad>=0.01 (valor almacenado, como indice).
+Nivel top16:16 mas intensos del nivel1pct; ordenar como indice para referencia
+y np.argsort(-intensidad) como SL01 para query; no cambiar empate historico.
+Informar numero e intensidad sumada retenida/perdida respecto al espectro
+completo y respecto a fragment_positive; separado perdida por precursor,
+umbral y truncamiento. Intensidad sumada es intensidad relativa almacenada,
+no abundancia absoluta ni estimacion independiente de evidencia.
+
+ASIGNACION1a1
+Para cada vista query y padre fijo, en tres niveles fragment_positive,
+fragment_1pct y top16, pesos=sqrt(intensidad), normalizadosL2 por espectro.
+En top16 referencia usar pesos float16 congelados y renormalizar; query usar
+float32 como SL01. Tambien reportar top16 con precision de intensidad original
+como diagnostico de cuantizacion, sin seleccionar el que puntue mejor.
+Pareja admisible si abs(q-r)<=0.01Da o abs(q-r-(prec_q-prec_r))<=0.01Da.
+Asignacion bipartita optima maximiza suma de productos de pesos, sin reuso.
+Etiquetar cada pareja directa, desplazada o ambigua (cumple ambas); reportar
+error y perdidas precursor-fragmento, masa/intensidad/rango de ambos picos,
+pertenencia a top16 y masa/intensidad de residuos no emparejados.
+No asignar sentido estructural a una coincidencia de masa. Si aducto/polaridad
+no es compatible con [M+H]+ o [M-H]- compartido, marcar interpretacion de delta
+limitada; sin corregir aductos a posteriori. Diferencias de energia/instrumento
+tambien son confusores, no prueba de nuevo sitio.
+La normalizacion cambia con el numero de picos: score completo puede bajar aun
+al agregar matches. Comparar cobertura ademas del score, sin elegir nivel ganador.
+
+VERIFICACION Y SALIDAS
+Probar invariantes:1a1 entre0y1; indices sin reuso; cada match cumple tolerancia;
+calculo repetido identico, suma intensidad de etapas conservada, top16 reproduce
+SL01 para la vista seleccionada dentro1e-6, sin nueva optimizacion ni labels.
+Guardar manifest de fuentes/hashes pequenos y filas extraidas con hash, codigo,
+summary.json, tablas de picos y matches, RESULTS.txt. No volver a hashear train
+completo; registrar tamano,mtime,esquema y hash de las dos filas utilizadas.
+Si matriz excede5millones de celdas, detener ese diagnostico y declararlo; no
+seleccionar submuestra por score. CPU1 por afinidad,≤120sCPU de analisis,
+RAM≤1900MiB; ningunGPU/nube, compras, git o cambios en fuentes compartidas.
+Interpretabilidad/identificabilidad del sitio queda PENDIENTE: este piloto mide
+cuanto observable esta disponible para plantear despues restricciones quimicas.

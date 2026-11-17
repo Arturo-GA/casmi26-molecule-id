@@ -1,0 +1,195 @@
+G0 — DEPENDENCIAS DE B* Y POSIBILIDAD DE CIERRE SIN OTRA GPU
+Revisión: 16 noviembre 2026 CDMX / 17 noviembre UTC.
+Alcance: código y metadatos públicos, nombres/tamaños de archivos y estado de
+la ejecución ya existente. No se leyeron filas de paneles protegidos, pesos,
+pickles ni catálogos masivos. No hubo entrenamiento, repush ni envío Kaggle.
+
+RESULTADO
+
+El universo de identidades accesibles de B* NO queda cerrado con las ocho
+fuentes del inventario local. Faltan principalmente el tier PubChem completo,
+sus suplementos, los catálogos exactos de Engine2 y la tabla/biblioteca externa
+de productos naturales. Es posible adquirir índices y metadatos por archivo
+desde sus datasets públicos, sin ejecutar un modelo ni usar GPU. Todavía no
+se han descargado ni procesado esos archivos en esta revisión.
+
+La ejecución v1 existente no contiene un exportador del universo completo.
+No puede añadírsele código a posteriori sin una nueva versión/ejecución.
+Sí podrá proporcionar recibos, algunos índices de entrenamiento generados,
+evidencia de candidatos para las 400 consultas visibles y la salida final.
+Eso ayuda a verificar procedencia y cobertura de la ejecución; no sustituye
+el cierre de todos los catálogos accesibles para C natural.
+
+ESTADO DE LA BASE EXISTENTE
+
+Kernel: jarturo/casmi26-public-0-492-base-full-visible-audit, versión 1.
+Consulta 2026-11-17 00:27:48 UTC: RUNNING, failure_message vacío.
+Lectura SSE acotada a 22 s: último evento a 2735.030473501 s de ejecución.
+Engine2 terminó sus dos rankers; imprimió engine lists 400 y 45.3 min.
+El stream confirma el segundo modelo en
+/kaggle/input/notebooks/popwenman/casmi26-scorer-train-v80/casmi_spectrum_model_ours_v80.
+No se observó una etapa posterior en esta lectura. No hay auditoría final
+descargada ni confirmación todavía de cero placeholders al final del pipeline.
+Evidencia: submissions/public_best_20261116/run_v1/g0_base_status.json,
+g0_stream_tail.jsonl y g0_stream_tail.txt. No se repite cuota en este informe.
+
+B* AUDITADO
+
+Fuente mathleteutd/casmi26-0-492-test-set-network-rerank, API versión 7.
+SHA256 fuente: 75fdf3f700b65d880952292755d713035f04d65a4431f98b022fb6bef652671e.
+SHA256 payload: 4afe98971549fdc3bd32d298dd4a6d1a364bccf5723cc3969e4568bfa26215f1.
+Los diez dataset_sources y el kernel v80 se conservan en ready/kernel-metadata.json.
+Disponibilidad/versiones: selected_source/dependency_versions.json.
+Son adjuntos por slug; esa disponibilidad no prueba igualdad con los bytes
+que obtuvieron el resultado histórico. No convertir versión actual en pin
+histórico ni archivos locales del mismo tamaño en equivalencia verificada.
+
+La revisión de nombres locales se limitó a .cache/, data/external/, research/
+y al inventario público autorizado de G0. No se abrieron reservas R21/R22,
+R27 fold0/R32 ni sus etiquetas. «No localizado» significa que no apareció
+el nombre exacto en esos árboles, no inexistencia universal en todo el disco.
+
+FALTANTES CONCRETOS Y RECURSOS MÍNIMOS
+
+1. Tier PubChem y suplementos — C.
+   Dataset dmitriigluzdov/casmi26-pubchem-popularity-prior, actual v13.
+   pc_ik14.npy: 1,482,256,974 bytes; índice bruto de 105,875,489 estructuras.
+   casmi26-pubchem-tier/pc_smiles.npy: 5,520,120,190 bytes.
+   delta_pc_ik14.npy: 508,370 bytes.
+   growth_pc_ik14.npy: 156,606 bytes.
+   delta_pc_smiles.npy: 2,320,603 bytes.
+   growth_pc_smiles.npy: 559,296 bytes.
+   Ninguno localizado en los árboles auditados. El índice bruto, alrededor
+   de 1.48 GB decimal más suplementos, permite descartar coincidencias de
+   claves almacenadas. Por sí solo NO certifica ausencia bajo la identidad
+   oficial stereo-removal/tautomer/InChIKey14; falta verificar el contrato.
+   Para resolver equivalencia canónica pueden necesitarse los SMILES, o un
+   índice canónico trazable previamente construido. No se necesitan los
+   fingerprints de 105.9 M estructuras ni los checkpoints para ese trabajo.
+   El dataset de assets también contiene pubchem_tier__pc_smiles.npy con
+   el mismo tamaño; no descargar ambas copias ni inferir igualdad sólo por él.
+
+2. Catálogos exactos de Engine2 — C.
+   Dataset dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets, actual v9.
+   coconut-casmi26-candidates/coco_meta.pkl: 41,450,156 bytes.
+   casmi26-pubchemlite-cc0-candidate-fingerprints/pubchemlite_meta.pkl:
+       23,642,096 bytes.
+   casmi-chebi-lmsd-structures/bio_structures.parquet: 5,407,545 bytes.
+   El código consume bio_meta.pkl del mismo directorio para keys/smiles;
+   la equivalencia del Parquet con ese pickle debe probarse antes de usarlo
+   como sustituto de identidad. No se inspeccionó ni ejecutó ningún pickle.
+   Engine2 usa específicamente casmi-chebi-lmsd-structures, no basta tomar
+   la copia antigua chebi-lipidmaps-casmi26/bio_meta.pkl (5,545,993 bytes).
+   Los fingerprints .npy no son necesarios para un censo de identidades.
+   COCONUT local de 738,827 filas y R35 de 725,059 no demuestran igualdad con
+   estos catálogos exactos. Deben conservarse como fuentes separadas hasta
+   comprobar contratos/versiones, no como cierre sustitutivo.
+   Referencia: frozen celda 32, ENG_FILES/casmi_engine.py, build_pool.
+
+3. Pool principal y estructuras de entrenamiento — C/T/L según función.
+   Assets: casmi26-v2-pool/pool_meta.parquet, 36,692,358 bytes;
+   casmi26-v2-pool/train_structs.parquet, 23,306,834 bytes.
+   Pool local .cache/r79_v589_core_v1/pool_meta.parquet tiene 710,701 filas
+   y el mismo tamaño declarado. No se hizo comparación de hash en esta fase.
+   train_structs.parquet no se localizó; train.parquet oficial ya existe.
+   El censo puede deduplicar identidades de train local sin volver a bajarlo.
+   El origen/esquema y la normalización deben cotejarse con los montajes.
+   Esto documenta exposición de datos; no prueba el conjunto de entrenamiento
+   de todos los modelos heredados ni resuelve T de profesores/sintéticos.
+
+4. LOTUS/NPAtlas y referencias externas — C/L.
+   Dataset dmitriigluzdov/casmi26-natural-product-knowledge-table, actual v10.
+   natural_products.parquet: 9,575,768 bytes.
+   candidate_joins.parquet: 4,468,200 bytes.
+   external_reference_spectra/external_scorer_sid_links.parquet: 36,920 bytes.
+   external_reference_spectra/external_record_quality.parquet: 94,211 bytes.
+   external_reference_spectra/external_structure_coverage.parquet: 43,715 bytes.
+   external_reference_spectra/external_delta.parquet: 4,607,296 bytes.
+   external_reference_spectra/external_candidate_additions.parquet: 13,047 bytes.
+   No localizados. Empezar por enlaces/coverage/calidad y manifiestos; leer
+   picos completos no es necesario para el primer índice de identidades L.
+   Frozen celda 36 fija hashes de delta, calidad y enlaces; declara 1,384
+   registros/782 claves y selecciona 751 espectros/469 claves al integrarlos.
+   Esos son contratos del código, no un nuevo conteo ejecutado por esta revisión.
+   Si C/L significan ausencia de TODA fuente accesible, conservar ambas vistas:
+   universo público adjunto y subconjunto realmente usado. No reducir a469
+   para declarar novedad de estructuras ya disponibles en los otros registros.
+
+5. Bibliotecas externas del último overlay — L y C.
+   MassBank harmonized v1 y takumuhata/casmi26-extlib v2 están adjuntas.
+   Existen localmente spectra.parquet (139,744 filas), ext_meta.parquet
+   (200,724 filas) y ext_mass.parquet (144,924 filas), inventariados en G0.
+   Falta establecer identidad de versión/bytes con los montajes de v1 actual.
+   El código filtra is_casmi_subset en MassBank, consulta ext_meta para las
+   referencias medidas y ext_mass sólo como apoyo de masa. ext_mass no es
+   un sustituto de todos los espectros ext_meta para cerrar L.
+   Los picos ext_mz.npy/ext_in.npy no hacen falta para unir identidades exactas.
+
+6. Adjuntos que no cierran el catálogo por sí solos.
+   sanpier/catalogue-experiment-saner contiene replays/paneles, scores y
+   labels.parquet; no es un índice universal de candidatos. No se abrió.
+   Incluye identity_map.json de 18,702,350 bytes, pero su nombre no acredita
+   cierre universal ni autoriza usar etiquetas de panel para desarrollo.
+   Si la definición de C incluye TODO lo públicamente adjunto, sus estructuras
+   accesibles deben resolverse mediante un proceso autorizado de exclusión,
+   sin ignorarlas silenciosamente ni convertir ese panel en entrenamiento.
+   Fold-safe FPNet, scorer público/v80, rankers, ICEBERG y GLACIER requieren
+   auditoría de exposición separada para T; los hashes de pesos no bastan.
+
+QUÉ PUEDE RECUPERARSE DE LA EJECUCIÓN YA INICIADA
+
+Al terminar, descargar selectivamente base_final_audit.json,
+base_model_audit.json, execution_receipt.json, v43_execution_receipt.json,
+v43_mounted_input_hashes.json y los informes pequeños de etapas.
+Comprobar 400 procesadas, cero placeholders y status passed sin usar el
+visible como estimación de generalización. No descargar checkpoints.
+
+v43_mounted_input_hashes.json inventaría sólo CINCO datasets heredados
+(assets, popularidad, panel, tabla NP y FPNet) más archivos de competencia.
+Para archivos de más de32MiB guarda tamaño + SHA256 de cabecera/cola de4MiB,
+NO hash íntegro. No cubre automáticamente los diez adjuntos completos,
+MassBank, extlib o todo el dataset del scorer. base_model_audit.json sí
+registra hashes completos de los dos checkpoints efectivamente seleccionados.
+
+El código genera work/train_structs.parquet mediante build_spec_cache y
+mantiene work/spec_meta.parquet. Cuando aparezca el inventario de salidas,
+comprobar su existencia/tamaño antes de bajar sólo el índice de estructuras.
+Se generan eng_lists.json, pc_lists.json, e004_candidate_inputs.json,
+frozen_candidate_evidence.parquet y outsider_evidence.parquet. Son evidencia
+de consultas procesadas, no el universo de todos los candidatos accesibles.
+
+Engine2 construye P={keys,smiles,mass,fp} en memoria dentro de build_pool,
+lo devuelve al proceso y no persiste ese universo. El PubChem tier se lee
+desde /kaggle/input. Una descarga de salidas no copia por sí sola el montaje.
+Por tanto no existe una exportación retrospectiva garantizada del índice
+completo desde este run; cualquier nuevo exportador sería otra operación
+explícita. No se creó tal notebook ni se gastó otra GPU en esta revisión.
+
+RUTA MÍNIMA PARA CONTINUAR G0
+
+A. Cerrar primero referencias/NP y catálogos Engine2 con archivos de metadatos
+   compactos, en CPU; mantener hashes, versiones, esquema y rol por fuente.
+B. Incorporar pc_ik14 + suplementos como filtro de coincidencias brutas, con
+   mmap/particiones; no construir un set Python de105.9M cadenas en2GiB.
+   Ausencia en ese filtro no equivale todavía a C oficial.
+C. Resolver sólo los casos candidatos externos contra identidades canónicas
+   trazables; si hace falta, usar SMILES del tier y normalización por lotes.
+   Medir recursos antes de lanzar una normalización completa de105.9M filas.
+D. Censar Cnatural/T/L por separado, con desconocidos explícitos. T público
+   y las exclusiones opacas siguen abiertos aunque cierre el catálogo C.
+
+No hay evidencia aún de casos C∩T∩L naturales suficientes. El cierre parcial
+del inventario local es útil para excluir coincidencias, no para afirmar que
+las ausencias son novedosas. No sustituirlo por retirar artificialmente SMILES.
+
+FUENTES DE ESTA REVISIÓN
+
+- selected_source/*.ipynb y ready/code_parity_manifest.json (código estático).
+- selected_source/dependency_versions.json (disponibilidad/versiones).
+- experiments/g0_novelty_20261116/sources_manifest.json (ocho fuentes locales).
+- Kaggle API dataset_list_files: assets237archivos, popularidad129,
+  tablaNP106 y catalogue-experiment47; paginación completada, sólo metadatos.
+- https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+- https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior
+- https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-natural-product-knowledge-table
+- https://www.kaggle.com/datasets/sanpier/catalogue-experiment-saner

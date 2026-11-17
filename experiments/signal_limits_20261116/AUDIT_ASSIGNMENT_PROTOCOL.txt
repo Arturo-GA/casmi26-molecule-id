@@ -1,0 +1,12 @@
+Auditoria adicional preregistrada mientras la primera corrida sigue activa,
+antes de observar sus metricas. No sustituye el protocolo ni su hash congelado.
+
+La revision del codigo identifica dos diferencias entre brazos: asignacion
+uno-a-uno y renormalizacion de los pesos float16. Si queda tiempo dentro del
+limite total de600s de computo, recalcular un brazo muchos-a-uno normalizado
+con las MISMAS parejas/referencias reconstruidas guardadas por el piloto.
+Compararlo con uno-a-uno ya calculado. Congelar sus rankings antes de unir
+respuestas. No cambiar la seleccion de consultas/candidatas ni la señal AA.
+Esta auditoria permite aislar exclusividad de asignacion de la cuantizacion.
+Si no cabe en el presupuesto, declararlo pendiente y no atribuir el contraste
+primario exclusivamente a la asignacion. Ningun entrenamiento ni tuning.

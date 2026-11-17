@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "checked_prediction_rows": 1742,
+  "candidate_scores_checked": 1820,
+  "assignment_bound": "one-to-one <= normalized many-to-one for every candidate",
+  "all_scores_and_primary_metrics_verified": true,
+  "exact_top_site_ties": [
+    {
+      "molecule_id": "R10Q_65b04a7d752eebf0e33f",
+      "two_top_candidates_tied_same_parent_AA": true,
+      "parent_ident": 226651,
+      "parent_key": "ZDFLHZVTXWIGQV",
+      "parent_COOH_sites": 2,
+      "top_two_keys": [
+        "UQPQIRGNAGAUEP",
+        "WVKLQKJFDAQFSA"
+      ],
+      "true_key": "WVKLQKJFDAQFSA",
+      "one_to_one_scores": [
+        0.7711146542343605,
+        0.7711146542343605
+      ],
+      "block_scores": [
+        0.15319209946000675,
+        0.15319209946000675
+      ],
+      "interpretation": "Same-block different attachment sites; alphabetical tie-break, not cosine repair, changes historical Top1"
+    },
+    {
+      "molecule_id": "R10Q_fe47b6e206248f76469d",
+      "two_top_candidates_tied_same_parent_AA": true,
+      "parent_ident": 205351,
+      "parent_key": "MHOZNCAVRHAOKT",
+      "parent_COOH_sites": 2,
+      "top_two_keys": [
+        "LWLKRYQQMUAOPP",
+        "RAHDFOOCLQOHGB"
+      ],
+      "true_key": "RAHDFOOCLQOHGB",
+      "one_to_one_scores": [
+        0.9782248711966807,
+        0.9782248711966807
+      ],
+      "block_scores": [
+        0.0,
+        0.0
+      ],
+      "interpretation": "Same-block different attachment sites; alphabetical tie-break, not cosine repair, changes historical Top1"
+    }
+  ],
+  "control_queries_with_any_candidate": 13,
+  "control_queries_with_any_block_signal": 3,
+  "reference_choices_non_H_adduct": 262,
+  "reference_choices_total": 1738,
+  "selected_query_adducts": {
+    "[M+H]+": 70,
+    "[M+NH4]+": 22,
+    "[M-H]-": 10,
+    "[M+Na]+": 8
+  },
+  "index_input_hashes": {
+    "prec": "febf2ba6e69acf6812758139cbf5181cc5dcee103e541971ee088907b5978be5",
+    "mode": "7a6b61dba769fc93888261102edee7252b4d34a58e52d1c8ad560724d0980ba8",
+    "ident": "3eb75d4aab56aa76c4da6c0285ebcaccda6a15ae56e265d88e1266f516294fed",
+    "mz": "a5373dff6e053af2f19209e73640a838c0e300ee90beb099e7194bf50cab2d75",
+    "w": "c04edb763bb24cb389e3da6757f52bfe972bc2136edd12b9b3266949d477df46",
+    "adduct": "e43c2bb4905e544324e7101f3b504bb17ffaf969bcc8ca8e94afd861bff430da"
+  },
+  "index_manifest_sha256": "d890617591b5d68a7afcd28c1499673e5027557a560f1c13f4bb3298b03b2327",
+  "limitations": [
+    "Retrospective observed development; no B* inference or leaderboard metric",
+    "Historical candidate selection used original many-to-one score",
+    "Parent lineage reconstructed because original parent_id missing",
+    "Reference-count prior counts compatible query/reference pairs, not unique acquisitions",
+    "AA ion hypotheses condition on polarity only; reference adduct may differ",
+    "This is a block judge, not a validated attachment-site localizer"
+  ]
+}

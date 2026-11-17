@@ -1,0 +1,26 @@
+G0 — APÉNDICE02 PREVIO A CONSULTAR SUPLEMENTOS PUBCHEM
+17nov2026UTC. No cambia las112identidades ni los dos cruces previos.
+
+Motivo: una ausencia del tier principal puede encontrarse en suplementos que
+B* también consulta. No informar el grupo restante como ausencia de PubChem
+adjunto sin comprobar esos archivos pequeños.
+
+Se autoriza descargar por archivo específico, dataset
+dmitriigluzdov/casmi26-pubchem-popularity-prior, versión13:
+- delta_pc_ik14.npy: 508,370bytes; shapeesperada(36303,), dtypeS14.
+- growth_pc_ik14.npy: 156,606bytes; shapeesperada(11177,), dtypeS14.
+- MANIFEST_DELTA.json y GROWTH_MANIFEST.json, sólo manifiestos pequeños/hash.
+Total de las dos matrices664,976bytes; no SMILES, fingerprints o pesos.
+Mantener cap global4GiB en datos (incluye principal ya descargado), CPU1,
+RAM≤2GiB y scan≤600s. No GPU, modelos ni nueva ejecución Kaggle.
+
+Consultar en cada suplemento las mismas112raw_key14 y112local_metric_key14.
+Registrar separadamente coincidencias de principal, delta, growth; coincidencias
+de ambos suplementos; positivos nuevos respecto del principal; unión de todas
+las fuentes por identidad original, sin duplicados. Guardar claves sólo bajo
+data/ ignorado. Verificar hashes íntegros contra los manifiestos cuando estén.
+
+Interpretación: coincidencias en archivos del catálogo accesible, no evaluación
+de predicción. Ausencia de ambas representaciones en los tres archivos sigue
+sin certificar Cnatural: el universo no se renormalizó oficialmente y quedan
+otros catálogos y auditoría de T/L. No declarar G0 superado.

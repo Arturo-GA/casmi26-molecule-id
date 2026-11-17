@@ -1,0 +1,112 @@
+SL01 — COMPLETO. 16nov2026CDMX.
+Desarrollo retrospectivo observado; no confirmacion, no puntuacion Kaggle.
+
+DECISION
+No escalar ni entrenar esta heuristica de iones del aminoacido. La asignacion
+uno-a-uno corrige una propiedad matematica, pero no rescata los conjugados.
+La cobertura de ensamblaje sigue siendo una pista:11/16 respuestas existen
+en el pool. El cuello incluye LOCALIZACION DEL ENLACE, no solo reconocerAA.
+
+MEDICION NUEVA
+Panel prefijado67 consultas:16 C3-esteroide,11 C3-otro,32 controles no-AA por
+hash y8 consultas seleccionadas por coseno historico>1. No sumar estratos
+como si fueran representativos del test; aqui la union es67 sin duplicados.
+1820 productos congelados;1330 padres reconstruidos;37412 parejas espectrales.
+No se regeneraron estructuras ni se ejecutaron los modelos antiguos.
+
+16 CONJUGADOS C3-ESTEROIDE
+Brazo                               Top1    Top25    MRR@25
+Masa/prior fijo                        1       11     0.137164
+Muchos-a-uno original recalculado      0        9     0.133408
+Muchos-a-uno NORMALIZADO               0        9     0.133408
+Uno-a-uno optimo                      0        9     0.133408
+Uno-a-uno + bloqueAA residual         0        9     0.127852
+Permutacion de bloque, media19        0.579    9     0.145835
+Filtro fijo cos>=.3 y>=3asignaciones   0        4     0.085417
+
+La reglaAA pierde0.005556MRR frente a1a1. Las19permutaciones se muestran
+todas; MRR minimo0.108656, maximo0.212054. No se eligio ninguna semilla.
+No hay evidencia favorable para la asociacion bloque-score propuesta.
+En11 C3-otros no hay ninguna respuesta en el pool: ningun juez puede ganar.
+En32 controles no-AA tampoco hay respuestas en el pool;13 tienen propuestas
+y3 muestran evidenciaAA residual en candidatas falsas. No equivale a daño
+medido sobre B*: no se ejecuto ni integro B* en este piloto.
+
+AUDITORIA DE LA ASIGNACION
+Los pesosfloat16 se renormalizan para1a1. Un audit preregistrado antes de
+ver metricas recalculo muchos-a-uno con IDENTICOS pesos normalizados para
+aislar la asignacion: siguen37scores>1, maximo1.454257;1a1 maximo0.978225.
+En los8casos escogidos por el fallo, MRR normalizado muchos-a-uno0.361111,
+uno-a-uno0.356944; mismos2Top1 y6Top25. No hay ganancia competitiva demostrada.
+La renormalizacion cambia3rankings completos del panel, pero no el resultado
+agregado de los16C3-esteroide. No atribuir a1a1 cambios frente al orden historico.
+
+HALLAZGO DE CONECTIVIDAD: LOS DOS PRIMEROS HISTORICOS ERAN EMPATES
+Claude tenia2Top1 historicos en estos16; el orden nuevo tiene0. No son daños
+de corregir la asignacion. En ambos casos las dos primeras candidatas tienen
+EXACTAMENTE el mismo padre, aminoacido, referencia y score, y el padre contiene
+dos COOH. La enumeracion historica ponia primero el sitio correcto; el desempate
+alfabetico prefijado lo coloca segundo. La evidenciaAA tampoco distingue sitios.
+
+R10Q_65b04a7d752eebf0e33f: padre226651/ZDFLHZVTXWIGQV, AA Met;
+dos COOH del glutamato conjugado a nucleo biliar; cos1a1 ambos0.7711146542,
+bloque ambos0.1531920995. Candidatas UQPQIRGNAGAUEP/WVKLQKJFDAQFSA;
+la segunda es la respuesta historica. Cambia amidacion lateral frente a alfa.
+R10Q_fe47b6e206248f76469d: padre205351/MHOZNCAVRHAOKT, AA Gly;
+dos COOH; cos1a1 ambos0.9782248712, bloque ambos0. Candidatas
+LWLKRYQQMUAOPP/RAHDFOOCLQOHGB; la segunda es la respuesta historica.
+
+Esto identifica un cuello concreto para E02. No valida un localizador de sitio,
+ni demuestra que el MS/MS disponible distinga estos dos pares. La siguiente
+pregunta es si fragmentos del espaciadorGlu y las vistas completas aportan
+restricciones de sitio que el comparador del padre no utiliza.
+
+COBERTURA HISTORICA, NO NUEVO RESULTADO DEL GENERADOR
+Pool512:58respuestas alcanzables;51en top25 del orden antiguo,15primeras.
+C3-esteroide16:11alcanzables,9top25historico; C3-otro11:0.
+AA noC3:40/61alcanzables; resto7/424. El pool depende de seleccion historica
+mediante el coseno defectuoso: no mide cobertura de una nueva busqueda reparada.
+
+LIMITACIONES Y VERIFICACION
+- Solo desarrollo ya observado; sin nuevas reservas ni inferenciaB*.
+- Claude no guardo parent_id: se reconstruyo por corte de amida y clave oficial.
+  Hay82productos sin referencia compatible;24scoresmany difieren del almacenado
+  en>0.0006. Los contrastes nuevos usan la MISMA reconstruccion, no se presume
+  reproduccion bit-a-bit del pipeline antiguo ni de su top10padres.
+- Referencias exactas de todas512respuestas excluidas por conjunto global;
+  se encontraron0identidades exactas en el indice. El mapeo consulta-respuesta
+  se unio solo despues de congelar predicciones.
+- Modelo de ionesAA usa polaridad, no quimica completa del aducto. De1738elecciones
+  de referencia,262 no son H+/H-. Consultas seleccionadas:70H+,22NH4+,10H-,8Na+.
+- El prior cuenta parejas consulta-referencia compatibles (no adquisiciones
+  independientes). Esto se declara; no se ajusto tras ver el resultado.
+- Todas1820claves oficiales recalculadas coinciden;1742listas verificadas,
+  slots25 validos, candidatas del pool, ningun score1a1>1,1a1<=manynormalizado.
+  Se recalcularon metricas desde listas, y hashes de protocolos/codigo/salidas.
+- RESULTADOS Y EJEMPLOS POSTERIORES A LA CONGELACION: descriptive, no causalidad
+  ni prueba nueva de significacion. No se retocaron pesos, umbrales o semillas.
+
+RECURSOS Y REPRODUCCION
+Primera preparacion interrumpida a600.609sCPU en canonicalizacion prolongada;
+se conserva en attempts/01. El responsable autorizo20minCPU adicionales.
+Optimizacion exacta documentada antes de metricas:cache y poda necesaria por
+masa antes de canonicalizar padres; mismo panel/hipotesis. Segunda corrida
+181.515spared, audit15.578s, verificacion1.67s; RSS observado263.59MiB en principal.
+CPU un nucleo impuesto por afinidad; sinGPU, alquiler, Kaggle ni gastos.
+Los tiempos no incluyen implementacion/lectura del informe.
+
+Desde la raiz del proyecto Windows:
+.venv\Scripts\python.exe -B -X utf8 experiments\signal_limits_20261116\run.py
+.venv\Scripts\python.exe -B -X utf8 experiments\signal_limits_20261116\audit_assignment.py
+.venv\Scripts\python.exe -B -X utf8 experiments\signal_limits_20261116\verify_results.py
+El runner requiere los datos locales originales; los caches no son un dataset
+independiente. No fue necesario instalar paquetes. La primera invocacion fallo
+inmediatamente por ausencia depsutil; se sustituyo por APIWindowsstdlib.
+
+Entregables: PROTOCOL.txt, TECHNICAL_AMENDMENT_01.txt, protocolos del audit,
+run.py, audit_assignment.py, verify_results.py y results/: MANIFEST,
+PREDICTIONS_FREEZE,predictions,candidate_scores,per_query,summary,
+normalized_assignment_audit,VERIFICATION y caches de preparacion.
+Predicciones SHA256:6d5d86039fea411e1e82e613b55af1ddd44cde418d71dfedaff37da6c687d5fd.
+Las salidas completas por candidata y por permutacion permanecen locales, ignoradas porGit.
+Git conserva codigo, protocolos, hashes, metricas por consulta y los ejemplos de verificacion.

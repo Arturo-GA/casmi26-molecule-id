@@ -1,0 +1,131 @@
+{
+  "status": "complete_three_sources_two_keys_partial_filter",
+  "started_utc": "2026-11-17T00:47:50.793291+00:00",
+  "finished_utc": "2026-11-17T00:48:30.605136+00:00",
+  "target_identities": 112,
+  "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+  "dataset_version": 13,
+  "main": {
+    "raw_present": 87,
+    "metric_present": 90,
+    "any_present_by_identity": 91
+  },
+  "supplements": {
+    "delta": {
+      "rows": 36303,
+      "shape": [
+        36303
+      ],
+      "dtype": "|S14",
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "both_present": 0
+    },
+    "growth": {
+      "rows": 11177,
+      "shape": [
+        11177
+      ],
+      "dtype": "|S14",
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "both_present": 0
+    }
+  },
+  "supplement_union": {
+    "raw_present": 0,
+    "metric_present": 0,
+    "any_present_by_identity": 0,
+    "additional_to_main": 0
+  },
+  "all_sources": {
+    "raw_present": 87,
+    "metric_present": 90,
+    "both_present": 86,
+    "any_present_by_identity": 91,
+    "absent_both_keys_all_three": 21
+  },
+  "scan_elapsed_seconds": 0.0,
+  "scan_cpu_seconds": 0.0,
+  "resources": {
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 0,
+    "original_mask": 4095,
+    "process_memory_limit_bytes": 2147483648,
+    "process_memory_limit_enforced": true
+  },
+  "memory": {
+    "working_set_bytes": 118534144,
+    "peak_working_set_bytes": 119136256,
+    "private_commit_bytes": 89452544,
+    "peak_private_commit_bytes": 89452544
+  },
+  "data_storage_bytes": 1482946717,
+  "new_download_bytes_including_manifests": 672909,
+  "download_receipts": {
+    "delta": {
+      "file": {
+        "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "version": 13,
+        "file_name": "delta_pc_ik14.npy",
+        "file_bytes": 508370,
+        "file_sha256": "4f74a9d10d3690c0f5dd18d5f8937fb74de2b6f1fede780ca17f2db6bb9ba87a",
+        "download_bytes": 508370,
+        "download_sha256": "4f74a9d10d3690c0f5dd18d5f8937fb74de2b6f1fede780ca17f2db6bb9ba87a",
+        "zip": false,
+        "elapsed_seconds": 2.031,
+        "completed_utc": "2026-11-17T00:48:24.698741+00:00"
+      },
+      "manifest": {
+        "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "version": 13,
+        "file_name": "MANIFEST_DELTA.json",
+        "file_bytes": 1581,
+        "file_sha256": "952f5499372d2c50f463e2dd04f5622c5611ec61006cd23079a62cb016740376",
+        "download_bytes": 1581,
+        "download_sha256": "952f5499372d2c50f463e2dd04f5622c5611ec61006cd23079a62cb016740376",
+        "zip": false,
+        "elapsed_seconds": 1.156,
+        "completed_utc": "2026-11-17T00:48:21.168312+00:00"
+      },
+      "published_hash_verified": true
+    },
+    "growth": {
+      "file": {
+        "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "version": 13,
+        "file_name": "growth_pc_ik14.npy",
+        "file_bytes": 156606,
+        "file_sha256": "4b5cc955bd472bf4b6f79111382f08da2b2e13d0955fd9f7ae7861df636f6867",
+        "download_bytes": 156606,
+        "download_sha256": "4b5cc955bd472bf4b6f79111382f08da2b2e13d0955fd9f7ae7861df636f6867",
+        "zip": false,
+        "elapsed_seconds": 1.64,
+        "completed_utc": "2026-11-17T00:48:30.603601+00:00"
+      },
+      "manifest": {
+        "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+        "version": 13,
+        "file_name": "GROWTH_MANIFEST.json",
+        "file_bytes": 6352,
+        "file_sha256": "cae173a5ab7e21c4d86a57579ce1bd106f96502a11fbbac8cdf1205a07e5e73c",
+        "download_bytes": 6352,
+        "download_sha256": "cae173a5ab7e21c4d86a57579ce1bd106f96502a11fbbac8cdf1205a07e5e73c",
+        "zip": false,
+        "elapsed_seconds": 1.172,
+        "completed_utc": "2026-11-17T00:48:27.385611+00:00"
+      },
+      "published_hash_verified": true
+    }
+  },
+  "script_sha256": "82a9f2c424eaf185c34f787d667023e16556b021cd091bbd1e267a5e9ced404e",
+  "amendment_sha256": "b8d2bbe9ac899785f7891a9e72af03de88569fd9aae5c90c24e830a49f8529e2",
+  "metric_summary_sha256": "6ef180c170f926fa9bd4a988ed2d6cf45a0eed3182c5a1f0c59fa73136aca00f",
+  "gpu_hours_new": 0,
+  "training_performed": false,
+  "new_notebook_launched": false,
+  "g0_passed": false,
+  "interpretation": "Conservative membership of two target-key representations across main/delta/growth raw indexes. Remaining absence is partial and does not certify Cnatural/T/L."
+}

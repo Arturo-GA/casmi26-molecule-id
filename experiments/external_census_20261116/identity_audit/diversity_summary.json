@@ -1,0 +1,161 @@
+{
+  "status": "completed_curator_diversity_after_three_source_raw_filter",
+  "started_utc": "2026-11-17T00:50:09.337616+00:00",
+  "finished_utc": "2026-11-17T00:50:21.137079+00:00",
+  "cohort": {
+    "original_raw_identities": 112,
+    "identities_excluded_by_any_key_match": 91,
+    "surviving_raw_identities": 21,
+    "surviving_records": 138,
+    "unique_local_metric_keys": 21,
+    "unit": "published raw identity; deterministic minimum exact-SMILES SHA256 representative",
+    "metric_alias_sets_checked": 112,
+    "metric_alias_disagreements": 0,
+    "filter": "union of raw and local metric target token membership in PubChem v13 main, delta, growth raw indices"
+  },
+  "descriptor_ranges": {
+    "exact_mass": {
+      "min": 103.11094741599999,
+      "median": 420.216140756,
+      "max": 771.3176031719997
+    },
+    "heavy_atoms": {
+      "min": 7,
+      "median": 31,
+      "max": 56
+    },
+    "rings": {
+      "min": 0,
+      "median": 0,
+      "max": 6
+    },
+    "components": {
+      "min": 1,
+      "median": 1,
+      "max": 1
+    }
+  },
+  "rings_histogram": {
+    "0": 13,
+    "4": 2,
+    "5": 4,
+    "6": 2
+  },
+  "elements": {
+    "identities_containing_explicit_atom": {
+      "C": 21,
+      "F": 1,
+      "N": 21,
+      "O": 18,
+      "S": 12
+    },
+    "explicit_atom_totals": {
+      "C": 450,
+      "F": 2,
+      "N": 141,
+      "O": 50,
+      "S": 12
+    },
+    "note": "Implicit hydrogens are not enumerated by this count"
+  },
+  "scaffolds": {
+    "unique_nonempty_murcko": 7,
+    "nonempty_scaffold_group_sizes_descending": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "acyclic_identities": 13,
+    "empty_murcko_identities": 13,
+    "disconnected_identities": 0
+  },
+  "overlapping_structural_features": {
+    "fluorine_ge4": 0,
+    "amide_edges_ge2": 1,
+    "any_aromatic_atom": 8
+  },
+  "feature_intersections": {
+    "fluorine_ge4_and_amide_edges_ge2": 0,
+    "fluorine_ge4_and_aromatic": 0,
+    "amide_edges_ge2_and_aromatic": 1
+  },
+  "identity_counts_by_metadata_value": {
+    "source": {
+      "BAFG": 13,
+      "Eawag": 8
+    },
+    "license": {
+      "CC BY": 13,
+      "CC BY-SA": 8
+    },
+    "adduct": {
+      "[M+H]+": 9,
+      "[M-H]-": 17
+    },
+    "ion_mode": {
+      "NEGATIVE": 17,
+      "POSITIVE": 9
+    },
+    "instrument_type": {
+      "LC-ESI-QFT": 8,
+      "LC-ESI-QTOF": 13
+    }
+  },
+  "contract": {
+    "rdkit": "2026.03.3",
+    "amide_smarts": "[CX3](=[OX1])[N]",
+    "implicit_normalization": false,
+    "stereochemistry_in_murcko_grouping": false,
+    "scaffold_values_or_identity_keys_in_output": false,
+    "structural_features_are_certified_chemical_classes": false
+  },
+  "interpretation": {
+    "G0_passed": false,
+    "natural_C_T_L_eligible_count": null,
+    "evaluation_panel_created": false,
+    "model_scores_used": false,
+    "protected_reserves_accessed": false,
+    "claim": "Descriptive diversity of unresolved candidates only; partial raw-index absence never certifies C/T/L",
+    "scope_limit": "No full canonical universe closure, spectral quality assessment, or representative-domain claim"
+  },
+  "pins": {
+    "experiments\\external_census_20261116\\identity_audit\\data\\identity_records.parquet": {
+      "bytes": 38233,
+      "sha256": "3186c1ea7b26e295d6455f7d1e135a88af0acdefe59bbf163f390e42e769c3f7"
+    },
+    "data\\external\\pubchem_membership_20261116\\target_membership_all_raw_sources.parquet": {
+      "bytes": 6125,
+      "sha256": "886ae3850601a24644300282f27ef0c2ed936afef8d08d22c0ac20c73c908d44"
+    },
+    "experiments\\pubchem_membership_20261116\\supplement_summary.json": {
+      "bytes": 4624,
+      "sha256": "0ca05349664c489580677f62e525e4210ab802e9904df10a957a2f8cdbad47af"
+    },
+    "experiments\\external_census_20261116\\identity_audit\\DIVERSITY_PROTOCOL.txt": {
+      "bytes": 2420,
+      "sha256": "2ef69f36a1161a07d32b42f4ea8860e25a447ff3269db2816e41e7175e3d1c31"
+    },
+    "experiments\\external_census_20261116\\identity_audit\\diversity.py": {
+      "bytes": 11062,
+      "sha256": "7eeebba086ab1758bc242560c2386050d91d6347b44b9025ce1806a2ba0a9b7d"
+    }
+  },
+  "resources": {
+    "elapsed_seconds": 11.797000000020489,
+    "process_cpu_seconds": 0.203125,
+    "peak_working_set_bytes": 112844800,
+    "affinity": {
+      "enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "selected_mask": 1
+    },
+    "max_seconds": 60,
+    "gpu_hours": 0,
+    "rental_usd": 0
+  }
+}

@@ -1,0 +1,109 @@
+SL01 — Limites de ensamblaje y evidencia del bloque aminoacido
+Protocolo escrito antes del codigo y de las nuevas puntuaciones. 2026-11-16.
+
+ESTADO Y ALCANCE
+Piloto CPU autorizado sobre DESARROLLO YA OBSERVADO de CLAUDE-CONJ-AA/R10.
+No es confirmacion independiente, no estima el leaderboard ni la mezcla del test.
+No entrenamiento, GPU, nube, Kaggle, R77 ni reservas R21/R22/R27fold0/R32.
+Un hilo; tiempo de computo del piloto <=600 s; memoria residente objetivo <2 GiB.
+
+PREGUNTA
+Dentro de las propuestas ya congeladas por Claude, cuanto limita la cobertura,
+cuanto cambia corregir el coseno muchos-a-uno, y si evidencia del bloque AA
+no explicada por el padre distingue productos mejor que masa/prior o azar.
+Reconocer un AA o una perdida NO demuestra localizar el enlace (E02). Esta
+prueba mide E01 y un juez de bloque; deja localizacion de sitio pendiente.
+
+DATOS FIJOS
+products.json de experiments/claude_conjugados_aa_20261106/results,
+SHA256 df8d3c3cda7bbd873c50a59ca621ab6324d01d3c73825a27dc7a5aeca574331b.
+512 consultas, 10028 productos, sin regenerar/ampliar esa seleccion.
+queries.parquet y labels.json del upload R10 ya observado; indice compacto
+analog_index de CLAUDE-CIEGO-C3. RDKit instalado 2026.03.3, clave oficial.
+per_query.csv historico proporciona SOLO estratos para seleccionar el panel.
+Los informes C3 y E4b son antecedentes; no se usan datos de sus reservas.
+
+SELECCION ANTES DE CALCULAR NUEVOS SCORES
+Cobertura del pool congelado: las 512 consultas, por estratos historicos.
+Puntuacion nueva: las 16 C3 conjugadas esteroide-AA; las 11 C3 restantes;
+32 controles no-C3/no-AA elegidos por orden SHA256(molecule_id); y las ocho
+consultas cuyos productos almacenados contienen cos>1. Union sin duplicados.
+Los ocho casos cos>1 son auditoria seleccionada por fallo conocido, NO panel
+representativo. Los estratos primarios y los controles se informan separados.
+La seleccion de productos original dependio del coseno defectuoso (top60
+padres y deduplicacion conservando el primero). Corregir el ranking de este
+pool no reproduce una busqueda nueva ni recupera padres que quedaron fuera.
+
+EXCLUSION Y RECONSTRUCCION
+Un curador determinista extraera solo el conjunto global de claves de las
+512 respuestas para excluir referencias exactas de TODO el banco. No se
+usara la asociacion consulta-respuesta en puntuacion. Las etiquetas por
+consulta se uniran exclusivamente despues de congelar predicciones.
+Reconstruir padres plausibles cortando enlaces amida de cada producto y
+comprobando que la porcion amina coincide con el AA almacenado. Restaurar
+COOH en la porcion acilo. Asociar por estructura exacta a identidades del
+indice: acidos libres y acidos obtenidos al cortar AA terminal con la regla
+historica, sin importar ni ejecutar el programa original.
+Puede haber multiples padres compatibles porque Claude no guardo parent_id.
+Se usaran todos los reconstruidos y se informara esta limitacion. Exigir
+kind historico (libre o sin_aminoacido_terminal). No usar respuesta para
+seleccionar el padre. Registrar candidatos sin padre reconstruido; no borrar
+esos candidatos. La comparacion causal principal sera muchos-a-uno frente
+a uno-a-uno calculados sobre EXACTAMENTE las mismas referencias reconstruidas.
+El orden historico solo sera un comparador contextual.
+
+REPRESENTACION Y COSENO
+Consulta: mismo filtro historico mz<precursor-0.5, intensidad>=0.01, top16
+por intensidad, raiz cuadrada y normalizacion L2. Referencia: top16 y pesos
+del indice congelado, re-normalizados L2 tras leer su cuantizacion float16.
+El replay muchos-a-uno conserva los pesos originales. Misma polaridad;
+tolerancia absoluta 0.01 Da.
+Una arista permite coincidencia directa o desplazada por diferencia de
+precursores. Coseno corregido: asignacion bipartita de peso maximo, cada pico
+como maximo una vez. Comprobar score<=1+1e-6; la pequena desviacion numerica
+se acota a1. Elegir mejor pareja de espectros, empates por indice estable.
+Recalcular tambien el coseno muchos-a-uno historico en esas parejas.
+
+SEÑAL DE BLOQUE FIJA, SIN AJUSTAR CON RESULTADOS
+Para cada candidata, a partir del AA almacenado, formar masas de [AA+H]+ y
+[AA+H-H2O]+ en positivo, [AA-H]- y [AA-H-CO2]- cuando tenga COOH en negativo;
+para AA alfa-aminoacidos, añadir el ion imonio [AA+H-CO-H2O]+. Taurina no
+recibe perdida CO2 ni ion imonio. Tambien considerar la liberacion del acido
+padre como [acido+H]+ o [acido-H]-. Son hipotesis de productos plausibles,
+no garantias de fragmentacion ni simulacion fisica. No usan formula oro.
+Para la pareja elegida por el coseno1a1, b es la fraccion de intensidad
+de consulta (pesos L2 al cuadrado) de picos NO asignados al padre y compatibles
+con alguna de esas masas. Cada pico cuenta una vez. Sin referencia compatible,
+b=0 y cos=0. Score del juez: s=cos+(1-cos)*b. No pesos aprendidos ni barridos.
+Este score acotado es una heuristica de cobertura, no una probabilidad calibrada.
+
+BRAZOS Y EMPATES
+1. Orden historico del pool y filtro historico, solo contexto.
+2. Masa/prior: menor error ppm absoluto (redondeado a4 decimales), despues
+mayor numero de espectros de padres elegibles, despues clave oficial alfabetica.
+3. Coseno muchos-a-uno recalculado;4. coseno1a1;5. coseno1a1+bloque residual.
+Para brazos3-5, empates: menor ppm redondeado, despues clave alfabetica.
+Filtro diagnostico fijo adicional: cos>=0.3 y al menos3 asignaciones; no
+reinterpretar como reproduccion del top10 padres historico.
+6. Control de asociacion: permutar b entre candidatas de la MISMA consulta,
+con semillas17..35 (19), conservando cos, masas y distribucion de b. Reportar
+media/rango de todas las semillas; nunca escoger la mejor. Reportar consultas
+sin variacion de b, donde este control no puede cambiar el orden.
+Todos los brazos emiten como maximo25 candidatas unicas; los puestos no
+utilizados se guardan como null en slots25, no como propuestas inventadas.
+
+CONGELACION Y EVALUACION
+Guardar candidatos/scores y predicciones con SHA256 antes de cargar la
+asociacion consulta-respuesta para evaluar. Congelar ademas seleccion,
+parametros, versiones y hashes de entradas relevantes.
+Medir cobertura completa/top25, top1, MRR@25 por consulta; cambios y perdidas;
+por C3-esteroide16, C3-otro11, controles32 y auditoria>1 (solapan, no sumar).
+Para las512, solo cobertura/orden historico ya existente; no inventar scores
+nuevos para consultas no procesadas. Detallar cada uno de los16 casos y sus
+rangos. Claves oficiales recalculadas y contrastadas para productos del panel.
+Sin comparacion ejecutada B*: ninguna cifra se llamara ganancia sobre0.492.
+Si la correccion1a1 no rescata C3, eso no refuta la cobertura del ensamblador.
+Si b no supera la permutacion, no ampliar ni ajustar umbrales aqui: registrar
+ausencia de evidencia para esta regla y dejar pendiente un juez mas rico.
+Si el limite de recursos impide completar, guardar diagnostico parcial con
+denominadores reales, sin tratar la muestra incompleta como panel confirmado.

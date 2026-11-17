@@ -1,0 +1,25 @@
+G0-B3 — Apéndice de interpretación: carga/fragmentos de los21 supervivientes
+Protocolo previo al código y resultados. Fecha:16nov2026CDMX/17novUTC.
+
+No modificar diversity.py ni sus resultados/hashes. Leer las mismas112
+identidades públicas auditadas y el filtro cerrado main/delta/growth por
+unión de claves RAW/métrica; describir sólo las21 sin coincidencia.
+Representante por identidad: mismo SMILES exacto de SHA256 mínimo del ensayo
+de diversidad, sin neutralizar, seleccionar fragmentos o cambiar protonación.
+
+Medir carga formal neta, número de átomos con carga positiva/negativa,
+componentes de RDKit, presencia de punto en el SMILES y átomos pesados.
+Separar neto positivo/negativo/cero y neto cero con cargas atómicas opuestas;
+este último rasgo no se declara clase química ni sal automáticamente.
+Para controlar variantes exactas del mismo raw_key14, informar cuántas
+identidades poseen cargos o fragmentos distintos entre sus SMILES públicos.
+
+Hipótesis interpretativa únicamente: carga o formato molecular pueden hacer
+que la comparación de tokens difiera de un catálogo de estructuras normalizadas.
+No inferir causa por correlación ni tratar la ausencia del tier adjunto como
+ausencia de PubChem global. Consultar sólo el pequeño manifiesto público local
+si documenta filtros; si no los documenta, dejarlos desconocidos. No ejecutar
+neutralización ni consultas adicionales ni formar un panel.
+
+Límites:30s wall,CPU1,RAM2GiB,sinGPU/red/pesos/reservas. Código y agregado
+pequeños en identity_audit/; no imprimir SMILES/claves ni sobrescribir ensayos.

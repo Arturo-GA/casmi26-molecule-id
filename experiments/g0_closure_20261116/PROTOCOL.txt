@@ -1,0 +1,54 @@
+G0 CIERRE PARCIAL — CENSO CPU DE TOKENS PUBLICOS DE IDENTIDAD
+Preparado antes del código y del censo: 17nov2026UTC / 16novCDMX.
+Autorización: iniciar experimentos; esta operación queda acotada a preparación
+CPU, sin GPU/red/pesos ni selección de un nuevo panel de consultas.
+
+Pregunta: ¿qué cobertura y solapamiento tienen las claves de identidad ya
+presentes en ocho fuentes públicas locales, y qué falta para cerrar B*?
+Este censo no mide MRR, no genera moléculas y no certifica novedad natural.
+
+Entradas: los ocho Parquet enumerados en ../g0_novelty_20261116/sources_manifest.json
+y los cuatro JSON pequeños B* fijados allí. Se leen exclusivamente columnas de
+claves: train.inchikey14, COCONUT.inchikey, R35.key, V589pool.key,
+MassBank.inchikey, ext_meta.inchikey14, ext_mass.inchikey14.
+Test visible no tiene identidad química: sólo se conserva su footer/esquema.
+No se leerán SMILES, picos, etiquetas de reservas, modelos ni datos privados.
+
+Contrato del índice: aceptar únicamente claves tipo InChIKey de14letras o
+InChIKey completo bien formado, conservando su primer bloque. Es extracción
+sintáctica, NO normalización molecular. El key derivado de R35 y otros pools
+puede usar una convención distinta del inchikey publicado. La unión y cruces
+son de tokens observados, nunca una certificación de equivalencia oficial.
+Claves vacías/malformadas se cuentan y dejan una falta de cobertura explícita.
+
+Control previo de reservas: leer únicamente código no reservado que documenta
+exclusiones. R32 construye sus particiones desde tablas con identidades y
+scaffolds y conserva confirmación en sealed; no se abrirán esas tablas.
+La máscara R70 inspeccionada es una exclusión de recuperación para40consultas/
+24retiradas, no un custodio global demostrado de R21/R22/R27fold0/R32.
+No se ha localizado un mecanismo opaco global certificado en el código
+revisado. Por ello la selección de consultas queda deshabilitada. Sí se puede
+inventariar train.inchikey14 como universo público de exposición, sin panel.
+
+Operación: streaming por lotes pequeños, un índice SQLite local que relaciona
+token con máscara de fuentes, conteos por fuente y matriz de intersecciones.
+No se imprimirán claves individuales ni SMILES. Los agregados son publicables;
+el índice binario queda en data/ ignorado por Git.
+
+Recursos: afinidad a un CPU lógico, PyArrow CPU/IO1/1,≤10min de ejecución,
+≤2GiB de memoria del proceso y≤1GiB de nuevos datos. Comprobar límites entre
+lotes y mediante progress-handler SQLite. Interrumpir preservando el estado
+si se supera un límite; no ampliar el presupuesto automáticamente.
+Sin hashes completos de entradas grandes. Hash de código/manifiestos pequeños
+y hash del índice nuevo al cerrar, si permanece dentro del presupuesto.
+
+Entregables: closure.py, sources_summary.json, RESULTS.txt y data/identities.sqlite;
+además .gitignore y este protocolo. BASE_DEPENDENCIES.txt lo escribe otro agente.
+No sobrescribir resultados anteriores, tocar modelos retirados ni modificar
+Git/documentos compartidos. Comparar tamaño/mtime de cada entrada antes y después.
+
+Éxito técnico: ocho fuentes reconciliadas con el inventario, siete columnas de
+identidad censadas sin reservas, índice con uniones y cruces coherentes,
+entradas intactas y límites cumplidos. G0 científico sigue sin superar mientras
+no haya cierre de catálogo/referencias/exposición, exclusiones opacas y un
+censo real de fuente externa aún no incorporada para C∩T∩L natural.

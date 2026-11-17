@@ -1,0 +1,17 @@
+Revision tecnica antes de producir rankings o ver nuevas metricas.
+Primer intento preservado en attempts/01: interrumpido en preparacion con
+600.609sCPU. Una canonicalizacion RDKit prolongada retraso el guard cooperativo.
+No se unieron respuestas por consulta ni se generaron nuevas predicciones.
+El responsable autoriza hasta20minCPU adicionales; sin GPU, nube o costes.
+
+Cambios exactos de preparacion:
+- Cachear claves moleculares y reconstruccion de productos repetidos.
+- Antes de canonicalizar el fragmento amina, verificar masa del AA esperado.
+- Antes de canonicalizar un acido desconjugado, verificar que su masa coincide
+  con la de uno de los182 acidos necesarios a0.0001Da. La clave original se
+  verifica despues: esta poda necesaria por masa no selecciona con respuestas.
+- Guardar reconstruccion intermedia y padres con hashes de entrada para poder
+  reanudar sin recalcular. Comprobar COOH libre en referencias libres.
+- Guard de tiempo por corte/registro, y progreso durante escaneo.
+No cambian consultas, pool congelado, definicion de scores, semillas ni empates.
+El limite total ampliado incluye esta segunda corrida y auditoria normalizada.
