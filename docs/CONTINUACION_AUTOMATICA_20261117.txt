@@ -1,0 +1,56 @@
+CASMI — CONTINUACIÓN AUTOMÁTICA, 17 NOVIEMBRE 2026
+
+Arturo reiteró que, al terminar un experimento, debe comenzar el siguiente.
+El cierre de una corrida, su informe o su push no son motivos para terminar
+la investigación y esperar otra autorización. La respuesta anterior se detuvo
+prematuramente después de documentar ISO02; se corrige el flujo desde aquí.
+
+Orden vigente:
+1. Ejecutar ISO02: oportunidad de isómeros y composiciones de fragmentos,
+   seguida del diagnóstico isotópico condicional si hay información distinta.
+2. En paralelo, ejecutar la puerta de pares TS01. Si pasa, preparar y ejecutar
+   el predictor con sus controles, coordinando la única GPU local.
+3. Si una puerta falla, conservar ese resultado y pasar a otra hipótesis o a
+   una ampliación de datos justificada por el cuello medido. La decisión de
+   ampliar trabajo local dentro del alcance autorizado corresponde al agente;
+   no requiere volver a pedir permiso al usuario.
+4. Si un mecanismo supera los controles, medir cobertura, generalización e
+   incremento frente a la referencia antes de integrarlo. Si no los supera,
+   no rescatarlo ajustando sobre el mismo desarrollo.
+
+ISO02: presupuesto de esta etapa 600 s CPU, una CPU, RAM 2 GiB, sin GPU.
+TS01: primera puerta 180 s CPU, una CPU, RAM 2 GiB. El ajuste posterior sólo
+depende de datos y protocolo suficientes, no de una nueva respuesta del usuario.
+Los límites de una etapa no son el fin automático de todo el cronograma:
+una censura técnica se conserva como tal y se decide si compensa continuar
+desde el estado guardado, sin confundir pendientes con resultados negativos.
+
+Siguen vigentes: reservas cerradas, no pesos retirados, no submission, límites
+monetarios por evidencia, no duplicar B*, no transferir el payload privado que
+fue rechazado. No apagar la PC. Código y agregados se respaldan por hitos sin
+interrumpir los experimentos independientes. Los datos por identidad quedan
+locales. Nunca afirmar que un diseño o una cola no lanzada están ejecutándose.
+
+El objetivo anterior de la aplicación aún aparece con estado paused; la orden
+posterior de Arturo revocó esa pausa. La herramienta disponible no permite
+cambiar ese estado a active. Se continúa en el chat actual, sin marcar el
+objetivo como completado ni usar ese estado antiguo para detener el trabajo.
+
+PASOS YA EJECUTADOS DESPUÉS DE LA CORRECCIÓN
+ISO02-A:969pares/1938inventarios completos/438112hipótesis;19496envolventes,
+1768comunes a ambos candidatos y48con conjuntos composicionales distintos.
+Sólo2vistas fueron elegibles;0pares cumplieron ambos sentidos. Puerta no
+superada, faseB no se entrenó. Auditoría PASS; no es ausencia universal de señal.
+TS01:4096padres/16341descomposiciones,56parejas estructurales y17compatibles
+en adquisición;15train/13núcleos,2queries/2componentes. DATA_INSUFFICIENT,
+auditoría PASS. El déficit de relaciones ya existe antes de filtrar adquisición.
+
+SIGUIENTE TRABAJO YA INICIADO: TS02
+Se decidió una ampliación fija al H+ completo del mismo roster autorizado:
+22417textos/24000vistas, mismos criterios químicos y de adquisición y mismas
+puertas. Nuevo split TS02 congelado antes de medir; no redefinir éxito enTS01.
+Preparación metadata/espectros cerrada:72.734375sCPU contando fallos y reanudación.
+El censo químico y de pares TS02 está ejecutándose. Tope total1200sCPU:
+worker1000+preparación72.734375+reserva auditor100, dentro del límite.
+Modelo/controles se preparan en paralelo; todavía no hay entrenamientoTS02.
+La ampliación tiene un cuello medido y no depende de otro permiso del usuario.

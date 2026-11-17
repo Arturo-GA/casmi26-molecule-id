@@ -1,0 +1,24 @@
+H+ spectral export for the authorized TS02 expansion, 2026-11-17.
+
+Exactly 24,000 [M+H]+ rows from the previously frozen 85,154-row metadata
+index. No additional population, reserve, chemistry or score. Selection is
+made exclusively by that metadata adduct field. The export is preparation;
+the scientific split and gates belong to TS02 and remain unchanged.
+
+Freeze metadata SHA, source code and train SHA before materializing values.
+The train SHA was verified by the metadata preparation in this same session;
+verify it again here. Read Parquet by row group and batches of 256, filter
+indices before Python materialization, and retain all selected rows. Each
+private record is {row, spectrum, exact_spectral_sha256, l1_spectral_sha256}.
+Spectrum fields mirror FS01: id, precursor, raw mz/intensity arrays, adduct,
+instrument, CE tuple, CE units and usable. No normalization of stored peaks.
+Invalid spectra remain as unusable rows with empty arrays and no spectral
+hash. Invalid CE elements remain null and are flagged, not silently dropped.
+Hashes use sorted float64 mz/intensity pairs; L1 divides only their intensity
+column. No chemical identity can be inferred by matching null hashes.
+
+Budget: 180 seconds CPU, logical CPU4 where available, 1.5-GiB process memory,
+private output <=1GiB. This export CPU and the earlier metadata/row verification
+CPU count toward TS02's 1,200-second preparation allowance. No GPU or rental.
+No automatic rerun; incomplete rows are unknown. Completion requires all
+24,000 distinct requested rows and a checksum of the private result.

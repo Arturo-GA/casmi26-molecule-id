@@ -1,0 +1,33 @@
+TS02 DATA PREPARATION — COMPLETE, 17 NOVEMBER 2026
+
+Prepared the existing authorized 85,154-row roster as a private metadata index.
+Raw H+ coverage is 22,417 distinct texts / 24,000 views. All rows are from
+Enveda-180 / timsTOF. No chemical keys, scores or development data were computed.
+The exact row allowlist and legacy condition/validation codes were verified;
+those old codes remain provenance, not predictor features or the new split.
+Metadata preparation:8.984375 CPU seconds. Row verification:7.421875 seconds.
+
+Exported exactly those 24,000 H+ spectra, with unchanged numerical peak arrays,
+acquisition metadata and exact/L1 spectral hashes. Zero invalid spectra and
+zero incomplete CE tuples. All selected rows are present; no reserve accessed.
+Private output: data/hplus_spectra.jsonl,281706929 bytes.
+SHA256:36a68a25df5f9bd8ffe51edf7f0544714826d5a7091245326de4fece91e4fe2b.
+
+The original export exceeded the working-set guard under memory-mapped I/O,
+after26.59375 CPU seconds. Its durable prefix contained18,934 complete rows;
+16,213 was only the last printed progress. A first continuation stopped BEFORE
+APPENDING because it incorrectly assumed the printed count equalled the
+durable count (11.75 CPU seconds). Both attempts and their source are retained.
+The repaired continuation verified the actual allowlisted prefix and appended
+only5,066 missing rows, with memory_map=False. No completed spectra recomputed.
+Continuation:17.984375 CPU seconds, peak working set368422912 bytes.
+
+Total preparation CPU charged to TS02:72.734375 seconds, including all attempts
+and metadata verification. Receipt: HPLUS_EXPORT_SUMMARY.json, field
+total_pipeline_cpu_seconds. A one-CPU /1.5-GiB process limit was retained.
+The original working-set event does not establish a shortage of physical RAM.
+
+This is usable input preparation, not a passed scientific pair gate, a trained
+predictor or a gain in molecular identification. TS02 performs its own chemical
+deduplication, exclusions, connected-component split and pair checks before fit.
+GPU0, cloudUS$0, no new download or competition submission.

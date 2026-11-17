@@ -1,0 +1,23 @@
+Technical I/O continuation of the fixed H+ export, 2026-11-17.
+
+The first export last printed 16,213 complete rows, then stopped at 26.59375 CPU seconds,
+because the measured working set exceeded the 1.5-GiB bound while reading a
+memory-mapped 3-GB Parquet file. This is not a demonstrated commit allocation
+failure. Keep the original code, freeze, stop record and complete prefix.
+
+Verify every durable prefix row against the fixed sorted allowlist, hash its
+bytes and freeze this receipt before appending. Resume only the missing suffix.
+The first continuation incorrectly assumed the last printed count was the
+durable count; its verification assertion stopped before any append (11.75 CPU
+seconds, preserved source and receipt). The file can contain a later complete
+group because the working-set check preceded the progress message. Use the
+verified file prefix and retain both failed-attempt CPU costs; no data rerun.
+Change Parquet I/O to memory_map=False/pre_buffer=False; release Arrow batches
+between groups. No change to selection, spectrum transformation, hashes,
+metadata, output format, comparisons or scientific decisions.
+
+Keep the 1.5-GiB commit/working-set limits and CPU1. The original export CPU
+counts toward its original 180-second limit. Report original and continuation
+CPU separately plus total_pipeline_cpu_seconds including metadata and its row
+verification, so TS02 can subtract actual preparation from its total budget.
+No rerun of completed spectra. No scores, chemistry, development or GPU.

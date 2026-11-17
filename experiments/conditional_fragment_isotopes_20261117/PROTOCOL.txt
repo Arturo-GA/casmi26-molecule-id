@@ -1,0 +1,93 @@
+ISO02 phase A: exact-composition isomer opportunity gate, 2026-11-17.
+Authorized continuation; execute once, then follow the predeclared gate.
+
+Only FS01 FIT curated_train.jsonl is allowed: 4,096 identities / 4,387 views,
+SHA256 4155b772debf09aed83cd552f8e9e9121435d11ddca7fb06b998bb36556d45dd.
+No development301, reserved identities, external catalogue, model or downloaded
+weights. Parent structures are known FIT labels used solely to construct and
+evaluate competing physical hypotheses. All identities/formulas remain private.
+Freeze code, protocol, source hash and RDKit2026.03.3 before source values.
+The complete new ISO02 stage, including dependent phases, has a 600-second CPU
+budget, one CPU (dedicated logical1, mask2), 2-GiB RAM, GPU0 and no new network. Phase A stops cooperatively
+at 570 seconds and has a real-PID watchdog at 590 seconds. Later phases inherit
+measured prior CPU, never reset it. Any resource censorship is INCOMPLETE/UNKNOWN.
+
+1. Structure-only pairing, before spectral calculations.
+Read id, scaffold and SMILES from the fixed FIT file; ignore spectra in this pass.
+Parse with pinned RDKit, remove stereochemistry and explicit ordinary hydrogen,
+and use a canonical atom ordering. No new tautomer canonicalization is needed:
+identity isolation was already audited in FS01. The chemical hypothesis uses
+the provided molecular form, and no fragment is asserted to be certified.
+Supported: one connected neutral component, 2..100 heavy atoms, no specified
+isotope labels, and elemental alphabet H,C,N,O,F,P,S,Cl,Br. Unsupported records
+are counted, never silently replaced. Exact neutral elemental counts, including
+hydrogens, define the parent formula bucket; nominal mass is not a substitute.
+Within each formula bucket sort by SHA256('ISO02-pair|'+id), then id. Pair adjacent
+identities once; an odd last member remains unpaired. Different ids are required.
+Sort resulting unordered pairs by SHA256('ISO02-order|'+sorted_ids_joined_by_|).
+Freeze the entire private pair roster before any spectral calculation. No refill
+according to fragment or spectral success. At least 50 pairs and 20 existing
+Murcko groups are required; otherwise close INSUFFICIENT_ISOMER_POPULATION.
+
+2. Complete bounded-family candidate hypotheses, without spectra.
+Enumerate every one- and two-heavy-bond removal in each paired candidate. Keep
+only cuts yielding exactly two connected nonempty heavy-atom components. Keep
+both orientations. Attribute each parent's attached H to its original heavy
+atom, then consider transfers h=-2,-1,0,+1,+2 between components. Keep all
+nonnegative element-count vectors and deduplicate exact fragment compositions.
+Complement = parent - fragment, checked element by element. The charged
+fragment receives the precursor's added fixed 1H proton; its complement is
+neutral. This preserves total atoms and charge of [M+H]+. No extra proton is
+added to the complementary neutral. These are balanced hypotheses, including
+radical/unsaturated possibilities, not certified ions or complete chemistry.
+Do not select cuts by isotope fit, label, mass match or intensity. Do not apply
+FS01's 64-fragment/1024-cut caps. Complete the entire one/two-cut family or report
+CPU censorship; there is no silent top-K inventory. Save each completed private
+inventory immediately. Incomplete inventories and their unexamined suffix are
+UNKNOWN, never zero opportunity or an asserted mass-only result.
+
+3. Spectral opportunity, both directions of every fixed pair.
+Reuse ISO01's frozen geometric extraction: original-view base normalization;
+exclude m/z>=precursor-5 Da; C13 spacing1.00335483507±0.002 Da; anchor>=1%,
+satellite>=0.1%; anchors obey ISO01's common control-window boundary;
+greedy disjoint pairs ordered by spacing error, masses and original indices,
+with exact m/z occupancy preventing duplication. No additional peak selection.
+These pairs are envelope hypotheses, with the lower observed mass treated as
+a hypothesized monoisotope. Their isotope assignments remain unverified.
+
+Map each lower peak to ALL hypotheses of EACH candidate within an absolute
+monoisotopic mass tolerance max(0.002 Da,10ppm*observed_mz). The predicted mass
+is the exact neutral fragment mass plus one proton. Use the same window and
+all alternatives for both candidates. An envelope is common if each candidate
+has at least one mass-compatible formula. A potentially distinguishing envelope
+requires unequal sets of isotope-active compositions (H,C,N,O,S,Cl,Br) between
+the two candidates, with at least two alternatives in their union. Different
+topology with identical compositional sets carries no additional isotope
+information under this family. F and P are included in exact mass and balance;
+they have no natural isotope multiplicity in the truncated diagnostic.
+
+Within each view sort common envelopes by SHA256('ISO02-envelope|'+float.hex(mz)).
+Every fourth is held for prediction, others fit shared nuisance parameters.
+This assignment uses only mass, not isotope amplitudes or correct-candidate
+ranking. A view is eligible for phase B only with >=3 fitting and >=1 held
+common envelopes, including >=1 potentially distinguishing held envelope.
+A pair is eligible only if BOTH of its query identities have an eligible view.
+Phase B requires >=50 eligible disjoint pairs and >=20 existing Murcko groups.
+Report all common/equal/distinguishing windows and the full fixed denominator;
+no replacements for failures. Underpowered opportunity closes this route for
+the current fixed population/family without claiming universal impossibility.
+
+4. Dependent phase rule.
+If phase A passes, freeze the exact isotope/scoring protocol and code before
+any ratio-based score, then run within the remaining original 600-second budget.
+That diagnostic must project exact-mass isotopologues through the SAME observed
+windows, not place nominal M+1 probability into the C13 window. Shared nonnegative
+precursor-transmission weights belong to the entire view, never each fragment.
+Use identical nuisance dimension/allowed family and work budget per candidate.
+Fit weights on the fitting envelopes and predict held envelopes without refit.
+Compare mass-only, isotope positions without ratios, conditional ratios and
+fixed effective within-view ratio permutations with nuisance refitting. Include
+uniform/tie-neutral isomer reference. No correct-candidate-only dictionary and
+no treating the best-fitting fragment formula as experimental ground truth.
+If compositions/conditional families coincide, record nonidentifiability and
+stop instead of tuning windows or hypotheses to obtain a signal.

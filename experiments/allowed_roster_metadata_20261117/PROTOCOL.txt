@@ -1,0 +1,35 @@
+Allowed-roster metadata preparation, 2026-11-17.
+
+Purpose: preserve an efficient, auditable metadata index for the next automatic
+experiments, so a measured shortage of pairs need not restart a full curation.
+This preparation does not expand any scored population or modify ISO02/TS01.
+No model, score, isotope measurement, new download or development data is used.
+
+Population: exactly the 85,154 rows in the existing authorized net_plan.npz.
+Read only those row indices from train.parquet. Unrelated rows remain Arrow
+arrays and are filtered before Python materialization. No historical scripts
+with curation side effects or retired weights are imported.
+
+Persist raw normalized_smiles and acquisition metadata privately with row,
+legacy validation/condition codes. Those codes are provenance, not features or
+labels for a future predictor. Preserve all adducts and missing metadata; do
+not convert them to H+. No chemistry, molecular-key assignment or scaffold
+computation here. The H+ subset expected from the existing FS01 manifest has
+22,417 distinct raw texts; equality is only an integrity check, not a new split.
+
+Before any data values, hash the two inputs, this protocol and the source.
+Required train SHA256:
+9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98
+Required roster SHA256:
+44e6b236d404f6a3bffe4d73a95b5cd06daf8522fe772bb45748cdcac9269942
+
+CPU cap 180 seconds, one logical CPU separate from other workers where
+available, process memory cap 1.5 GiB, output cap 128 MiB. Imports, hashes,
+reading and serialization count. A cooperative margin and real-process CPU
+watchdog preserve incomplete status instead of treating unread rows as absent.
+No automatic rerun; save partial output if interrupted.
+
+Success means only complete, correctly mapped metadata with checksums and
+aggregate source/adduct counts. No claim about independent split, novelty,
+identification or sufficiency for training. Any expanded scientific experiment
+needs its own frozen selection, chemistry exclusions, split and comparisons.

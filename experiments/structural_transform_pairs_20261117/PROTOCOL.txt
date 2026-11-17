@@ -1,0 +1,56 @@
+TS01 — PUERTA DE PARES PARA APRENDIZAJE DE TRANSFORMACIONES
+17nov2026. Congelado antes de leer valores FIT. Sólo censo; no scores ni GPU.
+Fuente única: FS01/data/curated_train.jsonl,4096identidades/4387vistasH+,
+hash acreditado por FS01/data/curation_manifest.json. No leer archivos dev,
+301verdades, reservas, modelos ni corpus G0. Metadatos de manifiesto permitidos.
+
+Representación: RDKit2026.03.3. Parsear SMILES curado completo, quitar stereo,
+canonicalSMILES conservando isótopos/carga, volver a parsear. No enumerar
+tautómeros de nuevo ni tautomerizar fragmentos. El censo es relativo a esas
+representaciones completas, no exhaustivo respecto a todos sus tautómeros.
+Sólo moléculas conexas sin átomos dummy. Inventario completo de cortes SINGLE
+no anulares entre átomos pesados. Cortar un enlace, dos componentes, añadir
+un dummy [1*] en cada puerto; no añadir capsH auxiliares. Un núcleo elegible
+tiene>=10átomos pesados y>=70%del padre; variable tiene1..6pesados. Examinar
+ambas orientaciones y deduplicar(core_con_puerto,variable_con_puerto).
+Para CADA descomposición conservada, reconectar los vecinos de los dummies
+con SINGLE, quitar dummies, sanear y exigir canonicalSMILES EXACTO del padre.
+Fórmula/isótopos/carga/H quedan así conservados; una igualdad de masa no basta.
+No afirma reacción química real ni localización CID. Fallo técnico dejaUNKNOWN,
+no convierte esa molécula en negativo. CualquierUNKNOWN impide aprobar el fit.
+
+Pareja estructural positiva no ordenada: dos identidades distintas comparten
+exactamente core_con_puerto y tienen variables distintas. Conservar todas las
+descomposiciones; no seleccionar según espectro. Puerto es parte de la firma.
+Compatibilidad de adquisición para la puerta: vistausableH+, instrumento
+no vacío igual(strip/casefold), unidades eV(casefold), tuplaCE no vacía de
+valores finitos no negativos ordenados e IGUALES. No promediar stepped ni
+tratar CE desconocida como igualdad. No comparar scores/intensidades entre
+moléculas; las intensidades sólo sirven para hashes de duplicados.
+
+Agrupación antes de etiquetas de parejas: identidades por key métrica ya
+deduplicada por la curación; no se consultan otros mapas de aliases. DSU de igual
+grafo completo canónico, mismo Murcko(ACYCLIC único), duplicados espectrales
+exactos o L1(normalfloat64,ordenlexmz/intensidad), núcleos+puerto compartidos.
+Ningún extremo, pareja inversa o tríada A–B–C puede cruzar particiones.
+Componentes train si SHA256('TS01|split|'+menor_key)mod5!=0; heldout el resto.
+En heldout, rol fijo anchor si SHA256('TS01|role|'+key)mod2==0, query si==1.
+Ninguna query es referencia. Negativos sólo se definen después del split:
+anchor de heldout con adquisición compatible y sin ninguna relación positiva
+certificada con la query. No conectar negativos al DSU.
+
+Puerta fija:>=300parejas TRAIN positivas compatibles y>=50firmas núcleo/puerto
+TRAIN que producen alguna de ellas;>=100queriesHELDOUT elegibles distribuidas
+en>=20componentes. Cadaquery requiere>=1anchorpositivo compatible y>=25anchors
+negativos compatibles. Reportar todos los denominadores y embudos, no sólo
+el subconjunto elegible. Es desarrollo artificialmente apartado, no ciego.
+Si completo y no alcanza: DATA_INSUFFICIENT. Si incompleto: UNKNOWN y nofit.
+
+Recursos: CPU1(lógico2 si permitido, si no el primero disponible),180sCPU
+proceso total, memoria proceso2GiB,0GPU/$0. Guard175s
+deja margen para persistencia; conservar caché por padre completado. Máximo
+500000parejas distintas por seguridadRAM: alcanzarlo=>TECH_INCOMPLETE/UNKNOWN,
+no muestreo ni clasificación de pares no examinados. No ampliar universo ni
+relajar reglas por resultados. El prototipo posterior necesita protocolo y
+coordinación GPU; esta corrida sólo entrega puerta y cuello medidos.
+Sin código externo ejecutado salvo helper local de límites ya auditado.

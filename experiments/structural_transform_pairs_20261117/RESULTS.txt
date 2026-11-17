@@ -1,0 +1,59 @@
+TS01 — CENSO FIT4096 CERRADO
+17nov2026. COMPLETE_DATA_INSUFFICIENT. Sin entrenamiento ni scores espectrales.
+
+Se examinaron las4096identidades y4387vistasH+ autorizadas. Los4096inventarios
+de cortes terminaron sin UNKNOWN.4066padres admiten alguna descomposición en
+el dominio fijado:16341descomposiciones y16283firmas distintas de núcleo+puerto;
+56firmas aparecen en más de una identidad. No se enumeraron otros tautómeros.
+
+Puerta                                      Observado       Requerido
+Parejas positivas compatibles de ajuste       15              >=300
+Núcleos/puertos positivos de ajuste            13              >=50
+Queries elegibles apartadas                   2               >=100
+Componentes de queries elegibles              2               >=20
+
+Antes de dividir existen56parejas estructurales distintas. Sólo17comparten
+instrumento/aducto/tuplaCE/unidad según la regla congelada;39no la satisfacen.
+Los4387espectros tienen metadata de adquisición elegible individualmente.
+Por tanto, la pérdida no procede de campos ausentes: las parejas estructurales
+no siempre comparten la misma adquisición.
+
+La agrupación produjo3716componentes; el mayor contiene9identidades. El split
+fijo asignó3296identidades a ajuste y800al apartado, con382referencias y
+418queries de papeles separados. Las418queries tienen al menos25referencias
+negativas compatibles; sólo2tienen alguna referencia positiva compatible.
+No hay un macrocomponente que haya destruido la partición ni falta de rivales.
+Los negativos significan ausencia de ESTA relación certificada de un corte,
+no imposibilidad de cualquier transformación química.
+
+Las pruebas sintéticas comprobaron una sustitución conocidaO/N, reconstrucción
+exacta con isótopo, exclusión de un núcleo menor que el dominio y agrupación
+transitiva. El protocolo y código se congelaron antes de leer FIT. La revisión
+previa independiente aprobó química/puertos, partición y guardas.
+
+Recursos del censo:28.640625sCPU,28.672spared, un CPUlógico2, memoria proceso
+limitada a2GiB; máximo working-set239280128bytes. Exit0, sesión29883.
+0GPU,0descargas,$0. No se leyeron301verdades, reservas, modelos o corpusG0.
+
+Reproducir sin sobrescribir esta evidencia requiere una carpeta/ejecución
+separada: .venv/Scripts/python.exe -B -X utf8 census.py
+El runner rechaza un FREEZE.json existente. Fuentes, código, protocolo y hashes
+de salidas figuran en FREEZE.json y SUMMARY.json. data/parents.jsonl conserva
+todos los padres completados para evitar repetir química; estructuras, pares
+y particiones se mantienen privados bajo data/.
+
+DECISIÓN Y CONTINUACIÓN PROPUESTA
+No entrenar TS01 con este soporte. Este resultado mide falta de datos para la
+prueba propuesta; no refuta la información espectral de transformaciones.
+Se justifica una única ampliación al rosterH+ permitido de22417textosRAW/
+24000vistas, con exactamente las mismas reglas de química y adquisición.
+Su oportunidad de pares podría crecer aproximadamente con el cuadrado del
+tamaño (~30veces respecto a4096), pero es sólo una orientación bajo muestreo
+comparable; no garantiza número de pares, núcleos o queries apartadas.
+Primero estructura/metadata; traer picos sólo si existe soporte suficiente.
+Los nuevos textos requieren identidad métrica/Murcko trazables y agrupación
+de duplicados espectrales antes de aprobar aprendizaje. El censo puramente
+estructural ampliado sería un techo de factibilidad, no aprobación del fit.
+No cambiar CE, porcentajes de núcleo, tamaño de variables, split o umbrales
+por este resultado. La ampliación tendrá protocolo y presupuesto propios;
+en esta carpeta sólo se ejecutó FIT4096.
