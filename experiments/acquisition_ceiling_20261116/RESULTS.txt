@@ -1,0 +1,91 @@
+AC01 — Censo real de adquisiciones E04/E05
+Finalizado17nov2026UTC. NO se midió separabilidad ni mejora de ranking.
+
+Hallazgo útil: existe UN par prioritario con series de al menos3CE compartidas
+en más de una institución: 8- y5-methoxypsoralen. Fiocruz y Washington_State_Univ
+tienen ambos miembros a10/20/40eV, [M+H]+, LC-ESI-QTOF. Son12 IDs distintos,
+uno por identidad/energía/institución. Antes de usarlos como consulta/referencia
+hay que verificar copias espectrales y procedencia; IDs distintos no bastan.
+No se ha puntuado ninguno ni reutilizado un espectro como su propia consulta.
+
+Población fijada por errores ya observados:80 pares/80queries/155 identidades.
+76 pares tienen fórmula molecular idéntica verificada por estructura. No son
+un holdout, una muestra representativa ni76 regioisómeros certificados.
+Se usaron sólo301 IDs de desarrollo R80/R91; no los otros199 para queries.
+R76 aporta22 pares de fórmula igual; R80/R91 aporta48; R94 principal3 y réplica3.
+
+Cobertura amplia de esos76 pares:
+-43 queries tienen>=3CE simples positivas explícitas en eV.
+-32 queries tienen más de una forma iónica; no implica disponibilidad de
+  protómeros conocidos ni polaridades alineadas por energía.
+-19 pares tienen referencias de ambos miembros a>=3CE comunes y misma
+  metadata gruesa. El número sigue19 al exigir metadata conocida y quitar
+  los registros fuente de query que fue posible identificar.
+-18 pares tienen>=2formas iónicas comunes por energía después de esa exclusión;
+  11 de ellos incluyen [M+H]+ y[M-H]-. Dimer/aducto no equivale a estado de carga.
+-0 pares tienen acreditado el emparejamiento query-referencia de>=3CE bajo
+  toda la metadata disponible. Esto no demuestra ausencia física de referencias:
+  la query puede ser timsTOF/enveda y la referencia QTOF/MassBank, y falta
+  aparato/lote en los datos. No se asume transportabilidad absoluta de eV.
+-23 pares comparten un Murcko no vacío; sólo cribado de esqueleto.
+-0 adquisiciones independientes certificadas;0 pares de regioisómeros
+  certificados por esta ejecución;0 tests de separabilidad.
+
+Los19 no son19 series de laboratorio perfectamente comparables. Sólo4 tienen
+institución MassBank explícita, aducto/polaridad conocidos y>=3CE. Los restantes
+usan ingest_lib e instrumento de train, que pueden reunir lotes o copias.
+
+Cuatro candidatos MassBank, identificados por nombres públicos y claves ya
+conocidas (sin elegir por un resultado espectral nuevo):
+
+1) R80_85f3e107023f1b1d, C12H8O4:
+   8-Methoxypsoralen/Methoxsalen/Xanthotoxin vs5-Methoxypsoralen/Bergapten.
+   Fiocruz10/20/30/40/50eV CC BY; IPB_Halle10/15/20eV CC BY-SA;
+   Washington_State_Univ10/20/40eV CC BY-SA. Todas[M+H]+ LC-ESI-QTOF.
+   Query histórica enveda/timsTOF40/60/80eV; la futura comparación entre
+   instituciones sería un techo nuevo de observabilidad, no una validación
+   de esa query ni del modeloB*. Es el primer candidato por procedencia.
+
+2) R80_90315724a7501681, C16H12O6:
+   Diosmetin/Luteolin4'-methyl ether vsChrysoeriol/Luteolin3'-methyl ether.
+   BS[M-H]-20/40/50eV, CC BY-NC-SA. Sólo una institución con la serie completa.
+   En mFam hayH+/H- a50eV, insuficiente por sí solo para trayectoria>=3CE.
+
+3) R80_aa924944a2f91ec3, C16H12O6:
+   Kaempferide/Kaempferol4'-methyl ether vsHispidulin.
+   BS[M-H]-10/20/30/40/50eV, CC BY-NC-SA. Sólo una institución.
+   Query históricaH+35eV yH-50eV: no serie3CE ni contraste de polaridad
+   aislado de energía. Mismo Murcko no prueba mover una única sustitución.
+
+4) R80_b4ae5dc419641091, C15H12O5:
+   Naringenin vsNaringenin chalcone. IPB_HalleH+/H- a15/25/40/55eV,
+   CC BY-SA. Distinto Murcko; ejemplo anillo/cadena, no incluir en un
+   denominador estricto de regioisómeros. Sólo una institución identificada.
+
+Todos esos grupos tienen un registro por identidad/energía; no réplicas
+independientes por celda. Las licencias se conservan literalmente de la
+metadata; elegibilidad para entrenamiento/redistribución no está certificada.
+Esta tanda leyó metadata pública, no redistribuyó espectros ni entrenó.
+
+Recursos y fuentes:
+-Censo principal:12.453125s CPU,12.703s pared,326.734MiB pico,CPU1.
+-Curación:13.75s CPU,13.985s pared,148.914MiB pico,CPU1.
+-Acumulado26.203125s CPU; GPU0h, nubeUS$0. Menos de1MiB de datos nuevos.
+-22,779 registros de metadata seleccionados:20,048train+2,731MassBank.
+-Se leyeron sólo columnas declaradas de identidad/adquisición;0 matrices
+ de picos,0 pesos,0 entrenamiento y0 predicciones nuevas.
+-Sin R21/R22/R27fold0/R32 ni estructurasR27, sin queries nuevos ni panel ciego.
+-Identidades y aliases locales verificados con RDKit2026.03.3 y metric_key
+ local; cierre de aliases no exhaustivo, ausencia no es certificación.
+
+Decisión: NO_GO para entrenamiento E04/E05 con este censo. Sí merece una
+auditoría pequeña de elegibilidad de los12 registros del caso1, descrita en
+NEXT_ELIGIBILITY.txt. Sólo si distingue consulta/referencia y copias se debe
+congelar una prueba de observabilidad de ordenCE. Si falla, registrar límite
+de datos y seguir E08/E09, sin volver a concatenar CE, elegir mejor aducto o
+ajustar coeficientes. R76/R80/R81/R82/R83 ya cubrieron esas rutas débiles.
+
+Archivos: PROTOCOL.txt y census.py preservan la tanda inicial; summary.json
+es su recibo. CURATION_PROTOCOL.txt/curate.py/curation_summary.json refinan
+metadata sin sobrescribir la evidencia. data/ contiene pares y registros,
+ignorado porGit. No se ejecutó git ni se cambiaron documentos compartidos.

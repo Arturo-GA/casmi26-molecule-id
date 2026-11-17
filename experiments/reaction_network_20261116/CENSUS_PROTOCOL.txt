@@ -1,0 +1,34 @@
+SL04/E03, fase previa de censo quimico sin nuevos scores ni anclas.
+2026-11-16. CPU1 <=1200s, RSS<1900MiB; panel67 congeladoSL01/1820productos.
+No ampliar a512 sin un protocolo separado previo; no etiquetas en este censo.
+
+Fuentes: candidate_scores.json y MANIFEST.json SL01; AA literal del codigoClaude;
+implementacion local del contrato de metricaR10. No importar/ejecutar el runner
+Claude ni R77. Ningun dato de reservas nuevas. Todos los casos ya observados.
+
+Para cada producto conservar TODAS las descomposiciones por amida terminal que
+devuelvan la identidadAA declarada: cortar enlaceC(=O)-N no anillo, restaurarOH
+al ladoacido y H al ladoamina. Incluir primero normalizacion imidato->amida,
+validando equivalencia de formula/carga/clave; no elegir tautomeropor scores.
+Firma padre+sitio: canonicalizar el padre SIN marca, verificando atomos/adyacencia
+pesada por indice antes/despues; solo despues marcar el carbono acilo y generar
+SMILES canonico sin estereo. Identidad padre segun mismo contrato publicado.
+No marcar antes de canonicalizar tautomeria ni reutilizar indices sin verificar.
+Validar pruebas α/γ-Glu distintas, forma amida/imidato igual y sitios simetricos
+equivalentes. Todas las descomposiciones se guardan; cero opciones no se oculta.
+
+Censar componentes potenciales entre queries si existe pareja de candidatos
+con firma exacta comun y AA diferente. No usar solo diferencia de masa ni
+Morgan para declarar esta relacion. Candidatos con varias firmas se cuentan
+explicitamente. Triangulos/rango de ciclo son SOLO topologia: la suma deltaM
+siempre cierra y NO prueba quimica. Si aristas solo igualan una firma por
+candidato, los ciclos no anaden restriccion respecto a un arbol del componente.
+
+Contar tambien bloques de permutacion de compatibilidades dentro de query,
+padre,AA y formula compatibles, con >=2sitios distintos; informar candidatos/
+queries realmente permutables. Esto conserva grafo, masa,polaridad,grado y
+scores; no es rewiring. No seleccionar semillas por resultado.
+
+Salidas: censo/inventarios/hashes/metadatos y limites de oportunidades. No rank,
+metrica de acierto ni etiqueta query-respuesta en esta fase. La fase de scores
+requiere protocolo fijado y revision root/reviewer antes de ejecutarse.

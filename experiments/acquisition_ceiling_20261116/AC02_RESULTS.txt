@@ -1,0 +1,86 @@
+AC02 — techo de observabilidad entre fuentes, resultado negativo incremental
+17nov2026UTC. Protocolo y precisión del gate escritos antes de scores.
+
+Decisión:NO_GO_THIS_ORDER_OBSERVABLE. El ordenCE conserva información en
+este descriptor, pero NO produce aciertos adicionales sobre el promedio
+sin orden. No escalar a entrenamiento ni ajustar reglas tras este resultado.
+
+Las12mediciones son5-/8-methoxypsoralen, Fiocruz yWashington_State_Univ,
+[M+H]+ a10/20/40eV. Exact-reference ceiling: se proporciona la referencia
+exacta de ambas estructuras; ninguna predicción de estructuras nuevas/B*.
+Fiocruz→WSU se fijó como dirección principal, WSU→Fiocruz como recíproca.
+Son1par,2identidades,4series fuente-instrumento; las4comparaciones no son
+4réplicas independientes. Las6permutaciones tampoco son réplicas/p-valores.
+
+AUDITORÍA
+Todos los12registros del parquet coinciden exactamente en m/z e intensidad
+con sus originales deMassBank-data-2026.11, commit dearchivo72980b3.
+No hubo copias entre instituciones según hashes original, ordenado,
+normalizadoL1 ni redondeado(m/z4dec/int8dec y m/z2dec/int6dec).
+Los originales declaran instituciones, autores y fechas distintos:
+-Fiocruz:maXis(BrukerDaltonics),CC BY,MarkusKohlhoff/NaturalProductChemistryLab.
+-WSU:Agilent1200RRLC/Agilent6520QTOF,CC BY-SA,Cuthbertson/Johnson/Lange.
+Esto respalda comparar fuentes documentadas, no certifica independencia
+absoluta de runs. Seis registrosFiocruz no declaran precursor medido; no se
+inventó como observado. Sí incluyen nombres de raw enCOMMENT:[Raw Data],
+sin que se haya accedido a esos archivos o certificado réplicas/scanIDs.
+Modelos distintos: transferencia FUENTE+INSTRUMENTO. Igual cifra de eV no
+implica igual dosis o curva de fragmentación entre ambos aparatos.
+Licencias/atribuciones/cabeceras/hashtextos están enAC02_AUDIT.json; espectros
+originales sólo en data/ ignorado, sin redistribución ni incorporación aB*.
+
+SCORES FIJOS
+65grupos de masa, ancho máximo0.01Da; todos los picos, sin topK/umbral.
+Cuadrícula transductiva construida de12espectros, explícita en protocolo.
+T=coseno de cambios firmadosI20-I10 eI40-I20 por masa. Es observable de
+intensidad relativa, no derivada por eV, árbol causal ni tasa cinética.
+A=coseno del promedio de3vistas. B=mejor coseno de9combinaciones de vistas
+por candidata; misma búsqueda para ambas candidatas, sin elección por verdad.
+
+TODOS LOS PICOS: aciertos estrictos sobre4comparaciones
+Orden consulta       T     A     B
+10,20,40(real)        4     4     2
+10,40,20             1     4     2
+20,10,40             2     4     2
+20,40,10             2     4     2
+40,10,20             2     4     2
+40,20,10             2     4     2
+Por dirección real:Fiocruz→WSU T2/2,A2/2,B1/2; recíproca igual.
+Treal supera otras5órdenes yB, pero empataA. El gate exige superarA yB,
+mejora en ambos sentidos ysin perder aciertos de controles: NO_GO.
+No hayheadroom sobreAen este par. El margen mínimo deT es0.000197 para
+8-methoxypsoralenWSU; reportado, sin retocar tolerancia ni añadir abstención.
+Los4márgenes deA son positivos y mayores que los correspondientes deT.
+
+SIN GRUPO MONOISOTÓPICO DEL PRECURSOR: ablación fijada, sin elegir mejorbrazo
+Precursor teórico217.049535202741, radio0.02Da:se eliminó1grupo y se
+renormalizó cada vista. No se quitó toda la envolvente isotópica.
+Orden consulta       T     A     B
+10,20,40(real)        3     3     4
+10,40,20             2     3     4
+20,10,40             3     3     4
+20,40,10             2     3     4
+40,10,20             1     3     4
+40,20,10             2     3     4
+Fiocruz→WSU:T2/2,A1/2,B2/2. WSU→Fiocruz:T1/2,A2/2,B2/2.
+T no gana aB ni a todos losnulls; cambia quién acierta, sin mejora global.
+A/B fueron numéricamente invariantes a todas laspermutaciones(PASS).
+
+INTERPRETACIÓN
+Hay separabilidad de estas dos estructuras con referencias exactas entre
+fuentes; aquí ya la obtiene un promedio sin orden. Que T cambie al permutar
+CE no prueba señal estructural adicional, ni mecanismo precursor→primario→
+secundario. El fracaso incremental no descarta informaciónCID en general,
+otras estructuras o mediciones de etapaMS3. No justificar entrenamiento
+grande, ajuste de CE o búsqueda de otro umbral con este resultado.
+E05 sigue separado: no se estudió transferencia entre aductos/polaridades.
+
+RECURSOS/REPRODUCIBILIDAD
+audit12.py:1.625sCPU1,11.328spared,571441152bytes pico(<1GiB).
+observability.py:0.0625sCPU1,0.141spared,70004736bytes pico.
+GPU0h,red0,nubeUS$0. AC01+curación+AC02 total27.890625sCPU.
+AC02_SCORES_FREEZE.json fija hashesprotocolo/código/auditoría/scores antes
+del resumen. Todas las identidades ya eran conocidas; NO corrida ciega.
+No se tocaron R21/R22/R27fold0/R32, pesos, modelos ni fuentes históricas.
+No git, no modificación dedocs compartidos. Siguiente ruta:E08/E09 conforme
+agenda, sin rescatar este juez con tuning o más subconjuntos posthoc.

@@ -1,0 +1,172 @@
+{
+  "inferred_decision": "NO_GO_INFERRED",
+  "gates": {
+    "top1_above_local": false,
+    "top1_above_morgan": false,
+    "mrr_above_local": false,
+    "mrr_above_morgan": false,
+    "mrr_above_parent": false,
+    "mrr_above_all_nulls": false,
+    "no_local_top1_losses": true
+  },
+  "inferred_metrics": {
+    "LOCAL": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "MORGAN": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "PARENT": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "SITE": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "SITE_FOREST": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    }
+  },
+  "max_site_null_mrr25": 0.07447879649372185,
+  "spectral_edges": 5,
+  "forest_edges": 5,
+  "queries_with_spectral_neighbors": 7,
+  "pool_reachable": 18,
+  "eligible_anchor_queries": [
+    "R10Q_eceb9b235fed5d10a1a3",
+    "R10Q_2a132f1f2ec416b3181b",
+    "R10Q_65a9f3d9fae16d08a20f",
+    "R10Q_f70f40904e5ec0119d5d",
+    "R10Q_341aadd2633c1aa61694",
+    "R10Q_6723ae7d0129d840b38c",
+    "R10Q_cdbbac557b07c7edddbe",
+    "R10Q_1ba81c444922cd30e55f",
+    "R10Q_d7d4de41c157e677436b",
+    "R10Q_65b04a7d752eebf0e33f",
+    "R10Q_e3c9590b807f47133d74",
+    "R10Q_adfc2e0686e1b6f0506b",
+    "R10Q_b12bd8a65e0d71a2a16d",
+    "R10Q_fe47b6e206248f76469d",
+    "R10Q_eb237947156712dbb39a",
+    "R10Q_a22cc98bf09abe32f2c1",
+    "R10Q_e1bb3d3673fc67c3e291",
+    "R10Q_cdd9f065c7bb59d8d7ba"
+  ],
+  "duplicate_truth_identities": 0,
+  "oracle_metrics": {
+    "SPECTRAL_ORACLE_PARENT_0.10": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "SPECTRAL_ORACLE_SITE_0.10": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "RELATION_ORACLE_0.10": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "SPECTRAL_ORACLE_PARENT_0.25": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "SPECTRAL_ORACLE_SITE_0.25": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "RELATION_ORACLE_0.25": {
+      "n": 67,
+      "top1": 5,
+      "top25": 16,
+      "mrr25": 0.11693319118692254
+    },
+    "SPECTRAL_ORACLE_PARENT_0.50": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "SPECTRAL_ORACLE_SITE_0.50": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "RELATION_ORACLE_0.50": {
+      "n": 67,
+      "top1": 5,
+      "top25": 16,
+      "mrr25": 0.11693319118692254
+    },
+    "SPECTRAL_ORACLE_PARENT_1.00": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "SPECTRAL_ORACLE_SITE_1.00": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    },
+    "RELATION_ORACLE_1.00": {
+      "n": 67,
+      "top1": 8,
+      "top25": 16,
+      "mrr25": 0.148773987206823
+    },
+    "PERTURBED_ANCHORS_SITE": {
+      "n": 67,
+      "top1": 2,
+      "top25": 15,
+      "mrr25": 0.07447879649372185
+    }
+  },
+  "oracle_site_null_mrr_range": [
+    0.07447879649372185,
+    0.07447879649372185
+  ],
+  "resources": {
+    "cpu_seconds": 2.296875,
+    "wall_seconds": 2.5320000000065193,
+    "max_observed_rss_mib": 133.9765625,
+    "census_cpu_seconds": 145.640625,
+    "e03_total_cpu_seconds": 147.9375,
+    "cpu_cores": 1,
+    "gpu": false,
+    "cloud_cost_usd": 0
+  },
+  "limitations": [
+    "Selected retrospective panel; no new holdout",
+    "Full frozen Claude pool and SL01 local rank, not B*",
+    "N1c adaptation, no training",
+    "Forest ablation changes degrees/votes; no causal cycle gain",
+    "Signature equality alone transitive; AA-distinct and multifirma may add constraints not solved here",
+    "Oracle relation graph uses target truth and is not deployable"
+  ]
+}

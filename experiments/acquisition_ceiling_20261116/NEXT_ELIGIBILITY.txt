@@ -1,0 +1,47 @@
+AC02 propuesto: elegibilidad antes de observabilidad, NO ejecutado por AC01
+El censo autoriza una siguiente pregunta concreta, no una conclusión de señal.
+
+Fijar por metadata el par8-/5-methoxypsoralen y las instituciones Fiocruz y
+Washington_State_Univ. Intersección10/20/40eV, LC-ESI-QTOF,[M+H]+:12registros.
+No elegir otros pares, energías o umbrales según su capacidad de acertar.
+
+1. Leer sólo esos12 espectros públicos mediante spectrum_id/source_row
+   guardados. Verificar identidad/precursor/aducto/CE en cabeceras originales
+   si están disponibles localmente. Declarar desconocidos aparato/lote/rawfile.
+   Verificar licencia/correspondencia de la versión antes de publicar archivos.
+2. Detectar copias exactas de (m/z,intensidad) y copias tras ordenación/escala;
+   reportar similitud casi idéntica como advertencia de copia potencial,
+   no prueba automática de independencia o dependencia experimental.
+   No llenar vistas ausentes con train ni sustituir registros por mejor score.
+3. Separar las dos instituciones; ningún registro, alias de archivo o copia
+   exacta puede estar simultáneamente en referencia y consulta. Las otras
+   energías de Fiocruz y todos los datos IPB quedan fuera de este contraste.
+   Reportar que fuente distinta con copia no detectada aún no prueba runs
+   independientes. Si faltan espectros utilizables o son copias, detener.
+
+Sólo si hay contraste documental y espectral usable, escribir ANTES de puntuar
+un protocoloAC03 de observabilidad entre fuentes, no de entrenamiento:
+-Mismos2isómeros y3energías, presupuesto idéntico de picos en todas las ramas.
+-DireccionesFiocruz→WSU yWSU→Fiocruz prefijadas; informar ambas, no elegir.
+-Comparar bolsa de picos sin orden con observables de trayectoria en las
+ mismas masas: persistencia de precursor y aparición/aumento/disminución de
+ fragmentos entre3CE. No ajustar curva cinética ni llamar un pico secundario
+ sólo por aparecer tarde; la conectividad precursor→primario→secundario
+ requerirá balance elemental y soporte, con ambigüedad explícita.
+-Nulls de orden: permutar los3rótulosCE de la consulta manteniendo exactamente
+ sus espectros, masas, intensidades, aducto y número de mediciones, referencia
+ fija. Enumerar las6permutaciones y distinguir identidad vs5alternativas;
+ no contarlas como6réplicas. No permutar ambos lados coordinadamente, porque
+ eso puede preservar la comparación por construcción.
+-Controles sin precursor y topología/pertenencia de fragmentos permutada,
+ conservando número de oportunidades. No usar masa o fórmula como sitio
+ certificado ni atribuir causalidad a una tendencia de intensidad normalizada.
+-Congelar tolerancias/asignación1a1/regla de abstención antes de nuevos scores.
+ Un único par da un diagnóstico de existencia, no tasa de acierto ni inferencia
+ de novo. Incluso un techo positivo requiere una vía independiente para
+ predecir/transferir trayectorias cuando la referencia exacta no existe.
+
+Presupuesto sugeridoAC02:CPU1<=120s,<1GiB RAM,<5MiB nuevos;0GPU/0red/0US$.
+Si AC02 falla o AC03 no supera sus controles, cerrar este alcance por datos
+o por falta de información observable y pasar E08/E09. No rescatarlo mediante
+tuning, bootstrap de los6permutados o comparaciones de un espectro consigo mismo.

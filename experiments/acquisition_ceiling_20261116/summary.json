@@ -1,0 +1,311 @@
+{
+  "status": "completed_metadata_census_no_separability_test",
+  "started_utc": "2026-11-17T02:00:16.339171+00:00",
+  "finished_utc": "2026-11-17T02:00:29.041013+00:00",
+  "rdkit": "2026.03.3",
+  "all_pairs": {
+    "pairs": 80,
+    "queries": 80,
+    "query_ce3": 44,
+    "query_multiple_ions": 33,
+    "both_reference_ce3": 19,
+    "both_reference_ce3_record_disjoint": 19,
+    "query_and_reference_ce3_same_metadata": 0,
+    "both_reference_cross_ion": 19,
+    "both_reference_cross_ion_record_disjoint": 18,
+    "same_nonempty_murcko_screen": 23
+  },
+  "equal_formula_verified": {
+    "pairs": 76,
+    "queries": 76,
+    "query_ce3": 43,
+    "query_multiple_ions": 32,
+    "both_reference_ce3": 19,
+    "both_reference_ce3_record_disjoint": 19,
+    "query_and_reference_ce3_same_metadata": 0,
+    "both_reference_cross_ion": 19,
+    "both_reference_cross_ion_record_disjoint": 18,
+    "same_nonempty_murcko_screen": 23
+  },
+  "equal_formula_by_cohort": {
+    "R76_observed": {
+      "pairs": 22,
+      "queries": 22,
+      "query_ce3": 22,
+      "query_multiple_ions": 0,
+      "both_reference_ce3": 0,
+      "both_reference_ce3_record_disjoint": 0,
+      "query_and_reference_ce3_same_metadata": 0,
+      "both_reference_cross_ion": 0,
+      "both_reference_cross_ion_record_disjoint": 0,
+      "same_nonempty_murcko_screen": 11
+    },
+    "R80_R91_development301": {
+      "pairs": 48,
+      "queries": 48,
+      "query_ce3": 21,
+      "query_multiple_ions": 29,
+      "both_reference_ce3": 14,
+      "both_reference_ce3_record_disjoint": 14,
+      "query_and_reference_ce3_same_metadata": 0,
+      "both_reference_cross_ion": 15,
+      "both_reference_cross_ion_record_disjoint": 14,
+      "same_nonempty_murcko_screen": 11
+    },
+    "R94_observed_principal": {
+      "pairs": 3,
+      "queries": 3,
+      "query_ce3": 0,
+      "query_multiple_ions": 1,
+      "both_reference_ce3": 2,
+      "both_reference_ce3_record_disjoint": 2,
+      "query_and_reference_ce3_same_metadata": 0,
+      "both_reference_cross_ion": 2,
+      "both_reference_cross_ion_record_disjoint": 2,
+      "same_nonempty_murcko_screen": 1
+    },
+    "R94_observed_replica": {
+      "pairs": 3,
+      "queries": 3,
+      "query_ce3": 0,
+      "query_multiple_ions": 2,
+      "both_reference_ce3": 3,
+      "both_reference_ce3_record_disjoint": 3,
+      "query_and_reference_ce3_same_metadata": 0,
+      "both_reference_cross_ion": 2,
+      "both_reference_cross_ion_record_disjoint": 2,
+      "same_nonempty_murcko_screen": 0
+    }
+  },
+  "targets": 155,
+  "targets_with_verified_structure": 155,
+  "metadata_reference_records": 22779,
+  "reference_records_by_corpus": {
+    "train_public": 20048,
+    "massbank_harmonized": 2731
+  },
+  "energy_categories": {
+    "train_public|unknown_or_non_eV": 13248,
+    "train_public|single_eV": 5986,
+    "train_public|stepped_or_multiple": 814,
+    "massbank_harmonized|multiple_or_unparsed": 145,
+    "massbank_harmonized|unknown_or_non_eV": 2103,
+    "massbank_harmonized|single_eV": 483
+  },
+  "catalogue_alias_resolution": [
+    {
+      "path": ".cache/r90_transfer/dev_pool.parquet",
+      "target_rows": 153,
+      "direct_metric_verified_rows": 153,
+      "historical_key_disagreements": 0
+    },
+    {
+      "path": "experiments/r35_open_retrieval/catalogue/representations.parquet",
+      "target_rows": 159,
+      "direct_metric_verified_rows": 159,
+      "historical_key_disagreements": 0
+    },
+    {
+      "path": ".cache/r79_v589_core_v1/pool_meta.parquet",
+      "target_rows": 137,
+      "direct_metric_verified_rows": 137,
+      "historical_key_disagreements": 0
+    }
+  ],
+  "selected_raw_probe_metric_disagreements": {},
+  "source_schemas": [
+    {
+      "corpus": "train_public",
+      "path": "data/train.parquet",
+      "bytes": 3033286496,
+      "mtime_ns": 1789504415000000000,
+      "footer_rows": 2539608,
+      "columns_read": [
+        "inchikey14",
+        "normalized_smiles",
+        "molecular_formula",
+        "ingest_lib",
+        "instrument_type",
+        "adduct",
+        "ionization_mode",
+        "precursor_mz",
+        "collision_energy_ev",
+        "collision_energy_orig",
+        "collision_energy_orig_units",
+        "num_peaks",
+        "base_peak_intensity"
+      ],
+      "schema": "ingest_lib: string\nnormalized_smiles: string\ninchikey: string\ninchikey14: string\nmolecular_formula: string\nionization_mode: string\ninstrument_type: string\nadduct: string\nadduct_orig: string\nprecursor_mz: double\nprecursor_error_ppm: double\nms2_mzs: list<element: double>\n  child 0, element: double\nms2_normalized_intensities: list<element: double>\n  child 0, element: double\nnum_peaks: int64\nbase_peak_intensity: double\ncollision_energy_ev: list<element: double>\n  child 0, element: double\ncollision_energy_orig: string\ncollision_energy_orig_units: string",
+      "peak_columns_read": false,
+      "current_Bstar_version_equivalence": "unknown"
+    },
+    {
+      "corpus": "massbank_harmonized",
+      "path": ".cache/r80_polarity/recovery_v1/mounts/casmi-2026-spectral-library-massbankharmonized/spectra.parquet",
+      "bytes": 43941912,
+      "mtime_ns": 1794485392026402000,
+      "footer_rows": 139744,
+      "columns_read": [
+        "spectrum_id",
+        "source",
+        "source_institution",
+        "smiles",
+        "inchikey",
+        "formula",
+        "precursor_mz",
+        "adduct",
+        "ion_mode",
+        "ms_type",
+        "instrument_type",
+        "collision_energy",
+        "num_peaks",
+        "is_casmi_subset",
+        "license"
+      ],
+      "schema": "spectrum_id: large_string\nsource: large_string\nsource_institution: large_string\nname: large_string\nsmiles: large_string\ninchikey: large_string\nformula: large_string\nexact_mass: double\nprecursor_mz: double\nadduct: large_string\nion_mode: large_string\nms_type: large_string\ninstrument_type: large_string\ncollision_energy: large_string\nresolution: large_string\nretention_time_min: double\nnum_peaks: int64\nmzs: list<element: double>\n  child 0, element: double\nintensities: list<element: double>\n  child 0, element: double\nlicense: large_string\nauthors: large_string\npublication: large_string\ncopyright: large_string\nis_casmi_subset: bool\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 2900",
+      "peak_columns_read": false,
+      "current_Bstar_version_equivalence": "unknown"
+    }
+  ],
+  "source_pins": {
+    ".cache/r79_v589_core_v1/pool_meta.parquet": {
+      "bytes": 36692358,
+      "mtime_ns": 1794437222339085200,
+      "sha256": null
+    },
+    ".cache/r80_polarity/query_rows.json": {
+      "bytes": 49206,
+      "mtime_ns": 1794440775728922900,
+      "sha256": "18cfc48b3f980951b87d82fff5e7c70395b5b692afa43c585861e91916f6a9c0"
+    },
+    ".cache/r80_polarity/recovery_v1/mounts/casmi-2026-spectral-library-massbankharmonized/spectra.parquet": {
+      "bytes": 43941912,
+      "mtime_ns": 1794485392026402000,
+      "sha256": null
+    },
+    ".cache/r80_polarity/remote_v1/r80_blind_rankings.csv": {
+      "bytes": 614216,
+      "mtime_ns": 1794486216509568800,
+      "sha256": "695c19a89a119f3e33a10b8d0dedd88bf13ad846d7fe21ca3e5d8ddc27c92f1c"
+    },
+    ".cache/r90_transfer/dev_pool.parquet": {
+      "bytes": 1158552,
+      "mtime_ns": 1794452455837265900,
+      "sha256": "eb45a5cb3e7af49a67c8415a70f163c08e909ad8541e55845eed9b5c76656a96"
+    },
+    ".cache/r90_transfer/dev_queries.parquet": {
+      "bytes": 5914094,
+      "mtime_ns": 1794452455806061500,
+      "sha256": "96cbb71ff738ad25b69dd9b03d735440ed641eb7413d4d40bf427fa9d87fabd4"
+    },
+    ".cache/r94_external/queries.parquet": {
+      "bytes": 11827746,
+      "mtime_ns": 1794488862651407200,
+      "sha256": "5385cb13d7da57407146e19f169d27e58688edbd1adfdad22b4d4bc4124e7c81"
+    },
+    ".cache/r94_external/replica_queries.parquet": {
+      "bytes": 480296,
+      "mtime_ns": 1794490027228381200,
+      "sha256": "06c7c4eb8255dc7e692b5f386545afc5402ef550315d3f20f791fe856521c467"
+    },
+    ".cache/r94_external/reserve_indices.json": {
+      "bytes": 11415,
+      "mtime_ns": 1794488863385610900,
+      "sha256": "dd42db88a57bf2a4e506363cc46533cec960972375d00f5967a141ff79c2d760"
+    },
+    "data/train.parquet": {
+      "bytes": 3033286496,
+      "mtime_ns": 1789504415000000000,
+      "sha256": null
+    },
+    "experiments/acquisition_ceiling_20261116/PROTOCOL.txt": {
+      "bytes": 4998,
+      "mtime_ns": 1794880434578124800,
+      "sha256": "1443961b197beba652615a682a37f07e882daa518387ab70d4d20a8be1857bf7"
+    },
+    "experiments/acquisition_ceiling_20261116/census.py": {
+      "bytes": 24181,
+      "mtime_ns": 1794880815667426700,
+      "sha256": "db18fc089e652380503198f1294762a43bd87b6a07912e688c415f8b3c06f616"
+    },
+    "experiments/r35_open_retrieval/catalogue/representations.parquet": {
+      "bytes": 25090270,
+      "mtime_ns": 1793762380444976000,
+      "sha256": null
+    },
+    "experiments/r74_v589_amine_transfer/run/input/mass-spectra/test.parquet": {
+      "bytes": 675207,
+      "mtime_ns": 1794409857494534100,
+      "sha256": "1d702283330e81846661ee46b0f3b47fad69b594e394f94fbedd018f345041fa"
+    },
+    "experiments/r76_v589_case_review/results.json": {
+      "bytes": 324262,
+      "mtime_ns": 1794412696135115600,
+      "sha256": "840dfdfcf4025f55c4785eda01ef8b4978797f0d63f8d1e46f3cff5fd01d6d41"
+    },
+    "experiments/r76_v589_case_review/run/locked_predictions.json": {
+      "bytes": 198202,
+      "mtime_ns": 1794411923729400700,
+      "sha256": "82860fd1c1c46635608c88147eb482a162f40076374b396d2fb123c020936896"
+    },
+    "experiments/r80_v589_polarity/headroom.json": {
+      "bytes": 1454,
+      "mtime_ns": 1794486506400511700,
+      "sha256": "ad99249d05d5d79645c3171539e43fdd36298e39e8e25b06402898d093f5bb53"
+    },
+    "experiments/r81_r82_parallel/catalog_by_query.csv": {
+      "bytes": 26239,
+      "mtime_ns": 1794444153963393000,
+      "sha256": "04693f3839a1f5d5a3e7e512ef05f8fc8ca7a7b8406d8cab48dd0f0934149457"
+    },
+    "experiments/r90_r91_v589_transfer/results/dev_por_consulta.csv": {
+      "bytes": 42467,
+      "mtime_ns": 1794453314776480300,
+      "sha256": "5d23e956f0475fe9a1d95f47ad171b4a33e406da03a2f205a79c4a17461a6c5e"
+    },
+    "experiments/r90_r91_v589_transfer/results/r91_inputs.json": {
+      "bytes": 388,
+      "mtime_ns": 1794452455899778500,
+      "sha256": "b5648ecfad0220d1d350d5228505c178f076ee66178059db9739e8fec10d7cd5"
+    },
+    "experiments/r94_external_promotions/results/isomer_errors.json": {
+      "bytes": 4889,
+      "mtime_ns": 1794491445369519900,
+      "sha256": "5821e9821ba8413faf3a3cc950d45e987fa6a6eb2845bc4856438aa422739988"
+    }
+  },
+  "scope": {
+    "new_labels_accessed": false,
+    "reserved_files_accessed": false,
+    "model_weights_accessed": false,
+    "peak_arrays_read": false,
+    "new_query_panel_selected": false,
+    "training": false,
+    "R80_query_population": "301 previously observed development IDs only",
+    "historical_other199_used_as_queries": false
+  },
+  "limits": {
+    "independent_acquisition_pairs_certified": 0,
+    "regioisomer_pairs_certified": 0,
+    "ceiling_measured": false,
+    "Bstar_improvement_measured": false,
+    "reference_absence_is_exhaustive": false,
+    "record_disjoint_is_not_independent": true,
+    "alias_resolution": "Known published representations and direct metric check; not an exhaustive tautomer/alias closure",
+    "reference_comparability": "Same corpus/source or institution/instrument-type/adduct/polarity and explicit simple eV; actual device/run metadata unavailable"
+  },
+  "resources": {
+    "cpu_seconds": 12.453125,
+    "wall_seconds": 12.703000000037719,
+    "peak_working_set_bytes": 342605824,
+    "affinity": {
+      "enforced": true,
+      "logical_cpu": 0,
+      "original_mask": 4095,
+      "selected_mask": 1
+    },
+    "gpu_hours": 0,
+    "rental_usd": 0,
+    "new_data_bytes": 594732
+  }
+}

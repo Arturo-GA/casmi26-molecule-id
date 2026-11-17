@@ -1,0 +1,381 @@
+{
+  "status": "complete_partial_catalogue_filter",
+  "started_utc": "2026-11-17T02:02:03.104934+00:00",
+  "finished_utc": "2026-11-17T02:02:12.386145+00:00",
+  "original_targets": 112,
+  "prior_pubchem_union_present": 91,
+  "input_remaining_targets": 21,
+  "newly_present_raw": 1,
+  "newly_present_metric": 1,
+  "newly_present_by_identity": 1,
+  "combined_prior_and_new_present": 92,
+  "remaining_partial_absences": 20,
+  "sources": [
+    {
+      "source": "engine2_coconut",
+      "label": "assets",
+      "file_name": "coconut-casmi26-candidates/coco_meta.pkl",
+      "roles": [
+        "C"
+      ],
+      "rows": 436389,
+      "columns": {
+        "keys": {
+          "rows": 436389,
+          "nonnull": 436389,
+          "nulls": 0,
+          "unique_keys": 436389,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "29eab3083adcb329b52ac7909b4d3ce21f9f95a4008a93356bc526310ab44091",
+      "mount_hash_type": "head_tail_4MiB_sha256"
+    },
+    {
+      "source": "engine2_pubchemlite",
+      "label": "assets",
+      "file_name": "casmi26-pubchemlite-cc0-candidate-fingerprints/pubchemlite_meta.pkl",
+      "roles": [
+        "C"
+      ],
+      "rows": 385760,
+      "columns": {
+        "keys": {
+          "rows": 385760,
+          "nonnull": 385760,
+          "nulls": 0,
+          "unique_keys": 385760,
+          "targets_raw_present": 1,
+          "targets_metric_present": 1
+        }
+      },
+      "raw_present": 1,
+      "metric_present": 1,
+      "any_present_by_identity": 1,
+      "file_sha256": "3c9a18c7662022bce51759b1660292b712fe7544459020e38299d2f0747517ce",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "engine2_bio",
+      "label": "assets",
+      "file_name": "casmi-chebi-lmsd-structures/bio_meta.pkl",
+      "roles": [
+        "C"
+      ],
+      "rows": 98433,
+      "columns": {
+        "keys": {
+          "rows": 98433,
+          "nonnull": 98433,
+          "nulls": 0,
+          "unique_keys": 98433,
+          "targets_raw_present": 1,
+          "targets_metric_present": 1
+        }
+      },
+      "raw_present": 1,
+      "metric_present": 1,
+      "any_present_by_identity": 1,
+      "file_sha256": "bfc92d81dafe8244a86f3a7b74b0da66b61605a9581b78c60acea619908404d4",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "engine2_bio_parquet",
+      "label": "assets",
+      "file_name": "casmi-chebi-lmsd-structures/bio_structures.parquet",
+      "roles": [
+        "C"
+      ],
+      "rows": 98433,
+      "columns": {
+        "inchikey14": {
+          "rows": 98433,
+          "nonnull": 98433,
+          "nulls": 0,
+          "unique_keys": 98433,
+          "targets_raw_present": 1,
+          "targets_metric_present": 1
+        }
+      },
+      "raw_present": 1,
+      "metric_present": 1,
+      "any_present_by_identity": 1,
+      "file_sha256": "6bef7106d640ed370046e79d67b86932ba26da3a3632e6901e3b040fad56aa88",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "base_pool",
+      "label": "assets",
+      "file_name": "casmi26-v2-pool/pool_meta.parquet",
+      "roles": [
+        "C"
+      ],
+      "rows": 710701,
+      "columns": {
+        "key": {
+          "rows": 710701,
+          "nonnull": 710701,
+          "nulls": 0,
+          "unique_keys": 710701,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+      "mount_hash_type": "head_tail_4MiB_sha256"
+    },
+    {
+      "source": "base_train_structs",
+      "label": "assets",
+      "file_name": "casmi26-v2-pool/train_structs.parquet",
+      "roles": [
+        "C",
+        "T_visible_exposure_only"
+      ],
+      "rows": 275810,
+      "columns": {
+        "inchikey14": {
+          "rows": 275810,
+          "nonnull": 275810,
+          "nulls": 0,
+          "unique_keys": 275810,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        },
+        "key": {
+          "rows": 275810,
+          "nonnull": 275810,
+          "nulls": 0,
+          "unique_keys": 274186,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        },
+        "rawkey": {
+          "rows": 275810,
+          "nonnull": 275810,
+          "nulls": 0,
+          "unique_keys": 275810,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "f20aa1cac23af42e430a6633707fda34e48dea97114bdc3e443897f692df3656",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "natural_products",
+      "label": "np",
+      "file_name": "natural_products.parquet",
+      "roles": [
+        "C"
+      ],
+      "rows": 153964,
+      "columns": {
+        "ik14": {
+          "rows": 153964,
+          "nonnull": 153964,
+          "nulls": 0,
+          "unique_keys": 153964,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        },
+        "scorer_key": {
+          "rows": 153964,
+          "nonnull": 153964,
+          "nulls": 0,
+          "unique_keys": 152402,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "6ccb833e47d88715fca1d614b05cae92fa333fa388ae1d64226f2695a62081aa",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "natural_product_joins",
+      "label": "np",
+      "file_name": "candidate_joins.parquet",
+      "roles": [
+        "C"
+      ],
+      "rows": 153964,
+      "columns": {
+        "ik14": {
+          "rows": 153964,
+          "nonnull": 153964,
+          "nulls": 0,
+          "unique_keys": 153964,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        },
+        "scorer_key": {
+          "rows": 153964,
+          "nonnull": 153964,
+          "nulls": 0,
+          "unique_keys": 152402,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "ba079638bfa47f0af076a1ae61510129402fce696209c4a1fd05fd7cb5854985",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "external_coverage",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_structure_coverage.parquet",
+      "roles": [
+        "C",
+        "L_accessible"
+      ],
+      "rows": 782,
+      "columns": {
+        "scorer_key": {
+          "rows": 782,
+          "nonnull": 782,
+          "nulls": 0,
+          "unique_keys": 782,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "0a284c243ea4b42151040e6f9e1c9612a6a8f42422cf8835582c5891db08c2e2",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "external_sid_links",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_scorer_sid_links.parquet",
+      "roles": [
+        "C",
+        "L_accessible"
+      ],
+      "rows": 782,
+      "columns": {
+        "scorer_key": {
+          "rows": 782,
+          "nonnull": 782,
+          "nulls": 0,
+          "unique_keys": 782,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        },
+        "library_key": {
+          "rows": 782,
+          "nonnull": 672,
+          "nulls": 110,
+          "unique_keys": 672,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "8cd61b8f110bfd6686684d330609a1d0f0d7cc96eab32b9cdd3352939ef443ef",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "external_quality",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_record_quality.parquet",
+      "roles": [
+        "C",
+        "L_accessible"
+      ],
+      "rows": 1384,
+      "columns": {
+        "scorer_key": {
+          "rows": 1384,
+          "nonnull": 1384,
+          "nulls": 0,
+          "unique_keys": 782,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "4f5b227d1c874624182c76e8f8406ba3ee86521744831cb461d6198c898b6c9e",
+      "mount_hash_type": "full_sha256"
+    },
+    {
+      "source": "external_additions",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_candidate_additions.parquet",
+      "roles": [
+        "C",
+        "L_accessible"
+      ],
+      "rows": 84,
+      "columns": {
+        "scorer_key": {
+          "rows": 84,
+          "nonnull": 84,
+          "nulls": 0,
+          "unique_keys": 84,
+          "targets_raw_present": 0,
+          "targets_metric_present": 0
+        }
+      },
+      "raw_present": 0,
+      "metric_present": 0,
+      "any_present_by_identity": 0,
+      "file_sha256": "8e8a88866e11f94ecc5fe2df5f8a9cbb1bc144e6c45387438124b2946947e376",
+      "mount_hash_type": "full_sha256"
+    }
+  ],
+  "parity": {
+    "bio_pickle_parquet_key_smiles_exact_row_order": true,
+    "natural_products_joins_identity_columns_exact_row_order": true
+  },
+  "target_source_sha256": "886ae3850601a24644300282f27ef0c2ed936afef8d08d22c0ac20c73c908d44",
+  "per_identity_result_sha256": "b0c143cd87f863ccf6c8b83544b6f8188a21d0852d6b543181ef94680629a666",
+  "contract_sha256": "a79e96ef9bc2dc7f66bfcf48a739ff0a367e979850cb959b9b05ffba830d1cdd",
+  "resources": {
+    "cpu_affinity_enforced": true,
+    "logical_cpu": 0,
+    "original_mask": 4095,
+    "process_memory_limit_bytes": 2147483648,
+    "process_memory_limit_enforced": true
+  },
+  "memory": {
+    "working_set_bytes": 136175616,
+    "peak_working_set_bytes": 254906368,
+    "private_commit_bytes": 128020480,
+    "peak_private_commit_bytes": 256909312
+  },
+  "cpu_seconds": 9.09375,
+  "wall_seconds": 9.327999999979511,
+  "data_storage_bytes": 159102851,
+  "gpu_hours_new": 0,
+  "cloud_cost_usd": 0,
+  "training_performed": false,
+  "g0_passed": false,
+  "limitations": [
+    "Stored source keys queried by two target representations; no full source-SMILES canonicalization.",
+    "Complete mount SHA17/19 and head-tail SHA2/19; no historical scored-run byte equivalence.",
+    "Attached source/panel exclusions and pretrained/teacher/synthetic T remain unresolved.",
+    "Absence from selected catalogues does not certify natural C or absence from every exact spectral reference L."
+  ]
+}

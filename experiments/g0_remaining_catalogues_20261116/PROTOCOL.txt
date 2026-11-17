@@ -1,0 +1,59 @@
+G0-B3: exact attached metadata catalogues, identity-only census
+Written before downloading or matching any new source. 17 Nov 2026 UTC.
+
+Purpose: reduce uncertainty for the same 21 curator identities remaining after
+the 112-target PubChem main/delta/growth raw+local-metric membership filter.
+This is exclusion-only work, not a training/evaluation panel or new examples.
+No protected reserves, labels, predictions, spectra intensities or models read.
+
+Targets are fixed by data/external/pubchem_membership_20261116/
+target_membership_all_raw_sources.parquet where all_three_any_present=False.
+Use the previously audited raw_key14 and local_metric_key14, separately and
+as conservative per-identity union. Assert112 original rows and21 survivors.
+Do not print target keys or SMILES. Per-identity results live in ignored data/.
+
+Exact attached sources (availability does not prove historical run byte parity):
+dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets version9:
+ coconut-casmi26-candidates/coco_meta.pkl
+ casmi26-pubchemlite-cc0-candidate-fingerprints/pubchemlite_meta.pkl
+ casmi-chebi-lmsd-structures/bio_meta.pkl
+ casmi-chebi-lmsd-structures/bio_structures.parquet (schema/parity if needed)
+ casmi26-v2-pool/pool_meta.parquet
+ casmi26-v2-pool/train_structs.parquet
+dmitriigluzdov/casmi26-natural-product-knowledge-table version10:
+ natural_products.parquet; candidate_joins.parquet
+ external_reference_spectra/external_structure_coverage.parquet
+ external_reference_spectra/external_scorer_sid_links.parquet
+ external_reference_spectra/external_record_quality.parquet
+ external_reference_spectra/external_candidate_additions.parquet
+Small JSON manifests/cards from these exact versions may be retrieved for
+published hashes and column contracts; each must be explicitly logged first.
+No fingerprints, SMILES-only PubChem arrays, learned weights, large spectra or
+whole-dataset archives. API download must specify one file and pinned version.
+
+First inventory names, sizes, versions and static baseline source references.
+Freeze selected paths/byte ceilings before download in selection_manifest.json.
+Record full downloaded hashes, exact schemas, row counts, column interpretation
+and published-hash parity when available. Local same-size files are not parity.
+Pickles never use unrestricted pickle.load: inspect opcodes, then restricted
+primitive/NumPy loader only; unexpected pandas/globals stop that source. Prefer
+Parquet where exact identity equivalence can be proven, otherwise mark unknown.
+
+Primary census compares stored keys (first14 uppercase letters for full keys)
+against both fixed target representations. Record raw and metric-key hits
+separately, plus source-role C/L/T and conservative union by target identity.
+Source SMILES canonicalization, if needed, requires an explicit amendment
+before running it; raw missingness alone never certifies official absence.
+Same identity in train_structs only proves visible data exposure, not closure
+of all teacher/synthetic/pretrained-model T. External references are counted
+as attached accessible union, not only whichever filtered subset B* uses.
+
+Caps: new on-disk data including archive/partial <=500,000,000 bytes; CPU1;
+process memory <2GiB; total identity scan CPU<=600s. Record peak RSS/commit,
+CPU and wall separately. Stop on cap/schema/version/integrity inconsistency.
+Downloads use streaming, per-file byte ceilings and safe fixed destinations.
+No GPU, cloud run, paid operation, notebook push, competition submit or git.
+
+Report all selected-source hits/misses/unknowns without choosing sources after
+seeing target matches. G0 remains unpassed until all C/T/L exclusions close.
+Remaining21 or fewer are partial absences, never certified novel structures.

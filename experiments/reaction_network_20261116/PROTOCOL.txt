@@ -1,0 +1,122 @@
+SL04/E03: relaciones exactas de padre/sitio y dependencia de anclas
+2026-11-16. Protocolo fijado antes de puntuacion de red y de asociar verdades.
+
+PANEL Y PROPOSITO
+Los67queries/1820productos de SL01, seleccionados retrospectivamente; no512ni
+reserva nueva. Mismo pool COMPLETO en todos los brazos: no generar ni retirar
+candidatos. Ranking local fijo=one_to_one de SL01, incluyendo desempates ya
+fijados. Evaluar Top1/Top25/MRR25 por molecula y mismos estratosSL01.
+Esto adapta el control N1c al panel/pool/local de este diagnostico; NO reproduce
+B*completo ni constituye una mejora de Kaggle. Sin GPU,training,nube o git.
+
+QUIMICA Y CENSO
+Usar inventario de CENSUS_PROTOCOL, previo y sin labels: todas las firmas
+(clave padre,grafo canonico del padre con carbono acilo marcado) recuperables
+por cortar la AA terminal declarada y restaurarCOOH. Normalizacion tautomerica
+previa a marcar sitio, con pruebas atomicas/simetricas y α/γ distintas.
+Una compatibilidad de transformacion requiere AA diferentes y firma comun.
+Conservar casos0/multiples firmas; no seleccionar firma por acierto.
+La igualdad padre+sitio no prueba que los espectros indiquen esa relacion.
+
+GRAFO INFERIDO, FIJO ANTES DE ETIQUETAS
+Adaptacion del codigoN1c publico consultado localmente: fusion por molecula y
+aducto [M+H]+/[M-H]-, mediana precursor; normalizar cada vista por maximo,
+eliminar m/z>=precursor-1.5; agrupar masas redondeadas0.01Da tomando maxima
+intensidad;120picos mayores, sqrt y L2. Comparacion greedy1a1 directa o desplazada
+por diferencia de precursores, tolerancia0.0101Da. Arista si>=6matches ycos>=0.6;
+escoger mayorcos entre aductos iguales, desempatelexicografico. Sin retocar.
+IDs solo identifican nodos; vistas de una molecula se fusionan, no son anclas.
+Mismo grafo/masa/aductos/grado y pesos de arista en todos los brazos principales.
+
+SCORES SIN ORACULO
+Distribucion del vecino: sus5primeros candidatos LOCALES, pesos proporcionales
+a1/rank. Sin iterar usando nuevos rankings (evitar votos que se auto-refuerzan).
+N_i(c)=sum_j cos(i,j)^4 * sum_d p_j(d)*compatibilidad(c,d).
+Score final=z(-log(ranklocal))+0.35*z(N), mismo z media/std+1e-9 de N1c;
+coeficiente0.35 heredado del codigo, no ajustado. Empate ordenlocal estable.
+Sin arista/evidencia, mantener rankinglocal. Todas listas conservan mismo pool.
+Brazos: LOCAL; MORGAN(radius2,2048bit,Tanimoto); PARENT(exacto,AA distinta,
+ignora sitio); SITE(exacto padre+sitio,AA distinta). CompatibilidadPARENT/SITE
+es binaria por existencia de al menos una firma; no sumar descomposiciones
+equivalentes como votos separados. MORGAN es control adaptadoN1c, no señalE03.
+
+NULLS QUE CONSERVAN GRAFO Y OPORTUNIDADES
+19semillas fijas17..35. Permutar SOLO firmas de sitio entre candidatas de un
+mismo query/padre/AA/formula con firma unica y >=2sitios distintos, usando los
+bloques del censo. Conservar candidato, masa, formula, rankinglocal, padre,
+AA, grafo, grado y polaridad. Variantes con0/multiples firmas no permutadas.
+Aplicar las firmas permutadas tanto a objetivo como vecino; todo otro dato fijo.
+Informar bloques/candidatos/queries realmente alterados, nulls globales distintos,
+distincion de firmas efectivamente usada en aristas y rankings distintos. No
+fingir19replicas si coinciden. Son controles descriptivos, no p-valores.
+
+CICLOS Y CONTROL SIN CICLOS
+Registrar componentes, triangulos y m-n+componentes como TOPOLOGIA solamente.
+No contar cierre de deltaM como evidencia: es una identidad algebraica.
+Si cada candidato tiene una firma, SOLO las restricciones de igualdad de firma
+equivalen a las de un arbol que conecte el componente. La restriccion adicional
+AA_distinta NO es transitiva: A-B-A puede cumplir el arbol y fallar al cerrar.
+No afirmar equivalencia del modelo completo; registrar ese contraejemplo
+sintetico y limitar cualquier prueba de intersecciones a igualdad de firma.
+Incluir SITE_FOREST con arboles de expansion de peso maximo y desempates
+deterministas, mismo scorer; quita aristas y cambia grados/votos, por lo que
+NO es una estimacion limpia de informacion especifica de ciclos.
+Si hay candidatas multifirma, reportarlas y no afirmar esa equivalencia global
+sin verificar. No implementar un solucionador general de ciclos en esta tanda.
+
+CONGELAR INFERENCIA ANTES DE VERDADES
+Guardar grafo, inventariohash, rankings y scores de los brazos anteriores y
+nulls, con freeze. Despues leer SOLO respuestas R10 ya observadas para evaluar
+y crear los ORACULOS siguientes. El panel/verdades ya eran conocidos: no ciego.
+
+ORACULOS SEPARADOS: RELACIONES Y ANCLAS
+Ancla elegible: otra molecula cuya respuesta verdadera YA esta en su pool.
+Nunca inyectar una respuesta ausente ni anclar el propio objetivo/otra vista/
+identidad de ese objetivo. Verificar unicidad de identidades y excluir cualquier
+duplicado del objetivo en sus anclas. Es uso privilegiado declarado, no inferido.
+Ordenar elegibles porSHA256('SL04-anchor-v1|'+molecule_id), elegir ceil(fraccion*N)
+para fracciones0.10,0.25,0.50,1.00. Al evaluar cadaobjetivo retirar sus anclas
+de mismaidentidad; informar numero efectivo de anclas y vecinos por objetivo.
+Los nodos no anclados mantienen sus top5locales en score de red; un ancla usa
+masa puntual en su verdad del pool. No propagar el resultado de otro objetivo.
+
+A) SPECTRAL_ORACLE_ANCHORS: mismo grafo inferido y scorerPARENT/SITE, cambiar
+solo distribuciones de anclas; mide dependencia de conocer otros compuestos.
+B) RELATION_ORACLE_ANCHORS: grafo oracle entre verdades ya en pool cuando
+comparten firma exacta y AA distintas; sin peso espectral necesario, declarar
+que la relacion usa tambien la respuesta del objetivo. Para cadaobjetivo con
+>=1vecino anclado, promover candidatos compatibles con TODAS esas anclas y
+preservar ordenlocal dentro/fuera; sin vecino, baseline. Si firmasmultiples
+crean contradiccion, abstener/mantenerbaseline y reportar. Es un techo estrecho
+de informacion proporcionada, no predictor desplegable ni prueba independiente.
+Informar techo por cobertura del pool y fraccion de objetivos con ancla util.
+C) PERTURBED_ANCHORS: para fraccion1.00, corromper ceil(0.25*N) anclas por mismo
+ordenhash hacia su primer candidato local INCORRECTO, manteniendo el mismo pool/
+masa/aducto. Si no existe alternativa, dejar intacta y declararlo. ScoreSITE
+sobre grafo inferido; medir daño frente a oraclelimpio y local.
+D) Oracle1.00SITE con las mismas19permutaciones de compatibilidad, mismo grafo
+inferido, anclas y distribuciones fijas. No cambiarseleccion de anclas al permutar.
+
+DECISION PREESPECIFICADA
+GO a una siguiente prueba de inferencia (no training grande) solo si SITE
+inferido gana Top1neto sobreLOCAL yMORGAN, mejoraMRR25 y pierde ese beneficio
+al quitar sitio(PARENT) o permutarlo; reportar TODO daño a líderes locales.
+Exigir MRR25SITE > MRR25PARENT y > maximoMRR25 de los19nulls; no basta una
+desventaja de algun null o un agregado elegido. Contraste descriptivo exigente,
+no significancia ni p-valor.
+Exigir ademas CERO perdidas de Top1 que eran correctos enLOCAL; un neto positivo
+no permite ocultar dano a esos lideres. Reportar beneficio y dano por separado.
+Si mejora solo oracle, conclusion=techo dependiente de anclas/relaciones que
+todavia no sabemos inferir. Si relaciones oracle no conectan objetivos con
+errores recuperables, cerrar este alcance; una ampliacion512 seria otro censo
+preespecificado, no elegir casos por verdad. Ningun tuning del0.35/0.6 tras nulo.
+No afirmar señal nueva si gana solo Morgan o votos redundantes de una familia.
+
+VALIDACION Y RECURSOS
+Tests: aristas sinself, unoauno<=1; permutacion conserva masa/AA/padre/grado y
+multiconjunto de sitios porbloque; ninguna ancla propia/identidadduplicada;
+poolidentico y slots25; pruebasintetica con ancla compatible que rompe empate
+y contraejemplo de ciclo deltaM que cierra sin correspondencia de sitios.
+Guardar recursos,hashes,predicciones,nulls,métricas porobjetivo/estrato,dependencia
+de anclas,fallos y resultadosnegativos. CPU1 primerintento<=1200sCPU, <1900MiB;
+sumar censo y scoring a presupuesto acumuladoE03, nunca >8h sin avisar.

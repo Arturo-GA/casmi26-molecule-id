@@ -1,0 +1,76 @@
+AC01 — Censo de adquisiciones para E04/E05, previo a análisis
+Fecha:16nov2026CDMX/17novUTC. CPU1; máximo20minCPU, RAM<2GiB.
+Autorización: continuar experimentos con el desarrollo YA OBSERVADO.
+
+Pregunta: ¿hay pares de igual fórmula y distinta conectividad con referencias
+comparables, >=3 energías simples reales o vistas de polaridad/aducto pareadas,
+para medir un techo de separabilidad antes de aprender un predictor?
+Este censo NO puntúa ni selecciona candidatas por espectros, no crea un panel
+ciego, no abre etiquetas nuevas ni entrena. Población retrospectiva y dirigida
+por errores ya conocidos: no estima prevalencia ni mejora de leaderboard.
+
+Fuentes de pares fijadas antes del censo:
+A. R76 results.json: verdad y líder V589 distintos de los40 casos conocidos.
+B. R80/R91: sólo301 IDs de desarrollo publicados en catalog_by_query.csv y
+dev_por_consulta.csv. No usar los otros199 casos del antiguo split de R80.
+Verdad conocida y líder de ranking V589 congelado; resolver SMILES en los
+datos públicos/catálogos existentes sin generar estructuras nuevas.
+C. R94 results/isomer_errors.json: los6 pares ya publicados de error de
+biblioteca independiente, principal o réplica; sin reabrir otras etiquetas.
+Se conservan también pares que no tengan la misma fórmula, con causa de
+inelegibilidad. Igual fórmula no equivale automáticamente a regioisomería.
+Cribado de mismo esqueleto se etiqueta sólo como compatible, no certificado.
+
+Identidad: RDKit2026.03.3; clave de métrica local aplicada al SMILES exacto.
+Aliases se buscan sólo para los miembros de esos pares en R35 y poolV589
+públicos, y se verifican con la misma clave. No canonicalizar todo el corpus.
+Ausencia de alias/referencia es cobertura parcial, nunca prueba universal.
+No abrir R21/R22/R27fold0/R32 ni structures.parquet de R27. No importar código
+histórico con efectos laterales; herramientas de afinidad G0 únicamente.
+Se reutilizan cachés separados de desarrollo, no ficheros de reservas.
+
+Referencias permitidas: data/train.parquet y MassBank harmonized público ya
+auditado. Leer sólo columnas de identidad/procedencia/aducto/polaridad/CE,
+precursor/número de picos/BPI si existen. Materializar sólo registros de los
+miembros prefijados y aliases verificados. Sin matrices de picos, modelos o
+fingerprints. Footer/esquema/versión/hash previo ayudan a fijar procedencia;
+no rehashear train3GB. No añadir bibliotecas ni descargar datos.
+
+Queries: metadata de R76/R74 ya observado, .cache/r90_transfer/dev_queries
+verificado contra r91_inputs.json, y caches R94 sólo para6 IDs conocidos.
+Índices de fila originales R80 y spectrum_id de réplica R94 permiten señalar
+autoreferencia; no usar esas mismas filas como referencias independientes.
+La ausencia de un duplicado por ID no acredita independencia experimental.
+Duplicados de otros archivos, lote/fecha/instrumento exacto desconocidos
+permanecen explícitamente desconocidos. No seleccionar nuevos queries train.
+
+Energía estricta: un único valor finito positivo, unidad explícita eV, sin
+rampa/escalonado/NCE/valor medio inventado. Mantener energías escalonadas y
+desconocidas como categorías separadas. En MassBank aceptar sólo textos de
+un número y unidad eV; no convertir porcentajes/NCE por suposición. Comparar
+dentro de la misma institución/fuente, tipo instrumental, aducto y polaridad.
+>=3 puntos distintos permite órdenes/intervalos, no una curva cinética/CE50.
+Sin identificador del aparato/lote, la comparabilidad es de metadata gruesa.
+
+Techos que se reportan por separado:
+1. La query tiene>=3CE simples o múltiples iones; sólo capacidad de entrada.
+2. Ambos isómeros tienen>=3CE comunes dentro de un mismo estrato comparable
+   de referencias. Es techo CON referencias exactas, no predictor de novo.
+3. Compatibilidad de esas CE/condiciones con las adquisiciones query.
+4. Par H+/H− o dos aductos comparables por energía dentro de cada identidad;
+   para comparar isómeros exigir condiciones compartidas en ambos miembros.
+No llamar a un aducto distinto un estado de carga conocido ni atribuir
+correspondencia atómica a un pico sin anotación experimental.
+
+Siguiente prueba se propondrá, no entrenará aquí: mismos espectros completos,
+mismos candidatos y presupuesto; seguimiento precursor→primario→secundario
+por aparición/subida/bajada entre >=3CE; control que permuta CE manteniendo
+picos/precursor/aducto/BPI y número de mediciones; media/singleCE sin orden,
+sin precursor y topología permutada. Nunca tratar escalonado como40eV.
+R76 cortes+CE/BPI, R80 polaridad, R81 presenciaaductos y R82/R83 delta/promedio
+ya fallaron frente a base fuerte; repetirlos no es la hipótesis nueva.
+
+Salidas: código, fuentes/esquemas, agregados y RESULTS.txt; metadata por
+registro y pares/SMILES sólo data/ ignorado porGit. No git/docs compartidos,
+GPU, red, compras o modificación de fuentes históricas. Informe de bloqueos
+concretos si falta cobertura, sin sustituirla por entrenamiento/tuning.

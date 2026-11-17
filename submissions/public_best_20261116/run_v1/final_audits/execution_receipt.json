@@ -1,0 +1,21 @@
+{
+  "source_sha256": "d1e757c2b71b46e6e8a5777f14302a4737d0fdbcd56d8365093c039b93c5fd88",
+  "mode": "submission",
+  "source_adaptations": [
+    {
+      "cell": 30,
+      "kind": "explicit_full_visible_mode",
+      "flag": "CASMI_FORCE_FULL_VISIBLE",
+      "before_sha256": "5064b6cd900543abbf28ae18783798f64a7676769260ce2f7c7bfc05a89dedda",
+      "after_sha256": "bfa6511017e3ec3fc58053cd957a8ca8b245111d6cebe00f9eb98a7192a062c5",
+      "old": "IS_RERUN = bool(os.getenv('KAGGLE_IS_COMPETITION_RERUN')) or _sig != '654e030e4173780e945252b4a5adf70b'",
+      "new": "IS_RERUN = bool(os.getenv('KAGGLE_IS_COMPETITION_RERUN')) or _sig != '654e030e4173780e945252b4a5adf70b' or os.getenv('CASMI_FORCE_FULL_VISIBLE') == '1'"
+    }
+  ],
+  "candidate_promotion_fix": true,
+  "real_hidden_rerun": false,
+  "full_visible_requested": true,
+  "execution_mode": "full_visible",
+  "is_full_run": true,
+  "processed_molecules": 400
+}

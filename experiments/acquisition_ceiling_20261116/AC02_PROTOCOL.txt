@@ -1,0 +1,86 @@
+AC02 — auditoría de12registros y techo de observabilidad entre fuentes
+17nov2026UTC, fijado ANTES de leer sus matrices de picos o puntuarlas.
+Autorización explícita raíz: auditar12registros; si no son copias y la licencia
+es compatible, ejecutar pequeño techoCEreal/permutada y controles sin orden.
+No modifica ni sustituye resultadosAC01/AC01-C.
+
+CASOS FIJOS
+Claves QXKHYNVANLEOEG(8-methoxypsoralen),BGEBZHIAGXMEMV(5-methoxypsoralen).
+Fuentes Fiocruz y Washington_State_Univ; [M+H]+;10/20/40eV. Exactamente12
+spectrum_id señalados por curation_summary+reference_metadata; sin añadir
+registros, energías, instituciones, estructuras ni modelos. Nunca BS/NC.
+
+AUDITORÍA PRIMERO
+Leer las12filas originales del parquet MassBank y sus12archivos específicos
+en MassBank-data-2026.11.zip YA LOCAL. Esta versión reciente no se supone
+idéntica al parquet anterior: comparar cabecera, clave, fórmula, energía,
+aducto/polaridad y picos. Guardar hash del texto original y ambas matrices.
+Si algún registro no corresponde o no se logra conciliar el formato de
+intensidad, detener el techo en vez de reemplazar fuentes por conveniencia.
+Cabeceras: institución, autores, licencia, instrumento/modelo, método, CE,
+precursor medido, accession, fecha y publicación/procedencia cuando existan.
+Ausencia de precursor medido no se rellena como si fuera observado; para el
+control sin precursor usar la masa teórica común según fórmula/aducto y
+marcarla como tal. No inferir número de scans ni réplicas desde nombres.
+Licencias permitidas aquí: CC BY yCC BY-SA explícitas, con fuente/atribución
+conservadas; no redistribuir picos originales fuera de data/ ignorado.
+
+Duplicados: hashes de pares m/z/intensidad originales, ordenados y con
+intensidad normalizadaL1; hashes redondeando m/z a4y2decimales e intensidadL1
+a8y6decimales respectivamente. Cualquier copia exacta/normalizada entre
+instituciones bloquea la prueba. Coincidencia redondeada se reporta como
+posible copia y también bloquea este alcance conservador. No contar la
+ausencia de esos hashes como prueba absoluta de adquisición independiente.
+Modelos instrumentales distintos implican transferencia fuente+instrumento;
+no equiparar eV como dosis de fragmentación idéntica entre aparatos.
+
+SÓLO SI AUDITORÍA ADMISIBLE
+Orientación principal: Fiocruz como referencias, WSU como consultas.
+Recíproca fijada: WSU como referencias, Fiocruz como consultas. Informar
+ambas; las4consultas de2identidades no son4réplicas independientes.
+Techo cerrado con referencias EXACTAS de ambas estructuras, no inferencia
+sin referencia, aprendizaje de novo, holdout, CASMI ni validación deB*.
+
+REPRESENTACIÓN Y SCORES FIJOS
+Usar picos del parquet verificados contra originales, sin topK ni umbral
+intensidad. Sólo m/z finitos>0 e intensidad finita>0, declarar descartes.
+Universo común de masas a partir de los12registros sin usar identidad:
+ordenar masas y agrupar desde el mínimo de cada grupo mientras ancho<=0.01Da;
+el siguiente pico inicia grupo nuevo. Así no hay cadena de tolerancias.
+Cada pico va a un único grupo; intensidades de picos del mismo grupo se suman.
+L1normalizar cada espectro; matriz3CE×Kmasas por identidad/institución.
+Todos los brazos usan EXACTAMENTE esas masas/picos y3mediciones.
+
+T: observable de trayectoria=concatenar cambios firmados I20-I10 eI40-I20
+por cada masa, similitud coseno consulta/referencia. No denominar esto
+constante cinética, secundario confirmado ni árbol causal; sólo observable
+ordenado de aparición/aumento/disminución sobre intensidades relativas.
+A: coseno de medias de las3vistas, independiente del orden.
+B: máximo coseno entre las9combinaciones de vistas, misma búsqueda por cada
+candidata. Es un control fuerte de mejor vista, sin elegir por verdad.
+Vectores nulos dan score0. Empate abs<=1e-12=abstención, no acierto.
+No fusionarT/A/B ni ajustar coeficientes después de ver resultados.
+
+NULLS CE Y ABLACIÓN
+Enumerar las6permutaciones de filasCE de la consulta, referencia fija,
+incluyendo identidad(10,20,40). Comparar orden real sólo contra lasOTRAS5;
+reportar las6y el hecho de que no son réplicas ni p-valores. Las permutaciones
+mantienen masas,intensidades,presencia de precursor y número de vistas.
+A/B deben ser numéricamente invariantes a todas laspermutaciones.
+Repetir T/A/B y6permutaciones retirando grupos con masa dentro0.02Da del
+precursor teórico[M+H]+ deC12H8O4; renormalizar cada vista restante. Es
+ablación secundaria, no elegir el mejor de ambos brazos tras los scores.
+
+DECISIÓN
+Para continuar hacia observables estructurales en otro conjunto se requiere
+Treal más aciertos estrictos que A,B ycadauno de los5nulls, sin perder un
+acierto de cualquiera deA/B. Reportar márgenes de todaslasconsultas y ambos
+sentidos. Si A/B ya separan todo, no hay headroom para T en este alcance;
+si realCE no supera losnulls, no demuestra valor específico del orden.
+Un resultado negativo no demuestra inexistencia de informaciónCID ni cierra
+todaE04. No rescatar mediante tolerancias, otros pares o curvas ajustadas.
+
+CPU1<=120s,RAM<1GiB,nuevosdatos<5MiB,GPU0/red0/nubeUS$0. Escribir recibo
+auditoría antes de puntuar; guardar predicciones/scores antes de resumen de
+verdad. Identidades son ya conocidas: eso no convierte la corrida en ciega.
+Código/agregados committables; tablasporregistro/espectros sólo data/ ignorado.

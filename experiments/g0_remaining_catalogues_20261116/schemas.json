@@ -1,0 +1,658 @@
+[
+  {
+    "kind": "restricted_pickle",
+    "fields": {
+      "keys": {
+        "type": "ndarray",
+        "length": 436389,
+        "dtype": "object"
+      },
+      "smiles": {
+        "type": "ndarray",
+        "length": 436389,
+        "dtype": "object"
+      },
+      "nbits": {
+        "type": "int",
+        "length": null,
+        "dtype": ""
+      }
+    },
+    "opcode_counts": {
+      "PROTO": 1,
+      "FRAME": 632,
+      "EMPTY_DICT": 1,
+      "MEMOIZE": 872808,
+      "MARK": 878,
+      "SHORT_BINUNICODE": 869422,
+      "STACK_GLOBAL": 3,
+      "BININT1": 6,
+      "TUPLE1": 4,
+      "SHORT_BINBYTES": 1,
+      "TUPLE3": 3,
+      "REDUCE": 3,
+      "BININT": 4,
+      "BINGET": 5,
+      "NEWFALSE": 3,
+      "NEWTRUE": 1,
+      "NONE": 3,
+      "TUPLE": 3,
+      "BUILD": 3,
+      "EMPTY_LIST": 2,
+      "APPENDS": 874,
+      "BINUNICODE": 3366,
+      "BININT2": 1,
+      "SETITEMS": 1,
+      "STOP": 1
+    },
+    "label": "assets",
+    "file_name": "coconut-casmi26-candidates/coco_meta.pkl"
+  },
+  {
+    "kind": "restricted_pickle",
+    "fields": {
+      "keys": {
+        "type": "ndarray",
+        "length": 385760,
+        "dtype": "object"
+      },
+      "smiles": {
+        "type": "ndarray",
+        "length": 385760,
+        "dtype": "object"
+      },
+      "nbits": {
+        "type": "int",
+        "length": null,
+        "dtype": ""
+      }
+    },
+    "opcode_counts": {
+      "PROTO": 1,
+      "FRAME": 361,
+      "EMPTY_DICT": 1,
+      "MEMOIZE": 771550,
+      "MARK": 776,
+      "SHORT_BINUNICODE": 771426,
+      "STACK_GLOBAL": 3,
+      "BININT1": 6,
+      "TUPLE1": 4,
+      "SHORT_BINBYTES": 1,
+      "TUPLE3": 3,
+      "REDUCE": 3,
+      "BININT": 4,
+      "BINGET": 5,
+      "NEWFALSE": 3,
+      "NEWTRUE": 1,
+      "NONE": 3,
+      "TUPLE": 3,
+      "BUILD": 3,
+      "EMPTY_LIST": 2,
+      "APPENDS": 772,
+      "BINUNICODE": 104,
+      "BININT2": 1,
+      "SETITEMS": 1,
+      "STOP": 1
+    },
+    "label": "assets",
+    "file_name": "casmi26-pubchemlite-cc0-candidate-fingerprints/pubchemlite_meta.pkl"
+  },
+  {
+    "kind": "restricted_pickle",
+    "fields": {
+      "keys": {
+        "type": "list",
+        "length": 98433,
+        "dtype": ""
+      },
+      "smiles": {
+        "type": "list",
+        "length": 98433,
+        "dtype": ""
+      },
+      "source": {
+        "type": "list",
+        "length": 98433,
+        "dtype": ""
+      },
+      "src_id": {
+        "type": "list",
+        "length": 98433,
+        "dtype": ""
+      },
+      "star": {
+        "type": "list",
+        "length": 98433,
+        "dtype": ""
+      }
+    },
+    "opcode_counts": {
+      "PROTO": 1,
+      "FRAME": 218,
+      "EMPTY_DICT": 1,
+      "MEMOIZE": 295315,
+      "MARK": 496,
+      "SHORT_BINUNICODE": 285801,
+      "EMPTY_LIST": 5,
+      "APPENDS": 495,
+      "BINUNICODE": 9508,
+      "LONG_BINGET": 196861,
+      "SETITEMS": 1,
+      "STOP": 1
+    },
+    "label": "assets",
+    "file_name": "casmi-chebi-lmsd-structures/bio_meta.pkl"
+  },
+  {
+    "kind": "parquet",
+    "rows": 98433,
+    "fields": [
+      {
+        "name": "inchikey14",
+        "type": "large_string"
+      },
+      {
+        "name": "smiles",
+        "type": "large_string"
+      },
+      {
+        "name": "source",
+        "type": "large_string"
+      },
+      {
+        "name": "source_id",
+        "type": "large_string"
+      },
+      {
+        "name": "chebi_star",
+        "type": "large_string"
+      },
+      {
+        "name": "monoisotopic_mass",
+        "type": "double"
+      }
+    ],
+    "label": "assets",
+    "file_name": "casmi-chebi-lmsd-structures/bio_structures.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 710701,
+    "fields": [
+      {
+        "name": "key",
+        "type": "large_string"
+      },
+      {
+        "name": "smiles",
+        "type": "large_string"
+      },
+      {
+        "name": "formula",
+        "type": "large_string"
+      },
+      {
+        "name": "mass",
+        "type": "double"
+      },
+      {
+        "name": "n_heavy",
+        "type": "int16"
+      },
+      {
+        "name": "src",
+        "type": "int8"
+      },
+      {
+        "name": "train_sid",
+        "type": "int64"
+      },
+      {
+        "name": "np_likeness",
+        "type": "double"
+      },
+      {
+        "name": "pid",
+        "type": "int64"
+      }
+    ],
+    "label": "assets",
+    "file_name": "casmi26-v2-pool/pool_meta.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 275810,
+    "fields": [
+      {
+        "name": "inchikey14",
+        "type": "large_string"
+      },
+      {
+        "name": "smiles",
+        "type": "large_string"
+      },
+      {
+        "name": "formula_given",
+        "type": "large_string"
+      },
+      {
+        "name": "n_spec",
+        "type": "int64"
+      },
+      {
+        "name": "n_tims",
+        "type": "int64"
+      },
+      {
+        "name": "libmask",
+        "type": "int64"
+      },
+      {
+        "name": "formula",
+        "type": "large_string"
+      },
+      {
+        "name": "mass",
+        "type": "double"
+      },
+      {
+        "name": "n_heavy",
+        "type": "int64"
+      },
+      {
+        "name": "key",
+        "type": "large_string"
+      },
+      {
+        "name": "rawkey",
+        "type": "large_string"
+      },
+      {
+        "name": "sid",
+        "type": "int64"
+      }
+    ],
+    "label": "assets",
+    "file_name": "casmi26-v2-pool/train_structs.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 153964,
+    "fields": [
+      {
+        "name": "ik14",
+        "type": "large_string"
+      },
+      {
+        "name": "scorer_key",
+        "type": "large_string"
+      },
+      {
+        "name": "smiles",
+        "type": "large_string"
+      },
+      {
+        "name": "formula",
+        "type": "large_string"
+      },
+      {
+        "name": "mono_mass",
+        "type": "double"
+      },
+      {
+        "name": "n_heavy",
+        "type": "int64"
+      },
+      {
+        "name": "in_lotus",
+        "type": "bool"
+      },
+      {
+        "name": "in_npatlas",
+        "type": "bool"
+      },
+      {
+        "name": "in_casmi_pool",
+        "type": "bool"
+      },
+      {
+        "name": "in_casmi_train",
+        "type": "bool"
+      },
+      {
+        "name": "np_pathway",
+        "type": "large_string"
+      },
+      {
+        "name": "np_superclass",
+        "type": "large_string"
+      },
+      {
+        "name": "np_class",
+        "type": "large_string"
+      },
+      {
+        "name": "n_organisms",
+        "type": "int32"
+      },
+      {
+        "name": "n_references",
+        "type": "int32"
+      },
+      {
+        "name": "n_stereoisomers",
+        "type": "int32"
+      },
+      {
+        "name": "kingdoms",
+        "type": "large_string"
+      },
+      {
+        "name": "top_families",
+        "type": "large_string"
+      },
+      {
+        "name": "top_genera",
+        "type": "large_string"
+      },
+      {
+        "name": "npatlas_id",
+        "type": "large_string"
+      },
+      {
+        "name": "npatlas_name",
+        "type": "large_string"
+      },
+      {
+        "name": "npatlas_origin",
+        "type": "large_string"
+      },
+      {
+        "name": "npatlas_genera",
+        "type": "large_string"
+      },
+      {
+        "name": "npatlas_first_year",
+        "type": "int32"
+      },
+      {
+        "name": "pubchem_cid",
+        "type": "int32"
+      },
+      {
+        "name": "pubchem_substances",
+        "type": "int64"
+      },
+      {
+        "name": "pubmed_articles",
+        "type": "int64"
+      },
+      {
+        "name": "patents",
+        "type": "int64"
+      }
+    ],
+    "label": "np",
+    "file_name": "natural_products.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 153964,
+    "fields": [
+      {
+        "name": "ik14",
+        "type": "large_string"
+      },
+      {
+        "name": "scorer_key",
+        "type": "large_string"
+      },
+      {
+        "name": "pool_row",
+        "type": "int32"
+      },
+      {
+        "name": "tier_row",
+        "type": "int64"
+      },
+      {
+        "name": "tier_match_count",
+        "type": "int32"
+      },
+      {
+        "name": "pubchemlite_row",
+        "type": "int32"
+      },
+      {
+        "name": "pubchemlite_match_count",
+        "type": "int32"
+      }
+    ],
+    "label": "np",
+    "file_name": "candidate_joins.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 782,
+    "fields": [
+      {
+        "name": "scorer_key",
+        "type": "large_string"
+      },
+      {
+        "name": "smiles",
+        "type": "large_string"
+      },
+      {
+        "name": "formula",
+        "type": "large_string"
+      },
+      {
+        "name": "neutral_mono_mass",
+        "type": "double"
+      },
+      {
+        "name": "n_external_spectra",
+        "type": "int64"
+      },
+      {
+        "name": "n_sources",
+        "type": "int64"
+      },
+      {
+        "name": "sources",
+        "type": "large_string"
+      },
+      {
+        "name": "modes",
+        "type": "large_string"
+      },
+      {
+        "name": "adducts",
+        "type": "large_string"
+      },
+      {
+        "name": "in_train_structure",
+        "type": "bool"
+      },
+      {
+        "name": "in_public_pool",
+        "type": "bool"
+      },
+      {
+        "name": "in_coconut",
+        "type": "bool"
+      },
+      {
+        "name": "in_candidate_catalogue",
+        "type": "bool"
+      },
+      {
+        "name": "in_lotus",
+        "type": "bool"
+      },
+      {
+        "name": "in_npatlas",
+        "type": "bool"
+      }
+    ],
+    "label": "np",
+    "file_name": "external_reference_spectra/external_structure_coverage.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 782,
+    "fields": [
+      {
+        "name": "scorer_key",
+        "type": "string"
+      },
+      {
+        "name": "sid",
+        "type": "int64"
+      },
+      {
+        "name": "library_key",
+        "type": "string"
+      },
+      {
+        "name": "mass",
+        "type": "double"
+      },
+      {
+        "name": "candidate_sid_count",
+        "type": "int64"
+      },
+      {
+        "name": "link_status",
+        "type": "string"
+      }
+    ],
+    "label": "np",
+    "file_name": "external_reference_spectra/external_scorer_sid_links.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 1384,
+    "fields": [
+      {
+        "name": "delta_row",
+        "type": "int64"
+      },
+      {
+        "name": "source",
+        "type": "large_string"
+      },
+      {
+        "name": "source_collection",
+        "type": "large_string"
+      },
+      {
+        "name": "record_id",
+        "type": "large_string"
+      },
+      {
+        "name": "scorer_key",
+        "type": "large_string"
+      },
+      {
+        "name": "spectrum_sha256",
+        "type": "large_string"
+      },
+      {
+        "name": "licence",
+        "type": "large_string"
+      },
+      {
+        "name": "engine_adduct_recognised",
+        "type": "bool"
+      },
+      {
+        "name": "derived_neutral_mass",
+        "type": "double"
+      },
+      {
+        "name": "neutral_mass_error_da",
+        "type": "double"
+      },
+      {
+        "name": "neutral_mass_error_ppm",
+        "type": "double"
+      },
+      {
+        "name": "mass_check_status",
+        "type": "large_string"
+      }
+    ],
+    "label": "np",
+    "file_name": "external_reference_spectra/external_record_quality.parquet"
+  },
+  {
+    "kind": "parquet",
+    "rows": 84,
+    "fields": [
+      {
+        "name": "scorer_key",
+        "type": "large_string"
+      },
+      {
+        "name": "smiles",
+        "type": "large_string"
+      },
+      {
+        "name": "formula",
+        "type": "large_string"
+      },
+      {
+        "name": "neutral_mono_mass",
+        "type": "double"
+      },
+      {
+        "name": "n_external_spectra",
+        "type": "int64"
+      },
+      {
+        "name": "n_sources",
+        "type": "int64"
+      },
+      {
+        "name": "sources",
+        "type": "large_string"
+      },
+      {
+        "name": "modes",
+        "type": "large_string"
+      },
+      {
+        "name": "adducts",
+        "type": "large_string"
+      },
+      {
+        "name": "in_train_structure",
+        "type": "bool"
+      },
+      {
+        "name": "in_public_pool",
+        "type": "bool"
+      },
+      {
+        "name": "in_coconut",
+        "type": "bool"
+      },
+      {
+        "name": "in_candidate_catalogue",
+        "type": "bool"
+      },
+      {
+        "name": "in_lotus",
+        "type": "bool"
+      },
+      {
+        "name": "in_npatlas",
+        "type": "bool"
+      }
+    ],
+    "label": "np",
+    "file_name": "external_reference_spectra/external_candidate_additions.parquet"
+  }
+]

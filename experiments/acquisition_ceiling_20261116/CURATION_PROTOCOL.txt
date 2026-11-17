@@ -1,0 +1,29 @@
+AC01-C: refinamiento de elegibilidad, posterior al censo y sin puntuar espectros
+17nov2026UTC. No modifica PROTOCOL.txt, census.py ni summary.json originales.
+
+El censo amplio produjo19 pares con >=3CE. Este refinamiento sólo distingue
+metadata conocida de desconocida y fuente institucional de biblioteca agregada.
+No transforma esos19 casos en19 regioisómeros ni adquisiciones independientes.
+
+Entradas: data/pairs.json y data/reference_metadata.parquet de AC01; para los
+cuatro pares MassBank con aducto conocido, leer nombre/SMILES/spectrum_id del
+archivo público original mediante las filas exactas ya admitidas por AC01.
+Sin picos, labels adicionales, reservas, red, modelos, descargas o entrenamiento.
+Nombres públicos ayudan a revisar elegibilidad; no son etiquetas nuevas.
+
+Condición estricta: fuente/instrumento/aducto/polaridad conocidos. En el brazo
+entre iones informar por separado H+/H-; dimerizaciones, pérdidas en fuente y
+otros aductos no se equiparan a protómeros ni se suman como réplicas.
+Las consultas y referencias deberán ser registros distintos para cualquier
+prueba posterior; ausencia de duplicado por spectrum_id no prueba independencia.
+No elegir una fuente/energía por su capacidad de separar verdad y rival.
+
+Cuatro casos se fijan por metadata, no por nuevas observaciones espectrales.
+Registrar instituciones con >=3energías comunes y número de spectrum_id por
+identidad/energía. Más de una institución puede permitir una prueba entre
+fuentes, sujeta a inspección posterior de copia espectral y adquisición.
+Una misma colección usada como plantilla y consulta queda prohibida.
+
+Salidas: curation_summary.json agregado; detalle original en data/ ignorado.
+CPU1<=60s, RAM<2GiB, no reescribir salidas anteriores. Esta etapa sigue siendo
+un censo: no certifica regioisomería, trayectoria causal ni separabilidad.

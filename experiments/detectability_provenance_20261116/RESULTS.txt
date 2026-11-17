@@ -1,0 +1,62 @@
+E06-P0 — censo de procedencia completado; replicas independientes sin certificar
+17 noviembre2026 UTC. No entrenamiento ni experimento de ranking.
+
+Se revisaron cabeceras de144947registros MassBank2026.11, sin leer picos ni
+anotaciones de fragmentos. La preseleccion elegible del censoG0 contiene96093
+registros.93350 tienen los campos de agrupacion completos;2743 carecen de
+alguno. Se usa InChIKey completo, fuente, modelo instrumental, modo, aducto
+y textoexacto de energia:84114grupos, de los que8485tienen al menos dosregistros,
+sumando17721filas. Esos grupos NO certifican replicas independientes.
+
+RESULTADO QUE CONDICIONA E06
+6107grupos multirregistro contienen terminos de reprocesamiento.2360no tienen
+ninguno de los terminos de procedencia buscados.9grupos contienen referencias
+textuales a repeticion;18a fusion/promedio segun los patrones fijos. Tambien
+hay9grupos con al menos dosfechas analiticas distintas. Son pistas de curacion,
+no probabilidades de deteccion ni confirmacion de nuevas adquisiciones.
+
+Se inspeccionaron las lineas que activaron repeticion/inyeccion en registros
+elegibles, sin elegir por picos o rendimiento. Las339menciones de repeticion
+proceden de ISAS_Dortmund y describen promediar fragmentos repetidos a una
+energia. No documentan339inyecciones independientes. Las749menciones de
+inyeccion son descripciones de infusion directa o flow injection; tampoco
+aportan un identificador de adquisicion. Ninguno de los patrones de rawfile,
+filename o scanID aparecio en los campos examinados. Esto no prueba que esos
+metadatos o archivos originales no existan en publicaciones/enlaces externos.
+
+El patron preregistrado de mezcla incluye "averaged", no "averaging". Por
+eso el contador automatico de mezcla no incluye necesariamente las lineas
+ISAS anteriores. Se conserva el contador original y se explicita esta
+limitacion; no se cambia el parser ni se reejecuta para ajustar resultados.
+
+Campos presentes entre los96093elegibles:energia94155,aducto95225,
+fecha analitica428 ySP$SAMPLE40. SP$SAMPLE puede indicar tejido/material,
+no una inyeccion. Las etiquetas de registro y hashes diferentes tampoco
+demuestran independencia. No se inspeccionaron muestras selladas ni se unio
+este censo a verdades de consultas de competencia.
+
+DECISION
+Mantener E06 en curacion de procedencia antes de estimar probabilidades de
+deteccion. La siguiente comprobacion pertinente son los9grupos con fechas
+analiticas diferentes y las publicaciones/archivos originales asociados,
+con el conjunto fijado por metadata. No entrenar una regla de ausencia de
+picos a partir de la mera multiplicidad de filas ni repetir R26 con pesos.
+Esto no cierra E06 ni descarta otras fuentes con replicas documentadas.
+
+VERIFICACION Y RECURSOS
+Parser validado con cabeceras sinteticas: corta antes del primerPK$, no usa
+palabras de PUBLICATION como evidencia de replica y distingue muestra de
+procedencia. Se verificaron tamano/hash del archivo y144947filas de metadata.
+Una corrida completa:25.734375sCPU,104.563spared,354.41MiBmax,unCPU,
+sinGPU,descargas,nube,instalaciones ni gasto. El codigo y protocolo no cambiaron
+despues de la corrida. summary.json guarda contadores, fuentes y hashes.
+data/provenance_hits.jsonl contiene las pistas para curacion y queda local.
+
+Fuente del formato: https://github.com/MassBank/MassBank-documentation/blob/dev/MassBankRecordFormat.md
+
+NOTA POSTERIOR DE CURACION
+AC02 encontro comentarios [Raw Data] con nombres de archivo en registros
+Fiocruz. Esa variante textual no estaba entre los patrones deP0; confirma
+que0coincidencias rawfile/filename no equivale a ausencia global de enlaces
+o nombres de datos originales. No cambia los conteos congelados ni certifica
+replicas. La auditoria de esos12registros pertenece a acquisition_ceiling_20261116.

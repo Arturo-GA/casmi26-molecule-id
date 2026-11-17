@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "failures": [],
+  "upstream": "mathleteutd/casmi26-0-492-test-set-network-rerank",
+  "reported_upstream_score": 0.492,
+  "own_score": null,
+  "validation_note": "Visible execution verifies inference only; no generalization or leaderboard score claimed.",
+  "rows": 400,
+  "processed_molecules": 400,
+  "placeholder_rows": 0,
+  "min_candidates": 25,
+  "max_candidates": 25,
+  "invalid_rows": [],
+  "duplicate_identity_rows": [],
+  "submission_sha256": "9b14de878985a0d41c0b5448cf572a3b47a438c6b5d4d0b36a0d0c99b88ae78f",
+  "source_adaptations": [
+    {
+      "cell": 30,
+      "kind": "explicit_full_visible_mode",
+      "flag": "CASMI_FORCE_FULL_VISIBLE",
+      "before_sha256": "5064b6cd900543abbf28ae18783798f64a7676769260ce2f7c7bfc05a89dedda",
+      "after_sha256": "bfa6511017e3ec3fc58053cd957a8ca8b245111d6cebe00f9eb98a7192a062c5",
+      "old": "IS_RERUN = bool(os.getenv('KAGGLE_IS_COMPETITION_RERUN')) or _sig != '654e030e4173780e945252b4a5adf70b'",
+      "new": "IS_RERUN = bool(os.getenv('KAGGLE_IS_COMPETITION_RERUN')) or _sig != '654e030e4173780e945252b4a5adf70b' or os.getenv('CASMI_FORCE_FULL_VISIBLE') == '1'"
+    }
+  ],
+  "real_hidden_rerun": false,
+  "full_visible_requested": true,
+  "execution_mode": "full_visible",
+  "models": {
+    "public_path": "/kaggle/input/datasets/sanpier/casmi-spectrum-model-v1/casmi_spectrum_model_v1",
+    "second_path": "/kaggle/working/ours_bundle",
+    "public_sha256": "44436b2daec64373e66f9120dd2389c24fc83dd9430ebeeac18e3cb49dcb9642",
+    "second_sha256": "c08d2101154d057890de088be63834eb622468892a3b842512fdc5a65e02ff46"
+  },
+  "neural": {
+    "public": {
+      "rows": 10000,
+      "molecules": 400,
+      "all_neural_ok": true
+    },
+    "second": {
+      "rows": 10000,
+      "molecules": 400,
+      "all_neural_ok": true
+    }
+  },
+  "stages": [
+    [
+      "Sources and RDKit wheel",
+      7.504015207290649,
+      "ok"
+    ],
+    [
+      "Public 0.465 pipeline",
+      9135.244163274765,
+      "ok"
+    ],
+    [
+      "Neural scorer \u0412\u00b7 final lists",
+      88.28274369239807,
+      "ok"
+    ],
+    [
+      "Neural scorer \u0412\u00b7 final lists",
+      89.7193672657013,
+      "ok"
+    ],
+    [
+      "Outside candidates \u0412\u00b7 collect",
+      44.449973583221436,
+      "ok"
+    ],
+    [
+      "Neural scorer \u0412\u00b7 outside candidates",
+      71.52119445800781,
+      "ok"
+    ],
+    [
+      "Consensus and checks",
+      0.019627094268798828,
+      "ok"
+    ]
+  ],
+  "network": {
+    "status": "ran",
+    "molecules": 400,
+    "with_spectra": 391,
+    "edges": 109,
+    "changed_lists": 114,
+    "top1_changed": 3,
+    "lam": 0.35,
+    "tau": 0.6
+  },
+  "external_library": {
+    "molecules": 400,
+    "hits": 0,
+    "promoted": 0,
+    "elapsed_s": 32.7
+  },
+  "physical": {
+    "control_sha256": "7df1a733126de8f9684bf3bc1b39771c9923a81ad699b0bdf2ea29c90b95c5ff",
+    "submission_sha256": "f5c991bb2d438dd988c833ea288be5013de4666f38e7c1d158c792fb2c47e76c",
+    "rows": 400,
+    "changed_rows": 131,
+    "top1_changed": 0,
+    "tail_changed": 0,
+    "adjacent_swaps": 188,
+    "time_budget_exceeded": false,
+    "elapsed_seconds": 16.35,
+    "outcome": "experimental_unvalidated",
+    "baseline": "V2_0.468_user_reported"
+  },
+  "merge": "applied",
+  "mass": {
+    "status": "on",
+    "molecules": 400,
+    "candidates": 10000,
+    "penalised": 1713,
+    "beyond_5ppm": 1114,
+    "lists_touched": 238
+  },
+  "mass_lead": {
+    "status": "ran",
+    "leader_moves": 0
+  },
+  "disabled_by_original_recipe": [
+    "PROVENANCE",
+    "RR8"
+  ]
+}

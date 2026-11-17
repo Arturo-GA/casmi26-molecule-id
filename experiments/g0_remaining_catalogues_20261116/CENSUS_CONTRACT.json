@@ -1,0 +1,152 @@
+{
+  "created_utc": "2026-11-17T02:02:03.104934+00:00",
+  "source_columns": [
+    {
+      "source": "engine2_coconut",
+      "label": "assets",
+      "file_name": "coconut-casmi26-candidates/coco_meta.pkl",
+      "columns": [
+        "keys"
+      ],
+      "roles": [
+        "C"
+      ]
+    },
+    {
+      "source": "engine2_pubchemlite",
+      "label": "assets",
+      "file_name": "casmi26-pubchemlite-cc0-candidate-fingerprints/pubchemlite_meta.pkl",
+      "columns": [
+        "keys"
+      ],
+      "roles": [
+        "C"
+      ]
+    },
+    {
+      "source": "engine2_bio",
+      "label": "assets",
+      "file_name": "casmi-chebi-lmsd-structures/bio_meta.pkl",
+      "columns": [
+        "keys"
+      ],
+      "roles": [
+        "C"
+      ]
+    },
+    {
+      "source": "engine2_bio_parquet",
+      "label": "assets",
+      "file_name": "casmi-chebi-lmsd-structures/bio_structures.parquet",
+      "columns": [
+        "inchikey14"
+      ],
+      "roles": [
+        "C"
+      ]
+    },
+    {
+      "source": "base_pool",
+      "label": "assets",
+      "file_name": "casmi26-v2-pool/pool_meta.parquet",
+      "columns": [
+        "key"
+      ],
+      "roles": [
+        "C"
+      ]
+    },
+    {
+      "source": "base_train_structs",
+      "label": "assets",
+      "file_name": "casmi26-v2-pool/train_structs.parquet",
+      "columns": [
+        "inchikey14",
+        "key",
+        "rawkey"
+      ],
+      "roles": [
+        "C",
+        "T_visible_exposure_only"
+      ]
+    },
+    {
+      "source": "natural_products",
+      "label": "np",
+      "file_name": "natural_products.parquet",
+      "columns": [
+        "ik14",
+        "scorer_key"
+      ],
+      "roles": [
+        "C"
+      ]
+    },
+    {
+      "source": "natural_product_joins",
+      "label": "np",
+      "file_name": "candidate_joins.parquet",
+      "columns": [
+        "ik14",
+        "scorer_key"
+      ],
+      "roles": [
+        "C"
+      ]
+    },
+    {
+      "source": "external_coverage",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_structure_coverage.parquet",
+      "columns": [
+        "scorer_key"
+      ],
+      "roles": [
+        "C",
+        "L_accessible"
+      ]
+    },
+    {
+      "source": "external_sid_links",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_scorer_sid_links.parquet",
+      "columns": [
+        "scorer_key",
+        "library_key"
+      ],
+      "roles": [
+        "C",
+        "L_accessible"
+      ]
+    },
+    {
+      "source": "external_quality",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_record_quality.parquet",
+      "columns": [
+        "scorer_key"
+      ],
+      "roles": [
+        "C",
+        "L_accessible"
+      ]
+    },
+    {
+      "source": "external_additions",
+      "label": "np",
+      "file_name": "external_reference_spectra/external_candidate_additions.parquet",
+      "columns": [
+        "scorer_key"
+      ],
+      "roles": [
+        "C",
+        "L_accessible"
+      ]
+    }
+  ],
+  "script_sha256": "bdefb736b7061812d05be3b85efa89e492e98fbdbdfcdefce5251cf6c47b298a",
+  "protocol_sha256": "4137d7763baa13d243cf4f5f1ba7dbbf0be0567b80ead1be9e413c20ceef677b",
+  "amendment_sha256": "165d280c8e611d15bd286fd1b99ec7cfbf1d1cb9191ed914a55b69d91374bea8",
+  "provenance_sha256": "6d50796dbae3256cb707315c9776bec10ee75996e778afd6380503b4913d91c9",
+  "schema_sha256": "b28835e9b36a06bcb6445a6887cc2acb279763404f74e1895334bb8541cb0699"
+}

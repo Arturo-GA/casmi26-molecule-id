@@ -1,0 +1,24 @@
+E06-P1 — curacion de los grupos con fechas analiticas distintas
+Fijado despues del censoP0, antes de recuperar sus registros/publicaciones.
+
+Seleccion: TODOS los9grupos comparables deP0 con>=2fechas analiticas distintas.
+Misma elegibilidad, InChIKey completo, fuente, instrumento, modo, aducto y
+energia textual. No seleccionar grupos por molecula, estructura, pico o score.
+Reconstituirlos desde las mismas cabeceras; verificar conteo9y las fuentes.
+No cambiarP0: su protocolo/codigo/summary permanecen congelados.
+
+Leer cabeceras hasta primerPK$, sin picos ni anotaciones de fragmentos. Para
+estos grupos solamente conservar fechas, comentarios, referencias bibliograficas,
+enlaces de muestra, metodo/adquisicion y procesamiento en data/ ignorado.
+No usarSMILES/verdades nuevas, entrenar, calcular detectionfrequencies o evaluar.
+Comprobar si fechas corresponden a mediciones distintas y si hay identificadores
+de inyeccion/archivo, fusion, reprocesamiento o referencias compartidas. Una
+fecha diferente sola no certifica adquisicion independiente. Si metadata es
+insuficiente, reportar desconocido y proponer la fuente primaria exacta.
+Las publicaciones o enlaces externos se consultan por lectura cuando hagan
+falta; no descargar grandes raw ni incorporar datos nuevos por este protocolo.
+
+Recursos: unCPU,<180sCPU,<600spared,RSS<1900MiB,derivados<10MiB,0GPU,0USD.
+Pruebas de consistencia: el agrupamiento reproduceP0, todos los9grupos elegidos,
+>=2fechas porgrupo, ninguna lineaPK$ conservada, referencias/campos sin inferir
+datos ausentes. Guardar hashes, metadatoscompactos y registro de decision.

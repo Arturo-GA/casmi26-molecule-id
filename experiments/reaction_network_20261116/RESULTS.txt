@@ -1,0 +1,103 @@
+SL04/E03 — relaciones utiles con oraculo; sin ganancia de la red inferida
+2026-11-16. Panel retrospectivo67/1820productos ya observado en SL01.
+
+DECISION: NO_GO_INFERRED. No entrenar una red grande ni cambiar0.6/0.35 para
+rescatar esta prueba. Un techo privilegiado mejora6primeros, pero las relaciones
+correctas no aparecen en el grafo inferido. No es una mejora de Kaggle/B*.
+
+RESULTADOS EN EL MISMO POOL COMPLETO
+Brazo                                   Top1 Top25 MRR25
+LOCAL                                    2    15   0.074479
+MORGAN controlN1c adaptado                 2    15   0.074479
+PARENT exacto sin sitio                   2    15   0.074479
+SITE exacto padre+sitio                    2    15   0.074479
+SITE_FOREST                               2    15   0.074479
+Anclas perfectas, grafo inferido           2    15   0.074479
+Anclas25%corrompidas, grafo inferido        2    15   0.074479
+
+Oracle relaciones correctas+anclas: todos los niveles preespecificados
+Fraccion elegible   Anclasglobales  Objetivosconanclautil  Top1 Top25 MRR25
+10%                       2                0              2   15   0.074479
+25%                       5                3              5   16   0.116933
+50%                       9                3              5   16   0.116933
+100%                     18                6              8   16   0.148774
+Anclas por hash fijo; cadaobjetivo excluye a si mismo y su identidad. El oracle
+de relaciones usa la verdad del objetivo para proporcionar la relacion, por
+lo que NO es desplegable. Solo ancla respuestas que ya estan en el pool.
+
+QUE LIMITA LA RED
+El censo sin labels encontro52aristas quimicas POTENCIALES entre candidatos,
+con componentes13/13/3/3/2 y33consultas aisladas. Las1816candidatas de firmaunica
+y4multifirma se conservaron. Firma=padrecanonico+carbono acilo marcado; AA distinta.
+Las31triangulaciones y rango23de ese grafo potencial son topologia, no aciertos.
+
+El grafo espectralN1c fijo tiene SOLO5aristas entre7consultas y ya es un bosque.
+Las relaciones correctas del oracle son SOLO3pares disjuntos; NINGUNO de esos
+3pares esta entre las5aristas inferidas. Tres aristas inferidas si admiten
+relaciones entre candidatos posibles, pero no entre las respuestas verdaderas.
+Mejorar las anclas dentro de ese grafo no recupera los tres pares que faltan.
+No se midio una ganancia debida a ciclos. La igualdad de firma sola es transitiva;
+AA_distinta no lo es (A-B-A), y4candidatas tienen varias firmas. No se afirma
+equivalencia del sistema completo con un arbol ni se resolvio un CSP global.
+
+NULLS: GLOBALMENTE DISTINTOS, INEFICACES EN LAS ARISTAS USADAS
+270bloques permitian permutar557/1820candidatas en24/67consultas, conservando
+query,padre,AA,formula,masa,grafo,grado y polaridad. Por semilla cambiaron253–329
+candidatas de19–22consultas; los19mapeos globales son distintos.
+Pero alteraron CERO de1960compatibilidades candidato×top5vecino efectivamente
+usadas (15compatibilidades reales no nulas), en CEROaristas. Con todas las
+anclasoracle: CERO de1368compatibilidades usadas (14no nulas). En ambos casos
+el sitio permutado no incide sobre estas aristas. Todos los nulls producen un
+solo ranking distinto entre si y la misma metrica. NO son19pruebas causales
+informativas, ni evidencia de que el sitio sea inutil en otros grafos.
+Contabilidad reproducible posterior sin recalcular rankings: audit_outputs.py.
+
+CAMBIOS Y DANOS
+SITE/PARENT cambian2listas y unlider incorrecto; MORGAN cambia7listas y unlider
+incorrecto. Ningun brazo inferido gana o pierde unTop1correcto respecto aLOCAL.
+El oracle100% rescata6casos, sin dano:2del estratoC3esteroides y4del diagnostico
+historico de cosenos>1. Los11otrosC3 y32controles permanecen sin respuesta en
+su pool; ninguna relacion puede recuperar una estructura que no esta propuesta.
+
+Rescates SOLO del oracle de relaciones, rangoLOCAL->rangooracle100%:
+R10Q_341aadd2633c1aa61694 35->1   historico coseno>1
+R10Q_65a9f3d9fae16d08a20f 18->1  historico coseno>1
+R10Q_65b04a7d752eebf0e33f 2->1   C3esteroide
+R10Q_b12bd8a65e0d71a2a16d 10->1  historico coseno>1
+R10Q_e3c9590b807f47133d74 6->1   C3esteroide
+R10Q_f70f40904e5ec0119d5d 5->1   historico coseno>1
+Son tres pares, no seis familias independientes;35->1 es el unico rescateTop25.
+Con multifirmas, la compatibilidadoracle es existencial por vecino, no una
+certificacion de que una unica firma satisfaga globalmente todas las aristas.
+
+ALCANCE Y VALIDACION
+N1c se adapta al pool completoClaude y rankinglocal1a1SL01, no al top25/B*.
+Mismo grafo/pool/base y0.35en MORGAN/PARENT/SITE; vistas fusionadas por aducto,
+top120,cos>=0.6,>=6matches,tolerancia0.0101. Ningun tuning despues del resultado.
+Predicciones inferidas congeladas antes de reasociar respuestasR10; todos los
+oraculos separados y reportados. Casos ya conocidos: no evaluacion ciega.
+Anclas propias excluidas;0identidadesverdadduplicadas. Pruebas de firma simetrica,
+α/γdistintas,tautomeria,asignacion1a1,pool/slots25,ancla sintetica que promueve
+rank2 y contraejemplo de cierrede masa sin relacion quimica:PASS.
+Se verificaron6hashes de artefactos congelados y todas las permutaciones.
+
+RECURSOS Y REPRODUCCION
+Censo145.640625sCPU/232.313spared,59.707MiB. Scoring2.296875sCPU/2.532spared,
+133.977MiB. Auditoria posterior0.828125sCPU; RSSauditoria no medido.
+TotalE03hastaesteinforme148.765625sCPU; unCPU, sinGPU/nube/gastos. Sin fallos,
+reservas nuevas, modelosretirados, escritura compartida o git.
+Desde la raiz, con datos locales originales:
+.venv\Scripts\python.exe -B -X utf8 experiments\reaction_network_20261116\census.py
+.venv\Scripts\python.exe -B -X utf8 experiments\reaction_network_20261116\run.py
+.venv\Scripts\python.exe -B -X utf8 experiments\reaction_network_20261116\audit_outputs.py
+results/: census,chemistry_inventory,spectral_graph,permutation_audit,
+inferred_predictions,oracle_predictions,oracle_metadata,metrics,per_query,
+summary,VERIFICATION,manifest y freezes. Fuentes/codigo/protocolos hasheados.
+SummarySHA256:7f670232d2639edd9bec72aae62673b0c519297214cc05eed8eaf600c599b89c
+InferidasSHA256:35e7c68cf5221f8bc775248ae333a8784688b9487ace5ee2609f24fab67c7bfe
+OracleSHA256:126be6cf590f46ff00c5716cc5062c6b5c0747274157a9a0348571071f00abeb
+
+Los inventarios completos y rankings/scores repetidos de todos los brazos
+permanecen locales, excluidos deGit mediante.gitignore. Se publican protocolos,
+codigo, hashes, grafo, bloques de permutacion, metricas, rangos por consulta y
+verificaciones compactas para conservar la trazabilidad sin duplicar esos datos.

@@ -1,0 +1,37 @@
+SL04 / E03 — contraste con la red de la base pública congelada
+Lectura estática de la celda21 de selected_source del notebook N-1c, APIv7.
+Archivo: submissions/public_best_20261116/selected_source/
+casmi26-0-492-test-set-network-rerank.ipynb.
+
+La base forma espectros por molécula/aducto H+ o H−, fusiona las vistas por
+máximo de intensidad en bins de0.01Da y retiene120picos tras excluir la zona
+de precursor. Construye aristas por coseno modificado greedy uno a uno, con
+al menos6coincidencias y similitud>=0.6. Para cada candidata combina similitud
+Morgan con los cinco primeros candidatos del vecino, ponderados por rango
+y por la cuarta potencia de la similitud espectral. Reordena sólo25candidatos
+con z(-log(rango))+0.35*z(evidencia de vecinos).
+
+No impone una edición localizada ni comprueba que dos caminos compartan el
+mismo sitio molecular. Tampoco crea una estructura ausente de las25propuestas.
+La prueba E03 debe separar semejanza de vecinos de compatibilidad de una
+transformación química concreta. Comparar mismo pool, mismo grafo espectral
+y misma puntuación local reduce diferencias ajenas a esa hipótesis.
+
+Si el control reproduce la idea N-1c con candidatos Claude o una asignación
+espectral distinta, llamarlo adaptación del control, no evaluación de B*
+completo ni réplica de su score. Un oráculo de anclas/relaciones sólo mide un
+techo; excluir el objetivo y cualquier duplicado de su identidad como anclas.
+
+La igualdad delta(A,B)+delta(B,C)=delta(A,C) es algebraica para cualquier
+trío de masas. Un ciclo informativo debe imponer además compatibilidad de
+composición, grafo, sitio o correspondencia de fragmentos; no contar esa suma
+como descubrimiento. Una permutación de sitios manteniendo el grafo conserva
+grado/masa/polaridad, pero debe describirse como permutación de compatibilidad,
+no como una red aleatoria universal ni como p-valor calibrado.
+
+La localización por alineamientos con picos desplazados tiene antecedentes
+en ModiFinder. Ese trabajo aborda una modificación y reconoce esa limitación;
+su resultado no establece ganancia ni cumplimiento en CASMI. Nuestra prueba
+debe medir lo que añade la relación entre sitios respecto del control local.
+Fuente primaria: https://pmc.ncbi.nlm.nih.gov/articles/PMC11540723/
+Base pública: https://www.kaggle.com/code/mathleteutd/casmi26-0-492-test-set-network-rerank

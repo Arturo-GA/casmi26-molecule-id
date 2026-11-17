@@ -1,0 +1,76 @@
+G0-B3 — Exact attached metadata catalogue census
+17 Nov 2026 UTC. G0 NOT PASSED.
+
+RESULT
+Of the same21 identities remaining after PubChem main/delta/growth and both
+target-key representations, ONE is present in both exact PubChemLite and exact
+ChEBI/LIPID MAPS. These are overlapping hits, not two different exclusions.
+The Parquet and pickle ChEBI key/SMILES sequences agree exactly, including row
+order. The hit exists under both target raw and local-metric representations.
+
+Combined original112:92 have a match in the successive filters;20 remain
+partial absences. Do not call those20 novel structures, a valid evaluation
+panel, or proven C/T/L-natural exclusions.
+
+SOURCE COUNTS (rows, new target identities found)
+Engine2 COCONUT exact v9:436389,0.
+Engine2 PubChemLite exact v9:385760,1.
+Engine2 ChEBI/LIPID MAPS exact v9:98433,1 (same identity as preceding source).
+ChEBI Parquet:98433,1 (exact key+SMILES parity with pickle; not another source).
+Main pool exact v9:710701,0.
+train_structs exact v9:275810,0 across inchikey14/key/rawkey aliases.
+NP table exact v10:153964,0 across ik14/scorer_key.
+NP joins v10:153964,0; both identity columns equal table rows exactly.
+External accessible structure coverage:782,0.
+External scorer/library links:782,0;110 library_key values are null.
+External record quality:1384,0.
+External candidate additions:84,0.
+All12 data-file results, columns, roles and hashes are in summary.json.
+
+PROVENANCE
+19 files selected before download:12 identity data files and7 JSON manifests.
+Total original file bytes159081545; final ignored data storage159102851bytes.
+Source versions: dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets v9;
+dmitriigluzdov/casmi26-natural-product-knowledge-table v10.
+All19 match the actual base v1 mounted-input receipt in size and recorded hash:
+17 complete SHA256; coco_meta and pool_meta only 4MiB head+4MiB tail mount hash.
+Full local download hashes exist for all19. No claim of historical .492 parity.
+
+The downloader stopped at a published-manifest assertion before any target
+matching. TECHNICAL_AMENDMENT_01 records two manifest basename lookup conflicts
+and four dated NP hashes that differ from actual current files. The independent
+mounted receipt resolves actual-run provenance; old published hashes are still
+reported as mismatches. No redownload or target-dependent source change.
+
+SAFETY AND VALIDATION
+Metadata pickles were opcode-inspected and read with an explicit primitive/
+NumPy whitelist; no unrestricted pickle.load, dynamic import, persistent IDs
+or extension references. No model, spectrum array, label reserve or new example
+was loaded. One logical CPU, 2GiB process commit limit; identity scan9.09375s CPU,
+9.328s wall. Peak process memory is recorded in summary.json. GPU0; cloud$0.
+Per-identity output is ignored data/target_membership_remaining_catalogues.parquet,
+SHA256 b0c143cd87f863ccf6c8b83544b6f8188a21d0852d6b543181ef94680629a666.
+
+WHAT REMAINS OPEN / NEXT EXACT DEPENDENCIES
+1. Canonical identity closure: queries used source stored aliases and target
+   raw/local-metric keys. Full source-SMILES canonicalization was not performed.
+   The105875489-row PubChem v13 tier still has only raw-key membership checked;
+   pc_smiles.npy is5520120190bytes, outside this500MB cap. Need a traceable
+   canonical index or an explicit larger-budget streaming plan, not inference
+   from missing raw keys. NP has scorer_key aliases already included here.
+2. Exposure T: hashes of model weights and no hit in visible train_structs
+   cannot establish teacher/synthetic/pretrained training absence. Audit source
+   training/exclusion manifests for the public scorer/v80, FPNet, rankers,
+   ICEBERG/GLACIER; unavailable records mean UNKNOWN, never passed.
+3. Remaining attached-universe scope: sanpier/catalogue-experiment-saner has
+   identity_map.json reportedly18702350bytes, but it accompanies public panels/
+   labels. No file was opened or downloaded here. Establish an approved
+   curator-only identity extraction contract and exact version/hash before any
+   such exclusion pass; do not consume panel labels or create examples.
+4. Existing MassBank/extlib local indices were part of the prior8-source raw
+   union. Their exact attachment-byte parity and complete canonical aliases
+   still require a source-specific check; this receipt covers only the five
+   inherited dataset groups, not all ten attachments.
+
+No candidate generation, predictions, ranking, validation panel, training,
+notebook push, competition submit or git operation was performed.

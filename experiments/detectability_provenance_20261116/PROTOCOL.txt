@@ -1,0 +1,56 @@
+E06-P0 — procedencia de repeticiones experimentales, antes de modelar ausencias
+17 noviembre2026 UTC. Protocolo previo al nuevo censo de cabeceras.
+
+OBJETIVO
+Determinar si el MassBank2026.11 ya descargado contiene metadatos que permitan
+buscar replicas experimentales independientes para E06. Varias filas, varios
+espectros o varios IDs de una molecula no certifican independencia. No calcular
+scores, frecuencias de presencia de picos ni probabilidades de deteccion.
+
+FUENTES FIJAS Y ALCANCE
+Archivo data/external/massbank202611_census/MassBank-data-2026.11.zip,
+249795019bytes, SHA2564e755a67608d86a5be13ade32da4d388da8c1380ee5f53556777bb8d6639766b.
+curator_metadata.parquet del censo previo: solo record_path, raw_inchikey,
+source y preliminary_metadata_usable. No elegir registros por resultados o
+por las21candidatas de novedad. No abrir datos de reservas ni unir a etiquetas.
+Leer cabeceras hasta el PRIMER campo PK$, sin picos ni anotaciones de fragmentos.
+No utilizar SMILES, nombres de compuestos o referencias exactas como features.
+
+METODO FIJO
+Contar metadatos en todos los registros del censo previo, separados para la
+preseleccionMS2 con licencia/metadatos elegibles. Preservar el sentido preliminar
+de esa elegibilidad; no constituye auditoria final de licencia/procedencia.
+Campos: fuente, instrumento/modelo, tipo, modo, aducto, energia textual exacta,
+fecha analitica, campos de muestra y comentarios/procesamiento.
+Solo para conteos de repeticiones potenciales, agrupar registros elegibles por
+InChIKey COMPLETO publicado, fuente, instrumento/modelo, modo, aducto y energia
+textual exacta, todos presentes. Mantener estereo/isotopos; no normalizacion
+de tautomeria ni agrupacion por formula o semejanza. Un grupo de>=2registros es
+multirregistro comparable en estos campos, NO una replica independiente.
+
+Buscar terminos de procedencia solo en COMMENT, MS$DATA_PROCESSING, SP$ y
+AC$MASS_SPECTROMETRY:DATE: replicate/repeated, injection, raw file/filename,
+scan ID/number, merge/composite/averaged, reanalyz/reanalyse/reprocess.
+Conservar tag/linea de los hits solo en data/ privado de curacion. Los terminos
+son pistas textuales con falsos positivos, no certificacion de independencia.
+Las referencias bibliograficas no entran en esa busqueda. SP$SAMPLE puede ser
+tejido o celula; no tratarlo como identificador de inyeccion por defecto.
+Contar grupos con terminos de replica, rawfile o mezcla, y fuentes respectivas.
+Si falta procedencia inequívoca, E06 queda pendiente de curacion; no entrenar
+un modelo que interprete ausencia de pico como ausencia quimica.
+
+CONTROLES Y LIMITES
+Casos sinteticos del parser: parar antes de PK$ANNOTATION/PK$PEAK, no detectar
+replicas por palabra en PUBLICATION, distinguir muestra generica de rawfile,
+detectar registro fusionado. Informar exactitud de grupo limitada a metadatos;
+no afirmar réplicas por hashes o IDs distintos. No contraste cientifico de
+predicciones y no p-valores en este censo.
+Un CPU por afinidad, <180sCPU, <600spared, RSS<1900MiB; datosderivados<100MiB.
+SinGPU,descargas,nube,instalaciones ni gasto. No modificar censoG0/fuentes.
+Guardar codigo/protocolo/hasharchivo/hashmetadata, fecha, limites, contadores,
+conteosagrupados, runtime ydecision. Detener sin sobrescribir si salida existe.
+
+FORMATO PUBLICADO CONSULTADO
+MassBank distingue comentarios de fusion y SP$SAMPLE describe material de la
+muestra; el esquema no convierte cada ACCESSION en una adquisicion independiente.
+https://github.com/MassBank/MassBank-documentation/blob/dev/MassBankRecordFormat.md

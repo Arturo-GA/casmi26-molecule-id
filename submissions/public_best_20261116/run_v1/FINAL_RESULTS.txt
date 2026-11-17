@@ -1,0 +1,31 @@
+B* — Base v1 completed and independently validated
+Kernel: jarturo/casmi26-public-0-492-base-full-visible-audit
+Status observed COMPLETE at2026-11-17T01:50:07.995009+00:00; failure_message empty.
+One status request in this authorized check; no rerun, push or competition send.
+
+Selective download:12 small audit/report/submission files,589281bytes total.
+No model weights. The earlier list-files API size fields are unverified;
+actual file sizes and SHA256 are in final_audit_downloads.json.
+
+Remote final audit passed with all required stage receipts. Local independent
+validation also passed:400 unique IDs in the exact sample order, test ID set
+equal,25 candidates each,10000 candidates parse/canonicalize with RDKit2026.03.3,
+9880 unique exact SMILES across all lists,0 placeholder rows,0 duplicated
+InChIKey14 rows and0 duplicated key+non-H-composition rows.
+Both real neural scorers processed10000 rows/400 molecules according to their
+receipts, with distinct checkpoint hashes and all_neural_ok=true.
+All7 outer stages completed. Network:109 edges,114 changed lists,3 changed
+leaders; external overlay0hits is a legitimate completed result.
+
+Independent validator CPU56.890625s, peak working set122748928bytes, CPU1.
+Submission SHA256:
+9b14de878985a0d41c0b5448cf572a3b47a438c6b5d4d0b36a0d0c99b88ae78f
+Payload SHA256:
+4afe98971549fdc3bd32d298dd4a6d1a364bccf5723cc3969e4568bfa26215f1
+
+This validates visible inference/output engineering only. Own hidden score
+remains null;0.492 is the upstream notebook's reported public score, not our
+measured score. Current mounted hashes do not prove historical score parity.
+RUN_STATUS counters research_experiments_implemented/launched=0 apply only to
+this base notebook, not local research campaign SL01-SL04. Quota was not
+refreshed by this closeout. Final artifacts and full checks:FINAL_VALIDATION.json.

@@ -1,0 +1,29 @@
+Pre-census provenance reconciliation; no targets have been matched yet.
+17 Nov 2026 UTC.
+
+download_selected.py downloaded the 19 preselected files and then stopped at
+its historical-manifest assertion. Preserve script and original receipts.
+No further download is needed. The first failure was an overly broad basename
+lookup for MANIFEST.json that collected unrelated nested manifest hashes.
+Additionally, four NP files differ from SHA256 values in dated source JSONs:
+natural_products, candidate_joins, external_structure_coverage and
+external_candidate_additions. Do not claim those historical hashes verified.
+
+New independent evidence became available: our base v1 completed, and its
+v43_mounted_input_hashes.json inventories the exact mounted input bytes.
+All19 downloaded files have equal sizes and the recorded mount hash:
+17 complete SHA256 matches; coco_meta.pkl and pool_meta.parquet match the
+documented 4MiB head +4MiB tail hash, not complete mount SHA256.
+Complete local download hashes remain recorded for all19.
+
+Resume metadata census only after reconcile_provenance.py verifies each
+selection against that actual-run receipt. Also record exact-name published
+hash matches/mismatches/unavailable as secondary evidence, without treating
+dated manifests as pins for a newer file. For generic MANIFEST.json, avoid
+basename matching; use full dataset-relative path only and report unavailable
+when no unambiguous entry exists.
+
+This is provenance correction, not changed targets, key normalization, scan
+rules, thresholds or source selection. It confirms our actual visible-run
+mounts at stated hash strength; it does not prove the historical .492 run used
+these bytes. All other protocol caps and C/T/L limitations remain unchanged.
