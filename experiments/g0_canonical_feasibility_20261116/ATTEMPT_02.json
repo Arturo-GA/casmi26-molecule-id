@@ -1,0 +1,10 @@
+{
+  "stage": "read_only_public_metadata",
+  "status": "technical_output_failure",
+  "error_type": "AttributeError",
+  "reason": "The hash helper expects pathlib.Path; __file__ was passed as str when assembling the metadata output. Metadata calls succeeded; no dataset body was requested.",
+  "wall_seconds_tool": 2.730696,
+  "dataset_body_bytes_received": 0,
+  "target_rows_read": 0,
+  "fix": "Wrap __file__ with Path; no scientific rule or selection changed."
+}

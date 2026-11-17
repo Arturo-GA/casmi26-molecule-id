@@ -1,0 +1,53 @@
+G0-C1 — Factibilidad de acceso selectivo canónico, antes de datos de candidatos
+17 noviembre 2026 UTC. Sólo procedencia/schema/acceso; no membresía ni scores.
+
+Objetivo: comprobar si el PubChem principal v13 puede consultarse por rangos
+sin descargar pc_smiles.npy (5.52GB) ni canonicalizar105.9M estructuras. El
+notebook usa mass ordenada, offsets N+1 y bytes de SMILES; verificar contrato
+y viabilidad de lectura. No inferir exhaustividad química del uso searchsorted.
+
+Fuentes: código fuente local B* mathleteutd/casmi26-0-492-test-set-network-rerank,
+versión7; recibo de su reproducción local v1 v43_mounted_input_hashes.json;
+API pública del dataset dmitriigluzdov/casmi26-pubchem-popularity-prior v13.
+Metadata API y pequeños manifiestos/build scripts explícitamente seleccionados
+por nombre/tamaño antes de descarga. Nada de pesos, paneles, predicciones,
+identity_map del catálogo saner ni reservas. No abrir los20targets; no imprimir
+claves, fórmulas, masas ni SMILES de candidatos. No se crean ejemplos.
+
+Primera prueba: ApiDownloadDatasetRequest de un solo archivo, versión13, para
+casmi26-pubchem-tier/{pc_mass.npy,pc_off.npy,pc_smiles.npy}. Las URLs firmadas
+sólo viven en memoria: no imprimir/guardar URL ni credenciales. HTTP GET stream
+con Range bytes0-1023, Accept-Encoding identity, timeout15/45. Exigir206,
+Content-Range exacto y total igual a inventario/recibo; ETag estable entre lecturas.
+Si llega200 o rango/tamaño inesperado, cerrar respuesta SIN consumir el cuerpo.
+Nunca dejar que un Range ignorado descargue el archivo entero. Máximo1024bytes
+de cuerpo por probe inicial; leer1025 como detector de exceso y detener.
+Parsear sólo header NPY con numpy.lib.format/allow_pickle=False; no pickle.
+Registrar dtype/shape/offset, memoria Fortran, bytes esperados y hashes del
+fragmento. No se interpretan como estructuras los bytes posteriores al header.
+
+Si Range es correcto, comparar 4MiB iniciales +4MiB finales contra el hash
+head+tail del recibo montado v1, tras verificar en código su algoritmo exacto.
+Tres archivos =>24MiB de cuerpo; no es hash completo ni prueba criptográfica
+del medio del archivo. ETag/tamaño/versión y checksum publicado, si existe,
+son trazabilidad complementaria; registrar qué queda sin demostrar.
+Lecturas técnicas opcionales posteriores requieren enmienda específica antes
+de acceso: sólo offsets/masas de filas fijas, sin targets ni canonicalización.
+
+Presupuesto: CPU1<=600s total, memoria<2GiB; bytes de cuerpo nuevos acumulados
+<=100,000,000 y almacenamiento nuevo<=100,000,000. Esta fase presupone<30MiB.
+Registrar cada petición sin URL firmada, rango, status, tamaño, hash y recursos.
+Conservar fallos; no retries que salten controles. No GPU/nube/pagos/git.
+
+Identidad: leer implementación local RemoveStereo/tautómero/InChIKey14 y builder
+del índice. Igualdad de clave14 puede ignorar isotopía/protonación; por tanto
+masa exacta de un único protómero no es condición necesaria demostrada para
+toda equivalencia. Filtrar20ventanas y no hallar nada NO cierra ausencia global
+sin un contrato suficiente acreditado. Nunca usar top1000/prior/cap de candidatos
+del scorer para un censo. Toda ventana autorizada debe recorrerse completa;
+truncación/timeouts/canonicalización no completa producen UNKNOWN.
+
+Entrega: ruta selectiva viable o bloqueo concreto de schema/acceso/semántica;
+coste estimado y siguiente paso acotado. No investigación abierta indefinida,
+no declarar G0passed ni C/T/Lnatural. La implementación curadora posterior,
+si procede, conserva targets opacos y sólo exporta agregados/hashes.

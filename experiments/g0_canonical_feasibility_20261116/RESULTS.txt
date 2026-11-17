@@ -1,0 +1,83 @@
+G0-C1 — Acceso selectivo viable; ausencia canónica todavía no cerrada
+17 noviembre 2026 UTC. Cero targets leídos, cero scores/modelos/fingerprints.
+
+Se verificó una ruta técnica que evita descargar5.52GB de SMILES. Los9GET
+parciales respondieron206 con Content-Range/longitud exactos y ETag estable.
+Los hashes4MiB inicial+4MiB final de los tres archivos coinciden con el recibo
+de montaje de la reproducción B*v1. Esto verifica esos extremos y la versión
+consultada, no un SHA256 completo de los cuerpos que no se leyeron.
+
+Archivo                 dtype     shape          header     bytes archivo
+pc_mass.npy             <f8       105875489      128        847004040
+pc_off.npy              <i8       105875490      128        847004048
+pc_smiles.npy           uint8     5520120062     128        5520120190
+
+La API v13, README y fuente B* declaran mass ordenada y offsets/SMILES alineados.
+Se puede hacer búsqueda binaria remota, recuperar TODOS los offsets de una
+ventana y sólo sus bytes SMILES. No se utilizará top1000/prior/cap del scorer
+para un censo. El original builder de pc_mass y su invariancia bajo identidad
+de evaluación no quedaron acreditados: la masa raw no sirve por sí sola para
+certificar ausencia global. La clave14 omite capas de isotopía y protonación.
+Referencia primaria: https://www.inchi-trust.org/technical-faq/ ,13.1–13.2.
+El helper local no aplica Uncharger ni FragmentParent; no se añadieron tales
+operaciones ni se enumeraron variantes de targets.
+
+RUTA MEJOR IDENTIFICADA: COMPOSICIÓN PESADA, SIN H/CARGA/ISÓTOPOS
+INDEX.json y fingerprint_index.py permiten leer columnas RAW independientes:
+ no hace falta descomprimir fingerprints ni llamar .get() del loader externo.
+ diccionario:2844546 stringsS64,182050944bytes;
+ formula_ids:202partes contiguas,uint32,423501956bytes;
+ status:uint8 separado,105875489bytes.
+Diccionario+IDs son605552900bytes; añadiendo status,711428389bytes. Las405
+regiones metadata están dentro de sus contenedores y no se solapan con las
+regiones word_mask/word_off/words. FORMULA_RANGE_PLAN.json contiene rangos,
+filas, dtypes y hashes de contenedores declarados; no se leyó ningún payloadFP.
+Un índice inverso fórmula->filas no es necesario: tras leer el diccionario,
+un scan streaming de la columnaIDs permite recuperar TODAS las filas de las
+composiciones pesadas de interés, sin depender de la masa ni estado de H.
+
+CONTRATOS PENDIENTES
+La composición pesada es un prefiltro químicamente necesario bajo conservación
+de todos los componentes y el contrato métrico, con la salvedad habitual de
+colisiones del hash. El obstáculo práctico no se reduce a esa salvedad:
+FORMULA_COUNTS documenta RDKit2026.03.3 CalcMolFormula, separateIsotopes=False,
+carga incluida y14410 fallos de parseo, pero describe pc_formula_isomers.npy.
+FILE_DESCRIPTIONS declara empaquetado sin pérdida de fórmula/status del tier;
+MANIFEST_FP_V1 fija hashes de INDEX y contenedores y declara validación completa
+del publicador. No se encontró un builder/enlace explícito por fila que pruebe
+que el diccionario empaquetado tiene exactamente aquella definición y orden.
+La forma/tamaño/loader o una muestra no demuestran esa asociación global.
+
+El siguiente censo debe conservar toda entrada vacía, no interpretable, que
+ocupe64bytes sinNUL, IDs fuera de rango y status!=0 como excepción: comprobar
+su SMILES o devolver UNKNOWN; nunca descartarla para fabricar ausencia. Un
+ID fuera de rango o layout roto puede exigir abortar la fuente. Respetar la
+misma implementación/pin métrico; enumeración de tautómeros truncada no es
+prueba de que se agotaron equivalentes. No cambiar límites para salvar casos.
+Incluso un cierre condicionado del tier principal no cierra delta/growth ni
+el resto de C/T/L. Los20 candidatos permanecen ausencias parciales, no un panel
+naturalmente nuevo ni G0passed.
+
+DECISIÓN Y SIGUIENTE PASO ACOTADO
+Avanzar sólo a un protocolo separado de diccionario y censo de anomalías,
+después decidir scanIDs/status y recuperación de SMILES. Root autorizó esa
+siguiente fase en g0_formula_census_20261116 con presupuesto nuevo; no se ha
+iniciado aquí. Leer primero182MB de diccionario, sin targets expuestos; no
+descargar automáticamente711MB antes de verificar semántica y excepciones.
+Positivos finales pueden comprobarse con el SMILES original; negativos siguen
+condicionados al contrato/alineación del índice hasta resolverlo.
+
+RECURSOS/VALIDACIÓN
+25569219bytes de cuerpos de archivos descargados (25.57MB decimal), dentro30MiB.
+PicoRSS observado86462464bytes. Scripts de red exitosos:2.390625sCPU; auditoría
+final0.078125sCPU (hubo una auditoría preliminar0.09375s). Las dos primeras
+ejecuciones fallidas conservan sus diagnósticos; no se midió su CPU, no hubo
+cuerpos de dataset. Una falló por proxy sandbox y otra por registrar __file__
+como str; no se alteraron controles de red ni reglas científicas.
+GPU0, nubeUS$0. No lectura/cambio de20identidades, reservas ni catálogo saner.
+VALIDATION.json: PASS de metadatos, sin afirmar cierre químico ni hash global.
+
+Reproducir únicamente verificación local, sin red ni targets:
+.venv\Scripts\python.exe -B -X utf8 experiments/g0_canonical_feasibility_20261116/verify_metadata.py
+Los rangos/recibos están congelados en PROBE.json y metadata adicional; raw
+fragments y documentos externos se mantienen en data/ ignorado. No hubo git.

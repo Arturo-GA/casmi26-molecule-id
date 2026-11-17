@@ -1,0 +1,108 @@
+{
+  "status": "SELECTIVE_ACCESS_FEASIBLE_CANONICAL_ABSENCE_NOT_CLOSED",
+  "g0_passed": false,
+  "target_rows_read": 0,
+  "dataset": "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+  "version": 13,
+  "rows": 105875489,
+  "arrays": [
+    {
+      "file": "casmi26-pubchem-tier/pc_mass.npy",
+      "shape": [
+        105875489
+      ],
+      "dtype": "<f8",
+      "fortran": false,
+      "data_offset": 128,
+      "file_bytes": 847004040,
+      "etag": "\"e8fb31238438e77fa95eb3f5abc3aea3\"",
+      "sha256_head_tail": "48a7e299fa2882048fc15ccf1382b0c9497822a2b111cbd34ab5001998b4a91d",
+      "mounted_head_tail_match": true
+    },
+    {
+      "file": "casmi26-pubchem-tier/pc_off.npy",
+      "shape": [
+        105875490
+      ],
+      "dtype": "<i8",
+      "fortran": false,
+      "data_offset": 128,
+      "file_bytes": 847004048,
+      "etag": "\"09f72fe1937017f336abc35efce7c53a\"",
+      "sha256_head_tail": "dd32178fa19c3b8002badff4fa6a38f6de35b008409f83de1da38157d1f6b7fc",
+      "mounted_head_tail_match": true
+    },
+    {
+      "file": "casmi26-pubchem-tier/pc_smiles.npy",
+      "shape": [
+        5520120062
+      ],
+      "dtype": "|u1",
+      "fortran": false,
+      "data_offset": 128,
+      "file_bytes": 5520120190,
+      "etag": "\"0266aeaaee0392b743ea7597c22d5571\"",
+      "sha256_head_tail": "52de5fd30a8206e93102cefd3b0bbcf76a312a2ac68d35b4bff18a5f494338dd",
+      "mounted_head_tail_match": true
+    }
+  ],
+  "range_requests": 9,
+  "range_requests_all_206_exact": true,
+  "head_tail_mount_matches": 3,
+  "full_array_hashes_verified": false,
+  "declared_full_hashes_unverified": {
+    "pc_mass.npy": {
+      "bytes": 847004040,
+      "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94"
+    },
+    "pc_off.npy": {
+      "bytes": 847004048,
+      "sha256": "0aa81667eccdeeea3f521d621100a597104014504a6f19ad292401da03460392"
+    },
+    "pc_smiles.npy": {
+      "bytes": 5520120190,
+      "sha256": "7a888630a74c1f84027dacf4dec804798d2bc18a40043eb901eca6f0b959f34e"
+    }
+  },
+  "formula_index": {
+    "dictionary_rows": 2844546,
+    "dictionary_bytes": 182050944,
+    "row_id_bytes": 423501956,
+    "parts": 202,
+    "inverse_formula_rows_index_observed": false,
+    "canonical_key_index_observed": false,
+    "formula_contract": "RDKit CalcMolFormula defaults: separateIsotopes=False, charge included; exact text equality"
+  },
+  "positive_query_route": "Version-pinned Range binary search on mass; read every offset in interval and exact SMILES byte spans; canonicalize only selected rows under frozen metric contract.",
+  "absence_limit": "Raw exact mass is not proven invariant for all InChIKey14-equivalent structures; isotopic/protonation layers are omitted from first14. Original mass-generation contract/global order not independently certified.",
+  "heavy_composition_route": {
+    "technical_geometry_pass": true,
+    "dict_plus_ids_bytes": 605552900,
+    "dict_ids_status_bytes": 711428389,
+    "requires_fingerprint_payload": false,
+    "semantic_alignment_contract_still_pending": true,
+    "plan_sha256": "9ff10a29c574824cf4865b81b528c3e963f3373ade3a3d644ced0cdc7a0e5a2b"
+  },
+  "downloaded_dataset_body_bytes": 25569219,
+  "recorded_successful_cpu_seconds_before_verification": 2.390625,
+  "verification_cpu_seconds": 0.078125,
+  "recorded_max_peak_working_set_bytes": 86462464,
+  "failed_launch_cpu_measured": false,
+  "failed_launches_preserved": [
+    "ATTEMPT_01.json",
+    "ATTEMPT_02.json"
+  ],
+  "gpu_hours": 0,
+  "cloud_usd": 0,
+  "source_sha256": {
+    "PROTOCOL.txt": "d736ed0284b276b74efcb2abb9163dd87055307e536b16e92ad2c83fa566a89a",
+    "AMENDMENT_01.txt": "d8b29308842f94f5562abddda9773141d9ee3b21a7e99632b394b2b4282fba76",
+    "AMENDMENT_02.txt": "2b53fba84967989f6c3a5a6f55d8412f100080d2207c7a4b0d577b27c25f269c",
+    "SELECTION.json": "97dde78b0591012fe43b1628a45e72113721c51f20bea51a4a0d4491f76e659b",
+    "PROBE.json": "22bbb2b0fa46a8f41b12e8143e3cc89226aed7328223a44edb7137794d80845c",
+    "ADDITIONAL.json": "0f4504ac1c5e630f59e9666cb62fcad7ba26378304e805b6d90677dac60d2965",
+    "FORMULA_PROVENANCE.json": "2e01a5b0a3acaa4c3928da0c0a1bc6265cd201cb09a30aff46b1baaab6031a50",
+    "SOURCE_EXCERPTS.json": "3149f61e1ecc2058c8dcc21f2ded04e7e7cbe6b8c3f159dca2ab9d121f66b13d"
+  },
+  "verification_code_sha256": "2dfa63fbd15a82f1319e7bc420502e1a5bb413cea2b58dc28d20c902d6ff17df"
+}

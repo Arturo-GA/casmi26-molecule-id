@@ -1,0 +1,52 @@
+G0-B4: cruce curador opaco del nuevo catálogo MSn y del fit E09-C
+17 noviembre 2026 UTC. Fijado antes del cruce. No nueva evaluación de modelos.
+
+Targets únicos: las20 filas de g0_remaining_catalogues_20261116/data/
+target_membership_remaining_catalogues.parquet con
+any_remaining_catalogue_present=False. El archivo original tiene21 filas,
+SHA256 b0c143cd87f863ccf6c8b83544b6f8188a21d0852d6b543181ef94680629a666.
+Usar sólo raw_key14 y local_metric_key14 ya auditadas. No abrir SMILES, fórmulas,
+espectros o etiquetas de esos targets, ni reservas históricas. No imprimir claves.
+
+Fuentes locales congeladas: metadata.jsonl y structure_mapping.json del censo
+msn_supervision_20261116, sus resúmenes y hashes; PARTITION.json, identidades,
+FREEZE.json y VALIDATION.json del módulo msn_oracle_20261116 ya completado.
+No leer data/all_scores.json, data/metrics.json, pesos, picos o ejemplos nuevos.
+Catálogo915 identidades canónicas heredadas de919 SMILES publicados. Fit E09:
+731 identidades conectadas de train;165 heldout conectadas no recibieron fit.
+Usar exactamente la asignación congelada, sin redefinir el universo por resultado.
+
+Contrato de identidad
+Conservar por fuente la clave publicada (primer bloque14), clave métrica heredada
+y clave métrica calculada directamente del SMILES fuente original, con el mismo
+helper local y RDKit2026.03.3. La comprobación acotada de919 SMILES públicos
+resuelve la diferencia de serialización: el censo anterior normalizó a SMILES y
+volvió a convertir a clave; G0 target se derivó directamente del original.
+Contar discrepancias y usar unión conservadora de TODOS los aliases, vinculados
+a la identidad heredada que realmente recibió fit. No alterar el censo/E09.
+Eliminar estereo y canonicalizar tautómero según helper; no neutralizar, quitar
+sales/isótopos ni elegir fragmentos. No ampliar coincidencias por fórmula,
+fórmula sinH, similitud de fingerprint o masa: no acreditan identidad exacta.
+Si hay error de canonicalización, conservar estado UNKNOWN; no inferir ausencia.
+
+Cruce exacto de ambos tokens target por separado contra cada tipo de alias y
+contra su unión. Resumir sólo números de identidades target, sin doble conteo:
+C: presencia en el nuevo catálogo accesible (915 grupos heredados).
+T_module_fit: presencia entre los731 objetivos de ajuste de cada uno de seis
+ridges E09-C. Es la misma población, no4386 identidades ni cientos de modelos.
+T_module_heldout: presencia entre165 identidades conectadas de evaluación,
+distinta de fit. Otros miembros del catálogo quedan separados.
+T_Bstar: DESCONOCIDO para los20; un miss del módulo no cierra preentrenamiento,
+docentes, datos sintéticos u otros modelos de la base. No afirmar ausencia global.
+L_MSn: identidad con un registro MSn válido según metadata; reportar además
+referencia MS2 limpia y camino conectado como coberturas distintas. Es existencia
+de referencia de identidad, no equivalencia de adquisición, ion o espectro CASMI.
+
+Exclusión conservadora: cualquier positivo C/T/L reduce las20 ausencias parciales;
+ningún negativo certifica C/T/L natural. Si todos faltan, continúan20 parciales.
+Per-target exclusivamente en data/ ignorado; protocolo/código/agregados sí públicos.
+Guardar huellas de entradas, helper, protocolo, script y resultado; comprobar
+subset fit/heldout del catálogo y que hits T/L implican hit de catálogo.
+
+Límites: CPU1<=120s, RAM<2GiB, datos descargados0, GPU0, nubeUS$0. Sin modelos,
+predicciones, nuevos candidatos, scores, reservados, nuevos notebooks o git.
