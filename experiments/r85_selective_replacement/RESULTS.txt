@@ -1,0 +1,70 @@
+CASMI 2026 · R85 · Conservar estructuras correctas al incorporar una candidata nueva
+
+Dos expulsiones del experimento anterior
+En las 301 consultas de desarrollo, R83 promovía directamente a primer puesto y desplazó 20 líderes correctos en naturales. R84 preservó el líder, pero al insertar en segundo recortó dos estructuras correctas en el puesto 25. Otras siete bajaron un puesto dentro de la lista.
+CFSGHOUNWFZSJQ. La molécula correcta ocupaba el lugar espectral 11 entre 169. Las mediciones escalonada y negativa dieron mayor respaldo a la correcta que a la nueva candidata. R85 retiró la estructura del puesto 11 de la lista de popularidad y la correcta siguió en el 25.
+QWRCKNHABXQISK. La molécula correcta era la segunda de 50 por puntuación espectral y superaba por poco a la nueva a 40 eV. En los espectros a 20 eV y escalonado también obtuvo puntuaciones mayores que la nueva. R85 la conservó en el puesto 25.
+En ambas consultas la candidata nueva era incorrecta. Los espectros adicionales respaldaban a la estructura correcta. El control que solo usa 40 y 60 eV también evitó estas dos expulsiones al revisar explícitamente a quién retirar.
+El archivo auditoria_por_molecula.csv contiene las 130 consultas modificadas por R83 o R84, claves de conectividad, nombres de catálogo cuando están disponibles, candidatas sustituidas y puestos en cada brazo.
+
+Cómo se decide
+Una red condicional entrenada en Kaggle con 71783 espectros aprovechables predice fragmentos y pérdidas para 25 combinaciones de aducto y energía. En 7522 espectros de validación interna se contrastó por condición el espectro correcto y el de otra estructura.
+Se entrenaron árboles sobre 51696 candidatas de 2049 consultas que aportaron pares utilizables al ajuste. Usan 48 variables. La calibración se hizo en otros 695 compuestos y el examen posterior en 804 independientes por esqueleto. Los pesos de las redes se entrenaron fuera de esos esqueletos y de los 500 del panel R80.
+El modelo contrasta la nueva estructura con las ya presentes, decide si se abstiene, propone un puesto de entrada y elige cuál puede salir. Respeta el líder. En una lista completa de identidades distintas solo puede expulsar desde el puesto 11. Las vacantes y los duplicados se tratan explícitamente.
+La política de sustitución directa conserva las mismas admisiones y expulsiones y coloca la nueva molécula en el puesto que queda libre. Todas las demás conservan exactamente su puesto. Los aciertos recuperados más abajo aportan menos al MRR.
+La estimación de confianza mediante la separación entre candidatas y la calidad de las señales tiene un antecedente en el método COSMIC de Hoffmann y colaboradores. https://www.nature.com/articles/s41587-021-01045-9
+
+Reproducción en desarrollo · catálogo por masa y popularidad
+301 consultas. MRR@25 de la lista original 0,4716.
+Método                                     Altas   Expulsadas   Bajan dentro   MRR@25
+R84, recorte final                           22           2              7   0,5060
+Retirar la más débil por 40/60               22           0              7   0,5063
+Decisión con dos energías                    22           0              5   0,5063
+R85 con todas las mediciones                 22           0              5   0,5063
+R85, sustitución en el mismo puesto          22           0              0   0,4770
+
+Prueba separada por esqueleto · Enveda-180
+804 consultas. MRR@25 de la lista original 0,0172.
+Método                                     Altas   Expulsadas   Bajan dentro   MRR@25
+R84, recorte final                          149           1             23   0,1097
+Retirar la más débil por 40/60              149           1             15   0,1097
+Decisión con dos energías                   149           0              5   0,1096
+R85 con todas las mediciones                149           0              4   0,1098
+R85, sustitución en el mismo puesto         149           0              0   0,0317
+
+Prueba de estrés · un compuesto por esqueleto
+1500 consultas. MRR@25 de la lista original 0,0909.
+Método                                     Altas   Expulsadas   Bajan dentro   MRR@25
+R84, recorte final                          132          10            142   0,1333
+Retirar la más débil por 40/60              132           0            109   0,1337
+Decisión con dos energías                   132           0             59   0,1337
+R85 con todas las mediciones                132           0             46   0,1340
+R85, sustitución en el mismo puesto         132           0              0   0,0978
+
+Se eligieron 500 consultas por cada estrato de partida, puestos 1–10, 11–25 y 26–256. La diferencia entre el rango de selección y el rango al reconstruir los espectros afectó a 1 consulta. El MRR de esta muestra es condicional a ese diseño.
+De las 519 decisiones R85 en estrés, 136 afectaban listas que ya incluían la estructura correcta. Hubo 0 expulsiones. El límite binomial superior unilateral del 95 % es 2,18 % dentro de esas listas.
+Frente a emplear solo las dos puntuaciones originales y sus comparaciones, el MRR de R85 completo cambió 0,00022 en las 804 consultas y 0,00034 en estrés. La elección explícita de la estructura a retirar explica gran parte de la protección en estos datos.
+En los 171 productos naturales del desarrollo, R85 completo conservó todos los primeros puestos y las estructuras del top 25, pero 4 respuestas bajaron. Este grupo ya había sido examinado. Las dos pruebas nuevas son de Enveda-180.
+
+Columnas y aportación de la evidencia
+molecule_id agrupa espectros y spectrum_id desempata réplicas de la misma adquisición. instrument_type comprueba timsTOF. adduct, ionization_mode y precursor_mz proporcionan masas neutras, errores y consistencia entre medidas. ms2_mzs y ms2_normalized_intensities aportan productos, pérdidas, entropía y dominancia. base_peak_intensity y su variación se usan como calidad de la medición. collision_energy_ev, collision_energy_orig y collision_energy_orig_units validan la energía y separan medidas individuales de escalonadas. El origen de la biblioteca y la fórmula de la respuesta quedan fuera de la decisión.
+En 19937 candidatas de las 787 consultas de prueba que ofrecían características evaluables, la precisión media (AP) fue 0,2716 con dos energías y 0,3545 con todas las mediciones. El objetivo era reconocer la estructura correcta entre incumbentes y candidata nueva. AP y MRR@25 miden tareas diferentes.
+Se permutaron los grupos de señales después de congelar el modelo. Las caídas de AP se detallan en column_evidence.json. Son perturbaciones de variables correlacionadas. No identifican por sí solas efectos causales de una columna.
+
+V589 real · reserva de 199 moléculas
+199 consultas. MRR@25 de la lista original 0,9073.
+Método                                     Altas   Expulsadas   Bajan dentro   MRR@25
+R84, recorte final                            0           0              3   0,9048
+Retirar la más débil por 40/60                0           0              3   0,9048
+Decisión con dos energías                     0           0              3   0,9048
+R85 con todas las mediciones                  0           0              3   0,9048
+R85, sustitución en el mismo puesto           0           0              0   0,9073
+
+Criterio de avance sobre V589 no alcanzado.
+
+Uso con listas guardadas de V589
+predict.py acepta un Parquet con las 12 columnas del test y un CSV de V589 con molecule_id y smiles. El modo adaptive elige el puesto de inserción. El modo same-slot sustituye en el puesto de la estructura retirada. Se escribe un CSV nuevo. Los pesos y catálogos locales del proyecto son necesarios.
+En inferencia se puntúan los pares utilizables sin precisar la fuente de la consulta. El emparejamiento con un donante se usó para formar los controles del ensayo.
+.venv/Scripts/python.exe -B experiments/r85_selective_replacement/predict.py --spectra data/test.parquet --baseline RANKING_V589.csv --output ranking_r85.csv --mode adaptive
+
+R85 se entrenó en un notebook privado de Kaggle en CPU tras alcanzarse el límite de sesiones T4. Ningún brazo realizó un envío al leaderboard.

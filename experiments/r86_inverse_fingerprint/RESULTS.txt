@@ -1,0 +1,26 @@
+CASMI 2026 · R86 · Segunda incorporación mediante huella molecular inversa
+
+En 800 moléculas de Enveda-180, una por esqueleto, R86 recuperó 123 de las 571 respuestas ausentes de la lista R85. Las 229 respuestas ya presentes conservaron su posición. La cobertura pasó de 229/800 (28,6 %) a 352/800 (44,0 %).
+
+Prueba independiente con el catálogo a 10 ppm
+
+Método                                         Nuevas   Expulsadas    Top 25    MRR@25
+R85 adaptativo                                     0            0        229    0,10807
+R85 + segunda candidata con 40 y 60 eV            90            0        319    0,11450
+R85 + segunda candidata con huella y energías    123            0        352    0,11683
+R85 + evidencia de otra molécula                   5            0        234    0,10840
+
+La ganancia de MRR frente a R85 fue 0,00876, con intervalo pareado del 95 % de 0,00731 a 0,01020. Frente a dos energías fue 0,00233, con intervalo de 0,00063 a 0,00391. Las dos políticas genuinas recuperaron 40 moléculas en común, 83 fueron exclusivas del nuevo modelo y 50 exclusivas de las dos energías. El control intercambiado hizo los mismos 694 cambios, en los mismos puestos, usando espectros de otra molécula de masa cercana para elegir qué incorporar.
+
+De las 694 listas modificadas por R86, 149 ya contenían la respuesta. Hubo cero expulsiones en esas 149 intervenciones. El límite superior binomial unilateral del 95 % es 1,99 %. El diseño mantiene el puesto de cada estructura que sigue en la lista. Las nuevas entran en la posición de la candidata retirada, entre 11 y 25.
+
+Se entrenó una red nueva de 2.115.584 parámetros en la RTX 5070 Ti local con 71.783 espectros oficiales. Entre 20 épocas, la segunda obtuvo la menor pérdida en los 7.522 espectros de validación interna. Se combinaron las probabilidades de 2.048 bits Morgan de las condiciones disponibles con el modelo anterior de 40/60 eV. Los umbrales se eligieron en otras 695 moléculas y se fijaron antes de abrir las respuestas de prueba. Se conservaron los casos difíciles, incluidas 76 respuestas ausentes de las primeras 256 candidatas del catálogo, cinco consultas sin señal inversa utilizable y 84 sin el par de 40/60. Se comprobaron 3.200 listas reconstruidas a partir de los archivos sellados.
+
+Las 800 identidades de prueba tienen esqueletos distintos de los usados en R80 y en el ajuste, la calibración y las pruebas de R85. No quedaron ejemplos independientes de la biblioteca de productos naturales tras las exclusiones. La prueba se hizo con listas iniciales de catálogo ordenadas por popularidad y ajustadas por R85. Su resultado justifica la confirmación con los rankings reales de V589. La estimación del cambio en la competencia sigue pendiente.
+
+Evidencia local
+results/training.json contiene la ejecución CUDA y las veinte pérdidas de validación.
+results/metrics.json contiene los intervalos, los controles y las decisiones sobre los criterios.
+results/por_molecula.csv contiene la identidad verdadera, los puestos y cada estructura añadida o retirada.
+results/verification.json contiene la comprobación de las 3.200 listas y de las exclusiones.
+CONFIRMACION.txt fijó el análisis antes de abrir la reserva de V589. En las 199 consultas, R86 cambió 83 listas de R85. Incorporó cero respuestas y mantuvo en su puesto cada respuesta que ya estaba en R85. La cadena adaptativa de R85 y R86 obtuvo 0,90479 de MRR@25 frente a 0,90730 de V589. Los tres descensos ya se habían producido en R85. Se conserva la prueba en results/v589_results.json y la comparación por consulta en ../r90_r91_v589_transfer/results/reserva_verificada_por_consulta.csv. Sin envío a la competencia.

@@ -1,0 +1,38 @@
+R80. ¿Puede la polaridad negativa corregir el primer puesto de V589?
+
+Estado registrado: CORRECTION_EVALUATED. Notebook privado de Kaggle, versión 1.
+https://www.kaggle.com/code/jarturo/casmi26-r80-v589-polarity-baseline
+Panel de 500 moléculas, 436 esqueletos y 2375 espectros.
+187 moléculas tienen protonación y desprotonación medidas. Tras la limpieza,
+173 admiten el comparador y 148 tienen un control negativo intercambiable.
+Se reservaron 199 moléculas en 173 esqueletos para el contraste interno.
+COCONUT acredita 249 estructuras y PubChem confirma 243 adicionales con
+la misma clave de la métrica. Se excluye la vía de recuperación interna
+basada exclusivamente en el train para las otras ocho identidades.
+Las 500 identidades y sus alias se excluyen de las bibliotecas espectrales.
+Los pesos públicos pueden tener exposición previa a estas moléculas.
+
+Kaggle conservó los rankings de 500 consultas y terminó con el error AssertionError: OUTSIDERS_OK.
+V589 omitió su búsqueda adicional de candidatas al superar el límite nativo de 7.5 horas.
+Se completó la última capa con los espectros y las exclusiones originales. ExtLib promovió 20 listas.
+recovery_v1.json identifica el código, los archivos verificados y las dos bibliotecas externas.
+
+V589 en el panel: MRR@25 0.90199, top 1 419/500.
+Puestos 2–5: 69. Puestos 6–25: 4. Fuera de 25: 8.
+La regla puede rescatar 29 primeros puestos y puede desplazar 152 correctos.
+Mejora máxima si todos los desempates fueran perfectos: +0.03253.
+El techo describe el panel local. Objetivo de decisión previamente fijado: +0,013.
+
+Todas (500). Diferencia frente a V589 -0.04557, IC95 [-0.06029, -0.03058].
+Primeros puestos ganados 8, perdidos 54.
+Frente a positivo -0.01023. Frente a negativo permutado -0.00114.
+Reserva interna (199). Diferencia frente a V589 -0.03936, IC95 [-0.06304, -0.01476].
+Primeros puestos ganados 3, perdidos 18.
+Frente a positivo -0.00419. Frente a negativo permutado +0.00708.
+Productos naturales (250). Diferencia frente a V589 -0.03780, IC95 [-0.05925, -0.01461].
+Primeros puestos ganados 7, perdidos 26.
+Frente a positivo -0.02113. Frente a negativo permutado -0.01148.
+Contraste con 99 permutaciones: p=0.650.
+
+Inferencia sin envío a la competencia. Reproducibilidad y criterios en PROTOCOL.txt,
+panel.json, catalogue_check.json, SIGNAL.txt y signal_freeze.json.

@@ -1,0 +1,85 @@
+R94 · Decidir si una referencia espectral debe cambiar el primer puesto de V589
+
+El protocolo reservó 136 moléculas de otros tantos esqueletos y utilizó 2019 esqueletos para desarrollar la regla. La reserva contiene 112 moléculas de RIKEN y 24 de Enveda-180. La molécula de una consulta se excluye de las bibliotecas internas de V589. La etapa externa abierta admite una medición independiente de la misma identidad. También se estudia su retirada controlada.
+
+Resultados de identificación espectral antes de consultar al clasificador de V589
+
+Banco y condición                             Consultas   Con referencia   Hits   Correctos   Falsos   Vetos correctos*   Vetos erróneos*
+MassBank independiente, abierta                 136               70     49          46        3                 0                1
+MassBank independiente, retirada                136                0     11           0       11                 0                0
+Las dos bibliotecas públicas, abierta           136               82     64          58        6                 0                0
+Las dos bibliotecas públicas, retirada          136                0     18           0       18                 1                0
+
+* Un veto correcto bloquea una coincidencia falsa. Un veto erróneo bloquea una coincidencia genuina. Hit indica que se superó el criterio espectral. La protección del líder que ya aplica V589 se incorpora al comparar puestos.
+
+En el banco independiente, 70 de las 136 consultas tenían una referencia de su identidad en la ventana real y la polaridad admitida. En 80 se había reconocido la estructura al construir los estratos, antes de imponer la ventana del precursor medido. Las consultas usan TOF. Las referencias primarias proceden de registros MassBank MS2 en analizadores Fourier, con un depositante identificado. Se excluyeron RIKEN, CASMI y las copias de las consultas por masa e intensidad normalizada. Las 24 consultas timsTOF de Enveda no generaron una coincidencia nativa en el banco principal.
+En el análisis con las dos bibliotecas originales, 33 de los 64 ganadores reproducían las masas y las intensidades normalizadas de su propia consulta a la precisión de la huella. Estas mediciones se conservan para reproducir la implementación pública. La prueba entre adquisiciones independientes se informa por separado.
+
+Se ajustó una regresión logística con 13 variables. El umbral de aceptación fue 0.40. En calibración conservó 98 coincidencias correctas de 98 y bloqueó 3 de 18 falsas. Se selló antes de puntuar la reserva.
+
+Réplica de la decisión en nuevos laboratorios
+
+Después de observar tres coincidencias falsas en la condición abierta principal se registró una réplica con el mismo modelo y umbral, sin reajuste. Incluyó 440 esqueletos distintos procedentes de 13 instituciones depositantes, con 1859 adquisiciones LC-ESI-QTOF.
+Con las referencias abiertas hubo 78 coincidencias. El modelo conservó 75 correctas y dejó pasar 3 incorrectas. El control fijo de coseno 0,90 bloqueó 2 incorrectas y 17 correctas. La réplica evalúa únicamente la decisión de biblioteca.
+
+Comparación emparejada de los puestos de V589
+
+El notebook privado, versión 1, devolvió las 136 listas anteriores a la última biblioteca. Se mantuvo la protección nativa de 0,90 por confianza interna. Se usó la primera aparición de la identidad oficial hasta el puesto 25.
+
+Banco y condición                           Política        Top 1   Top 25      MRR      Δ MRR     Gana 1   Pierde 1
+MassBank independiente, abierta            Previa           79      102   0,64142   +0,00368         2          1
+MassBank independiente, abierta            V589             78      102   0,63775   +0,00000         0          0
+MassBank independiente, abierta            Coseno 0,90      80      102   0,64510   +0,00735         2          0
+MassBank independiente, abierta            R94              78      102   0,63775   +0,00000         0          0
+MassBank independiente, retirada           Previa           79      102   0,64142   +0,02206         6          0
+MassBank independiente, retirada           V589             73      102   0,61936   +0,00000         0          0
+MassBank independiente, retirada           Coseno 0,90      79      102   0,64142   +0,02206         6          0
+MassBank independiente, retirada           R94              73      102   0,61936   +0,00000         0          0
+Dos bibliotecas, abierta                   Previa           79      102   0,64142   +0,00000         4          4
+Dos bibliotecas, abierta                   V589             79      102   0,64142   +0,00000         0          0
+Dos bibliotecas, abierta                   Coseno 0,90      83      102   0,65613   +0,01471         4          0
+Dos bibliotecas, abierta                   R94              79      102   0,64142   +0,00000         0          0
+Dos bibliotecas, retirada                  Previa           79      102   0,64142   +0,04412        12          0
+Dos bibliotecas, retirada                  V589             67      102   0,59730   +0,00000         0          0
+Dos bibliotecas, retirada                  Coseno 0,90      78      102   0,63775   +0,04044        11          0
+Dos bibliotecas, retirada                  R94              68      102   0,60098   +0,00368         1          0
+
+En el contraste primario el cambio de R94 fue +0,00000 de MRR@25. El intervalo del 95 % por esqueleto fue [+0,00000, +0,00000]. En las dos bibliotecas abiertas, el cambio medido fue +0,00000.
+El modelo aprendido incumplió el criterio de avance. Se descarta su incorporación en una submission. La selección por disponibilidad de referencia enriquece el panel y la mezcla del test oculto es desconocida.
+MassBank independiente. Frente a la lista anterior, V589 incorporó 0 respuestas que faltaban por completo, elevó al primer puesto 1 que ya figuraban entre las posiciones 2 y 25, desplazó a 2 líderes correctos y expulsó 0 respuestas del top 25. Hubo 19 cambios efectivos de lista por la regla nativa. Un selector perfecto entre promover y conservar habría recuperado como máximo +0,00735 de MRR sobre las 136 moléculas, con 2 promociones perjudiciales observadas.
+Dos bibliotecas. Frente a la lista anterior, V589 incorporó 0 respuestas que faltaban por completo, elevó al primer puesto 4 que ya figuraban entre las posiciones 2 y 25, desplazó a 4 líderes correctos y expulsó 0 respuestas del top 25. Hubo 30 cambios efectivos de lista por la regla nativa. Un selector perfecto entre promover y conservar habría recuperado como máximo +0,01471 de MRR sobre las 136 moléculas, con 4 promociones perjudiciales observadas.
+
+Errores en las dos muestras con referencias independientes
+
+Hubo 6 confusiones con la biblioteca abierta. En 5 faltaba una referencia admisible de la respuesta. En la réplica, los 3 errores procedían de BAFG.
+Para la isocafeína, la biblioteca propuso cafeína. El modelo asignó una probabilidad de acierto de 0.993 y el coseno superó 0,90. Los nombres y las dos identidades se verificaron en los registros de MassBank.
+
+Cobertura sobre los ejemplos oficiales visibles
+
+Se examinaron las 400 consultas, con 1213 espectros timsTOF y los aductos originales del archivo de ejemplo de Kaggle. Las dos bibliotecas tenían al menos un registro en la ventana de precursor y polaridad de 375 consultas. En 0 consultas se superó la regla de cuatro picos y coseno de 0,80. Kaggle sustituye este archivo por el test oculto durante la ejecución competitiva.
+
+Cobertura de recuperación estructural
+
+La selección original desactivó la recuperación mediante el catálogo de entrenamiento para 25 identidades cuya presencia no acreditaban COCONUT o la selección de MassBank. Una comprobación posterior en PubChem confirmó 23 de ellas. PubChem permaneció disponible en el motor público. Ninguna de las 25 consultas recibió un candidato de las bibliotecas externas. Entre las 64 consultas con coincidencia, 1 tenía una estructura excluida del primer catálogo en su ventana de masa.
+
+Comparación adicional con la molécula que ya lideraba la lista
+
+Se definió después de conocer qué coincidencias espectrales eran correctas en la reserva y antes de recibir los puestos nuevos de V589. Se ajustó solo en las 500 consultas históricas de R80. La respuesta de entrenamiento fue el cambio de MRR al promover la estructura. Intervinieron el puesto de la candidata, los dos motores, PubChem, ICE, GL, Sanpier, V80 y la probabilidad espectral.
+El ajuste usó 47 intervenciones históricas de 29 consultas. En 9 consultas hubo alguna ganancia y en 20 alguna pérdida. La regla y sus coeficientes se congelaron antes de descargar los puestos de las 136 moléculas.
+MassBank independiente, condición abierta. MRR@25 0,64142, diferencia +0,00368 con IC95 [-0,00735, +0,01471]. Primeros puestos ganados 2, perdidos 1. Vetos efectivos 3, incluidos 1 genuinos.
+MassBank independiente, condición retirada. MRR@25 0,64142, diferencia +0,02206 con IC95 [+0,00735, +0,04044]. Primeros puestos ganados 6, perdidos 0. Vetos efectivos 6, incluidos 0 genuinos.
+Las dos bibliotecas, condición abierta. MRR@25 0,65245, diferencia +0,01103 con IC95 [-0,00368, +0,02574]. Primeros puestos ganados 4, perdidos 1. Vetos efectivos 6, incluidos 1 genuinos.
+Las dos bibliotecas, condición retirada. MRR@25 0,64142, diferencia +0,04412 con IC95 [+0,02206, +0,06985]. Primeros puestos ganados 12, perdidos 0. Vetos efectivos 13, incluidos 0 genuinos.
+Estos resultados son exploratorios. El archivo results/comparacion_lider_por_consulta.csv permite comprobar las decisiones y sus consecuencias.
+
+Comprobación retrospectiva en R80
+
+Se reentrenó el mismo comparador excluyendo en cada predicción el esqueleto correspondiente, con todas sus consultas y condiciones. La comparación mantuvo las 500 moléculas de 436 esqueletos en el denominador y el umbral fijo. R80 ya había motivado esta hipótesis.
+MassBank independiente, referencias abiertas. Se recuperaron 2 primeros puestos y se perdieron 1. Cambio de MRR@25 +0,00100, IC95 por esqueleto [-0,00211, +0,00412]. Con el coseno fijo de 0,90 se ganaron 1 y se perdieron 2 primeros puestos. Su cambio de MRR@25 fue -0,00100.
+Las dos bibliotecas, referencias abiertas. Se recuperaron 6 primeros puestos y se perdieron 2. Cambio de MRR@25 +0,00350, IC95 por esqueleto [-0,00302, +0,01008]. Con el coseno fijo de 0,90 se ganaron 5 y se perdieron 3 primeros puestos. Su cambio de MRR@25 fue +0,00150.
+Todos los cambios en el primer puesto de la regla aprendida con ambas bibliotecas abiertas ocurrieron en enveda-np-examples. En las 250 moléculas de enveda-180 se conservaron todos los puestos de las respuestas.
+
+Archivos de comprobación
+
+PROTOCOL.txt y REPLICA.txt fijan el diseño y los criterios. results/panel.json y results/replica_panel.json documentan las muestras. results/model.json conserva las 13 variables, la calibración y los coeficientes. results/coincidencias_por_consulta.csv y results/replica_por_consulta.csv conservan cada candidato, su identidad y las decisiones. La celda pública original reprodujo las mismas nominaciones.
+Los puestos del V589 completo se guardan en results/puestos_por_consulta.csv tras la ejecución privada y sus intervalos en results/metrics.json. Este experimento no consumió un envío a la competencia.

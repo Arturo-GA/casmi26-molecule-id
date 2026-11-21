@@ -1,0 +1,50 @@
+R80. Margen de V589 y desempate de isómeros por polaridad
+
+Panel cerrado antes de calcular puestos. Se usan las 500 identidades de R79,
+250 de enveda-np-examples y 250 de enveda-180. La unidad es la conectividad
+de la métrica oficial con RDKit 2026.03.3. Se conservan las adquisiciones
+timsTOF de cada biblioteca con los diez aductos descritos en las reglas, en
+orden de origen. No se recorta por puesto, calidad espectral o popularidad.
+La regla de corrección se activa solo si existen [M+H]+ y [M-H]- medidos, con
+polaridad coherente. Al resto le corresponde exactamente cero cambio de MRR.
+
+Separación. Se retiran de todas las búsquedas de espectros las 500 identidades
+en bloque, incluidas sus representaciones equivalentes, antes de generar
+predicciones. Se conserva la recuperación estructural independiente (COCONUT,
+PubChem y otros canales públicos de V589) y la generación legítima. La
+pertenencia al train por sí sola no acredita una estructura independiente.
+Los archivos de consulta y de inferencia no llevan la correspondencia entre
+consulta y respuesta. Los pesos públicos congelados pueden haber visto las
+identidades. Este panel es de desarrollo, aunque se separen los esqueletos.
+Un cambio de leaderboard solo podría medirse en la competencia.
+
+Primera medición. Guardar el ranking final real de V589 antes de abrir la
+correspondencia. Registrar por fuente las respuestas en 1, 2–5, 6–25 y fuera,
+y entre los pares contar las que están en 2–5 y tienen la misma fórmula que
+el líder. La fórmula se calcula de los candidatos disponibles. La decisión
+operativa solo consulta esos candidatos y los espectros. La respuesta se usa
+después, para calcular el margen. La corrección puede subir uno de los puestos
+2–5 al primero conservando el orden relativo de los demás. La suma de 1-1/r
+para los casos rescatables, dividida entre 500, es la mejora máxima. Si
+es inferior a 0,013, esta intervención por sí sola no alcanza ese objetivo
+en el panel y se archiva el techo medido. Se informa por separado de la
+ubicación de las pérdidas. Un expediente técnico incompleto no se puntúa.
+
+Segunda medición si hay margen. Ajustar en referencias públicas ajenas a
+todas las identidades y esqueletos de evaluación una asociación empírica por
+polaridad entre fragmentos/pérdidas y subestructuras. Comparar el líder real
+contra sus rivales de igual fórmula en los primeros cinco. La firma debe
+diferenciar sus estructuras. Cuando no se observe evidencia diferenciadora
+se conserva el líder. Fijar transformación, peso y regla de promoción antes
+de desvelar los resultados de la comparación. En todos los brazos V589 recibe
+los mismos espectros y el mismo catálogo. Solo la corrección ve positivo,
+ambas polaridades auténticas o positivo más el negativo de otra molécula,
+emparejado por biblioteca, precursor y energía. Las permutaciones son entre
+identidades distintas. Exigir soporte de pares intercambiables.
+
+Medida primaria de la corrección: cambio emparejado de MRR@25 sobre las 500,
+con IC95 remuestreando por esqueleto, y desglose por fuente. Informar aciertos
+de primer puesto ganados y perdidos, cobertura, abstenciones y efecto en
+productos naturales. Distinguir el cambio medido del máximo teórico y del
+resultado de los controles. Para proponer uso competitivo tiene que superar
+los controles y replicarse en moléculas/esqueletos reservados sin ajustes.

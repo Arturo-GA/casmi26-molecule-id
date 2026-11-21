@@ -1,0 +1,11 @@
+R84 · Inserción en segundo puesto con las dos energías
+
+Hipótesis derivada del ensayo de catálogo sobre 301 moléculas de desarrollo. Las 199 reservadas se evalúan una sola vez frente a la salida cerrada de V589. Los modelos fijos de R83 entrenaron fuera de todos los esqueletos del panel. La regla se congela antes de tener esas listas.
+
+Se buscan hasta 256 estructuras distintas en el catálogo público acotado de R79, por popularidad en una ventana de ±10 ppm de la masa observada por [M+H]+ a 40 y 60 eV. Se aplican los mismos filtros de procedencia independiente y alias. Se fijan por adelantado, para las 500 consultas, los candidatos y sus puntuaciones a cada energía, junto con el control de par espectral intercambiado. Solo se actúa con dos espectros admisibles y un donante de masa y fuente comparables. La fuente se usa exclusivamente para formar los controles.
+
+Se escoge la mejor estructura de catálogo según la media de sus dos cosenos. Se requiere que esté fuera de los 25 de V589, que el líder de V589 sea evaluable y compatible con la masa a 15 ppm o 0,003 Da y que la candidata supere al líder en cada energía y por un promedio mínimo de 0,12. Su puntuación promedio debe superar la de todas las estructuras evaluables de V589. La regla se abstiene cuando dos entradas diferentes empatan en el máximo del catálogo. Se inserta únicamente una estructura en segundo puesto y se trunca en 25. Se conserva siempre el primer puesto de V589.
+
+Controles. Se repite toda la regla con el par de otro compuesto, usando el catálogo y las listas originales de la consulta. Se compara además con insertarle, en exactamente las consultas donde actuó el brazo genuino, la candidata de catálogo más popular ausente de V589. La referencia es la lista intacta de V589.
+
+Se mide MRR@25 sobre todas las consultas, en desarrollo, en las 199 reservadas y por biblioteca. Se informan entradas/salidas del top 25, primeros puestos conservados, ganancia/pérdida de rango e IC bilateral del 97,5 % por esqueleto. Para recomendar una evaluación competitiva se exige al menos +0,013 de MRR en reserva, intervalos positivos frente a V589 y a ambos controles y cambio >=0 en los productos naturales reservados. Es una hipótesis secundaria formulada después de ver el diagnóstico de catálogo en desarrollo. Reutiliza los pesos ya entrenados en Kaggle y la evaluación corre en CPU.

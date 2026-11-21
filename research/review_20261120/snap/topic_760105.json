@@ -1,0 +1,47 @@
+{
+  "checked_utc": "2026-11-20T22:49:47.573136+00:00",
+  "topic": {
+    "id": 760105,
+    "title": "Tied the top-10% line at 0.492 with an overnight research loop. Open-sourced it, come break it",
+    "content": "<p>I've been running Enveda with a tool I build in the open, and I'd like people here to try it and\ntell me what's wrong with it. I based this tool on <a href=\"https://github.com/karpathy/autoresearch\" target=\"_blank\">Andrew Karpathy's autoresearch</a> and customised it for Kaggle and any repositories maintainence.  I am continuously updating the code with features I find missing and the entire tool is open source. 🥰</p>\n<p>It is called <strong>ResearchForge</strong> (Apache 2.0, runs on your machine). Here is my Enveda run as an\nexperiment tree. The idea labels are blurred because the competition is still on, but the\nstructure is the point:</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1465504%2F9f965bef989f03e916d672b9d32fd0ba%2Fdag-enveda.png?generation=1795012285406816&amp;alt=media\" alt=\"Run Graph for contest\"></p>\n<p>79 runs so far. Each box is a round with its local score. Red means failed, green means improved,\nand the dotted ones are experiments from my earlier repo work, kept on the same record. Every\nround is linked to the one it built on, so I can see which line of ideas actually paid off, and\nthe next round starts from there instead of from scratch.</p>\n<p>That's why I built it. In October my public score went <strong>up</strong> while local MRR@25 went <strong>down</strong>,\nand I couldn't tell which change was real. With both numbers stored for every round, I could.\nIn November they finally moved together.</p>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1465504%2F2cba71b7db7e6ff668674c6b8c6245cc%2Fruns-enveda.png?generation=1795012314658663&amp;alt=media\" alt=\"Runs\"></p>\n<p><strong>What it does</strong></p>\n<ul>\n<li><code>/overnight &lt;competition-url&gt;</code> in Claude Code or Cursor, or headless with your own API key or a\nlocal Ollama model.</li>\n<li>It keeps your score current with the strongest public notebooks first, then runs improvement\nrounds overnight on top of them, each one building on the best round so far.</li>\n<li>Local score and public score are kept side by side for every round, failures included.</li>\n<li>It asks before it submits and keeps to your daily limit. You get a phone notification and can\nanswer from the dashboard.</li>\n</ul>\n<p>With hundreds of ideas in the pool, the engine's ranking isn't always what I'd pick, so now I can\nput mine first. This afternoon I typed one direction; the very next round, R61, followed it,\nand it's marked 🧭 so I'll see whether it helped:</p>\n<p><strong>You steer it, and it follows</strong></p>\n<ul>\n<li>Type a direction while it runs, without stopping it: \"try X next\", \"stop doing Y\", or \"for the\nnext 3 rounds\". From the dashboard's Steer page or <code>researchforge kaggle steer</code>.</li>\n<li>Up next is one numbered queue: your directions first (newest on top), then ideas you pinned,\nthen the engine's own top ideas. Drag to reorder, or pin any idea to move it up.</li>\n<li>The next round has to follow the top item or say why it can't, and that reason is shown.\nA direction can ask for the next few rounds, and it stays until they have followed it.</li>\n<li>Rounds that followed your steer get a 🧭 badge and an amber ring on the DAG, so you can see\nwhether your idea actually moved the score.</li>\n<li>It can merge various experiments together as well creating a new experiment.</li>\n</ul>\n<p><img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1465504%2F0bb42d4e525d70b53cc0c21112ad5cde%2Fsteer-followed-enveda.png?generation=1795012344470136&amp;alt=media\" alt=\"Steering the runs by user\">\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1465504%2Fba6430f99ea129f96996d0810d6a4817%2Fdag-steered-details-enveda.png?generation=1795012389688819&amp;alt=media\" alt=\"Steer followed\">\n<img src=\"https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F1465504%2F0b2e784c97c8505c78ddc1d40676d5f5%2Fdag-steered-enveda.png?generation=1795012493891659&amp;alt=media\" alt=\"Steered run\"></p>\n<p><strong>Where I am:</strong> public 0.492, rank 684 of 5,481. That ties the top-10% line to three decimals,\nbut ties go to whoever got there first.</p>\n<p><strong>Please break it</strong></p>\n<ul>\n<li>Point it at Enveda or any other competition and tell me where it gets confused.</li>\n<li>Large datasets and slow notebooks are where I expect it to struggle. Prove me right.</li>\n<li>Issues, feature ideas and \"this is confusing\" are all useful.</li>\n</ul>\n<p>It's a one-person project and I'd be glad to have collaborators.</p>\n<pre><code>pip install researchforge\n</code></pre>\n<p>GitHub: <a href=\"https://github.com/forger-labs-hq/researchforge\" target=\"_blank\">https://github.com/forger-labs-hq/researchforge</a>\nIssues: <a href=\"https://github.com/forger-labs-hq/researchforge/issues\" target=\"_blank\">https://github.com/forger-labs-hq/researchforge/issues</a></p>\n<p>Write-up: <a href=\"https://www.researchforgehq.com/blog/enveda-casmi-2026-kaggle-run?utm_source=kaggle&amp;utm_medium=discussion\" target=\"_blank\">https://www.researchforgehq.com/blog/enveda-casmi-2026-kaggle-run?utm_source=kaggle&amp;utm_medium=discussion</a></p>\n<p>Dedicated Webpage explaining the system : <a href=\"https://www.researchforgehq.com/\" target=\"_blank\">https://www.researchforgehq.com/</a></p>",
+    "author_name": "manas joshi",
+    "post_date": "2026-11-18 14:43:55.674000",
+    "votes": -4,
+    "comment_count": 4
+  },
+  "comments": [
+    {
+      "id": 3556875,
+      "content": "<p>Really neat research loop setup <a href=\"/justforgags\" target=\"_blank\">@justforgags</a>! Having local MRR and public LB tracked side-by-side with clear DAG progression is critical for mass spectrometry data where domain noise can easily trick automated iterations into overfitting spurious peaks.</p>\n<p>If you're looking for domain-specific hypotheses for the loop to explore next on top of public baselines, two physical inductive biases we've found consistently reliable are:</p>\n<ol>\n<li><strong>Empirical timsTOF Precursor Drift (-1.5 ppm)</strong>: High-res timsTOF instruments exhibit consistent systematic drift. Shifting precursor $m/z$ by $-1.5\\text{ ppm}$ with a tight $\\pm 3.0\\text{ ppm}$ tolerance window across adduct channels shrinks candidate formula search spaces drastically while avoiding false pruning.</li>\n<li><strong>Transductive Congener Molecular Networking</strong>: Biological extracts contain biosynthetic families. Propagating spectral similarity across test spectra (shared-fragment cosine $\\tau \\ge 0.60$ with a quartic kernel $w^4, \\lambda = 0.35$) helps elevate true congener structures without score degradation.</li>\n</ol>\n<p>We recently open-sourced full implementations and benchmarks combining these with dual-neural fusion and experimental spectral libraries here:</p>\n<ul>\n<li><strong><a href=\"https://www.kaggle.com/code/rishabhbafnaiiitd/multimodal-ms-ms-congener-networks-synthesis\" target=\"_blank\">Multimodal MS/MS: Congener Networks &amp; Synthesis</a></strong></li>\n<li><strong><a href=\"https://www.kaggle.com/code/rishabhbafnaiiitd/multimodal-ms-ms-joint-gating-synthesis\" target=\"_blank\">Multimodal MS/MS: Joint Gating &amp; Synthesis</a></strong></li>\n</ul>\n<p>Could be interesting test cases to plug into your overnight steering queue to see how ResearchForge navigates the multi-library trade-offs!</p>",
+      "author_name": "Rishabh Bafna",
+      "post_date": "2026-11-19 10:12:24.953000",
+      "votes": -1,
+      "replies": [
+        {
+          "id": 3556958,
+          "content": "<p>Thank you definitely I will try it. Please also try researchforge and let me know if something breaks. This tool can also steer based on users input so its not just for forking other peoples work but you can add in your own research and it converts it into DA Graph loop. ☺️</p>",
+          "author_name": "manas joshi",
+          "post_date": "2026-11-19 14:48:15.970000",
+          "votes": 0
+        }
+      ]
+    },
+    {
+      "id": 3556474,
+      "content": "<p>Cool, I have been also experimenting with ShinkaEvolve (<a href=\"https://github.com/SakanaAI/ShinkaEvolve\" target=\"_blank\">https://github.com/SakanaAI/ShinkaEvolve</a>) and one of my own fork of it for a few days. I'll definitely give your research tool a shot.</p>",
+      "author_name": "Md Mobashir Rahman",
+      "post_date": "2026-11-18 15:08:49.327000",
+      "votes": 0,
+      "replies": [
+        {
+          "id": 3556546,
+          "content": "<p>Awesome. Researchforge also has sensors which can continuously monitor kaggle competitions for any new code kernels with better score shared and make them your new run automatically, please try to break it and I am always looking forward for feedbacks. Please give it a try and please star if you liked the experience. Thank you. 🙂</p>",
+          "author_name": "manas joshi",
+          "post_date": "2026-11-18 17:45:09.177000",
+          "votes": 0
+        }
+      ]
+    }
+  ],
+  "next_page_token": ""
+}

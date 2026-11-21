@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-11-20T22:49:50.449941+00:00",
+  "topic": {
+    "id": 758596,
+    "title": "How Can I Tell Whether My Score Is Good or Bad?",
+    "content": "<p>I've recently built a clean baseline from scratch, but its score seems to have plateaued at a certain level, still falling far short of the scores achieved by existing forks.</p>\n<p>This leaves me wondering: how can I tell whether my current score is actually good or bad? More importantly, how do I decide whether it's worth investing more time in improving this approach, or whether I should consider a different direction?</p>\n<p>I'd appreciate any advice or insights from people with experience in Kaggle competitions.</p>",
+    "author_name": "樊dong",
+    "post_date": "2026-11-12 16:24:48.107000",
+    "votes": 1,
+    "comment_count": 5
+  },
+  "comments": [
+    {
+      "id": 3556031,
+      "content": "<p>Adding some concrete anchors for this specific competition, since \"good or bad\" depends on what is actually achievable here. All numbers below are <strong>measured</strong> on my own runs, not estimated — including the embarrassing one.</p>\n<p><strong>Reference points on the public LB right now:</strong></p>\n<ul>\n<li>The best public notebook scores ~0.49 (the anchored spectral network family); top teams are past 0.54.</li>\n<li>A pure CPU library-match baseline (cosine similarity on 0.01 Da-binned peaks, with train.parquet itself as the reference library) scores <strong>0.091 on the public LB</strong>. Its local CV said 0.78 — the autopsy for that gap is below.</li>\n<li>~99% of the 400 test molecules have a same-adduct precursor match (&lt;5 mDa) inside train. Tempting — but precursor mass fixes the molecular <em>formula</em>, not the <em>structure</em>, so most of those \"matches\" are isomer look-alikes. Mass matching retrieves formulas; the metric wants structures.</li>\n</ul>\n<p><strong>The decision rule I would use:</strong></p>\n<ol>\n<li>Build the library-match floor first — minutes on CPU, and it tells you what the free data already gives you (0.091 here).</li>\n<li>If your from-scratch baseline is below that floor, the fastest gains are usually not \"more model\" but fixing known issues: spectrum-level CV leakage (always group by molecule), guess ordering (MRR@25 pays 1/rank, so ranking beats adding candidates), and dimer adducts like [2M+Na]+ / [2M+H]+ (decode the neutral mass before windowing).</li>\n<li>Only invest more in your own direction if it beats the floor on local CV — and calibrate that CV against one real submission early, because in this competition the re-measurement proxy overestimated the LB by ~8x.</li>\n</ol>\n<p><strong>Why the CV was so wrong (the autopsy):</strong> in a re-measurement CV the query molecule's <em>other spectra — measured in the same campaign, on the same instruments — stay in the library</em>, so cosine similarity recognizes the same chemistry. In the real test, same-molecule spectra (when they exist at all) were measured on other instruments at other energies, fragment intensities shift, and the mass window is full of isomers. The test set was built to punish pure library lookup.</p>\n<p><strong>Practical takeaway:</strong> treat 0.091 as the honest pure-CPU floor (most from-scratch baselines score 0.000), treat every local number as <em>relative</em>, and spend your effort on the things that beat isomer ambiguity: fingerprint reranking, formula-constrained candidate pools, pretrained spectral networks.</p>\n<p>One more trap worth knowing: holding out <em>all</em> spectra of a molecule makes the correct answer unreachable and CV collapses to ~0 — that simulates a de novo test, which this competition mostly isn't. The wrong simulation will send you optimizing in the wrong direction.</p>",
+      "author_name": "suyuchuan",
+      "post_date": "2026-11-17 10:05:46.820000",
+      "votes": 0
+    },
+    {
+      "id": 3556201,
+      "content": "<p>Run one of the forks unchanged on your own account first and use that as your control, because the score on a notebook’s page is the best of many versions (a “0.487” one gave me 0.483). The public board is small enough that most gaps between forks are one molecule landing somewhere in the top 25, so I ignore differences under about 0.015 unless I can say why they should hold. I’d keep your own pipeline if it gets molecules right that the fork family misses, even at a lower total, since the private set will reshuffle everything inside that band.</p>",
+      "author_name": "Ishan Karnick",
+      "post_date": "2026-11-17 19:24:17.930000",
+      "votes": 0
+    },
+    {
+      "id": 3555998,
+      "content": "<p>I think the first step is to establish a reliable local cross-validation (CV) holdout. As you iterate through your development, keep track of how changes in your local CV score correspond to changes on the public leaderboard (LB). Over time, this helps you understand how well your local validation reflects LB performance and whether improvements are genuinely moving you in the right direction.</p>\n<p>There is, however, an important caveat. The public LB is calculated using only part of the hidden test set. The private LB, which determines the final rankings, may have a different composition. Consequently, approaches that perform well on the public LB may not necessarily maintain their ranking when the competition ends. There is also a risk of indirectly overfitting to the public LB through repeated experimentation.</p>\n<p>There have been some interesting discussions here about the composition of the local CV holdout. Some argue for a higher representation of Type C molecules, while others favour a balanced distribution across Types A, B, and C. These are all worth considering, depending on what you want your validation to measure.</p>\n<p>Personally, I pay considerable attention to how well my local CV aligns with the public LB, particularly during the early stages of development. Once I have established reasonable confidence that improvements in local CV tend to translate into improvements on the LB, I rely much more heavily on local validation to guide further experiments. This is particularly important in this competition when investigating performance on Types B and C molecules separately.</p>\n<p>Coming back to your original question: <strong>the public LB is a useful directional indicator, but it should not be your only measure of whether an approach is good or bad.</strong> Your local CV should already allow you to investigate how your approach performs across Types A, B, and C, identify where it struggles, and determine whether further development is worthwhile.</p>\n<p>I would also suggest looking beyond the overall score. If your approach has plateaued, examine which molecule types are limiting its performance. An approach that appears weak overall might still be particularly effective for one class of molecules, making it worth developing further or combining with another approach.</p>\n<p>Happy to discuss further on this thread!</p>",
+      "author_name": "OpPrime",
+      "post_date": "2026-11-17 08:54:54.587000",
+      "votes": 0,
+      "replies": [
+        {
+          "id": 3556052,
+          "content": "<p>This is really insightful.</p>\n<p>Regarding improving scores by targeting specific molecular types, I'm concerned that such targeted adjustments might boost the public leaderboard score at the expense of the overall pipeline's generalization ability, potentially hurting performance on the private leaderboard. (My Claude Code even suggested using probes to narrow down the molecular distribution of the public leaderboard and optimize specifically for it.)</p>\n<p>Through ablation experiments, I found that the biggest difference between my baseline and the high-scoring forks is whether Engine 2 is included. To me, Engine 2 feels like a mechanism that improves ranking performance by overfitting to the public leaderboard.</p>\n<p>As <a href=\"https://www.kaggle.com/newwang12\" target=\"_blank\">อธิคม หวังเจริญวงศ์</a> pointed out, forks have really ruined this competition. They've made it much harder for us to see more diverse and original ideas.</p>",
+          "author_name": "樊dong",
+          "post_date": "2026-11-17 12:19:09.167000",
+          "votes": 0,
+          "replies": [
+            {
+              "id": 3556059,
+              "content": "<p>Your instinct about public-LB targeting is the right one. One supporting data point from my side: our quickstart's re-measurement CV said 0.78 and the real public LB said 0.091 — the test set behaves differently from anything you can probe through the public scoreboard, so tuning against it (with probes or otherwise) is exactly how you build a submission that dies in the private reshuffle.</p>\n<p>Your Engine 2 ablation finding is a healthy signal, not a failure — \"this component only helps on the public LB\" is precisely the question every fork-stack component should be asked. A from-scratch pipeline that generalizes is worth more at the end of December than a fork that memorized the public leaderboard. Keep going with it.</p>",
+              "author_name": "suyuchuan",
+              "post_date": "2026-11-17 12:40:47.467000",
+              "votes": -1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "next_page_token": ""
+}

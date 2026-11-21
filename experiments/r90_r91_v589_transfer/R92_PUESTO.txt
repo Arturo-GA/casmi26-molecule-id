@@ -1,0 +1,7 @@
+R92. Sustituir en el mismo puesto
+
+Extensión registrada tras conocer las dos caídas de puesto en R90 y antes de evaluar el ranking neuronal de las 301 consultas en R91. R90 es diagnóstico retrospectivo. Los 301 identificadores pertenecen al desarrollo del proyecto. La elección de esta variante se deriva de R90.
+
+Se usa el modo same-slot ya implementado en el predictor R85. Se mantiene su nominación, decisión de admisión y selección de qué estructura retirar. Si se aprueba el cambio se coloca la nueva estructura en el puesto de la retirada, o al final si hay hueco. R86 y R89 vuelven a decidir sobre la lista resultante con sus pesos y umbrales fijados. No se escogen candidatas ni se ajustan umbrales a partir de los resultados. Comparar las sustituciones acumuladas con el ranking inicial y con el recorrido adaptativo de R90/R91. Medir nuevas identidades, expulsiones, cambios de puesto y MRR@25. Las recuperaciones al final pueden valer menos que las incorporaciones tempranas.
+
+La comparación prospectiva adicional usará las 199 consultas de R80 ya reservadas y las nominaciones originales de su corrida V589, una vez disponibles. La decisión de mostrar este brazo y sus indicadores queda fijada antes de conocer el resultado. Los tres recorridos a comparar son V589 original, incorporación adaptativa con R89 y sustitución en el mismo puesto con R89. La promoción exigiría ganancia de MRR y conservación de los aciertos de V589 en la confirmación.

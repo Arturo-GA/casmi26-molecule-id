@@ -1,0 +1,121 @@
+{
+  "best_control": "two_next",
+  "best_network": "contrast",
+  "decisions": "36c0bdc661bb13932bc885f276c2c6bcf6a44c6c09e0b971b18119fd1ada79f8",
+  "in_pool": 1082,
+  "n": 1200,
+  "network_vs_swapped": {
+    "ci97_5": [
+      0.005346421847698917,
+      0.007889182320336918
+    ],
+    "delta_mrr": 0.006598199453544217,
+    "only_arm": 136,
+    "only_control": 3
+  },
+  "neural_vs_control": {
+    "contrast": {
+      "ci97_5": [
+        0.0014655477930154031,
+        0.003912673150664322
+      ],
+      "delta_mrr": 0.0027190944112821217,
+      "only_arm": 92,
+      "only_control": 38
+    },
+    "peaks": {
+      "ci97_5": [
+        -0.0040463660490134236,
+        -0.001907974268271288
+      ],
+      "delta_mrr": -0.0029838556150467237,
+      "only_arm": 19,
+      "only_control": 79
+    }
+  },
+  "passes": false,
+  "per_query": "7e516f1817207723e0a075648658fe2c4660ef97aa6f712f65b7a979792f5905",
+  "primary": "contrast",
+  "r85_top25": 321,
+  "r86_mrr": 0.10252442536988321,
+  "r86_top25": 536,
+  "results": {
+    "contrast": {
+      "added": 144,
+      "at_risk": 474,
+      "changes": 1134,
+      "ci95": [
+        0.005929999374197933,
+        0.00818051993032515
+      ],
+      "delta_mrr": 0.007055035488353398,
+      "demoted": 0,
+      "eviction_upper95": 0.00996871533614979,
+      "expelled": 1,
+      "mrr": 0.1095794608582366,
+      "top25": 679
+    },
+    "peaks": {
+      "added": 29,
+      "at_risk": 205,
+      "changes": 628,
+      "ci95": [
+        0.0008739361336021805,
+        0.0018891178570937354
+      ],
+      "delta_mrr": 0.0013520854620245521,
+      "demoted": 0,
+      "eviction_upper95": 0.01450707170021577,
+      "expelled": 0,
+      "mrr": 0.10387651083190776,
+      "top25": 565
+    },
+    "swapped": {
+      "added": 11,
+      "at_risk": 474,
+      "changes": 1134,
+      "ci95": [
+        0.00016294638436182554,
+        0.0007894252286443779
+      ],
+      "delta_mrr": 0.0004568360348091806,
+      "demoted": 0,
+      "eviction_upper95": 0.00996871533614979,
+      "expelled": 1,
+      "mrr": 0.10298126140469238,
+      "top25": 546
+    },
+    "two_next": {
+      "added": 89,
+      "at_risk": 446,
+      "changes": 1011,
+      "ci95": [
+        0.0034711924109298627,
+        0.005211866305391299
+      ],
+      "delta_mrr": 0.004335941077071276,
+      "demoted": 0,
+      "eviction_upper95": 0.006694380632613752,
+      "expelled": 0,
+      "mrr": 0.10686036644695449,
+      "top25": 625
+    },
+    "union": {
+      "added": 75,
+      "at_risk": 338,
+      "changes": 834,
+      "ci95": [
+        0.002798577448689804,
+        0.004357242859997983
+      ],
+      "delta_mrr": 0.0035608478102016933,
+      "demoted": 0,
+      "eviction_upper95": 0.008823951630571075,
+      "expelled": 0,
+      "mrr": 0.10608527318008491,
+      "top25": 611
+    }
+  },
+  "scaffolds": 1200,
+  "selected_net_beats_control": true
+}

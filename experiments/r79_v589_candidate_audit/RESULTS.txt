@@ -1,0 +1,161 @@
+R79. Disponibilidad de las estructuras antes del top 25 de V589
+11 de noviembre de 2026
+
+Las 17 estructuras que faltaron en las propuestas de R77 ya estaban en el catálogo
+principal de V589 y dentro de ±10 ppm de la masa observada de su consulta. La
+máscara de R78 retiró precisamente la fila correcta en los 17 casos. Ninguna
+reapareció en las candidatas que V589 entregó al ranking. Ninguna tenía, por tanto,
+un puesto 26 o posterior desde el cual pudiera ascender cambiando el orden.
+El puesto que V589 les habría asignado conservando el catálogo y retirando solo
+los espectros de referencia requiere otra comparación.
+
+Qué se comprobó
+---------------
+Se reconstruyó la correspondencia de las 40 consultas con sus identidades públicas
+y esqueletos. El SHA-256 del conjunto reconstruido coincide con el compromiso fijado
+antes de predecir. Se descargaron las salidas de la versión 1 original de Kaggle.
+Las huellas de la traza del motor principal, las consultas, el recibo de ejecución y
+las listas coinciden con las del cierre de R78. Se usó la clave de la métrica con
+RDKit 2026.03.3, incluida la canonicalización de tautómeros.
+
+Se reconstruyó la ventana original en las 710 701 filas ordenadas por masa de
+pool_meta.parquet. En las 24 consultas retiradas se identificó por su ID físico
+la única fila que desapareció. Coincidió con la respuesta en las 24. En los 16
+controles intactos se conservaron todas las filas. Las 80 llamadas registradas a la
+ventana reproducen estos conteos. Se cruzaron las propuestas generadas y recuperadas,
+el segundo motor, PubChem, las listas previas a la fusión, la cola y los candidatos
+neuronales adicionales con el top 25 original. La última capa de bibliotecas
+externas registró cero coincidencias en estas 40 consultas.
+
+                                           n  Recuperación    Generada    Llegó al   Top 25
+                                              directa R78     por V589    ranking
+Productos naturales con referencia          8       8              0           8         8
+Productos naturales retirados              16       0              5           5         5
+Enveda-180 con referencia                   8       8              0           8         8
+Enveda-180 retirados                        8       0              0           0         0
+
+Las cinco respuestas retiradas que generó V589 llegaron al top 3. Ninguna de las
+19 ausentes al final estaba en las propuestas admitidas por V589. En dos de esas
+19, el generador adicional R77 había producido la respuesta y sus filtros de
+integración la descartaron. Esos dos casos están fuera del grupo de 17.
+
+Qué ocurrió en los 17
+---------------------
+Los nueve productos naturales pertenecían también a COCONUT según el catálogo de
+V589. Los ocho controles Enveda-180 figuraban en ese catálogo por su estructura
+de entrenamiento. Los 17 tenían además un CID positivo en la tabla pública de
+anotaciones, cotejada fila por fila con el catálogo. Un CID acredita una anotación
+de PubChem. La auditoría no reconstruyó todas las filas de la búsqueda masiva
+independiente de PubChem para una ejecución sin máscara.
+
+Se observaron cuatro desenlaces en el generador propio de la base pública V589.
+
+   2   Ningún análogo visitado admitía un cambio de masa previsto por las reglas.
+   7   Había una combinación de masa compatible, pero la enumeración no entregó productos.
+   2   La enumeración entregó productos y el filtro de masa rechazó todos. Fueron
+       dos propuestas en un control y doce en el caso anotado como Zeranol.
+   6   El motor admitió otras estructuras. En ninguna estaba la identidad correcta.
+
+Estas causas describen el punto de pérdida observado con los análogos visitados.
+La traza no determina si había un análogo mejor en otra posición de la biblioteca.
+Las ventanas originales contenían entre 3 y 381 filas, con mediana de 133. Para
+Parthenin había 381 estructuras, 373 rivales con la misma fórmula y 47 propuestas
+nuevas del generador. En 15 de los 17 fallos el primer candidato final ya tenía
+la fórmula de la respuesta. La fórmula se usó únicamente para el diagnóstico
+posterior y no para recuperar ni ordenar candidatas.
+
+Por qué R78 no decide la estrategia general
+-------------------------------------------
+R78 seleccionó por hash dentro de filtros de fuente, esqueleto, calidad, aducto y
+energía. Tras las exclusiones quedaron 24 productos naturales admisibles y se
+incluyeron todos. Los 16 controles procedían de Enveda-180 y se exigió su ausencia
+del COCONUT de R35. Las 71 mediciones eran timsTOF, [M+H]+ positivo, de energía
+individual. Diecinueve moléculas tenían un solo espectro en el ensayo. En los 16
+controles intactos library_max fue exactamente 1. Las consultas proceden del train
+y conservaron sus propias referencias. R74 también retiraba identidades de todos
+los canales. Replicar el patrón con esa retirada tampoco mide la situación en que
+la estructura es conocida y solo falta su espectro.
+
+Se hizo un contraste retrospectivo con 500 identidades públicas distintas de los
+paneles E01. Se tomó la masa observada archivada de cada consulta, se abrió el
+mismo catálogo principal de V589 a ±10 ppm y se ordenó exclusivamente por la
+columna pública pop. Se agrupó por identidad métrica, conservando su máxima
+popularidad entre representaciones. La respuesta se consultó al puntuar. El primer
+puesto exige superar estrictamente a cada rival. El redondeo de la masa a cuatro
+decimales en E01 conserva la presencia y la conclusión de primer puesto único
+en las 500 consultas, incluso en los extremos de las ventanas posibles.
+
+                                          Enveda NP          Enveda-180
+Identidades                                  250                 250
+Identidades en ventana física                250                 250
+Marcadas COCONUT en el catálogo              249                   0
+Con CID positivo en tabla anotada            250                 242
+Puesto 1 único por popularidad               169                   1
+Más de un aducto timsTOF disponible          160                 165
+Ambas polaridades timsTOF disponibles        130                 106
+
+Se trata de un control con una sola variable. Los ocho controles sin CID tienen
+una anotación faltante en esta tabla. Al excluir todos los esqueletos ya incluidos
+en R74 o R78 quedan 114 primeros puestos por popularidad en 167 productos naturales
+y 1 en 250 controles Enveda-180. El conjunto de 500 incluye 24 identidades de R78.
+Las diferencias entre fuentes persisten después de esa exclusión. Las dos bibliotecas
+no constituyen una muestra probabilística del test. Los pesos públicos pueden haber
+visto sus moléculas. Las cifras de aductos describen las adquisiciones disponibles
+en el train etiquetado, no una distribución medida sobre el test oculto.
+
+En E01, un motor histórico distinto que ocultaba los espectros de la identidad
+pero conservaba su estructura obtuvo 90 y 131 primeros puestos, respectivamente,
+en esos mismos grupos de 250. En R10, sobre 512 consultas externas y otra base,
+39 respuestas ausentes del top 25 sí figuraban en la lista ampliada y 133 quedaban
+fuera de ella. El diagnóstico R55 localizó 111 de esas 133 en una ventana de
+20 ppm del catálogo de PubChem. R10 era principalmente Orbitrap. R23, por su
+parte, consiguió 98/100 primeros puestos retirando espectros y conservando estructuras,
+pero los pesos públicos habían visto esas identidades. Cada medición responde a
+una pregunta distinta. Ninguna estima la fracción de cada clase del test oculto.
+
+Decisión para la siguiente prueba
+--------------------------------
+Conservar V589 como control. La siguiente comparación que puede cambiar la
+decisión de algoritmo es medir el ranking de V589 cuando falta el espectro y la
+estructura sigue siendo recuperable de un catálogo público independiente del
+train. Definir el conjunto y las exclusiones antes de puntuar, agrupar por
+identidad y esqueleto, retirar los espectros y sus alias de todas las bibliotecas
+y documentar la exposición a los pesos. Priorizar para la confirmación moléculas
+externas con separación comprobable. Las de exposición incierta sirven para
+desarrollo. Evaluar por fuente y por aductos disponibles.
+
+En las mismas consultas, comparar por separado con la retirada adicional de la
+estructura y sus alias, preservando la generación legítima. Registrar llegada de
+la respuesta a la ventana, a la lista ampliada, al top 25 y al top 1, junto con
+MRR@25 y primeros puestos ganados y perdidos. Si la base conserva la respuesta
+pero confunde isómeros, la primera señal química a contrastar son fragmentos que
+distingan al líder de su rival en un segundo aducto. Si la respuesta se pierde
+antes de puntuarla, esa molécula corresponde a recuperación o generación.
+La mezcla del test es desconocida. Este trabajo no mide una ganancia en Kaggle.
+
+Archivos y reproducción
+-----------------------
+casos_r78.csv conserva las 40 consultas. foco17 selecciona los 17 fallos estudiados.
+Los puestos empiezan en 1 y 0 indica ausencia en esa lista. El nombre y el CID
+proceden de la fila del catálogo correspondiente a la conectividad evaluada.
+comparacion_500.csv conserva ambos extremos del rango cuando hay empates de
+popularidad y marca el solapamiento de esqueletos.
+fuentes.json fija rutas y huellas de las entradas públicas y de la ejecución.
+Con la caché indicada y los datos locales del proyecto, desde la raíz se reproduce
+con .venv\Scripts\python.exe -B experiments/r79_v589_candidate_audit/audit.py
+La auditoría usa CPU local y lee salidas ya existentes. No ejecuta un predictor.
+
+Fuentes primarias y antecedentes
+--------------------------------
+https://www.kaggle.com/code/guhongbin/casmi26-v589-alex0484-extlib
+https://www.kaggle.com/code/jarturo/casmi26-r78-v589-frozen-analogs
+https://www.kaggle.com/code/jarturo/casmi26-r78-v589-extlib-resume-cpu
+https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets
+https://www.kaggle.com/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/748524
+La discusión de Bull y Aryan Awasthi distingue retirada espectral, retirada del
+catálogo y sensibilidad de los priors al origen de las moléculas. El contraste
+de 500 de esta auditoría tiene su propio catálogo y sus propios denominadores.
+Los resultados históricos están en b0_e01_panels, r23_teacher_student_enveda,
+r53_catalogue_coverage, r55_pubchem_identity_audit y r74_v589_amine_transfer.

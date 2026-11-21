@@ -1,0 +1,9 @@
+Diagnóstico de recuperación por masa con las redes de energía
+
+El contraste se definió después de la evaluación interna de energía y antes de ver los puestos de V589. Se usan exclusivamente las 301 moléculas de desarrollo de R80, deducidas de la partición publicada por esqueleto. La selección se hace sin leer la clave verdadera. La reserva de 199 se destina a la comparación predefinida con V589.
+
+Cada consulta entra con la masa neutral estimada de sus dos precursores protonados de 40 y 60 eV. Cuando falta el par se usa la mediana de las masas deducidas de los aductos observados. En la ventana de ±10 ppm del catálogo estructural de R79 se admiten registros de COCONUT o con CID de PubChem, excluyendo las alias del panel sin respaldo independiente. Se deduplica con la métrica y se retienen hasta 256 candidatos ordenados por popularidad. La fórmula de la respuesta no interviene.
+
+La referencia entrega los primeros 25 por popularidad. En las consultas con par válido y donante de desarrollo comparable por masa y biblioteca, se permite una promoción a primer puesto desde cualquiera de los 256 candidatos si la ventaja en coseno frente al líder es de al menos 0,12. Los tres brazos usan el cambio de 40 a 60, el promedio de los dos cosenos independientes y el promedio de cosenos con un par intercambiado. Se conservan los otros puestos por orden de popularidad y se trunca a 25.
+
+Se sellan las listas antes de abrir las claves. Se informa de cobertura, MRR@25, primeros puestos ganados y perdidos, entradas y salidas del top 25, desglose por fuente e intervalos emparejados por esqueleto. Este catálogo acotado es un diagnóstico de desarrollo. La decisión de cambiar V589 se toma en la comparación prevista con su lista real.

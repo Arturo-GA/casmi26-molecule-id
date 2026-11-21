@@ -1,0 +1,47 @@
+COL-SIGNALS — Informacion estructural en columnas poco usadas (2026-11-20, Claude)
+Escrito ANTES de ejecutar. Pedido de Arturo del 20-nov: buscar senales nuevas en columnas de
+datos que los notebooks publicos y los ensayos previos casi no usan.
+
+PREGUNTA
+Los observables de adquisicion por molecula que NO son el patron de fragmentos
+(a) conjunto de aductos/polaridades observados para la molecula,
+(b) intensidad absoluta (base_peak_intensity, y TIC = BPI x suma de intensidades normalizadas),
+(c) cocientes de intensidad entre aductos/polaridades de la misma molecula,
+(d) dependencia de la intensidad y de la supervivencia del precursor con la energia (20/40/60 eV),
+(e) numero de picos / piso de ruido,
+(f) error de masa del precursor (precursor_error_ppm, solo train: modelo de error),
+dependen de la estructura lo suficiente como para ordenar candidatas de igual formula?
+
+DATOS
+train.parquet, solo ingest_lib = enveda-180 (1 153 785 espectros timsTOF, 182 941 inchikey14;
+mismo instrumento y formato que test.parquet). Se usan solo los 7 tipos de aducto que aparecen
+en el test visible ([M+H]+, [M-H]-, [M+CH2O2-H]-, [M+Na]+, [M+NH4]+, [M+K]+, [M+Cl]-) para las
+variables de entrada; los dimeros se excluyen porque el test no los trae.
+Particion: por scaffold de Murcko (hash), 85 % ajuste / 15 % evaluacion, sin identidades ni
+scaffolds compartidos. No se abre ninguna reserva sellada (R32, R27 fold0, R21/R22, 199 de V589).
+
+PASOS
+S1  estructura -> observable (HistGradientBoosting, sklearn, CPU): R2 / AUC en scaffolds nuevos.
+    Mide cuanta varianza del observable es estructural. Control: mismo modelo con solo la masa.
+S2  ranking entre isomeros: para cada molecula de evaluacion, candidatas = estructuras de train
+    con la misma formula molecular (>= 2). Puntuar cada candidata por la verosimilitud gaussiana /
+    Bernoulli de los observables medidos bajo la prediccion de S1. Metrica: MRR y top-1 frente al
+    azar esperado (media de 1/n y de H_n/n) y frente al control "solo masa" (= azar entre isomeros).
+S3  (solo si S2 supera el azar con IC95 > 0) incremento sobre un scorer espectral: mismo conjunto
+    de candidatas, fusion de la senal nueva con la puntuacion de un modelo espectro->huella
+    entrenado en las mismas moleculas de ajuste; peso elegido en mitad A, medido en mitad B.
+
+CRITERIO
+Senal "existe" si S2 mejora el MRR entre isomeros sobre el azar con IC95 bootstrap (por scaffold)
+que excluye 0. "Util" si S3 da incremento con IC95 > 0 sobre el scorer espectral. Nada de esto es
+puntaje de leaderboard: las candidatas son isomeros de train, no la lista real de la base publica.
+
+LIMITES CONOCIDOS
+enveda-180 son compuestos comerciales a concentracion presumiblemente nominal; en productos
+naturales aislados la intensidad absoluta puede depender de la concentracion. Por eso se informan
+por separado los observables absolutos y los cocientes/patrones libres de concentracion, y se
+comprueba la transferencia a enveda-np-examples (250 moleculas) solo de forma descriptiva.
+
+PRESUPUESTO
+CPU local, <= 60 min de computo en total para S1+S2; GPU local solo para S3 (<= 30 min).
+Sin Kaggle, sin submissions.

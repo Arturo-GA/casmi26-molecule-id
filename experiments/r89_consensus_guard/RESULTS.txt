@@ -1,0 +1,25 @@
+R89 · Proteger la estructura que puede salir
+
+En 1.600 moléculas nuevas de Enveda-180, con un esqueleto distinto por consulta, R89 recuperó 212 respuestas que faltaban en la lista de R86. Las 720 respuestas ya presentes conservaron exactamente su puesto. La cobertura pasó del 45,0 % al 58,25 % y el MRR@25 pasó de 0,10480 a 0,11269. El intervalo pareado del 95 % para la ganancia de 0,00789 fue de 0,00685 a 0,00893.
+
+Método sobre la misma lista de R86         Altas   Expulsadas   Aciertos top 25    MRR@25
+R86 de partida                                0            0                720    0,10480
+Nueva búsqueda por 40/60 eV                  87            0                807    0,10797
+R87 contrastivo                             217            0                937    0,11286
+R89 con protección por consenso             212            0                932    0,11269
+
+R89 conservó 212 de las 217 altas de R87 (97,7 %). R87 también tuvo cero expulsiones en este panel y obtuvo cinco aciertos adicionales. La diferencia de MRR de R89 frente al control de dos energías fue de 0,00472, con IC 95 % de 0,00363 a 0,00577.
+
+R89 cambió 1.462 listas. En 627 de ellas la estructura correcta ya estaba dentro. Hubo cero expulsiones entre esas 627, con límite binomial superior unilateral del 95 % de 0,48 %. La estructura correcta estaba presente en 1.469 de las 1.600 ventanas de catálogo. La evaluación incluye las consultas restantes y las abstenciones.
+
+La red R87 propone qué estructura incorporar. R89 exige que la estructura que sale esté en la mitad inferior de la lista según cada señal disponible. La decisión utiliza R87, la huella inversa de R86, la huella de R88 basada en picos y la evidencia a 40/60 eV. Se conserva el top 10, cada estructura que ya se había añadido y el puesto de las demás moléculas. En los datos de catálogo se evaluaron listas de identidades únicas.
+
+Revisión retrospectiva del caso que motivó la protección
+En X87_0864, R87 había expulsado HSDVYIGQVVPCSL del puesto 21 al poner allí JAMNWDINNCSJBN. El modelo de picos situó la estructura correcta en el percentil 62,5 dentro de esa lista, frente a 25,0 y 29,2 de las otras dos señales disponibles. R89 protegió su puesto e incorporó la candidata al puesto 13. Este caso pertenece a la muestra anterior de R87. La comparación principal de 1.600 moléculas utilizó esqueletos diferentes.
+
+Las 6.400 listas de la comparación se reconstruyeron a partir de las decisiones selladas. El cálculo de las señales de 40/60 en CUDA se contrastó con la implementación original y se reprodujeron las decisiones previas de 33 consultas. La muestra independiente excluye R80, las poblaciones de R85 y las pruebas de 800 y 1.200 de R86 y R87.
+
+En las 199 consultas reservadas de V589, R89 cambió 130 listas respecto a R86. Incorporó cero respuestas correctas y todas las que ya estaban en la lista conservaron su puesto. La cadena adaptativa completa obtuvo 0,90479 de MRR@25 frente a 0,90730 de V589 por tres descensos previos, todos en productos naturales. R89 mantuvo esos puestos. results/v589_results.json conserva el resultado y ../r90_r91_v589_transfer/results/reserva_verificada_por_consulta.csv permite comprobar las 199 decisiones. Sin envío a la competencia.
+
+results/metrics.json contiene denominadores, intervalos y el resultado del caso anterior.
+results/por_molecula.csv contiene los puestos y las identidades añadidas o retiradas en cada consulta.

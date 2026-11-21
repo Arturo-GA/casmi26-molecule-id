@@ -1,0 +1,23 @@
+R87 y R88 · Dos modelos en la RTX local
+
+Los dos entrenamientos se ejecutaron a la vez en procesos CUDA distintos de la RTX 5070 Ti. Sus intervalos de entrenamiento coincidieron durante 21,875 segundos. Cada red completó 16 épocas con 71.783 espectros y seleccionó los pesos utilizando 7.522 espectros de validación interna. R87 seleccionó la época 4 y R88 la 6. La memoria máxima asignada por PyTorch fue de 1.167 y 887 MiB respectivamente. Se repitió la ejecución paralela para inferencia; NVIDIA detectó ambos procesos de puntuación en ocho muestras simultáneas.
+
+Prueba de catálogo en 1.200 moléculas de Enveda-180, una por esqueleto nuevo. R86 ya acertaba 536 identidades.
+
+Método añadido a R86                         Altas    Expulsadas   Total top 25    MRR@25
+R86 de partida                                  0             0            536    0,10252
+Añadir la propuesta distinta de 40/60          75             0            611    0,10609
+Volver a buscar con 40/60 tras R86             89             0            625    0,10686
+R87, contraste con moléculas de masa próxima  144             1            679    0,10958
+R88, masas precisas e intensidades de picos    29             0            565    0,10388
+Control con espectros de otra consulta         11             1            546    0,10298
+
+R87 se eligió en las 695 consultas de calibración antes de conocer las respuestas de prueba. Añadió 0,00706 al MRR frente a R86 (IC 95 % de 0,00593 a 0,00818) y 0,00272 frente a la nueva búsqueda de dos energías (IC 97,5 % de 0,00147 a 0,00391). En las 474 listas que R87 modificó y que ya incluían la respuesta, expulsó una. La consulta X87_0864 perdió HSDVYIGQVVPCSL del puesto 21 al incorporar JAMNWDINNCSJBN. El control de dos energías mantuvo la lista y R88 sustituyó el puesto 18. En todos los métodos, cada estructura retenida conservó su posición.
+
+R87 incumplió el criterio previo de cero expulsiones. R88 fue menos eficaz que las dos energías, pese a conservar todos los aciertos de R86. El control de nueva búsqueda cambió 446 listas que ya incluían un acierto con cero expulsiones observadas (límite superior unilateral del 95 % de 0,67 %). El panel tenía 1.082 respuestas presentes entre las 256 primeras del catálogo. Se verificaron las 7.200 listas de la comparación por identidad.
+
+Las puntuaciones de los modelos sobre el catálogo de las 500 consultas de R80 quedaron selladas. El resultado local no establece una mejora en la puntuación pública. La protección adicional de incumbentes se investiga por separado en R89.
+
+results/metrics.json contiene las comparaciones, los intervalos y los criterios.
+results/por_molecula.csv contiene cada incorporación y expulsión con su identidad.
+results/parallel.json y results/gpu_sample.json documentan los procesos simultáneos.

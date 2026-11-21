@@ -1,0 +1,33 @@
+K1 — A/B de columnas poco usadas sobre la receta PUBLICA del scorer espectral (escrito antes de lanzar)
+Fecha: 2026-11-21 UTC. Pedido de Arturo (20-nov): usar horas de GPU de Kaggle en varios notebooks.
+
+PREGUNTA
+Las entradas nuevas mejoran el scorer publico (kit sanpier/casmi-spectrum-model-v1, el mismo de
+popwenman/casmi26-scorer-train-v80) cuando todo lo demas queda igual?
+
+BRAZOS (mismo modelo, perdida, muestreo, pasos y semilla; solo cambian las entradas)
+C0 kit tal cual. T0 + estructura de energia (min/max CE, numero de energias fusionadas).
+T1 + intensidad absoluta (cuentas por pico = intensidad x BPI; log BPI, log TIC, log n picos).
+T2 + contexto de molecula (aductos/polaridades observados, supervivencia del precursor, cambio de
+senal con la energia, cociente pos/neg), submuestreado como el test (p = 0.68). T3 = T0+T1+T2.
+Dos notebooks = dos semillas (1 y 2) con los cinco brazos. 30 epocas x 500 pasos, lote 96.
+
+DATOS Y PARTICION
+train.parquet completo. Holdout aleatorio por molecula del kit (10 %, hash fijo, igual en todos los
+brazos y semillas) + las 250 moleculas de enveda-np-examples completas fuera del entrenamiento.
+Solo etapa de holdout: no hay refit ni pesos para enviar.
+
+METRICA (diagnostico del kit: verdad + 255 senuelos de igual formula o masa cercana, empates pesimistas)
+KIT_ALL    2000 moleculas de holdout, todos sus espectros.
+E180_THIN  las mismas, solo espectros enveda-180 con los 7 aductos del test, submuestreados.
+NP         250 moleculas de enveda-np-examples (dominio mas cercano al test oculto).
+Se guardan los puestos por molecula para el delta pareado frente a C0 (bootstrap).
+
+CRITERIO
+Una entrada "ayuda" si el delta pareado de MRR@25 frente a C0 en E180_THIN es > 0 con IC95 que excluye
+0 en las dos semillas, y en NP el IC95 no queda por debajo de 0. Los senuelos son moleculas de la
+biblioteca, no listas de PubChem: es un diagnostico, no un puntaje de leaderboard.
+
+PRESUPUESTO
+Cuota consultada: 30 h, 0 usadas. Estimacion 3-5 h por notebook en T4; ningun brazo empieza despues
+de 8 h; tope de sesion 11 h. Privados, sin internet. Sin submissions.

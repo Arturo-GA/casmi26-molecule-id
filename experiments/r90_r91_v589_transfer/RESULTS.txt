@@ -1,0 +1,60 @@
+R90–R93 · Recuperar estructuras sin perder las que ya estaban en el top 25
+Ejecución local del 12 de noviembre de 2026 UTC
+
+En las 199 consultas reservadas, V589 acertó 169 primeros puestos y situó 195 respuestas en el top 25. R93 modificó 120 listas y dejó cada respuesta en su puesto original. El cambio de MRR@25 fue exactamente cero. Las siete recuperaciones observadas antes, al desarrollar la regla sobre dos redes aisladas, ya ocupaban los puestos 1 a 3 de V589. Se cierra esta variante sin incorporarla a una submission.
+
+Desarrollo sobre las dos redes públicas de V589
+
+Variante sobre las mismas 301 consultas            Top 25  Altas  Expulsadas  Bajaron  MRR@25
+Sanpier y V80, combinación original                  263      —           —        —  0,53302
+R85 adaptativo seguido de R86 y R89                  261      0           2        8  0,53040
+R92, las mismas admisiones en el puesto liberado     261      0           2        0  0,53258
+R93, consenso y selección espectral de la entrada    263      0           0        0  0,53302
+R93, mismo puesto y primera ausente del catálogo     270      7           0        0  0,53433
+
+Altas, expulsiones y descensos se cuentan frente al ranking original. El top 1 fue de 123 en las cinco filas. Los siete rescates proceden de seis esqueletos y entraron en los puestos 13, 14, 14, 20, 23, 25 y 25. El resultado de productos naturales pasó de 142 a 149 entre 171 consultas. En Enveda-180 se conservaron 121 aciertos entre 130 consultas. La ganancia media exploratoria de MRR fue 0,00131, con intervalo de remuestreo por esqueleto de 0,00037 a 0,00245. Ese intervalo describe el panel usado para desarrollar la regla.
+
+Por qué cambió el resultado
+
+La combinación de Sanpier y V80 acertó 263 de 301 en el top 25. Por sí solas, las listas de popularidad acertaron 198, Sanpier 253 y V80 264. V80 obtuvo un MRR de 0,52897 y la combinación de las dos redes, 0,53302. Se puntuaron 30.743 pares consulta-candidata en 1.452 espectros, con ambas redes válidas en las 301 consultas. Los dos procesos coincidieron durante 572 segundos en la RTX 5070 Ti. Esta base ordena el catálogo por las redes públicas. V589 completo también usa bibliotecas y otros motores.
+
+De los 38 fallos de la combinación, ocho respuestas estaban fuera de la ventana permitida y una estaba en el puesto 100 del catálogo. Las otras 29 eran productos naturales situados entre los primeros 17 del catálogo. R86 y R89 solo admitían nuevas estructuras a partir del puesto 26 del catálogo. R85 desplazó ocho aciertos. Después R86 y R89 expulsaron dos productos naturales que ocupaban los puestos 18 y 13 del ranking neuronal y los puestos 2 y 1 del catálogo. El modo de sustitución de R92 evitó los ocho descensos, pero conservó ambas expulsiones.
+
+R93 mantuvo los primeros diez puestos y protegió las entradas respaldadas por el top 25 del catálogo. El consenso espectral autorizó 142 sustituciones. En 124 la respuesta ya estaba presente y en 11 de las restantes se podía recuperar un producto natural. La elección espectral de la candidata no recuperó ninguna de esas 11. Con las mismas 142 intervenciones y los mismos puestos de salida, elegir la primera candidata ausente en el orden de popularidad recuperó siete. Las siete eran la primera molécula del catálogo completo de su consulta. La comparación aísla la elección de la estructura entrante. El orden del catálogo es el campo pop de la entrada de V589 con desempate por identificador de fila.
+
+Comprobación con rankings históricos de V589 completo
+
+Se reprodujeron los 80 puestos originales, en 80 identidades y 80 esqueletos distintos. R74 tenía 24 aciertos de 40 y R78 tenía 21 de 40. La secuencia adaptativa R85–R89 conservó esos 45 en el top 25, pero bajó dos respuestas del puesto 2 al 3. Su MRR conjunto pasó de 0,46458 a 0,46042. R92 y ambas variantes de R93 conservaron los 45 aciertos en su puesto exacto. Las 35 respuestas ausentes tampoco estaban en sus catálogos permitidos. Se respetaron las exclusiones estructurales originales de cada panel. Hay 64 identidades compartidas entre los 80 históricos y los 301 de desarrollo, por lo que no deben sumarse como confirmaciones independientes.
+
+Confirmación en las 199 consultas reservadas de V589
+
+Las reglas quedaron fijadas antes de recibir los rankings de las 199 moléculas, agrupadas en 173 esqueletos. El notebook privado terminó los dos motores y guardó 500 listas. Al superar su límite interno de 7,5 horas, V589 omitió una búsqueda opcional. El verificador de R80 exigía esa búsqueda y detuvo el notebook antes de la última comparación con bibliotecas. Se conservaron las listas originales y se ejecutó localmente la última celda de V589 con las mismas versiones de las bibliotecas y las mismas exclusiones espectrales. El código de recuperación y los archivos de origen se identifican en ../r80_v589_polarity/recovery_v1.json.
+
+Variante sobre las mismas 199 consultas             Top 1  Top 25  Altas  Expulsadas  Bajaron  MRR@25
+V589                                                  169     195      —           —        —  0,90730
+R85 adaptativo seguido de R86 y R89                   169     195      0           0        3  0,90479
+R92, las mismas admisiones en el puesto liberado      169     195      0           0        0  0,90730
+R93, consenso y selección espectral de la entrada     169     195      0           0        0  0,90730
+R93, mismo puesto y primera ausente del catálogo      169     195      0           0        0  0,90730
+
+En 117 de las 120 listas que cambió R93 ya había una respuesta correcta. Las 117 conservaron su puesto exacto. Ninguna de las tres sustituciones restantes introdujo la respuesta. Las dos variantes de R93 eligieron entradas distintas en 115 consultas. Ambas produjeron los mismos puestos para las respuestas correctas. Una segunda ejecución directa en la RTX reprodujo las decisiones de las 199 consultas. De los siete rescates de desarrollo, V589 ya tenía cuatro en primer puesto, dos en segundo y uno en tercero.
+
+Entre las 120 consultas de Enveda-180, V589 acertó 112 primeros puestos y situó 116 respuestas en el top 25. Las otras cuatro estaban ausentes incluso del catálogo completo permitido para su consulta. Entre los 79 productos naturales acertó 57 primeros puestos y los 22 restantes estaban entre los puestos 2 y 5. En el conjunto de la reserva había 24 respuestas en esos puestos y dos entre el 6 y el 25. La reserva usa bibliotecas de entrenamiento con etiquetas conocidas y los pesos públicos pueden tener exposición previa a sus identidades. Estos resultados miden los cambios entre variantes en ese panel.
+
+Otros modelos evaluados en las mismas 199 consultas
+
+La corrección por polaridad de R80 ganó tres primeros puestos y perdió 18. Quedaron 154 primeros puestos y el MRR@25 bajó de 0,90730 a 0,86794, una diferencia de −0,03936 con intervalo del 95 % de −0,06304 a −0,01476 por esqueleto. En las 500 consultas el contraste con 99 intercambios del espectro negativo dio p = 0,65. La promoción por aductos de R81 ganó tres primeros puestos y perdió 24. La diferencia entre energías de R82 ganó cero y perdió cinco. El promedio de dos modelos de energía de R83 ganó cero y perdió diez. Los informes completos son ../r80_v589_polarity/RESULTS.txt y ../r81_r82_parallel/RESULTS.txt.
+
+Diagnóstico de la última biblioteca espectral
+
+En la reserva, antes de la última celda de V589 había 180 respuestas correctas en primer puesto. La celda eligió un nuevo líder en 11 consultas y desplazó al segundo puesto 11 respuestas correctas, todas en productos naturales. En los 11 casos, la molécula promovida tenía la misma fórmula molecular que la respuesta. Nueve de esas rivales estaban en el segundo puesto y dos en el tercero. El MRR@25 pasó de 0,93494 a 0,90730.
+
+El diseño retiró de las bibliotecas espectrales las 500 identidades incluidas en el panel, por lo que aquí faltan las coincidencias genuinas que podrían justificar una promoción en la competencia. Para valorar si conviene proteger al líder, el próximo contraste debería medir en moléculas y esqueletos nuevos cuántas promociones salvan o desplazan un acierto tanto cuando existe una referencia genuina independiente como cuando solo hay estructuras parecidas. Conviene conservar también el MRR de todas las consultas como medida principal.
+
+Evidencia y reproducción
+
+PROTOCOL.txt, R92_PUESTO.txt, R93_CATALOGO.txt y CONTROL_PRIOR.txt conservan qué se decidió y cuándo. results/casos_decisivos.csv reúne los siete rescates y las dos expulsiones de la variante adaptativa, con la identidad entrante y saliente y el puesto que las dos redes asignaban a la respuesta. results/dev_prior_por_consulta.csv incluye las 301 consultas. results/dev_por_consulta.csv y los archivos r74 y r78 conservan los descensos y las expulsiones de cada etapa. results/verification.json, verification_catalogue.json y verification_prior.json registran la reproducción independiente de los puestos y controles. Los procesos CUDA y sus tiempos se pueden auditar en runs/.
+
+Para repetir la parte local con los mismos datos y pesos, public_scorer.py prepare prepara los 301 casos. Los brazos public y v80 ejecutan los dos modelos. run.py y score_locked.py reproducen el recorrido adaptativo. same_slot.py y score_same.py reproducen R92. catalog_entry.py y score_catalogue.py reproducen R93. catalogue_control.py reproduce el control de popularidad. check_contracts.py contrasta los resultados con las decisiones selladas de desarrollo e históricas.
+
+Para la reserva, resume_confirmations.py primary reproduce la cadena de estimadores, direct_reserve.py calcula R93 por separado y verify_reserve.py all reconstruye los puestos y las sustituciones a partir de los rankings sellados. results/reserve_prior_metrics.json guarda la comparación principal. results/reserva_verificada_por_consulta.csv contiene las 199 consultas, su puesto con cada variante y su puesto antes de la última biblioteca. Un cero en las columnas de puesto indica que la respuesta estaba ausente. results/fallos_v589_reserva.csv identifica las cuatro respuestas fuera del catálogo y results/siete_rescates_en_v589.csv localiza los siete casos de desarrollo en las listas reales. La evaluación no consumió un envío a la competencia.

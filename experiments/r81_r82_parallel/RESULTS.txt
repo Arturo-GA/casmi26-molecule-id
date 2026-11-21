@@ -1,0 +1,32 @@
+CASMI 2026 · R81 a R84 · Resultados de los experimentos en paralelo
+
+Prueba de catálogo con masa medida · 301 moléculas de desarrollo
+Por popularidad el MRR@25 fue 0.47157. Con el promedio de las dos energías fue 0.52021.
+El incremento emparejado fue +0.04864, con IC del 97,5 % por esqueleto [+0.00823, +0.09281].
+El cambio espectral 60 menos 40 eV dio 0.46592. Intercambiar los pares entre moléculas dio 0.41480.
+El resultado incluye 180 consultas con un par y un donante admisibles. El catálogo contuvo 293 de las 301 respuestas.
+En Enveda-180 entraron 22 respuestas nuevas al top 25 y salieron 2. Se ganaron 27 primeros puestos y se perdieron 0.
+En productos naturales se ganaron 0 primeros puestos y se perdieron 20. El cambio de MRR en esa fuente fue -0.06745.
+
+R84 en el mismo catálogo de desarrollo · Conserva el primer puesto
+Insertar la candidata respaldada por ambas energías en el segundo puesto obtuvo 0.50601. Se conservaron los 119 primeros puestos correctos.
+Entraron 22 estructuras correctas al top 25 y salieron 2. El control intercambiado obtuvo 0.46917.
+En productos naturales hubo 4 respuestas que descendieron de posición. El cambio de MRR fue -0.00312.
+La regla se formuló después de observar el ensayo de catálogo. La reserva de V589 aporta la comparación prospectiva.
+
+Entrenamientos privados en T4 · Validación interna en esqueletos separados
+R81. Aductos registrados. Ajuste en 102465 estructuras. En 1518 consultas con isómeros y aducto informativo, MRR@25 0.57077, azar 0.45169.
+R82. Respuesta de 40 a 60 eV. Ajuste en 41787 estructuras con pares limpios. En 4559 consultas con isómeros, MRR@25 0.76407, azar 0.53908.
+R83. En esas mismas 4559 consultas, 40 eV obtuvo 0.83881 y 60 eV obtuvo 0.83318. El promedio de ambas puntuaciones alcanzó 0.85660.
+En esta validación se conocía la fórmula y los candidatos eran otros isómeros de la misma biblioteca. El diagnóstico de catálogo utilizó únicamente masa y espectros para buscar candidatos.
+
+Comparación emparejada con V589 · 500 consultas, incluidas 199 reservadas
+R81, promoción por aductos. Reserva MRR@25 0.85370, cambio -0.05360, IC del 97,5 % [-0.08378, -0.02813]. Criterio de avance no alcanzado.
+R82, promoción por diferencia de energías. Reserva MRR@25 0.89474, cambio -0.01256, IC del 97,5 % [-0.02774, -0.00231]. Criterio de avance no alcanzado.
+R83, promoción con dos modelos de energía fija. Reserva MRR@25 0.88050, cambio -0.02680. Se ganaron 0 y perdieron 10 primeros puestos.
+R84, inserción en segundo puesto. Reserva MRR@25 0.90479, cambio -0.00251, IC del 97,5 % [-0.00631, +0.00000]. Criterio de avance no alcanzado.
+Último estado local de R80 · CORRECTION_EVALUATED.
+R84 mantiene el líder en todas las consultas. Evalúa la inserción de una estructura ausente cuando ambas energías la prefieren y su promedio supera a las estructuras de V589.
+R81/R82 son las hipótesis primarias. R83 es el control por energía individual. R84 se definió después del diagnóstico de desarrollo y antes de disponer de la salida V589.
+El panel mezcla por igual Enveda-180 y productos naturales. Se desconoce la mezcla del test privado. Los pesos públicos de V589 pueden tener exposición previa.
+Los umbrales, controles y criterios completos están en PROTOCOL.txt, R83.txt, CATALOGO.txt y R84.txt. Estos experimentos no midieron el leaderboard.

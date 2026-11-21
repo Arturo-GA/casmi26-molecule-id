@@ -1,0 +1,135 @@
+COL-SIGNALS — senales en columnas poco usadas (Claude, 2026-11-20/21 UTC)
+Protocolo: PROTOCOL.txt (escrito antes de ejecutar). Nada de esto es puntaje de leaderboard.
+Sin submissions. Reservas selladas sin abrir. Kaggle: solo los dos notebooks K1 (ver kaggle_k1/).
+
+BANCO DE PRUEBA (el mismo para todo lo que sigue)
+- Particion por scaffold de Murcko (hash): ajuste h >= 0.22, validacion 0.15-0.22, evaluacion h < 0.15.
+- Consultas: 28 251 moleculas = 28 001 de enveda-180 en scaffolds nuevos + 250 de enveda-np-examples
+  (productos naturales, nunca usados para ajustar nada; es el dominio mas cercano al test oculto).
+- Espectros de consulta de enveda-180 submuestreados como el test visible (se conserva el 68 % por
+  espectro; medido: el test visible trae 1213 de los 1818 espectros no dimeros de sus moleculas).
+- Candidatas: todas las estructuras de la union train + pool V589 (715 048) a +-10 ppm de la masa
+  neutra (media 135 por consulta). Regimen FORMULA: solo las de igual formula (media 75).
+- Pesos de cada fusion ajustados en la mitad A (por scaffold) y medidos en la mitad B (15 821
+  consultas) y en NP (250). IC95 por bootstrap de scaffolds. MRR@25, empates a rango medio.
+
+HECHOS DE DATOS
+- enveda-180: 1 153 785 espectros timsTOF, 182 941 moleculas; base_peak_intensity (BPI) 100 %.
+- Intensidades normalizadas con maximo 1 => cuentas = intensidad x BPI. Piso absoluto casi constante
+  (mediana ~26 cuentas): el numero de picos depende del BPI (r = 0.72).
+- 368 conjuntos de aductos distintos por molecula; [M+H]+ 91 %, [M-H]- 36 %, formiato 5.6 %, Na 4.8 %.
+  En np-examples: [M-H]- 49 %, Na 24 %, formiato 16 %, NH4 14 %, perdida de agua 9 %.
+- Supervivencia del precursor [M+H]+: 14 % del TIC a 20 eV, 0.8 % a 40, ~0 a 60.
+- Isotopos del precursor dentro del MS2: M+1 ruidoso (r = 0.43 con el teorico), M+2 transmitido ~41 %.
+- El scorer publico (kit sanpier v1 / V80) guarda los picos en float16: m/z/1000 queda cuantizado a
+  0.12 Da (125-250), 0.24 Da (250-500) y 0.49 Da (500-1000). 263.1278 y 263.0914 dan el mismo valor.
+  Ademas solo recibe la media de la energia: un espectro escalonado 20/40/60 es igual a uno de 40 eV.
+
+S1 estructura -> observable (MLP sobre descriptores + Morgan, scaffolds nuevos, n = 28 600)
+  AUC: tiene [M-H]- 0.948; formiato 0.935; Na 0.771; NH4 0.705 (control solo masa: 0.50-0.64).
+  R2: supervivencia a 40 eV 0.61; cambio de TIC 40->60 eV 0.58; cociente pos/neg 0.36; TIC [M+H]+ 0.24.
+
+S2 ranking entre isomeros de train sin usar el patron de fragmentos (27 463 consultas, azar 0.184)
+  aductos 0.277; intensidad absoluta 0.251; energia 0.419; forma 0.464; todo 0.620.
+
+S3 incremento sobre un scorer espectral honesto propio (A0 = MLP de bins, solo enveda-180)
+  MRR@25, mitad B | NP                         regimen MASS
+  A0                              0.585 | 0.169
+  A1b  + canal log(intensidad normalizada)     +0.082 | +0.020 [+0.008,+0.033]
+  A1c  + cuentas absolutas (BPI) por pico      +0.068 | +0.008 n.s.
+  A1a  + BPI/TIC/n picos globales              +0.010 | -0.002 n.s.
+  A2b  + contexto de molecula como entrada     +0.042 | +0.004 n.s.
+  A0 + PATTERN (verosimilitud de aductos)      +0.035 [+0.029,+0.040] | +0.028 [+0.008,+0.048]
+  A0 + ENERGY                                  +0.050 | +0.011 [-0.002,+0.022]
+  A0 + ABS                                     +0.026 | +0.006 n.s.
+  A0 + NEWCOL (PATTERN+ABS+RATIO+ENERGY)       +0.087 [+0.083,+0.091] | +0.047 [+0.026,+0.071]
+  A0 + ISO (isotopos)                          +0.0005 | 0
+  Lectura: el BPI como ENTRADA del modelo no aporta (la ganancia de A1 era la transformacion
+  logaritmica; las cuentas absolutas rinden menos que el log sin escala y no transfieren a NP).
+  Las mismas columnas como VEROSIMILITUD directa (estructura -> observable) si suman.
+
+S4/S5 transferencia del modelo directo a productos naturales (250 np-examples)
+  Entrenado solo en enveda-180: AUC [M-H]- 0.80, formiato 0.87, Na 0.59, NH4 0.39.
+  Entrenado solo en pluskal_ms2 (MSnLib, Orbitrap, sin datos Enveda): [M-H]- 0.874, formiato 0.877,
+  NH4 0.904, [M+H]+ 0.828. enveda-180 + pluskal: 0.874 / 0.895 / 0.888 / 0.827.
+  => el conjunto de aductos es quimica transferible entre bibliotecas e instrumentos.
+  Observables continuos en NP: dTIC 40->60 r = 0.62 y profundidad a 60 eV r = 0.65 transfieren;
+  supervivencia a 40 eV (r = 0.11) y entropia a 40 eV (r = 0.14) no.
+
+S7 la prueba exigente: base = receta PUBLICA del scorer (kit C0, 30 epocas x 500 pasos, todas las
+  bibliotecas, mi holdout por scaffold)                regimen MASS: mitad B | NP
+  KIT                                          0.672 | 0.294
+  KIT + PATTERN (modelo e180)                  +0.015 [+0.011,+0.019] | +0.010 [-0.013,+0.035]
+  KIT + PATTERN (solo pluskal_ms2)             +0.004 | +0.024 [+0.008,+0.039]   83 suben / 28 bajan
+  KIT + PATTERN (e180+pluskal)                 +0.016 | +0.021 [-0.004,+0.042]
+  KIT + ABS                                    +0.014 | +0.009 n.s.
+  KIT + ENERGY                                 +0.034 [+0.032,+0.037] | +0.007 n.s.
+  KIT + SHAPE                                  +0.030 | -0.009 n.s.
+  KIT + NEWCOL                                 +0.054 [+0.050,+0.058] | +0.010 [-0.016,+0.037]
+  KIT + PAT(e180+plk) + ENERGY + RATIO         +0.050 | +0.023 [+0.001,+0.048]
+  Regimen FORMULA: KIT+NEWCOL +0.050 | +0.018 n.s.; KIT+PATTERN(pluskal) +0.004 | +0.024 [+0.008,+0.041].
+  Lectura: sobre la receta publica, las columnas nuevas dan +0.05 de MRR en compuestos tipo
+  enveda-180 (firme) y ~+0.02 en productos naturales (solo el patron de aductos; al borde de la
+  significancia con n = 250). La energia no transfiere a NP: sus espectros usan otras energias.
+
+S8 vara de comparacion: anadir a KIT un SEGUNDO modelo espectral (A1b, bins de 0.01 Da, solo e180)
+  KIT + A1b            +0.111 [+0.105,+0.116] | -0.020 n.s.
+  KIT + A1b + NEWCOL   +0.139 | +0.004 n.s.
+  El scorer publico pierde la masa exacta (float16); un modelo de alta resolucion es complementario
+  en dominio. Entrenado solo con enveda-180 no ayuda en NP: ver S9.
+
+CORRECCION DE ALCANCE (importante)
+  El scorer del kit NO es el modelo principal de la tuberia publica. El FPNet publico (Ozer; motores 1
+  y canal PubChem) es un transformer d=512 x 8 capas con embeddings sinusoidales de m/z hasta 0.01 Da
+  y marca de espectro fusionado. Por tanto S7-S8 sobrestiman lo que se gana frente a la tuberia real.
+  La base correcta es el FPNet "fold-safe" publico (dmitriigluzdov/casmi26-fold-safe-fpnet): el
+  modelo 0 se entreno sin el fold 0 y sin los 250 productos naturales del panel, y el dataset publica
+  sus puntajes para las candidatas del panel (research/external/fold_safe_fpnet_meta/).
+
+S9 modelo de bins de 0.01 Da entrenado con TODAS las bibliotecas (HRALL; holdout por scaffold; 8
+  epocas, mejor validacion en la 3; ~20 min en la RTX) y su control de baja resolucion (LRALL: mismos
+  datos y entrenamiento, sin bins de 0.01 Da, bins de 0.25 Da).       regimen MASS: mitad B | NP
+  KIT (receta publica, ~0.25 Da)               0.672 | 0.294
+  HRALL solo                                   0.528 | 0.476
+  LRALL solo                                   0.330 | 0.294
+  KIT + HRALL                                  +0.067 | +0.239 [+0.195,+0.291]
+  KIT + LRALL                                  +0.015 | +0.088
+  => la masa exacta de los fragmentos es el ingrediente decisivo (0.294 -> 0.476 en NP).
+
+S10/S11 contra el FPNet publico REAL en productos naturales (candidatas del pool publico con identidad
+  publicada; 207-221 moleculas, media 23 candidatas; lambda elegido por validacion cruzada 5x20)
+  FPNet fold-safe solo                         MRR 0.524, top-1 32.9 %
+  HRALL solo (mismas candidatas)               MRR 0.540, top-1 33.8 %
+  FPNet + HRALL                                +0.050 [+0.019,+0.081]; top-1 38.2 %; 70 suben / 35 bajan
+  FPNet + LRALL (control baja resolucion)      +0.006 [-0.012,+0.024]
+  FPNet + scorer del kit (lo que hace el publico) +0.011 [-0.002,+0.025]
+  FPNet + patron de aductos (e180+pluskal)     +0.001 [-0.019,+0.021] con lambda cruzado; mejor lambda +0.013
+  FPNet + A1b (bins, solo enveda-180)          -0.007 (perjudica)
+  Lectura: sobre el modelo publico real y en el dominio del test, el patron de aductos no suma de forma
+  medible; un segundo modelo de masa exacta de otra familia (bins), entrenado con todas las
+  bibliotecas, si suma. Replica con otra semilla: ver S12.
+
+K1 (Kaggle GPU, receta publica del scorer, 30 epocas x 500 pasos, semilla 2; delta pareado vs C0)
+                    KIT_ALL (2000)     E180_THIN (1312)    NP (250)
+  C0 control        0.574              0.624               0.299
+  T0 estructura CE  -0.004 n.s.        -0.015 [-0.028,-0.001]   -0.016 n.s.
+  T1 BPI/cuentas    +0.001 n.s.        -0.000 n.s.         -0.175 [-0.217,-0.138]
+  T2 contexto       -0.015             -0.015 n.s.         -0.037 [-0.069,-0.006]
+  T3 todo           -0.011 n.s.        -0.010 n.s.         -0.168 [-0.206,-0.132]
+  Lectura: ninguna entrada nueva mejora el scorer publico; el BPI como entrada destruye la
+  generalizacion a productos naturales. Semilla 1 pendiente (el segundo notebook quedo en cola).
+
+S12 replica de HRALL con otra semilla (4 epocas, OneCycle distinto; correlacion de puntajes 0.972)
+  HRALL2 solo: MRR 0.548, top-1 35.7 %.  FPNet + HRALL2: +0.038 [+0.007,+0.069]; 70 suben / 35 bajan.
+  FPNet + promedio de las dos semillas: +0.045 [+0.015,+0.075]; top-1 37.7 %.
+  => el incremento sobre el FPNet publico real en productos naturales se repite en las dos semillas.
+  Limites: n = 207; candidatas = las del pool publico con identidad publicada (media 23.5), no la
+  lista completa de PubChem; FPNet fold-0 es uno de cinco y la tuberia publica usa ademas otros
+  motores y priors, asi que el efecto dentro de la tuberia completa sera menor y no esta medido.
+
+DECISION
+  Descartados: BPI como entrada (danino en NP), isotopos del precursor, estructura de energia y
+  contexto como entradas del scorer. Senal real pero sin incremento medible sobre el FPNet en NP:
+  patron de aductos. Senal real solo en dominio enveda-180: energia/supervivencia.
+  A seguir: segundo modelo espectro->huella de masa exacta por bins, entrenado con todas las
+  bibliotecas, como puntaje tardio adicional junto al FPNet (no dentro de los rankers calibrados).

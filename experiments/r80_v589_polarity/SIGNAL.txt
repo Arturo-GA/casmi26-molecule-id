@@ -1,0 +1,44 @@
+Especificación de la corrección, fijada con el ranking V589 aún ciego.
+
+Para cada modo elegir una medición en eV, dando preferencia a energía simple,
+proximidad a 40 eV y mayor número de picos informativos. Las energías expresadas
+en otras unidades quedan en el último grupo. Usar los 16 picos más intensos
+por debajo del precursor menos 0,5 Da, con intensidad normalizada al menos 0,01.
+Codificar el producto y la pérdida desde el precursor observado en bins de 0,02
+Da. La misma regla se aplica a donantes y consultas. Para cada referencia
+contar cada fragmento, pérdida y entorno molecular una vez por identidad.
+
+Usar espectros etiquetados del train oficial de Enveda-180 y de RIKEN, MassBank
+y GNPS. Retirar todas las clases de alias y todos los esqueletos del panel. En
+cada polaridad seleccionar por hash hasta 15.000 identidades Enveda y 15.000
+de las otras tres bibliotecas, sin repetir identidades. Obtener entornos Morgan
+de radio hasta 2 de las estructuras canonicalizadas sin estereoquímica. Dividir
+las referencias en dos mitades por hash del esqueleto. Para conservar una
+asociación, cada mitad debe contener al menos seis moléculas con el fragmento
+y el entorno, y el cociente observado/esperado suavizado debe ser al menos 2
+en ambas. Por rasgo espectral usar como máximo los ocho entornos con mayor
+log2 del menor de ambos cocientes, truncado en 4.
+
+Para cada pico medido buscar la asociación más fuerte con cualquier entorno
+exclusivo de cada rival, considerando tanto el producto como su pérdida. Se
+cuenta una vez este pico. La diferencia a favor del rival se promedia con pesos
+proporcionales a la raíz de la intensidad en ese espectro. Sumar las diferencias
+de las polaridades disponibles en el brazo. Se promueve el rival con diferencia
+de al menos 0,50 y al menos dos picos con ventaja individual de al menos 0,50.
+En empate, conservar el rival con mejor puesto original. Los candidatos de
+fórmula distinta del líder y los puestos posteriores a cinco quedan fuera.
+
+Para el control se agrupan espectros negativos por biblioteca, tipo de energía
+y energía nominal redondeada a 10 eV. Dentro de cada grupo, ordenar por
+precursor y construir bloques de hasta seis con un intervalo máximo de 10 Da
+o el 5% del precursor menor, el mayor de ambos. Generar 99 permutaciones
+sin puntos fijos en bloques de al menos dos. En bloques unitarios se conserva
+el negativo original y su contribución al contraste de permutación es cero.
+Reportar también el efecto dentro de los bloques intercambiables. Mantener el
+precursor del donante para calcular sus pérdidas.
+
+Reserva interna de la corrección: esqueletos ajenos a R74/R78 con el primer
+byte de SHA256("R80|reserve|" + id_esqueleto) menor que 128. Los demás componen
+el desarrollo. Se calculan los mismos contrastes sin reajustar sobre la reserva.
+Este desglose evalúa la corrección en esqueletos separados. Los pesos de V589
+pueden tener exposición previa. La extrapolación a Kaggle sigue pendiente.

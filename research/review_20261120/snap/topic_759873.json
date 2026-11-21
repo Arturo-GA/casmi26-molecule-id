@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-11-20T22:49:48.274674+00:00",
+  "topic": {
+    "id": 759873,
+    "title": "I'd like to share a negative result and ask the community for advice.",
+    "content": "<p><strong>The idea.</strong> I tried feeding an LLM the structural differences between isomers and using it to rerank the shortlisted candidates.</p>\n<p><strong>The result.</strong> Locally this scored above my baseline, but it took a clear hit on the leaderboard. Narrowing down where the LLM is allowed to intervene made things less painful, but didn't really solve it.</p>\n<p><strong>What I found.</strong> Breaking it down, the model seems genuinely weak on sugar-/glycoside-related cases, while it holds up reasonably on other subsets.</p>\n<p><strong>Where I'm stuck.</strong> I suspect the real problem is my local validation set: my chemistry background is too thin to build a dataset that faithfully mirrors the test distribution, so a local gain keeps failing to translate to the leaderboard.</p>\n<p><strong>The question.</strong> What do you use as a local validation set for this competition, and how do you build a split whose score actually tracks the LB? In particular:</p>\n<ul>\n<li>Do you carve out a holdout from the official train set, or construct your own isomer-focused hard-negative set?</li>\n<li>How do you check that a local improvement is real rather than an artifact of a too-easy validation subset?</li>\n</ul>\n<p>Any pointers would be hugely appreciated. Thanks!</p>",
+    "author_name": "You WeiLin",
+    "post_date": "2026-11-17 15:21:53.689000",
+    "votes": 2,
+    "comment_count": 0
+  },
+  "comments": [],
+  "next_page_token": ""
+}

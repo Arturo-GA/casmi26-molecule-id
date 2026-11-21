@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-11-20T22:49:43.307483+00:00",
+  "topic": {
+    "id": 760397,
+    "title": "Retrained FPNet weights and the DreaMS base checkpoint: OK to use?",
+    "content": "<p>Hi David, Marie,</p>\n<p>Two quick questions on reproducibility, both about weights that many public notebooks mount.</p>\n<p>1) The dataset ahmedberatozer/casmi26-training-code has the training scripts for the shared FPNet checkpoints. The author is upfront in the README that it's not a bit-exact recipe: two seeds weren't recorded, a few launch commands were rebuilt from saved arguments, and some scripts were edited after the runs. If I retrain with those scripts on train.parquet plus COCONUT and submit my own weights, is that fine under the reproducibility rule? And is using the released weights directly, with that dataset cited as the training code, also fine, or not?</p>\n<p>2) One of those checkpoints is fine-tuned (on train.parquet only) from the official DreaMS self-supervised checkpoint, ssl_model.ckpt. You said on 10-13 that DreaMS is OK as long as the weights aren't derived from NIST. I've seen it mentioned that the checkpoint's config lists a NIST20 set among its probing datasets. I haven't been able to confirm that myself. Do you consider that base checkpoint NIST-derived? Is a model fine-tuned from it acceptable?</p>\n<p>A yes/no on each would be plenty. Thanks!</p>",
+    "author_name": "OncuKayalar",
+    "post_date": "2026-11-19 14:24:36.210000",
+    "votes": 0,
+    "comment_count": 0
+  },
+  "comments": [],
+  "next_page_token": ""
+}
