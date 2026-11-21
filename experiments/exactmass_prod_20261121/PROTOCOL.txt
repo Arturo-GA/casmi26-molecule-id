@@ -1,0 +1,85 @@
+PM-HR — Version de produccion del modelo de masa exacta e integracion en la base publica 0.495
+(2026-11-21, Claude). Escrito ANTES de ejecutar. Pedido de Arturo del 21-nov: "Si, construyelo"
+(version de produccion del modelo de bins de 0.01 Da e integracion en la base 0.495) y "sube todo
+al github". No incluye envio a la competencia.
+
+ANTECEDENTE
+experiments/col_signals_20261120 (S9-S12): un MLP sobre bins de 0.01 Da entrenado con todas las
+bibliotecas (HRALL) suma +0.050 MRR@25 [IC95 +0.019,+0.081] al FPNet publico fold-safe en los 250
+productos naturales (replica +0.038); el control a 0.25 Da no suma.
+
+PREGUNTAS
+1. Que receta (huella objetivo, perdida, aumento de datos) ordena mejor candidatas reales, sola y
+   junto al FPNet publico fold-safe?
+2. Integrado como tercer miembro del promedio de scorers neuronales de la base publica 0.495, mueve
+   las listas en la direccion correcta en los paneles con etiqueta disponibles?
+
+HALLAZGO PREVIO AL DISENO (medido hoy, 1500 estructuras por grupo)
+La forma de las estructuras no es uniforme: 94.6 % de normalized_smiles de train y 88.2 % de los
+SMILES del pool publico son puntos fijos de la normalizacion oficial de la metrica (quitar
+estereoquimica + tautomero canonico de RDKit); cuando difieren, la huella Morgan cambia mucho
+(Jaccard medio 0.58-0.64). En S9-S12 la respuesta venia de train y las rivales del pool, sin
+normalizar: posible sesgo a favor de la respuesta. En produccion las candidatas llegan en la forma
+del pool. DECISION: toda huella (objetivos de entrenamiento, rivales y candidatas en inferencia) se
+calcula sobre la forma normalizada oficial. La comparacion con S9-S12 dira cuanto del incremento
+anterior dependia de esa asimetria.
+
+DATOS
+- train.parquet completo (2 539 608 espectros, 275 810 moleculas). Particion para elegir receta: la
+  de S9 (hash de scaffold: ajuste h>=0.22, validacion 0.15-0.22, evaluacion h<0.15; las 250 moleculas
+  de enveda-np-examples fuera del ajuste).
+- B1 banco propio (pares "s7"): 28 027 moleculas enveda-180 de evaluacion con espectros
+  submuestreados (p=0.68) + 250 productos naturales; candidatas = union (train + pool V589,
+  715 048 estructuras) dentro de +-10 ppm; se informa la mitad B (15 821) y NP.
+- B2 panel NP con los puntajes en cache del FPNet publico fold-safe (fold 0), ~207 moleculas con la
+  respuesta entre las candidatas con identidad publicada (~23 por molecula).
+- B3 R10: 512 moleculas externas (MassSpecGym, Orbitrap, sin CE; identidades fuera de train) con
+  las 25 candidatas finales y el orden de la base publica real (0.465 congelado + scorer neuronal +
+  consenso), exportadas por experiments/r10_r8_confirmation_0479_gpu. Unico panel con el orden real
+  de la tuberia publica.
+- No se abre ninguna reserva sellada (R32, R27 fold0, R21/R22, 199 de V589).
+
+VARIANTES DE RECETA (RTX local, una corrida cada una, ~25-40 min)
+P0  referencia: receta S9 con huellas normalizadas (Morgan r2 1024 bits, BCE, 8 epocas).
+P1  huella objetivo de 4096 bits.
+P2  P1 + perdida de ranking por lista: K=31 rivales de la union dentro de +-10 ppm (ventana ancha
+    si hay menos de 8), entropia cruzada sobre fp.logit con escala aprendida; total = BCE + alfa CE.
+P3  la mejor + aumento de datos (jitter de m/z de 2 mDa, descarte de picos), solo si hay tiempo.
+Criterio de receta: MRR@25 en B1-E180 mitad B (n grande). B2 y B1-NP comprueban la transferencia;
+con n~207-250 no se usan para elegir entre variantes cuya diferencia cae dentro del IC.
+Epoca: la de mejor perdida de validacion; si no es la ultima se reduce el numero de epocas del
+modelo final.
+
+MODELO FINAL
+La receta elegida se reentrena con TODOS los espectros (sin holdout, epocas fijas), 2 semillas; en
+inferencia se promedian los logits. No tiene validacion propia: su calidad se infiere de la receta.
+
+INTEGRACION
+Base: notebook publico taeyangg4/casmi26-lb-0-495-network-fr-p5-tail (0.495). Punto: la celda que
+ensambla los scorers neuronales sobre las listas finales del 0.465 congelado
+(neural_score = 0.5 z(publico) + 0.5 z(V80)), antes del consenso leader-safe (w_top 0.25,
+w_mid 0.75, offset 3). Cambio: una etapa nueva puntua las mismas candidatas (y las "de fuera") con
+el modelo de bins y lo agrega al promedio de z. Todo lo demas queda igual.
+Pesos del ensamble, medidos en B3 (orden real) y B2 (FPNet como orden base) tras el consenso con
+los parametros de la base: (a) base publica tal cual, (b) tercios, (c) 0.25/0.25/0.50,
+(d) solo el modelo nuevo. Se adopta (b) salvo que otra opcion gane en B3 y B2 a la vez. w_top no se
+cambia salvo que B3 y B2 den ambos IC95 > 0 a favor.
+Controles: con peso 0 la etapa reproduce la salida original; prueba local de la etapa con las
+exportaciones de R10; corrida privada en Kaggle en modo smoke (12 moleculas visibles).
+
+CRITERIO
+La candidata queda lista para decidir un envio si (i) la receta muestra en B2 incremento sobre
+FPNet con IC95 > 0 usando huellas normalizadas, (ii) en B3 el delta de MRR frente a la base real no
+tiene IC95 enteramente negativo, (iii) pasan los controles de integracion. Si (i) falla se informa
+como resultado negativo y no se propone envio.
+
+LIMITES CONOCIDOS
+B2: n~207, un fold de cinco, candidatas con identidad publicada. B3: otro dominio y el scorer
+publico fue reentrenado con todo train (no afecta a B3, cuyas moleculas no estan en train). El
+consenso de la base solo deja al scorer neuronal mover el lider cuando el lider cae al puesto
+neural >=18: el efecto esperado esta en los puestos 2-25. El LB publico (~125 moleculas) no puede
+confirmar +0.01.
+
+PRESUPUESTO
+GPU local 3-4 h; CPU ~1 h para normalizar 715 048 estructuras. Kaggle: un dataset privado con los
+pesos y una corrida privada del notebook integrado (smoke). Cero envios.

@@ -1,0 +1,50 @@
+PM-HR — RESULTADOS (PARCIAL, 2026-11-21T18:25Z; experimento en curso)
+Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competencia.
+
+0. ESTADO
+   Hecho: lectura de la base publica y punto de integracion; scripts de entrenamiento, evaluacion e
+   inferencia; constructor del notebook integrado; contrato 1 de check_contracts.py (rankfuse == modulos
+   fijados de la base, 3000 listas con empates).
+   En curso: normalizacion oficial de las 715 048 estructuras (p0_union_fp.py), variantes exploratorias.
+   Pendiente: variantes con huellas normalizadas (P1, P2), R10 con el modelo nuevo, modelo final con todos
+   los datos, dataset privado, corrida smoke en Kaggle.
+
+1. PUNTO DE INTEGRACION (leido en el codigo del notebook publico taeyangg4 0.495)
+   La tuberia congelada 0.465 exporta las 25 candidatas finales por molecula. Dos scorers neuronales de
+   la misma familia (kit publico y V80) las puntuan y el notebook promedia
+   neural_score = 0.5 z(publico) + 0.5 z(V80). Ese puntaje entra solo por su rango en el consenso
+   leader-safe: lider = argmax 1/(3+b) + 0.25/(3+n); resto por 1/(3+b) + 0.75/(3+n). Con w_top 0.25 el
+   scorer neuronal solo cambia el lider si el lider de la base cae al puesto neural >= 18. Lo usan tambien
+   el fragment check (margenes neuronales como compuerta) y la capa final (rangos 2-25).
+   El modelo nuevo entra como tercer miembro del promedio de z. Nada mas cambia.
+
+2. HALLAZGO DE FORMA DE LAS ESTRUCTURAS (1500 por grupo)
+   Puntos fijos de la normalizacion oficial (sin estereo + tautomero canonico): train 94.6 %, pool 88.2 %.
+   Cuando cambia, Jaccard medio de la huella Morgan 0.58-0.64. Las medidas S9-S12 usaron huellas sin
+   normalizar (respuesta de train, rivales del pool). Las corridas P usan la forma normal en todo.
+
+3. CORRIDAS EXPLORATORIAS CON LAS HUELLAS ANTIGUAS (1024 bits sin normalizar; para elegir receta, no para adoptar)
+   Banco propio B1 (MRR@25, modelo solo; E180 mitad B n=15 821 | NP n=250) y panel B2 (n=207; FPNet solo
+   0.524, top-1 32.9 %; incremento con lambda por validacion cruzada).
+     receta                                   B1-E180  B1-NP   B2 solo (top-1)   B2 FPNet+x [IC95]
+     HRALL  (S9: BCE, 8 epocas)               0.528    0.476   0.539 (33.8 %)    +0.050 [+0.018,+0.080]
+     BCE + ranking por lista, 8 ep (mejor: 2) 0.724    0.520   0.564 (36.2 %)    +0.061 [+0.027,+0.095]
+     BCE + ranking por lista, 3 epocas        0.727    0.551   0.589 (40.6 %)    +0.076 [+0.040,+0.112]
+   La perdida por lista sobreajusta despues de la epoca 2 (entropia cruzada de entrenamiento 2.4 -> 0.14,
+   ranking de validacion plano en 0.56); un programa corto de 3 epocas da lo mismo en menos tiempo.
+   Advertencia: la subida en E180 (+0.20) es mucho mayor que en NP (+0.04 a +0.08). Parte puede ser la
+   asimetria de forma del punto 2 o un prior aprendido hacia estructuras "de biblioteca". Se decide con
+   las huellas normalizadas y el diagnostico "solo prior" (logits medios, sin espectro).
+
+4. LA REGLA DE CONSENSO DE LA BASE SOBRE EL PANEL B2 (orden base = FPNet; huellas antiguas)
+     scorer en la ranura neuronal             MRR      vs FPNet solo [IC95]
+     kit publico (receta reentrenada)         0.508    -0.016 [-0.026,-0.005]
+     HRALL                                    0.543    +0.019 [+0.007,+0.032]
+     BCE + lista, 3 epocas                    0.545    +0.021 [+0.009,+0.033]
+     idem con regla atrevida (w 1.0/1.0)      -        +0.065 [+0.037,+0.093]
+   Con la regla de la base el efecto esta limitado a los puestos 2-25; el kit publico en esa ranura resta.
+
+5. MARGEN EN LAS LISTAS REALES (R10, 512 moleculas externas, orden de la tuberia publica)
+   Puesto de la respuesta: ausente 172, 1.o 183, 2.o 42, 3-5 66, 6-10 23, 11-25 26.
+   MRR@25: orden congelado 0.4447; consenso publico con el kit 0.4401; oraculo dentro de la lista 0.664;
+   kit solo 0.168.
