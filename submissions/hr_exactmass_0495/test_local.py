@@ -14,6 +14,7 @@ usage: .cache\\casmi-gpu\\Scripts\\python.exe -I -B submissions\\hr_exactmass_04
 import ast
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -61,7 +62,8 @@ def main():
     def run_stage(args, log, name):
         print('STAGE', name, flush=True)
         with open(log, 'w') as h:
-            subprocess.run([str(a) for a in args], check=True, stdout=h, stderr=subprocess.STDOUT)
+            argv = [os.environ.get('HR_DEVICE', 'cuda') if str(a) == 'cuda' else str(a) for a in args]
+            subprocess.run(argv[:1] + ['-I', '-B'] + argv[1:], check=True, stdout=h, stderr=subprocess.STDOUT)
         print('   ', Path(log).read_text().strip().splitlines()[-1])
 
     ns = dict(ROOT=root, INPUT=inp, CODE=code, hashlib=hashlib, json=json, shutil=shutil, sys=sys, np=np, pd=pd,

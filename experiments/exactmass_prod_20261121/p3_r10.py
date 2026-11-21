@@ -9,6 +9,7 @@ w_top 0.25, w_mid 0.75, offset 3); only the neural score that feeds it changes.
 Models are averaged at the logit level. Output: results/r10_<tag>.json, results/r10_scores_<tag>.parquet
 """
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -34,7 +35,7 @@ def main():
     t0 = time.time()
     names = sys.argv[1:]
     tag = '+'.join(names)
-    dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    dev = os.environ.get('HR_DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu')
     ev = pd.read_parquet(R10 / 'output' / 'neural_candidate_features.parquet')
     q = pd.read_parquet(R10 / 'cache' / 'pre_full_msg_queries.parquet')
     labels = {d['molecule_id']: d for d in json.load(open(R10 / 'upload' / 'labels.json'))}

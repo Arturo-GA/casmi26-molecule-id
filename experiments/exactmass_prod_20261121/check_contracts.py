@@ -105,7 +105,8 @@ def check_encoding(cfg):
 
 def check_inference(name):
     import torch
-    net, cfg = HM.load_model(OUT / f'{name}.pt', 'cuda' if torch.cuda.is_available() else 'cpu')
+    import os
+    net, cfg = HM.load_model(OUT / f'{name}.pt', os.environ.get('HR_DEVICE') or ('cuda' if torch.cuda.is_available() else 'cpu'))
     check_encoding(cfg)
     dev = next(net.parameters()).device
     sm = pd.read_parquet(SRC / 'struct_meta.parquet', columns=['inchikey14', 'in_np_examples'])
@@ -113,8 +114,9 @@ def check_inference(name):
     pairs = pd.read_parquet(SRC / 's3_pairs_s7.parquet', columns=['q', 'c'])
     pairs['s'] = np.load(OUT / f'{name}_pairs.npy')
     idx = pd.Series(np.arange(len(sm)), index=sm.inchikey14.values)
-    U = np.load(OUT / f"union_fp{cfg['bits']}n_packed.npy", mmap_mode='r') if cfg['fp'].startswith('norm') else None
-    assert U is not None, 'check 3 needs a model trained on normalised fingerprints'
+    kind = {'norm': 'n', 'hyb4': 'h'}.get(cfg['fp'][:4])
+    assert kind is not None, 'check 3 needs a model trained on normal-form fingerprints'
+    U = np.load(OUT / f"union_fp{cfg['bits']}{kind}_packed.npy", mmap_mode='r')
     cors, worst = [], 0.0
     for key, g in list(tb.groupby('inchikey14', sort=True))[:60]:
         q = int(idx[key])

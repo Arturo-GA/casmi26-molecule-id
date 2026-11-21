@@ -1,5 +1,5 @@
 """P3a: normal-form fingerprints of the R10 candidates (cache for p3_r10.py).
-    .cache\casmi-gpu\Scripts\python.exe -I -B experiments\exactmass_prod_20261121\p3a_r10_fps.py [bits] [procs]
+    .cache/casmi-gpu/Scripts/python.exe -I -B experiments/exactmass_prod_20261121/p3a_r10_fps.py [bits] [procs]
 """
 import sys
 import time

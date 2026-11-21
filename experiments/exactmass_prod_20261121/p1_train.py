@@ -4,9 +4,11 @@ Environment:
   PM_NAME    run name (results/<name>.pt/.json, <name>_pairs.npy, <name>_train.json)
   PM_SCOPE   bench (S9 split: fit h>=0.22 and not NP panel; scores the s7 bench pairs) | all (every spectrum)
   PM_FP      raw1024 | norm1024 | norm4096    fingerprint used as target, for decoys and for bench candidates
+             hyb4096 = normal form for train structures and panel-gate candidates, parsed form for the rest of the pool
   PM_LIST    weight of the listwise ranking loss (0 = BCE only);  PM_K decoys per spectrum
   PM_BCE     weight of the BCE term when PM_LIST > 0 (default bits/128)
   PM_AUG     1 = m/z jitter + weak-peak dropout;  PM_EPOCHS, PM_SEED, PM_H, PM_SAVE
+  PM_WD, PM_LR  weight decay (1e-5) and peak learning rate (1e-3) of AdamW + OneCycle
   PM_PICK    best (epoch with the best validation ranking, default) | last (what a full-data model can use)
     .cache\\casmi-gpu\\Scripts\\python.exe -I -B experiments\\exactmass_prod_20261121\\p1_train.py
 """
@@ -43,6 +45,8 @@ SEED = int(os.environ.get('PM_SEED', '0'))
 H = int(os.environ.get('PM_H', '1024'))
 SAVE = int(os.environ.get('PM_SAVE', '1'))
 SMOKE = int(os.environ.get('PM_SMOKE', '0'))
+WD = float(os.environ.get('PM_WD', '1e-5'))
+LR = float(os.environ.get('PM_LR', '1e-3'))
 PICK = os.environ.get('PM_PICK', 'best')      # best = epoch of best validation ranking; last = final epoch
 A7 = ['[M+H]+', '[M-H]-', '[M+CH2O2-H]-', '[M+Na]+', '[M+NH4]+', '[M+K]+', '[M+Cl]-']
 BS = 1024
@@ -58,7 +62,7 @@ def load_union_fp(nT):
     if FPSRC == 'raw1024':
         return np.concatenate([np.packbits(np.load(SRC / 'struct_fp.npy'), axis=1),
                                np.packbits(np.load(SRC / 'pool_fp.npy'), axis=1)])
-    return np.load(OUT / f'union_fp{BITS}n_packed.npy')
+    return np.load(OUT / f"union_fp{BITS}{'h' if FPSRC.startswith('hyb') else 'n'}_packed.npy")
 
 
 def main():
@@ -163,8 +167,8 @@ def main():
     va = torch.tensor(va_rows, device=DEV)
     evr = torch.tensor(ev_rows, device=DEV)
     spe = len(tr) // BS + 1
-    opt = torch.optim.AdamW(params, lr=1e-3, weight_decay=1e-5)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=1e-3, total_steps=EPOCHS * spe, pct_start=0.1)
+    opt = torch.optim.AdamW(params, lr=LR, weight_decay=WD)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=LR, total_steps=EPOCHS * spe, pct_start=0.1)
     bce_f = torch.nn.functional.binary_cross_entropy_with_logits
 
     def val_metrics():
@@ -251,7 +255,7 @@ def main():
                 best_sd = {k: v.detach().half().cpu() for k, v in net.state_dict().items()}
         torch.cuda.empty_cache()
     cfg = dict(name=NAME, bits=BITS, hidden=H, cw=0.1, fine=1.0, adducts=adducts, fp=FPSRC, k_peaks=HM.K_PEAKS,
-               scope=SCOPE, seed=SEED, epochs=EPOCHS, list_w=LIST_W, bce_w=BCE_W, aug=AUG, k=K, pick=PICK)
+               scope=SCOPE, seed=SEED, epochs=EPOCHS, list_w=LIST_W, bce_w=BCE_W, aug=AUG, k=K, pick=PICK, wd=WD, lr=LR)
     if SCOPE != 'bench':
         best_state = (EPOCHS, eval_logits())           # trained on these molecules: sanity only, not a measurement
     if SAVE and not SMOKE:

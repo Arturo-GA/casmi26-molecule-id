@@ -1,13 +1,9 @@
-PM-HR — RESULTADOS (PARCIAL, 2026-11-21T18:25Z; experimento en curso)
+PM-HR — RESULTADOS (2026-11-21; secciones 9-10 se completan al cerrar)
 Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competencia.
 
 0. ESTADO
-   Hecho: lectura de la base publica y punto de integracion; scripts de entrenamiento, evaluacion e
-   inferencia; constructor del notebook integrado; contrato 1 de check_contracts.py (rankfuse == modulos
-   fijados de la base, 3000 listas con empates).
-   En curso: normalizacion oficial de las 715 048 estructuras (p0_union_fp.py), variantes exploratorias.
-   Pendiente: variantes con huellas normalizadas (P1, P2), R10 con el modelo nuevo, modelo final con todos
-   los datos, dataset privado, corrida smoke en Kaggle.
+   Ver secciones 6-10 para la receta adoptada, las medidas con forma normal, la decision de pesos, los
+   controles y lo hecho en Kaggle.
 
 1. PUNTO DE INTEGRACION (leido en el codigo del notebook publico taeyangg4 0.495)
    La tuberia congelada 0.465 exporta las 25 candidatas finales por molecula. Dos scorers neuronales de
@@ -26,15 +22,23 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
 3. CORRIDAS EXPLORATORIAS CON LAS HUELLAS ANTIGUAS (1024 bits sin normalizar; para elegir receta, no para adoptar)
    Banco propio B1 (MRR@25, modelo solo; E180 mitad B n=15 821 | NP n=250) y panel B2 (n=207; FPNet solo
    0.524, top-1 32.9 %; incremento con lambda por validacion cruzada).
-     receta                                   B1-E180  B1-NP   B2 solo (top-1)   B2 FPNet+x [IC95]
-     HRALL  (S9: BCE, 8 epocas)               0.528    0.476   0.539 (33.8 %)    +0.050 [+0.018,+0.080]
-     BCE + ranking por lista, 8 ep (mejor: 2) 0.724    0.520   0.564 (36.2 %)    +0.061 [+0.027,+0.095]
-     BCE + ranking por lista, 3 epocas        0.727    0.551   0.589 (40.6 %)    +0.076 [+0.040,+0.112]
+     receta                                   B1-E180  B1-NP   val63   B2 solo (top-1)   B2 FPNet+x [IC95]
+     HRALL  (S9: BCE, 8 epocas)               0.528    0.476   -       0.539 (33.8 %)    +0.050 [+0.018,+0.080]
+     BCE + lista K=31, 8 ep (mejor: 2)        0.724    0.520   0.565   0.564 (36.2 %)    +0.061 [+0.027,+0.095]
+     BCE + lista K=31, 3 epocas               0.727    0.551   0.566   0.589 (40.6 %)    +0.076 [+0.040,+0.112]
+     idem + aumento (jitter m/z, descarte)    0.732    0.537   0.572   0.583 (39.6 %)    +0.071 [+0.031,+0.110]
+     idem + weight decay 1e-4                 0.732    0.537   0.572   -                 -
+     lista K=63, 4 epocas, aumento            0.758    0.531   0.582   0.571 (37.7 %)    +0.079 [+0.043,+0.115]
+     lista K=127, 4 epocas, aumento           0.769    0.536   0.588   0.566 (36.2 %)    +0.061 [+0.027,+0.096]
+   (K = rivales por espectro dentro de +-10 ppm; val63 = MRR de validacion entre 63 rivales fijos.)
    La perdida por lista sobreajusta despues de la epoca 2 (entropia cruzada de entrenamiento 2.4 -> 0.14,
-   ranking de validacion plano en 0.56); un programa corto de 3 epocas da lo mismo en menos tiempo.
-   Advertencia: la subida en E180 (+0.20) es mucho mayor que en NP (+0.04 a +0.08). Parte puede ser la
-   asimetria de forma del punto 2 o un prior aprendido hacia estructuras "de biblioteca". Se decide con
-   las huellas normalizadas y el diagnostico "solo prior" (logits medios, sin espectro).
+   ranking de validacion plano); con programa corto y aumento la ultima epoca es la mejor. Mas rivales
+   mejora E180 de forma monotona (0.732 -> 0.758 -> 0.769, n=15 821); en NP todas las variantes con lista
+   quedan dentro del ruido entre si (n=207-250) y por encima de la receta BCE.
+   Diagnostico "solo prior" (logits medios, sin espectro): MRR 0.067 en E180 y 0.095 en NP, cerca del azar:
+   la ganancia no es un prior aprendido hacia estructuras conocidas.
+   Advertencia: la subida en E180 (+0.24) es mucho mayor que en NP (+0.05). Estas corridas usan huellas sin
+   normalizar (asimetria del punto 2); las adoptadas usan forma normal.
 
 4. LA REGLA DE CONSENSO DE LA BASE SOBRE EL PANEL B2 (orden base = FPNet; huellas antiguas)
      scorer en la ranura neuronal             MRR      vs FPNet solo [IC95]
@@ -48,3 +52,77 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
    Puesto de la respuesta: ausente 172, 1.o 183, 2.o 42, 3-5 66, 6-10 23, 11-25 26.
    MRR@25: orden congelado 0.4447; consenso publico con el kit 0.4401; oraculo dentro de la lista 0.664;
    kit solo 0.168.
+
+6. RECETA ADOPTADA Y TABLA DE HUELLAS
+   Receta: MLP de bins de 0.01 Da (287 M de parametros, casi todos en la capa de entrada; hr_model.py),
+   objetivo Morgan r2 de 4096 bits en forma normal
+   oficial, perdida = BCE (suma/128) + entropia cruzada por lista con 127 rivales de la union dentro de
+   +-10 ppm (ventana ancha si hay menos de 8), aumento (desplazamiento de calibracion 3 ppm, jitter 2 mDa,
+   descarte de picos debiles), AdamW + OneCycle 1e-3, 4 epocas, se usa la ultima.
+   Tabla hibrida (p0b_hybrid_fp.py): la normalizacion oficial de las 715 048 estructuras (p0_union_fp.py) se
+   frena en el pool pesado (>734 Da, ~1 s por molecula). Para no bloquear el envio: forma normal para las
+   275 810 estructuras de train (objetivos y respuestas) y para las 3 427 candidatas del pool que usa el
+   panel B2; forma original para el resto del pool, que solo actua como rival en el entrenamiento y como
+   candidata en B1. Consecuencia: B2 y B3 comparan igual con igual; B1 conserva la asimetria en las rivales.
+
+7. MODELO DE VALIDACION P2h (particion de S9; nunca vio las moleculas de evaluacion ni el panel)
+   Validacion (63 rivales): 0.539 / 0.598 / 0.608 / 0.609 por epoca. 9.4 min en la RTX, 12.3 GB.
+   B1 modelo solo: E180 mitad B 0.786 (top-1 66.8 %), NP 0.547 (36.4 %). Solo prior: 0.072 / 0.083.
+   B2 panel NP contra el FPNet publico fold-safe (n=207, 23.5 candidatas; FPNet solo 0.524, top-1 32.9 %):
+     P2h solo                         0.589, top-1 40.6 %
+     FPNet + lambda z(P2h)            0.603, top-1 43.0 %; validacion cruzada +0.074 [+0.032,+0.115]
+     (S9 con huellas sin normalizar daba +0.050 [+0.018,+0.080]: el incremento no dependia de la asimetria)
+   B3 R10 dentro de las 25 candidatas reales (n=340 con la respuesta en la lista):
+     orden de la tuberia 0.670; kit publico solo 0.253; P2h solo 0.392.
+   En el dominio de productos naturales el modelo nuevo ordena mejor que el FPNet; en las listas ya curadas
+   por la tuberia (R10, Orbitrap) queda muy por debajo del orden de la tuberia y muy por encima del kit.
+
+8. PESOS DEL ENSAMBLE Y REGLA DEL CONSENSO (p4_decide.py; delta de MRR@25 frente a la configuracion publica:
+   regla .25/.75 con el kit solo)
+     regla .25/.75 (la de la base)      kit 2/3+HR 1/3      kit 1/2+HR 1/2      kit 1/3+HR 2/3      solo HR
+     B2 panel NP (n=207)                +0.017 [+.008,+.027] +0.030 [+.018,+.043] +0.038 [+.022,+.053] +0.034 [+.019,+.049]
+     B3 R10 (n=512)                     +0.004 [-.000,+.008] +0.007 [+.002,+.013] +0.011 [+.005,+.017] +0.012 [+.005,+.019]
+     B3 R10 confirmacion (n=384)        +0.004 [+.000,+.008] +0.010 [+.004,+.015] +0.011 [+.005,+.018] +0.012 [+.005,+.020]
+     regla con lider mas libre (w_top)  B2: mejora (hasta +0.075 con .75/.75)   B3: empeora siempre
+                                        (.50/.75: -0.000 a -0.024; 1.0/.75: -0.026 a -0.068)
+   Decision segun el protocolo: w_top no se toca (B3 no lo respalda). Pesos: "kit 1/3 + HR 2/3" gana a los
+   tercios en B2 y en B3 a la vez -> NEURAL_WEIGHTS = publico 1, V80 1, HR 4. Elegido entre cuatro opciones
+   sobre los mismos paneles: los deltas de esa fila tienen un optimismo leve por seleccion.
+   Limite: en R10 el "kit" es solo el scorer publico (la base 0.479 de R10 no tenia el V80).
+
+9. CONTROLES
+   check_contracts.py P2h: (1) rankfuse == modulos fijados de la base en 3000 listas; (2) pack_peaks y
+   meta_vector == codificacion de entrenamiento en 3000 filas de train; (3) inferencia desde los pesos
+   guardados en media precision == puntajes de entrenamiento en 60 consultas NP (correlacion minima
+   0.99997).  test_local.py: con peso 0 el archivo de la base queda identico byte a byte; con peso 1 el
+   puntaje coincide con el calculo independiente en 12 800 filas; 512 listas reordenadas, 1 lider cambiado;
+   orden del consenso identico al de los modulos de la base.  test_visible.py: 400 moleculas / 10 000
+   candidatas reales del test visible puntuadas en 49 s (CPU), 9 880 huellas en forma normal en 25 s, sin
+   fallos; el lider de la tuberia es el primero del modelo en 290/400 y esta en su top-3 en 364/400.
+
+10. MODELOS FINALES Y VARIANTES DE REGISTRO
+   hr_final_s0 / hr_final_s1: receta de la seccion 6 con los 2 539 608 espectros (sin holdout), semillas 0 y 1,
+   11.4 min cada uno en la RTX, 547 MB por modelo en media precision. Sus cifras de banco (0.94) no miden
+   nada: vieron esas moleculas. Unica medida honesta posible: R10 (identidades fuera de train).
+     R10 con la regla de la base y pesos kit 1/3 + HR 2/3     todas (512)               confirmacion (384)
+     hr_final_s0                                             +0.0113 [+0.0056,+0.0170]  +0.0119 [+0.0063,+0.0182]
+     hr_final_s0 + hr_final_s1 (z medio)                     +0.0122 [+0.0066,+0.0182]  +0.0126 [+0.0069,+0.0189]
+     (68 listas suben y 30 bajan de 512; el primer puesto no cambia: 183 en ambos casos)
+     MRR@25 en las 512: orden congelado 0.4447; configuracion publica (kit en la ranura) 0.4401; con el
+     modelo nuevo 0.4523. El modelo solo dentro de la lista: 0.273 (kit 0.168).
+   P2n (registro): misma receta con TODO el pool en forma normal (tabla completa de p0_union_fp.py, lista a
+   las 19:28Z). B1-E180 0.786 (hibrida 0.786), B1-NP 0.550 (0.547), B2 +0.072 [+0.032,+0.113] (hibrida
+   +0.074). La tabla hibrida y la completa son equivalentes; con todas las candidatas en forma normal el
+   0.786 de E180 se mantiene, luego no era un artefacto de la asimetria de formas.
+   Normalizacion completa: 96 min de reloj con 11 procesos; cambia la huella del 5.8 % de train y del
+   12.7 % del pool; 104 estructuras tardan mas de 10 s (maximo 37 s). En inferencia hay un presupuesto de
+   900 s y las que no llegan usan la forma original.
+
+11. KAGGLE
+   jarturo/casmi26-hr-exactmass-0495-base v1 (control: base sin cambios, peso 0, smoke): COMPLETE en 28 min;
+   12 moleculas procesadas, 300 candidatas, todas las capas con su auditoria.
+   Dataset privado jarturo/casmi26-hr-exactmass: v1 = hr_a (semilla 0); v2 = hr_a + hr_b (19:49Z).
+   jarturo/casmi26-hr-exactmass-0495 v1 (integrado, pesos 1/1/4, smoke): lanzado 19:37Z, en cola. La cuenta
+   admite 2 sesiones de GPU por lotes y ejecuta una a la vez; K1 semilla 1 (lanzado el 21-nov 14:56Z)
+   estuvo en cola hasta ~19:55Z y corre ahora. La copia con dos modelos (slug -e2) no se pudo lanzar:
+   "Maximum batch GPU session count of 2 reached".

@@ -6,7 +6,7 @@
 # the sum of the logits of its on-bits. The ensemble becomes the weighted mean of the three z-scores; everything
 # downstream (consensus, fragment check, final layer, network, ...) is unchanged. hr weight 0 = base behaviour.
 NEURAL_WEIGHTS = dict(public=1.0, ours=1.0, hr=1.0)
-HR_FP_SECONDS = 420          # wall-clock budget for the normal-form fingerprints; late structures use the parsed form
+HR_FP_SECONDS = 900          # wall-clock budget for the normal-form fingerprints; late structures use the parsed form
 HR_SOURCES = __HR_SOURCES__
 HR_SHA256 = __HR_SHA256__
 for _name, _text in HR_SOURCES.items():
