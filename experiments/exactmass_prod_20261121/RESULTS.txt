@@ -226,3 +226,58 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
    sube nada. Queda como opcion probada y lista (tabla, codigo de inferencia, contratos) por si el
    leaderboard muestra que conviene dar mas voz al orden aislado del modelo; en ese caso la pareja
    Morgan + amplia es la variante a enviar.
+
+16. P16 / P16b / P17: PRIOR DE DOCUMENTACION A NIVEL DE LIDER (p16_panel_pop.py, p16b_panel_pop_ranks.py,
+    p17_r10_pop.py; adendas de protocolo)
+   Contexto leido en el notebook publico: la capa final (Variant M) fija el lider y usa pop =
+   log1p(sustancias) + log1p(pubmed) solo en los puestos 2-25 (peso 0.12, tabla del pool). Los autores
+   eligieron sus pesos con rankers que probablemente vieron el panel (0.98 sin prior).
+   P16, panel B2 (n=207; scorers que no vieron la molecula; mu por validacion cruzada):
+     pop solo: MRR 0.809, top-1 68.1 % (la respuesta es la mas documentada de su lista en el 68 %).
+     scorer            solo            + pop, lider libre                + pop, lider fijo           libre - fijo
+     FPNet fold-safe   0.524 / 32.9 %  0.829 / 71.5 %  +0.303 [+.259,+.350]  +0.095 [+.076,+.114]  +0.209 [+.176,+.243]
+     A+B               0.627 / 47.3 %  0.853 / 75.4 %  +0.221 [+.178,+.267]  +0.077 [+.060,+.096]  +0.144 [+.111,+.178]
+     HR                0.589 / 40.6 %  0.851 / 76.3 %  +0.257 [+.215,+.300]  +0.079 [+.063,+.096]  +0.178 [+.146,+.210]
+     A+B + HR          0.649 / 47.3 %  0.857 / 76.3 %  +0.208 [+.168,+.249]  +0.060 [+.044,+.078]  +0.147 [+.116,+.179]
+   Criterio de P16 (libre - fijo >= 0.05 con IC que excluye 0): SE CUMPLE (+0.147).
+   Por documentacion de la respuesta (A+B + HR, mu 4 fijo): tercio menos documentado +0.109; pop < 8 (n=27)
+   +0.038 [+0.015,+0.065]. LIMITE: las 207 moleculas tienen espectros de referencia en otras bibliotecas
+   (tipo clase 1) y son productos naturales muy documentados (mediana pop 12.8; rivales 3.3): es un techo.
+   P16b, mismas unidades de rango que la capa publica (base = rango de A+B, neuronal = rango de HR; lider =
+   argmax 1/(3+b) + 0.25/(3+n) + mu pop/20 entre los K primeros):
+     referencia (regla publica) 0.660 / 47.3 %
+     K 5, mu 0.25: +0.078 [+0.054,+0.105], 37 lideres movidos, 30 aciertos, 0 fallos
+     K 5, mu 0.5:  +0.116 [+0.084,+0.150], 61 movidos, 45 aciertos, 2 fallos
+     K 10, mu 1.0: +0.148 [+0.111,+0.188], 77 movidos, 56 aciertos, 4 fallos
+   P17, listas reales de la tuberia (R10, 512 moleculas externas no vistas; referencia A = capa final publica):
+     Solo con la tabla del pool (44.8 % de las candidatas y 16.8 % de las respuestas tienen registro): mover el
+     lider sin mas resta mucho (mu 0.25: -0.032, 6 aciertos / 35 fallos): las candidatas de PubChem quedan con
+     documentacion cero. No es una prueba justa del prior; si muestra que la tabla del pool sola no sirve
+     para decidir lideres.
+     Con documentacion para todas (pool + nivel PubChem publico, 105.9 M de compuestos):
+       B/C lider libre, mu 0.5                       -0.009 [-0.026,+0.008]   23 aciertos / 31 fallos
+       D protegido, 5 primeros, mu 0.5               +0.002 [-0.014,+0.018]   24 / 23
+       F regla del sondeo, mu 0.25                   +0.002 [-0.005,+0.008]    5 / 3   (24 movidos)
+       F regla del sondeo, mu 0.5                    +0.014 [-0.000,+0.028]   24 / 13  (95 movidos)
+       F regla del sondeo, mu 1.0                    +0.013 [-0.002,+0.029]   30 / 19  (166 movidos)
+     F = sin coincidencia de biblioteca (library_max < 0.78), lider y aspirante con registro de documentacion,
+     aspirante entre los 5 primeros del orden base y SIN espectros de referencia publicos (marca de fuente
+     "biblioteca espectral" de PubChem, en la tabla del pool o en el nivel PubChem). Confirmacion (384) con
+     mu 0.5: +0.013 [-0.003,+0.029]. La calibracion (128) elige F mu 1.0, que da +0.011 [-0.007,+0.029] en la
+     confirmacion. Con solo la tabla del pool la misma regla es neutra y segura: mu 0.5 +0.003, 3 / 1.
+   Criterio de P17 (confirmacion positiva con IC que excluye 0): NO se cumple; el efecto es positivo en la
+   calibracion y en la confirmacion pero los IC tocan 0. La exclusion de aspirantes con espectros publicos
+   es lo que cambia el signo (24 / 23 -> 24 / 13): si la consulta fuera un compuesto con espectros publicos,
+   la tuberia lo habria encontrado por biblioteca.
+   Efecto lateral medido: dar a las candidatas de PubChem su documentacion en los puestos 2-25 (la capa
+   publica las deja en cero) sube la referencia A de 0.4339 a 0.4414 en R10.
+   Lectura: es la primera regla a nivel de lider que no resta en listas reales de moleculas no vistas (apunta
+   a +0.01, sin significacion) y el panel indica que el techo es alto cuando la respuesta esta bien
+   documentada. Lo que no se sabe es cuanto de documentadas estan las respuestas de clase 2 del test.
+   DECISION: envio de sondeo DOCLEAD, autorizado por el criterio de P16 y no contradicho por P17
+   (build.py --doclead 0.5 --doclead-tier; dl_block.py y dl_tier_block.py dentro de la capa final publica).
+   La documentacion de las candidatas fuera del pool sale de las tablas publicas del nivel PubChem (misma
+   definicion: en 2 667 moleculas presentes en ambas, diferencia mediana 0.0003 y marca de biblioteca igual en
+   el 99.9 %; consulta de 35 s). test_doclead.py: 6 pruebas PASS (identico al original con peso 0 y con la
+   compuerta real en smoke; cambio de lider forzado; bloque del nivel PubChem igual a una consulta
+   independiente; sin tablas no cambia nada). Pareado con el envio 58739187 (misma base 0.501 + HR).

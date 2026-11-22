@@ -51,6 +51,9 @@ def main():
     ap.add_argument('--eprior-free-leader', action='store_true', help='EP_KEEP1 = False')
     ap.add_argument('--eprior-challenge', default=None, help='JSON: hr_margin, ep_margin, lib_protect (leader moves only when HR and EPRIOR agree)')
     ap.add_argument('--truncate', type=int, default=0, help='diagnostic: keep only the first K candidates of every final list (0 = off)')
+    ap.add_argument('--doclead', type=float, default=0.0, help='probe: documentation prior at leader level in the final layer (weight DL_MU; 0 = off)')
+    ap.add_argument('--doclead-k', type=int, default=5, help='probe: challengers come from the first K of the base order')
+    ap.add_argument('--doclead-tier', action='store_true', help='probe: documentation of candidates outside the pool from the public PubChem tier arrays')
     args = ap.parse_args()
     SRC = PUBLIC / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
@@ -68,6 +71,23 @@ def main():
     i_run = [i for i in code if ANCHOR_RUN in src(cells[i])]
     assert len(i_mode) == 1 and len(i_run) == 1, (i_mode, i_run)
     i_mode, i_run = i_mode[0], i_run[0]
+    # 0b. DOCLEAD probe: leader-level documentation prior inside the public final layer (pxm_merge)
+    if args.doclead > 0:
+        a_pin = "        if PIN_OLD_LEADER and p[0] != v[0] and v[0] in rest and rest[0] != v[0]:" + chr(10)
+        a_top = 'LIB_MAX = {}' + chr(10)
+        block = (HERE / 'dl_block.py').read_text(encoding='utf-8')
+        hit = [i for i in code if 'def pxm_merge(' in src(cells[i])]
+        assert len(hit) == 1, hit
+        tt = src(cells[hit[0]])
+        assert tt.count(a_pin) == 1 and tt.startswith(a_top), 'final-layer anchors not found'
+        tt = (a_top + f'DL_MU, DL_K, DL_TIER = {args.doclead!r}, {args.doclead_k!r}, {bool(args.doclead_tier)!r}          # DOCLEAD probe (private addition)'
+              + chr(10) + tt[len(a_top):])
+        tt = tt.replace(a_pin, block + a_pin)
+        a_call = '    merged_tuples, counts = pxm_merge(*frames, pop_map=pop_map, spec_map=spec_map, np_map=np_map, nf_evidence=evidence_by_mid)' + chr(10)
+        assert tt.count(a_call) == 1, 'final-layer call anchor not found'
+        tt = tt.replace(a_call, (HERE / 'dl_tier_block.py').read_text(encoding='utf-8') + a_call)
+        compile(tt, 'final_layer_doclead', 'exec')
+        cells[hit[0]]['source'] = tt
     # 1. commit mode
     s = src(cells[i_mode])
     assert s.count(ANCHOR_MODE) == 1
@@ -185,7 +205,7 @@ def main():
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, eprior_challenge=args.eprior_challenge, cells=len(cells), run_cell=i_run + 2,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)

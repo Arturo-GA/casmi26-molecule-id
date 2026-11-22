@@ -127,3 +127,48 @@ Operacion de producto con bits empaquetados (funcion propia de autograd para no 
 las candidatas en coma flotante): comprobar gradiente contra la implementacion directa antes de entrenar.
 PRESUPUESTO
 CPU ~10 min (tabla de huellas), GPU local ~15-20 min por modelo. Sin Kaggle.
+
+ADENDA P16 (22-nov, escrita antes de ejecutar): PRIOR DE DOCUMENTACION CON UN SCORER QUE NO VIO LA MOLECULA
+HIPOTESIS
+La tuberia publica fija el lider y aplica el prior de documentacion (pop = log1p(sustancias) +
+log1p(pubmed), tabla pool_popularity.csv) solo en los puestos 2-25 con peso 0.12. Sus pesos se eligieron
+con rankers que probablemente vieron las moleculas del panel (0.98 sin prior). En el test las moleculas
+no se han visto: con un scorer de ese tipo (FPNet fold-safe, A+B, HR) el prior deberia valer mucho mas,
+tambien para decidir el lider. Los autores del panel lo midieron en la busqueda PubChem (0.51 -> 0.95) pero
+no en las ventanas del pool con un scorer fold-safe.
+DATOS Y METRICA
+Panel B2 (n=207, 23.5 candidatas con puntajes publicados fold-safe y A+B, mas HR P2h). pop por clave de 14
+caracteres. MRR@25 y top-1 de: cada scorer solo; pop solo; z(scorer) + mu * pop/20 con mu por validacion
+cruzada (5 partes, 20 repeticiones), IC95 bootstrap pareado. Tambien con el lider del scorer fijo (el prior
+solo reordena 2-25) para separar cuanto de la ganancia exige mover el lider.
+LIMITE CONOCIDO
+Las 250 moleculas del panel son productos naturales bien documentados (249 en COCONUT): la ganancia medida
+aqui es un techo. Lo que mide el experimento es si la regla publica de no tocar el lider deja ganancia sin
+usar cuando el scorer no vio la molecula; la magnitud en el test solo la puede dar un envio.
+CRITERIO
+Si el prior con lider libre gana al menos 0.05 mas que con lider fijo (IC95 pareado que excluye 0), se
+prepara un envio de sondeo con prior de documentacion a nivel de lider (protegiendo lideres de biblioteca).
+PRESUPUESTO
+CPU, un minuto.
+
+ADENDA P17 (22-nov, escrita antes de ejecutar): PRIOR DE DOCUMENTACION A NIVEL DE LIDER EN LISTAS REALES
+PREGUNTA
+P16 midio el prior con scorers sueltos sobre un panel cuyas 207 moleculas tienen espectros de referencia en
+otras bibliotecas (tipo clase 1). Vale tambien sobre las listas reales de la tuberia, cuyo nucleo ya usa un
+prior de documentacion propio, y en moleculas que la tuberia no vio? Banco: R10 (512 moleculas externas,
+lista final de 25 con rango base, puntaje neuronal y library_max; 128 de calibracion y 384 de confirmacion).
+REGLAS
+Referencia A = capa final publica: lider del consenso (argmax 1/(3+b) + 0.25/(3+n)) fijo; puestos 2-25 por
+1/(3+b) + 0.75/(3+n) + 0.12 pop/20. Variantes: el lider pasa a ser argmax 1/(3+b) + 0.25/(3+n) + mu pop/20
+con mu en {0.06, 0.12, 0.25, 0.5, 1, 2}; (B) sin proteccion; (C) solo si library_max < 0.9; (D) como C y solo
+entre los k primeros del orden base (k = 3 o 5). El resto de la lista como en A.
+pop = log1p(sustancias) + log1p(pubmed) por clave de 14 caracteres: tabla del pool y, para las candidatas
+que no estan en el pool, el nivel PubChem publico (pc_lsid + pc_lpmid). Se informa tambien con solo la tabla
+del pool, que es lo que la capa publica tiene cargado hoy.
+SELECCION Y CRITERIO
+Regla y mu elegidos en la calibracion (128); se informa la confirmacion (384) con IC95 bootstrap pareado
+frente a A. Se prepara un envio de sondeo si la diferencia en la confirmacion es positiva con IC95 que
+excluye 0. Limite: las moleculas de R10 son externas de MassSpecGym (farmacos, metabolitos), bien
+documentadas; la clase 2 del test puede estarlo menos.
+PRESUPUESTO
+CPU, pocos minutos; descarga de 1.9 GB de tablas publicas.
