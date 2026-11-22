@@ -1,7 +1,7 @@
 """Un envio, una vez: envia a la competencia la salida de UNA version ya ejecutada del notebook integrado.
 
-Protecciones (CLAUDE.md): consulta el cupo, exige estado COMPLETE, crea un candado exclusivo por version
-(submit_attempt_v<N>.lock: registra el INTENTO, no el exito) y anota el intento en submit_ledger.json antes de
+Protecciones (CLAUDE.md): consulta el cupo, exige estado COMPLETE, crea un candado exclusivo por notebook y version
+(submit_attempt_<slug>_v<N>.lock: registra el INTENTO, no el exito) y anota el intento en submit_ledger.json antes de
 llamar a Kaggle. Si el candado existe no envia: reconciliar con `kg.ps1 submissions` antes de cualquier reintento.
 
 usage: .venv\\Scripts\\python.exe -I submissions\\hr_exactmass_0495\\submit_once.py --version N --message "..."
@@ -38,7 +38,7 @@ def main():
     ap.add_argument('--kernel', default='jarturo/casmi26-hr-exactmass-0495')
     ap.add_argument('--notes', default='')
     a = ap.parse_args()
-    lock = HERE / f'submit_attempt_v{a.version}.lock'
+    lock = HERE / f"submit_attempt_{a.kernel.split('/')[-1]}_v{a.version}.lock"
     ledger_path = HERE / 'submit_ledger.json'
     ledger = json.loads(ledger_path.read_text(encoding='utf-8')) if ledger_path.is_file() else []
     code, limits = run('competitions', 'submission-limits', COMP)

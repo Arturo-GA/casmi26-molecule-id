@@ -1,0 +1,30 @@
+[
+  {
+    "utc": "2026-11-22T18:54:37Z",
+    "kernel": "jarturo/casmi26-hr-exactmass-0495-e2",
+    "version": 1,
+    "kernel_status_before": "jarturo/casmi26-hr-exactmass-0495-e2 has status \"KernelWorkerStatus.COMPLETE\"",
+    "limits_before": "Submissions today: 0\nLifetime submissions: 13\nRemaining today: 5",
+    "message": "HR exact-mass v1 (2 models): public base taeyangg4 0.495 (sha256 82a14431) + third neural member, a 0.01-Da binned MLP (4096-bit normal-form Morgan, BCE + listwise K=127, official train.parquet only), z-averaged 1/1/4 with the public and V80 scorers before the leader-safe consensus. No other change.",
+    "authorized_by": "Arturo 2026-11-21: 'pero envia submission no solo hagas analisis internos poriscaso'; 2026-11-22: 'puedes usar submission para que vayas viendo mejoras'",
+    "notes": "Version COMPLETE en modo smoke (12 moleculas): hr_member applied=true, modelos hr_a+hr_b, 12 listas cambiadas en el consenso, 0 lideres; CSV del commit validado (400 filas, formato). Si la etapa HR fallara en el rerun, el notebook sigue con el ensamble de la base (no se distingue por el puntaje). Validacion propia: panel NP +0.074 sobre FPNet; R10 +0.012 [+0.007,+0.018].",
+    "result": null,
+    "submit_returncode": 0,
+    "submit_output": "4 submissions remaining today.",
+    "submitted_utc": "2026-11-22T18:54:41Z"
+  },
+  {
+    "utc": "2026-11-22T18:54:51Z",
+    "kernel": "jarturo/casmi26-hr-exactmass-0495-base",
+    "version": 1,
+    "kernel_status_before": "jarturo/casmi26-hr-exactmass-0495-base has status \"KernelWorkerStatus.COMPLETE\"",
+    "limits_before": "Submissions today: 1\nLifetime submissions: 14\nRemaining today: 4",
+    "message": "Control for HR exact-mass v1: the same private copy of public base taeyangg4 0.495 (sha256 82a14431) with the new member's weight set to 0, i.e. the unchanged base. Paired reference for the HR submission.",
+    "authorized_by": "Arturo 2026-11-22: 'puedes usar submission para que vayas viendo mejoras'",
+    "notes": "Control pareado: misma base, mismo modo, peso 0 del modelo nuevo. Sirve para atribuir la diferencia de puntaje publico (el 0.495 del autor puede variar ~0.002 entre corridas).",
+    "result": null,
+    "submit_returncode": 0,
+    "submit_output": "3 submissions remaining today.",
+    "submitted_utc": "2026-11-22T18:54:56Z"
+  }
+]

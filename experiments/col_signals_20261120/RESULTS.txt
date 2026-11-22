@@ -133,3 +133,14 @@ DECISION
   patron de aductos. Senal real solo en dominio enveda-180: energia/supervivencia.
   A seguir: segundo modelo espectro->huella de masa exacta por bins, entrenado con todas las
   bibliotecas, como puntaje tardio adicional junto al FPNet (no dentro de los rankers calibrados).
+
+K1 SEMILLA 1 (anadido el 2026-11-21T20:17Z; el notebook estuvo en cola desde las 14:56Z y corrio 19:20-20:09Z)
+Misma receta y brazos que la semilla 2; delta pareado vs C0 (KIT_ALL n=2000 | E180_THIN n=1312 | NP n=250):
+  C0 0.561 | 0.604 | 0.278
+  T0 estructura de energias   +0.011 [-0.000,+0.022] | +0.012 [-0.002,+0.027] | -0.012 [-0.041,+0.018]
+  T1 entradas con BPI         +0.018 [+0.006,+0.030] | +0.022 [+0.008,+0.036] | -0.155 [-0.193,-0.118]
+  T2 contexto de la molecula  -0.017 [-0.031,-0.004] | +0.007 [-0.010,+0.024] | -0.037 [-0.073,+0.001]
+  T3 todo                     -0.008 [-0.022,+0.007] | +0.002 [-0.016,+0.021] | -0.135 [-0.174,-0.096]
+Lectura: se confirma la conclusion de la semilla 2. BPI como entrada del scorer es danino en productos
+naturales (-0.155 y -0.175 en las dos semillas); dentro de dominio su efecto va de 0 a +0.02 segun la
+semilla. Estructura de energias y contexto: sin efecto consistente. Lector: kaggle_k1/read_seed.py.

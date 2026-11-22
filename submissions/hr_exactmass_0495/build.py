@@ -22,9 +22,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SRC = ROOT / 'research/review_20261120/public/taeyangg4_casmi26-lb-0-495-network-fr-p5-tail'
-NB = SRC / 'casmi26-lb-0-495-network-fr-p5-tail.ipynb'
-NB_SHA256 = '__set_by_first_build__'
+PUBLIC = ROOT / 'research/review_20261120/public'
+BASES = {'taeyangg4_0495': ('taeyangg4_casmi26-lb-0-495-network-fr-p5-tail', 'casmi26-lb-0-495-network-fr-p5-tail.ipynb'),
+         'kozykappa_0501': ('kozykappa_casmi26-0501-0502-e180x-npx', 'casmi26-0501-0502-e180x-npx.ipynb')}
 EXP = ROOT / 'experiments/exactmass_prod_20261121'
 HR_DATASET = 'jarturo/casmi26-hr-exactmass'
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
@@ -42,10 +42,17 @@ def main():
     ap.add_argument('--commit-mode', default='smoke', choices=['smoke', 'fast'])
     ap.add_argument('--slug', default='casmi26-hr-exactmass-0495')
     ap.add_argument('--out', default='kernel')
+    ap.add_argument('--base', default='taeyangg4_0495', choices=sorted(BASES))
+    ap.add_argument('--w-top', type=float, default=None, help='leader weight of the consensus (base: 0.25)')
+    ap.add_argument('--eprior', action='store_true', help='add the EPRIOR cell (acquisition-profile prior)')
+    ap.add_argument('--eprior-lam', default=None, help='JSON with the group weights (default: those of ep_cell.py)')
+    ap.add_argument('--eprior-free-leader', action='store_true', help='EP_KEEP1 = False')
     args = ap.parse_args()
+    SRC = PUBLIC / BASES[args.base][0]
+    NB = SRC / BASES[args.base][1]
     raw = NB.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
-    pin = HERE / 'BASE_SHA256.txt'
+    pin = HERE / ('BASE_SHA256.txt' if args.base == 'taeyangg4_0495' else f'BASE_SHA256_{args.base}.txt')
     if pin.is_file():
         assert pin.read_text().strip() == sha, 'el notebook base cambio: revisar antes de regenerar'
     else:
@@ -61,6 +68,11 @@ def main():
     s = src(cells[i_mode])
     assert s.count(ANCHOR_MODE) == 1
     cells[i_mode]['source'] = s.replace(ANCHOR_MODE, f"COMMIT_MODE = '{args.commit_mode}'")
+    if args.w_top is not None:
+        s = src(cells[i_mode])
+        line = 'CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)'
+        assert s.count(line) == 1
+        cells[i_mode]['source'] = s.replace(line, f'CUSTOM = dict(w_top={args.w_top!r}, w_mid=0.75, rescue=0)')
     # 3. one line in the run cell (after the base ensemble, before outsiders and consensus)
     s = src(cells[i_run])
     assert s.count(ANCHOR_RUN) == 1 and s.count(ANCHOR_ENS) == 1 and s.index(ANCHOR_ENS) < s.index(ANCHOR_RUN)
@@ -78,11 +90,35 @@ def main():
     new_cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': cell}
     head = {'cell_type': 'markdown', 'metadata': {}, 'source': (
         '# Privado: base publica 0.495 + scorer de masa exacta (HR) en el ensamble neuronal\n\n'
-        'Copia privada del notebook publico `taeyangg4/casmi26-lb-0-495-network-fr-p5-tail` '
+        f'Copia privada del notebook publico `{BASES[args.base][0]}` '
         f'(sha256 `{sha[:16]}`), con tres cambios: modo de commit `{args.commit_mode}`, una celda nueva que define '
-        f'`hr_member()` y una linea que la llama despues del ensamble de la base. Peso de HR: `{args.hr_weight}` '
+        f'`hr_member()` y una linea que la llama despues del ensamble de la base. Peso de HR: `{args.hr_weight}`; w_top: `{args.w_top}` '
         '(0 = base sin cambios). Todo lo demas es del autor original y de los autores que el acredita abajo.\n')}
     cells.insert(i_run, new_cell)
+    ep_shas = None
+    if args.eprior:
+        EPX = ROOT / 'experiments/eprior_20261122'
+        ep_sources = {n: (EPX / n).read_text(encoding='utf-8') for n in ('ep_model.py', 'ep_stage.py')}
+        ep_shas = {n: hashlib.sha256(t.encode('utf-8')).hexdigest() for n, t in ep_sources.items()}
+        ep = (HERE / 'ep_cell.py').read_text(encoding='utf-8')
+        assert ep.count('__EP_SOURCES__') == 1 and ep.count('__EP_SHA256__') == 1
+        ep = ep.replace('__EP_SOURCES__', repr(ep_sources)).replace('__EP_SHA256__', repr(ep_shas))
+        if args.eprior_lam:
+            line = "EP_LAM = dict(PATTERN=0.0, ENERGY=0.35, SHAPE=0.25, ABS=0.45, RATIO=0.17)"
+            assert ep.count(line) == 1
+            ep = ep.replace(line, 'EP_LAM = ' + repr(json.loads(args.eprior_lam)))
+        if args.eprior_free_leader:
+            assert ep.count('EP_KEEP1 = True') == 1
+            ep = ep.replace('EP_KEEP1 = True', 'EP_KEEP1 = False')
+        compile(ep, 'ep_cell', 'exec')
+        ep_cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': ep}
+        anchor = '# ===== Ours: APRIOR - adduct-pattern prior'
+        hits = [i for i, c in enumerate(cells) if c['cell_type'] == 'code' and anchor in src(c)]
+        assert len(hits) <= 1
+        if hits:                                   # bases with the public adduct prior: right after it
+            cells.insert(hits[0] + 1, ep_cell)
+        else:                                      # otherwise: last layer of the notebook
+            cells.append(ep_cell)
     cells.insert(0, head)
     for c in cells:
         if c['cell_type'] == 'code':
@@ -97,13 +133,13 @@ def main():
         'id': f'jarturo/{args.slug}', 'title': args.slug, 'code_file': name, 'language': 'python',
         'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
         'enable_internet': False,
-        'dataset_sources': base_meta['dataset_sources'] + ([HR_DATASET] if args.hr_weight > 0 else []),
+        'dataset_sources': base_meta['dataset_sources'] + ([HR_DATASET] if (args.hr_weight > 0 or args.eprior) else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    (out / 'BUILD.json').write_text(json.dumps(dict(base_sha256=sha, hr_weight=args.hr_weight, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, cells=len(cells), run_cell=i_run + 2,
+    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)

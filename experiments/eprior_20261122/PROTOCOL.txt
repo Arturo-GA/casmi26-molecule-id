@@ -1,0 +1,61 @@
+EPRIOR — prior de perfil de adquisicion: energia de colision, forma del espectro e intensidad absoluta
+(2026-11-22, Claude). Escrito ANTES de construir la capa. Pedido de Arturo del 22-nov: seguir buscando senales
+nuevas, buenas donde fallan los modelos publicos, explotando columnas poco usadas, para combinarlas con los
+mejores notebooks actuales; se pueden usar envios para ver mejoras.
+
+ANTECEDENTE (medido antes de este protocolo, en experiments/exactmass_prod_20261121: p11, p12)
+- Los notebooks publicos de 0.500-0.502 (22-nov) anaden a la base 0.495 una capa APRIOR: verosimilitud del PATRON
+  DE ADUCTOS observado bajo un modelo estructura->aductos entrenado con enveda-180, usada para reordenar los
+  puestos 2-25 con  -GAMMA ln(puesto) + LAM loglik  (lider fijo). Es la senal PATTERN de COL-SIGNALS. Su
+  argumento: el test oculto se midio en la misma campana timsTOF que enveda-180.
+- En esa campana (moleculas enveda-180 de evaluacion, esqueletos nuevos, espectros submuestreados, n=15 821) y
+  con el mismo formato de capa, sobre una base de precision parecida a la tuberia (MRR 0.67):
+    PATTERN (analogo de APRIOR)              +0.0042 con lider fijo   (+0.0088 con lider libre)
+    ENERGY + SHAPE + ABS + RATIO             +0.0178 [+0.0167,+0.0189] (+0.0453)
+    las cinco                                +0.0208                   (+0.0546)
+  Sobre el modelo HR (MRR 0.786): +0.0069 con lider fijo, +0.0234 libre. Control con candidatas solo de train
+  (misma forma que la respuesta): mismas cifras. En enveda-np-examples (otros protocolos de energia) no hay
+  efecto: ahi la senal no aplica.
+
+PREGUNTA
+La verosimilitud del perfil de adquisicion (supervivencia del precursor y rendimiento entre 20/40/60 eV,
+entropia/profundidad/numero de fragmentos, intensidad absoluta via base_peak_intensity, cocientes entre
+aductos) mejora las listas finales de la tuberia publica cuando se usa como una capa mas de reordenacion de los
+puestos 2-25?
+
+DATOS
+train.parquet, biblioteca enveda-180 (182 941 moleculas; solo los 7 aductos del test). Observables por
+molecula a partir de sus espectros; modelo directo estructura -> observables (MLP sobre 56 descriptores y
+huella Morgan de 1024 bits en la forma normal oficial). Sin datos externos, sin NIST. No se abre ninguna
+reserva sellada.
+
+PASOS
+E1  Modulo unico (ep_model.py) con resumen por espectro, observables por molecula, descriptores, red directa,
+    verosimilitud por grupo y regla de reordenacion. Contratos: el resumen y los observables reproducen los de
+    COL-SIGNALS (s0/s1) en filas de train; la categoria de energia sale igual desde collision_energy_ev que
+    desde collision_energy_orig.
+E2  Paridad en el banco: modelo directo entrenado con la particion de S9 (ajuste h>=0.22) y los descriptores
+    originales; las verosimilitudes nuevas deben reproducir la ganancia de p12 (+0.018 con lider fijo sobre la
+    base tipo kit, tolerancia +-0.003).
+E3  Modelo de produccion: forma normal oficial, todas las moleculas enveda-180 salvo un 8 % (hash de esqueleto)
+    para parada temprana y desviaciones residuales.
+E4  Integracion como celda nueva despues de APRIOR en la base publica 0.501-0.502 (grupos ENERGY, SHAPE, ABS,
+    RATIO; PATTERN apagado porque APRIOR ya lo cubre) con  -1.5 ln(puesto) + sum lambda_g ll_g , lider fijo,
+    lambdas del ajuste (ENERGY 0.35, SHAPE 0.25, ABS 0.45, RATIO 0.17). Falla cerrado: cualquier error deja la
+    lista como estaba. Prueba local con el test visible y corrida smoke en Kaggle.
+E5  Envio pareado: base 0.501 + HR con y sin EPRIOR.
+
+CRITERIO
+Local: E2 dentro de la tolerancia y contratos PASS. Externo: diferencia de puntaje publico entre los dos envios
+de E5; con ~125 moleculas y lider fijo solo se esperan cambios de +-0.005, asi que un solo par no decide: se
+informa tal cual y se repite con una variante (lider protegido solo por biblioteca) si el primero no baja.
+
+LIMITES CONOCIDOS
+El modelo directo se entrena con una biblioteca sintetica y el test son productos naturales: extrapolacion de
+quimica (la capa publica de aductos tiene el mismo limite y sube en el leaderboard). El unico banco con el
+protocolo de energias del test es enveda-180; enveda-np-examples usa otros protocolos y no sirve para esta
+senal. Con lider fijo el efecto maximo por molecula es pasar del puesto 3 al 2.
+
+PRESUPUESTO
+CPU ~15 min (forma normal de 183 mil estructuras), GPU local < 15 min, una corrida smoke en Kaggle (~30 min T4)
+y dos envios.

@@ -126,3 +126,21 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
    admite 2 sesiones de GPU por lotes y ejecuta una a la vez; K1 semilla 1 (lanzado el 21-nov 14:56Z)
    estuvo en cola hasta ~19:55Z y corre ahora. La copia con dos modelos (slug -e2) no se pudo lanzar:
    "Maximum batch GPU session count of 2 reached".
+
+12. REGISTROS ADICIONALES (no cambian la configuracion adoptada)
+   P1n: misma huella en forma normal pero SOLO BCE, 8 epocas (la receta de S9 con el objetivo nuevo).
+     B1-E180 0.631, B1-NP 0.512 (lista: 0.786 y 0.550).  val63 0.515 (lista 0.608).
+     B2 panel: solo 0.604 (top-1 42.5 %), FPNet+x +0.088 [+0.042,+0.133].
+     Comparacion pareada en B2 contra el modelo con lista (p6_compare.py, n=207):
+       solo +0.014 [-0.025,+0.053]; FPNet+x +0.016 [-0.016,+0.049]; en la ranura (1/3-2/3) -0.006 [-0.017,+0.005]
+       promedio de z de ambos: solo +0.026 [-0.001,+0.053]; en la ranura -0.005 [-0.013,+0.003]
+     Lectura: la perdida por lista da una mejora grande dentro de dominio (enveda-180) y ninguna diferencia
+     medible en el panel de productos naturales; la mejora de la BCE frente a S9 en el panel (+0.050 ->
+     +0.088) viene de la huella de 4096 bits en forma normal. P1n no guardo pesos: no hay medida en R10.
+   Lider con compuerta (p5_gate_leader.py): promover al primero del modelo solo si su margen z supera tau y
+     su puesto base es <= R. La mejor regla de la calibracion de R10 (tau 2.5, R 25: +0.005, un caso) da
+     -0.005 [-0.010,+0.001] en la confirmacion y -0.004 en el panel. En R10 los cambios de lider aciertan y
+     fallan casi por igual (tau 1.5, R 5: 4 aciertos, 2 fallos); en el panel casi siempre ayudan (tau 0.5:
+     20 aciertos, 11 fallos). Sin respaldo en los dos paneles: no se adopta.
+   K1 semilla 1 (columnas como entradas del scorer publico): confirma la semilla 2, ver
+     experiments/col_signals_20261120/RESULTS.txt.
