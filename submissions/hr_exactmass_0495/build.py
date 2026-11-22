@@ -27,6 +27,7 @@ BASES = {'taeyangg4_0495': ('taeyangg4_casmi26-lb-0-495-network-fr-p5-tail', 'ca
          'kozykappa_0501': ('kozykappa_casmi26-0501-0502-e180x-npx', 'casmi26-0501-0502-e180x-npx.ipynb')}
 EXP = ROOT / 'experiments/exactmass_prod_20261121'
 HR_DATASET = 'jarturo/casmi26-hr-exactmass'
+EP_DATASET = 'jarturo/casmi26-eprior'          # small, separate: a new forward model does not re-upload the 1.1 GB of HR
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
 ANCHOR_ENS = "print('ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)', flush=True)"
 ANCHOR_MODE = "COMMIT_MODE = 'fast'"
@@ -49,6 +50,7 @@ def main():
     ap.add_argument('--eprior-lam', default=None, help='JSON with the group weights (default: those of ep_cell.py)')
     ap.add_argument('--eprior-free-leader', action='store_true', help='EP_KEEP1 = False')
     ap.add_argument('--eprior-challenge', default=None, help='JSON: hr_margin, ep_margin, lib_protect (leader moves only when HR and EPRIOR agree)')
+    ap.add_argument('--truncate', type=int, default=0, help='diagnostic: keep only the first K candidates of every final list (0 = off)')
     args = ap.parse_args()
     SRC = PUBLIC / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
@@ -144,6 +146,25 @@ def main():
             cells.insert(hits[0] + 1, ep_cell)
         else:                                      # otherwise: last layer of the notebook
             cells.append(ep_cell)
+    nl_ = chr(10)
+    if args.truncate:
+        tr = nl_.join([
+            '# -- Private diagnostic: keep only the first K candidates of every final list. The score of this version',
+            '#    against the same notebook without the cut tells how much of the MRR comes from the first K places.',
+            'import shutil as _sh',
+            'from pathlib import Path as _P',
+            'import pandas as _pd',
+            f'TRUNCATE_K = {int(args.truncate)}',
+            '_sub = _P("/kaggle/working/submission.csv")',
+            '_full = _P(f"/kaggle/working/submission_full_before_top{TRUNCATE_K}.csv")',
+            '_d = _pd.read_csv(_sub, dtype=str, keep_default_na=False)',
+            'assert list(_d.columns) == ["molecule_id", "smiles"]',
+            '_sh.copyfile(_sub, _full)',
+            '_d["smiles"] = _d.smiles.map(lambda s: ";".join(s.split(";")[:TRUNCATE_K]))',
+            '_d.to_csv(_sub, index=False)',
+            'print(f"TRUNCATED submission.csv to the first {TRUNCATE_K} candidates per molecule ({len(_d)} rows)", flush=True)', ''])
+        compile(tr, 'truncate_cell', 'exec')
+        cells.append({'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': tr})
     cells.insert(0, head)
     for c in cells:
         if c['cell_type'] == 'code':
@@ -158,13 +179,13 @@ def main():
         'id': f'jarturo/{args.slug}', 'title': args.slug, 'code_file': name, 'language': 'python',
         'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
         'enable_internet': False,
-        'dataset_sources': base_meta['dataset_sources'] + ([HR_DATASET] if (args.hr_weight > 0 or args.eprior) else []),
+        'dataset_sources': base_meta['dataset_sources'] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, eprior_challenge=args.eprior_challenge, cells=len(cells), run_cell=i_run + 2,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, eprior_challenge=args.eprior_challenge, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)

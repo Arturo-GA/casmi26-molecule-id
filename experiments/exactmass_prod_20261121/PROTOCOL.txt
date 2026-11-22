@@ -83,3 +83,47 @@ confirmar +0.01.
 PRESUPUESTO
 GPU local 3-4 h; CPU ~1 h para normalizar 715 048 estructuras. Kaggle: un dataset privado con los
 pesos y una corrida privada del notebook integrado (smoke). Cero envios.
+
+ADENDA P13 (22-nov, escrita antes de ejecutar): HR FRENTE A LOS CHECKPOINTS PUBLICOS REALES EN EL PANEL
+PREGUNTA
+La puerta B2 comparo HR con el FPNet fold-safe (modelo del fold 0). El kit que corre en el notebook usa
+los checkpoints publicos A+B, cuyos puntajes para las mismas candidatas del panel estan publicados
+(columna ab_full de panel_fpnet_scores.parquet; segun sus autores el codigo de entrenamiento excluye la
+biblioteca enveda-np-examples, pero las listas de entrenamiento no estan publicadas). Suma HR sobre A+B?
+DATOS Y METRICA
+Mismo panel y misma union de candidatas que p2_eval.py (moleculas con la respuesta y >= 2 candidatas con
+puntaje de las tres fuentes). MRR@25 y top-1 de cada scorer solo; A+B + lambda z(HR) con lambda por
+validacion cruzada (5 partes, 20 repeticiones); IC95 bootstrap pareado. HR = modelo de validacion P2h.
+CRITERIO
+Si el incremento cruzado de HR sobre A+B es positivo con IC95 que excluye 0, HR aporta sobre el kit real
+en productos naturales y tiene sentido darle voz en el lider. Si no, su aporte demostrado queda en las
+listas externas (R10) y en los puestos 2-25.
+PRESUPUESTO
+CPU, un minuto. Sin entrenar nada.
+
+ADENDA P14 (22-nov, escrita antes de ejecutar): HUELLA AMPLIA COMO OBJETIVO DEL MODELO HR
+HIPOTESIS
+El modelo HR predice solo Morgan radio 2 (4096 bits). Los puntajes publicados del FPNet sobre el panel
+muestran que la misma red ordena mucho mejor con su huella completa que con la parte ECFP4 (A+B: 0.627
+frente a 0.457; fold-safe: 0.524 frente a 0.333). La huella publica (casmi/chem.py de ahmedberatozer)
+concatena ECFP4 4096, ECFP6 4096, FCFP4 2048, caminos RDKit (maxPath 6) 2048, pares de atomos 2048,
+torsiones topologicas 2048 y MACCS 167, y se queda con los bits de frecuencia entre 0.5 % y 99.5 %.
+Si el encoder de bins de 0.01 Da predice esa huella amplia, deberia ordenar mejor a los isomeros de
+productos naturales (los tipos nuevos codifican topologia de largo alcance y grupos funcionales).
+DATOS
+Misma particion, mismos espectros, misma receta que P2h (lista K=127, BCE 32, aumento, 4 epocas, ultima
+epoca, semilla 0). Unico cambio: el objetivo. Tabla nueva (p14_multifp.py): ECFP4 4096 completa (la de
+P2h) + los bits de los otros seis bloques con frecuencia en [0.005, 0.995] sobre la union. Forma normal
+oficial para train y para las candidatas del panel; forma original para el resto del pool cuya huella
+cambia al normalizar (igual que la tabla hibrida de P2h).
+METRICAS Y CRITERIO
+Principal: panel B2 (n=207), MRR@25 del modelo solo, diferencia pareada contra P2h con IC95 bootstrap.
+Se adopta la huella amplia para los modelos finales si la diferencia es positiva con IC95 que excluye 0.
+Secundarias: incremento cruzado sobre A+B (p13_panel_ab.py: si pasa a excluir 0, HR aporta sobre el kit
+real); banco propio B1 (E180 mitad B no debe bajar mas de 0.01 frente a 0.786; NP 250). Si se adopta: R10
+con las listas reales antes de tocar el notebook.
+CONTROL
+Operacion de producto con bits empaquetados (funcion propia de autograd para no guardar las huellas de
+las candidatas en coma flotante): comprobar gradiente contra la implementacion directa antes de entrenar.
+PRESUPUESTO
+CPU ~10 min (tabla de huellas), GPU local ~15-20 min por modelo. Sin Kaggle.

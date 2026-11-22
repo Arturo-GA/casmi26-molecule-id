@@ -59,3 +59,28 @@ senal. Con lider fijo el efecto maximo por molecula es pasar del puesto 3 al 2.
 PRESUPUESTO
 CPU ~15 min (forma normal de 183 mil estructuras), GPU local < 15 min, una corrida smoke en Kaggle (~30 min T4)
 y dos envios.
+
+ADENDA E6 (22-nov, escrita antes de ejecutar): ESTRATOS DE PRODUCTOS NATURALES DENTRO DE LA CAMPANA
+PREGUNTA
+El test oculto son productos naturales medidos en la campana de enveda-180. enveda-np-examples no sirve (otras
+energias). Dentro del banco de enveda-180, las moleculas que son productos naturales son el sustituto local
+mas cercano: misma adquisicion, quimica parecida. Se mantiene en ellas (a) la ganancia de la capa EPRIOR,
+(b) la ventaja del modelo HR sobre el scorer tipo kit y (c) la precision de las reglas para mover el lider?
+DATOS
+Banco existente (sin entrenar nada): moleculas de evaluacion de enveda-180, mitad B (n=15 821), listas de 25
+del scorer tipo kit y puntajes del modelo HR de validacion (P2h); verosimilitudes de COL-SIGNALS (paridad
+comprobada en E2). Estratos definidos sobre la molecula verdadera, fijados antes de mirar resultados:
+  COCONUT: su clave metrica esta en el catalogo COCONUT de R35;  NPL: puntaje de parecido a producto natural
+  de RDKit (NP_Score) en bandas < 0, [0,1), >= 1;  NUCLEO-NP: COCONUT y NPL >= 1.
+METRICAS
+Por estrato: n; MRR@25 del scorer tipo kit y del HR sobre todas las candidatas; delta de la capa adoptada
+(ENERGY .35, SHAPE .25, ABS .45, RATIO .17, gamma 1.5) con lider fijo y libre, IC95 bootstrap; reglas de lider
+de E4 (movidos, aciertos, fallos).
+CRITERIO
+La capa "transfiere a quimica de producto natural dentro de la campana" si en COCONUT y en NPL >= 1 el delta
+con lider fijo es positivo con IC95 que excluye 0 y vale al menos la mitad del delta global (+0.0178). La
+regla de desafio se considera utilizable en productos naturales si en NUCLEO-NP mantiene al menos 10 aciertos
+por fallo. Si falla, se baja el peso de la capa o se retira la regla de las candidatas finales salvo evidencia
+del leaderboard.
+PRESUPUESTO
+CPU, pocos minutos. Sin GPU, sin Kaggle, sin datos nuevos.

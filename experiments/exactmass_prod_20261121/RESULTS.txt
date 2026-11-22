@@ -156,3 +156,33 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
    Correccion: la etapa solo carga hr_*.pt cuyo JSON tiene 'bits'. Prueba de regresion con una carpeta que
    contiene hr_a + los archivos de EPRIOR sobre los archivos reales de la corrida e2_v1: carga solo hr_a y
    puntua las 12 moleculas. test_control_replay.py PASS tras regenerar los notebooks.
+
+14. P13: HR FRENTE A LOS CHECKPOINTS PUBLICOS REALES A+B EN EL PANEL (p13_panel_ab.py; adenda de protocolo)
+   Mismo panel y mismas candidatas que la seccion 7 (n=207, 23.5 candidatas). Puntajes publicados por los
+   autores del panel para las mismas candidatas: fold-safe (modelo del fold 0) y A+B (los checkpoints que
+   usa la tuberia), cada uno con la huella completa (10 226 bits de siete tipos) y solo con la parte ECFP4.
+     scorer solo                               MRR@25   top-1
+     FPNet fold-safe, huella completa          0.524    32.9 %     (la referencia de la seccion 7)
+     FPNet fold-safe, solo ECFP4               0.333    13.0 %
+     FPNet A+B, huella completa                0.627    47.3 %     (el kit real)
+     FPNet A+B, solo ECFP4                     0.457    25.6 %
+     HR P2h (lista; Morgan 4096)               0.589    40.6 %
+     HR P1n (solo BCE; Morgan 4096)            0.604    42.5 %
+   Diferencias pareadas: A+B menos fold-safe +0.103 [+0.062,+0.144]; HR P2h menos A+B -0.038 [-0.078,+0.005].
+     base                      + lambda z(HR P2h): mejor       incremento cruzado [IC95]      suben/bajan
+     fold-safe (0.524)         0.603 / 43.0 %                  +0.074 [+0.032,+0.115]         84 / 44
+     A+B (0.627)               0.649 / 47.3 %                  +0.015 [-0.010,+0.040]         53 / 28
+     A+B + fold-safe (0.590)   0.622 / 44.4 %                  +0.027 [-0.002,+0.054]         60 / 29
+   Con P1n: sobre A+B +0.010 [-0.012,+0.032].
+   Lectura (criterio de la adenda: NO se cumple):
+   (a) El +0.074 de la seccion 7 era frente al modelo fold-safe, mas debil que los checkpoints A+B que usa
+       la tuberia. Frente a A+B, HR solo queda algo por debajo y su incremento (+0.015) no excluye 0. En
+       productos naturales HR no tiene ventaja demostrada sobre el kit real: no hay base local para darle
+       voz en el lider. Su aporte medido sigue siendo el de R10 (+0.012 en los puestos 2-25) y el de las
+       listas dentro de la campana (quimica sintetica).
+   (b) Limite: las listas de entrenamiento de A+B no estan publicadas; sus autores indican que el codigo
+       excluye enveda-np-examples y sus cifras lo respaldan (43 % en el panel frente a 89 % en moleculas
+       de entrenamiento).
+   (c) Pista: la misma red publica pierde 0.17-0.19 de MRR cuando se puntua solo con ECFP4. HR usa solo
+       Morgan y aun asi supera a esas dos variantes ECFP4 (0.589 frente a 0.457 y 0.333): su encoder es
+       fuerte y su objetivo es estrecho. De ahi la adenda P14 (huella amplia como objetivo).

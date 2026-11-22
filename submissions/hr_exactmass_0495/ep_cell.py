@@ -35,11 +35,19 @@ def eprior_layer(root=ROOT):
         if not hits:
             info['reason'] = 'eprior.pt not attached'
             return info
+
+        def ep_members(p):        # forward models of the ensemble named in the JSON that are present next to it
+            try:
+                cfg = json.loads(p.with_suffix('.json').read_text(encoding='utf-8'))
+                return sum((p.parent / m).is_file() for m in cfg.get('members', [p.name]))
+            except Exception:
+                return 0
+        ep_dir = max(hits, key=ep_members).parent          # the copy with the largest ensemble; ties: first by path
         for name, text in EP_SOURCES.items():
             (CODE / name).write_bytes(text.encode('utf-8'))
             assert hashlib.sha256((CODE / name).read_bytes()).hexdigest() == EP_SHA256[name], name
         shutil.copyfile(sub, backup)
-        run_stage([sys.executable, CODE / 'ep_stage.py', hits[0].parent, sub, root / 'effective_query_spectra.parquet', tmp,
+        run_stage([sys.executable, CODE / 'ep_stage.py', ep_dir, sub, root / 'effective_query_spectra.parquet', tmp,
                    'cuda', EP_FEATURE_SECONDS, 4, int(EP_KEEP1), EP_GAMMA, json.dumps(EP_LAM),
                    json.dumps(dict(EP_CHALLENGE, hr_scores=str(root / 'hr_candidate_scores.parquet'),
                                    evidence=str(root / 'frozen_candidate_evidence.parquet')))
@@ -54,6 +62,7 @@ def eprior_layer(root=ROOT):
             assert not (EP_KEEP1 and not EP_CHALLENGE) or x[0] == y[0], 'leader moved'
         os.replace(tmp, sub)
         info = json.loads((root / 'submission.eprior.tmp.report.json').read_text())
+        info['model_dir'] = str(ep_dir)
         print('EPRIOR applied', json.dumps({k: info.get(k) for k in ('active', 'lists_changed', 'rank2_changed', 'leader_changed', 'challenged', 'parsed_form')}), flush=True)
     except Exception as exc:
         if backup.is_file():

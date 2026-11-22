@@ -112,3 +112,34 @@ no sirve para medirla (otros protocolos de energia). Con lider fijo, el efecto p
    En cola: jarturo/casmi26-hr-eprior-0501 v1 (subido antes de la correccion: quedara como base 0.501 +
    EPRIOR sin PATTERN, HR inactivo) y jarturo/casmi26-hr-eprior-0501b v1 (corregido: base 0.501 + HR +
    EPRIOR, pareado con el envio 58739187).
+
+10. E6: ESTRATOS DE PRODUCTOS NATURALES DENTRO DE LA CAMPANA (e6_np_strata.py, e6b_library_composition.py)
+   Criterio del protocolo: NO EVALUABLE. enveda-180 casi no contiene productos naturales.
+     biblioteca              moleculas   en COCONUT        parecido a PN (NP_Score): mediana   >= 0            >= 1
+     enveda-180                182 941       46 (0.03 %)                              -1.49     1 923 (1.05 %)     32 (0.02 %)
+     enveda-np-examples            250      233 (93.2 %)                              +1.42       215 (86.0 %)    163 (65.2 %)
+     otras fuentes de train     92 619   24 824 (26.8 %)                              -0.36    39 896 (43.1 %) 18 385 (19.9 %)
+   En el banco (mitad B, n=15 821): 5 moleculas en COCONUT, 2 con parecido >= 1, ninguna con ambas. Los
+   estratos fijados de antemano quedan vacios. Unica banda con datos (lectura secundaria, exploratoria):
+     banda            n       kit    HR     HR - kit [IC95]            lider ok   EPRIOR lider fijo [IC95]
+     todas           15 821  0.672  0.786  +0.114 [+0.108,+0.120]     53.2 %     +0.0178 [+0.0166,+0.0189]
+     parecido < 0    15 665  0.673  0.788  +0.115 [+0.109,+0.121]     53.3 %     +0.0177 [+0.0166,+0.0189]
+     parecido [0,1)     154  0.607  0.645  +0.038 [-0.021,+0.103]     45.5 %     +0.0224 [+0.0109,+0.0343]
+   Reglas de lider en la banda [0,1) (n=154): "primero de HR toma el lider" 27 aciertos / 24 fallos (global
+   2.6 a 1); "primero de HR por >= 1 sd" 13 / 1; "por >= 1 sd y EPRIOR lo prefiere" 7 / 0 (20 movidos).
+   Lectura:
+   (a) Todo lo medido dentro de la campana (HR 0.786, EPRIOR +0.018, regla de desafio 124 a 1) esta medido
+       en quimica sintetica. Para productos naturales es extrapolacion; no hay banco local con la adquisicion
+       del test y quimica de producto natural. El modelo directo de EPRIOR se entrena solo con enveda-180:
+       nunca vio productos naturales. HR si los ve, pero en espectros de otros instrumentos.
+   (b) En la banda menos sintetica disponible la capa EPRIOR conserva su ganancia; la ventaja de HR sobre el
+       scorer tipo kit baja de +0.114 a +0.038 (IC cruza 0) y dejar el lider a HR sin condiciones deja de
+       compensar. Las reglas con margen y acuerdo siguen acertando, con muy pocos casos.
+   (c) Decision: no se cambia ningun peso por esta banda (n=154 y lejos de un producto natural real: mediana
+       de los ejemplos +1.42). La transferencia solo la puede medir el leaderboard: envio 58740636 (EPRIOR
+       sola) y los pares de manana (con y sin EPRIOR sobre 0.501 + HR; con y sin regla de desafio).
+   Hallazgo de integracion (corrida jarturo/casmi26-hr-eprior-0501b v1, COMPLETE): en la base 0.501 la capa
+   va antes de NPX (que puede cambiar el lider) y de E180X (que degrada a las candidatas de enveda-180). En
+   smoke E180X cambia 10 de 12 lideres (las moleculas visibles son de enveda-180) y el nuevo lider sale del
+   orden que dejaron HR y EPRIOR: frente a la corrida sin EPRIOR cambian 2 lideres finales. "Lider fijo" vale
+   en la etapa de EPRIOR, no hasta el final de la tuberia.

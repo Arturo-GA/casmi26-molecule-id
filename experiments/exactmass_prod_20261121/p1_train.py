@@ -4,6 +4,7 @@ Environment:
   PM_NAME    run name (results/<name>.pt/.json, <name>_pairs.npy, <name>_train.json)
   PM_SCOPE   bench (S9 split: fit h>=0.22 and not NP panel; scores the s7 bench pairs) | all (every spectrum)
   PM_FP      raw1024 | norm1024 | norm4096    fingerprint used as target, for decoys and for bench candidates
+             multi = broad fingerprint of p14_multifp.py (ecfp4 + informative bits of six more blocks)
              hyb4096 = normal form for train structures and panel-gate candidates, parsed form for the rest of the pool
   PM_LIST    weight of the listwise ranking loss (0 = BCE only);  PM_K decoys per spectrum
   PM_BCE     weight of the BCE term when PM_LIST > 0 (default bits/128)
@@ -35,7 +36,8 @@ DEV = 'cuda'
 NAME = os.environ['PM_NAME']
 SCOPE = os.environ.get('PM_SCOPE', 'bench')
 FPSRC = os.environ.get('PM_FP', 'norm4096')
-BITS = int(FPSRC[-4:])
+BITS = (json.loads((OUT / 'union_fpmulti_layout.json').read_text(encoding='utf-8'))['bits'] if FPSRC == 'multi'
+        else int(FPSRC[-4:]))
 LIST_W = float(os.environ.get('PM_LIST', '0'))
 K = int(os.environ.get('PM_K', '31'))
 BCE_W = float(os.environ.get('PM_BCE', str(BITS / 128.0 if LIST_W > 0 else 1.0)))
@@ -58,7 +60,33 @@ def unpack(p):
     return ((p.unsqueeze(-1) >> sh) & 1).flatten(-2).float()
 
 
+PD_CHUNK = 16
+
+
+class PackedDot(torch.autograd.Function):
+    """s[b,k] = sum_n bit(P[b,k])[n] * z[b,n] for packed candidates P (uint8). The unpacked candidates are rebuilt in
+    the backward pass instead of being kept, so wide fingerprints fit in memory; exact float32 arithmetic."""
+
+    @staticmethod
+    def forward(ctx, P, z):
+        ctx.save_for_backward(P)
+        out = z.new_empty(P.shape[0], P.shape[1])
+        for j in range(0, P.shape[1], PD_CHUNK):
+            out[:, j:j + PD_CHUNK] = torch.bmm(unpack(P[:, j:j + PD_CHUNK]), z.unsqueeze(2)).squeeze(2)
+        return out
+
+    @staticmethod
+    def backward(ctx, g):
+        (P,) = ctx.saved_tensors
+        gz = g.new_zeros(P.shape[0], P.shape[2] * 8)
+        for j in range(0, P.shape[1], PD_CHUNK):
+            gz += torch.bmm(g[:, j:j + PD_CHUNK].unsqueeze(1), unpack(P[:, j:j + PD_CHUNK])).squeeze(1)
+        return None, gz
+
+
 def load_union_fp(nT):
+    if FPSRC == 'multi':
+        return np.load(OUT / 'union_fpmulti_packed.npy')
     if FPSRC == 'raw1024':
         return np.concatenate([np.packbits(np.load(SRC / 'struct_fp.npy'), axis=1),
                                np.packbits(np.load(SRC / 'pool_fp.npy'), axis=1)])
@@ -187,8 +215,9 @@ def main():
                 tot += bce_f(z, y).item() * len(r)
                 cand, okd = decoys(m, 63, gen)
                 s_t = (y * z).sum(1)
-                s_d = torch.cat([torch.bmm(unpack(g_U[cand[:, j:j + 21]]), z.unsqueeze(2)).squeeze(2)
-                                 for j in range(0, 63, 21)], 1)
+                vch = 21 if BITS <= 4096 else 7
+                s_d = torch.cat([torch.bmm(unpack(g_U[cand[:, j:j + vch]]), z.unsqueeze(2)).squeeze(2)
+                                 for j in range(0, 63, vch)], 1)
                 rank = 1 + ((s_d > s_t[:, None]) & okd).sum(1) + 0.5 * ((s_d == s_t[:, None]) & okd).sum(1)
                 has = okd.any(1)
                 rr += (1.0 / rank[has]).sum().item()
@@ -232,7 +261,8 @@ def main():
             if LIST_W > 0:
                 cand, okd = decoys(m, K)
                 s_t = (y * z).sum(1, keepdim=True)
-                s_d = torch.bmm(unpack(g_U[cand]), z.unsqueeze(2)).squeeze(2)
+                s_d = (PackedDot.apply(g_U[cand], z) if BITS > 4096
+                       else torch.bmm(unpack(g_U[cand]), z.unsqueeze(2)).squeeze(2))
                 lg = torch.cat([s_t, s_d.masked_fill(~okd, -1e9)], 1) * log_scale.exp().clamp(max=10.0)
                 ll = torch.nn.functional.cross_entropy(lg, torch.zeros(len(rows), dtype=torch.long, device=DEV))
                 loss = loss + LIST_W * ll

@@ -145,6 +145,37 @@ def fingerprints(smiles_list, bits=4096, processes=1):
     return dict(zip(uniq, res))
 
 
+# broad fingerprint: the public layout of casmi/chem.py (block name, raw size); the model keeps a selection of bits
+MULTI_BLOCKS = [['ecfp4', 4096], ['ecfp6', 4096], ['fcfp4', 2048], ['rdk6', 2048], ['ap', 2048], ['tt', 2048], ['maccs', 167]]
+MULTI_RAW_BITS = sum(n for _, n in MULTI_BLOCKS)
+_GENS = None
+
+
+def raw_multi_fingerprint(smiles, normal=True):
+    """uint8 [MULTI_RAW_BITS]: every block on the normal form (normal=False: on the parsed molecule), or None."""
+    global _GENS
+    from rdkit import Chem
+    from rdkit.Chem import MACCSkeys
+    from rdkit.Chem import rdFingerprintGenerator as g
+    m = normal_mol(smiles) if normal else (Chem.MolFromSmiles(smiles) if isinstance(smiles, str) else None)
+    if m is None:
+        return None
+    if _GENS is None:
+        _GENS = dict(ecfp4=g.GetMorganGenerator(radius=2, fpSize=4096),
+                     ecfp6=g.GetMorganGenerator(radius=3, fpSize=4096),
+                     fcfp4=g.GetMorganGenerator(radius=2, fpSize=2048, atomInvariantsGenerator=g.GetMorganFeatureAtomInvGen()),
+                     rdk6=g.GetRDKitFPGenerator(fpSize=2048, maxPath=6),
+                     ap=g.GetAtomPairGenerator(fpSize=2048),
+                     tt=g.GetTopologicalTorsionGenerator(fpSize=2048))
+    parts = []
+    for name, size in MULTI_BLOCKS:
+        a = np.zeros(size, np.uint8)
+        fp = MACCSkeys.GenMACCSKeys(m) if name == 'maccs' else _GENS[name].GetFingerprint(m)
+        a[list(fp.GetOnBits())] = 1
+        parts.append(a)
+    return np.concatenate(parts)
+
+
 # ----------------------------------------------------------------------------------------------- inference
 def save_model(net, cfg, path):
     """Half-precision weights + JSON config (adduct vocabulary, sizes)."""

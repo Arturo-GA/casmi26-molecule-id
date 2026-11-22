@@ -37,6 +37,12 @@ def main():
     (inp / 'ds').mkdir(parents=True)
     for f in [q.name for q in (EXP / 'results').glob('eprior*.pt')] + ['eprior.json']:
         shutil.copyfile(EXP / 'results' / f, inp / 'ds' / f)
+    # an older single-model copy in another dataset that sorts FIRST by path: the cell must still pick the ensemble
+    (inp / 'a_old').mkdir()
+    shutil.copyfile(EXP / 'results' / 'eprior.pt', inp / 'a_old' / 'eprior.pt')
+    old_cfg = json.loads((EXP / 'results' / 'eprior.json').read_text(encoding='utf-8'))
+    n_members = len(old_cfg.pop('members', ['eprior.pt']))
+    (inp / 'a_old' / 'eprior.json').write_text(json.dumps(old_cfg), encoding='utf-8')
     for f in ('submission.csv', 'effective_query_spectra.parquet', 'frozen_candidate_evidence.parquet'):
         shutil.copyfile(src / f, root / f)
     if (src / 'hr_candidate_scores.parquet').is_file():          # lets the optional leader challenge run
@@ -63,9 +69,12 @@ def main():
     assert ns.get('EP_CHALLENGE') or all(a.split(';')[0] == b.split(';')[0] for a, b in zip(before.smiles, after.smiles))
     print(f'1. PASS celda aplicada: {len(ch)} de {len(processed)} listas procesadas cambian; ninguna no procesada; lideres y conjuntos intactos')
     print('   informe:', json.dumps({k: info.get(k) for k in ('active', 'lists_changed', 'rank2_changed', 'leader_changed', 'challenged', 'members', 'challenge', 'seconds')}))
-    # fail closed: break the model file and run again from the original list
+    assert Path(info['model_dir']).name == 'ds' and info.get('members') == n_members, (info.get('model_dir'), info.get('members'))
+    print(f"1b. PASS con dos copias adjuntas elige el conjunto mayor ({info['members']} modelos, carpeta {Path(info['model_dir']).name}) aunque la copia antigua va primero por ruta")
+    # fail closed: break every model config and run again from the original list
     shutil.copyfile(src / 'submission.csv', root / 'submission.csv')
     (inp / 'ds' / 'eprior.json').write_text('{broken')
+    (inp / 'a_old' / 'eprior.json').write_text('{broken')
     info2 = ns['eprior_layer']()
     again = pd.read_csv(root / 'submission.csv', dtype=str, keep_default_na=False)
     assert not info2.get('applied') and again.equals(before), info2
