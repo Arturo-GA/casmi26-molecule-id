@@ -281,3 +281,29 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
    el 99.9 %; consulta de 35 s). test_doclead.py: 6 pruebas PASS (identico al original con peso 0 y con la
    compuerta real en smoke; cambio de lider forzado; bloque del nivel PubChem igual a una consulta
    independiente; sin tablas no cambia nada). Pareado con el envio 58739187 (misma base 0.501 + HR).
+   P18 (p18_pop_rank_measured.py; exploratorio, n grande): rango de documentacion de cada producto natural
+   medido por alguien (estructuras de train fuera de enveda-180 que son producto natural en la tabla del
+   pool) entre los productos naturales del pool con su misma formula.
+     grupo                                 n       pop mediana  isomeros  la mas documentada (azar)   entre 3   MRR
+     todos los medidos                    22 526     5.31         26        31.5 % (10.4 %)            56.3 %   0.475
+     enveda-np-examples (el panel)           224    13.12         35        68.8 % ( 7.1 %)            92.9 %   0.809
+     en una sola biblioteca               11 177     4.19         24        23.9 % (10.8 %)            48.6 %   0.405
+     una biblioteca y 1-2 espectros        5 026     4.36         27        21.7 % (10.3 %)            46.0 %   0.382
+     en tres o mas bibliotecas             8 547     7.08         28        39.6 % ( 9.8 %)            65.3 %   0.553
+     pop < 5                              10 131     3.18         23        14.7 % (10.8 %)            37.0 %   0.306
+     >= 50 isomeros                        7 566     5.34        107        11.4 % ( 1.0 %)            26.5 %   0.239
+   El panel de Enveda esta mucho mas documentado que un producto natural medido tipico (mediana 13.1 frente a
+   5.3): su 69 % es un techo. Para moleculas poco estudiadas la documentacion vale 2-3 veces el azar, y casi
+   nada cuando la respuesta tiene pop < 5. Es coherente con R10 (24 aciertos por 13 fallos). Expectativa
+   para el sondeo: efecto pequeno y positivo (del orden de +0.01 en el leaderboard), no el +0.1 del panel.
+   P19 (p19_doc_features.py; exploratorio): otros campos publicos de documentacion, misma poblacion de P18.
+     la medida es la mejor de su formula:  pop 31.5 %   sustancias 31.0 %   depositantes 30.4 %   vendedores 27.0 %
+                                           pubmed 25.8 %   patentes 24.8 %   MeSH 11.2 %
+     combinacion ajustada de 17 campos (softmax por formula, ajuste cruzado por formula): 35.0 % (panel 72.8 %),
+     pero pesa la marca "biblioteca espectral", que estas moleculas tienen por construccion; en las medidas en
+     una sola biblioteca 25.1 % frente a 23.9 % de pop. No hay un prior de documentacion claramente mejor que
+     pop con estos campos; el numero de vendedores no es mas preciso. Se mantiene pop.
+   P17 con el modelo HR en la ranura neuronal (kit 1/3 + HR 2/3, como en el notebook; hr_final_s0 + s1):
+     referencia A 0.4546 (sin HR 0.4414). Regla F con documentacion para todas: mu 0.25 +0.008 [+0.001,+0.015]
+     (10 aciertos / 3 fallos, 28 movidos); mu 0.5 +0.015 [+0.002,+0.029] (27 / 13, 96 movidos); confirmacion
+     (384) mu 0.5 +0.014 [-0.001,+0.030]. La regla suma encima de HR.
