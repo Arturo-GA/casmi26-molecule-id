@@ -84,3 +84,23 @@ por fallo. Si falla, se baja el peso de la capa o se retira la regla de las cand
 del leaderboard.
 PRESUPUESTO
 CPU, pocos minutos. Sin GPU, sin Kaggle, sin datos nuevos.
+
+ADENDA E7 (22-nov, escrita antes de ejecutar): EXTRAPOLACION DEL MODELO DIRECTO A QUIMICA NO VISTA
+PREGUNTA
+E6 no pudo medir productos naturales porque enveda-180 no los tiene. Pregunta mas debil pero medible: si el
+modelo directo se entrena solo con la mitad mas sintetica de enveda-180, conserva la ganancia en la franja
+mas parecida a producto natural, que entonces no ha visto? Es una prueba de extrapolacion a lo largo del eje
+de parecido a producto natural (NP_Score), no una medida sobre productos naturales.
+DATOS
+Banco de E5 (misma particion por esqueleto, mismos espectros submuestreados, misma semilla 0). Dos modelos:
+REF (ajuste habitual) y SHIFT (ajuste y validacion solo con moleculas de NP_Score < mediana de enveda-180,
+-1.49). Evaluacion en la mitad B con los pesos adoptados (ENERGY .35, SHAPE .25, ABS .45, RATIO .17, gamma
+1.5, lider fijo), por franjas de NP_Score de la molecula verdadera: < -1.49 (vista por ambos), [-1.49,
+-0.68) y >= -0.68 (el 10 % mas parecido a producto natural; no visto por SHIFT, a mas de 0.8 del corte).
+METRICA Y CRITERIO
+Delta de MRR@25 con lider fijo por franja y modelo, IC95 bootstrap; diferencia pareada SHIFT - REF en la
+franja alta. "Extrapola" si en la franja alta SHIFT conserva al menos dos tercios del delta de REF y su IC95
+excluye 0. Si cae por debajo de la mitad, la capa depende de haber visto quimica parecida y no hay base
+para esperar que funcione en productos naturales.
+PRESUPUESTO
+GPU local ~5 min (dos modelos pequenos), CPU ~5 min.

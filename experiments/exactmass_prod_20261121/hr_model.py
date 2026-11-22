@@ -122,9 +122,17 @@ def normal_mol(smiles):
         return m
 
 
-def fingerprint(smiles, bits=4096):
-    """uint8 [bits] Morgan radius-2 fingerprint of the normal form, or None."""
+def fingerprint(smiles, bits=4096, selected=None):
+    """uint8 [bits] fingerprint of the normal form, or None. selected=None: Morgan radius 2 folded to `bits`;
+    selected = raw indices of the broad fingerprint that the model keeps (zero-padded to `bits`)."""
     from rdkit.Chem import rdFingerprintGenerator
+    if selected is not None:
+        r = raw_multi_fingerprint(smiles, normal=True)
+        if r is None:
+            return None
+        a = np.zeros(bits, np.uint8)
+        a[:len(selected)] = r[np.asarray(selected)]
+        return a
     m = normal_mol(smiles)
     if m is None:
         return None
@@ -133,15 +141,15 @@ def fingerprint(smiles, bits=4096):
     return a
 
 
-def fingerprints(smiles_list, bits=4096, processes=1):
+def fingerprints(smiles_list, bits=4096, processes=1, selected=None):
     uniq = list(dict.fromkeys(smiles_list))
     if processes > 1 and len(uniq) > 200:
         from functools import partial
         from multiprocessing import Pool
         with Pool(processes) as pool:
-            res = pool.map(partial(fingerprint, bits=bits), uniq, chunksize=50)
+            res = pool.map(partial(fingerprint, bits=bits, selected=selected), uniq, chunksize=50)
     else:
-        res = [fingerprint(s, bits) for s in uniq]
+        res = [fingerprint(s, bits, selected) for s in uniq]
     return dict(zip(uniq, res))
 
 
@@ -212,6 +220,22 @@ def spectrum_logits(nets, cfg, rows, device='cpu', batch=64):
     return np.concatenate(out) if out else np.zeros((0, cfg['bits']), np.float32)
 
 
+def ensemble_layout(cfgs):
+    """(bits, selected) of the candidate fingerprint that serves every member of an ensemble.
+    Members are either Morgan-4096 models or broad-fingerprint models (cfg['selected']); the broad selection starts
+    with the 4096 Morgan bits, so a narrower member reads the first columns of the same table."""
+    wide = [c for c in cfgs if c.get('selected') is not None]
+    if not wide:
+        bits = {c['bits'] for c in cfgs}
+        assert len(bits) == 1, bits
+        return bits.pop(), None
+    sel = wide[0]['selected']
+    assert all(c['selected'] == sel and c['bits'] == wide[0]['bits'] for c in wide), 'members with different selections'
+    assert list(sel[:4096]) == list(range(4096)), 'the selection must start with the Morgan block'
+    assert all(c['bits'] == 4096 for c in cfgs if c.get('selected') is None), 'narrow members must be Morgan-4096'
+    return wide[0]['bits'], sel
+
+
 def score_candidates(mol_logit, fps):
     """mol_logit float32 [bits] (mean over the molecule's spectra); fps uint8 [n, bits] -> float32 [n]."""
     return fps.astype(np.float32) @ mol_logit
@@ -232,7 +256,7 @@ def molecule_scores(models, rows, fps, valid=None, device='cpu'):
         return np.full(n, np.nan)
     for net, cfg in models:
         z = spectrum_logits([net], cfg, rows, device).mean(0)
-        s = score_candidates(z, fps).astype(np.float64)
+        s = score_candidates(z, fps[:, :cfg['bits']]).astype(np.float64)     # a narrow member reads the first columns
         sd = s[valid].std()
         out += (s - s[valid].mean()) / (sd if sd > 1e-9 else 1.0)
     out /= len(models)

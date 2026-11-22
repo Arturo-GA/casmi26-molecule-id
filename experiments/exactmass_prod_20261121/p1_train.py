@@ -286,6 +286,9 @@ def main():
         torch.cuda.empty_cache()
     cfg = dict(name=NAME, bits=BITS, hidden=H, cw=0.1, fine=1.0, adducts=adducts, fp=FPSRC, k_peaks=HM.K_PEAKS,
                scope=SCOPE, seed=SEED, epochs=EPOCHS, list_w=LIST_W, bce_w=BCE_W, aug=AUG, k=K, pick=PICK, wd=WD, lr=LR)
+    if FPSRC == 'multi':                               # inference needs the raw indices of the kept bits
+        lay = json.loads((OUT / 'union_fpmulti_layout.json').read_text(encoding='utf-8'))
+        cfg.update(fp_layout=lay['version'], selected=lay['selected'])
     if SCOPE != 'bench':
         best_state = (EPOCHS, eval_logits())           # trained on these molecules: sanity only, not a measurement
     if SAVE and not SMOKE:

@@ -186,3 +186,43 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
    (c) Pista: la misma red publica pierde 0.17-0.19 de MRR cuando se puntua solo con ECFP4. HR usa solo
        Morgan y aun asi supera a esas dos variantes ECFP4 (0.589 frente a 0.457 y 0.333): su encoder es
        fuerte y su objetivo es estrecho. De ahi la adenda P14 (huella amplia como objetivo).
+
+15. P14 / P15: HUELLA AMPLIA COMO OBJETIVO (p14_multifp.py, p14_check.py, p15_ensemble.py; adenda de protocolo)
+   Tabla: 13 880 bits (ECFP4 4096 completa + ECFP6 3866 + FCFP4 915 + caminos RDKit 2048 + pares de atomos
+   1868 + torsiones 941 + MACCS 145, frecuencia en [0.005, 0.995]; 1 bit de relleno); 715 048 estructuras en
+   783 s con 10 procesos; el bloque ECFP4 es identico a la tabla hibrida de P2h. El producto con las
+   candidatas usa una funcion propia de autograd con bits empaquetados (gradiente igual al de la
+   implementacion directa, diferencia maxima 6e-6); pico de GPU 12 GB.
+   Contratos (p14_check.py): PASS (1) huella de inferencia == tabla de entrenamiento en 650 estructuras;
+   (2) bloque Morgan == tabla del modelo adoptado; (3) un modelo Morgan-4096 da puntajes identicos leyendo
+   la tabla amplia. hr_model.py / hr_stage.py aceptan modelos de huella amplia y conjuntos mixtos; el ensayo
+   de reproduccion contra la corrida real de Kaggle sigue dando diferencia 4e-16.
+   Modelos de validacion (misma particion y receta que P2h; 16.6 min cada uno):
+     modelo                                val63   B1-E180 mitad B    B1-NP (250)      B2 panel solo (top-1)
+     P2h   Morgan 4096 (adoptado)          0.609   0.786 / 66.8 %     0.547 / 36.4 %   0.589 (40.6 %)
+     P14h  amplia, BCE 32 (protocolo)      0.626   0.800 / 68.7 %     0.549 / 36.0 %   0.582 (39.1 %)
+     P14b  amplia, BCE suma/128 (=108)     0.565   0.706 / 56.9 %     0.525 / 35.6 %   0.589 (42.0 %)
+   CRITERIO PRINCIPAL (P14h frente a P2h en B2, pareado): -0.007 [-0.046,+0.033]. NO se cumple. Dentro de la
+   campana sube +0.014 [+0.010,+0.018]; en productos naturales no cambia. Frente a A+B: -0.045
+   [-0.083,-0.005] solo; A+B + lambda z(P14h) +0.013 [-0.003,+0.029].
+   P15 (exploratorio, posterior): promedios de z por consulta.
+     conjunto             B1-E180 B frente a P2h        B1-NP frente a P2h            B2 solo frente a P2h          B2: A+B + x (cruzado)
+     P2h + P14h           0.818  +0.032 [+.029,+.035]   0.587  +0.040 [+.020,+.060]   0.621  +0.032 [+.009,+.054]   +0.013 [-.007,+.033]
+     P2h + P14b           0.792  +0.005 [+.002,+.008]   0.571  +0.023 [-.002,+.049]   0.615  +0.026 [-.000,+.051]   +0.012 [-.010,+.033]
+     P2h + P14h + P14b    0.802  +0.016                 0.565  +0.017 [-.010,+.044]   0.608  +0.019 [-.010,+.047]   +0.007
+     P2h + P2n (control)  0.787  +0.001                 0.549  +0.002 [-.004,+.007]   0.588  -0.001 [-.007,+.004]   +0.021 [-.002,+.045]
+     P2h + P1n            0.745  -0.042                 0.548  +0.000                 0.608  +0.019 [-.008,+.048]   +0.024 [+.001,+.048]
+   (P2n = mismo objetivo Morgan que P2h; P1n = Morgan solo con BCE.)
+   La pareja Morgan + amplia ordena mejor que cualquiera de los dos en los tres bancos y el control con dos
+   modelos del mismo objetivo no sube: la ganancia viene de la diversidad de objetivo. Sola, la pareja
+   iguala a los checkpoints publicos A+B en el panel (0.621 frente a 0.627), pero sumada a A+B no aporta mas
+   que P2h (+0.013 frente a +0.015).
+   R10 con las listas reales (regla de la base, kit 1/3 + HR 2/3, 512 moleculas; modelos de validacion):
+     P2h +0.0108 [+0.0048,+0.0169]   P14h +0.0046 [-0.0012,+0.0102]   P2h + P14h +0.0080 [+0.0018,+0.0144]
+     (finales adoptados hr_final_s0 + s1: +0.0122)
+   En la ranura real de la tuberia la huella amplia no mejora al modelo Morgan (algo por debajo, dentro del
+   ruido).
+   DECISION: la huella amplia NO se adopta para el notebook. No se entrenan modelos finales con ella ni se
+   sube nada. Queda como opcion probada y lista (tabla, codigo de inferencia, contratos) por si el
+   leaderboard muestra que conviene dar mas voz al orden aislado del modelo; en ese caso la pareja
+   Morgan + amplia es la variante a enviar.

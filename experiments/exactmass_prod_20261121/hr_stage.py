@@ -22,15 +22,22 @@ import hr_model as HM  # noqa: E402
 
 
 def _fp_task(arg):
-    smiles, bits = arg
-    f = HM.fingerprint(smiles, bits)
+    smiles, bits, selected = arg
+    f = HM.fingerprint(smiles, bits, selected)
     return smiles, (None if f is None else np.packbits(f))
 
 
-def _fp_plain(smiles, bits):
-    """Fallback without tautomer canonicalisation (stereo does not enter this fingerprint)."""
+def _fp_plain(smiles, bits, selected=None):
+    """Fallback without tautomer canonicalisation (stereo does not enter these fingerprints)."""
     from rdkit import Chem
     from rdkit.Chem import rdFingerprintGenerator
+    if selected is not None:
+        r = HM.raw_multi_fingerprint(smiles, normal=False)
+        if r is None:
+            return None
+        a = np.zeros(bits, np.uint8)
+        a[:len(selected)] = r[np.asarray(selected)]
+        return np.packbits(a)
     m = Chem.MolFromSmiles(smiles) if isinstance(smiles, str) else None
     if m is None:
         return None
@@ -39,12 +46,12 @@ def _fp_plain(smiles, bits):
     return np.packbits(a)
 
 
-def fingerprints_with_deadline(smiles, bits, seconds, procs):
+def fingerprints_with_deadline(smiles, bits, seconds, procs, selected=None):
     """{smiles: packed uint8 or None}, number that fell back to the parsed form."""
     out, t0 = {}, time.time()
     pool = multiprocessing.Pool(procs)
     try:
-        it = pool.imap_unordered(_fp_task, [(s, bits) for s in smiles], chunksize=1)
+        it = pool.imap_unordered(_fp_task, [(s, bits, selected) for s in smiles], chunksize=1)
         while len(out) < len(smiles):
             left = seconds - (time.time() - t0)
             if left <= 0:
@@ -59,7 +66,7 @@ def fingerprints_with_deadline(smiles, bits, seconds, procs):
         pool.join()
     late = [s for s in smiles if s not in out]
     for s in late:
-        out[s] = _fp_plain(s, bits)
+        out[s] = _fp_plain(s, bits, selected)
     return out, len(late)
 
 
@@ -70,9 +77,7 @@ def main(model_dir, evidence, queries, output, device='cuda', fp_seconds='900', 
     paths = sorted(p for p in Path(model_dir).rglob('hr_*.pt') if p.with_suffix('.json').is_file()
                    and 'bits' in json.loads(p.with_suffix('.json').read_text(encoding='utf-8')))
     assert paths, f'no HR model under {model_dir}'
-    all_bits = {json.loads(p.with_suffix('.json').read_text(encoding='utf-8'))['bits'] for p in paths}
-    assert len(all_bits) == 1, all_bits
-    bits = all_bits.pop()
+    bits, selected = HM.ensemble_layout([json.loads(p.with_suffix('.json').read_text(encoding='utf-8')) for p in paths])
     ev = pd.read_parquet(evidence)
     ev['molecule_id'] = ev.molecule_id.astype(str)
     q = pd.read_parquet(queries)
@@ -81,7 +86,7 @@ def main(model_dir, evidence, queries, output, device='cuda', fp_seconds='900', 
     active = ev[ev.processed.astype(bool)] if 'processed' in ev.columns else ev
     uniq = list(dict.fromkeys(active.smiles.astype(str)))
     # worker processes are created before any model is loaded (no CUDA context is forked)
-    fps, late = fingerprints_with_deadline(uniq, bits, float(fp_seconds), int(procs))
+    fps, late = fingerprints_with_deadline(uniq, bits, float(fp_seconds), int(procs), selected)
     print('HR FINGERPRINTS', len(uniq), 'structures,', late, 'on the fallback form,',
           sum(v is None for v in fps.values()), 'unparsable', f'{time.time() - t0:.0f}s', flush=True)
     if device == 'cuda' and not torch.cuda.is_available():

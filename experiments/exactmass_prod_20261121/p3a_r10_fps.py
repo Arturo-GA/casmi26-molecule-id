@@ -13,13 +13,19 @@ sys.path.insert(0, str(HERE))
 import hr_model as HM  # noqa: E402
 
 if __name__ == '__main__':
-    bits = int(sys.argv[1]) if len(sys.argv) > 1 else 4096
+    selected = None
+    if len(sys.argv) > 1 and sys.argv[1] == 'multi':          # broad fingerprint of p14_multifp.py
+        import json
+        lay = json.loads((HERE / 'results' / 'union_fpmulti_layout.json').read_text(encoding='utf-8'))
+        bits, selected = lay['bits'], lay['selected']
+    else:
+        bits = int(sys.argv[1]) if len(sys.argv) > 1 else 4096
     procs = int(sys.argv[2]) if len(sys.argv) > 2 else 4
     t0 = time.time()
     ev = pd.read_parquet(HERE.parent / 'r10_r8_confirmation_0479_gpu' / 'output' / 'neural_candidate_features.parquet',
                          columns=['smiles'])
     uniq = list(dict.fromkeys(ev.smiles))
-    got = HM.fingerprints(uniq, bits, processes=procs)
+    got = HM.fingerprints(uniq, bits, processes=procs, selected=selected)
     ok = [s for s in uniq if got[s] is not None]
     np.savez_compressed(HERE / 'results' / f'r10_fps_{bits}.npz', smiles=np.array(ok, dtype=object),
                         fp=np.packbits(np.stack([got[s] for s in ok]), axis=1))

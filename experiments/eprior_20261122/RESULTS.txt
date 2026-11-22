@@ -143,3 +143,26 @@ no sirve para medirla (otros protocolos de energia). Con lider fijo, el efecto p
    smoke E180X cambia 10 de 12 lideres (las moleculas visibles son de enveda-180) y el nuevo lider sale del
    orden que dejaron HR y EPRIOR: frente a la corrida sin EPRIOR cambian 2 lideres finales. "Lider fijo" vale
    en la etapa de EPRIOR, no hasta el final de la tuberia.
+
+11. E7: EXTRAPOLACION DEL MODELO DIRECTO A QUIMICA NO VISTA (e7_chem_shift.py; adenda de protocolo)
+   Dos modelos directos del banco con la misma semilla: REF (ajuste habitual, 135 965 moleculas) y SHIFT
+   (solo la mitad mas sintetica de enveda-180: NP_Score < -1.49, 68 524 moleculas). Ganancia de la capa con
+   los pesos adoptados y lider fijo, mitad B (n=15 821), por franja de NP_Score de la molecula verdadera:
+     franja                              n      REF                        SHIFT                      conserva
+     < mediana (vista por ambos)        7 649  +0.0150 [+0.0134,+0.0167]  +0.0117 [+0.0102,+0.0132]   78 %
+     mediana a p90 (no vista, contigua) 6 656  +0.0203 [+0.0185,+0.0220]  +0.0094 [+0.0075,+0.0111]   46 %
+     >= p90 = -0.68 (no vista, lejana)  1 516  +0.0207 [+0.0167,+0.0246]  +0.0030 [-0.0013,+0.0072]   14 %
+     >= 0 (no vista)                      156  +0.0221 [+0.0111,+0.0342]  -0.0019 [-0.0162,+0.0120]   -9 %
+   R2 mediano de validacion: REF 0.333, SHIFT 0.299 (en su propia mitad).
+   Criterio de la adenda: NO EXTRAPOLA (conserva 14 % en la franja alta, IC95 incluye 0; el umbral era dos
+   tercios). La perdida de la franja vista (78 %) es el efecto de tener la mitad de datos; el resto es
+   cambio de quimica.
+   Variante exploratoria solo con los 56 descriptores globales (sin bits de huella; e7 ... desc): la capa
+   casi no aporta ni dentro de la distribucion (+0.001 a +0.004) y tampoco extrapola (10 % en la franja
+   alta). La senal vive en los bits de subestructura, es decir, en haber visto quimica parecida.
+   Lectura: un producto natural real (mediana de NP_Score +1.42) esta mucho mas lejos de enveda-180 (mediana
+   -1.49, p90 -0.68) que la franja alta lo esta del corte de SHIFT. No hay base local para esperar que EPRIOR
+   funcione en el test oculto. El envio pareado 58740636 (EPRIOR sola sobre 0.495) es la comprobacion.
+   Decision: EPRIOR no entra en candidatas finales ni se le da voz en el lider salvo que el leaderboard la
+   respalde; no se invierte mas en ampliar el modelo directo. La misma duda aplica a la capa publica APRIOR
+   (misma biblioteca de entrenamiento, 60 000 moleculas), cuyo aporte aislado no esta publicado.

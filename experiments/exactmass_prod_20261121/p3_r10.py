@@ -45,14 +45,14 @@ def main():
     models = [HM.load_model(OUT / f'{n}.pt', dev) for n in names]
     cfg = models[0][1]
     nets = [m[0] for m in models]
-    bits = cfg['bits']
+    bits, selected = HM.ensemble_layout([m[1] for m in models])
     cache = OUT / f'r10_fps_{bits}.npz'
     uniq = list(dict.fromkeys(ev.smiles))
     if cache.is_file():
         z = np.load(cache, allow_pickle=True)
         fps = dict(zip(z['smiles'], z['fp']))
     else:
-        got = HM.fingerprints(uniq, bits, processes=5)
+        got = HM.fingerprints(uniq, bits, processes=5, selected=selected)
         ok = [s for s in uniq if got[s] is not None]
         np.savez_compressed(cache, smiles=np.array(ok, dtype=object), fp=np.packbits(np.stack([got[s] for s in ok]), axis=1))
         fps = {s: np.packbits(got[s]) for s in ok}

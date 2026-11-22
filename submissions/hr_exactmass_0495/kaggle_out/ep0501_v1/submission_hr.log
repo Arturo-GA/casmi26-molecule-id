@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/kaggle/working/p2s_code/hr_stage.py", line 120, in <module>
+    main(*sys.argv[1:])
+  File "/kaggle/working/p2s_code/hr_stage.py", line 71, in main
+    all_bits = {json.loads(p.with_suffix('.json').read_text(encoding='utf-8'))['bits'] for p in paths}
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'bits'
