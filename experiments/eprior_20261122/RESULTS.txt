@@ -83,3 +83,32 @@ no sirve para medirla (otros protocolos de energia). Con lider fijo, el efecto p
    protegidos) y se medira con un envio pareado contra la capa con lider fijo. Mecanica comprobada con
    archivos reales de Kaggle: con las protecciones activas no mueve ningun lider en las 12 moleculas smoke
    (todas con biblioteca 1.0); desactivadas, mueve 3 y el lider anterior pasa al segundo puesto.
+
+8. CONJUNTO DE MODELOS DIRECTOS (e5_ensemble_bench.py; banco enveda-180 mitad B, n=15 821, lider fijo salvo
+   donde se indica; mismos pesos ajustados en la mitad A)
+     modelos   R2 mediano (val)   base tipo kit: lider fijo         lider libre   base HR: lider fijo
+     1         0.333              +0.0178 [+0.0167,+0.0189]         +0.0453       +0.0069 [+0.0062,+0.0077]
+     3         0.362              +0.0193 [+0.0181,+0.0204]         +0.0502       +0.0078 [+0.0069,+0.0086]
+     5         0.364              +0.0193 [+0.0181,+0.0205]         +0.0503       +0.0076 [+0.0068,+0.0084]
+   Tres modelos (semillas distintas, predicciones promediadas) recogen toda la mejora; cinco no anaden nada.
+   Produccion: eprior.pt + eprior_1.pt + eprior_2.pt (3.3 MB cada uno), eprior.json version 1.1 con la lista
+   'members'; R2 mediano en la reserva 0.395; escalas residuales recalculadas con el promedio. El modulo
+   (load_members) acepta tambien el JSON antiguo de un solo modelo y omite miembros que falten.
+
+9. KAGGLE Y ENVIO PAREADO
+   Dataset privado jarturo/casmi26-hr-exactmass: v3 = hr_a, hr_b + eprior.pt (un modelo); v4 = + conjunto de
+   tres (subida iniciada 22-nov 20:05Z).
+   jarturo/casmi26-hr-eprior-0495 v1 (base 0.495 + HR 1/1/4 + EPRIOR con PATTERN .55, un modelo, lider fijo,
+   smoke, dataset v3): COMPLETE. EPRIOR aplicada (12 moleculas con espectros, 12 listas cambiadas, 3 segundos
+   puestos, 0 lideres, 3.9 s; cobertura ABS_MH 92 %, ENERGY 92 %, SHAPE 100 %, ABS_MmH 42 %, RATIO 33 %).
+   El miembro HR NO se aplico en esa corrida: al anadir eprior.pt al dataset, hr_stage.py lo tomo como modelo
+   HR (KeyError 'bits') y el notebook fallo cerrado, como estaba disenado. La lista anterior a EPRIOR es
+   identica byte a byte a la del control (sha256 abbed699...). Corregido en hr_stage.py (solo hr_*.pt cuyo
+   JSON tiene 'bits'), con prueba de regresion sobre archivos reales de Kaggle.
+   ENVIO ref 58740636 (22-nov 20:23Z) = esa version: como el fallo de HR es determinista, la reejecucion
+   oculta es "base 0.495 + EPRIOR sola", pareada con el control ref 58737122 (misma lista antes de la capa).
+   Mide la capa completa (incluido PATTERN, que la base 0.495 no tiene) con lider fijo. Sin filtro NIST.
+   Puntaje: pendiente.
+   En cola: jarturo/casmi26-hr-eprior-0501 v1 (subido antes de la correccion: quedara como base 0.501 +
+   EPRIOR sin PATTERN, HR inactivo) y jarturo/casmi26-hr-eprior-0501b v1 (corregido: base 0.501 + HR +
+   EPRIOR, pareado con el envio 58739187).

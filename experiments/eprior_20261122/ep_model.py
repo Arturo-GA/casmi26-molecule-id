@@ -233,10 +233,31 @@ def load(path, device='cpu'):
     return net.to(device).eval(), cfg
 
 
+def load_members(path, device='cpu'):
+    """Every forward model of the ensemble named in <path>.json ('members'; default: the file itself) and the config."""
+    path = Path(path)
+    cfg = json.loads(path.with_suffix('.json').read_text(encoding='utf-8'))
+    nets = []
+    for name in cfg.get('members', [path.name]):
+        if not (path.parent / name).is_file():           # a missing member only shrinks the ensemble
+            continue
+        net = make_net(N_DESC + N_FP, len(cfg['targets']))
+        net.load_state_dict({k: v.float() for k, v in torch.load(path.parent / name, map_location='cpu', weights_only=True).items()})
+        nets.append(net.to(device).eval())
+    assert nets, 'no forward model found'
+    return nets, cfg
+
+
 @torch.inference_mode()
 def predict(net, x, device='cpu'):
+    """net: one forward model or a list of them (their predictions are averaged)."""
+    nets = net if isinstance(net, (list, tuple)) else [net]
     x = torch.tensor(x, device=device)
-    return torch.cat([net(x[i:i + 8192]).float().cpu() for i in range(0, len(x), 8192)]).numpy()
+    out = None
+    for n in nets:
+        p = torch.cat([n(x[i:i + 8192]).float().cpu() for i in range(0, len(x), 8192)]).numpy()
+        out = p if out is None else out + p
+    return out / len(nets)
 
 
 def loglik(obs_row, pred, cfg):

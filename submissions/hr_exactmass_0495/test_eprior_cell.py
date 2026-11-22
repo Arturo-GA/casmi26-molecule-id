@@ -35,10 +35,12 @@ def main():
     code = root / 'p2s_code'
     code.mkdir(parents=True)
     (inp / 'ds').mkdir(parents=True)
-    for f in ('eprior.pt', 'eprior.json'):
+    for f in [q.name for q in (EXP / 'results').glob('eprior*.pt')] + ['eprior.json']:
         shutil.copyfile(EXP / 'results' / f, inp / 'ds' / f)
     for f in ('submission.csv', 'effective_query_spectra.parquet', 'frozen_candidate_evidence.parquet'):
         shutil.copyfile(src / f, root / f)
+    if (src / 'hr_candidate_scores.parquet').is_file():          # lets the optional leader challenge run
+        shutil.copyfile(src / 'hr_candidate_scores.parquet', root / 'hr_candidate_scores.parquet')
 
     def run_stage(args, log, name):
         argv = ['cpu' if str(a) == 'cuda' else str(a) for a in args]
@@ -57,9 +59,10 @@ def main():
     processed = set(ev[ev.processed.astype(bool)].molecule_id.astype(str))
     ch = [m for m, a, b in zip(before.molecule_id, before.smiles, after.smiles) if a != b]
     assert set(ch) <= processed, 'a list of an unprocessed molecule changed'
-    assert all(a.split(';')[0] == b.split(';')[0] and sorted(a.split(';')) == sorted(b.split(';')) for a, b in zip(before.smiles, after.smiles))
+    assert all(sorted(a.split(';')) == sorted(b.split(';')) for a, b in zip(before.smiles, after.smiles))
+    assert ns.get('EP_CHALLENGE') or all(a.split(';')[0] == b.split(';')[0] for a, b in zip(before.smiles, after.smiles))
     print(f'1. PASS celda aplicada: {len(ch)} de {len(processed)} listas procesadas cambian; ninguna no procesada; lideres y conjuntos intactos')
-    print('   informe:', json.dumps({k: info.get(k) for k in ('active', 'lists_changed', 'rank2_changed', 'leader_changed', 'mean_positions_changed', 'observed_fraction', 'seconds')}))
+    print('   informe:', json.dumps({k: info.get(k) for k in ('active', 'lists_changed', 'rank2_changed', 'leader_changed', 'challenged', 'members', 'challenge', 'seconds')}))
     # fail closed: break the model file and run again from the original list
     shutil.copyfile(src / 'submission.csv', root / 'submission.csv')
     (inp / 'ds' / 'eprior.json').write_text('{broken')

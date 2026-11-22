@@ -191,13 +191,37 @@ def main():
     d = np.clip(np.nan_to_num(ds, nan=0.0, posinf=0.0, neginf=0.0), -1e4, 1e4)
     cfg0 = dict(desc_mu=d[fit_idx].mean(0).tolist(), desc_sd=(d[fit_idx].std(0) + 1e-6).tolist())
     X = EP.design(ds, np.unpackbits(fp, axis=1), cfg0)
-    net, cfg, _ = train(X, Y, fit_idx, val_idx, log)
+    n_models = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+    nets, Pv, cfg = [], [], None
+    for seed in range(n_models):                       # ensemble: same data, different seeds; predictions are averaged
+        torch.manual_seed(seed)
+        np.random.seed(seed)
+        net, c, Yz = train(X, Y, fit_idx, val_idx, log)
+        Pv.append(EP.predict(net, X[val_idx], DEV))
+        nets.append(net.cpu())
+        cfg = cfg or c
+    P = np.mean(Pv, axis=0)
+    isb = np.array([t in EP.BINARY for t in EP.TARGETS])
+    rs = np.ones(len(EP.TARGETS), np.float32)          # residual scales of the AVERAGED prediction on the holdout
+    r2 = {}
+    for j, t in enumerate(EP.TARGETS):
+        m = ~np.isnan(Yz[val_idx, j])
+        if not isb[j] and m.sum() > 20:
+            rs[j] = (Yz[val_idx[m], j] - P[m, j]).std()
+            r2[t] = float(1 - ((Yz[val_idx[m], j] - P[m, j]) ** 2).mean() / Yz[val_idx[m], j].var())
+    tix = {t: j for j, t in enumerate(EP.TARGETS)}
+    fam_sd = {fam: float(np.nanstd(np.nanmean(Yz[val_idx][:, [tix[t] for t in EP.GROUPS[fam]]] - P[:, [tix[t] for t in EP.GROUPS[fam]]], axis=1)))
+              for fam in ('ABS_MH', 'ABS_MmH')}
+    members = ['eprior.pt'] + [f'eprior_{i}.pt' for i in range(1, n_models)]
     cfg.update(cfg0)
-    cfg.update(version='1.0', form='official normal form', train_molecules=int(len(fit_idx)), holdout_molecules=int(len(val_idx)),
+    cfg.update(rs=rs.tolist(), fam_sd=fam_sd, val_r2=r2, members=members, version='1.1', form='official normal form',
+               train_molecules=int(len(fit_idx)), holdout_molecules=int(len(val_idx)),
                gamma=1.5, lam=dict(PATTERN=0.0, ENERGY=0.35, SHAPE=0.25, ABS=0.45, RATIO=0.17))
-    EP.save(net.cpu(), cfg, OUT / 'eprior.pt')
-    log('saved eprior.pt', '| fit', len(fit_idx), 'holdout', len(val_idx), '| val loss', round(cfg['val_loss'], 4),
-        '| median val R2', round(float(np.median(list(cfg['val_r2'].values()))), 3))
+    for name, net in zip(members, nets):
+        torch.save({k: v.half() if v.is_floating_point() else v for k, v in net.state_dict().items()}, OUT / name)
+    (OUT / 'eprior.json').write_text(json.dumps(cfg, indent=1), encoding='utf-8')
+    log('saved', members, '| fit', len(fit_idx), 'holdout', len(val_idx), '| median holdout R2 of the average',
+        round(float(np.median(list(r2.values()))), 3))
 
 
 if __name__ == '__main__':

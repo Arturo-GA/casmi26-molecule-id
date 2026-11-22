@@ -44,6 +44,7 @@ def main():
     ap.add_argument('--out', default='kernel')
     ap.add_argument('--base', default='taeyangg4_0495', choices=sorted(BASES))
     ap.add_argument('--w-top', type=float, default=None, help='leader weight of the consensus (base: 0.25)')
+    ap.add_argument('--no-nist-filter', action='store_true', help='do NOT drop NIST-derived rows of the external library (only to reproduce the runs of 21-22 Nov)')
     ap.add_argument('--eprior', action='store_true', help='add the EPRIOR cell (acquisition-profile prior)')
     ap.add_argument('--eprior-lam', default=None, help='JSON with the group weights (default: those of ep_cell.py)')
     ap.add_argument('--eprior-free-leader', action='store_true', help='EP_KEEP1 = False')
@@ -69,6 +70,25 @@ def main():
     s = src(cells[i_mode])
     assert s.count(ANCHOR_MODE) == 1
     cells[i_mode]['source'] = s.replace(ANCHOR_MODE, f"COMMIT_MODE = '{args.commit_mode}'")
+    # 0. compliance (host rule, discussion 750330: NIST and its derivatives are not permitted): drop the NIST-derived
+    #    reference rows of the external spectral library, as the public compliant notebooks do (kchuang's filter)
+    nist_cells = []
+    if not args.no_nist_filter:
+        nl = chr(10)
+        anchor = "            meta_df = pd.read_parquet(meta_hits[0])" + nl
+        add = nl.join([
+            "            # compliance filter (host rule 750330): drop NIST-derived reference rows; the index is kept, so",
+            "            # ext_mz.npy / ext_in.npy stay aligned with the rows that remain",
+            "            _nist = meta_df['source_library'].astype(str).str.contains('NIST', case=False, na=False)",
+            "            print(f'[apex-extlib] compliance: excluded_rows={int(_nist.sum())}')",
+            "            meta_df = meta_df[~_nist].copy()", ""])
+        for i in code:
+            t = src(cells[i])
+            if anchor in t and 'compliance: excluded_rows' not in t:
+                assert t.count(anchor) == 1
+                cells[i]['source'] = t.replace(anchor, anchor + add)
+                nist_cells.append(i)
+        assert len(nist_cells) == 1 or any('compliance: excluded_rows' in src(cells[i]) for i in code), 'external-library cell not found'
     if args.w_top is not None:
         s = src(cells[i_mode])
         line = 'CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)'
@@ -94,6 +114,7 @@ def main():
         f'Copia privada del notebook publico `{BASES[args.base][0]}` '
         f'(sha256 `{sha[:16]}`), con tres cambios: modo de commit `{args.commit_mode}`, una celda nueva que define '
         f'`hr_member()` y una linea que la llama despues del ensamble de la base. Peso de HR: `{args.hr_weight}`; w_top: `{args.w_top}` '
+        f'Filtro de cumplimiento (regla 750330, sin filas derivadas de NIST en la biblioteca externa): `{not args.no_nist_filter}`. '
         '(0 = base sin cambios). Todo lo demas es del autor original y de los autores que el acredita abajo.\n')}
     cells.insert(i_run, new_cell)
     ep_shas = None
@@ -142,7 +163,7 @@ def main():
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
+    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
                                                     hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, eprior_challenge=args.eprior_challenge, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')

@@ -1,7 +1,7 @@
 """HR stage: score the pipeline's candidate lists with the exact-mass binned model(s).
 
 Reads the evidence table the public pipeline exports (molecule_id, smiles, baseline_rank, processed) and the query
-spectra it used, and writes one score per (molecule_id, smiles). Every *.pt next to a .json in <model_dir> is one
+spectra it used, and writes one score per (molecule_id, smiles). Every hr_*.pt next to a .json in <model_dir> is one
 ensemble member; members are averaged at the logit level. Candidate fingerprints are computed on the official
 metric normal form with a wall-clock budget: structures not finished in time fall back to the parsed form.
 
@@ -66,7 +66,9 @@ def fingerprints_with_deadline(smiles, bits, seconds, procs):
 def main(model_dir, evidence, queries, output, device='cuda', fp_seconds='900', procs='4'):
     t0 = time.time()
     torch.set_num_threads(4)
-    paths = sorted(p for p in Path(model_dir).rglob('*.pt') if p.with_suffix('.json').is_file())
+    # only the HR members (hr_*.pt): the dataset also carries other models (for example eprior.pt)
+    paths = sorted(p for p in Path(model_dir).rglob('hr_*.pt') if p.with_suffix('.json').is_file()
+                   and 'bits' in json.loads(p.with_suffix('.json').read_text(encoding='utf-8')))
     assert paths, f'no HR model under {model_dir}'
     all_bits = {json.loads(p.with_suffix('.json').read_text(encoding='utf-8'))['bits'] for p in paths}
     assert len(all_bits) == 1, all_bits

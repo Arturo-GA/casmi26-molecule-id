@@ -92,7 +92,7 @@ def main(model_dir, sub_in, queries, sub_out, device='cuda', seconds='600', proc
           f'{time.time() - t0:.0f}s', flush=True)
     if device == 'cuda' and not torch.cuda.is_available():
         device = 'cpu'
-    net, _ = EP.load(path, device)
+    net, _ = EP.load_members(path, device)
     pred = {}
     if ok:
         X = EP.design(np.stack([feats[s][1] for s in ok]), np.unpackbits(np.stack([feats[s][0] for s in ok]), axis=1), cfg)
@@ -135,7 +135,7 @@ def main(model_dir, sub_in, queries, sub_out, device='cuda', seconds='600', proc
                unparsable=int(len(uniq) - len(ok)), gamma=gamma, lam=lam, keep1=keep1,
                observed_fraction={g: float(obs_a[EP.GROUPS[g]].notna().any(axis=1).mean()) if len(obs_a) else 0.0
                                   for g in ('ABS_MH', 'ABS_MmH', 'RATIO', 'ENERGY', 'SHAPE')},
-               model=path.name, seconds=time.time() - t0)
+               model=path.name, members=len(net), seconds=time.time() - t0)
     Path(str(sub_out) + '.report.json').write_text(json.dumps(rep, indent=1))
     print('EPRIOR DONE', json.dumps({k: rep[k] for k in ('active', 'lists_changed', 'rank2_changed', 'leader_changed', 'mean_positions_changed', 'seconds')}),
           flush=True)

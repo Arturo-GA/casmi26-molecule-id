@@ -54,5 +54,19 @@
     "submit_returncode": 0,
     "submit_output": "1 submissions remaining today.",
     "submitted_utc": "2026-11-22T19:47:41Z"
+  },
+  {
+    "utc": "2026-11-22T20:23:01Z",
+    "kernel": "jarturo/casmi26-hr-eprior-0495",
+    "version": 1,
+    "kernel_status_before": "jarturo/casmi26-hr-eprior-0495 has status \"KernelWorkerStatus.COMPLETE\"",
+    "limits_before": "Submissions today: 4\nLifetime submissions: 17\nRemaining today: 1",
+    "message": "EPRIOR v1 alone on public base taeyangg4 0.495 (sha256 82a14431): acquisition-profile likelihood layer (collision-energy response, spectrum shape, absolute intensity, adduct ratio and adduct pattern; forward model structure->observables trained on enveda-180, single model) re-ranks positions 2-25, leader kept. The exact-mass member is inactive in this run (failed closed), so the list before the layer is byte-identical to control submission 58737122: paired probe of the layer alone.",
+    "authorized_by": "Arturo 2026-11-22: 'puedes usar submission para que vayas viendo mejoras' y 'explotar columnas poco usadas'",
+    "notes": "Corrida casmi26-hr-eprior-0495 v1 (dataset v3). El miembro HR fallo cerrado por un error mio de seleccion de archivos (hr_stage tomo eprior.pt como modelo HR, KeyError bits); determinista, asi que la reejecucion oculta es base 0.495 + EPRIOR. Smoke: submission_pre_eprior.csv sha256 abbed699 identico al control base_v1; 400 lideres y conjuntos iguales; 12 listas cambian, 3 segundos puestos. CSV valido (400 filas, sin nulos ni repetidos, <=25). lam PATTERN .55 ENERGY .35 SHAPE .25 ABS .45 RATIO .17, gamma 1.5.",
+    "result": null,
+    "submit_returncode": 0,
+    "submit_output": "0 submissions remaining today.",
+    "submitted_utc": "2026-11-22T20:23:05Z"
   }
 ]

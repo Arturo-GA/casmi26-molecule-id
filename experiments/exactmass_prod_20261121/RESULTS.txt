@@ -144,3 +144,15 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
      20 aciertos, 11 fallos). Sin respaldo en los dos paneles: no se adopta.
    K1 semilla 1 (columnas como entradas del scorer publico): confirma la semilla 2, ver
      experiments/col_signals_20261120/RESULTS.txt.
+
+13. FALLO DE LA ETAPA EN KAGGLE Y CORRECCION (22-nov)
+   Al anadir el modelo EPRIOR al mismo dataset (v3), hr_stage.py tomo eprior.pt como miembro HR (cargaba
+   todo *.pt con JSON) y la etapa termino con KeyError 'bits'. El notebook fallo cerrado: ensamble de la base
+   sin cambios (corrida jarturo/casmi26-hr-eprior-0495 v1). Las versiones de notebook de los envios
+   58737111, 58739183 y 58739187 se subieron con el dataset v2 (solo hr_a y hr_b) y sus corridas smoke
+   dicen applied=true. Supuesto no comprobado: que la reejecucion oculta usa la version del dataset fijada
+   al subir el notebook (comportamiento habitual de Kaggle) y no la mas reciente; si usara la mas reciente,
+   58739183 y 58739187 (enviados a las 19:47Z, despues de la v3 de las 19:25Z) habrian corrido sin HR.
+   Correccion: la etapa solo carga hr_*.pt cuyo JSON tiene 'bits'. Prueba de regresion con una carpeta que
+   contiene hr_a + los archivos de EPRIOR sobre los archivos reales de la corrida e2_v1: carga solo hr_a y
+   puntua las 12 moleculas. test_control_replay.py PASS tras regenerar los notebooks.
