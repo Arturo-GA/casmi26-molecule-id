@@ -47,6 +47,7 @@ def main():
     ap.add_argument('--eprior', action='store_true', help='add the EPRIOR cell (acquisition-profile prior)')
     ap.add_argument('--eprior-lam', default=None, help='JSON with the group weights (default: those of ep_cell.py)')
     ap.add_argument('--eprior-free-leader', action='store_true', help='EP_KEEP1 = False')
+    ap.add_argument('--eprior-challenge', default=None, help='JSON: hr_margin, ep_margin, lib_protect (leader moves only when HR and EPRIOR agree)')
     args = ap.parse_args()
     SRC = PUBLIC / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
@@ -107,6 +108,9 @@ def main():
             line = "EP_LAM = dict(PATTERN=0.0, ENERGY=0.35, SHAPE=0.25, ABS=0.45, RATIO=0.17)"
             assert ep.count(line) == 1
             ep = ep.replace(line, 'EP_LAM = ' + repr(json.loads(args.eprior_lam)))
+        if args.eprior_challenge:
+            assert ep.count('EP_CHALLENGE = None') == 1
+            ep = ep.replace('EP_CHALLENGE = None', 'EP_CHALLENGE = ' + repr(json.loads(args.eprior_challenge)))
         if args.eprior_free_leader:
             assert ep.count('EP_KEEP1 = True') == 1
             ep = ep.replace('EP_KEEP1 = True', 'EP_KEEP1 = False')
@@ -139,7 +143,7 @@ def main():
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, cells=len(cells), run_cell=i_run + 2,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, eprior_challenge=args.eprior_challenge, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)

@@ -1,0 +1,85 @@
+EPRIOR — RESULTADOS (2026-11-22; E5, el envio pareado, se anota al final cuando Kaggle puntue)
+Protocolo: PROTOCOL.txt. Validacion propia en la campana enveda-180; nada de esto es puntaje de leaderboard.
+
+1. MEDIDAS PREVIAS (experiments/exactmass_prod_20261121: p11, p12; moleculas enveda-180 de evaluacion, esqueletos
+   nuevos, espectros submuestreados, n=15 821; pesos ajustados en la mitad A, cifras en la mitad B)
+   Suma listwise sobre el modelo HR (0.786):
+     + PATTERN +0.012 [+0.010,+0.014]   + ENERGY +0.022 [+0.019,+0.024]   + SHAPE +0.022 [+0.019,+0.025]
+     + ABS +0.007   + RATIO +0.002   + ISO 0.000   las seis +0.044 [+0.040,+0.047]
+     En los 250 enveda-np-examples (otros protocolos de energia): sin efecto (-0.021 a +0.008, IC cruza 0).
+   Como capa de reordenacion de una lista de 25 con  -gamma ln(puesto) + sum lambda_g ll_g :
+     base de la lista           senales                      lider fijo                lider libre
+     scorer tipo kit (0.672)    PATTERN (analogo de APRIOR)  +0.0042 [+0.0036,+0.0048]  +0.0088
+     scorer tipo kit (0.672)    ENERGY+SHAPE+ABS+RATIO       +0.0178 [+0.0167,+0.0189]  +0.0453
+     scorer tipo kit (0.672)    las cinco                    +0.0208 [+0.0195,+0.0220]  +0.0546
+     HR (0.786)                 PATTERN                      +0.0029                    +0.0091
+     HR (0.786)                 ENERGY+SHAPE+ABS+RATIO       +0.0069 [+0.0062,+0.0077]  +0.0234
+     HR (0.786)                 las cinco                    +0.0094                    +0.0309
+   Pesos ajustados (gamma; ENERGY, SHAPE, ABS, RATIO): base kit 1.60; 0.38, 0.27, 0.54, 0.21 — base HR 2.05;
+   0.33, 0.24, 0.45, 0.16. Los pesos ajustados con una base sirven igual en la otra.
+   Control de forma: solo con candidatas que son estructuras de train (misma forma que la respuesta) las cifras
+   son las mismas (+0.0178 y +0.0065): no es un artefacto de representacion.
+
+2. E1 CONTRATOS DEL MODULO (check_contracts.py): PASS
+   (1) spectrum_summary reproduce los resumenes de S0 en 1500 espectros de train y la categoria de energia sale
+   igual desde collision_energy_ev que desde collision_energy_orig; (2) los descriptores y huellas coinciden con
+   los de S1a en 400 estructuras; (3) los observables construidos desde los espectros crudos coinciden con los
+   construidos desde los resumenes en 400 moleculas.
+
+3. E2 PARIDAD EN EL BANCO (e1_train.py bench + e2_parity.py): PASS
+   Con la particion de S9 y los descriptores originales, las verosimilitudes del modulo nuevo tienen correlacion
+   1.0000 con las columnas de COL-SIGNALS y reproducen la ganancia: ENERGY+SHAPE+ABS+RATIO +0.0178 con lider
+   fijo sobre la base tipo kit, +0.0069 sobre HR (tolerancia del protocolo +-0.003).
+
+4. E3 MODELO DE PRODUCCION (e1_train.py prod): results/eprior.pt (3.3 MB) + eprior.json
+   Forma normal oficial; 162 916 moleculas enveda-180 de ajuste y 16 777 de reserva (hash de esqueleto < 0.08)
+   para parada temprana y escalas residuales; 42 epocas; perdida de reserva 0.2746; R2 mediano por objetivo
+   en la reserva 0.38. Objetivos continuos con todos los espectros de la biblioteca; banderas de aducto con el
+   submuestreo del test.
+
+5. E4 INTEGRACION
+   Etapa ep_stage.py y celda ep_cell.py (falla cerrado). En la base publica 0.501-0.502 va justo despues de
+   APRIOR y antes de UNIQ, NPX y E180X, con PATTERN apagado (APRIOR ya lo cubre): gamma 1.5; ENERGY 0.35,
+   SHAPE 0.25, ABS 0.45, RATIO 0.17; lider fijo.
+   Prueba con el formato real (test visible, 400 listas reales de 25): 19 s; 391 moleculas activas; cobertura
+   de observables ABS_MH 94 %, ENERGY 93 %, SHAPE 96 %, ABS_MmH 28 %, RATIO 14 %; lideres y conjuntos
+   identicos; 143 segundos puestos cambian. Solo por verosimilitud el lider de la tuberia queda 1.o en 45 % y
+   en el top-5 en 82 % (azar 4 % y 20 %), pero esas moleculas son de enveda-180 y el modelo directo las vio:
+   comprueba la mecanica, no mide acierto.
+   Prueba de la celda con archivos reales de una corrida de Kaggle (12 moleculas): solo cambian las procesadas,
+   lideres y conjuntos intactos, 2 segundos puestos; con el modelo roto la lista queda identica.
+   Dataset privado jarturo/casmi26-hr-exactmass v3 incluye eprior.pt/json.
+
+LIMITES
+El modelo directo aprende de una biblioteca sintetica; el test son productos naturales. La unica evidencia de que
+este tipo de senal transfiere es externa: la capa publica de aductos sube el puntaje publico. enveda-np-examples
+no sirve para medirla (otros protocolos de energia). Con lider fijo, el efecto por molecula esta acotado.
+
+6. VARIANTE DESCARTADA: GRUPO "CELL" (que niveles de energia se registraron)
+   Hipotesis: en enveda-180 el espectro [M+H]+ de 20 eV existe solo para el 59 % de las moleculas (40 eV 98.8 %,
+   60 eV 98.5 %, escalonado 94 %), asi que la presencia de cada nivel depende de la estructura. Se anadieron 8
+   banderas (MH y MmH x 20/40/60/escalonado, condicionadas a que el aducto exista, con el submuestreo del test) al
+   modelo directo del banco (variants/ep_model_cell.py, variants/e1_train_cell.py) y se evaluo con e3_groups.py.
+   Resultado (mitad B, n=15 821, lider fijo; base tipo kit): CELL solo +0.0021 [+0.0016,+0.0025]; sobre
+   ENERGY+SHAPE+ABS+RATIO anade +0.0008 [+0.0004,+0.0011]. Pero entrenar esas banderas en el mismo modelo baja
+   los otros cuatro grupos de +0.0178 a +0.0160, y el total con CELL (+0.0168) queda por debajo del modelo sin
+   CELL. Decision: no se adopta; el modulo validado y el modelo de produccion no llevan CELL. bench_ll.parquet
+   y bench_forward.json en results/ corresponden a esta variante; la paridad de E2 se midio antes con el
+   modelo sin CELL (e2_parity.json).
+
+7. REGLAS PARA MOVER EL LIDER (e4_leader_rules.py; exploratorio, banco enveda-180 mitad B, n=15 821, listas de 25
+   del scorer tipo kit; los puestos 2-25 siempre los reordena la capa adoptada)
+     regla                                              lideres movidos  aciertos  fallos  razon   MRR@25
+     lider fijo (capa adoptada)                                0            -        -       -     +0.0178
+     EPRIOR libre                                           2813         1246      428     2.9    +0.0446
+     EPRIOR libre y HR de acuerdo                           1695         1089       34    32      +0.0526
+     primero de HR toma el lider                            7837         3869     1489     2.6    +0.1164
+     primero de HR por >= 1 sd                              3571         2203       73    30      +0.1027
+     primero de HR por >= 1 sd y EPRIOR lo prefiere         2425         1744       15   116      +0.0855
+   Cuando dos familias independientes (modelo espectral de masa exacta y perfil de adquisicion) prefieren a la
+   misma rival, el cambio de lider casi nunca falla dentro de dominio. Fuera de dominio (productos naturales)
+   no hay banco para medirlo: R10 no tiene energias y enveda-np-examples usa otros protocolos. Se implementa
+   como opcion de la etapa (challenge: hr_margin 1.0, ep_margin 0.0, lideres con biblioteca >= 0.90
+   protegidos) y se medira con un envio pareado contra la capa con lider fijo. Mecanica comprobada con
+   archivos reales de Kaggle: con las protecciones activas no mueve ningun lider en las 12 moleculas smoke
+   (todas con biblioteca 1.0); desactivadas, mueve 3 y el lider anterior pasa al segundo puesto.
