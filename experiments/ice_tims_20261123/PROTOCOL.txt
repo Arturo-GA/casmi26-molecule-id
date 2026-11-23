@@ -1,0 +1,52 @@
+ICE-TIMS: re-rankeador ICEBERG afinado en timsTOF (dataset publico) sobre listas reales
+Protocolo escrito el 2026-11-23 ~01:45 UTC, antes de construir entradas y de alquilar el pod.
+
+PREGUNTA
+El dataset publico hjyact/casmi26-timstof-iceberg (ICEBERG con el modelo de intensidades afinado en los
+espectros timsTOF de train; checkpoints tims_ft3 y tims_ft2; run_ice.py) reordena los primeros N de un
+submission.csv con 1/(3 + r_lista) + w/(3 + r_ice), con el lider fijo (safe) o libre (free). La base publica
+0.501 no lo usa: su capa de simulacion usa ICEBERG y GLACIER publicos sin afinar. Tres preguntas:
+ 1. Tiempo: cuanto tarda sobre una carga igual a la del test (400 moleculas, 1213 espectros timsTOF) con
+    N = 10 y N = 25, un checkpoint y dos. Decide si cabe en el margen del notebook (~3,5 h libres de 9 h).
+ 2. Efecto en listas reales: cambia el MRR@25 de listas ya producidas por la tuberia publica?
+ 3. Riesgo: cuantos lideres cambiaria en modo free sobre el test visible.
+
+DATOS (tres conjuntos; las etiquetas no salen de esta PC)
+ A. R10: 512 moleculas externas (128 calibracion / 384 confirmacion), 875 espectros, listas finales reales de
+    la base 0.479 (output/r10_baseline_0479.csv). LIMPIO respecto del afinado (no estan en train), pero son
+    espectros Orbitrap sin energia de colision anotada: el script usa 40 eV por defecto y la rama Orbitrap.
+    Es una cota inferior fuera de dominio, no una estimacion para timsTOF.
+ B. Panel de productos naturales: moleculas de enveda-np-examples con sus espectros timsTOF de train y las 25
+    mejores candidatas segun los checkpoints publicos A+B (ab_full). CONTAMINADO: el afinado uso los espectros
+    timsTOF de train salvo las moleculas de los bancos del autor, que no conocemos. Es una cota optimista.
+ C. Test visible: 400 moleculas, 1213 espectros timsTOF, listas de una corrida completa de la linea publica
+    (submissions/public_best_20261116/run_v1/final_audits/submission.csv). Sin etiquetas: solo tiempos y
+    tasas de cambio.
+
+EJECUCION
+Pod de RunPod (codigo y checkpoints de un tercero: no se ejecutan en esta PC). Imagen oficial de PyTorch,
+una GPU RTX A5000 (o la siguiente disponible). El dataset se descarga en el pod de forma anonima; desde aqui
+solo se suben espectros y listas (unos MB), sin etiquetas ni credenciales. Se guarda el puntaje ICE de las 25
+candidatas por checkpoint (ICE_TOPN=25) y las fusiones se calculan aqui, fuera del pod.
+
+METRICA
+MRR@25 por InChIKey14 de la forma normal oficial (clave ya guardada en las listas). Diferencias pareadas con
+intervalo bootstrap del 95 % por molecula; rescates y perdidas; lideres cambiados. En A, w y N se eligen en
+calibracion (128) y se informan en confirmacion (384). Se informa aparte el ICE del propio pipeline (columna
+`ice` de neural_candidate_features) como referencia sin afinar.
+
+CRITERIOS (fijados antes de ver resultados)
+ - Tiempo: apto si la carga C con la configuracion elegida extrapola a <= 60 min en el pod; el notebook de
+   Kaggle se lanza con un tope interno y la lista intacta si se agota.
+ - Efecto: en A no se espera ganancia (fuera de dominio); una perdida clara en modo safe (limite superior del
+   IC95 < 0) cuenta en contra de usarlo fuera de timsTOF, no contra la sonda. En B la cifra es cota optimista:
+   si ni siquiera ahi mejora el modo safe, no se gasta un envio.
+ - La decision de adopcion la da el par del leaderboard (base 0.501 conforme con y sin ICE), no este ensayo.
+
+PRESUPUESTO
+Tope de este experimento: 2 USD (autorizacion general de Arturo: 150 USD, 23-nov). Guardian local con hora
+limite; el pod se termina y se verifica el cierre al acabar. Gasto real anotado en RESULTS.txt.
+
+LIMITES CONOCIDOS
+Ningun conjunto local es a la vez limpio y del instrumento del test. Las cifras del autor (+0,030 / +0,018 con
+un checkpoint; +0,036 / +0,017 con dos, 400 consultas reservadas cada una) no se pueden reproducir aqui.

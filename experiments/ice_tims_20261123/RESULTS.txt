@@ -1,0 +1,102 @@
+ICE-TIMS / FM-TAIL: simuladores de espectros en la cola de la lista. Resultados del 2026-11-23 (UTC).
+Protocolo: PROTOCOL.txt (escrito antes). Codigo: build_inputs.py, remote/*.sh, score.py, control_pipeline_ice.py,
+leader_gate.py, pseudo_labels.py, score_cell_test.py. Salidas: results/ (score.json, control_pipeline_ice.json,
+leader_gate.json, pseudo_labels.json, cell_test.json, out/<trabajo>/).
+
+1. EJECUCION EN RUNPOD
+   Pod casmi-ice1, RTX A5000 24 GB (Secure), imagen runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404, Python 3.12.
+   Creado 01:38:38 UTC, terminado y verificado 02:31:18 UTC: 52 min 40 s a 0,27 USD/h = 0,24 USD (computo 0,237 +
+   disco 40 GB ~0,005). Recibo en tools/runpod/runs/casmi-ice1/. Nada mas se alquilo para este experimento.
+   Instalacion: 32 s. El dataset publico (212 MB) se bajo con el cliente oficial kagglehub sin credenciales en 10 s.
+   Incidencias (resueltas, sin costo relevante): curl sin agente de usuario recibe 404 del punto de descarga (usar
+   kagglehub); la imagen exige pip --break-system-packages; el codigo del dataset simula matplotlib cuando falta y
+   torchmetrics pide matplotlib.axes (instalar matplotlib, seaborn, h5py, multiprocess, como trae la imagen de
+   Kaggle); un comando con comillas anidadas no llego al pod (enviar los pasos como archivo .sh). Dos cortes de red
+   de esta PC de 1-3 min: el pod no se vio afectado.
+
+2. TIEMPOS (A5000, un checkpoint, una sola corrida por celda)
+   Test visible completo (400 moleculas, 1213 espectros timsTOF): N=10 -> 155 s; N=25 -> 371 s.
+   R10 (512 moleculas, 12.800 candidatas, 5 condiciones): 253 s. Panel de productos naturales (208, 2.935 cand.,
+   46 condiciones): 231 s. Los tiempos del segundo checkpoint (252 / 302 / 532 s) se solaparon con otra prueba.
+   Criterio de tiempo: CUMPLIDO con mucho margen (<= 60 min pedia el protocolo); en la T4 de Kaggle se esperan
+   5-20 min segun N y numero de checkpoints. La celda lleva un tope interno de 3600 s.
+
+3. A. R10: 512 listas reales de la base 0.479, moleculas externas (LIMPIO; Orbitrap, energia no anotada)
+   Base 0,4328; respuesta en la lista en 340; primer puesto 183.
+   Modo safe (lider fijo), w = 0,5:
+     checkpoint   N   delta MRR  IC95                 confirmacion (384)        suben/bajan
+     tims_ft3     10  +0,0121    [+0,0076, +0,0171]   +0,0108 [+0,0058,+0,0160]  60/27
+     tims_ft3     25  +0,0162    [+0,0106, +0,0217]   +0,0148 [+0,0089,+0,0212]  78/37
+     tims_ft2     10  +0,0118    [+0,0077, +0,0162]   +0,0119 [+0,0071,+0,0170]  62/24
+     ft3 + ft2    10  +0,0128    [+0,0086, +0,0177]   +0,0120 [+0,0070,+0,0170]  63/23
+     ft3 + ft2    25  +0,0161    [+0,0108, +0,0214]   +0,0154 [+0,0099,+0,0218]  76/36
+   Modo free (lider libre), w = 0,5: N=10 ft3 +0,0072 [-0,0015,+0,0167], lideres 41 (+6/-11); N=25 ft3 +0,0191
+   [+0,0100,+0,0285], lideres 39 (+9/-6); con w >= 1 los cambios de lider restan (w=2, N=25: -0,031, +45/-82).
+   ICEBERG afinado solo, entre las 25 candidatas (340 listas con la respuesta): primer puesto 34,4 % (ft3),
+   36,8 % (ft2), 39,7 % (ambos). Referencia del propio pipeline en las mismas candidatas: ICEBERG sin afinar
+   42,8 % (n=278), GLACIER 45,0 % (n=280), puntaje neuronal 9,4 %.
+
+4. CONTROL: es especifico del modelo afinado o sirve cualquier simulador? (misma fusion, modo safe)
+   Votante                              N=10 w=0,5            N=25 w=0,5            N=25 w=1,0
+   timsTOF afinado (ft3)                +0,0121 (60/27)       +0,0162 (78/37)       +0,0169 (77/52)
+   ICEBERG del pipeline                 +0,0074 (45/21)       +0,0087 (56/32)       +0,0109 (62/41)
+   GLACIER del pipeline                 +0,0080 (49/23)       +0,0126 (63/30)       +0,0138 (68/40)
+   GLACIER, e ICEBERG si falta          +0,0088 (51/25)       +0,0132 (65/32)       +0,0146 (71/42)
+   afinado + (GLACIER o ICEBERG)        +0,0149 (70/20)       +0,0173 (82/34)       +0,0220 (85/43)
+   puntaje neuronal (control negativo)  -0,0068 (15/62)       -0,0071 (32/82)       -0,0133 (38/94)
+   Todos los intervalos de los cinco primeros excluyen el cero; el del control negativo tambien, por debajo.
+   Lectura: la lista final de la base aprovecha poco la evidencia de simulacion en los puestos 2-25. Volver a
+   usar los puntajes que el notebook YA calcula (sin modelo ni dataset nuevo) suma +0,009 a +0,013 en R10; el
+   modelo afinado suma mas, y los dos juntos mas todavia.
+   AVISO: en R10 los modelos neuronales de la tuberia estan fuera de su dominio (primer puesto 9 %), y parte de
+   la ganancia puede ser reparar una cola que alli ordena un votante malo. En timsTOF ese votante es mejor.
+
+5. B. Productos naturales de ejemplo, timsTOF, listas por los checkpoints publicos A+B (208 moleculas)
+   COTA OPTIMISTA: el afinado pudo ver estas moleculas. Base 0,6286; primer puesto 99.
+   safe N=10 w=0,5: ft3 +0,0070 [-0,0000,+0,0143] (31/20); ft2 +0,0077 [+0,0008,+0,0150] (27/19);
+                    ft3+ft2 +0,0073 [+0,0007,+0,0141] (28/16). safe N=10 w=0,25 ft3: +0,0049 [+0,0013,+0,0089] (19/6).
+   safe N=25 w=0,5: +0,0044 (29/28) con un checkpoint; +0,0071 [-0,0007,+0,0149] con dos.
+   free N=10 w=0,5: ft3 +0,0142 [-0,0020,+0,0309], lideres 18 (+6/-3); ft3+ft2 +0,0145, lideres 25 (+7/-4).
+   ICEBERG afinado solo: primer puesto 34,0 % (ft3), 36,9 % (ft2), 42,2 % (ambos); los checkpoints A+B, 47,6 %.
+
+6. C. Test visible (400 moleculas, sin etiquetas): cuanto se mueve
+   safe N=10 w=0,5 cambia 394-397 listas de 400 y ningun lider. free N=10 w=0,5 cambiaria 9 lideres con ft3,
+   6 con ft2 y 6 con los dos; free N=25 w=0,5: 10 / 5 / 7.
+
+7. REGLA DE LIDER CON DOS SIMULADORES DE ACUERDO (R10): no establecida
+   Elegida en calibracion, ninguna configuracion se sostiene en confirmacion (por ejemplo N=10, lider con rango
+   ICE >= 5: calibracion +0,027, confirmacion -0,006, +13/-20). Con acuerdo de GLACIER/ICEBERG y N=5:
+   +0,0094 [-0,006,+0,026] en confirmacion (+17/-13). El lider no se toca con esta evidencia.
+
+8. SEUDOETIQUETAS EN EL TEST VISIBLE: inconcluso
+   Busqueda de biblioteca del test visible contra las bibliotecas publicas de train (mismo aducto, precursor a
+   10 ppm, coseno >= 0,85 sin la zona del precursor, >= 4 picos): solo 4 moleculas de 400. Con 4 casos no hay
+   lectura (ICEBERG pone primera la estructura confirmada en 3). No se bajo el umbral.
+
+9. CELDA DEL NOTEBOOK (submissions/hr_exactmass_0495/ice_cell.py, opciones --ice* de build.py)
+   Probada de punta a punta en el pod con una disposicion de carpetas como la de Kaggle (Python 3.12):
+   a) 24 moleculas del test visible: aplica, respeta lideres, salida igual a la del script del autor; sin el
+      dataset montado deja el archivo identico byte a byte y anota el error.
+   b) Las 512 listas de R10, archivos escritos por la propia celda y puntuados aqui con las etiquetas:
+        v1 (afinado, N=10)                   +0,0118 [+0,0072,+0,0165]  59/27
+        v2 (afinado + pipeline, N=10)        +0,0149 [+0,0104,+0,0199]  70/20
+        v2 (afinado + pipeline, N=25)        +0,0173 [+0,0118,+0,0232]  82/34
+        v0 (solo puntajes del pipeline, N=25) +0,0132 [+0,0080,+0,0184]  65/32   (5 s, sin dataset nuevo)
+      Coinciden con la reproduccion fuera del pod (v1 difiere en una molecula). Mi funcion de fusion da listas
+      identicas a los archivos del autor en 512/512, 400/400 y 208/208, en todos los pesos y modos.
+   Notebooks construidos (iguales al control conforme c_0501 salvo la celda nueva, antes de NPX y E180X):
+     kernel_c_0501_ice_safe  (v1 safe, N=10, w=0,5)      kernel_c_0501_ice_free  (v1 free, N=10, w=0,5)
+     kernel_c_0501_fm2_safe  (v2 safe, N=10, w=0,5)      kernel_c_0501_fm0_safe  (v0 safe, N=25, w=0,5)
+   NO LANZADOS: la subida a Kaggle fue bloqueada por el sistema de permisos (instruccion vigente de Arturo de
+   guardar corridas); queda pendiente de su visto bueno.
+
+10. DECISION (criterios del protocolo)
+   Tiempo: apto. Efecto en A (limpio): modo safe positivo con IC95 por encima de cero en todas las variantes.
+   Efecto en B (timsTOF, cota optimista): modo safe positivo y pequeno (+0,005 a +0,008), en el borde del cero.
+   -> La senal de cola pasa a candidata para apilar; la adopcion la decide el par del leaderboard contra el
+      control conforme (ref 58748075). Estimacion honesta para el leaderboard: +0,003 a +0,010 en modo safe.
+   -> Cambiar el lider con el simulador: sin evidencia suficiente (moneda al aire en R10, favorable pero con
+      pocas moleculas en B). Un envio en modo free sirve para medirlo, no para confiar en el.
+   LIMITES: R10 es Orbitrap y viene de la base 0.479; B puede estar contaminado y sus listas no son las del
+   pipeline; la base 0.501 ya trae un reordenador de fragmentos para los puestos 3-25 que puede haber capturado
+   parte de esta ganancia. Las cifras del autor del dataset no se reprodujeron aqui.

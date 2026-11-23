@@ -7,13 +7,15 @@ precios (`/v2/catalog/gpus` devuelve 403) ni para la API GraphQL (401).
 
 Los scripts [pod.ps1](pod.ps1) y [transport.ps1](transport.ps1) adaptan el patrón que Codex ya usó en otro proyecto
 (clave SSH por experimento, recibo con hora límite, proceso guardián, comprobación del nombre antes de borrar) y
-funcionan en el PowerShell 5.1 de esta máquina. Probados en modo de ensayo; todavía no se ha alquilado nada con ellos.
+funcionan en el PowerShell 5.1 de esta máquina. Primer uso real el 23-nov-2026 (pod `casmi-ice1`): crear, SSH, copiar,
+ejecutar, traer resultados, terminar y verificar funcionaron; lo aprendido está en [GASTOS.md](GASTOS.md).
 
 ## Regla de gasto
 
-No hay presupuesto establecido para este proyecto: **antes de alquilar, se propone el experimento con duración y
-costo estimados y Arturo fija el tope**. No se da por hecho ningún saldo. No se tocan pods de otros experimentos: los
-scripts solo aceptan nombres `casmi-…` y solo borran el pod cuyo nombre coincide con el recibo.
+Tope autorizado por Arturo el 23-nov-2026: **150 USD** para los pods de este flujo; el gasto real se anota en
+[GASTOS.md](GASTOS.md) al cerrar cada pod. Cada alquiler se estima antes con los precios públicos y lleva `-Minutes` y
+`-MaxHourly`. No se consulta el saldo por API. No se tocan pods de otros experimentos: los scripts solo aceptan nombres
+`casmi-…` y solo borran el pod cuyo nombre coincide con el recibo (los de Codex se llaman `casmi0501-…`).
 
 ## Uso
 
