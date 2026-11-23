@@ -88,3 +88,30 @@ Pod: casmi-iceval1 (RTX 4090, 06:52-14:30 UTC, 6,80 USD; ver tools/runpod/GASTOS
  - Siguiente paso: afinar MIST con los espectros timsTOF de la competencia sin dejar de ver MassSpecGym
    (experiments/mist_ft_20261123) y medirlo como votante; el efecto en el test solo lo decide un par en el leaderboard
    (R10 fallo el signo de cuatro capas).
+
+6. ADENDA C - FRIGID CON LAS HUELLAS DEL MIST AFINADO (2026-11-23, completa: 550 filas, 0 errores, ~10 s por molecula
+   con 64 muestras en una RTX 3090 compartida; score_frigid_mistft.py; results/score_frigid_mistft.json)
+ Formula verdadera. m050 = huella de la mezcla de pesos; m100 = huella del afinado completo (experiments/mist_ft_20261123).
+                                              huella vs verdad   exacta primera          entre las 10   compuerta >= 0,7      >= 0,8
+   enveda-180 reservadas (138; nadie las vio)
+     m050                                         0,499          9,4 % [5,6 ; 15,5]        13,0 %      8 de 30 (22 % cob.)   6 de 15 (11 %)
+     m100                                         0,562         18,8 % [13,2 ; 26,2]       22,5 %     18 de 47 (34 % cob.)  11 de 23 (17 %)
+   productos naturales FUERA de MassSpecGym (22; el sustituto mas cercano a la clase 3 del test)
+     m050                                         0,550          4,5 % [0,8 ; 21,8]         4,5 %      1 de 2                1 de 2
+     m100                                         0,470          4,5 % [0,8 ; 21,8]         4,5 %      1 de 3                1 de 2
+   productos naturales en MassSpecGym (115; MEMORIA del modelo publico, no mide clase 3)
+     m050                                         0,875         78,3 %                      81,7 %     89 de 98              82 de 86
+     m100                                         0,883         73,9 %                      75,7 %     83 de 94              77 de 83
+ Por calidad de la huella (enveda-180, m100): parecido >= 0,75 -> 16 de 20; 0,6-0,75 -> 8 de 43; 0,5-0,6 -> 2 de 28;
+ < 0,5 -> 0 de 47. Con cualquiera de las dos huellas: 33 de 138 (solo m050 7, solo m100 20, ambas 6).
+ (La compuerta es el parecido de la PRIMERA generada con la huella de ENTRADA; no usa la respuesta.)
+ Criterio fijado antes (precision >= 30 % con cobertura >= 10 % en enveda-180 reservadas): SE CUMPLE (m100: 38 % con
+ 34 % de cobertura; 48 % con 17 %; m050: 40 % con 11 %). Antes del afinado esto era inalcanzable (nuestra huella 0,31;
+ consenso de candidatas 9 % sin compuerta util).
+ PERO en los 22 productos naturales que el modelo publico no vio, medidos en timsTOF, solo 1 de 22: la cifra de
+ enveda-180 es la del dominio del afinado; para productos naturales NUEVOS (la clase 3 real) la expectativa es de pocos
+ puntos, con un intervalo enorme por lo pequeno de la muestra.
+ Decision: la generacion pasa de «cerrada» a «viable donde la huella es buena»: el paso siguiente es disenar la
+ insercion en el segundo puesto con compuerta (parecido >= 0,7-0,8 y lista donde MIST no reconoce a ninguna candidata)
+ y medir su coste en las listas reales del panel R10b antes de subir nada. Coste de computo a prever: ~10 s por
+ molecula con 64 muestras en GPU rapida; en la T4 de Kaggle habra que limitar las listas o las muestras.
