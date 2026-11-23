@@ -1,0 +1,40 @@
+FRIGID-BENCH: generacion de novo con FRIGID-base a partir de nuestras huellas predichas (simulacion de clase 3)
+Protocolo escrito el 2026-11-23 ~07:15 UTC, antes de calcular huellas y de generar nada.
+
+POR QUE
+El diagnostico del leaderboard (ref 58748053) dice que en ~40 % de las moleculas la respuesta no esta entre las 25
+candidatas: ninguna capa de orden las recupera. Un notebook publico reciente (heliosli, mejor version 0,508, datasets
+privados) inserta en el segundo puesto la primera estructura que genera FRIGID a partir de una huella predicha y la
+formula. FRIGID es publico (grupo Coley, ICML 2026; pesos en Zenodo; entrenado con estructuras sin espectros): acierta
+la estructura exacta en primer lugar en 13 % de NPLIB1 y 8 % de MassSpecGym con huellas de MIST y formula conocida.
+
+PREGUNTAS
+ 1. Con la formula verdadera y la huella Morgan-4096 que predice nuestro modelo espectro->huella (modelo de validacion
+    P2h, que nunca vio estas moleculas), con que frecuencia FRIGID-base genera la estructura exacta: primera, entre
+    las 10 primeras, o en cualquier lugar de N muestras?
+ 2. Cual es el techo del decodificador con la huella verdadera (separa el error de nuestra huella del de FRIGID)?
+ 3. Hay una compuerta (similitud de la primera candidata con la huella predicha, numero de atomos pesados) que
+    seleccione casos fiables, como la regla del notebook publico (similitud >= 0,7 y <= 30 atomos pesados)?
+
+DATOS
+Las 1.029 moleculas reservadas del banco de isomeros de ICE-FT (229 productos naturales de ejemplo + 800 de la
+mitad B de enveda-180), con todos sus espectros timsTOF de train. Identidad = InChIKey14.
+
+METRICA
+Acierto exacto en 1 / 10 / N; similitud de Tanimoto de la primera candidata con la respuesta; precision y cobertura
+de cada compuerta, por grupo (productos naturales / enveda-180), con intervalo binomial.
+
+CRITERIO (fijado antes)
+ Prometedor si en productos naturales alguna compuerta da precision >= 30 % en el primer puesto con cobertura >= 5 %:
+ justifica una sonda en el leaderboard insertando en el segundo puesto. Si el acierto en primer lugar es < 2 % y
+ ninguna compuerta llega a 20 % de precision, se cierra.
+
+PRESUPUESTO
+ Huellas: CPU local. Generacion: un pod de RunPod, tope 5 USD.
+
+LIMITES CONOCIDOS
+ - Se usa la formula verdadera; en el test vendria de la candidata lider (otra fuente de error).
+ - Estas moleculas existen en bases publicas y FRIGID se preentreno con 230 M de estructuras: pudo ver muchas de
+   ellas (sobre todo las de cribado de enveda-180). Una molecula de clase 3 real es nueva: esta medida es optimista.
+ - Nuestras huellas se calculan sobre la forma normal oficial (sin estereo, tautomero canonico); FRIGID usa la
+   estructura tal cual. Se compara por InChIKey14.

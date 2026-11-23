@@ -120,3 +120,39 @@ Los equipos de cabeza no publican métodos. MarvinTMB (22.º, antes 1.º): techo
 - `ext_meta.parquet` del dataset `taeyangg4/casmi26-extlib-gnps-full` (198.581 filas): las 117 filas con "NIST" en
   `source_library` son todas `gnps2:GNPS-NIST14-MATCHES`. El grueso de la biblioteca externa es
   MULTIPLEX-SYNTHESIS-LIBRARY-ALL (~195 mil filas), también declarada permitida.
+
+## Bases públicas nuevas y notebook de Heliosli (lectura del 23-nov ~06:50 UTC)
+
+- (fuente: pestaña de código ordenada por puntaje) No hay base pública reproducible por encima de 0,505.
+  `kozykappa/casmi26-lb-0-505` (V23) es el mismo notebook que usamos (antes `casmi26-0501-0502-e180x-npx`); nuestro
+  control conforme marcó 0,505 (ref 58748075). `goodpjw2008/enveda-casmi-stack-npx-e180x-1-1-lb-0-505` es de la
+  misma línea.
+- (fuente) `heliosli/public-inference-pipeline-v4-final`: mejor versión 0,508 (V6), 222 copias. Depende de seis
+  datasets privados (los comentarios lo reprochan); una copia corre solo su base. El código sí es público
+  (`research/review_20261123/public/heliosli_public-inference-pipeline-v4-final/`) y enseña el método:
+  1. **Compuerta p1**: logística L2 sobre las vistas propias del notebook que estima si el primer puesto es
+     correcto; leída en el leaderboard, el 30 % de listas con p1 más bajo tiene el líder correcto 22 % de las veces
+     y el resto 56 %.
+  2. **Sonda de metano**: para medir la precisión de una regla de cambio de líder sin enviarla, ponen metano en el
+     primer puesto de las listas que la regla tocaría; la caída del leaderboard cuenta cuántos de esos líderes eran
+     correctos. Dos envíos (metano y cambio) dan ganados y perdidos.
+  3. **CV-JOINT**: todos los isómeros de PubChem de la fórmula del líder + tabla de productos naturales + la lista,
+     puntuados por FPNet fold-safe, el puntaje de canal, un modelo de recuperación propio y pertenencia a productos
+     naturales; un LightGBM los ordena. El líder cambia solo con margen >= 2,66 (en su banco, 91 % de aciertos en
+     esos desacuerdos); con margen >= 0,58 la candidata va al segundo puesto. Líder con biblioteca >= 0,9 intocable.
+  4. **M5**: juicio entre isómeros dentro de la lista con registros de fragmentos (MAGMa + cortes de 1-2 enlaces),
+     un ICEBERG afinado en timsTOF («ICE-T») y dos modelos propios. Nota suya: validado solo en listas tipo fármaco;
+     en el panel de productos naturales timsTOF ICE-T falla 5-10 veces más, así que no tocan listas cuyo líder está
+     en la tabla de productos naturales.
+  5. **FRIGID + E1**: huella predicha (media de los espectros positivos) + fórmula del líder -> generación con
+     FRIGID-base; la primera candidata va al SEGUNDO puesto si su similitud con la huella predicha es >= 0,7 y la
+     fórmula tiene <= 30 átomos pesados. El primer puesto nunca cambia.
+  6. Reordenador de isómeros de igual fórmula con corrección para estructuras de train (las puntúa 0,34 DE más bajo).
+- (inferencia) Toda esa maquinaria les da ~+0,01 sobre su base, que no lleva NPX ni E180X.
+- (fuente: README de github.com/coleygroup/FRIGID) FRIGID es público: modelo de difusión enmascarada que genera
+  cadenas SAFE condicionadas a una huella Morgan de radio 2 y 4096 bits y a la fórmula; preentrenado con 230 M de
+  estructuras sin espectros; pesos en Zenodo (record 23543494, `DLM.ckpt`); 13,3 % de acierto exacto en primer lugar
+  en NPLIB1 y 8,2 % en MassSpecGym con huellas de MIST; 6,6 s por espectro. El modelo de longitud de tokens (NGBoost)
+  no viene en el archivo.
+- Lectura para nosotros: nuestro modelo espectro->huella predice justo esa huella. Banco en
+  `experiments/frigid_bench_20261123/`.

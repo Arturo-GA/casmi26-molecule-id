@@ -54,7 +54,10 @@ def main():
     a = ap.parse_args()
     out = Path('data/spec_datasets') / a.name
     (out / 'splits').mkdir(parents=True, exist_ok=True)
-    d = pq.read_table(a.slim).to_pandas()
+    d = pd.concat([pq.read_table(p).to_pandas() for p in a.slim.split(',')], ignore_index=True)     # several tables: comma separated
+    if 'instrument' not in d.columns:
+        d['instrument'] = 'QTOF'                    # timsTOF rows: labelled QTOF, as the public fine-tune does
+    d['instrument'] = d['instrument'].fillna('QTOF')
     n0 = len(d)
     d = d[d.ion.isin(IONS)].reset_index(drop=True)
     uniq = d.smiles.drop_duplicates().tolist()
@@ -90,10 +93,11 @@ def main():
     forced = set(d.scaffold[is_hold])
     h = d.scaffold.map(lambda s: H(s) % 1000)
     d['fold'] = np.where(d.scaffold.isin(forced), 'test', np.where(h < a.val_permille, 'val', 'train'))
-    pd.DataFrame({'spec': d.spec, 'ionization': d.ion, 'formula': d.formula, 'smiles': d.can, 'inchikey': d.inchikey, 'instrument': 'QTOF',
+    pd.DataFrame({'spec': d.spec, 'ionization': d.ion, 'formula': d.formula, 'smiles': d.can, 'inchikey': d.inchikey, 'instrument': d.instrument,
                   'precursor': d.precursor, 'collision_energies': d.ce.map(lambda c: str([c]))}).to_csv(out / 'labels.tsv', sep='\t', index=False)
     d[['spec', 'fold']].rename(columns={'fold': 'fold_0'}).to_csv(out / 'splits' / 'scaf.tsv', sep='\t', index=False)
-    d[['spec', 'lib', 'row', 'ik14', 'ik14c', 'scaffold', 'fold', 'ce', 'ion']].to_csv(out / 'meta.tsv', sep='\t', index=False)
+    d[['spec', 'lib', 'row', 'ik14', 'ik14c', 'scaffold', 'fold', 'ce', 'ion', 'instrument']].to_csv(out / 'meta.tsv', sep='\t', index=False)
+    print('by library and fold:', d.groupby(['lib', 'fold']).size().unstack(fill_value=0).to_dict('index'))
     np.savez(out / 'raw_topk.npz', spec=d.spec.to_numpy().astype('U'), mz=MZ, it=IT)
     tr, te = d[d.fold != 'test'], d[d.fold == 'test']
     leak_k = len(set(tr.ik14c) & set(te.ik14c))
