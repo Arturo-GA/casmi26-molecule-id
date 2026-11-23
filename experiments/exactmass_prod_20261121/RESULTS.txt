@@ -397,3 +397,8 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
        apoyo en los dos bancos y se probaria como segundo par.
      - Lo que falta para afinarla de verdad: un banco de productos naturales externos con las listas reales de
        la base 0.501 (prompt 1 para Codex, docs/PROMPTS_CODEX_20261123.md).
+   P22 (p22_agreement_r10.py): exigir ademas el acuerdo del scorer neuronal del kit. Listas reales de R10, tipo
+     clase 2 (n=457): regla enviada 24 aciertos / 12 fallos (+0.017). Solo cuando el rango neuronal del
+     aspirante es mejor que el del lider: 6 / 4 (+0.002); en los movimientos que esa condicion quita: 18 / 8
+     (+0.015). Aspirante en el top 3 neuronal: 7 / 3. El scorer del kit no sirve de segunda opinion para esta
+     regla (coincide con la tabla publica: dar voz al scorer neuronal en el lider resta). No se anade.
