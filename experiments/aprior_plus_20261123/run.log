@@ -1,0 +1,17 @@
+bench molecules {'NP': 208, 'R10': 512} | keys excluded from training 15132
+trained {'libs': ['enveda-180'], 'train_molecules': 60000, 'label_rates': [0.932, 0.366, 0.058, 0.05], 'seconds': 82.5}
+trained {'libs': ['pluskal_ms2'], 'train_molecules': 45516, 'label_rates': [0.883, 0.452, 0.196, 0.029], 'seconds': 66.8}
+trained {'libs': ['enveda-180', 'pluskal_ms2'], 'train_molecules': 104789, 'label_rates': [0.911, 0.404, 0.118, 0.041], 'seconds': 139.4}
+
+== NP: molecules 208, answer in list 206, base MRR 0.6286, layer applies to 208
+  E180  | +0.0014 [-0.0038,+0.0058] suben/bajan 13/8
+  PLK   | +0.0029 [-0.0029,+0.0086] suben/bajan 21/12 | frente a E180 +0.0015 [-0.0036,+0.0067] suben/bajan 17/13
+  POOL  | -0.0009 [-0.0052,+0.0034] suben/bajan 17/14 | frente a E180 -0.0023 [-0.0066,+0.0018] suben/bajan 12/17
+  AVG   | +0.0033 [-0.0021,+0.0089] suben/bajan 18/5 | frente a E180 +0.0019 [-0.0013,+0.0060] suben/bajan 12/8
+
+== R10: molecules 512, answer in list 340, base MRR 0.4328, layer applies to 512
+  E180  | -0.0003 [-0.0028,+0.0023] suben/bajan 34/42
+  PLK   | -0.0009 [-0.0041,+0.0022] suben/bajan 34/42 | frente a E180 -0.0006 [-0.0037,+0.0026] suben/bajan 34/38
+  POOL  | -0.0000 [-0.0028,+0.0026] suben/bajan 33/34 | frente a E180 +0.0002 [-0.0021,+0.0025] suben/bajan 31/32
+  AVG   | -0.0002 [-0.0027,+0.0023] suben/bajan 32/37 | frente a E180 +0.0001 [-0.0019,+0.0019] suben/bajan 33/27
+exit 0

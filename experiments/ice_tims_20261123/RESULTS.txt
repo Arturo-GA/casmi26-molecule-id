@@ -90,6 +90,20 @@ leader_gate.json, pseudo_labels.json, cell_test.json, out/<trabajo>/).
    NO LANZADOS: la subida a Kaggle fue bloqueada por el sistema de permisos (instruccion vigente de Arturo de
    guardar corridas); queda pendiente de su visto bueno.
 
+9b. APILADO EN R10: regla de documentacion en el lider (DOCLEAD, regla F de P17, mu 0,5) + capa de cola
+   (stack_r10.py; referencia = mi reproduccion de la capa final publica sobre el orden congelado, MRR 0,4414; no
+   es identica al csv final, que da 0,4328, asi que solo valen las diferencias dentro de la reproduccion)
+     capa de cola, afinado (N=10)                 +0,0098 [+0,0057,+0,0140]   54/23
+     capa de cola, pipeline (N=25)                +0,0125 [+0,0074,+0,0180]   60/35
+     capa de cola, ambos (N=10)                   +0,0132 [+0,0091,+0,0176]   62/20
+     DOCLEAD F                                    +0,0138 [+0,0002,+0,0280]   24/16   primer puesto 183 -> 194
+     DOCLEAD F + cola ambos (N=10)                +0,0240 [+0,0106,+0,0389]   74/35   confirmacion +0,0230 [+0,0071,+0,0399]
+     DOCLEAD F + cola ambos (N=25)                +0,0258 [+0,0116,+0,0402]   87/42   confirmacion +0,0252 [+0,0087,+0,0421]
+   Las dos capas actuan en sitios distintos (lider y cola) y en R10 se suman casi enteras (0,0138 + 0,0132 =
+   0,0270 frente a 0,0240-0,0258). Vale como argumento para apilar, no como prediccion del leaderboard: la sonda
+   de DOCLEAD (ref 58747983) aun no tiene puntaje y mezcla el cambio de lider con el efecto del nivel PubChem
+   en la cola.
+
 10. DECISION (criterios del protocolo)
    Tiempo: apto. Efecto en A (limpio): modo safe positivo con IC95 por encima de cero en todas las variantes.
    Efecto en B (timsTOF, cota optimista): modo safe positivo y pequeno (+0,005 a +0,008), en el borde del cero.

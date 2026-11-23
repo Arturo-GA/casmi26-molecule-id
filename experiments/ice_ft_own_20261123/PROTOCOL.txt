@@ -1,0 +1,47 @@
+ICE-FT: afinado propio del modelo de intensidades de ICEBERG en timsTOF, con pliegues propios
+Protocolo escrito el 2026-11-23 ~03:12 UTC, antes de preparar datos y de alquilar el pod.
+Receta de partida: estudio del codigo de ms-pred (copia del dataset publico hjyact/casmi26-timstof-iceberg) hecho
+por un subagente de solo lectura; resumen en RECIPE.md. Nada de la cadena se habia ejecutado antes de este ensayo.
+
+POR QUE
+La capa FM-TAIL (experiments/ice_tims_20261123) usa un ICEBERG afinado por un tercero con casi todas las moleculas
+timsTOF de train: no se puede medir limpio en el instrumento del test. Ni el leaderboard (~125 moleculas) ni los
+208 productos naturales resuelven ganancias de +0,002 a +0,008. Un afinado propio que nunca vea las moleculas de
+mis bancos da (1) una medida limpia en timsTOF con miles de moleculas y (2) un checkpoint independiente para
+promediar con los publicos.
+
+PREGUNTAS
+ 1. Viabilidad: corre la cadena datos -> arboles del generador -> objetivos -> entrenamiento con esta copia?
+    Reproduce el checkpoint publico su perdida registrada (0,157) con mi preprocesado?
+ 2. Medida limpia: un ICEBERG afinado sin ver las moleculas de prueba mejora el orden de los puestos 2..N en
+    listas timsTOF (mitad B de enveda-180, limpias; productos naturales de ejemplo)?
+ 3. (Segunda fase, solo si 1 y 2 salen bien) Anadir espectros QTOF de bibliotecas ricas en productos naturales
+    (riken) al afinado mejora la generalizacion a productos naturales frente al afinado solo con enveda-180?
+
+DATOS
+ Entrenamiento: filas de enveda-180 con aducto admitido por el codigo y una sola energia de colision (unas 608 mil
+ de 179 mil moleculas segun el estudio; se recuenta al preparar). Instrumento etiquetado QTOF, como hace el autor.
+ Fuera del entrenamiento (pliegue test, por esqueleto de Murcko): todos los productos naturales de ejemplo y todas
+ las moleculas de la mitad B de mis bancos (consultas de experiments/col_signals_20261120/results/s3_pairs_s7).
+ Comprobacion obligatoria: cero InChIKey14 y cero esqueletos compartidos entre train y test.
+ Generador: msg_all (MassSpecGym), congelado. Inicio del modelo de intensidades: el checkpoint sin afinar de la
+ base publica si su arquitectura coincide; si no, desde cero. Nunca desde tims_ft3/ft2 (vieron las moleculas).
+
+FASES Y CRITERIOS (fijados antes)
+ F0 humo (~500 moleculas): la cadena termina; la perdida baja; el checkpoint publico evaluado con mi preprocesado
+    queda cerca de 0,157 (si no, ajustar el numero de picos antes de escalar). Se mide ejemplos/s y memoria.
+ F1 afinado limpio: parar por validacion (paciencia 5) o a las 12 h. Lectura: MRR@25 de la fusion de cola (lider
+    fijo, N=10 y 25, w=0,5) en las listas reservadas, con IC95 por molecula; referencia = la misma fusion con
+    tims_ft3 (contaminado, cota optimista) y sin capa.
+    Apto para apilar si la fusion con el modelo limpio mejora las listas de la mitad B con IC95 > 0 y no empeora
+    los productos naturales. Si no mejora la mitad B, la ganancia de R10 no se sostiene en timsTOF y se dice asi.
+ F2 solo si F1 es apto.
+
+PRESUPUESTO (tope de 150 USD autorizado por Arturo; gasto previo 0,24)
+ F0: <= 1 USD (RTX A5000, <= 90 min). F1: <= 15 USD; se reestima con el rendimiento medido en F0 antes de lanzar.
+ Guardian con hora limite en cada pod; resultados y checkpoints se traen a esta PC antes de terminar.
+
+LIMITES CONOCIDOS
+ El generador msg_all y el posible inicio sin afinar vieron MassSpecGym, que puede contener las mismas moleculas en
+ otros instrumentos. La mitad B es quimica de cribado, no productos naturales. La perdida de validacion es coseno
+ en bins de 0,1 Da, no la metrica de la competencia.

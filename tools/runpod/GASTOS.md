@@ -8,8 +8,9 @@ su propia autorización y no se cuentan aquí.
 | Inicio – fin (UTC) | Pod | GPU | Duración | USD/h | Gasto estimado | Experimento |
 |---|---|---|---|---|---|---|
 | 2026-11-23 01:38:38 – 02:31:18 | `casmi-ice1` | RTX A5000 24 GB, Secure, disco 40 GB | 52 min 40 s | 0,27 | **0,24 USD** | [ICE-TIMS / FM-TAIL](../../experiments/ice_tims_20261123/RESULTS.txt) |
+| 2026-11-23 03:13:09 – 03:38:00 | `casmi-iceft0` | RTX A5000 24 GB, Secure, disco 60 GB | 24 min 51 s | 0,27 | **0,11 USD** | [ICE-FT, humo y calibración](../../experiments/ice_ft_own_20261123/PROTOCOL.txt) |
 
-**Acumulado: 0,24 USD de 150.**
+**Acumulado: 0,35 USD de 150.**
 
 ## Lo aprendido en el primer uso real
 

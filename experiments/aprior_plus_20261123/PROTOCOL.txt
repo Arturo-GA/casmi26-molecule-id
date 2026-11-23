@@ -1,0 +1,35 @@
+APRIOR+: la capa publica de patron de aductos entrenada tambien con una biblioteca rica en productos naturales
+Protocolo escrito el 2026-11-23 ~02:50 UTC, antes de ejecutar. Origen: inventario de ganancias pequenas no
+adoptadas (COL-SIGNALS S4-S7: el patron de aductos entrenado con pluskal_ms2 transfiere a productos naturales).
+
+PREGUNTA
+La base 0.501 trae la capa APRIOR (celda 19): aprende P(aducto observado | estructura) con 60.000 moleculas de
+enveda-180 (cribado sintetico) y reordena los puestos 2-25 por -1,5 ln(rango) + 0,5 logverosimilitud, lider fijo.
+En el leaderboard publico dio +0,003. Si el test es de productos naturales, mejora la capa al entrenarla con
+pluskal_ms2 (MSnLib, quimica mucho mas cercana), sola, mezclada o promediada con el modelo publico?
+
+DATOS Y BRAZOS (codigo de la celda publica sin cambios: rasgos, LightGBM, verosimilitud y reordenamiento)
+ E180  = entrenamiento publico (60.000 moleculas de enveda-180, semilla 0). Es el control.
+ PLK   = solo pluskal_ms2.           POOL = enveda-180 + pluskal_ms2 en un solo modelo.
+ AVG   = promedio de las logverosimilitudes de E180 y PLK.
+ Bancos (lider fijo, mismas listas que ICE-TIMS):
+  NP  = 208 productos naturales de ejemplo medidos en timsTOF, listas por los checkpoints publicos A+B.
+  R10 = 512 listas reales de la base 0.479 (moleculas externas).
+ Exclusion: ninguna molecula de entrenamiento comparte InChIKey14 con una respuesta ni con una candidata de los
+ bancos (ni la respuesta ni sus rivales se memorizan).
+
+METRICA
+MRR@25; diferencia pareada contra la lista sin la capa y, sobre todo, de cada brazo contra E180 (lo que anade
+el cambio a lo que la base ya tiene); IC95 bootstrap por molecula; suben/bajan.
+
+CRITERIO (fijado antes)
+Candidata para apilar si un brazo supera a E180 en NP con suben > bajan y no pierde en R10 (el intervalo puede
+tocar el cero: instruccion de Arturo de no descartar ganancias pequenas). Si ningun brazo supera a E180 en NP,
+se cierra. La adopcion la decide un par del leaderboard.
+
+PRESUPUESTO
+CPU local, unos 15-30 min. Sin GPU, sin Kaggle, sin RunPod.
+
+LIMITES CONOCIDOS
+Las listas de NP no son las de la tuberia completa; los 250 ejemplos son productos naturales "deliberadamente
+comunes"; en R10 el patron de aductos viene de bibliotecas externas, no de la campana timsTOF.

@@ -12,7 +12,7 @@
 # Receipts: tools\runpod\runs\<Name>\pod.json (id, times, ceiling) and released.json once termination is verified.
 # Nothing is created without -Yes. Only pods whose name matches the receipt are ever deleted.
 param(
-    [Parameter(Mandatory = $true, Position = 0)][ValidateSet('list', 'create', 'status', 'terminate', 'guard')][string]$Action,
+    [Parameter(Mandatory = $true, Position = 0)][ValidateSet('list', 'create', 'status', 'extend', 'terminate', 'guard')][string]$Action,
     [ValidatePattern('^casmi-[a-z0-9-]{3,40}$')][string]$Name,
     [string]$Gpu = 'NVIDIA GeForce RTX 4090',
     [ValidateSet('SECURE', 'COMMUNITY')][string]$Cloud = 'SECURE',
@@ -130,6 +130,25 @@ if ($Action -eq 'status') {
     if ($r.Status -ne 200) { "HTTP $($r.Status)"; return }
     Show-Pod ($r.Text | ConvertFrom-Json)
     "deadline: $($state.terminate_by)"
+    return
+}
+
+if ($Action -eq 'extend') {
+    # new deadline = now + Minutes; the old guard of this pod is stopped and a new one started
+    $r = Invoke-Api 'GET' "$api/$($state.id)"
+    if ($r.Status -ne 200) { throw "The pod is not reachable (HTTP $($r.Status)): not extending." }
+    $d = $r.Text | ConvertFrom-Json
+    if ($d.name -ne $Name -or $d.status -eq 'TERMINATED') { throw 'The pod of the receipt is not running under this name.' }
+    if ($MaxHourly -gt 0 -and [decimal]$d.cost -gt $MaxHourly) { throw "Cost $($d.cost) USD/h is above the ceiling." }
+    $old = @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" | Where-Object { $_.CommandLine -like '*pod.ps1*guard*' -and $_.CommandLine -like "*$Name*" })
+    $new = [DateTimeOffset]::UtcNow.AddMinutes($Minutes)
+    $state.terminate_by = $new.ToString('o')
+    $state | ConvertTo-Json | Set-Content -LiteralPath $receipt -Encoding utf8
+    foreach ($p in $old) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }
+    $guard = Start-Process -FilePath "$env:WINDIR\System32\WindowsPowerShell\v1.0\powershell.exe" -WindowStyle Hidden -PassThru -ArgumentList @(
+        '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'), 'guard', '-Name', $Name)
+    "extended: new deadline $($state.terminate_by) | old guards stopped: $($old.Count) | new guard process: $($guard.Id)"
+    "from now at most $([math]::Round([decimal]$d.cost * $Minutes / 60, 2)) USD more at $($d.cost) USD/h"
     return
 }
 

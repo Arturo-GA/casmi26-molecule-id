@@ -1,0 +1,65 @@
+Seed set to 42
+2026-11-23 03:36:40,229 INFO: 
+add_hs: true
+batch_size: 32
+binned_targs: true
+dataset_labels: labels.tsv
+dataset_name: cal_k32_s1
+debug: false
+debug_overfit: false
+dropout: 0.1
+embed_adduct: true
+embed_collision: true
+embed_elem_group: true
+embed_instrument: true
+encode_forms: true
+frag_set_layers: 3
+gnn_layers: 4
+gpu: true
+grad_accumulate: 1
+hidden_size: 256
+include_unshifted_mz: true
+init_checkpoint: ''
+inject_early: false
+learning_rate: 0.0005
+loss_fn: cosine
+lr_decay_rate: 0.825
+magma_dag_folder: results/cal_k32_s1/inten.hdf5
+max_epochs: 100
+min_epochs: 0
+mlp_layers: 1
+mpnn_type: GGNN
+num_workers: 0
+pe_embed_k: 0
+pool_op: avg
+ppm_tol: 20.0
+root_encode: gnn
+save_dir: results/cal_k32_s1/t_untuned
+seed: 42
+set_layers: 0
+sk_tau: 0.05
+split_name: scaf.tsv
+test_checkpoint: /workspace/untuned/inten_lightning.ckpt
+track_cosine: false
+version: inten
+weight_decay: 1.0e-07
+
+2026-11-23 03:36:41,917 INFO: 1457 of 1457 entries have 1457 trees.
+2026-11-23 03:36:41,928 INFO: 15 of 15 entries have 15 trees.
+2026-11-23 03:36:41,960 INFO: 1542 of 1542 entries have 1542 trees.
+/usr/local/lib/python3.12/dist-packages/lightning_fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /workspace/ice/ice_tree/sota/ms-pred/src/ms_pred/ice ...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+2026-11-23 03:36:42,236 INFO: Loaded model with from /workspace/untuned/inten_lightning.ckpt with val loss of [unknown]
+You are using a CUDA device ('NVIDIA RTX A5000') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/connectors/data_connector.py:434: The 'test_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=95` in the `DataLoader` to improve performance.
+Testing: |          | 0/? [00:00<?, ?it/s]Testing: |          | 0/? [00:00<?, ?it/s]Testing DataLoader 0:   0%|          | 0/49 [00:00<?, ?it/s]Testing DataLoader 0:   2%|▏         | 1/49 [00:00<00:19,  2.41it/s]Testing DataLoader 0:   4%|▍         | 2/49 [00:01<00:37,  1.24it/s]Testing DataLoader 0:   6%|▌         | 3/49 [00:02<00:44,  1.02it/s]Testing DataLoader 0:   8%|▊         | 4/49 [00:03<00:44,  1.02it/s]Testing DataLoader 0:  10%|█         | 5/49 [00:04<00:43,  1.01it/s]Testing DataLoader 0:  12%|█▏        | 6/49 [00:06<00:43,  1.00it/s]Testing DataLoader 0:  14%|█▍        | 7/49 [00:07<00:43,  0.95it/s]Testing DataLoader 0:  16%|█▋        | 8/49 [00:08<00:42,  0.96it/s]Testing DataLoader 0:  18%|█▊        | 9/49 [00:09<00:42,  0.95it/s]Testing DataLoader 0:  20%|██        | 10/49 [00:10<00:41,  0.93it/s]Testing DataLoader 0:  22%|██▏       | 11/49 [00:11<00:40,  0.93it/s]Testing DataLoader 0:  24%|██▍       | 12/49 [00:12<00:39,  0.93it/s]Testing DataLoader 0:  27%|██▋       | 13/49 [00:14<00:38,  0.93it/s]Testing DataLoader 0:  29%|██▊       | 14/49 [00:15<00:38,  0.91it/s]Testing DataLoader 0:  31%|███       | 15/49 [00:16<00:37,  0.91it/s]Testing DataLoader 0:  33%|███▎      | 16/49 [00:17<00:36,  0.91it/s]Testing DataLoader 0:  35%|███▍      | 17/49 [00:18<00:34,  0.92it/s]Testing DataLoader 0:  37%|███▋      | 18/49 [00:19<00:34,  0.91it/s]Testing DataLoader 0:  39%|███▉      | 19/49 [00:20<00:32,  0.91it/s]Testing DataLoader 0:  41%|████      | 20/49 [00:21<00:31,  0.92it/s]Testing DataLoader 0:  43%|████▎     | 21/49 [00:22<00:30,  0.92it/s]Testing DataLoader 0:  45%|████▍     | 22/49 [00:24<00:29,  0.91it/s]Testing DataLoader 0:  47%|████▋     | 23/49 [00:25<00:28,  0.91it/s]Testing DataLoader 0:  49%|████▉     | 24/49 [00:26<00:27,  0.91it/s]Testing DataLoader 0:  51%|█████     | 25/49 [00:27<00:26,  0.91it/s]Testing DataLoader 0:  53%|█████▎    | 26/49 [00:28<00:25,  0.91it/s]Testing DataLoader 0:  55%|█████▌    | 27/49 [00:29<00:24,  0.91it/s]Testing DataLoader 0:  57%|█████▋    | 28/49 [00:30<00:23,  0.91it/s]Testing DataLoader 0:  59%|█████▉    | 29/49 [00:32<00:22,  0.90it/s]Testing DataLoader 0:  61%|██████    | 30/49 [00:33<00:20,  0.91it/s]Testing DataLoader 0:  63%|██████▎   | 31/49 [00:34<00:19,  0.91it/s]Testing DataLoader 0:  65%|██████▌   | 32/49 [00:35<00:18,  0.90it/s]Testing DataLoader 0:  67%|██████▋   | 33/49 [00:36<00:17,  0.91it/s]Testing DataLoader 0:  69%|██████▉   | 34/49 [00:37<00:16,  0.91it/s]Testing DataLoader 0:  71%|███████▏  | 35/49 [00:38<00:15,  0.91it/s]Testing DataLoader 0:  73%|███████▎  | 36/49 [00:39<00:14,  0.91it/s]Testing DataLoader 0:  76%|███████▌  | 37/49 [00:40<00:13,  0.91it/s]Testing DataLoader 0:  78%|███████▊  | 38/49 [00:41<00:12,  0.91it/s]Testing DataLoader 0:  80%|███████▉  | 39/49 [00:42<00:11,  0.91it/s]Testing DataLoader 0:  82%|████████▏ | 40/49 [00:44<00:09,  0.91it/s]Testing DataLoader 0:  84%|████████▎ | 41/49 [00:45<00:08,  0.91it/s]Testing DataLoader 0:  86%|████████▌ | 42/49 [00:46<00:07,  0.91it/s]Testing DataLoader 0:  88%|████████▊ | 43/49 [00:47<00:06,  0.90it/s]Testing DataLoader 0:  90%|████████▉ | 44/49 [00:48<00:05,  0.90it/s]Testing DataLoader 0:  92%|█████████▏| 45/49 [00:49<00:04,  0.90it/s]Testing DataLoader 0:  94%|█████████▍| 46/49 [00:51<00:03,  0.90it/s]Testing DataLoader 0:  96%|█████████▌| 47/49 [00:52<00:02,  0.90it/s]Testing DataLoader 0:  98%|█████████▊| 48/49 [00:53<00:01,  0.90it/s]Testing DataLoader 0: 100%|██████████| 49/49 [00:53<00:00,  0.91it/s]2026-11-23 03:37:37,818 INFO: Epoch 0, step 0-- test_loss : 0.502910852432251
+Testing DataLoader 0: 100%|██████████| 49/49 [00:53<00:00,  0.91it/s]
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+       Test metric             DataLoader 0
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+        test_loss            0.502910852432251
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+2026-11-23 03:37:37,854 INFO: Program finished in: 57.62994408607483 seconds
