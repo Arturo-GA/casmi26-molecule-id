@@ -1,6 +1,4 @@
-now 19:36:49
-rows in 874905 | supported ion 197627 unique structures | structure ok 871058 | with >=3 peaks 871058
-spectra 871058 | molecules 196842 | folds {'train': 684882, 'test': 172712, 'val': 13464} | molecules per fold {'test': 33033, 'train': 160708, 'val': 3101}
+now 20:38:20
 hold-out molecules present 28188 | key overlap train/test 0 | scaffold overlap train/test 0
 library rows needing trees 262621 | per part [34563, 31955, 32483, 31697, 32087, 34401, 32763, 32672]
 
@@ -13,19 +11,22 @@ trees written 871058 | predicted groups without a spectrum 0 | files 20
 -rw-r--r-- 1 root root 6870553356 Nov 23 10:08 results/tims_mix/preds_inten.hdf5
 
 === 4 mixed fine-tune from the un-tuned MassSpecGym intensity model (10:08:59)
+training exit code 0
+FULL_DONE
 --- generator parts done: enveda 12 of 12, library 8 of 8
 --- /workspace/logs/train_run1.log
-Epoch 4, step 13379-- val_loss : 0.3062793016433716
-Epoch 5, step 16055-- val_loss : 0.3016202449798584
 Epoch 6, step 18731-- val_loss : 0.2993334233760834
 Epoch 7, step 21407-- val_loss : 0.29598307609558105
 Epoch 8, step 24083-- val_loss : 0.29367947578430176
 Epoch 9, step 26759-- val_loss : 0.29119032621383667
 Epoch 10, step 29435-- val_loss : 0.2903458774089813
 Epoch 11, step 32111-- val_loss : 0.2888988256454468
-Epoch 12:  79%|███████▉  | 8439/10702 [54:10<14:31,  2.60it/s, v_num=None]
---- best checkpoint: results/tims_mix/run1/ckpt/inten/best.ckpt (40604705 bytes, 18:42:56)
---- gpu 100 %, 14085 MiB | load 40.14 56.88 55.15 | disk 45G free
+Epoch 12, step 34787-- val_loss : 0.2876896560192108
+Epoch 13, step 37463-- val_loss : 0.2866116166114807
+Epoch 13: 100%|██████████| 10702/10702 [28:17<00:00,  6.31it/s, v_num=None
+--- best checkpoint: results/tims_mix/run1/ckpt/inten/best.ckpt (40604705 bytes, 20:14:16)
+--- gpu 0 %, 1 MiB | load 50.18 68.50 63.66 | disk 45G free
+FULL_DONE
 generator parts done so far: 12 of 12 after 4917 s
 
 === 3 attach targets (08:04:14)
