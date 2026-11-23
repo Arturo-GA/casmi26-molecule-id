@@ -307,3 +307,30 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
      referencia A 0.4546 (sin HR 0.4414). Regla F con documentacion para todas: mu 0.25 +0.008 [+0.001,+0.015]
      (10 aciertos / 3 fallos, 28 movidos); mu 0.5 +0.015 [+0.002,+0.029] (27 / 13, 96 movidos); confirmacion
      (384) mu 0.5 +0.014 [-0.001,+0.030]. La regla suma encima de HR.
+   P17b (p17b_r10_class2like.py; exploratorio): la misma regla separando R10 por la marca de espectros
+   publicos de la RESPUESTA. Las moleculas de R10 tienen espectros publicos que la corrida oculto; solo 55 de
+   512 respuestas llevan la marca de PubChem. Sin la marca (n=457, lo mas parecido a clase 2; pop mediana de
+   las respuestas 4.3):
+     mu 0.25  +0.009 [+0.001,+0.018]   10 aciertos / 3 fallos   (27 movidos)
+     mu 0.5   +0.019 [+0.005,+0.035]   27 / 11                  (91 movidos); con la respuesta en la lista
+              (n=292) +0.030 [+0.007,+0.053]
+     mu 1.0   +0.016 [+0.000,+0.033]   31 / 16
+   Con la marca (n=55): mu 0.5 -0.018, 0 aciertos / 2 fallos; en una corrida real esas moleculas tendrian
+   coincidencia de biblioteca y la regla no actuaria.
+   Estimacion para el test si la clase 2 (45 %) se comporta como este subconjunto: del orden de +0.009.
+
+17. LEADERBOARD: PRIMER PAR (23-nov 00:17Z)
+   ref 58737122  control, base publica 0.495 sin cambios (peso de HR 0)            publico 0.495
+   ref 58737111  misma base + HR (hr_a + hr_b, pesos publico 1 / V80 1 / HR 4)     publico 0.481
+   Diferencia pareada -0.014 en ~125 moleculas. El control reproduce el puntaje de la base, asi que la copia
+   privada y la reejecucion son fieles; la bajada es del modelo.
+   La unica medida local con listas reales (R10: +0.012, IC95 +0.007 a +0.018) apuntaba en sentido contrario.
+   R10 son moleculas externas de MassSpecGym en Orbitrap; el test son productos naturales en timsTOF con ~39 %
+   de estructuras fuera de PubChem. En el panel de productos naturales HR no superaba a los checkpoints A+B
+   (seccion 14). Con peso 4 de 6 el modelo domina el rango neuronal, que tambien alimenta la compuerta del
+   fragment check y la capa final, y decide el lider cuando el de la base cae al puesto neuronal >= 18.
+   DECISION PROVISIONAL: el modelo HR NO va en candidatas finales con esta integracion. Confirmaciones
+   pendientes: 58739187 (base 0.501 + HR) y 58748178 frente a 58748075 (serie conforme con y sin HR). No se
+   prueban mas pesos a ciegas: una variante de peso bajo solo tendria sentido si alguno de esos pares no baja.
+   Leccion de metodo: una mejora de +0.01 en R10 no predice el signo en el test; hace falta el par del
+   leaderboard antes de apilar una capa.
