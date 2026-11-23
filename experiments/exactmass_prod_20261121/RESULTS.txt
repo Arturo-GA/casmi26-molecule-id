@@ -334,3 +334,66 @@ Protocolo: PROTOCOL.txt. Todo es validacion propia; nada enviado a la competenci
    prueban mas pesos a ciegas: una variante de peso bajo solo tendria sentido si alguno de esos pares no baja.
    Leccion de metodo: una mejora de +0.01 en R10 no predice el signo en el test; hace falta el par del
    leaderboard antes de apilar una capa.
+
+18. MAS PRUEBAS SOBRE LA SENAL DE DOCUMENTACION (23-nov; exploratorias, sin Kaggle ni envios)
+   LECTURA PUBLICA (notebook de alexchilton "What moved the board: 60 arms", tabla de 170 envios puntuados):
+     - mas peso neuronal en el primer puesto resta: w_top 0.25 -> 0.35 da -0.020; NEURAL_WEIGHT 0.50 / 0.75 en
+       todos los puestos -0.022 / -0.047; el reranker aprendido de isomeros (V8 RR) -0.021; sustituir los FPNet
+       publicos por reentrenados -0.007 a -0.024. Coincide con la caida del modelo HR (seccion 17).
+     - quitar el prior de documentacion de la busqueda en PubChem (POP_LAM 0.25 -> 0) cuesta -0.035: en el test
+       oculto la documentacion SI pesa. Bajar POP_W de 0.12 a 0.10 en los puestos 2-25 no cambia nada.
+     - de 60 variantes de un solo cambio, 4 ganaron mas de +0.002 y la mayor ganancia fue +0.006.
+     - ningun notebook publico usa los organismos productores; si usan clases quimicas y el numero de
+       referencias de LOTUS como documentacion.
+   P20 (p20_taxo_panel.py): PRIOR TAXONOMICO ENTRE MOLECULAS DEL MISMO CONJUNTO. Hipotesis: las respuestas de
+     un test hecho con extractos comparten organismos; una candidata descrita en las familias y generos a los
+     que apuntan las otras moleculas es mas probable. Panel (n=207), tabla publica estructura-genero de LOTUS
+     (87 % de las respuestas y 59 % de las candidatas con registro).
+       sobre A+B (0.627):        con las familias de las otras respuestas +0.108; con las de los lideres
+                                 predichos +0.113; CONTROL con los conteos en familias al azar +0.107
+       sobre A+B + pop (0.813):  +0.017 / +0.020 / control +0.016
+     El control iguala al prior: lo que sube es "la candidata tiene muchos registros de organismos", otra
+     medida de documentacion. No hay senal taxonomica propia en este panel. DESCARTADO. Limite: las moleculas
+     del panel son muy conocidas y aparecen en decenas de generos; con productos naturales raros de pocos
+     extractos podria ser distinto y no hay datos locales para medirlo.
+   P21 (p21_build.py, p21_eval.py): BANCO GRANDE DE MOLECULAS NO VISTAS. 23 393 estructuras de train fuera de
+     enveda-180 y del panel con hash de esqueleto < 0.22 (el modelo de validacion P2h se ajusto solo con >=
+     0.22), hasta 3 espectros cada una, candidatas = union a +-10 ppm (mediana 44). Orden base = el del modelo
+     HR (solo: MRR 0.651, top-1 51.5 %; productos naturales 0.502 / 34.5 %). Regla del sondeo (lineal, mu 0.5,
+     5 primeros, aspirante sin marca de espectros publicos), delta de MRR:
+       respuesta sin la marca (tipo clase 2), todas    16 939   -0.0255 [-0.028,-0.023]    402 aciertos / 1 271 fallos
+       tipo clase 2, productos naturales                2 898   +0.0207 [+0.015,+0.026]    148 / 42
+       tipo clase 2, no productos naturales            14 041   -0.0351                     254 / 1 229
+       por documentacion de la respuesta: pop < 3  -0.056 (5 / 1 150) | 3-5  -0.008 (47 / 95) | 5-8  +0.039
+       (181 / 23) | 8-12  +0.108 (139 / 3) | >= 12  +0.157 (30 / 0)
+       sin la exclusion de aspirantes con espectros publicos: -0.042 (388 / 1 768)
+     La regla gana cuando la respuesta esta documentada (pop >= 5) y pierde cuando es oscura (pop < 3) y hay
+     rivales documentados: las moleculas de bibliotecas de cribado (MSnLib) se miden porque estan en la
+     biblioteca, no porque esten estudiadas. En productos naturales medidos por otros laboratorios (mediana
+     pop 5.8) el balance es positivo.
+   P21b (p21b_thresholds.py): forma con umbrales (aspirante = el mejor documentado de los 5 primeros).
+     Productos naturales tipo clase 2 (n=2 898): pop >= 5 y ventaja >= 4: +0.022 [+0.017,+0.027], 134 / 29;
+     pop >= 5 y ventaja >= 2: +0.023, 200 / 97; elegida en una mitad (pop >= 3, ventaja >= 1) -> otra mitad
+     +0.031 [+0.018,+0.043], 145 / 82. En todas las tipo clase 2 ninguna regla util sale positiva.
+   P21c (p21c_rules_r10.py): las mismas reglas en las listas reales de R10 (tipo clase 2, n=457, rango
+     neuronal solo con el kit, sin HR):
+       A lineal mu 0.5, 5 primeros (la enviada)   +0.017 [+0.002,+0.033]   24 / 12
+       B pop >= 4, ventaja >= 3, 3 primeros       +0.014 [+0.001,+0.028]   18 / 8
+       B pop >= 5, ventaja >= 2, 5 primeros       +0.011 [-0.004,+0.027]   20 / 12
+       B pop >= 5, ventaja >= 4, 5 primeros       +0.000 [-0.011,+0.012]    9 / 9
+     Los umbrales estrictos que eran precisos en el banco grande no lo son en R10; la forma lineal (que exige
+     mas ventaja cuanto mas abajo esta el aspirante) es la mas estable entre los dos bancos.
+     Perfil de riesgo (banco grande, productos naturales tipo clase 2, regla pop >= 5 y ventaja >= 4): si la
+     respuesta tiene pop < 5 la regla solo puede fallar (0 aciertos / 28 fallos en 1 568 consultas, 1.8 %); si
+     tiene pop >= 5 acierta 134 de 1 156 (11.6 %) con 1 fallo.
+   LECTURA GENERAL
+     - El signo de la regla depende de lo documentadas que esten las respuestas de clase 2 del test. Evidencia
+       a favor de que lo estan: el panel de Enveda (mediana 13), la perdida publica de -0.035 al quitar el
+       prior en PubChem. En contra: no se sabe nada directo de la clase 2.
+     - Estimacion para el leaderboard con la clase 2 en ~45 %: entre +0.003 (20 % de respuestas con pop >= 5)
+       y +0.024 (80 %); centro ~+0.01. El sondeo 58747983 frente a 58739187 lo dira.
+     - No se cambia la regla enviada. Si el sondeo sale positivo, la siguiente version (sin HR, con filtro) usa
+       la misma forma lineal; un suelo de documentacion para el aspirante (pop >= 4) es la unica variante con
+       apoyo en los dos bancos y se probaria como segundo par.
+     - Lo que falta para afinarla de verdad: un banco de productos naturales externos con las listas reales de
+       la base 0.501 (prompt 1 para Codex, docs/PROMPTS_CODEX_20261123.md).
