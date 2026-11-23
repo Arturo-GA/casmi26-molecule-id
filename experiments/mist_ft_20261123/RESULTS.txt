@@ -1,0 +1,99 @@
+MIST-FT - resultados (2026-11-23). Protocolo, criterio y correcciones en PROTOCOL.txt; etiquetas solo en esta PC.
+Pod: casmi-iceft1 (RTX 3090 compartida con el afinado de ICEBERG; no habia capacidad para otro pod). Cadena completa
+14:49-16:27 UTC: featurizacion 340 s, brazo M 2.283 s, brazo T 2.389 s (21.768 pasos cada uno), huellas de los bancos.
+
+0. DATOS Y COMPROBACIONES
+ 611.045 espectros timsTOF positivos (enveda-180 + ejemplos) de 169.888 moleculas; entrenamiento 502.271 espectros
+ (139.868 moleculas), validacion 9.458, reserva por andamio 99.316 (27.368 moleculas; ningun andamio ni clave
+ compartidos; R10 sin solape). 9,93 fragmentos anotados por espectro. La asignacion rapida de subformulas coincide con
+ la del repositorio en 400 de 400 espectros. Punto de partida reproducido en el mismo codigo de evaluacion: 0,4329 en
+ el test de MassSpecGym (publicado 0,433). Convencion de plegado de los objetivos intermedios medida en el modelo
+ publico: modulo (acuerdo 0,74 frente a 0,13).
+
+1. CURVAS (parecido por ESPECTRO, bits con p >= 0,187; results/log_M.jsonl, log_T.jsonl)
+                         reservadas timsTOF      test de MassSpecGym
+   Z  sin afinar               0,3525                 0,4329
+   M  mixto, final             0,5169                 0,3707     (olvida MassSpecGym aunque lo sigue viendo)
+   T  solo timsTOF, final      0,5265                 0,2722     (olvido mucho mayor)
+ Mezcla de pesos entre Z y M (analisis no previsto en el protocolo; results/interp_M.json):
+   alfa 0,25                   0,4130                 0,4363
+   alfa 0,50  (M050)           0,4687                 0,4252
+   alfa 0,75  (M075)           0,5081                 0,4020
+
+2. HUELLA POR MOLECULA Y BANCO DE ISOMEROS (formula verdadera; results/score_ft.json)
+                                             Z       M050     M075      M        T
+   huella, enveda-180 reservadas (746)     0,368    0,482    0,520    0,530    0,541
+   huella, prod. naturales en MassSpecGym  0,809    0,830    0,841    0,839    0,391     (183; clase 1, memoria)
+   huella, prod. naturales fuera (29)      0,544    0,534    0,507    0,455    0,265
+   isomeros, enveda-180                    33,0 %   46,6 %   54,0 %   54,2 %   55,8 %    (ICEBERG tims_ft3: 42,0 %)
+   isomeros, prod. naturales (212)         87,7 %   88,7 %   89,2 %   88,2 %   41,0 %    (ICEBERG tims_ft3: 11,8 %)
+   isomeros, prod. naturales fuera (29)    62,1 %   62,1 %   58,6 %   51,7 %   17,2 %
+
+3. COMO VOTANTE SOBRE LISTAS (mejor de las 10 primeras; «cambio» = toma el liderazgo si supera al lider en el margen)
+   E = 2.000 listas limpias de enveda-180, timsTOF, moleculas no vistas (lider del kit correcto 52,8 %)
+                                Z            M050          M075           M             T
+   MIST solo, primer lugar    47,7 %        71,4 %        75,7 %        75,0 %        78,2 %
+   lider fijo (N 10, w 0,5)   +0,0136       +0,0206       +0,0225       +0,0226       +0,0233     (IC95 +-0,003)
+   cambio, margen 0,2         +115/-22      +256/-6       +301/-8       +325/-9       +345/-7
+   cambio, margen 0,3         +49/-6        +127/-2       +192/-2       +216/-1       +231/-3
+   cambio, margen 0,1         +219/-99      +377/-48      +413/-38      +427/-45      +438/-40
+   A = 512 listas reales de la base publica en R10 (Orbitrap; ninguna respuesta en MassSpecGym; lider correcto 35,7 %)
+   MIST solo                  45,6 %        42,3 %        38,4 %        32,9 %        23,5 %
+   lider fijo                 +0,0095       +0,0088       +0,0091       +0,0095       +0,0043
+   cambio, margen 0,2         +21/-5        +18/-6        +12/-10       +11/-16       +8/-10
+   cambio, margen 0,3         +10/-1        +11/-1        +7/-3         +5/-6         +6/-3
+   cambio, margen 0,1         +28/-24       +26/-26       +21/-31       +18/-43       +15/-41
+   B = 208 listas del panel de productos naturales (179 en MassSpecGym: clase 1, memoria; lider del kit 47,6 %)
+   MIST solo                  81,3 %        81,9 %        81,9 %        80,8 %        45,1 %
+   cambio, margen 0,2         +26/-1        +27/-1        +27/-1        +27/-2        +4/-0
+   en las 29 fuera de MassSpecGym: sin senal en ningun brazo (+0/-1 a +2/-1).
+   C («test visible») no cuenta: son moleculas de enveda-180 de train (82 % en el pliegue de entrenamiento del afinado).
+
+   En MRR, pareado por lista, con intervalo bootstrap del 95 % (4.000 remuestras):
+                                              E (MRR base 0,667)              A = R10 (MRR base 0,433)
+   Z     cambio de lider, margen 0,2      +0,030 [+0,023 ; +0,037]         +0,022 [+0,009 ; +0,035]
+   M050  cambio de lider, margen 0,2      +0,082 [+0,072 ; +0,092]         +0,017 [+0,005 ; +0,030]
+   M     cambio de lider, margen 0,2      +0,105 [+0,094 ; +0,116]         -0,002 [-0,014 ; +0,009]
+   M050  lider fijo (cola)                +0,021 [+0,018 ; +0,023]         +0,009 [+0,005 ; +0,013]
+   M050 menos Z, cambio de lider          +0,052 [+0,044 ; +0,060]         -0,005 [-0,015 ; +0,005]
+   M    menos Z, cambio de lider          +0,075 [+0,065 ; +0,086]         -0,024 [-0,037 ; -0,011]
+   M050 es el unico afinado que suma con intervalo sobre cero en los dos bancos de moleculas no vistas.
+
+4. LECTURA
+ a. El afinado funciona donde se entrena: en enveda-180 no vistas la huella pasa de 0,37 a 0,53, el acierto entre
+    isomeros de 33 % a 54 % (supera al ICEBERG afinado publico, 42 %) y como votante corrige 325 lideres por 9
+    perdidos en 2.000 listas.
+ b. Afinar SOLO con enveda-180 (brazo T) borra lo que el modelo sabia de productos naturales: isomeros 88 % -> 41 %
+    (17 % en los no vistos), R10 45,6 % -> 23,5 %. Es el mismo mecanismo por el que nuestras capas entrenadas en
+    enveda-180 (HR, EPRIOR, ICEBERG afinado) no trasladaron al test: aprenden el instrumento y pierden la quimica.
+ c. Ver MassSpecGym durante el afinado (brazo M) reduce el olvido pero no lo evita; la mezcla de pesos a la mitad
+    (M050) conserva casi todo lo publico (MassSpecGym 0,425 frente a 0,433; R10 +18/-6 frente a +21/-5; productos
+    naturales no vistos 62 % igual que Z) y gana la mayor parte de lo nuevo (timsTOF 0,469; isomeros 46,6 %;
+    E +256/-6).
+ d. Criterio del protocolo, brazo M: isomeros de enveda-180 +21 puntos (pedia >= 10): cumple; fusion con lider fijo
+    en E mejora con intervalo sobre cero: cumple; «no empeora en A mas de 0,003»: con lider fijo cumple (+0,0095 igual
+    que Z), pero como votante de lider en A empeora claramente (+11/-16 frente a +21/-5). El brazo M tal cual NO es
+    el candidato; lo es M050, que cumple los tres puntos y no pierde en ningun banco.
+ e. Para el test: la memoria de MIST solo cubre la clase 1 (~16 %, ya resuelta por la busqueda en libreria). El valor
+    esta en la clase 2 (estructura conocida sin espectros, ~45 %, timsTOF, quimica de productos naturales no vista):
+    entre R10 (otro instrumento: +12 lideres netos en 512 con margen 0,2) y E (otra quimica: +250 en 2.000). Con el
+    reparto 16/45/39 y la distribucion de rangos publicada para la clase 2, eso son de +0,007 a +0,03 de MRR; es una
+    estimacion mia, no una medida.
+
+5. PARA EL NOTEBOOK (listo, sin lanzar)
+ - submissions/hr_exactmass_0495/mist_cell.py (celda final; modos safe / swap / swap+safe / free) y mist/mist_lite.py
+   (inferencia autonoma: reproduce las huellas de referencia con diferencia maxima 0,0002 y 365 de 371 moleculas con
+   bits identicos; el resto por redondeo). Celda probada de punta a punta en el pod con estructura de carpetas de
+   Kaggle: 400 de 400 y 208 de 208 listas identicas a lo calculado en local, en GPU (17-29 s) y en CPU (156 s).
+ - datasets/casmi26-mist-ft/ (privado, SIN crear en Kaggle): mist_ft.pt = M050 (289 MB), codigo del modelo (MIT) y
+   mist_lite.py. Checkpoints limpios M050 y M (alfa 1) en results/ckpt/.
+ - Notebooks construidos sobre el control conforme 0,505, identicos a el salvo la celda anadida al final:
+   kernel_c_0501_mist_sw02s (cambio de lider con margen 0,2 + cola), _sw01s (margen 0,1 + cola), _sw02 y _sw01 (solo
+   cambio de lider).
+
+6. LIMITES
+ - Una semilla por brazo. La eleccion de alfa 0,5 se hizo mirando estos mismos bancos (curva monotona y suave, pero
+   no es una seleccion independiente).
+ - No hay banco local de productos naturales nuevos en timsTOF con listas del pipeline completo: R10 es Orbitrap, E
+   son listas del kit sobre quimica de cribado, y el leaderboard publico son ~130 moleculas (un lider = 0,004-0,008).
+ - Modo negativo sin cubrir. Las moleculas con solo espectros negativos quedan como estaban.

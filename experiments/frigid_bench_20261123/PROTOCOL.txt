@@ -38,3 +38,38 @@ LIMITES CONOCIDOS
    ellas (sobre todo las de cribado de enveda-180). Una molecula de clase 3 real es nueva: esta medida es optimista.
  - Nuestras huellas se calculan sobre la forma normal oficial (sin estereo, tautomero canonico); FRIGID usa la
    estructura tal cual. Se compara por InChIKey14.
+
+ADENDA A (2026-11-23 08:14 UTC) - huella por consenso de candidatas. ESCRITA DESPUES de lanzar la corrida.
+ La corrida `gen_out_cand.jsonl` se lanzo ~07:35 UTC sin anotar antes su protocolo; se documenta aqui tal cual.
+ Idea: en vez de la huella que predice nuestro modelo (parecido 0,34 con la verdadera), usar la huella de las propias
+ candidatas del pipeline: `maj3` = bits presentes en >= 2 de las 3 primeras candidatas; `cand1` = huella de la primera.
+ Datos: 162 productos naturales reservados que tienen lista del pipeline (banco B), con la respuesta QUITADA de la
+ lista (simulacion de clase 3). Formula = la verdadera (coincide con la de la primera candidata en 161 de 162).
+ Metrica y criterio: los mismos del protocolo. Limite adicional: en una molecula de clase 3 real las vecinas de la
+ lista se parecen menos a la respuesta que aqui (aqui la respuesta estaba en las bases); la medida es optimista.
+ Regla de consenso: elegida mirando el parecido con la huella verdadera en 138 de estas moleculas (>=2 de 3: 0,559;
+ >=3 de 5: 0,550; primera: 0,526), es decir con las etiquetas de este mismo panel: no es una seleccion independiente.
+
+ADENDA B (2026-11-23 08:14 UTC) - codificador publico MIST como fuente de huella. Escrita ANTES de medir.
+ Por que: el techo del decodificador con la huella verdadera es 75 % en productos naturales; con la de consenso, 9 %.
+ El cuello de botella es la huella. MIST (grupo Coley, pesos en Zenodo 23303289, licencia MIT) predice Morgan-4096 a
+ partir de subformulas de los picos; `mist_msg_aug` se entreno con MassSpecGym + 4 M de espectros simulados y
+ `mist_canopus_aug` con NPLIB1 (productos naturales) + 2 M simulados. Segun su procedencia declarada no usan NIST.
+ Solo cubren modo positivo ([M+H]+, [M+Na]+ entrenados); en el test visible 371 de 400 moleculas tienen uno de esos.
+ Nunca vieron timsTOF: se mide si transfieren.
+ Preguntas:
+  B1. Parecido (Tanimoto, bits con p >= 0,187, el umbral del repositorio) de la huella de MIST con la verdadera, en
+      productos naturales reservados (229) y enveda-180 reservadas (800), por modelo y por lectura (media por
+      espectro / espectro fusionado). Referencias: nuestro modelo HR 0,34-0,38; consenso de candidatas 0,559.
+  B2. Mejora la combinacion MIST + consenso sobre el consenso solo? Regla fijada antes: regresion logistica por bit
+      con entradas (numero de las 3 primeras candidatas que tienen el bit, p de msg, p de canopus), ajustada con
+      validacion cruzada de 2 mitades por molecula (cada mitad se predice con el modelo de la otra); bits encendidos =
+      los K mas probables con K = suma de probabilidades redondeada. Comparacion pareada con `maj3` (bootstrap).
+  B3. Si B2 mejora >= 0,03 de Tanimoto medio con intervalo que excluya 0: generar con FRIGID desde la huella
+      combinada y comparar el acierto exacto con `maj3` en las mismas moleculas.
+ Control de paridad (antes de B1): con los datos de referencia de MassSpecGym del mismo registro de Zenodo, comprobar
+ que nuestra featurizacion desde el espectro crudo reproduce las entradas con que se entreno el modelo (mismos
+ fragmentos e intensidades) y que el Tanimoto en su particion de test es del orden del publicado (0,43).
+ Criterio: MIST se adopta como fuente de huella si B2 se cumple; si su Tanimoto solo es < 0,30 en productos naturales
+ y la combinacion no mejora, se cierra y queda como opcion afinarlo con espectros timsTOF propios.
+ Presupuesto: el mismo pod, CPU para MIST; tope adicional 4 USD.

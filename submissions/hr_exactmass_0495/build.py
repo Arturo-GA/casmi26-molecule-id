@@ -29,6 +29,7 @@ EXP = ROOT / 'experiments/exactmass_prod_20261121'
 HR_DATASET = 'jarturo/casmi26-hr-exactmass'
 EP_DATASET = 'jarturo/casmi26-eprior'          # small, separate: a new forward model does not re-upload the 1.1 GB of HR
 ICE_DATASET = 'hjyact/casmi26-timstof-iceberg'  # public (MIT): timsTOF fine-tuned ICEBERG re-ranker
+MIST_DATASET = 'jarturo/casmi26-mist-ft'        # private: fine-tuned MIST encoder (public MIT checkpoint + competition spectra) and its inference code
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
 ANCHOR_ENS = "print('ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)', flush=True)"
 ANCHOR_MODE = "COMMIT_MODE = 'fast'"
@@ -62,6 +63,13 @@ def main():
     ap.add_argument('--ice-pos', default='pre_npx', choices=['pre_npx', 'end'], help='probe: before the NPX/E180X layers (they keep the last word) or last')
     ap.add_argument('--ice-score-n', type=int, default=0, help='probe: candidates that get a timsTOF ICEBERG score (default: the fusion window)')
     ap.add_argument('--ice-pipe', action='store_true', help="probe: add the notebook's own GLACIER/ICEBERG scores as a second voter (with --ice-ckpt '' it is the only one)")
+    ap.add_argument('--mist', default=None, choices=['safe', 'swap', 'swap+safe', 'free'], help='probe: MIST encoder votes on the first N of every list (safe keeps the leader; swap only moves the leader by a margin)')
+    ap.add_argument('--mist-w', type=float, default=0.5, help='probe: weight of the MIST rank in the fusion')
+    ap.add_argument('--mist-topn', type=int, default=10, help='probe: how many candidates of each list are scored')
+    ap.add_argument('--mist-margin', type=float, default=0.2, help='probe: score advantage over the leader needed to take the lead (swap modes)')
+    ap.add_argument('--mist-tau', type=float, default=0.0, help='probe: minimum score of the challenger (swap modes)')
+    ap.add_argument('--mist-ckpt', default='mist_ft.pt', help='probe: checkpoint file inside the MIST dataset')
+    ap.add_argument('--mist-pos', default='end', choices=['pre_npx', 'end'], help='probe: last (default: the control list is the input) or before the NPX/E180X layers')
     args = ap.parse_args()
     SRC = PUBLIC / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
@@ -193,6 +201,22 @@ def main():
             cells.insert(hits[0], ice_cell)
         else:
             cells.append(ice_cell)
+    if args.mist:
+        mc = (HERE / 'mist_cell.py').read_text(encoding='utf-8')
+        line = "MIST_MODE, MIST_W, MIST_TOPN, MIST_MARGIN, MIST_TAU = 'safe', 0.5, 10, 0.2, 0.0"
+        line2 = "MIST_CKPT, MIST_BUDGET_S = 'mist_ft.pt', 1500"
+        assert mc.count(line) == 1 and mc.count(line2) == 1
+        mc = mc.replace(line, f"MIST_MODE, MIST_W, MIST_TOPN, MIST_MARGIN, MIST_TAU = {args.mist!r}, {args.mist_w!r}, {int(args.mist_topn)!r}, {args.mist_margin!r}, {args.mist_tau!r}")
+        mc = mc.replace(line2, f"MIST_CKPT, MIST_BUDGET_S = {args.mist_ckpt!r}, 1500")
+        compile(mc, 'mist_cell', 'exec')
+        mist_cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': mc}
+        anchor = '# ===== ours: NPX - learned natural-product likeness'
+        hits = [i for i, c in enumerate(cells) if c['cell_type'] == 'code' and anchor in src(c)]
+        assert len(hits) <= 1
+        if hits and args.mist_pos == 'pre_npx':
+            cells.insert(hits[0], mist_cell)
+        else:
+            cells.append(mist_cell)
     nl_ = chr(10)
     if args.truncate:
         tr = nl_.join([
@@ -227,13 +251,13 @@ def main():
         'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
         'enable_internet': False,
         'dataset_sources': base_meta['dataset_sources'] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
-                           + ([ICE_DATASET] if args.ice and args.ice_ckpt else []),
+                           + ([ICE_DATASET] if args.ice and args.ice_ckpt else []) + ([MIST_DATASET] if args.mist else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), cells=len(cells), run_cell=i_run + 2,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)

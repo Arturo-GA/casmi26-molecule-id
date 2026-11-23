@@ -1,0 +1,72 @@
+MIST-FT: afinado del codificador publico MIST (espectro -> huella Morgan-4096) con espectros timsTOF de la competencia
+Protocolo escrito el 2026-11-23 14:40 UTC, antes de preparar datos y de entrenar.
+
+POR QUE
+ - El diagnostico del leaderboard dice que el margen esta en el lider (0,456 de 0,505) y en las respuestas ausentes
+   (~43 %), no en reordenar la cola (FM-TAIL = 0,502 frente a 0,505 del control: cuarta vez que R10 falla el signo).
+ - El codificador publico MIST (`mist_msg_aug`, Zenodo 23303289, MIT, sin NIST segun su procedencia declarada) medido
+   hoy SIN adaptar sobre nuestros espectros timsTOF (experiments/frigid_bench_20261123, adenda B):
+     * moleculas que vio al entrenar (86 % de los productos naturales de ejemplo estan en MassSpecGym): Tanimoto 0,81;
+       es memoria y no sirve para el test (0 de 400 lideres del test visible estan en MassSpecGym).
+     * moleculas que NO vio: enveda-180 reservadas Tanimoto 0,37 (nuestro modelo HR 0,31); productos naturales no
+       vistos 0,49-0,68 (n 29); entre isomeros de posicion acierta 33 % en enveda-180 (ICEBERG afinado 42 %) y 62 %
+       en productos naturales no vistos (ICEBERG afinado 12 %); en las listas de R10 suma +0,0095 con lider fijo.
+   Es una senal independiente (otra arquitectura: subformulas de picos; otro entrenamiento: bibliotecas publicas ricas
+   en productos naturales + 4 M de espectros simulados) que nunca vio timsTOF. Hipotesis: afinarlo con los ~0,6 M de
+   espectros timsTOF de enveda-180, SIN dejar de ver MassSpecGym, le da el instrumento sin quitarle la quimica.
+
+PREGUNTAS
+ 1. Cuanto sube en moleculas reservadas (andamios disjuntos) el parecido de la huella y el acierto entre isomeros?
+ 2. Mezclar MassSpecGym en el afinado conserva lo que sabe de productos naturales y de otros instrumentos (R10,
+    particion de test de MassSpecGym), frente a afinar solo con timsTOF?
+ 3. Como votante sobre las listas del pipeline (fusion con lider fijo y reglas de cambio de lider), supera a MIST sin
+    afinar y al ICEBERG afinado publico?
+
+DATOS
+ Entrenamiento: espectros de `train.parquet` de enveda-180 y enveda-np-examples con aducto positivo que MIST
+ representa ([M+H]+, [M+Na]+, [M+K]+, [M+NH4]+, [M-H2O+H]+, [M-2H2O+H]+), cualquier energia (simple o fusionada),
+ 128 picos mas intensos. Formula y huella objetivo: de la forma normal oficial (sin estereo). Mas las 194.119 filas de
+ entrenamiento de MassSpecGym ya featurizadas del mismo registro de Zenodo.
+ Particion: por andamio de Murcko; todo andamio que contenga una molecula de `holdout_ik14.txt` (28.251: ejemplos de
+ productos naturales y mitad B de los bancos) va a test; 2 % de andamios a validacion. La misma reserva que ICE-FT.
+ Featurizacion: la del repositorio (paridad comprobada a 20 ppm: 98-99 % de filas identicas a las de entrenamiento
+ del modelo); una via rapida equivalente se valida contra la original antes de usarla.
+
+BRAZOS (una semilla cada uno; mismo presupuesto de pasos)
+ Z  sin afinar (referencia).
+ M  afinado mixto: timsTOF + MassSpecGym en cada epoca.            <- brazo principal
+ T  afinado solo timsTOF (control de olvido).
+ Entrenamiento: pesos EMA publicos como inicio, todos los pesos libres, AdamW lr 1e-4 (calentamiento 500 pasos,
+ coseno), lote 256, 8 epocas, EMA 0,999, bf16; perdida del repositorio (coseno + 0,1 Tanimoto suave + 0,4 coseno de
+ las etapas intermedias con objetivo plegado; la convencion de plegado se elige midiendo el modelo publico);
+ aumento del repositorio (quitar 10 % de picos, reescalar intensidades con prob. 0,1). Punto final: mejor perdida en
+ validacion timsTOF.
+
+METRICAS (todas con las etiquetas en esta PC)
+ a. Huella: Tanimoto (umbral calibrado en validacion por numero de bits) en reservadas enveda-180 y productos
+    naturales (vistos / no vistos por MassSpecGym); particion de test de MassSpecGym (olvido).
+ b. Isomeros (banco I): acierto en primer lugar por grupo. Referencias: Z 33,0 % / 87,7 %; ICEBERG tims_ft3 42 % / 12 %.
+ c. Listas: E (2.000 listas limpias de enveda-180), A (R10), B (panel de productos naturales): MIST solo, fusion con
+    lider fijo (N 10, w 0,5), fusion libre y reglas de cambio de lider; C (test visible): cuantos lideres cambiaria.
+
+CRITERIO (fijado antes)
+ Candidato a sonda del leaderboard si el brazo M, frente a Z: sube >= 10 puntos el acierto entre isomeros de
+ enveda-180, mejora la fusion con lider fijo en E con intervalo que excluya 0, y no empeora en A mas de 0,003.
+ Si M no supera a Z en E o pierde claramente en A, se cierra el afinado y queda MIST sin afinar como votante menor.
+
+LIMITES CONOCIDOS
+ - No hay un banco local de productos naturales NUEVOS medidos en timsTOF: enveda-180 es quimica de cribado, R10 es
+   Orbitrap y los ejemplos de productos naturales estan casi todos en MassSpecGym. Solo el leaderboard lo decide.
+ - Modo negativo fuera (MIST no lo representa): 27 de 400 moleculas del test visible solo tienen espectros negativos.
+ - R10 predijo mal el signo de cuatro capas en el leaderboard: sus cifras son orientativas.
+
+PRESUPUESTO
+ Un pod de RunPod con GPU de 24 GB; tope 8 USD. Limite de vida en el propio pod (se apaga solo) ademas del guardian.
+
+CORRECCION (2026-11-23 15:45 UTC, despues de entrenar el brazo M; el texto de arriba no se toca)
+ En POR QUE escribi «0 de 400 lideres del test visible estan en MassSpecGym», usado para decir que en el test MIST no
+ tiene memoria. Es invalido: el test.parquet visible son filas de enveda-180 de train. Que parte del test oculto esta
+ en MassSpecGym queda abierto (los ejemplos del anfitrion: 86 %). Consecuencia para el criterio: ademas de E (quimica de
+ enveda-180) pesan los productos naturales reservados, vistos y no vistos por MassSpecGym, y R10; el banco C no cuenta.
+ Se anade, despues de ver el olvido del brazo M en MassSpecGym (0,433 -> 0,371), la mezcla de pesos publico/afinado
+ (alfa 0,25 / 0,5 / 0,75): analisis no previsto en el protocolo, declarado como tal.

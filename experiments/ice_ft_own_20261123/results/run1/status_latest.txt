@@ -1,8 +1,31 @@
-now 07:24:27
+now 16:26:37
+rows in 874905 | supported ion 197627 unique structures | structure ok 871058 | with >=3 peaks 871058
+spectra 871058 | molecules 196842 | folds {'train': 684882, 'test': 172712, 'val': 13464} | molecules per fold {'test': 33033, 'train': 160708, 'val': 3101}
+hold-out molecules present 28188 | key overlap train/test 0 | scaffold overlap train/test 0
+library rows needing trees 262621 | per part [34563, 31955, 32483, 31697, 32087, 34401, 32763, 32672]
 
-=== 0 wait for the enveda-180 trees, then stop the first chain (07:18:07)
---- generator parts done: enveda 4 of 12, library 0 of 8
---- gpu 98 %, 13218 MiB | load 21.84 42.70 42.66 | disk 77G free
+=== 2 generator trees for the library spectra (08:05:36)
+library parts done: 4 of 8 after 1273 s
+library parts done: 8 of 8 after 2552 s
 
-=== 2 generator trees (06:42:17)
-generator parts done so far: 4 of 12 after 1654 s
+=== 3 attach targets (enveda-180 + library trees -> one file) (08:48:08)
+trees written 871058 | predicted groups without a spectrum 0 | files 20
+-rw-r--r-- 1 root root 6870553356 Nov 23 10:08 results/tims_mix/preds_inten.hdf5
+
+=== 4 mixed fine-tune from the un-tuned MassSpecGym intensity model (10:08:59)
+--- generator parts done: enveda 12 of 12, library 8 of 8
+--- /workspace/logs/train_run1.log
+Epoch 0, step 2675-- val_loss : 0.3523043394088745
+Epoch 1, step 5351-- val_loss : 0.33100539445877075
+Epoch 2, step 8027-- val_loss : 0.3197971284389496
+Epoch 3, step 10703-- val_loss : 0.31400778889656067
+Epoch 4, step 13379-- val_loss : 0.3062793016433716
+Epoch 5, step 16055-- val_loss : 0.3016202449798584
+Epoch 6, step 18731-- val_loss : 0.2993334233760834
+Epoch 7, step 21407-- val_loss : 0.29598307609558105
+Epoch 8:  88%|████████▊ | 9412/10702 [54:31<07:28,  2.88it/s, v_num=None]
+--- best checkpoint: results/tims_mix/run1/ckpt/inten/best.ckpt (40604705 bytes, 15:32:22)
+--- gpu 78 %, 9230 MiB | load 48.07 52.50 51.46 | disk 59G free
+generator parts done so far: 12 of 12 after 4917 s
+
+=== 3 attach targets (08:04:14)

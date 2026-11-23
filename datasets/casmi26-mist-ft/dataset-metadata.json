@@ -1,0 +1,6 @@
+{
+  "title": "CASMI26 MIST fine-tuned encoder",
+  "id": "jarturo/casmi26-mist-ft",
+  "licenses": [{"name": "other"}],
+  "description": "Private. A MIST spectrum-to-fingerprint encoder (formula transformer, 72.3 M parameters, Morgan-4096 output) and the code to run it offline. mist_ft.pt = weight-space mix (alpha 0.5) of the public checkpoint coleygroup/MIST mist_msg_aug (Zenodo 23303289, MIT; trained on MassSpecGym plus simulated spectra, no NIST by its stated provenance) and our fine-tune of it on the positive-mode timsTOF spectra of the official competition train.parquet (enveda-180 and enveda-np-examples, scaffold hold-out) mixed with the MassSpecGym training rows. mist_scaled/ = the model code of coleygroup/MIST as vendored in coleygroup/FRIGID (MIT, unchanged, licence included). mist_lite.py = our standalone featurisation and scoring (re-implements the repository's peak sub-formula assignment; parity checked). Derived from competition data: subject to the competition data terms. Source: experiments/mist_ft_20261123 in the private repository."
+}

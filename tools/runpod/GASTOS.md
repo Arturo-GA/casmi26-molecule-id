@@ -9,8 +9,10 @@ su propia autorización y no se cuentan aquí.
 |---|---|---|---|---|---|---|
 | 2026-11-23 01:38:38 – 02:31:18 | `casmi-ice1` | RTX A5000 24 GB, Secure, disco 40 GB | 52 min 40 s | 0,27 | **0,24 USD** | [ICE-TIMS / FM-TAIL](../../experiments/ice_tims_20261123/RESULTS.txt) |
 | 2026-11-23 03:13:09 – 03:38:00 | `casmi-iceft0` | RTX A5000 24 GB, Secure, disco 60 GB | 24 min 51 s | 0,27 | **0,11 USD** | [ICE-FT, humo y calibración](../../experiments/ice_ft_own_20261123/PROTOCOL.txt) |
+| 2026-11-23 06:52:28 – 14:30:38 | `casmi-iceval1` | RTX 4090 24 GB, Secure, disco 40 GB | 7 h 38 min | 0,89 | **6,80 USD** | [banco FRIGID](../../experiments/frigid_bench_20261123/PROTOCOL.txt), evaluaciones de ICE-FT y MIST sin afinar. Plazo 11:28 UTC; esta PC estuvo sin red de ~08:45 a 14:30 y el guardián no pudo cerrarlo hasta entonces (≈2,7 USD de más) |
+| 2026-11-23 16:08:56 – 16:11 (cierre propio; recibo 16:12:05) | `casmi-dmtest1` | RTX 4090 24 GB, Secure, disco 20 GB | 3 min | 0,89 | **0,05 USD** | Prueba del apagado propio: el pod se terminó a sí mismo 75 s después de armarlo |
 
-**Acumulado: 0,35 USD de 150.**
+**Acumulado cerrado: 7,20 USD de 150.** En marcha: `casmi-iceft1` (RTX 3090, 0,50 USD/h desde 06:33:22 UTC; afinado mixto de ICEBERG y, desde 14:50, afinado de MIST), plazo del guardián 20:19 UTC y apagado propio del pod a las 21:30 UTC.
 
 ## Lo aprendido en el primer uso real
 
@@ -27,3 +29,28 @@ su propia autorización y no se cuentan aquí.
   cuanto estén (un `tar` por trabajo terminado) para no depender de la conexión al final.
 - Trabajos largos: lanzarlos con `nohup … &` y una cola que deja un `timing.json` por trabajo; consultar con un
   `status.sh` corto. El pod se termina en cuanto la cola acaba y los resultados están en esta PC.
+
+## Lo aprendido el 23-nov (corte de red de casi seis horas)
+
+- Esta PC perdió la resolución de nombres de ~08:45 a 14:30 UTC. El guardián local reintentó cerrar `casmi-iceval1`
+  cada 15 s durante tres horas (728 intentos) y lo logró en cuanto volvió la red: el cierre verificado funciona, pero
+  **depende de la red de esta PC**. Se perdió lo que no se había traído (resto del banco FRIGID, evaluaciones de
+  referencia de ICEBERG) y se pagaron ~2,7 USD de más.
+- Segunda línea, **VERIFICADA de principio a fin el 23-nov 16:11 UTC** con un pod de prueba (`casmi-dmtest1`: armado
+  con plazo de 75 s, a los dos minutos la API respondía 404): **el pod se apaga solo**. El primer proceso del contenedor
+  tiene una identidad limitada a ese pod; [deadman.sh](deadman.sh) la lee sin imprimirla y, al llegar la hora escrita
+  en `/workspace/DEADLINE` (se reescribe para extender), llama a la API GraphQL de RunPod (`podTerminate` sobre sí
+  mismo). Comprobado sin efectos el 23-nov 16:05 UTC: con esa identidad el pod LEE su propio estado por GraphQL
+  (HTTP 200); en cambio `runpodctl` con ella responde «Unauthorized» (la primera versión del script usaba
+  `runpodctl remove pod` y no habría funcionado). Arrancarlo en cada pod nuevo justo después de crear el pod.
+- El apagado propio va con una hora POSTERIOR a la del guardián: si hay red, manda el guardián (y da tiempo a traer
+  resultados); si no la hay, el pod no pasa de la hora de respaldo.
+- Traer cada resultado en cuanto existe sigue siendo la única defensa contra perderlo: el bucle `auto_pull.sh`
+  estuvo vivo pero sin red. Los resultados chicos (npz, jsonl) se traen a mano al terminar cada etapa.
+- `pod.ps1 create` mostraba «HTTP 400» sin texto (PowerShell 5.1 consume el cuerpo del error): ahora muestra el
+  mensaje. A las 14:45 UTC no había capacidad en la nube segura para ninguno de doce tipos de GPU probados; el
+  afinado de MIST se lanzó en el pod que ya estaba encendido (256 núcleos, 15 GB de GPU libres).
+- Una sesión `ssh` que lanza trabajos con `nohup … &` puede quedarse abierta aunque todo esté redirigido: no afecta
+  al trabajo remoto; cortar la sesión local.
+- Cuidado con `pkill -f patrón` escrito en la línea de `ssh`: el patrón también coincide con el shell remoto que
+  ejecuta esa línea y lo mata (código 255). Enviar un archivo (`deadman_restart.sh`) y excluir el propio PID.

@@ -40,7 +40,8 @@ function Invoke-Api([string]$Method, [string]$Url, [string]$Body) {
         $resp = $_.Exception.Response
         if ($null -eq $resp) { throw }
         $text = ''
-        try { $sr = New-Object IO.StreamReader($resp.GetResponseStream()); $text = $sr.ReadToEnd(); $sr.Close() } catch { }
+        try { $s = $resp.GetResponseStream(); try { $s.Position = 0 } catch { }; $sr = New-Object IO.StreamReader($s); $text = $sr.ReadToEnd(); $sr.Close() } catch { }
+        if (-not $text) { $text = "$($_.ErrorDetails)" }          # 5.1 often consumes the stream: the message is kept here
         return @{ Status = [int]$resp.StatusCode; Text = $text }
     }
 }

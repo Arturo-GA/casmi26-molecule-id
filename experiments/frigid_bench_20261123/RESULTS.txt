@@ -1,0 +1,90 @@
+FRIGID-BENCH - resultados (2026-11-23). Protocolo y adendas en PROTOCOL.txt; todo con las etiquetas en esta PC.
+Pod: casmi-iceval1 (RTX 4090, 06:52-14:30 UTC, 6,80 USD; ver tools/runpod/GASTOS.md).
+
+0. QUE SE PERDIO
+ Esta PC estuvo sin red de ~08:45 a 14:30 UTC y el pod se cerro con lo que no se habia traido:
+  - la corrida principal con NUESTRA huella predicha (variantes top15 y pred05 del protocolo): solo quedaron 287 filas,
+    todas de la variante con la huella verdadera. Las preguntas 1 y 3 del protocolo original quedan SIN responder con
+    nuestra huella; no se repite porque la adenda B mostro una fuente de huella mucho mejor.
+  - las evaluaciones de referencia de ICEBERG sin afinar (banco de isomeros) y las huellas de MIST para las listas E
+    (estas se recalcularon despues en otro pod: experiments/mist_ft_20261123).
+
+1. TECHO DEL DECODIFICADOR (pregunta 2; results/score_frigid_main_partial.json)
+ FRIGID-base con la huella VERDADERA y la formula verdadera, 64 muestras por molecula:
+   productos naturales  n 150  estructura exacta en primer lugar 74,7 % [67,2 ; 81,0]   entre las 10 primeras 76,0 %
+   enveda-180           n 137  97,8 % [93,8 ; 99,3]                                    99,3 %
+ El generador no es el cuello: con una huella buena acierta. (Optimista: son moleculas que existen en bases publicas
+ y FRIGID se preentreno con 230 M de estructuras.)
+
+2. HUELLA POR CONSENSO DE CANDIDATAS (adenda A; results/score_frigid_cand.json; corrida completa, 324 filas)
+ 162 productos naturales reservados con lista del pipeline y la respuesta QUITADA (simulacion de clase 3):
+   maj3  (bits en >= 2 de las 3 primeras)  exacta primera 9,3 % [5,7 ; 14,7]   entre las 10 primeras 14,2 %
+   cand1 (huella de la primera candidata)  exacta primera 1,2 % [0,3 ; 4,4]    entre las 10 primeras 7,4 %
+ Compuertas sobre maj3 (parecido de la primera generada con la huella de ENTRADA):
+   >= 0,7: 13 de 84 (15 %)   >= 0,7 y <= 30 atomos pesados: 6 de 50 (12 %)   >= 0,8: 6 de 60
+ Criterio del protocolo (precision >= 30 % con cobertura >= 5 %): NO cumplido. La regla de consenso se eligio mirando
+ este mismo panel y la respuesta estaba en las bases (vecinas mas parecidas que en una clase 3 real): cota optimista.
+
+3. CODIFICADOR PUBLICO MIST SIN AFINAR (adenda B)
+ 3a. Paridad (pod/mist_parity.py): nuestra featurizacion desde el espectro crudo reproduce las entradas con que se
+     entreno el modelo a 20 ppm: mismos fragmentos en 99,1 % (MassSpecGym, 1.500 filas de test) y 98,3 % (NPLIB1, 819);
+     Tanimoto 0,4394 frente a 0,4392 con sus propias entradas (publican 0,433) y 0,536 frente a 0,537. A 15 y 10 ppm
+     la coincidencia cae a 86 % y 73 %: el modelo se entreno con 20 ppm.
+ 3b. B1 - parecido de la huella con la verdadera, bits con p >= 0,187, formula verdadera (results/score_mist_ppm20.json):
+                                 productos naturales (n 212)   enveda-180 reservadas (n 746)
+       mist_msg_aug, por espectro        0,772                        0,368
+       mist_msg_aug, fusionado           0,749                        0,338
+       mist_canopus_aug, por espectro    0,575                        0,314
+       promedio de ambos                 0,712                        0,365
+       nuestro modelo HR (p >= 0,5)      0,326                        0,313
+ 3c. MEMORIA, NO TRANSFERENCIA (mist_seen.py; results/mist_seen.json). 86 % de los productos naturales de ejemplo
+     tienen espectros reales en el entrenamiento de MassSpecGym:
+       en MassSpecGym train (n 183)                         0,808   (77 % con parecido >= 0,7)
+       fuera, con vecina de entrenamiento >= 0,7 (n 6)       0,683
+       fuera, vecina 0,5-0,7 (n 10)                          0,528
+       fuera, vecina < 0,5 (n 13)                            0,492
+       enveda-180: ninguna en MassSpecGym                    0,358 (vecina < 0,5, n 701) / 0,522 (vecina 0,5-0,7, n 45)
+     CORREGIDO 15:45 UTC: aqui escribi que, como ningun lider del test visible esta en MassSpecGym, el test no es
+     como los ejemplos. Es invalido: el test.parquet visible son filas de enveda-180 de train (COMPETITION.md; las
+     400 moleculas tienen espectros identicos en train). Que parte del test OCULTO esta en MassSpecGym queda abierto:
+     los ejemplos del anfitrion («lo mas parecido al test») lo estan en un 86 %.
+ 3d. B2 - combinacion con el consenso (162 productos naturales con lista; regresion logistica cruzada en 2 mitades):
+       consenso >= 2 de 3                     0,545
+       MIST solo (umbral 0,187)               0,752   (+0,207 [+0,165 ; +0,247])
+       regresion consenso + MIST              0,749   (+0,204 [+0,170 ; +0,238]); coeficientes: cuenta 0,83, msg 0,80, canopus 0,03
+       regresion solo MIST                    0,767
+     El criterio B2 se cumple en la letra, pero por memoria: en este panel el consenso no anade nada a MIST. La
+     generacion B3 con la huella combinada NO se corrio (el pod se cerro) y en este panel no mediria el caso que
+     importa (moleculas nuevas).
+ 3e. MIST COMO VOTANTE sobre listas (mist_rank_score.py; coseno entre probabilidades y bits de cada candidata, leido
+     con la formula de la candidata):
+       Isomeros de posicion (banco I, ~22 senuelos; azar 4-5 %):
+         productos naturales  87,7 % (en MassSpecGym 91,8 %; FUERA 62,1 %, n 29)     ICEBERG tims_ft3: 11,8 %
+         enveda-180           33,0 %                                                 ICEBERG tims_ft3: 42,0 %
+       Listas R10 (512; Orbitrap; ninguna respuesta en MassSpecGym): MIST solo acierta 45,6 % de las listas con
+         respuesta; fusion con lider fijo (N 10, w 0,5) +0,0095 [+0,0057 ; +0,0134], 49 suben / 17 bajan; fusion libre
+         +0,0143, lideres +9/-4; regla de cambio de lider (mejor de las 10 primeras con ventaja >= 0,2): 101 cambios,
+         21 ganados / 5 perdidos; con ventaja >= 0,1: 184 cambios, 28 / 24.
+       Listas limpias de enveda-180 (2.000; timsTOF; ninguna en MassSpecGym; recalculadas en MIST-FT): MIST solo 47,7 %
+         (lider del kit 52,8 %); lider fijo +0,0136 [+0,0110 ; +0,0163]; libre +0,0319, lideres +102/-29; ventaja >= 0,2:
+         189 cambios, 115 / 22.
+       Panel de productos naturales (208; MEMORIA): lider fijo +0,024; ventaja >= 0,1: 58 cambios, 47 / 1. En las 29 que
+         no estan en MassSpecGym: sin ganancia (+1/-1).
+       «Test visible» (listas de la base 0,479): MIST prefiere al lider en 42 %; con ventaja >= 0,2 cambiaria 18 de
+         400 lideres. OJO: son moleculas de enveda-180 que todos los modelos del pipeline vieron al entrenar; no es
+         una sonda del test oculto.
+
+4. LECTURA
+ - El generador sirve si la huella es buena; ni nuestra huella (0,33) ni el consenso de candidatas (0,55, optimista)
+   alcanzan. Con MIST sin afinar en regimen no visto (0,37-0,55) el acierto esperado de FRIGID es de pocos puntos
+   (su articulo: 0-10 % por debajo de 0,75 de parecido).
+ - MIST es una senal independiente real en timsTOF aun sin adaptar (corrige lideres de listas de moleculas que nunca
+   vio). El 0,77 de los ejemplos es en gran parte memoria; si describe o no el test oculto depende de cuantas de sus
+   moleculas esten en MassSpecGym, que no se puede saber en local (los ejemplos: 86 %).
+ - Los ejemplos de productos naturales no sirven para medir modelos preentrenados con bibliotecas publicas.
+
+5. DECISION
+ - La insercion de candidatas generadas queda supeditada a una huella mejor.
+ - Siguiente paso: afinar MIST con los espectros timsTOF de la competencia sin dejar de ver MassSpecGym
+   (experiments/mist_ft_20261123) y medirlo como votante; el efecto en el test solo lo decide un par en el leaderboard
+   (R10 fallo el signo de cuatro capas).
