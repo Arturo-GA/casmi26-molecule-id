@@ -1,0 +1,36 @@
+{
+ "slug": "jarturo/casmi26-c-ice-safe-0501",
+ "pages": 1,
+ "columns_ok": true,
+ "rows": 400,
+ "unique_ids": 400,
+ "ids_equal_sample": true,
+ "empty_lists": 0,
+ "max_candidates": 25,
+ "identical_rows_vs_control": 390,
+ "same_candidate_sets": 400,
+ "same_leader": 400,
+ "fm_tail_report.json": {
+  "mode": "safe",
+  "w": 0.5,
+  "topn": 10,
+  "ckpt": "tims_ft3",
+  "score_n": 10,
+  "pipe": false,
+  "applied": true,
+  "gpu": "0",
+  "tims_scored": 508,
+  "rows": 400,
+  "lists_changed": 11,
+  "leaders_changed": 0,
+  "seconds": 53.7
+ },
+ "input_equals_control_before_npx": 400,
+ "csv_sha256": "fda9c79e56809f793f28781fb258cf8272fe3f01f46ead67c90abb1c718f9aaa",
+ "run_seconds": 2132.2,
+ "log_lines": [
+  "[apex-extlib] compliance: excluded_rows=117",
+  "ice_rerank: ICE predicted 508/508 candidates (tims_ft3) in 40s",
+  "FM_TAIL {\"mode\": \"safe\", \"w\": 0.5, \"topn\": 10, \"ckpt\": \"tims_ft3\", \"score_n\": 10, \"pipe\": false, \"applied\": true, \"gpu\": \"0\", \"tims_scored\": 508, \"rows\": 400, \"lists_changed\": 11, \"leaders_changed\": 0, \"seconds\": 53.7}"
+ ]
+}
