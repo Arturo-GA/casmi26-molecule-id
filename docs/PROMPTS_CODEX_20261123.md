@@ -109,8 +109,9 @@ sin push. No abrir reservas selladas.
 Contexto. Repo C:\Kaggle\CASMI 2026. La reejecución de la base pública 0.501 en Kaggle tarda ~5 h 20 min por 400
 moléculas y la cuenta tiene 30 h de GPU por semana y 2 sesiones a la vez. Para validar reglas de líder hacen falta
 bancos de más de mil moléculas con las listas reales (ver Prompt 1). Arturo tiene saldo en RunPod (15 USD) y pide
-usarlo con eficiencia. Claude dejó una referencia de la API y un cliente mínimo sin probar contra la API real en
-tools/runpod/ (README.md, rp.py); en esta máquina no hay clave de RunPod configurada para Claude.
+usarlo con eficiencia. El acceso ya existe en esta PC (credencial cifrada que tú configuraste). Claude adaptó tus
+scripts a este proyecto en tools/runpod/ (README.md, pod.ps1, transport.ps1), probados solo en modo de ensayo.
+No hay presupuesto fijado: se le pide a Arturo antes de alquilar.
 
 Objetivo. Poder correr la base 0.501, sin cambios de ranking, sobre un panel arbitrario en un pod de RunPod, medir
 tiempo y costo por molécula, y dejar el procedimiento repetible.
@@ -135,7 +136,8 @@ Qué hacer.
    Termina el pod al acabar y verifica en la API que no queda ninguno en marcha ni volumen cobrando.
 
 Entregables. Carpeta nueva experiments/codex_runpod_0501/ con PROTOCOL.txt, RUNBOOK.md (comandos exactos),
-COSTS.txt (gasto real por fase) y las salidas. Mejora tools/runpod/ si hace falta, sin romper su modo de ensayo.
+COSTS.txt (gasto real por fase) y las salidas. Usa tools/runpod/pod.ps1 y transport.ps1 (nombres casmi-...);
+si los mejoras, conserva el modo de ensayo y la comprobación del nombre antes de borrar.
 
 Reglas. Ningún gasto sin autorización explícita de Arturo en el momento. Sin envíos a la competencia. No tocar las
 carpetas de Claude. No abrir reservas selladas. Nada de NIST. Informar fallos tal cual.
