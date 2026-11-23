@@ -1,0 +1,45 @@
+ICE-FT - resultados (2026-11-23). Protocolo en PROTOCOL.txt; etiquetas solo en esta PC.
+Pod: casmi-iceft1 (RTX 3090, 06:33-21:06 UTC, compartido desde las 14:50 con MIST-FT y FRIGID; ver tools/runpod/GASTOS.md).
+
+0. QUE SE CORRIO Y EN QUE SE APARTO DEL PROTOCOLO
+ - F0 (humo y calibracion, pod casmi-iceft0): la cadena datos -> arboles del generador -> objetivos -> entrenamiento
+   corre; con K = 64 picos y raiz cuadrada el checkpoint publico da perdida 0,184 (tims_ft3) y 0,183 (tims_ft2) en mi
+   pliegue de prueba y el modelo sin afinar 0,494.
+ - DESVIO 1: no se hizo el afinado limpio solo con enveda-180 (F1). Tras ver que el ICEBERG publico afinado en timsTOF
+   casi no distingue isomeros en productos naturales (11,8 %), se paso directamente al diseno de la fase 2: afinado
+   MIXTO con los espectros timsTOF de enveda-180 y los de bibliotecas publicas del archivo de entrenamiento (QTOF y
+   Orbitrap, ricos en productos naturales), partiendo del modelo de intensidades sin afinar de MassSpecGym.
+ - DESVIO 2: el punto propio se evaluo en el banco de isomeros (I) y en el panel de productos naturales (B), pero NO
+   en las 2.000 listas limpias de enveda-180 (E), que era la lectura principal del protocolo; el tiempo de GPU se
+   dedico a MIST-FT. La referencia sin afinar en el banco de isomeros tampoco se corrio (se detuvo a mano).
+ - Datos del afinado mixto: 871.058 espectros de 196.842 moleculas (enveda-180 607.664; bibliotecas 262.621);
+   entrenamiento 684.882, validacion 13.464, reserva 172.712 espectros (33.033 moleculas; cero claves y cero
+   andamios compartidos). Arboles del generador msg_all: 12 partes de enveda-180 y 8 de bibliotecas.
+ - Entrenamiento: 14 epocas (10.702 pasos por epoca, lote 64 x acumulacion 4), ~27 min por epoca con la GPU libre y
+   hasta ~59 min compartida. Perdida de validacion (coseno, bins de 0,1 Da): 0,352 -> 0,331 -> 0,320 -> 0,314 ->
+   0,306 -> 0,302 -> 0,299 -> 0,296 -> 0,294 -> ... -> 0,2866 (ultima epoca = mejor). Perdida en la reserva: 0,3123.
+
+1. BANCO DE ISOMEROS (I): la estructura verdadera entre ~22 isomeros de posicion (azar 4-5 %)
+                                         enveda-180 (800)     productos naturales (229)
+   ICEBERG publico tims_ft3                  42,0 %                 11,8 %      (vio estas moleculas: cota optimista en enveda-180)
+   propio, epoca 8                           32,6 %                 18,8 %
+   propio, final (epoca 13)                  32,8 %                 16,2 %
+   MIST sin afinar (experiments/mist_ft)     33,0 %                 87,7 %      (62 % en los 29 fuera de MassSpecGym)
+   MIST afinado, mezcla M050                 46,6 %                 88,7 %      (62 %)
+   El afinado propio es la medida LIMPIA de ICEBERG en timsTOF para moleculas no vistas: 33 % en enveda-180. En
+   productos naturales el afinado mixto sube de 12 % a 16-19 %, lejos de MIST.
+
+2. PANEL DE PRODUCTOS NATURALES (B, 208 listas del kit; MRR base 0,6286), fusion de cola con lider fijo (N 10, w 0,5)
+   propio final      +0,0073 [+0,0006 ; +0,0143]   30 suben / 19 bajan     solo: 36,9 % en primer lugar
+   tims_ft3          +0,0070 [-0,0005 ; +0,0142]   31 / 20                 solo: 34,0 %
+   Con lider libre: propio +0,0025 (1 lider ganado / 3 perdidos); tims_ft3 +0,0142 (6 / 3).
+
+3. LECTURA Y DECISION
+ - La cadena de afinado propia funciona y da un checkpoint independiente y limpio; el mixto conserva algo mas de
+   productos naturales que el afinado publico, pero como votante de cola rinde lo mismo (+0,007) y como discriminador
+   de isomeros queda muy por debajo del codificador MIST.
+ - En el leaderboard, la capa de cola con ICEBERG (FM-TAIL) dio 0,502 frente a 0,505: sin ganancia medible.
+ - Decision: ICE-FT NO se adopta ni se apila; la linea de simuladores de espectros queda cerrada salvo que haga
+   falta un segundo votante independiente de MIST. El checkpoint queda en results/run1/best_latest.ckpt (local, no
+   versionado) con sus registros (iceft_logs.tgz, last_logs.tgz).
+ - Pendiente si se retomara: la lectura en las listas E y un afinado solo-timsTOF como control.

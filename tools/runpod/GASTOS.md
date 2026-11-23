@@ -11,8 +11,9 @@ su propia autorización y no se cuentan aquí.
 | 2026-11-23 03:13:09 – 03:38:00 | `casmi-iceft0` | RTX A5000 24 GB, Secure, disco 60 GB | 24 min 51 s | 0,27 | **0,11 USD** | [ICE-FT, humo y calibración](../../experiments/ice_ft_own_20261123/PROTOCOL.txt) |
 | 2026-11-23 06:52:28 – 14:30:38 | `casmi-iceval1` | RTX 4090 24 GB, Secure, disco 40 GB | 7 h 38 min | 0,89 | **6,80 USD** | [banco FRIGID](../../experiments/frigid_bench_20261123/PROTOCOL.txt), evaluaciones de ICE-FT y MIST sin afinar. Plazo 11:28 UTC; esta PC estuvo sin red de ~08:45 a 14:30 y el guardián no pudo cerrarlo hasta entonces (≈2,7 USD de más) |
 | 2026-11-23 16:08:56 – 16:11 (cierre propio; recibo 16:12:05) | `casmi-dmtest1` | RTX 4090 24 GB, Secure, disco 20 GB | 3 min | 0,89 | **0,05 USD** | Prueba del apagado propio: el pod se terminó a sí mismo 75 s después de armarlo |
+| 2026-11-23 06:33:22 – 21:06:28 | `casmi-iceft1` | RTX 3090 24 GB, Secure, disco 80 GB | 14 h 33 min | 0,50 | **7,28 USD** | [ICE-FT](../../experiments/ice_ft_own_20261123/RESULTS.txt) (afinado mixto de ICEBERG, 14 épocas), [MIST-FT](../../experiments/mist_ft_20261123/RESULTS.txt) (dos brazos, mezclas y bancos), votante sobre el panel R10b y [FRIGID adenda C](../../experiments/frigid_bench_20261123/RESULTS.txt). Cierre desde esta PC con todo traído; el apagado propio estaba armado para 12 min después |
 
-**Acumulado cerrado: 7,20 USD de 150.** En marcha: `casmi-iceft1` (RTX 3090, 0,50 USD/h desde 06:33:22 UTC; afinado mixto de ICEBERG y, desde 14:50, afinado de MIST), plazo del guardián 20:19 UTC y apagado propio del pod a las 21:30 UTC.
+**Acumulado cerrado: 14,48 USD de 150.** Sin pods encendidos al 2026-11-23 21:06 UTC.
 
 ## Lo aprendido en el primer uso real
 
