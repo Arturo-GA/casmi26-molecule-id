@@ -73,3 +73,22 @@ ADENDA B (2026-11-23 08:14 UTC) - codificador publico MIST como fuente de huella
  Criterio: MIST se adopta como fuente de huella si B2 se cumple; si su Tanimoto solo es < 0,30 en productos naturales
  y la combinacion no mejora, se cierra y queda como opcion afinarlo con espectros timsTOF propios.
  Presupuesto: el mismo pod, CPU para MIST; tope adicional 4 USD.
+
+ADENDA C (2026-11-23 16:52 UTC) - FRIGID con las huellas del MIST afinado. Escrita ANTES de generar.
+ Por que: la clase 3 (~39 % del test segun los sondeos del foro) solo se alcanza generando. El techo del decodificador
+ es 75-98 % con la huella verdadera; lo que faltaba era la huella. MIST-FT (experiments/mist_ft_20261123) da en
+ moleculas NO vistas de enveda-180 un parecido de 0,48 (mezcla M050) y 0,53 (afinado M), frente a 0,31-0,37 antes.
+ Datos: las mismas 300 moleculas reservadas de la corrida principal (150 productos naturales + 150 enveda-180) que
+ tengan lectura de MIST (aducto positivo), todas fuera del entrenamiento del afinado (reserva por andamio). Formula
+ verdadera, como en el resto del banco.
+ Variantes: m050 y m100 = bits de la huella de M050 y de M, tomando los K mas probables con K = suma de
+ probabilidades redondeada. Orden de trabajo: m050 enveda-180, m050 productos naturales, m100 igual.
+ Lectura: enveda-180 reservadas es el sustituto de clase 3 (moleculas que ningun modelo vio; quimica distinta de la
+ del test). Los productos naturales de ejemplo estan en MassSpecGym en un 86 % (clase 1, memoria): se informan aparte
+ «en MassSpecGym / fuera» y NO miden clase 3.
+ Metrica: estructura exacta primera / entre las 10 primeras; compuertas por parecido de la primera generada con la
+ huella de entrada y por atomos pesados, como en el protocolo original.
+ Criterio (fijado antes): prometedor si en enveda-180 reservadas alguna compuerta da precision >= 30 % con cobertura
+ >= 10 %; entonces se disena la insercion en el segundo puesto para listas donde MIST no reconoce a ninguna candidata.
+ Si la primera generada acierta < 3 % sin compuerta y ninguna compuerta llega a 15 %, la generacion se cierra.
+ Presupuesto: el pod ya encendido (GPU compartida); tope adicional 2 USD.
