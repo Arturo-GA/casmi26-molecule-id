@@ -97,3 +97,49 @@ Pod: casmi-iceft1 (RTX 3090 compartida con el afinado de ICEBERG; no habia capac
  - No hay banco local de productos naturales nuevos en timsTOF con listas del pipeline completo: R10 es Orbitrap, E
    son listas del kit sobre quimica de cribado, y el leaderboard publico son ~130 moleculas (un lider = 0,004-0,008).
  - Modo negativo sin cubrir. Las moleculas con solo espectros negativos quedan como estaban.
+
+7. PANEL EXTERNO R10b DE CODEX: LISTAS REALES DE LA BASE 0,501 (anadido 2026-11-23 18:15 UTC; adenda R10b del protocolo)
+ Panel (experiments/r10b_external_np_0501, solo lectura): 1.312 moleculas externas (512 de R10 + 800 nuevas; 222
+ anotadas como producto natural), espectros Orbitrap de bibliotecas publicas, NINGUNA en MassSpecGym ni NPLIB1
+ (comprobado con tres claves). Listas finales de la base publica 0,501 corrida por Codex en RunPod. Mi lectura de la
+ base coincide con la suya: MRR 0,69075, 810 lideres correctos.
+ a. Las reglas TAL COMO SE SUBIERON a Kaggle (sin proteccion), M050:
+      cambio de lider margen 0,2 + cola   -0,0163 [-0,0290 ; -0,0042]   67 lideres ganados / 125 perdidos
+      cambio de lider margen 0,1 + cola   -0,0396 [-0,0544 ; -0,0245]   88 / 206
+      cambio de lider margen 0,3          -0,0076 [-0,0165 ; +0,0012]   43 / 71
+      solo cola (lider fijo)              +0,0076 [+0,0053 ; +0,0098]
+    Contradice lo medido en E (listas del kit) y A (base 0,479): con la base 0,501 el lider acierta mucho mas
+    (R10: 326 de 512 frente a 183) y el votante solo (38 % en primer lugar) es peor que ese lider.
+ b. Donde se pierde (margen 0,2, 293 cambios): 87 de las 125 perdidas son lideres SIN evidencia neuronal, es decir
+    insertados por una capa posterior (la de biblioteca espectral): 4 ganados / 87 perdidos. Con lider que si tiene
+    evidencia: 63 ganados / 38 perdidos; con lider = primero del ranker principal: 34 / 5.
+ c. Proteccion definida con archivos que el notebook escribe (submission_pre_apex_extlib.csv). Q2 = no tocar al lider
+    que no estaba en la lista antes de la capa de biblioteca (238 listas; esos lideres aciertan 90 %; los demas 55 %).
+    Eleccion en la mitad de calibracion de Codex (328 listas), lectura en confirmacion (984, andamios disjuntos):
+                                   calibracion                      confirmacion
+      Q2 + margen 0,3 + cola    +0,0094 [-0,0032 ; +0,0236]      +0,0214 [+0,0128 ; +0,0303]   34 ganados / 11 perdidos
+      Q2 + margen 0,2 + cola    +0,0041 [-0,0132 ; +0,0222]      +0,0240 [+0,0127 ; +0,0359]   52 / 26
+      Q2 + margen 0,1 + cola    -0,0052                          +0,0141 [-0,0004 ; +0,0280]   65 / 59
+      Q1 + margen 0,3 + cola    +0,0088                          +0,0180 [+0,0105 ; +0,0257]   24 / 7
+    Elegida por calibracion: Q2 con margen 0,3. La confirmacion no es ciega para la idea de proteger (el desglose de
+    b mezclo las dos mitades); si lo es para la eleccion entre Q1-Q3 y el margen.
+ d. La CELDA corregida, corrida de punta a punta en el pod sobre las 1.312 listas (salida identica a lo calculado en
+    local en 1.312 de 1.312), medida con las etiquetas:
+                                              margen 0,3                              margen 0,2
+      todo el panel (1.312)           +0,0184 [+0,0111 ; +0,0259]  810 -> 835   +0,0190 [+0,0097 ; +0,0287]  810 -> 835
+      nuevas (800)                    +0,0230 [+0,0128 ; +0,0335]               +0,0281 [+0,0146 ; +0,0419]
+      R10 (512)                       +0,0112 [+0,0012 ; +0,0218]               +0,0049 [-0,0071 ; +0,0171]
+      productos naturales (222)       -0,0046 [-0,0173 ; +0,0077]  158 -> 157   -0,0137 [-0,0287 ; +0,0006]  158 -> 154
+      no anotadas como PN (1.090)     +0,0231 [+0,0148 ; +0,0317]               +0,0257 [+0,0144 ; +0,0366]
+ e. Por checkpoint (Q2 + cola; calibracion | confirmacion): Z margen 0,3 +0,0148 | +0,0220; M050 +0,0094 | +0,0214;
+    M075 +0,0026 | +0,0160; M -0,0021 | +0,0114. En este panel (Orbitrap) el publico sin afinar es igual o mejor.
+ f. LECTURA
+    - Las dos sondas que se subieron a Kaggle a las 16:41 UTC (sin proteccion) NO deben enviarse: sobre la misma base
+      pierden. No se envio nada.
+    - Con la proteccion la regla suma +0,018 en el panel, pero NO en las moleculas anotadas como producto natural
+      (-0,005 con margen 0,3; -0,014 con 0,2): ahi el lider de la base acierta 71 % y el votante casi nunca lo mejora.
+      El test es de productos naturales medidos en otro instrumento: mi estimacion anterior (+0,007 a +0,03) era
+      optimista; con lo de hoy la expectativa razonable va de ligeramente negativo a +0,02.
+    - Notebooks corregidos construidos (kernel_c_0501_mist_q2s03 y _q2s02); NO subidos: Kaggle rechaza la subida
+      mientras los dos anteriores ocupen los dos cupos de GPU en cola, y la variante corregida necesita el visto bueno
+      de Arturo.

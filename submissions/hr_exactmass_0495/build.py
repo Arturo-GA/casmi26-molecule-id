@@ -69,6 +69,7 @@ def main():
     ap.add_argument('--mist-margin', type=float, default=0.2, help='probe: score advantage over the leader needed to take the lead (swap modes)')
     ap.add_argument('--mist-tau', type=float, default=0.0, help='probe: minimum score of the challenger (swap modes)')
     ap.add_argument('--mist-ckpt', default='mist_ft.pt', help='probe: checkpoint file inside the MIST dataset')
+    ap.add_argument('--mist-protect', default='Q2', choices=['none', 'Q1', 'Q2'], help='probe: leaders the voter may not challenge (Q2 = inserted by the spectral-library layer; Q1 = changed by it)')
     ap.add_argument('--mist-pos', default='end', choices=['pre_npx', 'end'], help='probe: last (default: the control list is the input) or before the NPX/E180X layers')
     args = ap.parse_args()
     SRC = PUBLIC / BASES[args.base][0]
@@ -208,6 +209,9 @@ def main():
         assert mc.count(line) == 1 and mc.count(line2) == 1
         mc = mc.replace(line, f"MIST_MODE, MIST_W, MIST_TOPN, MIST_MARGIN, MIST_TAU = {args.mist!r}, {args.mist_w!r}, {int(args.mist_topn)!r}, {args.mist_margin!r}, {args.mist_tau!r}")
         mc = mc.replace(line2, f"MIST_CKPT, MIST_BUDGET_S = {args.mist_ckpt!r}, 1500")
+        line3 = "MIST_PROTECT = 'Q2'"
+        assert mc.count(line3) == 1
+        mc = mc.replace(line3, f"MIST_PROTECT = {args.mist_protect!r}")
         compile(mc, 'mist_cell', 'exec')
         mist_cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': mc}
         anchor = '# ===== ours: NPX - learned natural-product likeness'
@@ -257,7 +261,7 @@ def main():
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, cells=len(cells), run_cell=i_run + 2,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)

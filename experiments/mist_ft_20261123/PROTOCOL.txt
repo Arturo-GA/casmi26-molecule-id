@@ -70,3 +70,27 @@ CORRECCION (2026-11-23 15:45 UTC, despues de entrenar el brazo M; el texto de ar
  enveda-180) pesan los productos naturales reservados, vistos y no vistos por MassSpecGym, y R10; el banco C no cuenta.
  Se anade, despues de ver el olvido del brazo M en MassSpecGym (0,433 -> 0,371), la mezcla de pesos publico/afinado
  (alfa 0,25 / 0,5 / 0,75): analisis no previsto en el protocolo, declarado como tal.
+
+ADENDA R10b (2026-11-23 17:58 UTC) - el votante sobre las listas reales de la base 0,501 (panel externo de Codex)
+ Que cambio: Codex termino R10b (experiments/r10b_external_np_0501, solo lectura): 1.312 moleculas externas (512 de
+ R10 + 800 nuevas, 136 productos naturales), ninguna en MassSpecGym ni NPLIB1 (comprobado), con las listas FINALES de
+ la base publica 0,501 corrida en RunPod y sus archivos intermedios. Es el primer banco con la base que se envia.
+ Ya visto ANTES de escribir esto (no es ciego): con M050 y las reglas tal cual se subieron a Kaggle, el cambio de lider
+ PIERDE: margen 0,2 -0,016 [-0,029 ; -0,004] (67 ganados / 125 perdidos), margen 0,1 -0,040, margen 0,3 -0,008; la cola
+ con lider fijo SUMA +0,0076 [+0,0053 ; +0,0098]. Desglose visto (margen 0,2, todo el panel): 87 de las 125 perdidas
+ son lideres sin evidencia neuronal (insertados por una capa posterior, tipicamente la de biblioteca espectral); con
+ lider = primero del ranker principal, 34 ganados / 5 perdidos.
+ Hipotesis: el votante solo debe retar a lideres que vienen de los rankers; los que pone la capa de biblioteca son la
+ clase 1 del test (~16 %) y casi siempre aciertan.
+ Reglas de proteccion a comparar, definidas SOLO con archivos que el notebook escribe en su carpeta de trabajo:
+   Q0  sin proteccion (lo subido).
+   Q1  no tocar si el lider final difiere del lider de submission_pre_apex_extlib.csv (lo cambio la capa de biblioteca
+       o una posterior).
+   Q2  no tocar si el lider final no estaba en la lista de submission_pre_apex_extlib.csv (insertado).
+   Q3  no tocar si el lider final difiere del lider de submission_pre_n035net.csv (antes de la red N-1c).
+ Procedimiento: elegir regla y margen (0,1 / 0,2 / 0,3) en la mitad de CALIBRACION de Codex (328 listas) por MRR
+ pareado; leer la elegida en CONFIRMACION (984 listas, andamios disjuntos). Aviso: el desglose de arriba mezclo ambas
+ mitades, asi que la confirmacion no es ciega para la idea general, solo para la eleccion entre Q1-Q3 y el margen.
+ Criterio para cambiar las sondas antes del envio: la regla elegida debe dar en confirmacion un cambio de lider con
+ delta >= 0 e intervalo que no sea claramente negativo, y mas ganados que perdidos. Si ninguna lo cumple, se envia solo
+ la cola (lider fijo) y se informa a Arturo.

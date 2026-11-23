@@ -7,6 +7,12 @@
 #        'swap'  = only the leader may change: the voter's best of the first N takes the lead when it beats the
 #                  leader's score by MIST_MARGIN (and reaches MIST_TAU); nothing else moves;
 #        'swap+safe' = both, 'free' = the fusion over the whole window.
+# Protection (MIST_PROTECT): the voter may only challenge leaders that come from the rankers. 'Q2' keeps every leader
+# that was NOT in the list before the external spectral-library layer (submission_pre_apex_extlib.csv), i.e. a leader
+# that layer inserted; 'Q1' keeps every leader that differs from the leader before that layer. On 1,312 external
+# molecules with the real lists of this base, unprotected swaps lost (67 leaders gained / 125 lost) and 87 of the 125
+# were leaders of that kind. A protected list still gets the tail re-ordering. If the stage file is missing, every
+# leader is kept.
 # The candidate sets never change. Any failure, or running out of the time budget, leaves the remaining lists (or the
 # whole file) exactly as they were; the layers after this cell then run on it.
 import glob as _g
@@ -19,10 +25,11 @@ from pathlib import Path as _P
 
 MIST_MODE, MIST_W, MIST_TOPN, MIST_MARGIN, MIST_TAU = 'safe', 0.5, 10, 0.2, 0.0
 MIST_CKPT, MIST_BUDGET_S = 'mist_ft.pt', 1500
+MIST_PROTECT = 'Q2'
 MIST_WORK = _os.environ.get('MIST_WORKING_DIR', '/kaggle/working')
 MIST_INPUT = _os.environ.get('MIST_INPUT_DIR', '/kaggle/input')
 _t0 = _time.time()
-_rep = dict(mode=MIST_MODE, w=MIST_W, topn=MIST_TOPN, margin=MIST_MARGIN, tau=MIST_TAU, ckpt=MIST_CKPT, applied=False)
+_rep = dict(mode=MIST_MODE, w=MIST_W, topn=MIST_TOPN, margin=MIST_MARGIN, tau=MIST_TAU, ckpt=MIST_CKPT, protect=MIST_PROTECT, applied=False)
 
 
 def _mist_order(v, n, w, mode, margin, tau):
@@ -78,7 +85,15 @@ try:
     assert _tests, 'competition test.parquet not found'
     _t = _pd.read_parquet(_tests[0], columns=['molecule_id', 'adduct', 'precursor_mz', 'ms2_mzs', 'ms2_normalized_intensities'])
     _by = {m: list(zip(g.adduct, g.precursor_mz, g.ms2_mzs, g.ms2_normalized_intensities)) for m, g in _t.groupby('molecule_id', sort=False)}
-    _new, _scored, _changed, _lead, _skipped, _err = [], 0, 0, 0, 0, 0
+    assert MIST_PROTECT in ('none', 'Q1', 'Q2')
+    _pre = None
+    if MIST_PROTECT != 'none':
+        _pf = _P(MIST_WORK) / 'submission_pre_apex_extlib.csv'
+        if _pf.exists():
+            _pd0 = _pd.read_csv(_pf, dtype=str, keep_default_na=False)
+            _pre = {m: s.split(';') for m, s in zip(_pd0.molecule_id, _pd0.smiles)}
+        _rep['stage_file_found'] = _pre is not None
+    _new, _scored, _changed, _lead, _skipped, _err, _prot = [], 0, 0, 0, 0, 0, 0
     for _m, _s in zip(_x.molecule_id, _x.smiles):
         _c = _s.split(';')
         _o = list(range(len(_c)))
@@ -89,7 +104,15 @@ try:
                 _v = _ML.score_candidates(_model, _by[_m], _c[:int(MIST_TOPN)], _dev)
                 if _np.isfinite(_v).sum() >= 2:
                     _scored += 1
-                    _o = _mist_order(list(_v) + [float('nan')] * (len(_c) - len(_v)), MIST_TOPN, MIST_W, MIST_MODE, MIST_MARGIN, MIST_TAU)
+                    _md = MIST_MODE
+                    if MIST_PROTECT != 'none' and 'swap' in MIST_MODE:
+                        _b = None if _pre is None else _pre.get(_m)
+                        _keep = _b is None or (_c[0] not in _b if MIST_PROTECT == 'Q2' else _c[0] != _b[0])
+                        if _keep:                          # the leader stays; the tail may still be re-ordered
+                            _prot += 1
+                            _md = 'safe' if 'safe' in MIST_MODE else None
+                    if _md:
+                        _o = _mist_order(list(_v) + [float('nan')] * (len(_c) - len(_v)), MIST_TOPN, MIST_W, _md, MIST_MARGIN, MIST_TAU)
             except Exception:
                 _err += 1
         _n1 = [_c[i] for i in _o]
@@ -102,7 +125,7 @@ try:
     _sh.copyfile(_sub, _P(MIST_WORK) / 'submission_pre_mist.csv')
     _y.to_csv(_sub, index=False)
     _rep.update(applied=True, device=_dev, rows=int(len(_x)), lists_scored=int(_scored), lists_changed=int(_changed), leaders_changed=int(_lead),
-                skipped_for_time=int(_skipped), errors=int(_err))
+                leaders_protected=int(_prot), skipped_for_time=int(_skipped), errors=int(_err))
 except Exception as _e:
     _rep['error'] = repr(_e)[:600]
 _rep['seconds'] = round(_time.time() - _t0, 1)
