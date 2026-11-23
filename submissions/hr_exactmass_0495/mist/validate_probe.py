@@ -46,6 +46,7 @@ def main():
         'candidate_sets_unchanged': bool((m.smiles.map(lambda x: sorted(x.split(';'))) == m.smiles_ctl.map(lambda x: sorted(x.split(';')))).all()),
         'equals_pod_expectation': bool((m.smiles == m.smiles_exp).all()),
         'leaders_moved_as_expected': int((lead(m.smiles) != lead(m.smiles_ctl)).sum()) == leaders == rep.get('leaders_changed'),
+        'protection_active': rep.get('protect') in ('Q1', 'Q2') and rep.get('stage_file_found') is True,
     }
     info = dict(slug=slug, checks=checks, report=rep, rows_differing_from_pod=int((m.smiles != m.smiles_exp).sum()), leaders_moved=int((lead(m.smiles) != lead(m.smiles_ctl)).sum()),
                 lists_changed=int((m.smiles != m.smiles_ctl).sum()), csv_sha256=hashlib.sha256((d / 'submission.csv').read_bytes()).hexdigest())
@@ -57,7 +58,9 @@ def main():
     cur['notes'][slug.split('/')[-1]] = (f"smoke run v1: cell applied on {rep.get('device')} in {rep.get('seconds')} s, {rep.get('lists_scored')} of 12 real lists scored, "
                                          f"{info['leaders_moved']} leaders moved, {info['lists_changed']} lists re-ordered, candidate sets equal to control c_base_0501_v1, input of the cell "
                                          f"identical to the control's final list, output identical row by row to the same cell run on the pod; csv sha256 {info['csv_sha256'][:16]}; "
-                                         f"local benches (M050, margin 0.2): enveda-180 lists +0.082 [+0.072,+0.092], R10 +0.017 [+0.005,+0.030]")
+                                         f"protection {rep.get('protect')}, {rep.get('leaders_protected')} leaders kept, stage file found {rep.get('stage_file_found')}; "
+                                         f"Codex panel R10b (1312 real lists of base 0.501, same cell end to end): +0.0184 [+0.0111,+0.0259], leaders 810 -> 835; "
+                                         f"natural products there (222): -0.0046 [-0.0173,+0.0077]")
     cur['details'][slug.split('/')[-1]] = info
     OUT.write_text(json.dumps(cur, indent=1, ensure_ascii=False), encoding='utf-8')
     print('VALIDATION PASSED ->', OUT)

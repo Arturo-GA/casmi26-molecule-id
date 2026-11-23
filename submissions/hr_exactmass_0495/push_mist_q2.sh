@@ -1,5 +1,5 @@
 #!/bin/bash
-# MIST-VOTE: push the two CORRECTED probe notebooks (leader protection Q2) as soon as Kaggle has a free batch GPU
+# MIST-VOTE: push the CORRECTED probe notebook(s) (leader protection Q2) as soon as Kaggle has a free batch GPU
 # session. The two unprotected probes pushed at 16:41 UTC hold both sessions while they wait in the queue and the
 # client cannot cancel them. One push per notebook, never repeated after a success; no submission is made here.
 #   bash submissions/hr_exactmass_0495/push_mist_q2.sh
@@ -9,7 +9,8 @@ KG=.venv/Scripts/kaggle.exe
 H=submissions/hr_exactmass_0495
 LOG=$H/push_mist_q2.log
 say() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $*" | tee -a "$LOG"; }
-todo="kernel_c_0501_mist_q2s03 kernel_c_0501_mist_q2s02"
+# Arturo, 2026-11-23 ("Si, solo la 0,3"): only the corrected probe with margin 0.3 is pushed and submitted.
+todo="${1:-kernel_c_0501_mist_q2s03}"
 for i in $(seq 1 84); do                       # every 5 minutes, at most 7 hours
   left=""
   for k in $todo; do
