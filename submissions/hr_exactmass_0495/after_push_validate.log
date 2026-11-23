@@ -1,1 +1,88 @@
 2026-11-23T18:25:07Z waiting for the upload of casmi26-c-mist-q2s03-0501
+2026-11-23T21:27:20Z uploaded; waiting for the run to finish
+2026-11-23T22:40:39Z run COMPLETE; fetching outputs
+{
+ "slug": "jarturo/casmi26-c-mist-q2s03-0501",
+ "pages": 1,
+ "columns_ok": true,
+ "rows": 400,
+ "unique_ids": 400,
+ "ids_equal_sample": true,
+ "empty_lists": 0,
+ "max_candidates": 25,
+ "identical_rows_vs_control": 389,
+ "same_candidate_sets": 400,
+ "same_leader": 398,
+ "mist_vote_report.json": {
+  "mode": "swap+safe",
+  "w": 0.5,
+  "topn": 10,
+  "margin": 0.3,
+  "tau": 0.0,
+  "ckpt": "mist_ft.pt",
+  "protect": "Q2",
+  "applied": true,
+  "stage_file_found": true,
+  "device": "cuda",
+  "rows": 400,
+  "lists_scored": 11,
+  "lists_changed": 11,
+  "leaders_changed": 2,
+  "leaders_protected": 0,
+  "skipped_for_time": 0,
+  "errors": 0,
+  "seconds": 5.7
+ },
+ "mist_input_equals_control_final": 400,
+ "mist_input_rows": 400,
+ "csv_sha256": "2799a19a5b04bc02542e0a2a504ed633c1a2f614525eb9b3fa9a6c815820a451",
+ "run_seconds": 2125.1,
+ "log_lines": [
+  "[apex-extlib] compliance: excluded_rows=117",
+  "MIST_VOTE {\"mode\": \"swap+safe\", \"w\": 0.5, \"topn\": 10, \"margin\": 0.3, \"tau\": 0.0, \"ckpt\": \"mist_ft.pt\", \"protect\": \"Q2\", \"applied\": true, \"stage_file_found\": true, \"device\": \"cuda\", \"rows\": 400, \"lists_scored\": 11, \"lists_changed\": 11, \"lead"
+ ]
+}
+{
+ "slug": "jarturo/casmi26-c-mist-q2s03-0501",
+ "checks": {
+  "columns": true,
+  "rows_400_unique": true,
+  "ids_equal_sample": true,
+  "no_empty_list": true,
+  "at_most_25": true,
+  "cell_applied": true,
+  "cell_no_errors": true,
+  "all_rows_merged": true,
+  "input_is_control_final": true,
+  "candidate_sets_unchanged": true,
+  "equals_pod_expectation": true,
+  "leaders_moved_as_expected": true,
+  "protection_active": true
+ },
+ "report": {
+  "mode": "swap+safe",
+  "w": 0.5,
+  "topn": 10,
+  "margin": 0.3,
+  "tau": 0.0,
+  "ckpt": "mist_ft.pt",
+  "protect": "Q2",
+  "applied": true,
+  "stage_file_found": true,
+  "device": "cuda",
+  "rows": 400,
+  "lists_scored": 11,
+  "lists_changed": 11,
+  "leaders_changed": 2,
+  "leaders_protected": 0,
+  "skipped_for_time": 0,
+  "errors": 0,
+  "seconds": 5.7
+ },
+ "rows_differing_from_pod": 0,
+ "leaders_moved": 2,
+ "lists_changed": 11,
+ "csv_sha256": "2799a19a5b04bc02542e0a2a504ed633c1a2f614525eb9b3fa9a6c815820a451"
+}
+VALIDATION PASSED -> C:\Kaggle\CASMI 2026\experiments\mist_ft_20261123\results\PROBES_VALIDATED.json
+2026-11-23T22:41:01Z validate_probe exit 0 (0 = every check passed and the marker was written)

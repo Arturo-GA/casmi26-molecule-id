@@ -1,0 +1,49 @@
+{
+ "notes": {
+  "casmi26-c-mist-q2s03-0501": "smoke run v1: cell applied on cuda in 5.7 s, 11 of 12 real lists scored, 2 leaders moved, 11 lists re-ordered, candidate sets equal to control c_base_0501_v1, input of the cell identical to the control's final list, output identical row by row to the same cell run on the pod; csv sha256 2799a19a5b04bc02; protection Q2, 0 leaders kept, stage file found True; Codex panel R10b (1312 real lists of base 0.501, same cell end to end): +0.0184 [+0.0111,+0.0259], leaders 810 -> 835; natural products there (222): -0.0046 [-0.0173,+0.0077]"
+ },
+ "details": {
+  "casmi26-c-mist-q2s03-0501": {
+   "slug": "jarturo/casmi26-c-mist-q2s03-0501",
+   "checks": {
+    "columns": true,
+    "rows_400_unique": true,
+    "ids_equal_sample": true,
+    "no_empty_list": true,
+    "at_most_25": true,
+    "cell_applied": true,
+    "cell_no_errors": true,
+    "all_rows_merged": true,
+    "input_is_control_final": true,
+    "candidate_sets_unchanged": true,
+    "equals_pod_expectation": true,
+    "leaders_moved_as_expected": true,
+    "protection_active": true
+   },
+   "report": {
+    "mode": "swap+safe",
+    "w": 0.5,
+    "topn": 10,
+    "margin": 0.3,
+    "tau": 0.0,
+    "ckpt": "mist_ft.pt",
+    "protect": "Q2",
+    "applied": true,
+    "stage_file_found": true,
+    "device": "cuda",
+    "rows": 400,
+    "lists_scored": 11,
+    "lists_changed": 11,
+    "leaders_changed": 2,
+    "leaders_protected": 0,
+    "skipped_for_time": 0,
+    "errors": 0,
+    "seconds": 5.7
+   },
+   "rows_differing_from_pod": 0,
+   "leaders_moved": 2,
+   "lists_changed": 11,
+   "csv_sha256": "2799a19a5b04bc02542e0a2a504ed633c1a2f614525eb9b3fa9a6c815820a451"
+  }
+ }
+}
