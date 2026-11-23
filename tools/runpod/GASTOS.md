@@ -54,3 +54,10 @@ su propia autorización y no se cuentan aquí.
   al trabajo remoto; cortar la sesión local.
 - Cuidado con `pkill -f patrón` escrito en la línea de `ssh`: el patrón también coincide con el shell remoto que
   ejecuta esa línea y lo mata (código 255). Enviar un archivo (`deadman_restart.sh`) y excluir el propio PID.
+- La copia automática de checkpoints (`experiments/ice_ft_own_20261123/auto_pull.sh`) NO copió nada hasta las 16:33
+  UTC: Git Bash reescribe los argumentos que parecen rutas POSIX absolutas (`/workspace/x` pasó a
+  `C:/Program Files/Git/workspace/x`) y `scp` fallaba en silencio dentro del bucle. Corregido con
+  `MSYS_NO_PATHCONV=1`. Lección: mirar `pull.log` y la fecha del archivo traído en la primera vuelta de cualquier
+  bucle de copia, no solo que el bucle siga vivo.
+- [end_when_done.sh](end_when_done.sh): dentro del pod, adelanta la hora del apagado propio a 30 min después de que
+  la cadena escriba su marca de fin, para no pagar un pod ocioso hasta el plazo original.

@@ -3,6 +3,9 @@
 # checkpoint, so a finished or interrupted training is never lost with the pod. Stops when the chain reports the end
 # or the pod is gone.   bash experiments/ice_ft_own_20261123/auto_pull.sh [POD_NAME]
 cd "/c/Kaggle/CASMI 2026" || exit 1
+# Git Bash rewrites arguments that look like absolute POSIX paths ("/workspace/x" -> "C:/Program Files/Git/workspace/x"):
+# until 2026-11-23 16:35 UTC every checkpoint pull of this loop failed for that reason. Switch the rewriting off.
+export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"
 NAME=${1:-casmi-iceft1}
 OUT=experiments/ice_ft_own_20261123/results/run1
 mkdir -p "$OUT"
