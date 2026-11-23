@@ -8,9 +8,12 @@ mist_ft.pt
   The public checkpoint was trained on MassSpecGym plus spectra simulated from unlabelled molecules; by its stated
   provenance no NIST data were used. MassSpecGym and models trained with it are explicitly allowed by the host.
 
-mist_scaled/
-  Model code of coleygroup/MIST (commit 8c03c5d) as vendored in coleygroup/FRIGID (commit 5adba44b), MIT licence,
-  copied unchanged; see mist_scaled/LICENSE.
+mist_scaled__chemistry.py, mist_scaled__form_embedders.py, mist_scaled__transformer_layer.py,
+mist_scaled__modules.py, mist_scaled__scaled_mist.py
+  Model code of coleygroup/MIST (commit 8c03c5d) as vendored in coleygroup/FRIGID (commit 5adba44b,
+  src/mist/models/scaled/), MIT licence. File contents unchanged; the files are stored flat with the prefix
+  `mist_scaled__` because the upload tool skips folders, and mist_lite.py loads them as the package `mist_scaled`.
+  Licence text: mist_scaled__LICENSE.txt.
 
 mist_lite.py
   Our own standalone featurisation and scoring. It re-implements, without their other dependencies, functions of

@@ -7,9 +7,14 @@ K=/workspace/kag
 TAG=$(basename $CK .pt)_${MODE}_${MARGIN}_$S
 mkdir -p $K/input/enveda-casmi26-molecule-id-mass-spectra $K/input/casmi26-mist-ft $K/working_$TAG
 cp /workspace/mist/in/${S}_test.parquet $K/input/enveda-casmi26-molecule-id-mass-spectra/test.parquet
-rm -rf $K/input/casmi26-mist-ft/mist_scaled
-cp -r /workspace/mist/lite/mist_scaled $K/input/casmi26-mist-ft/mist_scaled
-rm -rf $K/input/casmi26-mist-ft/mist_scaled/__pycache__
+rm -rf $K/input/casmi26-mist-ft/mist_scaled $K/input/casmi26-mist-ft/mist_scaled__*.py
+if [ "${FLAT:-0}" = 1 ]; then        # the layout the Kaggle CLI uploads: no folders, the model files next to mist_lite.py
+  for f in chemistry form_embedders transformer_layer modules scaled_mist; do cp /workspace/mist/lite/mist_scaled/$f.py $K/input/casmi26-mist-ft/mist_scaled__$f.py; done
+  TAG=${TAG}_flat; mkdir -p $K/working_$TAG
+else
+  cp -r /workspace/mist/lite/mist_scaled $K/input/casmi26-mist-ft/mist_scaled
+  rm -rf $K/input/casmi26-mist-ft/mist_scaled/__pycache__
+fi
 cp /workspace/mist/lite/mist_lite.py $K/input/casmi26-mist-ft/mist_lite.py
 cp /workspace/mist/out/$(basename $CK) $K/input/casmi26-mist-ft/mist_ft.pt
 cp /workspace/mist/in/${S}_sub.csv $K/working_$TAG/submission.csv

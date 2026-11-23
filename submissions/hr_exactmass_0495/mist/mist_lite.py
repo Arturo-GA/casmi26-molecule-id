@@ -130,9 +130,35 @@ def batch_of(items, device='cpu'):
     return {k: v.to(device) for k, v in dict(form_vec=fv, intens=it, types=ty, ion_vec=io, num_peaks=npk, instruments=torch.zeros(n)).items()}
 
 
+def _scaled_class():
+    """ScaledMIST from the package folder `mist_scaled/` or, when the dataset is flat (the Kaggle CLI skips folders by
+    default), from the same files stored next to this one as `mist_scaled__<module>.py`."""
+    try:
+        from mist_scaled import ScaledMIST
+        return ScaledMIST
+    except ImportError:
+        pass
+    import importlib.util
+    import os
+    import sys
+    import types
+    here = os.path.dirname(os.path.abspath(__file__))
+    pkg = types.ModuleType('mist_scaled')
+    pkg.__path__ = []                      # a package, so the relative imports of its modules resolve
+    pkg.__package__ = 'mist_scaled'
+    sys.modules['mist_scaled'] = pkg
+    for name in ('chemistry', 'form_embedders', 'transformer_layer', 'modules', 'scaled_mist'):
+        spec = importlib.util.spec_from_file_location(f'mist_scaled.{name}', os.path.join(here, f'mist_scaled__{name}.py'))
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        setattr(pkg, name, mod)
+        spec.loader.exec_module(mod)
+    return sys.modules['mist_scaled.scaled_mist'].ScaledMIST
+
+
 def load_model(path, device='cpu'):
     """Checkpoint written by this project: {'config': {'model': {...}}, 'ema_model': state_dict} with plain types only."""
-    from mist_scaled import ScaledMIST
+    ScaledMIST = _scaled_class()
     ck = torch.load(path, map_location='cpu', weights_only=True)
     model = ScaledMIST(**ck['config']['model'])
     model.load_state_dict(ck['ema_model'], strict=True)

@@ -53,7 +53,7 @@ def main():
     rep['identical_rows_vs_control'] = int((m.smiles_new == m.smiles_ctl).sum())
     rep['same_candidate_sets'] = int((m.smiles_new.map(lambda x: sorted(x.split(';'))) == m.smiles_ctl.map(lambda x: sorted(x.split(';')))).sum())
     rep['same_leader'] = int((m.smiles_new.str.split(';').str[0] == m.smiles_ctl.str.split(';').str[0]).sum())
-    for f in ('fm_tail_report.json',):
+    for f in ('fm_tail_report.json', 'mist_vote_report.json'):
         if (dest / f).exists():
             rep[f] = json.loads((dest / f).read_text(encoding='utf-8'))
     pre = [x for x in ('submission_pre_fmtail.csv',) if (dest / x).exists()]
@@ -62,6 +62,11 @@ def main():
         b = pd.read_csv(ctl / 'submission_pre_npx.csv', dtype=str, keep_default_na=False)
         q = a.merge(b, on='molecule_id', suffixes=('_a', '_b'))
         rep['input_equals_control_before_npx'] = int((q.smiles_a == q.smiles_b).sum())
+    if (dest / 'submission_pre_mist.csv').exists():          # the MIST cell is the last one: its input must be the control's final list
+        a = pd.read_csv(dest / 'submission_pre_mist.csv', dtype=str, keep_default_na=False)
+        q = a.merge(c, on='molecule_id', suffixes=('_a', '_b'))
+        rep['mist_input_equals_control_final'] = int((q.smiles_a == q.smiles_b).sum())
+        rep['mist_input_rows'] = int(len(a))
     rep['csv_sha256'] = hashlib.sha256(new.read_bytes()).hexdigest()
     logs = list(dest.glob('casmi26*.log'))
     if logs:
@@ -69,7 +74,7 @@ def main():
             j = json.loads(logs[0].read_text(encoding='utf-8', errors='replace'))
             rep['run_seconds'] = round(j[-1].get('time', 0), 1)
             txt = ''.join(e.get('data', '') for e in j if isinstance(e, dict))
-            rep['log_lines'] = [l[:240] for l in txt.splitlines() if 'FM_TAIL' in l or 'ice_rerank: ICE' in l or 'compliance: excluded' in l]
+            rep['log_lines'] = [l[:240] for l in txt.splitlines() if 'FM_TAIL' in l or 'MIST_VOTE' in l or 'ice_rerank: ICE' in l or 'compliance: excluded' in l]
         except Exception as e:
             rep['log_error'] = repr(e)[:100]
     (dest / 'PROBE_CHECK.json').write_text(json.dumps(rep, indent=1), encoding='utf-8')
