@@ -1,0 +1,106 @@
+GEN-INSERT - protocolo. Escrito el 2026-11-23 a las 22:50 UTC, ANTES de generar o medir nada de este experimento.
+(Lo unico mirado antes: la corrida de la adenda C de frigid_bench_20261123, ya publicada, de la que salen las dos
+observaciones de «PUNTO DE PARTIDA».)
+
+PREGUNTA
+ En ~40 % de las moleculas del leaderboard la respuesta no esta en la lista (clase 3: no figura en las bases). ¿Suma
+ MRR insertar UNA estructura generada (FRIGID condicionado a la huella del MIST afinado) en el segundo puesto de la
+ lista final, con una compuerta que no usa etiquetas y con la formula que el notebook conoceria (la de las candidatas
+ de la lista, no la verdadera)?
+   ganancia: listas donde la respuesta no esta (reales, o simuladas quitando la respuesta: «clase 3 simulada»);
+             cada acierto vale 0,5.
+   coste:    listas con la respuesta en el puesto 2 o mas abajo: baja un puesto (1/r - 1/(r+1)); en el 25 sale.
+             El lider nunca se toca.
+
+PUNTO DE PARTIDA (adenda C, formula VERDADERA, 64 muestras)
+ - enveda-180 reservadas (138): exacta primera 9,4 % con la huella M050 y 18,8 % con la del afinado completo;
+   productos naturales fuera de MassSpecGym (22): 1 de 22.
+ - Cuando la estructura correcta aparece entre las generadas casi siempre queda primera (M050: 13,0 % en cualquier
+   puesto frente a 9,4 % primera; afinado completo 23,2 % frente a 18,8 %), y solo ~9 de las ~50 estructuras
+   distintas por molecula salen con la formula pedida. El cuello parece ser el muestreo, no el orden: por eso se mide
+   tambien con mas muestras.
+
+DATOS (solo lectura; etiquetas solo en esta PC)
+ R = panel externo R10b de Codex (experiments/r10b_external_np_0501): 1.312 moleculas fuera de MassSpecGym, espectros
+     Orbitrap, listas finales reales de la base publica 0,501 (MRR 0,69075). Huellas MIST por (molecula, formula de
+     candidata) ya calculadas: experiments/mist_ft_20261123/results/fp/fp_R_M050.npz. Brazo: M050 (el checkpoint que
+     ya esta en el dataset privado de Kaggle).
+ E = listas del kit sobre moleculas reservadas de enveda-180 (timsTOF, ningun modelo las vio): SECUNDARIO. Submuestra
+     fija: las 400 primeras por identificador (E00000-E00399). Brazos M050 y M (afinado completo). Se corre despues
+     de R y solo si cabe en el presupuesto.
+ Limites conocidos de antemano: R es Orbitrap y sus moleculas estan en las bases publicas; E es quimica de cribado y
+ sus listas son las del kit, no las de la base 0,501. Ninguno es «producto natural nuevo medido en timsTOF», que es
+ la clase 3 real; para eso solo hay 22 moleculas (adenda C).
+
+FORMULA (lo que conoceria el notebook)
+ F1 = formula del lider de la lista. F2 = formula con mayor suma de 1/(3+puesto) entre las 10 primeras.
+ FT = formula verdadera (oraculo: solo para separar el fallo de formula del fallo del generador; exige que alguna
+      candidata de la lista la tenga, porque las huellas se calcularon para las formulas de la lista).
+ En la clase 3 simulada las formulas se recalculan sobre la lista SIN la respuesta (F1s, F2s).
+ Se genera una vez por cada formula distinta de la union {F1, F2, F1s, F2s, FT} de cada molecula.
+
+GENERACION
+ FRIGID-base publico (Zenodo 23543494), mismo entorno y ajustes que frigid_bench (temperatura 1,0; aleatoriedad 10;
+ modelo de longitud). Huella de entrada: los K bits mas probables del MIST leido con esa formula (media de los
+ espectros positivos), K = suma de probabilidades redondeada: la misma convencion de la adenda C (comprobado: 275 de
+ 275 filas identicas). 64 muestras por fila. Se guarda en que muestras aparece cada estructura para simular 16 y 32.
+ Orden de las generadas: formula pedida primero, luego parecido (Tanimoto) con la huella de entrada, luego
+ frecuencia. Candidata g = la primera generada con la formula pedida.
+ ESCALA DE MUESTRAS: en las 240 primeras moleculas de R (por identificador) que tengan huella para FT, 256 muestras
+ con FT, para leer como crece el acierto con 16/32/64/128/256 muestras.
+
+REGLAS (fijadas aqui; despues solo se elige dentro de esta rejilla, en la mitad de calibracion)
+ Si g ya esta en la lista (misma clave InChIKey14) no se inserta nada. (Lectura secundaria P: subirla al puesto 2 si
+ estaba mas abajo.)
+ G0          insertar g en el puesto 2 siempre que exista.
+ G(t)        insertar si el parecido de g con la huella de entrada es >= t; t en {0,5; 0,6; 0,7; 0,8}.
+ G(t, m)     ademas la puntuacion MIST de g (coseno entre las probabilidades de su formula y sus bits: la misma medida
+             de la celda MIST-VOTE) supera a la mejor de las 10 primeras de la lista en al menos m; m en {0; 0,05; 0,1}.
+ Formula: F1 y F2. Muestras: 64, 32, 16. Posicion: puesto 2; lectura secundaria en el puesto 3.
+
+METRICAS
+ a. Paso de formula: en las listas sin respuesta (reales y simuladas), fraccion con F1 = FT, con F2 = FT, y con FT
+    entre las formulas de la lista.
+ b. Generador: respuesta primera / en cualquier puesto, con FT y con F1, y por numero de muestras.
+ c. Regla: delta de MRR@25 pareado con IC95 bootstrap (4.000 remuestras) en
+      (i)   listas reales (coste y ganancia real juntos);
+      (ii)  listas con la respuesta en los puestos 2-25: delta medio por lista = COSTE;
+      (iii) clase 3 simulada (respuesta quitada donde estaba; las que ya no la tenian quedan igual): tasa de
+            insercion (cobertura), precision y delta = GANANCIA;
+      (iv)  proyeccion para el test = 0,10 x (ii) + 0,40 x (iii). Los pesos salen del diagnostico del leaderboard
+            (46 % lideres, ~10 % en los puestos 2-25, ~40 % sin respuesta). Es una cuenta mia, no una medida.
+    Estratos: todo, productos naturales anotados (222), mitades de calibracion y confirmacion de Codex.
+
+CRITERIO (antes de medir)
+ Se elige UNA regla en la mitad de calibracion (328 listas) maximizando la proyeccion (iv) y se lee en confirmacion
+ (984). Pasa a PROPUESTA de sonda solo si en confirmacion se cumplen las tres:
+   - precision en la clase 3 simulada >= 15 %, con al menos 15 aciertos;
+   - coste proyectado 0,10 x (ii) >= -0,003;
+   - proyeccion (iv) >= +0,005.
+ Si no pasa: se documenta y la generacion queda como linea no adoptada con esta huella. La lectura de E y la escala
+ de muestras son informativas y no cambian el criterio.
+ Aunque pase, construir el notebook (FRIGID en Kaggle sin internet, tiempo en la T4) y enviar son decisiones de Arturo.
+
+PRESUPUESTO
+ Un pod de 24 GB (RTX 4090 o 3090), tope 7 h y 6 USD; apagado propio en el pod y guardia local. Local: CPU, minutos.
+ Nada de Kaggle: ni subidas ni envios.
+
+ADENDA 1 (2026-11-23 23:02 UTC; antes de que exista ninguna fila generada: el pod aun instala el entorno)
+ Leido el ejecutor publico de otro equipo (dataset publico heliosli/casmi26-frigid-e1, frigid_runner.py; pesos de
+ demostracion) y la configuracion de referencia del repositorio de FRIGID:
+  - usan el mismo diseno (formula del lider de la lista, una huella por molecula promediando los espectros, FRIGID-base
+    con filtro de formula), lo que confirma que la formula F1 es la eleccion natural;
+  - ordenan las generadas por FRECUENCIA primero y parecido medio despues; la referencia del repositorio muestrea hasta
+    reunir 10 estructuras distintas con la formula (lotes de 16, hasta 100 intentos), no un numero fijo.
+ Se anade a la rejilla una dimension: ORDEN de las generadas = «parecido primero» (principal, lo ya escrito) o
+ «frecuencia primero» (frecuencia, luego parecido). La eleccion entre ambos se hace igual que el resto: en la mitad de
+ calibracion. No cambia nada mas (datos, generacion, criterio).
+ Desvio conocido de antemano: los lotes son de 32, asi que la lectura con 16 muestras no existe; se leen 32 y 64 (y
+ hasta 256 en el brazo de escala).
+
+ADENDA 2 (2026-11-23 23:05 UTC; sigue sin existir ninguna fila generada: el pod descarga el checkpoint)
+ ESCALA DE MUESTRAS EN timsTOF (informativa, sin criterio; se corre al final y solo si queda presupuesto): las mismas
+ filas de la adenda C de frigid_bench para las 138 moleculas reservadas de enveda-180 y los 22 productos naturales
+ fuera de MassSpecGym (formula verdadera; huellas m050 y m100; 320 filas), ahora con 256 muestras. Lectura: respuesta
+ primera / en cualquier puesto con 32, 64, 128 y 256 muestras, comparada con la adenda C (64 muestras: 9,4 % y 18,8 %
+ en enveda-180; 1 de 22 en productos naturales no vistos). Trabajo H256 del pod.
