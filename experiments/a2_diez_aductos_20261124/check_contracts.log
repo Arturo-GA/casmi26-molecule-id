@@ -1,0 +1,50 @@
+OK   cell_23 _ADD == D_CELL23 (7 entries; water losses absent: True)
+OK   cell_09 MASS_CENTER/FREE/FULL/W == (-1.5, 3.0, 8.0, 0.15)
+OK   cell_09 MASS_LEAD_OFF == 5.0
+OK   cell_09 V8 = 'MASS' (mass prior on, RR8 reranker off)
+OK   vt_core ERR_LO, ERR_HI = -3.0, 4.6
+OK   vt_core window = [target/(1+ERR_HI e-6), target/(1+ERR_LO e-6)] i.e. ERR_LO <= (target-m)/m*1e6 <= ERR_HI
+OK   vt_kit_features ADDUCTS == KIT_VOCAB
+OK   cell_29 ExtLib precursor window = 10 ppm + 0.002 Da (m/z vs m/z)
+OK   cell_29 veto _ADD (neutral = prec + offset) matches D_CHEM for all ten (|diff| < 5e-6 Da)
+OK   cell_28 N-1c restricts nodes to [M+H]+ / [M-H]- (literal found)
+OK   chem.py ELECTRON == 0.0005485799
+OK   chem.py element masses (C, H, N, O, Na, K, Cl) == gates constants
+OK   chem.py ADDUCTS has the exact string [M+H]+
+OK   chem.py ADDUCTS has the exact string [M+NH4]+
+OK   chem.py ADDUCTS has the exact string [M+Na]+
+OK   chem.py ADDUCTS has the exact string [M+K]+
+OK   chem.py ADDUCTS has the exact string [M-H2O+H]+
+OK   chem.py ADDUCTS has the exact string [M-2H2O+H]+
+OK   chem.py ADDUCTS has the exact string [M-H]-
+OK   chem.py ADDUCTS has the exact string [M-H2O-H]-
+OK   chem.py ADDUCTS has the exact string [M+CH2O2-H]-
+OK   chem.py ADDUCTS has the exact string [M+Cl]-
+OK   fragcaps CAP_SMARTS nh2 == [#7;H2,H3;!$([#7]-[#7,#8]);!$([#7]=*)]
+OK   fragcaps LOSSES (NH3, 17.026549, (nh2,)) for the [M+NH4]+ partner loss
+OK   fragcaps CAP_SMARTS cooh == [CX3](=O)[OX2H1,OX1-]
+OK   fragcaps LOSSES (CH2O2, 46.005479, (cooh,)) for the [M+CH2O2-H]- partner loss
+OK   frag2 LOSS_TOL_DA, LOSS_TOL_PPM = 0.005, 10.0
+OK   cell_29 Source B synthetic precursor = exact_mass + 1.007276*mode
+OK   cell_29 veto tolerance max(0.003 Da, 10 ppm)
+OK   exact [M+H]+: target == M, W10 and VT keep
+OK   exact [M+NH4]+: target == M, W10 and VT keep
+OK   exact [M+Na]+: target == M, W10 and VT keep
+OK   exact [M+K]+: target == M, W10 and VT keep
+OK   exact [M-H2O+H]+: target == M, W10 and VT keep
+OK   exact [M-2H2O+H]+: target == M, W10 and VT keep
+OK   exact [M-H]-: target == M, W10 and VT keep
+OK   exact [M-H2O-H]-: target == M, W10 and VT keep
+OK   exact [M+CH2O2-H]-: target == M, W10 and VT keep
+OK   exact [M+Cl]-: target == M, W10 and VT keep
+OK   +11 ppm error: W10 excludes
+OK   VT window edges -3.0 / +4.6 ppm
+OK   water-loss-only molecule: no mass prior (cell 23 table lacks them)
+OK   mixed [M+H]+ + water loss: prior from [M+H]+ only, ppm ~ 0 (cell 23 rounding)
+OK   ppm -2: inside the free band, no penalty
+OK   ppm +4: linear penalty and rank-1 vulnerable (|ppm+1.5| > 5)
+OK   merged item [M+H]+ + [M+Na]+: inconsistent (median precursor, one label)
+OK   merged item 2x[M+H]+ + [M+Na]+: median = [M+H]+ precursor, consistent
+OK   ExtLib veto: median mass == M; truth passes; a Na-for-H decoy (+21.98 Da) is rejected
+
+ALL CONTRACTS PASS

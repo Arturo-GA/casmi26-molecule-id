@@ -61,4 +61,74 @@ Limites conocidos.
 - Parte del codigo que corre en Kaggle se carga de datasets (por ejemplo el motor 1 de casmi26-v4b-models); localmente hay
   copias de v3 y un engine.py de v4. Cada compuerta lleva su nivel de confianza.
 
-Anexo A - mapa de compuertas (se agrega aqui, con hora UTC, antes de la primera corrida).
+Anexo A - mapa de compuertas (fijado el 2026-11-24 a las 22:13 UTC, antes de la primera corrida)
+
+Fuente: mapeo del codigo decodificado de la base de 0,509 en 10 partes, cada una con un lector y un verificador
+adversarial, mas un critico de completitud (workflow wf_a3e56a30-e36, 21 agentes, sin errores). Las constantes que se
+replican se leen del texto del codigo en check_contracts.py (48/48 pasan, check_contracts.log; no se ejecuta codigo de
+terceros). ishan/ = notebook de 0,509; frozen/ = tuberia 0.465 incrustada; chem.py y engine.py = casmi26-v4b-models (las
+copias locales coinciden con los hashes del MANIFEST que la tuberia comprueba en Kaggle).
+
+Tabla de masa neutra compartida (chem.ADDUCTS, pv.ADDUCTS y el veto de ExtLib; convencion del proton; M = mz - d):
+  [M+H]+ 1.00727645; [M+NH4]+ 18.03382555; [M+Na]+ 22.98922070; [M+K]+ 38.96315810; [M-H2O+H]+ -17.00328823;
+  [M-2H2O+H]+ -35.01385292; [M-H]- -1.00727645; [M-H2O-H]- -19.01784114; [M+CH2O2-H]- 44.99820285; [M+Cl]- 34.96940126.
+  Aducto desconocido -> NaN (sin valor por defecto). Objetivo de la molecula = mediana de las masas neutras finitas de
+  TODOS sus espectros (cada uno convertido con su propio aducto).
+
+A. Compuertas duras (generan candidatas; pueden excluir la verdad)
+ A1 W10: motor 1 (pool ~711k; engine.py L32-33, 210-214; frozen/cell_39 L2-16), motor 2 (pv.py L163-190;
+    casmi_engine.py L197-200, 357-365), canal PubChem (CORE.py PPM=10; V17_PATCH L168-192; RUNNER L35-59) y cola DreaMS
+    (frozen/cell_48 L22-56): |M - objetivo| <= 10 ppm del objetivo (30 ppm solo si la ventana del pool queda vacia).
+ A2 GEN: generacion de analogos del motor 1 y cola P5 (hooks_v1 L57-98; derive.py L83-104; ishan/cell_37):
+    |M - objetivo| <= max(0,004 Da, 10 ppm), mas condiciones de padres y topes que no dependen del aducto.
+ A3 VT: capa virtual (vt_core.py L26 y L119; objetivo de vt_runner L105-119): -3,0 <= (objetivo - m)/m*1e6 <= +4,6.
+ A4 LOTUS: relleno de huecos de la Variante M (ishan/cell_24 L156-173, 240-252): masa neutra del PRIMER espectro, +-15 ppm.
+ A5 Piso del tier base de PubChem (v13): masa minima guardada 150,0000173 Da (dato del verificador de S3, confianza baja).
+ Fallos de corrida, no por molecula (los diez aductos no los disparan): clave ausente en el motor 2 o excepcion en el
+ motor 1 abortan la corrida (frozen/cell_48 L7 y L11); un fallo del canal PubChem lo vacia para todas las moleculas.
+
+B. Compuertas blandas (reordenan; no excluyen)
+ B1 Prior de masa, ACTIVO (V8 = 'MASS'; ishan/cell_23 L10-38; cell_24 L46-73; cell_26 L26-61; cell_09 L39-44): tabla de
+    7 aductos SIN las tres perdidas de agua (esos espectros se descartan; si no queda otro, la molecula no tiene prior);
+    masa de la molecula = mediana; ppm = (M - nm)/nm*1e6; centro -1,5; sin penalizacion si |ppm + 1,5| <= 3;
+    -0,15*min(1, (d - 3)/5); regla de puesto 1 si library_max < 0,9 y el lider tiene |ppm + 1,5| > 5. El corte en 26
+    entradas que proponia un verificador no es alcanzable (V2 y CUSTOM tienen el mismo conjunto; el critico lo confirma):
+    el prior solo reordena los puestos 2-25 y el lider.
+ B2 Bloque de masa del ranker del motor 2 (casmi_engine.py L323-325, 413-437): |ppm + 1,5|; descriptivo.
+ B3 Artefacto del motor 1 (frag2 + fragcaps): en [M+NH4]+ el pico [M+H]+ (prec - 17,026549) cuenta como perdida
+    diagnostica 'NH3' y premia a las candidatas con NH2; en formiato el pico [M-H]- (prec - 46,005479) cuenta como 'CH2O2'
+    y premia a las que tienen COOH. Tolerancia max(0,005 Da, 10 ppm). Se mide si el espectro tiene ese pico y si la
+    verdad tiene el grupo.
+
+C. Entradas de modelos (soporte del aducto; no excluyen, salvo efectos de reorden cerca del corte de 25)
+ C1 Puntuadores neuronales (Saner v1, v80 y el kit de la VT): vocabulario de 10 cadenas con '[M+FA-H]-' y '[M+H-H2O]+'
+    (vt_kit_features.py L4): formiato y las tres perdidas de agua van al indice 0, igual que en su entrenamiento.
+ C2 Red N-1c (ishan/cell_28 L38 y L69): solo [M+H]+ y [M-H]-.
+ C3 Simuladores (frozen/cell_41): ICEBERG solo [M+H]+ y [M+Na]+ positivos; GLACIER H1 solo [M+H]+; proxy N1 con [M+NH4]+
+    o [M-H2O+H]+ cuando no hay [M+H]+; el resto solo puede reordenarse por FRAG_GAP (frozen/cell_51). Cada reorden se
+    aplica antes de un corte (40 -> 25; PubChem 25 -> 5 huecos), asi que puede sacar o meter la verdad segun las
+    puntuaciones (no medible sin pesos).
+ C4 Item fusionado de FPNet (vt_core L45-58; canal PubChem; engine.py L346-359; UNIQ): por polaridad, mediana del precursor
+    CRUDO y aducto mayoritario; en el motor 2, mediana de todos los espectros y aducto de la primera fila (pv_fp.py
+    L167-182). Inconsistente si la masa neutra implicada se aleja mas de 0,01 Da de la verdadera.
+ C5 APRIOR (ishan/cell_41 L19-20, 164-165, 202-207): califican 7 aductos; se modelan 4 ([M+H]+, [M-H]-, formiato, [M+Na]+);
+    las perdidas de agua se ignoran; con solo NH4/K/Cl el vector observado queda en cero.
+ C6 ExtLib (ishan/cell_29 L237-257): m/z del precursor de prueba contra m/z de la referencia, 10 ppm + 2 mDa, mismo modo, sin
+    mirar el aducto. Fuente A: reconstruccion GNPS (ext_meta.parquet local, sin las 117 filas NIST). Fuente B: MassBank
+    armonizado (copia local en .cache), precursor sintetico M +- 1,007276 (solo [M+H]+/[M-H]-). La mejor referencia se
+    elige ANTES del veto de masa exacta (max(0,003 Da, 10 ppm), diez aductos): un senuelo de otra masa en la ventana
+    bloquea la promocion. Se mide el alcance de la verdad (misma estructura, mismo modo, precursor en la ventana) y, como
+    cota superior del bloqueo, si hay senuelos de otra masa en alguna ventana; los cosenos de la fuente A no son
+    medibles (faltan sus picos).
+ C7 Motor 1, solo los primeros 16 espectros entran en los canales espectrales (engine.py L38, L243); el objetivo usa todos.
+
+D. Sin dependencia del aducto que pueda excluir: carriers de fragmentos (frag_rescore, pv.CARRIERS, frag.py: los diez),
+   UNIQ (mismo aducto contra train), NPX, E180X, fusion RRF, consenso. No medibles aqui: FR 3-25 (fragfeat.py no esta en
+   local), el desplazamiento negativo del modelo DreamsFP del motor 1 (vive en los pesos), la cobertura de los aductos
+   raros en el entrenamiento de los rankers, y el resultado de los reordenes de simuladores cerca del corte de 25.
+
+Lecturas (convenciones train y oculta): A1-A5 por molecula (exclusion por construccion) y por espectro (la ventana
+aplicada a la masa neutra de ese espectro solo); B1 (sin prior, penalizada, vulnerable a la regla de puesto 1) y barrido
+de centros para A2(c); B3; C1-C7 (espectros y moleculas sin soporte). En el criterio de prioridad, una molecula cuenta
+como afectada por una etapa blanda si la etapa cambia su tratamiento por el aducto; para C1 se reportan las dos lecturas
+(algun espectro sin soporte / todos sin soporte) y la decision se da con ambas.
