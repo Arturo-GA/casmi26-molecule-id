@@ -143,3 +143,22 @@ Pod: casmi-iceft1 (RTX 3090 compartida con el afinado de ICEBERG; no habia capac
     - Notebooks corregidos construidos (kernel_c_0501_mist_q2s03 y _q2s02); NO subidos: Kaggle rechaza la subida
       mientras los dos anteriores ocupen los dos cupos de GPU en cola, y la variante corregida necesita el visto bueno
       de Arturo.
+
+8. LEADERBOARD (anadido 2026-11-24 05:36 UTC)
+ Sonda enviada el 24-nov 00:02:43 UTC: jarturo/casmi26-c-mist-q2s03-0501 v1 = control conforme + celda MIST-VOTE
+ (M050, cambio de lider con margen 0,3 y proteccion Q2, mas cola). Referencia 58800873.
+   publico: 0,493      control (58748075): 0,505      diferencia: -0,012
+ En ~130 moleculas del tablero publico un lider vale ~0,008 y un paso del primero al segundo puesto ~0,004: son del
+ orden de tres lideres netos perdidos. NO SE ADOPTA.
+ Lo que decian los bancos para esta misma celda: panel R10b completo +0,018 [+0,011 ; +0,026]; R10b solo productos
+ naturales anotados (222) -0,005 [-0,017 ; +0,008]; listas del kit de enveda-180 (E) +0,082; R10 (base 0,479) +0,017.
+ El unico estrato que acerto el signo fue el de productos naturales del panel R10b, y aun asi se quedo corto.
+ Lectura:
+  - Es la quinta capa propia que resta en el leaderboard (HR, EPRIOR, DOCLEAD, FM-TAIL, MIST-VOTE) y la tercera que
+    toca al lider. En el test el lider de la base publica es dificil de mejorar con un votante que no conoce esa
+    quimica: cuando MIST prefiere con mucha ventaja a otra candidata, se equivoca mas veces de las que acierta.
+  - Para decidir capas hay que leer el estrato de productos naturales de R10b, no el panel entero; y exigirle intervalo
+    sobre cero. Con esa vara esta sonda no se habria enviado.
+  - No queda nada que rescatar de MIST como votante de lider. Su uso como huella para generar candidatas se mide aparte
+    (experiments/gen_insert_20261123): ahi el lider no se toca, pero la huella es la misma y este resultado rebaja lo
+    que cabe esperar.
