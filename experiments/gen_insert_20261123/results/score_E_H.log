@@ -1,0 +1,164 @@
+
+################ sample scaling in timsTOF (addendum 2; true formula): rows 320
+  m050 enveda-180 held out (n 138): 32: first 11 (by frequency 13), anywhere 15 | 64: first 13 (by frequency 16), anywhere 17 | 128: first 17 (by frequency 17), anywhere 22 | 256: first 17 (by frequency 16), anywhere 23
+  m050 natural products outside MassSpecGym (n 22): 32: first 3 (by frequency 2), anywhere 3 | 64: first 3 (by frequency 3), anywhere 3 | 128: first 3 (by frequency 3), anywhere 3 | 256: first 3 (by frequency 3), anywhere 4
+  m100 enveda-180 held out (n 138): 32: first 26 (by frequency 25), anywhere 32 | 64: first 26 (by frequency 27), anywhere 34 | 128: first 27 (by frequency 25), anywhere 38 | 256: first 27 (by frequency 27), anywhere 40
+  m100 natural products outside MassSpecGym (n 22): 32: first 1 (by frequency 1), anywhere 1 | 64: first 2 (by frequency 2), anywhere 2 | 128: first 2 (by frequency 2), anywhere 3 | 256: first 2 (by frequency 3), anywhere 3
+
+################ panel E, arm M050: lists 400 | generator rows at hand 478
+  generator, true formula (oracle)                 32 samples: answer first 27/400 (6.8%) [by frequency 25] | anywhere 31/400 (7.8%) | rows generated 362
+  generator, true formula (oracle)                 64 samples: answer first 28/400 (7.0%) [by frequency 27] | anywhere 39/400 (9.8%) | rows generated 362
+  generator, leader formula F1                     32 samples: answer first 26/400 (6.5%) [by frequency 24] | anywhere 29/400 (7.2%) | rows generated 375
+  generator, leader formula F1                     64 samples: answer first 27/400 (6.8%) [by frequency 26] | anywhere 36/400 (9.0%) | rows generated 375
+  generator, voted formula F2                      32 samples: answer first 23/400 (5.8%) [by frequency 21] | anywhere 26/400 (6.5%) | rows generated 375
+  generator, voted formula F2                      64 samples: answer first 24/400 (6.0%) [by frequency 23] | anywhere 33/400 (8.2%) | rows generated 375
+  generator, leader formula, answer removed F1s    32 samples: answer first 21/400 (5.2%) [by frequency 19] | anywhere 24/400 (6.0%) | rows generated 375
+  generator, leader formula, answer removed F1s    64 samples: answer first 22/400 (5.5%) [by frequency 21] | anywhere 29/400 (7.2%) | rows generated 375
+
+  rules (position 2). real = all real lists; cost = mean delta over the 177 lists with the answer at ranks 2-25; sim = class-3 simulation (answer removed);
+  projection = 0.1 x cost + 0.4 x sim gain
+   F1 n64  sim  sim>=none margin>=none insert  | real -0.0342 (inserted 344, hits 0) | cost -0.0774 | sim: inserted 371 (93%) hits 22 (precision 6%) gain +0.0275 | projection +0.0033
+   F1 n64  sim  sim>=none margin>=0.00 insert  | real -0.0237 (inserted 256, hits 0) | cost -0.0536 | sim: inserted 328 (82%) hits 22 (precision 7%) gain +0.0275 | projection +0.0056
+   F1 n64  sim  sim>=none margin>=0.05 insert  | real -0.0140 (inserted 168, hits 0) | cost -0.0315 | sim: inserted 286 (72%) hits 20 (precision 7%) gain +0.0250 | projection +0.0068
+   F1 n64  sim  sim>=none margin>=0.10 insert  | real -0.0074 (inserted 83, hits 0) | cost -0.0167 | sim: inserted 206 (52%) hits 17 (precision 8%) gain +0.0213 | projection +0.0068
+   F1 n64  sim  sim>=0.5  margin>=none insert  | real -0.0240 (inserted 261, hits 0) | cost -0.0543 | sim: inserted 265 (66%) hits 22 (precision 8%) gain +0.0275 | projection +0.0056
+   F1 n64  sim  sim>=0.5  margin>=0.00 insert  | real -0.0199 (inserted 216, hits 0) | cost -0.0450 | sim: inserted 258 (64%) hits 22 (precision 9%) gain +0.0275 | projection +0.0065
+   F1 n64  sim  sim>=0.5  margin>=0.05 insert  | real -0.0129 (inserted 154, hits 0) | cost -0.0291 | sim: inserted 239 (60%) hits 20 (precision 8%) gain +0.0250 | projection +0.0071
+   F1 n64  sim  sim>=0.5  margin>=0.10 insert  | real -0.0074 (inserted 80, hits 0) | cost -0.0166 | sim: inserted 189 (47%) hits 17 (precision 9%) gain +0.0213 | projection +0.0068
+   F1 n64  sim  sim>=0.6  margin>=none insert  | real -0.0169 (inserted 162, hits 0) | cost -0.0382 | sim: inserted 164 (41%) hits 21 (precision 13%) gain +0.0262 | projection +0.0067
+   F1 n64  sim  sim>=0.6  margin>=0.00 insert  | real -0.0153 (inserted 142, hits 0) | cost -0.0347 | sim: inserted 163 (41%) hits 21 (precision 13%) gain +0.0262 | projection +0.0070
+   F1 n64  sim  sim>=0.6  margin>=0.05 insert  | real -0.0095 (inserted 101, hits 0) | cost -0.0215 | sim: inserted 151 (38%) hits 19 (precision 13%) gain +0.0238 | projection +0.0073
+   F1 n64  sim  sim>=0.6  margin>=0.10 insert  | real -0.0057 (inserted 53, hits 0) | cost -0.0128 | sim: inserted 126 (32%) hits 16 (precision 13%) gain +0.0200 | projection +0.0067
+   F1 n64  sim  sim>=0.7  margin>=none insert  | real -0.0071 (inserted 68, hits 0) | cost -0.0159 | sim: inserted 78 (20%) hits 18 (precision 23%) gain +0.0225 | projection +0.0074
+   F1 n64  sim  sim>=0.7  margin>=0.00 insert  | real -0.0065 (inserted 59, hits 0) | cost -0.0147 | sim: inserted 77 (19%) hits 18 (precision 23%) gain +0.0225 | projection +0.0075
+   F1 n64  sim  sim>=0.7  margin>=0.05 insert  | real -0.0043 (inserted 42, hits 0) | cost -0.0097 | sim: inserted 75 (19%) hits 17 (precision 23%) gain +0.0213 | projection +0.0075
+   F1 n64  sim  sim>=0.7  margin>=0.10 insert  | real -0.0020 (inserted 24, hits 0) | cost -0.0045 | sim: inserted 61 (15%) hits 14 (precision 23%) gain +0.0175 | projection +0.0065
+   F1 n64  sim  sim>=0.8  margin>=none insert  | real -0.0015 (inserted 18, hits 0) | cost -0.0035 | sim: inserted 21 (5%) hits 5 (precision 24%) gain +0.0063 | projection +0.0022
+   F1 n64  sim  sim>=0.8  margin>=0.00 insert  | real -0.0015 (inserted 18, hits 0) | cost -0.0035 | sim: inserted 21 (5%) hits 5 (precision 24%) gain +0.0063 | projection +0.0022
+   F1 n64  sim  sim>=0.8  margin>=0.05 insert  | real -0.0015 (inserted 15, hits 0) | cost -0.0035 | sim: inserted 21 (5%) hits 5 (precision 24%) gain +0.0063 | projection +0.0022
+   F1 n64  sim  sim>=0.8  margin>=0.10 insert  | real -0.0006 (inserted 10, hits 0) | cost -0.0013 | sim: inserted 19 (5%) hits 5 (precision 26%) gain +0.0063 | projection +0.0024
+
+  CHOSEN on the calibration half (200 lists): F2 n64  sim  sim>=0.5  margin>=0.10 insert 
+   calibration : n 200 | real -0.0076 | cost x0.1 -0.0016 [-0.0026,-0.0008] | sim hits 11 gain +0.0275 | projection +0.0094 [+0.0034,+0.0162] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0058 | cost x0.1 -0.0014 [-0.0024,-0.0005] | sim hits 7 gain +0.0175 | projection +0.0056 [+0.0009,+0.0112] | really absent (6): +0.0000
+   all lists   : n 400 | real -0.0067 | cost x0.1 -0.0015 [-0.0022,-0.0009] | sim hits 18 gain +0.0225 | projection +0.0075 [+0.0035,+0.0119] | really absent (16): +0.0000
+   confirmation, class-3 simulation: inserted 96 of 200 (48.0%), hits 7, precision 7.3%
+   CRITERION: precision >= 15 % with >= 15 hits: False | projected cost >= -0.003: True | projection >= +0.005: True -> DOES NOT PASS
+   F1 n64  sim  sim>=none margin>=none insert : n 400 | real -0.0342 | cost x0.1 -0.0077 [-0.0088,-0.0067] | sim hits 22 gain +0.0275 | projection +0.0033 [-0.0014,+0.0081] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.5  margin>=none insert : n 400 | real -0.0240 | cost x0.1 -0.0054 [-0.0065,-0.0044] | sim hits 22 gain +0.0275 | projection +0.0056 [+0.0009,+0.0106] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.6  margin>=none insert : n 400 | real -0.0169 | cost x0.1 -0.0038 [-0.0048,-0.0029] | sim hits 21 gain +0.0262 | projection +0.0067 [+0.0022,+0.0115] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.7  margin>=none insert : n 400 | real -0.0071 | cost x0.1 -0.0016 [-0.0023,-0.0010] | sim hits 18 gain +0.0225 | projection +0.0074 [+0.0034,+0.0118] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.8  margin>=none insert : n 400 | real -0.0015 | cost x0.1 -0.0003 [-0.0007,-0.0001] | sim hits 5 gain +0.0063 | projection +0.0022 [+0.0002,+0.0044] | really absent (16): +0.0000
+   F1 n64  freq sim>=none margin>=none insert : n 400 | real -0.0343 | cost x0.1 -0.0077 [-0.0088,-0.0067] | sim hits 21 gain +0.0262 | projection +0.0028 [-0.0017,+0.0078] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.5  margin>=none insert : n 400 | real -0.0229 | cost x0.1 -0.0052 [-0.0062,-0.0042] | sim hits 21 gain +0.0262 | projection +0.0053 [+0.0011,+0.0101] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.6  margin>=none insert : n 400 | real -0.0148 | cost x0.1 -0.0033 [-0.0043,-0.0025] | sim hits 21 gain +0.0262 | projection +0.0072 [+0.0029,+0.0120] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.7  margin>=none insert : n 400 | real -0.0061 | cost x0.1 -0.0014 [-0.0020,-0.0008] | sim hits 18 gain +0.0225 | projection +0.0076 [+0.0036,+0.0121] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.8  margin>=none insert : n 400 | real -0.0010 | cost x0.1 -0.0002 [-0.0005,-0.0000] | sim hits 5 gain +0.0063 | projection +0.0023 [+0.0003,+0.0047] | really absent (16): +0.0000
+  secondary | tau 0.7, insert at rank 2: real lists inserted 68 (hits 0) moved up 0 | simulation inserted 78 hits 18
+   all lists   : n 400 | real -0.0071 | cost x0.1 -0.0016 [-0.0023,-0.0009] | sim hits 18 gain +0.0225 | projection +0.0074 [+0.0035,+0.0117] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0075 | cost x0.1 -0.0016 [-0.0026,-0.0007] | sim hits 10 gain +0.0250 | projection +0.0084 [+0.0027,+0.0149] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0066 | cost x0.1 -0.0016 [-0.0027,-0.0007] | sim hits 8 gain +0.0200 | projection +0.0064 [+0.0013,+0.0122] | really absent (6): +0.0000
+  secondary | tau 0.7, insert or move up: real lists inserted 68 (hits 0) moved up 7 | simulation inserted 78 hits 18
+   all lists   : n 400 | real -0.0016 | cost x0.1 -0.0004 [-0.0015,+0.0008] | sim hits 18 gain +0.0225 | projection +0.0086 [+0.0041,+0.0137] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0009 | cost x0.1 -0.0002 [-0.0018,+0.0017] | sim hits 10 gain +0.0250 | projection +0.0098 [+0.0031,+0.0172] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0023 | cost x0.1 -0.0006 [-0.0021,+0.0011] | sim hits 8 gain +0.0200 | projection +0.0074 [+0.0017,+0.0142] | really absent (6): +0.0000
+  secondary | tau 0.7, insert or move up, at most 30 heavy atoms: real lists inserted 68 (hits 0) moved up 7 | simulation inserted 78 hits 18
+   all lists   : n 400 | real -0.0016 | cost x0.1 -0.0004 [-0.0015,+0.0008] | sim hits 18 gain +0.0225 | projection +0.0086 [+0.0041,+0.0136] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0009 | cost x0.1 -0.0002 [-0.0018,+0.0016] | sim hits 10 gain +0.0250 | projection +0.0098 [+0.0033,+0.0173] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0023 | cost x0.1 -0.0006 [-0.0021,+0.0011] | sim hits 8 gain +0.0200 | projection +0.0074 [+0.0018,+0.0141] | really absent (6): +0.0000
+  secondary | tau 0.7, insert at rank 3: real lists inserted 68 (hits 0) moved up 0 | simulation inserted 78 hits 18
+   all lists   : n 400 | real -0.0012 | cost x0.1 -0.0003 [-0.0005,-0.0001] | sim hits 18 gain +0.0150 | projection +0.0057 [+0.0032,+0.0085] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0016 | cost x0.1 -0.0004 [-0.0007,-0.0001] | sim hits 10 gain +0.0167 | projection +0.0063 [+0.0026,+0.0105] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0008 | cost x0.1 -0.0002 [-0.0004,-0.0000] | sim hits 8 gain +0.0133 | projection +0.0051 [+0.0018,+0.0091] | really absent (6): +0.0000
+  secondary | tau 0.6, insert or move up: real lists inserted 162 (hits 0) moved up 7 | simulation inserted 164 hits 21
+   all lists   : n 400 | real -0.0115 | cost x0.1 -0.0026 [-0.0039,-0.0011] | sim hits 21 gain +0.0262 | projection +0.0079 [+0.0031,+0.0134] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0121 | cost x0.1 -0.0026 [-0.0045,-0.0005] | sim hits 12 gain +0.0300 | projection +0.0094 [+0.0022,+0.0176] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0108 | cost x0.1 -0.0026 [-0.0044,-0.0006] | sim hits 9 gain +0.0225 | projection +0.0064 [-0.0001,+0.0137] | really absent (6): +0.0000
+  secondary | tau 0.8, insert or move up: real lists inserted 18 (hits 0) moved up 3 | simulation inserted 21 hits 5
+   all lists   : n 400 | real +0.0007 | cost x0.1 +0.0002 [-0.0005,+0.0009] | sim hits 5 gain +0.0063 | projection +0.0027 [+0.0003,+0.0056] | really absent (16): +0.0000
+   calibration : n 200 | real +0.0026 | cost x0.1 +0.0006 [-0.0004,+0.0019] | sim hits 3 gain +0.0075 | projection +0.0036 [-0.0002,+0.0085] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0012 | cost x0.1 -0.0003 [-0.0010,+0.0004] | sim hits 2 gain +0.0050 | projection +0.0017 [-0.0007,+0.0053] | really absent (6): +0.0000
+  class-3 simulation | the answer was the leader: generator's first structure is the answer 8 of 207 (3.9%); inserted with gate 0.7 and correct 6
+  class-3 simulation | the answer was at ranks 2-25: generator's first structure is the answer 14 of 177 (7.9%); inserted with gate 0.7 and correct 12
+  class-3 simulation | the answer was really absent: generator's first structure is the answer 0 of 16 (0.0%); inserted with gate 0.7 and correct 0
+  class-3 simulation, hits by similarity of the generated structure to the input fingerprint: [0.0,0.4): 0/23 | [0.4,0.5): 0/83 | [0.5,0.6): 1/101 | [0.6,0.7): 3/86 | [0.7,0.8): 13/57 | [0.8,1.01): 5/21
+  class-3 simulation: generated candidate new 371 | already in the list 2 | none 27
+
+################ panel E, arm M: lists 400 | generator rows at hand 478
+  generator, true formula (oracle)                 32 samples: answer first 52/400 (13.0%) [by frequency 47] | anywhere 60/400 (15.0%) | rows generated 362
+  generator, true formula (oracle)                 64 samples: answer first 55/400 (13.8%) [by frequency 47] | anywhere 68/400 (17.0%) | rows generated 362
+  generator, leader formula F1                     32 samples: answer first 49/400 (12.2%) [by frequency 44] | anywhere 55/400 (13.8%) | rows generated 375
+  generator, leader formula F1                     64 samples: answer first 52/400 (13.0%) [by frequency 44] | anywhere 64/400 (16.0%) | rows generated 375
+  generator, voted formula F2                      32 samples: answer first 43/400 (10.8%) [by frequency 38] | anywhere 49/400 (12.2%) | rows generated 375
+  generator, voted formula F2                      64 samples: answer first 46/400 (11.5%) [by frequency 38] | anywhere 57/400 (14.2%) | rows generated 375
+  generator, leader formula, answer removed F1s    32 samples: answer first 40/400 (10.0%) [by frequency 35] | anywhere 44/400 (11.0%) | rows generated 375
+  generator, leader formula, answer removed F1s    64 samples: answer first 42/400 (10.5%) [by frequency 35] | anywhere 52/400 (13.0%) | rows generated 375
+
+  rules (position 2). real = all real lists; cost = mean delta over the 177 lists with the answer at ranks 2-25; sim = class-3 simulation (answer removed);
+  projection = 0.1 x cost + 0.4 x sim gain
+   F1 n64  sim  sim>=none margin>=none insert  | real -0.0304 (inserted 312, hits 0) | cost -0.0688 | sim: inserted 363 (91%) hits 42 (precision 12%) gain +0.0525 | projection +0.0141
+   F1 n64  sim  sim>=none margin>=0.00 insert  | real -0.0219 (inserted 227, hits 0) | cost -0.0494 | sim: inserted 316 (79%) hits 41 (precision 13%) gain +0.0512 | projection +0.0156
+   F1 n64  sim  sim>=none margin>=0.05 insert  | real -0.0140 (inserted 138, hits 0) | cost -0.0315 | sim: inserted 277 (69%) hits 40 (precision 14%) gain +0.0500 | projection +0.0168
+   F1 n64  sim  sim>=none margin>=0.10 insert  | real -0.0057 (inserted 66, hits 0) | cost -0.0128 | sim: inserted 215 (54%) hits 38 (precision 18%) gain +0.0475 | projection +0.0177
+   F1 n64  sim  sim>=0.5  margin>=none insert  | real -0.0254 (inserted 258, hits 0) | cost -0.0573 | sim: inserted 288 (72%) hits 42 (precision 15%) gain +0.0525 | projection +0.0153
+   F1 n64  sim  sim>=0.5  margin>=0.00 insert  | real -0.0195 (inserted 197, hits 0) | cost -0.0440 | sim: inserted 263 (66%) hits 41 (precision 16%) gain +0.0512 | projection +0.0161
+   F1 n64  sim  sim>=0.5  margin>=0.05 insert  | real -0.0128 (inserted 124, hits 0) | cost -0.0289 | sim: inserted 242 (60%) hits 40 (precision 17%) gain +0.0500 | projection +0.0171
+   F1 n64  sim  sim>=0.5  margin>=0.10 insert  | real -0.0057 (inserted 62, hits 0) | cost -0.0128 | sim: inserted 201 (50%) hits 38 (precision 19%) gain +0.0475 | projection +0.0177
+   F1 n64  sim  sim>=0.6  margin>=none insert  | real -0.0195 (inserted 176, hits 0) | cost -0.0442 | sim: inserted 196 (49%) hits 40 (precision 20%) gain +0.0500 | projection +0.0156
+   F1 n64  sim  sim>=0.6  margin>=0.00 insert  | real -0.0160 (inserted 146, hits 0) | cost -0.0361 | sim: inserted 187 (47%) hits 39 (precision 21%) gain +0.0488 | projection +0.0159
+   F1 n64  sim  sim>=0.6  margin>=0.05 insert  | real -0.0109 (inserted 90, hits 0) | cost -0.0247 | sim: inserted 174 (44%) hits 38 (precision 22%) gain +0.0475 | projection +0.0165
+   F1 n64  sim  sim>=0.6  margin>=0.10 insert  | real -0.0052 (inserted 49, hits 0) | cost -0.0117 | sim: inserted 151 (38%) hits 36 (precision 24%) gain +0.0450 | projection +0.0168
+   F1 n64  sim  sim>=0.7  margin>=none insert  | real -0.0084 (inserted 75, hits 0) | cost -0.0191 | sim: inserted 94 (24%) hits 33 (precision 35%) gain +0.0413 | projection +0.0146
+   F1 n64  sim  sim>=0.7  margin>=0.00 insert  | real -0.0071 (inserted 64, hits 0) | cost -0.0160 | sim: inserted 93 (23%) hits 32 (precision 34%) gain +0.0400 | projection +0.0144
+   F1 n64  sim  sim>=0.7  margin>=0.05 insert  | real -0.0052 (inserted 40, hits 0) | cost -0.0118 | sim: inserted 88 (22%) hits 31 (precision 35%) gain +0.0387 | projection +0.0143
+   F1 n64  sim  sim>=0.7  margin>=0.10 insert  | real -0.0013 (inserted 18, hits 0) | cost -0.0029 | sim: inserted 76 (19%) hits 29 (precision 38%) gain +0.0362 | projection +0.0142
+   F1 n64  sim  sim>=0.8  margin>=none insert  | real -0.0021 (inserted 18, hits 0) | cost -0.0047 | sim: inserted 29 (7%) hits 12 (precision 41%) gain +0.0150 | projection +0.0055
+   F1 n64  sim  sim>=0.8  margin>=0.00 insert  | real -0.0017 (inserted 17, hits 0) | cost -0.0038 | sim: inserted 29 (7%) hits 12 (precision 41%) gain +0.0150 | projection +0.0056
+   F1 n64  sim  sim>=0.8  margin>=0.05 insert  | real -0.0017 (inserted 13, hits 0) | cost -0.0038 | sim: inserted 29 (7%) hits 12 (precision 41%) gain +0.0150 | projection +0.0056
+   F1 n64  sim  sim>=0.8  margin>=0.10 insert  | real -0.0013 (inserted 6, hits 0) | cost -0.0028 | sim: inserted 26 (6%) hits 12 (precision 46%) gain +0.0150 | projection +0.0057
+
+  CHOSEN on the calibration half (200 lists): F2 n64  sim  sim>=0.6  margin>=0.10 insert 
+   calibration : n 200 | real -0.0059 | cost x0.1 -0.0013 [-0.0022,-0.0005] | sim hits 19 gain +0.0475 | projection +0.0177 [+0.0098,+0.0263] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0049 | cost x0.1 -0.0012 [-0.0021,-0.0004] | sim hits 18 gain +0.0450 | projection +0.0168 [+0.0094,+0.0250] | really absent (6): +0.0000
+   all lists   : n 400 | real -0.0054 | cost x0.1 -0.0012 [-0.0019,-0.0007] | sim hits 37 gain +0.0462 | projection +0.0173 [+0.0118,+0.0232] | really absent (16): +0.0000
+   confirmation, class-3 simulation: inserted 73 of 200 (36.5%), hits 18, precision 24.7%
+   CRITERION: precision >= 15 % with >= 15 hits: True | projected cost >= -0.003: True | projection >= +0.005: True -> PASSES
+   F1 n64  sim  sim>=none margin>=none insert : n 400 | real -0.0304 | cost x0.1 -0.0069 [-0.0079,-0.0058] | sim hits 42 gain +0.0525 | projection +0.0141 [+0.0080,+0.0205] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.5  margin>=none insert : n 400 | real -0.0254 | cost x0.1 -0.0057 [-0.0068,-0.0047] | sim hits 42 gain +0.0525 | projection +0.0153 [+0.0092,+0.0218] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.6  margin>=none insert : n 400 | real -0.0195 | cost x0.1 -0.0044 [-0.0054,-0.0034] | sim hits 40 gain +0.0500 | projection +0.0156 [+0.0094,+0.0218] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.7  margin>=none insert : n 400 | real -0.0084 | cost x0.1 -0.0019 [-0.0027,-0.0012] | sim hits 33 gain +0.0413 | projection +0.0146 [+0.0092,+0.0203] | really absent (16): +0.0000
+   F1 n64  sim  sim>=0.8  margin>=none insert : n 400 | real -0.0021 | cost x0.1 -0.0005 [-0.0009,-0.0001] | sim hits 12 gain +0.0150 | projection +0.0055 [+0.0024,+0.0091] | really absent (16): +0.0000
+   F1 n64  freq sim>=none margin>=none insert : n 400 | real -0.0322 | cost x0.1 -0.0073 [-0.0083,-0.0062] | sim hits 35 gain +0.0437 | projection +0.0102 [+0.0044,+0.0164] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.5  margin>=none insert : n 400 | real -0.0260 | cost x0.1 -0.0059 [-0.0070,-0.0048] | sim hits 35 gain +0.0437 | projection +0.0116 [+0.0060,+0.0176] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.6  margin>=none insert : n 400 | real -0.0189 | cost x0.1 -0.0043 [-0.0053,-0.0033] | sim hits 33 gain +0.0413 | projection +0.0122 [+0.0067,+0.0178] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.7  margin>=none insert : n 400 | real -0.0074 | cost x0.1 -0.0017 [-0.0024,-0.0010] | sim hits 27 gain +0.0338 | projection +0.0118 [+0.0069,+0.0171] | really absent (16): +0.0000
+   F1 n64  freq sim>=0.8  margin>=none insert : n 400 | real -0.0025 | cost x0.1 -0.0006 [-0.0011,-0.0002] | sim hits 11 gain +0.0138 | projection +0.0049 [+0.0019,+0.0083] | really absent (16): +0.0000
+  secondary | tau 0.7, insert at rank 2: real lists inserted 75 (hits 0) moved up 0 | simulation inserted 94 hits 33
+   all lists   : n 400 | real -0.0084 | cost x0.1 -0.0019 [-0.0027,-0.0012] | sim hits 33 gain +0.0413 | projection +0.0146 [+0.0092,+0.0202] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0112 | cost x0.1 -0.0024 [-0.0036,-0.0014] | sim hits 16 gain +0.0400 | projection +0.0136 [+0.0062,+0.0220] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0057 | cost x0.1 -0.0013 [-0.0023,-0.0005] | sim hits 17 gain +0.0425 | projection +0.0157 [+0.0083,+0.0240] | really absent (6): +0.0000
+  secondary | tau 0.7, insert or move up: real lists inserted 75 (hits 0) moved up 14 | simulation inserted 94 hits 33
+   all lists   : n 400 | real +0.0008 | cost x0.1 +0.0002 [-0.0012,+0.0016] | sim hits 33 gain +0.0413 | projection +0.0167 [+0.0105,+0.0232] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0011 | cost x0.1 -0.0002 [-0.0023,+0.0020] | sim hits 16 gain +0.0400 | projection +0.0158 [+0.0076,+0.0247] | really absent (10): +0.0000
+   confirmation: n 200 | real +0.0028 | cost x0.1 +0.0007 [-0.0011,+0.0027] | sim hits 17 gain +0.0425 | projection +0.0177 [+0.0094,+0.0272] | really absent (6): +0.0000
+  secondary | tau 0.7, insert or move up, at most 30 heavy atoms: real lists inserted 75 (hits 0) moved up 14 | simulation inserted 94 hits 33
+   all lists   : n 400 | real +0.0008 | cost x0.1 +0.0002 [-0.0012,+0.0016] | sim hits 33 gain +0.0413 | projection +0.0167 [+0.0106,+0.0232] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0011 | cost x0.1 -0.0002 [-0.0023,+0.0020] | sim hits 16 gain +0.0400 | projection +0.0158 [+0.0073,+0.0246] | really absent (10): +0.0000
+   confirmation: n 200 | real +0.0028 | cost x0.1 +0.0007 [-0.0011,+0.0025] | sim hits 17 gain +0.0425 | projection +0.0177 [+0.0092,+0.0269] | really absent (6): +0.0000
+  secondary | tau 0.7, insert at rank 3: real lists inserted 75 (hits 0) moved up 0 | simulation inserted 94 hits 33
+   all lists   : n 400 | real -0.0009 | cost x0.1 -0.0002 [-0.0004,-0.0001] | sim hits 33 gain +0.0275 | projection +0.0108 [+0.0073,+0.0147] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0012 | cost x0.1 -0.0003 [-0.0005,-0.0001] | sim hits 16 gain +0.0267 | projection +0.0104 [+0.0056,+0.0157] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0007 | cost x0.1 -0.0002 [-0.0004,-0.0000] | sim hits 17 gain +0.0283 | projection +0.0112 [+0.0065,+0.0166] | really absent (6): +0.0000
+  secondary | tau 0.6, insert or move up: real lists inserted 176 (hits 0) moved up 18 | simulation inserted 196 hits 40
+   all lists   : n 400 | real -0.0081 | cost x0.1 -0.0018 [-0.0036,-0.0001] | sim hits 40 gain +0.0500 | projection +0.0182 [+0.0113,+0.0255] | really absent (16): +0.0000
+   calibration : n 200 | real -0.0082 | cost x0.1 -0.0018 [-0.0044,+0.0009] | sim hits 21 gain +0.0525 | projection +0.0192 [+0.0092,+0.0296] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0080 | cost x0.1 -0.0019 [-0.0041,+0.0004] | sim hits 19 gain +0.0475 | projection +0.0171 [+0.0083,+0.0272] | really absent (6): +0.0000
+  secondary | tau 0.8, insert or move up: real lists inserted 18 (hits 0) moved up 3 | simulation inserted 29 hits 12
+   all lists   : n 400 | real +0.0006 | cost x0.1 +0.0001 [-0.0006,+0.0010] | sim hits 12 gain +0.0150 | projection +0.0061 [+0.0026,+0.0102] | really absent (16): +0.0000
+   calibration : n 200 | real +0.0020 | cost x0.1 +0.0004 [-0.0006,+0.0018] | sim hits 7 gain +0.0175 | projection +0.0074 [+0.0021,+0.0138] | really absent (10): +0.0000
+   confirmation: n 200 | real -0.0008 | cost x0.1 -0.0002 [-0.0012,+0.0009] | sim hits 5 gain +0.0125 | projection +0.0048 [+0.0006,+0.0100] | really absent (6): +0.0000
+  class-3 simulation | the answer was the leader: generator's first structure is the answer 18 of 207 (8.7%); inserted with gate 0.7 and correct 13
+  class-3 simulation | the answer was at ranks 2-25: generator's first structure is the answer 24 of 177 (13.6%); inserted with gate 0.7 and correct 20
+  class-3 simulation | the answer was really absent: generator's first structure is the answer 0 of 16 (0.0%); inserted with gate 0.7 and correct 0
+  class-3 simulation, hits by similarity of the generated structure to the input fingerprint: [0.0,0.4): 0/17 | [0.4,0.5): 0/58 | [0.5,0.6): 2/92 | [0.6,0.7): 7/102 | [0.7,0.8): 21/65 | [0.8,1.01): 12/29
+  class-3 simulation: generated candidate new 363 | already in the list 8 | none 29

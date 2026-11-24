@@ -98,3 +98,59 @@ Pod: casmi-gins1 (RTX 4090, desde las 22:53 UTC; coste en tools/runpod/GASTOS.md
    notebook publico de otro equipo corre el mismo generador con estos mismos datasets y esta imagen).
  - Notebook construido: submissions/hr_exactmass_0495/kernel_c_0501_gen_t07 (control conforme + la celda; identico al
    notebook validado de la sonda MIST salvo la ultima celda). Validador de la corrida de prueba: gen/validate_gen_probe.py.
+
+6. LISTAS EN timsTOF (E: 400 listas del kit sobre moleculas reservadas de enveda-180; secundario, informativo)
+ Clase 3 simulada, formula del lider, 64 muestras (results/score_E_H.log, score_E_M050.json, score_E_M.json):
+                                         M050 (el del notebook)            M (afinado completo)
+   primera generada = respuesta (F1)       27 de 400 (6,8 %)                52 de 400 (13,0 %)
+   idem tras quitar la respuesta           22 (5,5 %)                       42 (10,5 %)
+   compuerta 0,7: insertadas / aciertos    78 / 18 (precision 23 %)         94 / 33 (precision 35 %)
+   compuerta 0,8: insertadas / aciertos    21 /  5 (24 %)                   29 / 12 (41 %)
+   0,7, insertar o subir: proyeccion       +0,0086 [+0,0041 ; +0,0137]      +0,0167 [+0,0105 ; +0,0232]
+        en la mitad de confirmacion        +0,0074 [+0,0017 ; +0,0142]      +0,0177 [+0,0094 ; +0,0272]
+        cambio en las listas reales        -0,0016                          +0,0008
+ La regla que el protocolo elegiria en E con M050 no pasaria el criterio (7 aciertos, precision 7 % en su mitad de
+ confirmacion); con M si. En timsTOF la compuerta discrimina peor con M050: una generada con parecido >= 0,8 acierta
+ 24 % de las veces (71 % en el panel R). El afinado completo duplica los aciertos en esta quimica (cribado sintetico),
+ igual que en la adenda C; en productos naturales sus huellas son peores que las de M050 (0,455 frente a 0,534), asi
+ que no se puede concluir cual conviene para el test.
+ Con las dos huellas en E (370 listas con ambas): acierta con las dos 19, solo M050 8, solo M 33, alguna 60; quedarse
+ con la de mayor parecido da 48 (M sola 52): combinar no mejora a M en esta quimica.
+
+7. ESCALA DE MUESTRAS (informativa)
+ Panel R, formula verdadera, M050, 240 moleculas:      32      64     128     256 muestras
+   respuesta primera                                    28      32      30      32
+   respuesta en cualquier puesto                        31      37      44      51
+ timsTOF (adenda 2; formula verdadera), 256 muestras frente a 64:
+   enveda-180 reservadas (138)   M050: primera 13 -> 17; en cualquier puesto 17 -> 23.   M: 26 -> 27; 34 -> 40.
+   prod. naturales no vistos (22) M050: 3 -> 3 (la adenda C dio 1 de 22 con otra tirada).  M: 2 -> 2.
+ Mas muestras encuentran la respuesta mas veces (21 % con 256 en R) pero NO la ponen primera: aparecen a la vez
+ estructuras erroneas mas parecidas a la huella (que es imperfecta). 32 muestras bastan para la primera; el cuello es
+ la calidad de la huella. Reordenar las generadas por el coseno del codificador en vez del parecido no cambia nada
+ (160 -> 163 en R; 27 -> 29 en E): exploratorio.
+ Los 22 productos naturales no vistos dan entre 1 y 3 aciertos segun la tirada: esa muestra no permite afinar mas.
+
+8. LECTURA Y DECISION
+ - El criterio fijado antes se cumple en el panel R (seccion 3). La generacion deja de estar «cerrada»: con la huella
+   de nuestro MIST afinado y la formula del lider, FRIGID da la respuesta exacta en 12 % de moleculas de bibliotecas
+   publicas (Orbitrap) y en 5-7 % de moleculas de cribado en timsTOF, y una compuerta de parecido >= 0,7 separa bien
+   los aciertos (50 % y 23 % de precision). Las listas donde la respuesta ya esta casi no lo pagan.
+ - Regla propuesta para una sonda (decision de Arturo): compuerta 0,7, insertar o subir al puesto 2, tope de 30 atomos
+   pesados, 32 muestras, huella M050. No es la que eligio el protocolo (0,5): la prefiero porque su coste es ocho veces
+   menor, conserva el 80 % de los aciertos, aguanta mejor un test mas dificil que el panel y coincide con la regla que
+   otro equipo publico. Proyeccion: +0,019 en el panel R, +0,009 en timsTOF (E).
+ - Para el leaderboard espero menos que en ambos bancos: productos naturales nuevos (ni el codificador ni el
+   generador los vieron), mas grandes que los del panel (seccion 4d) y en timsTOF. Mi cuenta: 2-5 % de la clase 3 con
+   compuerta, es decir +0,002 a +0,012; en el tablero publico (~130 moleculas) cada acierto vale ~0,004.
+ - Mejora posible sin entrenar nada: generar tambien con la huella del afinado completo (M), que duplica los aciertos
+   en timsTOF; exige anadir ese checkpoint al dataset privado.
+
+9. LIMITES
+ - Ningun banco es «producto natural nuevo en timsTOF»: R es Orbitrap y de moleculas publicas (el generador se
+   preentreno con un corpus enorme de estructuras conocidas y el codificador publico vio espectros simulados de
+   millones de moleculas de PubChem); E es timsTOF pero quimica de cribado y listas del kit.
+ - La clase 3 se simula quitando la respuesta de listas donde la tuberia la tenia: esas son las moleculas faciles. En
+   las 160 listas del panel donde la respuesta falta de verdad el generador solo acierta 4 (2,5 %).
+ - La proyeccion usa pesos (0,10 y 0,40) sacados del diagnostico del leaderboard: es una cuenta, no una medida.
+ - Una sola tirada de muestreo por fila; la regla propuesta se apoya en lecturas secundarias, no en la eleccion ciega.
+ - No se midio la velocidad del generador en la T4 de Kaggle.

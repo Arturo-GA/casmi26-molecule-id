@@ -12,8 +12,9 @@ su propia autorización y no se cuentan aquí.
 | 2026-11-23 06:52:28 – 14:30:38 | `casmi-iceval1` | RTX 4090 24 GB, Secure, disco 40 GB | 7 h 38 min | 0,89 | **6,80 USD** | [banco FRIGID](../../experiments/frigid_bench_20261123/PROTOCOL.txt), evaluaciones de ICE-FT y MIST sin afinar. Plazo 11:28 UTC; esta PC estuvo sin red de ~08:45 a 14:30 y el guardián no pudo cerrarlo hasta entonces (≈2,7 USD de más) |
 | 2026-11-23 16:08:56 – 16:11 (cierre propio; recibo 16:12:05) | `casmi-dmtest1` | RTX 4090 24 GB, Secure, disco 20 GB | 3 min | 0,89 | **0,05 USD** | Prueba del apagado propio: el pod se terminó a sí mismo 75 s después de armarlo |
 | 2026-11-23 06:33:22 – 21:06:28 | `casmi-iceft1` | RTX 3090 24 GB, Secure, disco 80 GB | 14 h 33 min | 0,50 | **7,28 USD** | [ICE-FT](../../experiments/ice_ft_own_20261123/RESULTS.txt) (afinado mixto de ICEBERG, 14 épocas), [MIST-FT](../../experiments/mist_ft_20261123/RESULTS.txt) (dos brazos, mezclas y bancos), votante sobre el panel R10b y [FRIGID adenda C](../../experiments/frigid_bench_20261123/RESULTS.txt). Cierre desde esta PC con todo traído; el apagado propio estaba armado para 12 min después |
+| 2026-11-23 22:53:10 – 2026-11-24 03:30:23 | `casmi-gins1` | RTX 4090 24 GB, Secure, disco 60 GB | 4 h 37 min | 0,89 | **4,11 USD** | [GEN-INSERT](../../experiments/gen_insert_20261123/RESULTS.txt): FRIGID sobre el panel R10b (1.520 filas), listas de enveda-180 en timsTOF (956), escala de muestras (240 + 320 filas con 256 muestras) y cuatro ensayos de la celda del notebook en un entorno como el de Kaggle. Cierre desde esta PC con todo traído (3.036 filas, 0 errores); el apagado propio estaba armado para 21 min después |
 
-**Acumulado cerrado: 14,48 USD de 150.** Sin pods encendidos al 2026-11-23 21:06 UTC.
+**Acumulado cerrado: 18,59 USD de 150.** Sin pods encendidos al 2026-11-24 03:30 UTC.
 
 ## Lo aprendido en el primer uso real
 
