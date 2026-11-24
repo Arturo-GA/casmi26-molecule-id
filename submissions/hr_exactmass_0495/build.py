@@ -29,14 +29,18 @@ BASES = {'taeyangg4_0495': ('taeyangg4_casmi26-lb-0-495-network-fr-p5-tail', 'ca
          # they already run the commit in 'smoke' mode and carry their own NIST filter (EXTLIB_NIST_CLEAN = True)
          # Code tab, 24 Nov: pablo's notebook scores 0.506; ozertuu's '0.510+' is pablo's plus one E180X line and scores 0.505
          'pablo_0506': ('pablodiegoo_enveda-casmi26-starter-notebook', 'enveda-casmi26-starter-notebook.ipynb'),
-         'ozertuu_0510': ('ozertuu_0-510-casmi26-dual-neural-physical-isomer', '0-510-casmi26-dual-neural-physical-isomer.ipynb')}
-PLAIN_BASES = {'pablo_0506', 'ozertuu_0510'}      # copied as they are: no HR member, no inserted filter; only cells appended at the end
+         'ozertuu_0510': ('ozertuu_0-510-casmi26-dual-neural-physical-isomer', '0-510-casmi26-dual-neural-physical-isomer.ipynb'),
+         # public 0.509 of 24 Nov: the 0.505 stack (kozykappa family, NIST-derived rows already dropped by its author) plus a
+         # last cell that adds candidates from 47.7 M one-step derivatives of the pool; its commit mode is 'fast'
+         'ishan_0509': ('ishankarnick_casmi26-lb-0-509-47-7m-virtual-natural-products', 'casmi26-lb-0-509-47-7m-virtual-natural-products.ipynb')}
+PLAIN_BASES = {'pablo_0506', 'ozertuu_0510', 'ishan_0509'}      # copied as they are: no HR member, no inserted filter; only cells appended at the end
 PUBLIC_NEW = ROOT / 'research/external/public_bases_20261124'
 EXP = ROOT / 'experiments/exactmass_prod_20261121'
 HR_DATASET = 'jarturo/casmi26-hr-exactmass'
 EP_DATASET = 'jarturo/casmi26-eprior'          # small, separate: a new forward model does not re-upload the 1.1 GB of HR
 ICE_DATASET = 'hjyact/casmi26-timstof-iceberg'  # public (MIT): timsTOF fine-tuned ICEBERG re-ranker
 MIST_DATASET = 'jarturo/casmi26-mist-ft'        # private: fine-tuned MIST encoder (public MIT checkpoint + competition spectra) and its inference code
+GEN_BODY_DATASET = 'jarturo/casmi26-gen-insert'     # private: the code of the GEN cell, for notebooks at Kaggle's 1 MiB source limit
 GEN_DATASETS = ['heliosli/casmi26-frigid-e1',    # public: FRIGID source, offline wheels (cp313) and tokenizer cache (its demo encoder is not used)
                 'kvswim/frigidckpts-casmi26']    # public: the original FRIGID-base checkpoint of Zenodo 23543494 (same byte size as the release)
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
@@ -88,6 +92,8 @@ def main():
     ap.add_argument('--gen-margin', type=float, default=None, help='probe: the MIST score of the generated structure must beat the best of the first 10 by this margin')
     ap.add_argument('--gen-budget-s', type=int, default=7200, help='probe: seconds the generation may take')
     ap.add_argument('--gen-deadline-h', type=float, default=8.0, help='probe: generation stops at this hour of the session at the latest')
+    ap.add_argument('--gen-in-dataset', action='store_true', help='probe: keep the GEN code in the private dataset and put only a loader cell (sha256-pinned) in the notebook')
+    ap.add_argument('--gen-stratum', default='all', choices=['all', 'restpos'], help="probe: 'restpos' = only the lists the virtual natural-product tier leaves alone (no library match >= 0.825, leader untouched by the library layer, positive spectra only)")
     args = ap.parse_args()
     plain = args.base in PLAIN_BASES
     SRC = (PUBLIC_NEW if plain else PUBLIC) / BASES[args.base][0]
@@ -106,11 +112,13 @@ def main():
         # the notebook is kept byte for byte; these assertions are the only "changes" and they change nothing
         assert args.hr_weight == 0 and not args.eprior and not args.ice and not args.doclead and args.w_top is None, 'plain bases take only --mist/--gen/--truncate'
         want = "COMMIT_MODE = 'smoke'" if args.commit_mode == 'smoke' else "COMMIT_MODE = 'fast'"
-        hits = [i for i in code if "COMMIT_MODE = 'smoke'" in src(cells[i])]
-        assert len(hits) == 1, hits
-        if args.commit_mode != 'smoke':
-            cells[hits[0]]['source'] = src(cells[hits[0]]).replace("COMMIT_MODE = 'smoke'", want)
-        assert args.no_nist_filter or sum("EXTLIB_NIST_CLEAN = True" in src(cells[i]) for i in code) == 1, 'the base does not declare its NIST filter on'
+        hits = [(i, m) for i in code for m in ("COMMIT_MODE = 'smoke'", "COMMIT_MODE = 'fast'") if m in src(cells[i])]
+        assert len(hits) == 1 and src(cells[hits[0][0]]).count(hits[0][1]) == 1, hits
+        if hits[0][1] != want:                       # only the commit run changes: the scoring rerun always runs in full
+            cells[hits[0][0]]['source'] = src(cells[hits[0][0]]).replace(hits[0][1], want)
+        hits = [hits[0][0]]
+        nist = sum("EXTLIB_NIST_CLEAN = True" in src(cells[i]) for i in code) + sum("str.contains('NIST'" in src(cells[i]) for i in code)
+        assert args.no_nist_filter or nist >= 1, 'the base does not carry a NIST filter'
         i_mode = i_run = hits[0]
         shas = None
     else:
@@ -267,13 +275,37 @@ def main():
         gen_shas = dict(worker=hashlib.sha256(worker.encode('utf-8')).hexdigest(), len_trees=hashlib.sha256(trees).hexdigest())
         line = "GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = 0.7, 32, 'sim', False, 0, None"
         line2 = 'GEN_BUDGET_S, GEN_DEADLINE_H = 7200, 8.0'
-        assert gc.count(line) == 1 and gc.count(line2) == 1 and gc.count('__GEN_WORKER__') == 1 and gc.count('__GEN_LEN_B64__') == 1
+        line3 = "GEN_STRATUM = 'all'"
+        assert gc.count(line) == 1 and gc.count(line2) == 1 and gc.count(line3) == 1 and gc.count('__GEN_WORKER__') == 1 and gc.count('__GEN_LEN_B64__') == 1
+        new1 = f'GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = {args.gen!r}, {int(args.gen_samples)!r}, {args.gen_order!r}, {bool(args.gen_promote)!r}, {int(args.gen_max_heavy)!r}, {args.gen_margin!r}'
+        new2 = f'GEN_BUDGET_S, GEN_DEADLINE_H = {int(args.gen_budget_s)!r}, {args.gen_deadline_h!r}'
+        new3 = f'GEN_STRATUM = {args.gen_stratum!r}'
+        if args.gen_in_dataset:
+            # the body with the default parameter lines goes to the dataset folder; the notebook gets a small loader that
+            # checks its sha256, swaps the three parameter lines and runs it
+            body = gc.replace('__GEN_WORKER__', repr(worker)).replace('__GEN_LEN_B64__', repr(base64.b64encode(trees).decode('ascii')))
+            compile(body, 'gen_cell_body', 'exec')
+            ddir = ROOT / 'datasets' / 'casmi26-gen-insert'
+            ddir.mkdir(parents=True, exist_ok=True)
+            old = (ddir / 'gen_cell_body.py').read_text(encoding='utf-8') if (ddir / 'gen_cell_body.py').is_file() else None
+            if old != body:
+                (ddir / 'gen_cell_body.py').write_text(body, encoding='utf-8', newline='\n')
+            gen_shas['body'] = hashlib.sha256(body.encode('utf-8')).hexdigest()
+            lc = (HERE / 'gen_loader_cell.py').read_text(encoding='utf-8')
+            assert lc.count('__GEN_PARAMS__') == 1 and lc.count('__GEN_BODY_SHA__') == 1
+            lc = lc.replace('__GEN_PARAMS__', repr([(line, new1), (line2, new2), (line3, new3)])).replace('__GEN_BODY_SHA__', repr(gen_shas['body']))
+            compile(lc, 'gen_loader_cell', 'exec')
+            cells.append({'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': lc})
+            gc = None
+        else:
+            gc = gc.replace(line3, new3)
         assert args.gen_samples % 32 == 0 and args.gen_samples >= 32
-        gc = gc.replace(line, f'GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = {args.gen!r}, {int(args.gen_samples)!r}, {args.gen_order!r}, {bool(args.gen_promote)!r}, {int(args.gen_max_heavy)!r}, {args.gen_margin!r}')
-        gc = gc.replace(line2, f'GEN_BUDGET_S, GEN_DEADLINE_H = {int(args.gen_budget_s)!r}, {args.gen_deadline_h!r}')
-        gc = gc.replace('__GEN_WORKER__', repr(worker)).replace('__GEN_LEN_B64__', repr(base64.b64encode(trees).decode('ascii')))
-        compile(gc, 'gen_cell', 'exec')
-        cells.append({'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': gc})      # always last: after every other layer
+        if gc is not None:
+            gc = gc.replace(line, new1)
+            gc = gc.replace(line2, new2)
+            gc = gc.replace('__GEN_WORKER__', repr(worker)).replace('__GEN_LEN_B64__', repr(base64.b64encode(trees).decode('ascii')))
+            compile(gc, 'gen_cell', 'exec')
+            cells.append({'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': gc})      # always last: after every other layer
     nl_ = chr(10)
     if args.truncate:
         tr = nl_.join([
@@ -309,13 +341,13 @@ def main():
         'enable_internet': False,
         'dataset_sources': [d for d in base_meta['dataset_sources'] if d] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
                            + ([ICE_DATASET] if args.ice and args.ice_ckpt else []) + ([MIST_DATASET] if args.mist or args.gen is not None else [])
-                           + (GEN_DATASETS if args.gen is not None else []),
+                           + (GEN_DATASETS if args.gen is not None else []) + ([GEN_BODY_DATASET] if args.gen is not None and args.gen_in_dataset else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_stratum=args.gen_stratum, gen_in_dataset=bool(args.gen_in_dataset), gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas, '; base sin cambios de codigo' if plain else '')

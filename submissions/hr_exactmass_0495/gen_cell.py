@@ -5,8 +5,13 @@
 # Zenodo 23543494) samples structures for that formula and fingerprint. The best sampled structure with the requested
 # formula (highest Tanimoto to the predicted fingerprint) is inserted at rank 2 when that Tanimoto reaches GEN_TAU and
 # the structure is not already in the list (identity = first InChIKey block). The leader never changes; the list keeps
-# at most 25 entries (the last one drops out). Measured before on 1,312 external molecules with the real lists of this
-# base (experiments/gen_insert_20261123).
+# at most 25 entries (the last one drops out). Measured before on 1,312 external molecules with real lists of the 0.505
+# stack (experiments/gen_insert_20261123).
+# GEN_STRATUM = 'restpos' limits the cell to the lists the virtual natural-product tier of the public 0.509 notebook
+# (ishankarnick) leaves alone: no library match >= 0.825, leader not changed by the external-library layer, positive
+# spectra only, and a list that tier did not modify. Its author reports from leaderboard probes that in this group the
+# answer is at rank 1 or missing; the two layers never touch the same list. In a commit run the stratum is computed and
+# reported but every list with two or more candidates is processed, so the plumbing is exercised.
 # The generator runs in its own processes (one per GPU) with its own site of Python dependencies, installed offline
 # from the wheels of a public dataset; it stops at a deadline and whatever is finished is merged. Any failure leaves
 # submission.csv exactly as it was.
@@ -25,13 +30,14 @@ from pathlib import Path as _GP
 
 GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = 0.7, 32, 'sim', False, 0, None
 GEN_BUDGET_S, GEN_DEADLINE_H = 7200, 8.0
+GEN_STRATUM = 'all'
 GEN_CKPT = 'mist_ft.pt'
 GEN_WORK = _gos.environ.get('MIST_WORKING_DIR', '/kaggle/working')
 GEN_INPUT = _gos.environ.get('MIST_INPUT_DIR', '/kaggle/input')
 _GEN_WORKER = __GEN_WORKER__
 _GEN_LEN_B64 = __GEN_LEN_B64__
 _gt0 = _gtime.time()
-_grep = dict(tau=GEN_TAU, samples=GEN_SAMPLES, order=GEN_ORDER, promote=GEN_PROMOTE, max_heavy=GEN_MAX_HEAVY, margin=GEN_MARGIN, ckpt=GEN_CKPT, applied=False)
+_grep = dict(tau=GEN_TAU, samples=GEN_SAMPLES, order=GEN_ORDER, promote=GEN_PROMOTE, max_heavy=GEN_MAX_HEAVY, margin=GEN_MARGIN, ckpt=GEN_CKPT, stratum=GEN_STRATUM, applied=False)
 _gsub = _GP(GEN_WORK) / 'submission.csv'
 _gbefore = None
 
@@ -55,6 +61,45 @@ def _gen_merge(lst, keys, preds, tau, order, promote, max_heavy, heavy_of, margi
             return [lst[0], lst[j]] + lst[1:j] + lst[j + 1:], 'promoted'
         return lst, 'none'
     return ([lst[0], g[0]] + lst[1:])[:25], 'inserted'
+
+
+def _gen_stratum(work, test_path, ids, lists):
+    """The 'restpos' group of the virtual natural-product tier, with the same files and tests it uses: library match
+    below 0.825, the same leader before and after the external-library layer (read before UNIQ when that file exists),
+    positive spectra only; plus: the tier left the list as it was. -> (set of molecule ids or None, info).
+    None = the files that define the group are missing."""
+    import os
+    import pandas as pd
+    ev, pre = os.path.join(work, 'frozen_candidate_evidence.parquet'), os.path.join(work, 'submission_pre_apex_extlib.csv')
+    pu, bv = os.path.join(work, 'submission_pre_uniq.csv'), os.path.join(work, 'submission_before_vt.csv')
+    info = dict(evidence=os.path.exists(ev), pre_extlib=os.path.exists(pre), pre_uniq=os.path.exists(pu), before_vt=os.path.exists(bv))
+    if not (info['evidence'] and info['pre_extlib']):
+        return None, info
+    lm = pd.read_parquet(ev, columns=['molecule_id', 'library_max']).groupby('molecule_id').library_max.max().to_dict()
+    pr = dict(pd.read_csv(pre, dtype=str, keep_default_na=False).values)
+    te = pd.read_parquet(test_path, columns=['molecule_id', 'ionization_mode'])
+    po = te.assign(p=te.ionization_mode.astype(str).str.lower().str.startswith('pos')).groupby('molecule_id').p.all().to_dict()
+    cur = dict(pd.read_csv(pu, dtype=str, keep_default_na=False).values) if info['pre_uniq'] else {}
+    bef = dict(pd.read_csv(bv, dtype=str, keep_default_na=False).values) if info['before_vt'] else {}
+    out, n_lib, n_ext, n_neg, n_vt = set(), 0, 0, 0, 0
+    for m, s in zip(ids, lists):
+        x = bef.get(m, s)                           # the list the tier was given = the pipeline's final list
+        lib = bool(lm.get(m, 0.0) >= 0.825)
+        ext = pr.get(m, x).split(';')[0] != cur.get(m, x).split(';')[0]
+        neg = not bool(po.get(m, False))
+        vt = x != s
+        n_lib += lib
+        n_ext += ext
+        n_neg += neg
+        n_vt += vt
+        if not (lib or ext or neg or vt):
+            out.add(m)
+    info.update(size=len(out), library_match=int(n_lib), extlib_changed=int(n_ext), not_all_positive=int(n_neg), changed_by_tier=int(n_vt))
+    return out, info
+
+
+class _GenNothing(Exception):
+    """Nothing to do (no list in the stratum): not an error."""
 
 
 try:
@@ -91,10 +136,20 @@ try:
     assert _gtests, 'competition test.parquet not found'
     _gt = _gpd.read_parquet(_gtests[0], columns=['molecule_id', 'adduct', 'precursor_mz', 'ms2_mzs', 'ms2_normalized_intensities'])
     _gby = {m: list(zip(g.adduct, g.precursor_mz, g.ms2_mzs, g.ms2_normalized_intensities)) for m, g in _gt.groupby('molecule_id', sort=False)}
+    # ---- which lists the cell may touch
+    assert GEN_STRATUM in ('all', 'restpos')
+    _grerun = bool(_gos.getenv('KAGGLE_IS_COMPETITION_RERUN')) or bool(globals().get('IS_RERUN', False))
+    _gapply = None                                   # None = every list
+    if GEN_STRATUM == 'restpos':
+        _gset, _ginfo = _gen_stratum(GEN_WORK, _gtests[0], list(_gx.molecule_id), list(_gx.smiles))
+        _grep['stratum_info'] = _ginfo
+        if _grerun:                                  # scoring run: the group is enforced; without its files nothing is touched
+            _gapply = _gset if _gset is not None else set()
+        _grep['stratum_enforced'] = bool(_grerun)
     _grows, _gprob, _gbest = [], {}, {}
     for _m, _s in zip(_gx.molecule_id, _gx.smiles):
         _c = _s.split(';')
-        if len(_c) < 2 or _m not in _gby:
+        if len(_c) < 2 or _m not in _gby or (_gapply is not None and _m not in _gapply):
             continue
         try:
             _mol = _gChem.MolFromSmiles(_c[0])
@@ -105,7 +160,7 @@ try:
             if _p is None:
                 continue
             _k = max(int(_gnp.rint(float(_p.sum()))), 1)
-            _grows.append(dict(molecule_id=_m, formula=_f1, fp_bits=sorted(int(b) for b in _gnp.argsort(-_p, kind='stable')[:_k])))
+            _grows.append(dict(molecule_id=_m, formula=_f1, fp_bits=sorted(int(b) for b in _gnp.argsort(-_p, kind='stable')[:_k]), heavy=int(_mol.GetNumHeavyAtoms())))
             if GEN_MARGIN is not None:
                 _gprob[_m] = _p
                 _v = _GML.score_candidates(_gmodel, _gby[_m], _c[:10], _gdev)
@@ -115,8 +170,13 @@ try:
     del _gmodel
     if _gdev == 'cuda':
         _gtorch.cuda.empty_cache()
-    _grows.sort(key=lambda r: _gz.crc32(str(r['molecule_id']).encode('utf-8')))      # a deadline then cuts without bias
+    # small molecules first: the generator is right far more often below 25 heavy atoms and they are the fastest, so a
+    # deadline cuts the rows that matter least (ties broken by a hash of the id)
+    _grows.sort(key=lambda r: (r['heavy'], _gz.crc32(str(r['molecule_id']).encode('utf-8'))))
     _grep.update(lists=int(len(_gx)), rows=len(_grows), fingerprint_seconds=round(_gtime.time() - _gt0, 1))
+    if not _grows and _gapply is not None:           # nothing in the group: a valid outcome, the file stays as it is
+        _grep.update(applied=True, generated=0, inserted=0, promoted=0, lists_changed=0, note='no list in the stratum')
+        raise _GenNothing()
     assert _grows, 'no molecule with a readable leader formula and positive spectra'
     # ---- the generator's own site and assets (public datasets), offline
     _gW = _GP(GEN_WORK)
@@ -275,6 +335,8 @@ try:
             _fh.write(_gjson.dumps(_r) + '\n')
     _gpd.DataFrame({'molecule_id': _gx.molecule_id, 'smiles': _gnew}).to_csv(_gsub, index=False)
     _grep.update(applied=True, inserted=int(_gins), promoted=int(_gpro), passing_similarity=int(_ggate), lists_changed=int(sum(a != b for a, b in zip(_gnew, _gx.smiles))))
+except _GenNothing:
+    pass
 except Exception as _ge:
     _grep['error'] = repr(_ge)[:600]
     try:

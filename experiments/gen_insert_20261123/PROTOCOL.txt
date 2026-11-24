@@ -104,3 +104,30 @@ ADENDA 2 (2026-11-23 23:05 UTC; sigue sin existir ninguna fila generada: el pod 
  fuera de MassSpecGym (formula verdadera; huellas m050 y m100; 320 filas), ahora con 256 muestras. Lectura: respuesta
  primera / en cualquier puesto con 32, 64, 128 y 256 muestras, comparada con la adenda C (64 muestras: 9,4 % y 18,8 %
  en enveda-180; 1 de 22 en productos naturales no vistos). Trabajo H256 del pod.
+
+ADENDA 3 (2026-11-24 07:56 UTC; escrita antes de mirar el grupo debil en el panel R)
+ Motivo: Arturo pide montar los experimentos sobre la base publica vigente, que desde hoy es
+ ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products (0,509 = el control de 0,505 + una celda final que anade
+ candidatas «virtuales»: derivados de un paso de las estructuras del pool). Su autor informa, con sondas en el
+ leaderboard, que en el «grupo debil» (sin coincidencia de biblioteca >= 0,825, lider no cambiado por la capa de
+ biblioteca externa y solo espectros positivos) la respuesta esta en el primer puesto o no esta en la lista, y su
+ capa no toca esas listas.
+ Diseno nuevo, derivado de ese dato y NO de nuestra eleccion en calibracion: la celda de generacion actua SOLO en el
+ grupo debil (las listas que la capa virtual deja como estaban) e inserta las K primeras estructuras generadas con la
+ formula del lider (orden por parecido, parecido >= tau, no repetidas) en los puestos 2..K+1. Si alli no hay
+ respuestas en los puestos 2-25, insertar no cuesta nada y cada acierto vale 1/puesto.
+ Lectura local previa (weak_group_r10b.py, panel R): tamano del grupo debil, donde esta la respuesta dentro y fuera,
+ y cambio de MRR con K en {1, 3, 5}, tau en {0; 0,5; 0,7} y 32/64 muestras, en las listas reales y con la respuesta
+ quitada. Es informativa: el panel es Orbitrap y de moleculas publicas; el dato que sostiene el diseno es la sonda de
+ leaderboard de ese autor, que no puedo comprobar por mi cuenta.
+ Valores que fijo ahora para el envio, antes de ver esa lectura: tau = 0,5 (en R y en E conserva el 99-100 % de los
+ aciertos del generador y evita un tercio de las inserciones), K = 3, 32 muestras, huella M050, sin tope de tamano
+ pero procesando primero las moleculas pequenas. Solo los cambiare si la lectura muestra un coste claro en el grupo.
+ RESULTADO DE ESA LECTURA Y CAMBIO (2026-11-24 08:02 UTC): en el panel R el grupo debil son 621 de 1.312 listas y la
+ respuesta esta en los puestos 2-25 en 180 de ellas (29 %), al contrario de lo que el autor mide en el test. Con
+ tau 0,5 y K 3 insertar cuesta -0,0136 [-0,0186 ; -0,0087] dentro del grupo: coste claro, asi que aplico la salvedad
+ escrita arriba y paso a la regla que no depende de ese supuesto: tau = 0,7, UNA estructura, solo insertar (sin subir
+ candidatas que ya estaban, que en productos naturales baja 16 listas por 8 que sube), sin tope de tamano, 32 muestras.
+ Medida con las funciones de la propia celda y solo dentro del grupo (check_cell_stratum.py): listas reales +0,0002
+ [-0,0007 ; +0,0016] en todo el panel, productos naturales -0,0005 [-0,0015 ; 0,0000]; con la respuesta quitada 73
+ aciertos de 1.312 (+0,028 [+0,022 ; +0,034]).

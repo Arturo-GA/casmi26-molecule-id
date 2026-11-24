@@ -154,3 +154,28 @@ Pod: casmi-gins1 (RTX 4090, desde las 22:53 UTC; coste en tools/runpod/GASTOS.md
  - La proyeccion usa pesos (0,10 y 0,40) sacados del diagnostico del leaderboard: es una cuenta, no una medida.
  - Una sola tirada de muestreo por fila; la regla propuesta se apoya en lecturas secundarias, no en la eleccion ciega.
  - No se midio la velocidad del generador en la T4 de Kaggle.
+
+10. ADENDA 3 (2026-11-24): BASE PUBLICA DE 0,509 Y GRUPO DEBIL
+ - Arturo pide no volver a usar la base 0,501-0,502 y montar los experimentos sobre la base publica vigente:
+   ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products (publicada el 24-nov 05:45 UTC). Es el control de
+   0,505 (familia kozykappa, con las 117 filas derivadas de NIST ya quitadas por su autor) mas una celda final que
+   inserta derivados de un paso de las estructuras del pool («capa virtual»): 0,505 -> 0,509 segun sus envios. Esa capa
+   solo actua donde hay coincidencia de biblioteca >= 0,825, cambio de lider por la biblioteca externa o algun espectro
+   negativo; en el resto («grupo debil») su autor mide con sondas que la respuesta esta primera o no esta, y no toca.
+ - Lectura del grupo debil en el panel R (weak_group_r10b.py): 621 de 1.312 listas; respuesta primera 56,0 %, en los
+   puestos 2-25 29,0 % (180), ausente 15,0 %. En el panel SI hay respuestas en la cola del grupo debil: con tau 0,5 y
+   3 inserciones el coste es -0,0136 [-0,0186 ; -0,0087] dentro del grupo. Por eso la regla que se envia es la que no
+   depende del supuesto: tau 0,7, una estructura, solo insertar.
+ - La funcion de la celda que delimita el grupo coincide con el calculo independiente (621 listas), saca del grupo
+   las listas que la capa virtual haya cambiado y devuelve «sin datos» si falta la tabla de evidencia, en cuyo caso la
+   celda no toca nada en la corrida de puntuacion (check_cell_stratum.py).
+ - La regla dentro del grupo, con las funciones de la propia celda, sobre las 1.312 listas reales (las de fuera del
+   grupo no cambian):                       insertadas   delta MRR                       productos naturales          con la respuesta quitada
+     32 muestras, solo insertar                 53       +0,0002 [-0,0007 ; +0,0016]     -0,0005 [-0,0015 ; 0,0000]    73 aciertos, +0,028 [+0,022 ; +0,034]
+     32 muestras, insertar o subir, tope 30     44 (+38) +0,0010 [-0,0005 ; +0,0028]     -0,0011 [-0,0041 ; +0,0015]   71 aciertos, +0,027
+     64 muestras, solo insertar                 60       +0,0003 [-0,0007 ; +0,0015]     -0,0005 [-0,0013 ; 0,0000]    80 aciertos, +0,031
+ - Notebook enviado a Kaggle (commit de prueba): jarturo/casmi26-v-gen-t07-0509 = las 50 celdas publicas sin cambios
+   (solo el modo del commit, de 'fast' a 'smoke') + un cargador que ejecuta la celda desde el dataset privado
+   jarturo/casmi26-gen-insert (el notebook publico esta a 10 KB del limite de 1 MiB de Kaggle; el cargador comprueba
+   el sha256 del codigo antes de ejecutarlo). Parametros: tau 0,7, 32 muestras, solo insertar, grupo debil, presupuesto
+   2 h, nunca despues de la hora 8,25 de la sesion.
