@@ -40,9 +40,12 @@ HR_DATASET = 'jarturo/casmi26-hr-exactmass'
 EP_DATASET = 'jarturo/casmi26-eprior'          # small, separate: a new forward model does not re-upload the 1.1 GB of HR
 ICE_DATASET = 'hjyact/casmi26-timstof-iceberg'  # public (MIT): timsTOF fine-tuned ICEBERG re-ranker
 MIST_DATASET = 'jarturo/casmi26-mist-ft'        # private: fine-tuned MIST encoder (public MIT checkpoint + competition spectra) and its inference code
-GEN_BODY_DATASET = 'jarturo/casmi26-gen-insert'     # private: the code of the GEN cell, for notebooks at Kaggle's 1 MiB source limit
-GEN_DATASETS = ['heliosli/casmi26-frigid-e1',    # public: FRIGID source, offline wheels (cp313) and tokenizer cache (its demo encoder is not used)
-                'kvswim/frigidckpts-casmi26']    # public: the original FRIGID-base checkpoint of Zenodo 23543494 (same byte size as the release)
+GEN_BODY_DATASET = 'jarturo/casmi26-gen-insert'     # private: the code of the GEN cell (notebooks at Kaggle's 1 MiB source limit) and, since 24 Nov,
+                                                    # the generator's offline environment: wheels313.tar, frigid_src.tar, safes.tar
+# Kaggle refuses submissions from notebooks that attach a NON-VERSIONED dataset ("Submission not allowed: Your Notebook uses
+# non-versioned datasets [/datasets/heliosli/casmi26-frigid-e1]", 24 Nov): the public dataset the environment came from cannot be
+# mounted, so its public third-party content was copied unchanged into our own dataset (gen/fetch_frigid_env.py).
+GEN_DATASETS = ['kvswim/frigidckpts-casmi26']    # public, versioned: the original FRIGID-base checkpoint of Zenodo 23543494 (same byte size as the release)
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
 ANCHOR_ENS = "print('ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)', flush=True)"
 ANCHOR_MODE = "COMMIT_MODE = 'fast'"
@@ -341,7 +344,7 @@ def main():
         'enable_internet': False,
         'dataset_sources': [d for d in base_meta['dataset_sources'] if d] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
                            + ([ICE_DATASET] if args.ice and args.ice_ckpt else []) + ([MIST_DATASET] if args.mist or args.gen is not None else [])
-                           + (GEN_DATASETS if args.gen is not None else []) + ([GEN_BODY_DATASET] if args.gen is not None and args.gen_in_dataset else []),
+                           + (GEN_DATASETS + [GEN_BODY_DATASET] if args.gen is not None else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
