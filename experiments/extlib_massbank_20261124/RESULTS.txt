@@ -1,0 +1,35 @@
+EXTLIB-MB - Arreglo de la masa de MassBank en la fuente B de ExtLib: RESULTADOS
+Corrida runs/20261124T233616Z_np_y_e180_v2 (2026-11-24 23:36 UTC, 83 s, CPU un hilo, 0 USD, sin Kaggle ni GPU).
+Protocolo fijado antes de correr (commit 58c6380); contratos 13/13 contra el texto de ishan/cell_29 (check_contracts.log).
+La corrida anterior, identica (runs/20261124T233410Z_np_y_e180), listaba de mas los cambios al comparar claves vacias
+(NaN); los conteos y la decision son los mismos y solo se corrigio el listado.
+
+1. EJEMPLOS NP (250 moleculas, convencion del test oculto, fuente B sola, supuesto library_max < 0,90)
+                      alcanzables   promociones   correctas puesto 1 / 2   equivocadas puesto 1 / 2   bloqueos
+   B0 tal cual            190           152              129 / 11                  10 / 2                 0
+   B1 masa del SMILES     198           163              139 / 12                  10 / 2                 0
+   B2 progenitor          199           163              139 / 12                  10 / 2                 0
+ - Transiciones de B0 a B1: 8 respuestas pasan de ninguna promocion al puesto 1, 3 al puesto 2, y 2 suben del puesto 2
+   al 1 (cosenos de 0,75 a 0,95). Ninguna promocion correcta se pierde y no aparece ninguna equivocada nueva.
+
+2. AUDITORIA DE FALSOS DISPAROS (2.000 moleculas de enveda-180 al azar, semilla 0)
+ - B0: 2 promociones, ambas equivocadas (una al puesto 1, otra al 2). B1 y B2: 3, una nueva al puesto 2 (coseno 0,738).
+   Saldo: +0,05 promociones equivocadas por cada 100 moleculas, y solo en el puesto 2.
+
+3. DECISION SEGUN EL CRITERIO PREINSCRITO
+ - B1 y B2 pasan: +11 correctas y 0 equivocadas en NP; +0,05 equivocadas por 100 en enveda-180 (limite 0,5).
+ - Se elige B1, el cambio minimo: en la celda ExtLib de la base, la masa neutra de cada fila de MassBank sale del SMILES
+   (RDKit ExactMolWt, la misma funcion que ya usa el veto) en lugar de la columna exact_mass.
+ - Va al primer envio constructivo, junto con GEN v1, el prior de masa robusto y el borde de la capa virtual.
+
+4. LECTURA
+ - El defecto deja fuera de la ventana a referencias de productos naturales de RIKEN (ReSpect, NPDepo), justo las
+   colecciones mas cercanas al test oculto. El arreglo es de una linea y no depende de ninguna premisa sobre el test.
+
+5. LIMITES
+ - Sin la fuente A (sus picos no estan en local): una referencia de A podria ganar alguna ventana.
+ - library_max < 0,90 es una cota superior de actividad: en los ejemplos NP la mayoria de las estructuras esta en train,
+   asi que la base real se saltaria ExtLib en muchas. Tampoco se sabe en que puesto tenia la base la respuesta: las 13
+   mejoras son una cota superior de ganancia.
+ - En el test oculto la cobertura de MassBank sera menor que en los ejemplos NP (213 de 250 estan en MassBank).
+ - Un acierto en el tablero publico vale ~0,004: el cambio no se puede leer solo en el tablero.

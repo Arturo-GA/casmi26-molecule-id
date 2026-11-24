@@ -185,7 +185,8 @@ def changes(df, a, b='B0'):
     x = df[df.arm == b].set_index('inchikey14')
     y = df[df.arm == a].set_index('inchikey14')
     j = x.join(y, lsuffix='_0', rsuffix='_1')
-    ch = j[(j.action_0 != j.action_1) | (j.match_key_0 != j.match_key_1) | (j.tier_0 != j.tier_1)]
+    k0, k1 = j.match_key_0.fillna(''), j.match_key_1.fillna('')     # NaN != NaN would list every unmatched molecule
+    ch = j[(j.action_0 != j.action_1) | ((k0 != k1) & (j.action_0 == 'promote')) | (j.tier_0 != j.tier_1)]
     cols = ['adducts_0', 'action_0', 'tier_0', 'correct_0', 'best_cos_0', 'action_1', 'tier_1', 'correct_1', 'best_cos_1']
     return ch[cols].reset_index().to_dict(orient='records')
 
