@@ -1,0 +1,48 @@
+EXTLIB-MB - Arreglo de la masa de MassBank en la fuente B de ExtLib (escrito el 2026-11-24 a las 23:33 UTC, ANTES de
+ejecutar)
+
+Origen. Auditoria A2(a) (experiments/a2_diez_aductos_20261124/RESULTS.txt, seccion 5b, verificada): el 12,5 % de las
+filas utilizables del MassBank armonizado que usa la capa ExtLib de la base 0,509 (ishan/cell_29 L114-141) guarda en
+exact_mass la masa molecular promedio. La base fabrica el precursor sintetico como exact_mass +- 1,007276, asi que esas
+referencias nunca entran en la ventana de 10 ppm + 2 mDa. Arturo dejo la eleccion del siguiente paso a Claude
+("Haz lo que creas mas correcto", 24-nov); Codex hace en paralelo el A/B de la vista fusionada (docs/PROMPTS_CODEX_20261124.md).
+
+Pregunta. Si la fuente B usa la masa monoisotopica del SMILES, cuantas promociones de ExtLib cambian en los ejemplos NP,
+cuantas son correctas y cuantas equivocadas, y cuantas promociones nuevas aparecen en moleculas que no son productos
+naturales (auditoria de falsos disparos)?
+
+Brazos (solo fuente B; los picos de la fuente A no estan en local).
+ B0 tal cual: precursor = exact_mass + 1,007276*modo; veto con ExactMolWt del SMILES de la referencia (como la base).
+ B1 masa del SMILES: precursor = ExactMolWt(SMILES) + 1,007276*modo; el resto igual.
+ B2 progenitor: SMILES estandarizado (fragmento mayor, sin carga); precursor = ExactMolWt(progenitor) + 1,007276*modo;
+    se inserta el SMILES del progenitor y el veto usa su masa.
+
+Datos.
+- Consultas: data/train.parquet, ingest_lib == 'enveda-np-examples' (250 moleculas, 1.184 espectros), convencion del
+  test oculto (positivos - 0,00054858 Da). Picos como cell_29: mz > 0, it > 0, mz <= precursor + 0,5.
+- Referencias: .cache/r80_polarity/recovery_v1/mounts/casmi-2026-spectral-library-massbankharmonized/spectra.parquet,
+  filas con is_casmi_subset falso, SMILES presente y >= 3 picos positivos (124.160 filas, como la base).
+- Auditoria de falsos disparos: 2.000 moleculas de enveda-180 al azar (semilla 0), convencion oculta, con sus aductos.
+
+Decision por molecula (replica de cell_29 con la fuente B sola): mejor coseno (raiz de intensidades, L2, 0,015 Da, uno a
+uno voraz, >= 4 picos emparejados) sobre todas las referencias del mismo modo dentro de |p_ref - p_q| <= p_q*1e-5 + 0,002
+de algun espectro; desempate: la primera en orden (espectro, precursor). Si el mejor coseno >= 0,72: veto de masa exacta
+(|masa - M| <= max(0,003 Da, 10 ppm), M = mediana de precursor + desplazamiento de los diez aductos); si pasa, promocion al
+puesto 1 (coseno >= 0,80) o al 2 (0,72-0,80); si no, bloqueo. Correcta si el primer bloque del InChIKey del SMILES
+promovido coincide con el de la respuesta. Se supone library_max < 0,90 en todas (cota superior de actividad de ExtLib).
+
+Metricas. Por brazo: promociones correctas y equivocadas por puesto (1 o 2), bloqueos, y respuestas alcanzables por la
+ventana. Diferencias B1 - B0 y B2 - B0. En enveda-180: promociones por cada 100 moleculas, correctas y equivocadas.
+
+Criterio (fijado antes de correr). El arreglo (B1 o B2) se incluye en el primer envio constructivo si, en los ejemplos NP,
+suma al menos una promocion correcta y no suma mas promociones equivocadas que correctas, Y en la auditoria de
+enveda-180 no suma mas de 0,5 promociones equivocadas por cada 100 moleculas. Si no, se documenta y se aparca. Si pasan
+los dos brazos, se prefiere el de mejor saldo y, a igualdad, B1 (cambio minimo).
+
+Presupuesto. CPU local, un hilo, < 30 min, 0 USD; sin Kaggle, sin GPU, sin pesos. Salidas en runs/.
+
+Limites conocidos. Sin la fuente A (sus picos no estan en local) no se sabe si una referencia de A ganaria la ventana; el
+supuesto library_max < 0,90 exagera la actividad de ExtLib en los ejemplos NP, cuyas estructuras estan en train. Los
+ejemplos NP son publicos y muchos estan en MassBank: en el test oculto la cobertura de bibliotecas sera menor. Un acierto
+en el tablero publico vale ~0,004 y aqui se esperan del orden de una promocion: el cambio no se puede leer solo en el
+tablero.
