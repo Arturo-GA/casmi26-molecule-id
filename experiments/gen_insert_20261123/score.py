@@ -9,6 +9,7 @@ Writes results/score_<P>_<ARM>.json. Partial generator output is accepted (rows 
 """
 import glob
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -132,12 +133,13 @@ def run(panel, arm, lists, mk, tp, truth_keys, forms, strata, split):
         t = tp[m]
         keep = [i for i in range(len(lists[m])) if not (scen == 'sim' and i == t)]
         keys = [(IK[m][i], mk[m][i]) for i in keep]
-        j = next((q for q, (a, bkey) in enumerate(keys) if key == a or key == bkey), None)
+        j = next((q for q, (a, _) in enumerate(keys) if key == a), None)      # identity as the notebook cell can compute it: RDKit InChIKey first block
         _, on, _ = cand_c(smi)
         gm = cos(*pc[(m, f)], on) if (m, f) in pc and on is not None else float('nan')
         sc = S[m][keep][:10]
         best = float(np.nanmax(sc)) if np.isfinite(sc).any() else float('nan')
-        return dict(exists=True, tani=tani, key=key, j=j, is_truth=key in truth_keys[m], mist=gm, best=best, n=len(keep), smiles=smi)
+        heavy = sum(int(n) if n else 1 for el, n in re.findall(r'([A-Z][a-z]?)(\d*)', f) if el != 'H')      # g has the requested formula
+        return dict(exists=True, tani=tani, key=key, j=j, is_truth=key in truth_keys[m], mist=gm, best=best, n=len(keep), smiles=smi, heavy=heavy)
 
     # ---- generator alone
     res = dict(generator={}, rules={})
@@ -169,36 +171,40 @@ def run(panel, arm, lists, mk, tp, truth_keys, forms, strata, split):
     idx_all = RNG.integers(0, len(mols), (4000, len(mols)))
     table = []
     cache = {}
+
+    def evaluate(G, tau, mg, variant, where=1, max_heavy=0):
+        """Paired change of the reciprocal rank on the real lists and on the class-3 simulation for one rule."""
+        d_real, d_sim = np.zeros(len(mols)), np.zeros(len(mols))
+        ins_real = ins_sim = hit_sim = hit_real = prom = 0
+        for i, m in enumerate(mols):
+            for scen in ('real', 'sim'):
+                g = G[scen][i]
+                t = tp[m] if scen == 'real' else None
+                n = len(lists[m]) - (1 if scen == 'sim' and tp[m] is not None else 0)
+                if g is None or not g.get('exists'):
+                    continue
+                gate = (tau is None or g['tani'] >= tau) and (mg is None or (np.isfinite(g['mist']) and np.isfinite(g['best']) and g['mist'] - g['best'] >= mg))
+                gate = gate and (not max_heavy or g['heavy'] <= max_heavy)
+                rr, act = rr_after(n, t, True, gate, g['j'], g['is_truth'], variant, where)
+                b0 = 0.0 if t is None else 1.0 / (t + 1)
+                if scen == 'real':
+                    d_real[i] = rr - b0
+                    ins_real += act == 1
+                    prom += act == 2
+                    hit_real += act == 1 and g['is_truth']
+                else:
+                    d_sim[i] = rr - b0
+                    ins_sim += act == 1
+                    hit_sim += act == 1 and g['is_truth']
+        return dict(d_real=d_real, d_sim=d_sim, ins_real=int(ins_real), ins_sim=int(ins_sim), hit_sim=int(hit_sim), hit_real=int(hit_real), promoted=int(prom))
+
     for fr, b, order in [(fr, b, o) for fr in ('F1', 'F2') for b in (2, 1) for o in ('sim', 'freq')]:
-        if True:
-            G = {scen: [g_of(m, forms.loc[m, fr + ('s' if scen == 'sim' else '')], b, scen, order) for m in mols] for scen in ('real', 'sim')}
-            cache[(fr, b, order)] = G
-            for tau in TAUS:
-                for mg in MARGINS:
-                    for variant in ('N', 'P'):
-                        d_real, d_sim = np.zeros(len(mols)), np.zeros(len(mols))
-                        ins_real = ins_sim = hit_sim = hit_real = prom = 0
-                        for i, m in enumerate(mols):
-                            for scen in ('real', 'sim'):
-                                g = G[scen][i]
-                                t = tp[m] if scen == 'real' else None
-                                n = len(lists[m]) - (1 if scen == 'sim' and tp[m] is not None else 0)
-                                if g is None or not g.get('exists'):
-                                    continue
-                                gate = (tau is None or g['tani'] >= tau) and (mg is None or (np.isfinite(g['mist']) and np.isfinite(g['best']) and g['mist'] - g['best'] >= mg))
-                                rr, act = rr_after(n, t, True, gate, g['j'], g['is_truth'], variant)
-                                b0 = 0.0 if t is None else 1.0 / (t + 1)
-                                if scen == 'real':
-                                    d_real[i] = rr - b0
-                                    ins_real += act == 1
-                                    prom += act == 2
-                                    hit_real += act == 1 and g['is_truth']
-                                else:
-                                    d_sim[i] = rr - b0
-                                    ins_sim += act == 1
-                                    hit_sim += act == 1 and g['is_truth']
-                        table.append(dict(formula=fr, samples=32 * b, order=order, tau=tau, margin=mg, variant=variant, d_real=d_real, d_sim=d_sim, ins_real=int(ins_real), ins_sim=int(ins_sim),
-                                          hit_sim=int(hit_sim), hit_real=int(hit_real), promoted=int(prom)))
+        G = {scen: [g_of(m, forms.loc[m, fr + ('s' if scen == 'sim' else '')], b, scen, order) for m in mols] for scen in ('real', 'sim')}
+        cache[(fr, b, order)] = G
+        for tau in TAUS:
+            for mg in MARGINS:
+                for variant in ('N', 'P'):
+                    table.append(dict(formula=fr, samples=32 * b, order=order, tau=tau, margin=mg, variant=variant, **evaluate(G, tau, mg, variant)))
 
     def summarise(r, mask):
         dt = r['d_real'][mask & tail]
@@ -273,6 +279,34 @@ def run(panel, arm, lists, mk, tp, truth_keys, forms, strata, split):
     for r in table:
         if r['variant'] == 'N' and r['samples'] == 64 and r['formula'] == 'F1' and r['margin'] is None:      # both orders
             res['reference'][name(r)] = read(r, everything, name(r))
+    # secondary readings, NOT used for the choice: a fixed similarity gate of 0.7 with the leader's formula, 64 samples and
+    # similarity order; the same with "move up when already in the list below rank 2" (the public rule of another team,
+    # which also caps at 30 heavy atoms); position 3; neighbours of the gate
+    G2 = cache[('F1', 2, 'sim')]
+    res['secondary'] = {}
+    for title, kw in (('tau 0.7, insert at rank 2', dict(tau=0.7, mg=None, variant='N')),
+                      ('tau 0.7, insert or move up', dict(tau=0.7, mg=None, variant='P')),
+                      ('tau 0.7, insert or move up, at most 30 heavy atoms', dict(tau=0.7, mg=None, variant='P', max_heavy=30)),
+                      ('tau 0.7, insert at rank 3', dict(tau=0.7, mg=None, variant='N', where=2)),
+                      ('tau 0.6, insert or move up', dict(tau=0.6, mg=None, variant='P')),
+                      ('tau 0.8, insert or move up', dict(tau=0.8, mg=None, variant='P'))):
+        r = evaluate(G2, **kw)
+        print(f"  secondary | {title}: real lists inserted {r['ins_real']} (hits {r['hit_real']}) moved up {r['promoted']} | simulation inserted {r['ins_sim']} hits {r['hit_sim']}")
+        d = dict(all=read(r, everything, 'all lists   '), ins_real=r['ins_real'], hit_real=r['hit_real'], promoted=r['promoted'], ins_sim=r['ins_sim'], hit_sim=r['hit_sim'])
+        if cal is not None and cal.any():
+            d['calibration'] = read(r, cal, 'calibration ')
+            d['confirmation'] = read(r, ~cal, 'confirmation')
+        for sname, mask in strata.items():
+            d[sname] = read(r, mask, f'{sname:12s}')
+        res['secondary'][title] = d
+    # where the simulated hits come from: by the place the answer had in the real list (gate 0.7)
+    r = evaluate(G2, 0.7, None, 'N')
+    lead = np.array([tp[m] == 0 for m in mols])
+    res['sim_hits_by_original_place'] = {}
+    for nm, mask in (('the answer was the leader', lead), ('the answer was at ranks 2-25', tail), ('the answer was really absent', absent)):
+        hits, hits0 = int((r['d_sim'][mask] > 0).sum()), int(sum(1 for i in np.flatnonzero(mask) if G2['sim'][i] and G2['sim'][i].get('exists') and G2['sim'][i]['is_truth']))
+        res['sim_hits_by_original_place'][nm] = dict(n=int(mask.sum()), hits_gate_0_7=hits, generator_first=hits0)
+        print(f"  class-3 simulation | {nm}: generator's first structure is the answer {hits0} of {int(mask.sum())} ({hits0 / max(int(mask.sum()), 1):.1%}); inserted with gate 0.7 and correct {hits}")
     # by similarity of the generated structure to the input fingerprint (class-3 simulation, F1, 64 samples, new structures only)
     G = cache[('F1', 2, 'sim')]['sim']
     edges = (0.0, 0.4, 0.5, 0.6, 0.7, 0.8, 1.01)

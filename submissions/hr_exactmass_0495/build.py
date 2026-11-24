@@ -30,6 +30,8 @@ HR_DATASET = 'jarturo/casmi26-hr-exactmass'
 EP_DATASET = 'jarturo/casmi26-eprior'          # small, separate: a new forward model does not re-upload the 1.1 GB of HR
 ICE_DATASET = 'hjyact/casmi26-timstof-iceberg'  # public (MIT): timsTOF fine-tuned ICEBERG re-ranker
 MIST_DATASET = 'jarturo/casmi26-mist-ft'        # private: fine-tuned MIST encoder (public MIT checkpoint + competition spectra) and its inference code
+GEN_DATASETS = ['heliosli/casmi26-frigid-e1',    # public: FRIGID source, offline wheels (cp313) and tokenizer cache (its demo encoder is not used)
+                'kvswim/frigidckpts-casmi26']    # public: the original FRIGID-base checkpoint of Zenodo 23543494 (same byte size as the release)
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
 ANCHOR_ENS = "print('ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)', flush=True)"
 ANCHOR_MODE = "COMMIT_MODE = 'fast'"
@@ -71,6 +73,14 @@ def main():
     ap.add_argument('--mist-ckpt', default='mist_ft.pt', help='probe: checkpoint file inside the MIST dataset')
     ap.add_argument('--mist-protect', default='Q2', choices=['none', 'Q1', 'Q2'], help='probe: leaders the voter may not challenge (Q2 = inserted by the spectral-library layer; Q1 = changed by it)')
     ap.add_argument('--mist-pos', default='end', choices=['pre_npx', 'end'], help='probe: last (default: the control list is the input) or before the NPX/E180X layers')
+    ap.add_argument('--gen', type=float, default=None, help='probe: insert one FRIGID structure (our MIST fingerprint, leader formula) at rank 2 when its Tanimoto to the predicted fingerprint reaches this value')
+    ap.add_argument('--gen-samples', type=int, default=32, help='probe: samples per molecule (multiples of 32)')
+    ap.add_argument('--gen-order', default='sim', choices=['sim', 'freq'], help='probe: generated structures ranked by similarity (default) or by frequency first')
+    ap.add_argument('--gen-promote', action='store_true', help='probe: a generated structure already in the list below rank 2 is moved up to rank 2')
+    ap.add_argument('--gen-max-heavy', type=int, default=0, help='probe: no insertion above this number of heavy atoms (0 = no limit)')
+    ap.add_argument('--gen-margin', type=float, default=None, help='probe: the MIST score of the generated structure must beat the best of the first 10 by this margin')
+    ap.add_argument('--gen-budget-s', type=int, default=7200, help='probe: seconds the generation may take')
+    ap.add_argument('--gen-deadline-h', type=float, default=8.0, help='probe: generation stops at this hour of the session at the latest')
     args = ap.parse_args()
     SRC = PUBLIC / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
@@ -221,6 +231,22 @@ def main():
             cells.insert(hits[0], mist_cell)
         else:
             cells.append(mist_cell)
+    gen_shas = None
+    if args.gen is not None:
+        import base64
+        gc = (HERE / 'gen_cell.py').read_text(encoding='utf-8')
+        worker = (HERE / 'gen' / 'gen_worker.py').read_text(encoding='utf-8')
+        trees = (ROOT / 'experiments/gen_insert_20261123/kaggle/len_trees.npz').read_bytes()
+        gen_shas = dict(worker=hashlib.sha256(worker.encode('utf-8')).hexdigest(), len_trees=hashlib.sha256(trees).hexdigest())
+        line = "GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = 0.7, 32, 'sim', False, 0, None"
+        line2 = 'GEN_BUDGET_S, GEN_DEADLINE_H = 7200, 8.0'
+        assert gc.count(line) == 1 and gc.count(line2) == 1 and gc.count('__GEN_WORKER__') == 1 and gc.count('__GEN_LEN_B64__') == 1
+        assert args.gen_samples % 32 == 0 and args.gen_samples >= 32
+        gc = gc.replace(line, f'GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = {args.gen!r}, {int(args.gen_samples)!r}, {args.gen_order!r}, {bool(args.gen_promote)!r}, {int(args.gen_max_heavy)!r}, {args.gen_margin!r}')
+        gc = gc.replace(line2, f'GEN_BUDGET_S, GEN_DEADLINE_H = {int(args.gen_budget_s)!r}, {args.gen_deadline_h!r}')
+        gc = gc.replace('__GEN_WORKER__', repr(worker)).replace('__GEN_LEN_B64__', repr(base64.b64encode(trees).decode('ascii')))
+        compile(gc, 'gen_cell', 'exec')
+        cells.append({'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': gc})      # always last: after every other layer
     nl_ = chr(10)
     if args.truncate:
         tr = nl_.join([
@@ -255,13 +281,14 @@ def main():
         'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
         'enable_internet': False,
         'dataset_sources': base_meta['dataset_sources'] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
-                           + ([ICE_DATASET] if args.ice and args.ice_ckpt else []) + ([MIST_DATASET] if args.mist else []),
+                           + ([ICE_DATASET] if args.ice and args.ice_ckpt else []) + ([MIST_DATASET] if args.mist or args.gen is not None else [])
+                           + (GEN_DATASETS if args.gen is not None else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
-                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, cells=len(cells), run_cell=i_run + 2,
+                                                    hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)

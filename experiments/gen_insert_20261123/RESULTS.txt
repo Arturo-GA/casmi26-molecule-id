@@ -1,0 +1,100 @@
+GEN-INSERT - resultados (2026-11-23/24). Protocolo, adendas y criterio en PROTOCOL.txt; etiquetas solo en esta PC.
+Pod: casmi-gins1 (RTX 4090, desde las 22:53 UTC; coste en tools/runpod/GASTOS.md). Nada de esto se subio a Kaggle.
+
+0. QUE SE CORRIO Y EN QUE SE APARTO DEL PROTOCOLO
+ - Generacion con FRIGID-base (commit 5adba44b, checkpoint de Zenodo 23543494), huella = K bits mas probables del
+   MIST M050, 64 muestras en dos lotes de 32, tres procesos en una RTX 4090 (~3,3 s por fila en conjunto).
+   R (panel R10b de Codex): 1.520 filas (1.312 moleculas, 1,16 formulas por molecula), 0 errores, 23:14-00:37 UTC.
+ - Desvio 1 (anunciado en la adenda 1): lotes de 32, no hay lectura con 16 muestras.
+ - Desvio 2: el orden de los trabajos se cambio en marcha (R, E, y despues la escala de muestras) porque las listas en
+   timsTOF pesan mas en la decision; no cambia que se corrio.
+ - Desvio 3: identidad de «ya esta en la lista» = primer bloque InChIKey calculado con RDKit sobre los SMILES de la
+   lista (lo que la celda del notebook puede calcular), no la clave de la tuberia. Decidido antes de leer el panel
+   completo, al escribir la celda.
+ - Lecturas anadidas despues de ver datos parciales, marcadas como SECUNDARIAS o EXPLORATORIAS: compuerta fija 0,7,
+   «insertar o subir», tope de atomos pesados, puesto 3, desglose por tamano y por el lugar que tenia la respuesta.
+
+1. PASO DE FORMULA (local, antes de generar; results/formula_step.json)
+ Panel R: 1.312 listas; respuesta en la lista 1.152 (lider 810, puestos 2-25: 342); falta de verdad en 160.
+   listas sin respuesta reales (160):    formula del lider = verdadera 76,2 %; votada 73,1 %; entre las de la lista 88,1 %
+   clase 3 simulada (1.312):             79,2 % / 80,5 % / 94,8 %
+ El notebook sabria que formula pedir en ~4 de cada 5 casos: la formula no es el cuello.
+
+2. EL GENERADOR SOLO (panel R; la primera estructura con la formula pedida, por parecido con la huella de entrada)
+                                          32 muestras          64 muestras         en cualquier puesto (64)
+   formula verdadera (oraculo)          152 (11,6 %)         166 (12,7 %)             216 (16,5 %)
+   formula del lider (F1)               146 (11,1 %)         160 (12,2 %)             207 (15,8 %)
+   formula votada (F2)                  143 (10,9 %)         157 (12,0 %)             204 (15,5 %)
+   lider tras quitar la respuesta       137 (10,4 %)         151 (11,5 %)             194 (14,8 %)
+ (sobre las 1.312 moleculas; 1.186 tienen huella para la formula del lider). Ordenar por frecuencia, como hace el
+ ejecutor publico de otro equipo, es peor que por parecido: 147 frente a 160.
+ Referencia: el README de FRIGID da 8,2 % (MassSpecGym) y 13,3 % (productos naturales NPLIB1) en estructuras que ni el
+ codificador ni el generador vieron.
+
+3. LA REGLA (insertar en el puesto 2; formula F1; 64 muestras; orden por parecido; sin margen MIST)
+                              listas reales            clase 3 simulada (1.312)                  proyeccion
+   compuerta   insertadas  delta MRR   coste/lista cola   insertadas   aciertos  precision   0,10 x coste + 0,40 x ganancia
+   ninguna        803      -0,0092       -0,0411          965 (74 %)     151      16 %       +0,0189 [+0,0154 ; +0,0226]
+   >= 0,5         503      -0,0045       -0,0232          640 (49 %)     149      23 %       +0,0204 [+0,0169 ; +0,0239]
+   >= 0,6         292      -0,0019       -0,0131          415 (32 %)     140      34 %       +0,0200 [+0,0169 ; +0,0235]
+   >= 0,7         127      -0,0001       -0,0035          238 (18 %)     120      50 %       +0,0179 [+0,0149 ; +0,0210]
+   >= 0,8          38      +0,0006       -0,0008          119 ( 9 %)      84      71 %       +0,0127 [+0,0102 ; +0,0154]
+ ELEGIDA en la mitad de calibracion (328 listas), como mandaba el protocolo: compuerta >= 0,5, insertar.
+   calibracion   proyeccion +0,0168 [+0,0106 ; +0,0235]
+   CONFIRMACION  (984): insertadas en la clase 3 simulada 484 (49,2 %), aciertos 119, precision 24,6 %;
+                 coste proyectado -0,0026 [-0,0032 ; -0,0020]; proyeccion +0,0216 [+0,0175 ; +0,0259]
+ CRITERIO fijado antes: precision >= 15 % con >= 15 aciertos: SI; coste proyectado >= -0,003: SI (-0,0026);
+ proyeccion >= +0,005: SI. LA REGLA PASA.
+ Por estrato (regla elegida): productos naturales anotados (222) +0,032 [+0,022 ; +0,042]; no anotadas +0,018;
+ nuevas (800) +0,021.
+ La formula votada F2 y el margen MIST no anaden nada sobre F1 y la compuerta de parecido (p. ej. >= 0,7 con margen
+ 0: +0,0177; F2 >= 0,7: +0,0179).
+
+4. LECTURAS SECUNDARIAS (no usadas para elegir) Y EXPLORATORIAS
+ a. Compuerta 0,7 (la misma que usa en su ejecutor publico el equipo de Heliosli), 64 muestras:
+      insertar                          confirmacion +0,0191 [+0,0155 ; +0,0228]; listas reales -0,0001; coste -0,0003
+      insertar o subir al puesto 2      confirmacion +0,0198 [+0,0160 ; +0,0238]; listas reales +0,0014 (94 subidas)
+      idem, tope de 30 atomos pesados   confirmacion +0,0191; listas reales +0,0012
+      insertar en el puesto 3           +0,0119 (pierde un tercio)
+      con 32 muestras, insertar o subir +0,0170 (todo el panel; -8 % frente a 64)
+    A 0,7 el coste en las listas reales es 8 veces menor que a 0,5 y se conserva el 80 % de los aciertos.
+ b. Donde acierta (clase 3 simulada, primera generada = respuesta), segun el lugar que la respuesta tenia en la lista
+    real: era el lider 121 de 810 (14,9 %); estaba en los puestos 2-25: 26 de 342 (7,6 %); FALTABA DE VERDAD: 4 de 160
+    (2,5 %). El generador acierta sobre todo donde la tuberia ya acierta.
+ c. Por parecido de la generada con la huella de entrada: >= 0,8 -> 84 de 119 (71 %); 0,7-0,8 -> 36 de 119 (30 %);
+    0,6-0,7 -> 20 de 177; 0,5-0,6 -> 9 de 225; < 0,5 -> 2 de 325.
+ d. Por tamano (atomos pesados; EXPLORATORIO): < 15: 14,0 %; 15-20: 14,5 %; 20-25: 14,1 %; 25-30: 6,7 %; 30-40: 2,8 %;
+    >= 40: 0,8 %. Con compuerta 0,7 la precision es 36 % por debajo de 30 atomos y 11 % (4 de 35) por encima.
+    El panel R es de moleculas pequenas (mediana 19; percentil 75: 25). Los productos naturales de ejemplo del
+    organizador son mayores (mediana 24,5; percentil 75: 32; percentil 90: 43,5). Reponderando el acierto por tamano
+    a esa distribucion, el 9,1 % del panel (120 de 1.312 con compuerta 0,7) baja a ~7,4 %.
+
+5. LA CELDA DEL NOTEBOOK (lista, ensayada en el pod, SIN subir a Kaggle)
+ - submissions/hr_exactmass_0495/gen_cell.py (celda final) y gen/gen_worker.py (proceso generador, uno por GPU, con
+   su propio sitio de paquetes instalado sin internet; para a una hora limite y se fusiona lo terminado; cualquier
+   fallo deja submission.csv como estaba). build.py: opciones --gen, --gen-promote, --gen-max-heavy, --gen-samples.
+ - Entorno: los datasets publicos heliosli/casmi26-frigid-e1 (codigo de FRIGID, 95 paquetes cp313 y tokenizador; su
+   codificador de demostracion NO se usa) y kvswim/frigidckpts-casmi26 (DLM.ckpt de 2.676.432.167 bytes, el mismo
+   tamano que el de Zenodo que se uso aqui). El codigo del muestreador de ese dataset es identico byte a byte al del
+   repositorio usado en el pod (sha256 de sampler.py y benchmark_utils.py). Nuestro dataset privado no cambia.
+ - El modelo de longitudes (gradient boosting del banco) se exporto a arboles en arreglos planos y va embebido en la
+   celda: predicciones identicas en 20.000 vectores (diferencia maxima 0,0), sin depender de la version de scikit-learn.
+ - check_cell_merge.py: la funcion de insercion de la celda reproduce al medidor en 16 de 16 reglas (mismas
+   inserciones y mismo cambio de MRR en las 1.312 listas reales).
+ - Ensayo de punta a punta en un entorno como el de Kaggle montado en el pod (Python 3.13, torch 2.10.0+cu128, las
+   mismas 95 versiones de paquetes, la misma estructura de carpetas, archivos del tokenizador vacios como los deja el
+   almacenamiento de datasets), con las listas reales del panel (results/cell_test/, check_cell_output.py):
+     t07_n32  compuerta 0,7, 32 muestras, 1 GPU: 22 de 22 generadas en 160 s (mediana 4,6 s por molecula con la GPU
+              compartida), 2 inserciones; salida reproducida fila por fila; lideres intactos.
+     A        regla propuesta (0,7, insertar o subir, tope 30 atomos) con DOS GPU declaradas y una sin GPU: el segundo
+              proceso sale con codigo 3 y sus filas se regeneran en la primera: 22 de 22; 2 inserciones y 2 subidas.
+     B        la misma regla con 150 s de presupuesto: corta a las 13 de 54 y fusiona lo hecho (2 inserciones); el
+              resto de las listas queda igual. Tiempo total 158,8 s.
+     C        compuerta 0,5 con 64 muestras (la regla que eligio el protocolo): 22 de 22, 6 inserciones.
+   El primer intento fallo por un paquete (torchmetrics) que mi imitacion del entorno no tenia y que la imagen de
+   Kaggle trae; la celda dejo submission.csv intacto y lo dijo en su informe, que es lo que debe hacer.
+ - Lo que el ensayo NO cubre: la velocidad en la T4 de Kaggle (se sabra en la corrida de prueba; el presupuesto es de
+   2 h y nunca pasa de la hora 8 de la sesion), y que la imagen de Kaggle tenga todos los paquetes base que asumo (el
+   notebook publico de otro equipo corre el mismo generador con estos mismos datasets y esta imagen).
+ - Notebook construido: submissions/hr_exactmass_0495/kernel_c_0501_gen_t07 (control conforme + la celda; identico al
+   notebook validado de la sonda MIST salvo la ultima celda). Validador de la corrida de prueba: gen/validate_gen_probe.py.
