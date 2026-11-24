@@ -1,0 +1,121 @@
+A2(a) - Auditoria de los diez aductos en la tuberia publica de 0,509: RESULTADOS
+Corrida runs/20261124T221306Z_oculto_np (2026-11-24 22:13 UTC, 249 s, CPU un hilo, 0 USD, sin Kaggle ni GPU).
+Protocolo y Anexo A fijados antes de correr (commits eccd11f y 70dcc76). Contratos 48/48 (check_contracts.log).
+Resultados verificados por tres agentes independientes (seccion 6).
+
+1. QUE SE HIZO
+ - Mapa del codigo decodificado de la base de 0,509 en 10 partes, cada una con lector y verificador adversarial, mas un
+   critico de completitud (21 agentes). Cada compuerta se reimplemento con las constantes leidas del texto del codigo; no
+   se ejecuto codigo de terceros ni se cargaron pesos.
+ - Lecturas en los 250 ejemplos NP del organizador (1.184 espectros timsTOF) con la convencion de train y con la del test
+   oculto (precursores positivos - 0,000549 Da); contraste en 20.000 moleculas de enveda-180; submuestreo de tamano.
+
+2. VENTANAS QUE GENERAN CANDIDATAS (pueden excluir la respuesta por construccion)
+                                               NP train   NP oculta   enveda-180 train   enveda-180 oculta
+   +-10 ppm de la mediana (motor 1, motor 2,
+   PubChem, cola DreaMS)                          0/250      0/250        0/20.000           0/20.000
+   generacion del motor 1 (max(4 mDa, 10 ppm))    0          0            0                  0
+   relleno LOTUS (primer espectro, +-15 ppm)      0          0            0                  0
+   capa virtual (-3,0 / +4,6 ppm)                 8          9            53                 88
+   piso del tier base de PubChem (150 Da)         4          4            0                  0
+ - Ningun aducto rompe una ventana dura. Todas convierten cada espectro con su propio aducto (tabla del proton con los
+   diez) y toman la mediana; la mediana rescata los espectros sueltos que fallan solos (un [M-H]- a -21 ppm, un [M+K]+ a
+   +11 ppm). Con 0/250, la tasa en el test oculto queda por debajo de 1,2 % (95 %, una cola). El 0 de LOTUS depende del
+   orden de los espectros (1 molecula quedaria fuera con probabilidad 1/9).
+ - Capa virtual: las 9 exclusiones con la convencion oculta no son de aducto. Seis estan por debajo de -3 ppm solo por la
+   correccion del electron (en train estaban entre -2,3 y -1,3) y tres por encima de +4,6 en ambas convenciones; las 88
+   de enveda-180 son todas del lado bajo. Ademas la capa solo actua en el estrato 'notrestpos' (library_max >= 0,825,
+   cambio de lider por ExtLib o algun espectro negativo): 7 de las 9 son solo positivas, asi que solo 2 estan seguras de
+   ser afectadas. Solo puede ganar una respuesta que sea derivado del tier (no del pool).
+ - Por espectro, [M+K]+ queda fuera de la capa virtual en 4 de 16 (cumple "rota por datos"), pero ninguna de las 16
+   moleculas con [M+K]+ queda excluida: la mediana lo absorbe.
+
+3. PRIOR DE MASA (A2(c))
+                                          NP train   NP oculta   enveda-180 train   enveda-180 oculta
+   verdad penalizada (centro -1,5, +-3)     16          27          127               376
+   lider vulnerable (|ppm + 1,5| > 5)        2           5           27                61
+   sin prior (solo perdidas de agua)         0           0            -                 -
+ - Mediana de ppm = (M - nm)/nm: NP train -1,40 (positivas -1,98), NP oculta -0,25 (positivas -0,23, negativas -0,61);
+   enveda-180 train -2,01, oculta -0,57. El centro -1,5 es la convencion de train (-e/M vale -1,5 ppm a 366 Da).
+ - El aumento es robusto: 10,8 % [7,5; 15,3] frente a 5,2 % [3,1; 8,7]; discordantes pareados 18 frente a 4 (p = 0,004);
+   se replica en enveda-180. El efecto por molecula es chico: ninguna verdad llega a la penalizacion completa (mediana
+   -0,029) y solo toca los puestos 2-25; 'vulnerable' es cota superior (la regla tambien exige library_max < 0,9 y un
+   candidato de otra formula dentro de la banda en los puestos 2-3).
+ - No es un efecto de aducto: quitar las perdidas de agua de la tabla cambia el estado de 4 moleculas como mucho.
+ - Barrido preinscrito (oculta, NP, penalizadas/vulnerables): -1,5: 27/5; -1,0: 20/5; -0,5: 17/2; -0,25: 14/2; 0: 13/3.
+   Un centro fijo en 0 depende de la premisa: si el oculto fuera estilo train penalizaria 29 NP y 2.924 de enveda-180.
+   Lectura posterior (no preinscrita): centro -0,75 con banda libre +-3,75 y regla a 5,75 penaliza 9/9 NP (train/oculta),
+   vulnerables 2/1, y 64/88 en enveda-180; mejora en las dos convenciones. El centro estimado en la corrida (lideres con
+   biblioteca fuerte) tambien es robusto. El costo del lado de los senuelos (menos discriminacion) no se mide aqui.
+
+4. ENTRADAS DE MODELOS Y OTROS EFECTOS (no excluyen; reordenan)
+ - Puntuadores neuronales (Saner v1, v80, kit de la VT): 138 de 1.184 espectros (formiato y perdidas de agua) van al indice
+   generico; 56 moleculas tienen alguno y 4 todos. Igual que en su entrenamiento; renombrar crearia un desajuste.
+ - Red N-1c: 16 moleculas sin [M+H]+ ni [M-H]- quedan fuera (7 solo NH4, 4 solo formiato, 4 formiato + NH4, 1 formiato + Na).
+ - Simuladores: ICEBERG no cubre 34; GLACIER H1 cubre 210 y el proxy N1 19; las 18 que solo reordena FRAG_GAP son
+   exactamente las 18 solo negativas (limite de polaridad, igual que en enveda-180).
+ - APRIOR: 7 moleculas con vector observado en cero (solo NH4/K/Cl).
+ - Item fusionado de FPNet por polaridad: inconsistente en 52-53 (21 %; 46-58 segun el desempate) frente a 1,3 % en
+   enveda-180: es el defecto especifico de los productos naturales que ataca A2(b).
+ - Item fusionado del motor 2 (mediana de todos los espectros, aducto de la primera fila, polaridad media, picos de ambas
+   polaridades juntos; pesa la mitad de sus logits): inconsistente en 111 (44 % [38; 51]; 38 % con 3 espectros); casi
+   todo por la mezcla de polaridades (enveda-180: 18 %, y 49,5 % de sus moleculas mixtas). Merece un brazo en A2(b).
+ - Artefacto del motor 1 (frag2): con la preparacion de picos real, 19 moleculas con [M+NH4]+ muestran el pico [M+H]+ y en
+   todas la verdad no tiene NH2; pero 19 de esas verdades no tienen nitrogeno, asi que ningun isomero puede tenerlo: casi
+   sin efecto. En formiato, 35 muestran el pico [M-H]- y 31 verdades no tienen COOH; 30 tienen al menos 2 O, asi que el
+   sesgo hacia isomeros con COOH es plausible. La familia frag2 se valido en +0,0015 [-0,0040; +0,0071]: efecto chico.
+ - Biblioteca externa: la verdad esta en la fuente A en 73 moleculas y en MassBank (B) en 213; la ventana la alcanza en 199.
+   Quedan 16 en biblioteca pero inalcanzables: 4 por polaridad, 5 por la masa de MassBank (seccion 5b), 1 por una etiqueta
+   de biblioteca mal puesta y 6 por aducto. En 66 moleculas con verdad alcanzable hay algun senuelo de otra masa en la
+   ventana de un espectro que no es [M+H]+/[M-H]- (cota superior de bloqueo; sin cosenos).
+
+5. DECISION SEGUN EL CRITERIO PREINSCRITO
+ - Dura: solo la capa virtual llega a 9 >= 5, pero sus exclusiones no son de aducto y solo 2 son seguras dentro de su
+   estrato: no queda establecida como ventana rota. Por espectro, [M+K]+ cumple "rota por datos" sin perder ninguna molecula.
+ - Blanda, contando solo lo causado por el aducto (regla del Anexo A; la funcion decide() de run.py no la aplicaba y
+   contaba de mas): indice generico 56 (con todos los espectros, 4), fusionado por polaridad 52, fusionado del motor 2 111,
+   artefacto de formiato 31, artefacto de NH4 19 (casi sin efecto), N-1c 16. Cruzan 13, asi que formalmente el arreglo va
+   antes de A2(b). En la practica: los fusionados SON A2(b) (se agrega el brazo del motor 2); indice generico, N-1c y
+   simuladores no tienen arreglo barato (reentrenar o rediseñar); el artefacto de formiato es un parche posible de valor
+   chico. No hay ninguna ventana rota que arreglar antes de A2(b).
+ - Lo que si encontro la auditoria, sin ser de aducto: (1) el centro del prior de masa (convencion); (2) el borde inferior
+   de la capa virtual (convencion); (3) la masa de MassBank en la fuente B (dato, seccion 5b).
+
+5b. LECTURA EXPLORATORIA POSTERIOR (no preinscrita): masa de MassBank en la fuente B
+ - exploratorio_extlib.py y verificacion. 15.555 de las 124.160 filas utilizables de MassBank (12,5 %; 1.924 estructuras,
+   830 con todas sus filas afectadas) guardan en exact_mass la masa molecular promedio en vez de la monoisotopica; se
+   concentran en RIKEN, RIKEN_ReSpect y RIKEN_NPDepo (productos naturales). La base fabrica el precursor sintetico con ese
+   valor (ishan/cell_29 L126-127), asi que esas referencias nunca entran en la ventana.
+ - Con la masa monoisotopica del SMILES, la fuente B alcanza 198 verdades NP en vez de 190 y las inalcanzables bajan de 16
+   a 11; una llega a coseno 0,896 contra su propio espectro (seria puesto 1 si gana la ventana y library_max < 0,9). El
+   emparejamiento entre aductos, en cambio, daria como mucho un puesto 2 (coseno 0,789).
+
+6. VERIFICACION (workflow wf_8214b04f-de0, tres agentes)
+ - Recalculo independiente sin leer run.py: los 31 indicadores coinciden en las 500 filas molecula x convencion y en los
+   2.368 espectros; residuo maximo 2,8e-5 ppm (redondeo de la tabla del Anexo A).
+ - Revision de codigo: correcciones aplicadas arriba (estrato de la capa virtual; preparacion de picos del artefacto NH4,
+   21 -> 19; desempate del fusionado, 53 -> 52; el campo EXT_reachable por aducto es solo fuente A; el submuestreo quedo
+   mas liviano que el visible, mediana 2 y media 2,47 en vez de 3 y 3,03; enveda-180 no tiene perdidas de agua ni
+   moleculas bajo 200 Da, asi que el contraste es parcial).
+ - Esceptico: confirma (a) y (c); debilita (b), (e), (f) y (h); refuta la idea de que la mitad de las 16 inalcanzables se
+   arreglaba con emparejamiento entre aductos (la causa principal es la masa de MassBank).
+
+7. LIMITES
+ - Los ejemplos NP son 250 moleculas conocidas y publicas; el test oculto puede tener otra mezcla de aductos y otra
+   cobertura de bibliotecas.
+ - Pasar una ventana no pone la respuesta en la lista; los efectos blandos no se miden en MRR sin los pesos ni las listas.
+ - La correccion del electron se simula con un desplazamiento constante en positivo, como lo describio el organizador.
+ - Los arreglos propuestos se midieron solo del lado de la verdad (menos verdades penalizadas o excluidas), no del lado de
+   los senuelos.
+
+8. SIGUIENTES PASOS (orden por evidencia y coste)
+ 1. A2(b): A/B de la vista fusionada solo con FPNet, ahora con un brazo para el item del motor 2 (por polaridad o solo la
+    polaridad mayoritaria). Pesos de terceros solo en un pod: RunPod (<= 2 USD, Codex) o kernel CPU de Kaggle.
+ 2. Tres arreglos baratos y robustos a la premisa, para el primer envio constructivo junto con GEN v1: prior de masa con
+    centro estimado en la corrida (respaldo -0,75 con banda +-3,75), borde inferior de la capa virtual a -4,6 ppm, y masa
+    monoisotopica del SMILES en la fuente B de ExtLib. Cada uno vale del orden de una molecula NP; ninguno se puede leer
+    solo en el tablero.
+ 3. Antes de incluir el arreglo de MassBank: replica fuera de linea de la fuente B en los ejemplos NP, con y sin el
+    arreglo, contando promociones correctas y equivocadas (picos locales; la fuente A no tiene picos en local).
+ 4. Aparcados: emparejamiento entre aductos en ExtLib (como mucho un puesto 2 en NP), parche del artefacto de formiato
+    (valor chico, necesita el ranker), indice generico, N-1c y simuladores (reentrenar).
