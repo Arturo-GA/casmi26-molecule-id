@@ -1,0 +1,320 @@
+
+### Stage MRR (pipeline order: pre_n035net -> pre_apex_extlib -> [APEX extlib + P5 tail + FR] -> pre_aprior -> pre_npx -> pre_e180x -> final)
+                                n  rank_pre_n035net  rank_pre_apex  rank_pre_aprior  rank_pre_npx  rank_pre_e180x  rank  rank_pre_n035net_top1  rank_pre_apex_top1  rank_pre_aprior_top1  rank_pre_npx_top1  rank_pre_e180x_top1  rank_top1
+all                      1312.000             0.474          0.480            0.710         0.711           0.689 0.691                  0.409               0.407                 0.643              0.643                0.617      0.617
+NP pool                   222.000             0.755          0.754            0.801         0.800           0.798 0.798                  0.649               0.644                 0.712              0.712                0.712      0.712
+unknown                  1090.000             0.417          0.424            0.691         0.692           0.667 0.669                  0.360               0.359                 0.629              0.629                0.597      0.598
+exact spectrum in extlib  374.000             0.185          0.192            0.978         0.977           0.941 0.941                  0.139               0.142                 0.976              0.976                0.922      0.922
+struct in extlib only     117.000             0.181          0.184            0.197         0.194           0.191 0.195                  0.128               0.128                 0.128              0.128                0.128      0.128
+not in extlib             821.000             0.648          0.653            0.661         0.663           0.645 0.647                  0.571               0.568                 0.565              0.565                0.547      0.548
+
+### All
+           n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+all 1312.000 0.691 0.617 0.261   0.122     0.073         0.281       0.309
+
+### By ext3
+                                        n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+ext3                                                                                                   
+a exact query spectrum in extlib      374 0.941 0.922 0.061   0.016     0.019         0.308       0.017
+b structure in extlib, other spectra  117 0.195 0.128 0.282   0.590     0.067         0.238       0.072
+c not in extlib                       821 0.647 0.548 0.348   0.104     0.099         0.284       0.221
+
+### By np3
+                            n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+np3                                                                                        
+NP (COCONUT/LOTUS pool)   222 0.798 0.712 0.252   0.036     0.087         0.343       0.034
+no NP annotation         1090 0.669 0.598 0.262   0.139     0.071         0.269       0.275
+
+### By np_status
+                    n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+np_status                                                                          
+natural_product   222 0.798 0.712 0.252   0.036     0.087         0.343       0.034
+unknown          1090 0.669 0.598 0.262   0.139     0.071         0.269       0.275
+
+### By cohort
+                  n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+cohort                                                                           
+continuity_R10  512 0.703 0.637 0.230   0.133     0.067         0.289       0.116
+new             800 0.683 0.605 0.280   0.115     0.078         0.277       0.193
+
+### By libmax_bin
+              n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+libmax_bin                                                                   
+<0.30       629 0.733 0.665 0.231   0.105     0.068         0.295       0.128
+0.30-0.50   425 0.716 0.645 0.245   0.111     0.071         0.290       0.092
+0.50-0.70   197 0.615 0.538 0.325   0.137     0.077         0.237       0.058
+0.70-0.825   34 0.438 0.294 0.529   0.176     0.144         0.271       0.015
+>=0.825      27 0.195 0.074 0.407   0.519     0.121         0.298       0.017
+
+### By apex_changed
+                       n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+apex_changed                                                                          
+APEX changed leader  386 0.815 0.767 0.163   0.070     0.048         0.293       0.055
+APEX kept leader     926 0.639 0.555 0.301   0.144     0.084         0.279       0.255
+
+### By weak_s
+                                        n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+weak_s                                                                                                 
+tier group                            691 0.734 0.669 0.234   0.097     0.066         0.281       0.140
+weak group (0.509 tier leaves alone)  621 0.642 0.560 0.290   0.150     0.082         0.282       0.169
+
+### By heavy_bin
+             n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+heavy_bin                                                                   
+<15        157 0.641 0.554 0.299   0.146     0.087         0.289       0.043
+15-19      572 0.691 0.626 0.245   0.129     0.065         0.265       0.135
+20-24      249 0.695 0.622 0.257   0.120     0.072         0.281       0.058
+25-29      105 0.661 0.581 0.314   0.105     0.080         0.255       0.027
+30-39      109 0.761 0.706 0.202   0.092     0.055         0.273       0.020
+>=40       120 0.710 0.600 0.300   0.100     0.110         0.365       0.027
+
+### By lfo
+                          n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+lfo                                                                                      
+leader formula = true  1189 0.741 0.681 0.216   0.103     0.060         0.277       0.235
+leader formula wrong    123 0.203 0.000 0.691   0.309     0.203         0.294       0.075
+
+### By tfl
+                             n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+tfl                                                                                         
+true formula NOT in list    19 0.000 0.000 0.000   1.000     0.000           NaN       0.014
+true formula in list      1293 0.701 0.626 0.265   0.109     0.074         0.281       0.295
+
+### By pol
+             n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+pol                                                                         
+neg only   125 0.573 0.472 0.392   0.136     0.101         0.257       0.041
+pos only  1011 0.703 0.637 0.234   0.129     0.066         0.282       0.229
+pos+neg    176 0.704 0.608 0.318   0.074     0.096         0.301       0.040
+
+### By adduct_grp
+                n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+adduct_grp                                                                     
+[M+H]+ only   774 0.673 0.599 0.260   0.141     0.073         0.282       0.193
+[M-H]- only   125 0.573 0.472 0.392   0.136     0.101         0.257       0.041
+has [M+NH4]+  113 0.814 0.788 0.115   0.097     0.026         0.226       0.016
+has [M+Na]+   167 0.779 0.713 0.204   0.084     0.066         0.324       0.028
+mixed H+/H-   133 0.691 0.594 0.338   0.068     0.097         0.287       0.031
+
+### By instr
+                  n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+instr                                                                            
+Orbitrap only  1298 0.696 0.622 0.261   0.116     0.074         0.283       0.300
+any TOF          14 0.170 0.143 0.214   0.643     0.027         0.128       0.009
+
+### By nspec
+         n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+nspec                                                                   
+1      863 0.673 0.599 0.270   0.131     0.074         0.275       0.215
+2      313 0.720 0.642 0.262   0.096     0.078         0.297       0.067
+>=3    136 0.735 0.676 0.199   0.125     0.058         0.293       0.027
+
+### By cat
+                            n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+cat                                                                                        
+PubChem tier only        1035 0.667 0.593 0.272   0.134     0.073         0.270       0.263
+in neither                 55 0.709 0.691 0.073   0.236     0.018         0.246       0.012
+in pool (train+COCONUT)   222 0.798 0.712 0.252   0.036     0.087         0.343       0.034
+
+### By popb
+          n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+popb                                                                     
+no doc   55 0.709 0.691 0.073   0.236     0.018         0.246       0.012
+<3      379 0.687 0.649 0.156   0.195     0.038         0.246       0.090
+3-5     295 0.633 0.542 0.336   0.122     0.091         0.270       0.083
+5-8     400 0.709 0.615 0.320   0.065     0.094         0.292       0.089
+>=8     183 0.746 0.656 0.284   0.060     0.091         0.319       0.035
+
+### By nps_bin
+           n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+nps_bin                                                                   
+<-1      311 0.712 0.624 0.296   0.080     0.088         0.298       0.068
+-1..0    588 0.704 0.638 0.238   0.124     0.066         0.277       0.133
+0..1     272 0.626 0.544 0.301   0.154     0.082         0.271       0.078
+>=1      141 0.715 0.660 0.199   0.142     0.056         0.280       0.031
+
+### By chem_class
+                              n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+chem_class                                                                                   
+N-heterocycle/alkaloid      579 0.690 0.610 0.278   0.112     0.080         0.289       0.137
+coumarin                      3 0.722 0.667 0.333   0.000     0.056         0.167       0.001
+fatty/lipid                  56 0.722 0.679 0.179   0.143     0.043         0.241       0.012
+flavonoid                     4 0.425 0.250 0.500   0.250     0.175         0.350       0.002
+nucleoside                   32 0.747 0.656 0.312   0.031     0.091         0.291       0.006
+other CHO(S)                 65 0.544 0.446 0.354   0.200     0.098         0.278       0.023
+other N                     395 0.678 0.610 0.253   0.137     0.068         0.270       0.097
+peptide                      64 0.779 0.703 0.219   0.078     0.076         0.346       0.011
+phenylpropanoid/polyphenol   39 0.720 0.692 0.128   0.179     0.028         0.215       0.008
+steroid                      66 0.826 0.773 0.182   0.045     0.053         0.291       0.009
+terpenoid-like                9 0.313 0.222 0.444   0.333     0.091         0.205       0.005
+
+### By glycoside
+              n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+glycoside                                                                    
+False      1311 0.691 0.618 0.260   0.122     0.073         0.281       0.309
+True          1 0.500 0.000 1.000   0.000     0.500         0.500       0.000
+
+### By lib_top
+                                               n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+lib_top                                                                                                       
+MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-1   44 0.891 0.886 0.023   0.091     0.005         0.200       0.004
+REFRAME-POSITIVE-LIBRARY                     497 0.655 0.553 0.352   0.095     0.102         0.290       0.131
+other GNPS libs                              771 0.702 0.643 0.215   0.141     0.059         0.273       0.175
+
+### By split
+                n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+split                                                                          
+calibration   328 0.709 0.640 0.262   0.098     0.069         0.262       0.073
+confirmation  984 0.685 0.610 0.260   0.130     0.075         0.288       0.236
+
+### By ext3 x np3
+                                                                   n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+ext3                                 np3                                                                                          
+a exact query spectrum in extlib     NP (COCONUT/LOTUS pool)  38.000 0.951 0.947 0.026   0.026     0.003         0.125       0.001
+                                     no NP annotation        336.000 0.940 0.920 0.065   0.015     0.021         0.316       0.015
+b structure in extlib, other spectra NP (COCONUT/LOTUS pool)  19.000 0.495 0.368 0.474   0.158     0.127         0.268       0.007
+                                     no NP annotation         98.000 0.137 0.082 0.245   0.673     0.055         0.227       0.064
+c not in extlib                      NP (COCONUT/LOTUS pool) 165.000 0.798 0.697 0.279   0.024     0.101         0.363       0.025
+                                     no NP annotation        656.000 0.609 0.511 0.366   0.123     0.099         0.269       0.195
+
+### Hard stratum (not in extlib & library_max<0.825) by np3
+                              n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+np3                                                                                          
+NP (COCONUT/LOTUS pool) 161.000 0.809 0.714 0.267   0.019     0.094         0.353       0.023
+no NP annotation        646.000 0.616 0.519 0.364   0.118     0.098         0.269       0.189
+
+### Hard stratum by heavy_bin
+                n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+heavy_bin                                                                      
+15-19     363.000 0.668 0.584 0.320   0.096     0.084         0.262       0.092
+20-24     117.000 0.656 0.564 0.325   0.111     0.092         0.283       0.031
+25-29      79.000 0.620 0.519 0.392   0.089     0.101         0.258       0.023
+30-39      57.000 0.705 0.632 0.263   0.105     0.074         0.279       0.013
+<15       104.000 0.605 0.490 0.404   0.106     0.114         0.283       0.031
+>=40       87.000 0.657 0.506 0.414   0.080     0.151         0.365       0.023
+
+### Hard stratum by chem_class
+                                 n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+chem_class                                                                                      
+N-heterocycle/alkaloid     417.000 0.644 0.544 0.345   0.110     0.100         0.289       0.113
+coumarin                     3.000 0.722 0.667 0.333   0.000     0.056         0.167       0.001
+fatty/lipid                  6.000 0.783 0.667 0.333   0.000     0.117         0.350       0.001
+flavonoid                    3.000 0.567 0.333 0.667   0.000     0.233         0.350       0.001
+nucleoside                  32.000 0.747 0.656 0.312   0.031     0.091         0.291       0.006
+other CHO(S)                55.000 0.542 0.436 0.382   0.182     0.105         0.276       0.019
+other N                    220.000 0.674 0.586 0.336   0.077     0.088         0.261       0.055
+peptide                     36.000 0.732 0.611 0.361   0.028     0.121         0.334       0.007
+phenylpropanoid/polyphenol  13.000 0.693 0.615 0.308   0.077     0.077         0.251       0.003
+steroid                     15.000 0.823 0.733 0.267   0.000     0.089         0.335       0.002
+terpenoid-like               7.000 0.213 0.143 0.429   0.429     0.070         0.163       0.004
+
+### Hard stratum by pol
+               n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+pol                                                                           
+neg only 125.000 0.573 0.472 0.392   0.136     0.101         0.257       0.041
+pos only 512.000 0.654 0.555 0.348   0.098     0.100         0.287       0.135
+pos+neg  170.000 0.716 0.629 0.300   0.071     0.087         0.290       0.037
+
+### Hard stratum by lfo
+                            n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+lfo                                                                                        
+leader formula = true 710.000 0.714 0.634 0.287   0.079     0.080         0.279       0.155
+leader formula wrong   97.000 0.222 0.000 0.763   0.237     0.222         0.291       0.058
+
+### Hard stratum by cat
+                              n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+cat                                                                                          
+PubChem tier only       635.000 0.620 0.521 0.365   0.113     0.098         0.269       0.184
+in neither               11.000 0.430 0.364 0.273   0.364     0.067         0.244       0.005
+in pool (train+COCONUT) 161.000 0.809 0.714 0.267   0.019     0.094         0.353       0.023
+
+### NP-annotated (any) by ext3
+                                           n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+ext3                                                                                                      
+a exact query spectrum in extlib      38.000 0.951 0.947 0.026   0.026     0.003         0.125       0.001
+b structure in extlib, other spectra  19.000 0.495 0.368 0.474   0.158     0.127         0.268       0.007
+c not in extlib                      165.000 0.798 0.697 0.279   0.024     0.101         0.363       0.025
+
+### NP-annotated (any) by chem_class
+                                n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+chem_class                                                                                     
+N-heterocycle/alkaloid     83.000 0.903 0.855 0.108   0.036     0.048         0.438       0.006
+fatty/lipid                 9.000 0.657 0.556 0.444   0.000     0.102         0.229       0.002
+flavonoid                   2.000 0.350 0.000 1.000   0.000     0.350         0.350       0.001
+nucleoside                  4.000 1.000 1.000 0.000   0.000     0.000           NaN       0.000
+other CHO(S)               14.000 0.451 0.214 0.714   0.071     0.237         0.331       0.006
+other N                    63.000 0.789 0.683 0.302   0.016     0.106         0.352       0.010
+peptide                    12.000 0.875 0.750 0.250   0.000     0.125         0.500       0.001
+phenylpropanoid/polyphenol 10.000 0.700 0.600 0.400   0.000     0.100         0.251       0.002
+steroid                    22.000 0.819 0.773 0.182   0.045     0.046         0.252       0.003
+terpenoid-like              3.000 0.056 0.000 0.333   0.667     0.056         0.167       0.002
+
+### NP-annotated (any) by heavy_bin
+               n   MRR  top1  tail  absent  tail_mrr  mean_rr_tail  panel_loss
+heavy_bin                                                                     
+15-19     84.000 0.792 0.702 0.274   0.024     0.089         0.326       0.013
+20-24     40.000 0.839 0.800 0.150   0.050     0.039         0.262       0.005
+25-29     17.000 0.888 0.824 0.176   0.000     0.064         0.364       0.001
+30-39     22.000 0.883 0.864 0.091   0.045     0.019         0.208       0.002
+<15       41.000 0.699 0.537 0.439   0.024     0.163         0.370       0.009
+>=40      18.000 0.778 0.667 0.222   0.111     0.111         0.500       0.003
+
+### Levers (panel-level MRR units, /1312)
+                                      n   MRR  L1_perfect_leader  L2_tail_to_2(all)  L2_ranks3-5_to_2  n_absent  L4_insert@2_max(p=1)  L4_insert@1_max(p=1)  L4_shift_cost_if_all_lists  L4_breakeven_precision(per inserted list)
+all                            1312.000 0.691              0.187              0.057             0.022   160.000                 0.061                 0.122                       0.019                                      0.000
+NP pool                         222.000 0.798              0.028              0.007             0.003     8.000                 0.003                 0.006                       0.004                                      0.001
+unknown                        1090.000 0.669              0.159              0.050             0.019   152.000                 0.058                 0.116                       0.015                                      0.000
+not in extlib                   821.000 0.647              0.156              0.047             0.018    85.000                 0.032                 0.065                       0.016                                      0.000
+hard (no extlib, libmax<0.825)  807.000 0.655              0.152              0.046             0.018    79.000                 0.030                 0.060                       0.016                                      0.000
+hard & NP-annotated             161.000 0.809              0.021              0.005             0.002     3.000                 0.001                 0.002                       0.003                                      0.002
+weak group                      621.000 0.642              0.099              0.030             0.009    93.000                 0.035                 0.071                       0.010                                      0.000
+tier group                      691.000 0.734              0.089              0.027             0.013    67.000                 0.026                 0.051                       0.009                                      0.000
+heavy>=25                       334.000 0.711              0.048              0.014             0.006    33.000                 0.013                 0.025                       0.006                                      0.000
+leader formula wrong            123.000 0.203              0.046              0.013             0.006    38.000                 0.014                 0.029                       0.005                                      0.000
+
+### L3 formula oracle (true-formula candidates moved first, order kept)
+                            n   MRR  MRR_formula_oracle  delta_within  panel_delta  top1_after  top1_before
+all                  1312.000 0.691               0.729         0.038        0.038       0.665        0.617
+NP pool               222.000 0.798               0.799         0.000        0.000       0.712        0.712
+hard                  807.000 0.655               0.708         0.053        0.033       0.625        0.558
+weak group            621.000 0.642               0.677         0.035        0.016       0.607        0.560
+leader formula wrong  123.000 0.203               0.585         0.381        0.036       0.512        0.000
+
+### L5 retrieval ceiling (absent answers that are in PubChem tier, ranked like present answers)
+                    n  absent  absent_in_tier  absent_in_pool  absent_in_neither  cond_rr_present  L5_gain_if_retrieved_like_present
+all          1312.000 160.000         146.000           8.000             13.000            0.787                              0.088
+hard          807.000  79.000          74.000           3.000              4.000            0.726                              0.041
+NP-annotated  222.000   8.000           7.000           8.000              0.000            0.828                              0.004
+
+### Layer effects on R10b
+                                      n  delta_within      up   down  top1_gained  top1_lost
+APEX+P5+FR | all               1312.000         0.230 442.000 75.000      314.000      4.000
+APEX+P5+FR | NP pool            222.000         0.047  22.000 14.000       15.000      0.000
+APEX+P5+FR | no NP annotation  1090.000         0.268 420.000 61.000      299.000      4.000
+NPX | all                      1312.000        -0.022  29.000 94.000        0.000     35.000
+NPX | NP pool                   222.000        -0.002   1.000  4.000        0.000      0.000
+NPX | no NP annotation         1090.000        -0.026  28.000 90.000        0.000     35.000
+E180X | all                    1312.000         0.002  56.000  0.000        1.000      0.000
+E180X | NP pool                 222.000         0.000   2.000  0.000        0.000      0.000
+E180X | no NP annotation       1090.000         0.002  54.000  0.000        1.000      0.000
+APRIOR+UNIQ | all              1312.000         0.000  63.000 59.000        0.000      0.000
+APRIOR+UNIQ | NP pool           222.000        -0.001   4.000  7.000        0.000      0.000
+APRIOR+UNIQ | no NP annotation 1090.000         0.001  59.000 52.000        0.000      0.000
+
+### NP-annotated chemistry by outcome
+          n  heavy_med  mw_med  rings_med  fsp3_med  stereo_med  nps_med  glyco  libmax_med  extlib_any   lfo
+absent    8     21.000 282.365      3.000     0.417       2.500    1.381  0.000       0.007       0.500 0.500
+tail     56     17.000 239.746      2.000     0.455       1.000    0.335  0.018       0.496       0.179 1.000
+top1    158     19.000 274.342      2.000     0.455       1.000   -0.155  0.000       0.325       0.272 1.000
+
+### All chemistry by outcome
+          n  heavy_med  mw_med  rings_med  fsp3_med  stereo_med  nps_med  glyco  libmax_med  extlib_any   lfo
+absent  160     18.000 258.332      2.000     0.412       1.000   -0.275  0.000       0.341       0.469 0.762
+tail    342     19.000 265.269      2.000     0.385       0.000   -0.472  0.003       0.346       0.164 0.751
+top1    810     19.000 265.269      2.000     0.436       0.000   -0.455  0.000       0.291       0.444 1.000
+
+### Heavy-atom distribution (quantiles) by np3
+                           count   mean   std    min    25%    50%    75%    90%    max
+np3                                                                                    
+NP (COCONUT/LOTUS pool)  222.000 22.090 9.766  9.000 16.000 19.000 25.000 36.900 52.000
+no NP annotation        1090.000 22.328 9.381 10.000 16.000 19.000 25.000 39.000 55.000

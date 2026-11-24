@@ -1,0 +1,12 @@
+import sys; sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+import pandas as pd
+pool = pd.read_parquet(sys.argv[1])
+print(pool.columns.tolist(), len(pool))
+if 'src' in pool.columns: print('src', pool.src.value_counts().to_dict())
+pk = set(pool['key'].astype(str))
+m = pd.read_parquet(sys.argv[2])
+ek = m.drop_duplicates('inchikey14')
+ek['in_pool'] = ek.inchikey14.astype(str).isin(pk)
+ek['msl'] = ek.source_library.astype(str).str.contains('MULTIPLEX')
+print('extlib structures', len(ek), 'in pool', int(ek.in_pool.sum()), 'not in pool', int((~ek.in_pool).sum()))
+print(ek.groupby('msl').in_pool.agg(['size', 'sum']).to_dict())

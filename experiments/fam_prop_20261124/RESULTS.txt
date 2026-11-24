@@ -1,0 +1,40 @@
+FAM-PROP — resultados (2026-11-24 18:16 UTC). Corrida: runs/20261124T181356Z_realistic (56 s, CPU, un hilo, 0 USD).
+Protocolo: PROTOCOL.txt (escrito antes de ejecutar). Parámetros: padre por biblioteca coseno >= 0,80 con >= 4 picos y
++-10 ppm del mismo aducto; aristas coseno modificado >= 0,70 con >= 6 picos y delta de edición a <= 5 ppm; productos a
+<= 5 ppm de la masa neutra del objetivo.
+
+1. Ejemplos de productos naturales del organizador (250 moléculas timsTOF)
+- Padres identificados por biblioteca (train sin los propios np-examples): 204 de 250, 188 correctos (92 %).
+  Muy por encima de lo esperable en el test oculto (clase 1 ~16 %, estimación de COMPETITION.md).
+- Aristas válidas: 44, hacia 39 moléculas objetivo.
+
+| padre | objetivos con arista | disparos | aciertos | aciertos con conjunto <= 4 | precisión | suma de RR esperado |
+|---|---|---|---|---|---|---|
+| realista (biblioteca) | 33 | 27 | 17 | 10 | 63 % | 4,82 (0,019 por molécula) |
+| oráculo (estructura verdadera) | 39 | 33 | 19 | 9 | 58 % | 5,03 |
+
+- Tamaños de los conjuntos disparados: mediana 4 (1,1,1,1,1,1,2,2,3,3,3,3,4,4,4,5,5,6,8,9,10,10,11,16,17,17,20).
+- Ediciones de los aciertos: deshexosilación 3, hidroxilación alifática 3, hidroxilación aromática 2, deshidroxilación
+  aromática 2 y alifática 2, O-desmetilación 2, metoxilación aromática 1, hexosilación 1, O-metilación 1.
+- Criterio sobre los ejemplos: aciertos con conjunto <= 4 = 10 (pedía >= 10) y precisión 63 % (pedía >= 20 %): PASA.
+
+2. Auditoría de falsos disparos en R10b (listas reales de la base 0.501, 1.312 consultas)
+- Padres confiables (library_max >= 0,85 o líder puesto por el overlay de biblioteca externa): 403. Aristas: 134.
+- Disparos: 19 = 1,45 por cada 100 listas (pedía <= 1): NO PASA. Aciertos: 1 (R10b no tiene familias).
+
+VEREDICTO SEGÚN EL PROTOCOLO: NO PASA (falla la auditoría de falsos disparos por 1,45 frente a 1 por 100 listas).
+Queda aparcada; no se propone celda con estas compuertas.
+
+3. Lecturas posteriores (NO estaban en el protocolo; solo orientan una variante nueva)
+- De los 19 disparos de R10b, solo 3 caen en el grupo débil (0,23 por 100 listas). Si se insertaran los productos en los
+  puestos 2-5 de las 19 listas, desplazarían 4 respuestas de la cola: coste pareado -0,0005 de MRR en las 1.312 listas.
+- La señal existe donde hay familias (ejemplos NP) y es casi nula donde no las hay (R10b): su valor en el test oculto
+  depende de algo que solo el leaderboard puede medir (densidad de familias y de padres confiables).
+- Escalado (estimación): con ~16 % de padres confiables en vez de 82 %, los disparos y aciertos bajarían ~5 veces; en el
+  privado (~275 moléculas) quedarían ~2-4 aciertos colocados en los puestos 2-5 (~0,3 de RR cada uno): +0,002 a +0,004,
+  y solo en listas donde la respuesta falte.
+
+4. Siguiente paso posible (requiere decisión de Arturo y protocolo nuevo)
+- Variante restringida al grupo débil (donde R10b dispara 0,23 por 100 listas y la cola vale casi nada), escrita como
+  protocolo nuevo antes de mirar otros datos, y medida con un envío sobre la mejor base pública vigente.
+- Ordenar dentro del conjunto (qué isómero va al puesto 2) no está resuelto: aquí se usó el caso aleatorio.

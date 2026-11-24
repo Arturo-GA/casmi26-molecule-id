@@ -1,0 +1,56 @@
+== (1) reversal probe, 25-entry lists
+pure rank-1 would give R/O = 0.0400; observed R/O in [0.0431, 0.0514] (point 0.0472)
+excess reversed RR units over pure rank-1: point 0.115, range [0.050, 0.180]
+  tail at rank 2 only : n_tail(public)  5.3 [ 2.3, 8.3]  tail value T_w 0.0212 [0.0092,0.0332]  shift cost of rank-2 insert in ALL weak lists 0.0071
+  tail at rank 5 only : n_tail(public)  2.9 [ 1.3, 4.5]  tail value T_w 0.0046 [0.0020,0.0073]  shift cost of rank-2 insert in ALL weak lists 0.0008
+  tail at rank 10 only: n_tail(public)  2.0 [ 0.9, 3.1]  tail value T_w 0.0016 [0.0007,0.0025]  shift cost of rank-2 insert in ALL weak lists 0.0001
+  tail at rank 20 only: n_tail(public)  0.7 [ 0.3, 1.1]  tail value T_w 0.0003 [0.0001,0.0004]  shift cost of rank-2 insert in ALL weak lists 0.0000
+  tail at R10b shape  : n_tail(public)  1.9 [ 0.8, 2.9]  tail value T_w 0.0041 [0.0018,0.0064]  shift cost of rank-2 insert in ALL weak lists 0.0011
+
+== (2) private split (275 molecules, weak share 0.35); delta in score units
+-- prior A_free(author)
+  GEN v1: rank2, 25% of weak lists, h=2.5%     E=+0.0007  P(>0)=0.30 P(=0)=0.62 P(<0)=0.08
+  GEN v1: rank2, 25% of weak lists, h=5%       E=+0.0014  P(>0)=0.53 P(=0)=0.41 P(<0)=0.06
+  GEN at rank6, 25%, h=2.5%                    E=+0.0002  P(>0)=0.32 P(=0)=0.60 P(<0)=0.08
+  Lottery: 5 cands ranks 11-15, all weak, h=0.6% each E=+0.0005  P(>0)=0.83 P(=0)=0.10 P(<0)=0.07
+  GEN v1 (h=2.5%) + lottery                    E=+0.0012  P(>0)=0.88 P(=0)=0.07 P(<0)=0.05
+  Multi-source rank2-4, 40% lists, h=2% each   E=+0.0019  P(>0)=0.76 P(=0)=0.20 P(<0)=0.04
+-- prior C_R10b_shape
+  GEN v1: rank2, 25% of weak lists, h=2.5%     E=+0.0003  P(>0)=0.30 P(=0)=0.19 P(<0)=0.51
+  GEN v1: rank2, 25% of weak lists, h=5%       E=+0.0010  P(>0)=0.51 P(=0)=0.13 P(<0)=0.36
+  GEN at rank6, 25%, h=2.5%                    E=+0.0002  P(>0)=0.31 P(=0)=0.44 P(<0)=0.25
+  Lottery: 5 cands ranks 11-15, all weak, h=0.6% each E=+0.0004  P(>0)=0.81 P(=0)=0.08 P(<0)=0.11
+  GEN v1 (h=2.5%) + lottery                    E=+0.0007  P(>0)=0.69 P(=0)=0.02 P(<0)=0.29
+  Multi-source rank2-4, 40% lists, h=2% each   E=+0.0007  P(>0)=0.60 P(=0)=0.03 P(<0)=0.37
+-- prior D_shallow_r2
+  GEN v1: rank2, 25% of weak lists, h=2.5%     E=-0.0011  P(>0)=0.15 P(=0)=0.10 P(<0)=0.75
+  GEN v1: rank2, 25% of weak lists, h=5%       E=-0.0005  P(>0)=0.30 P(=0)=0.11 P(<0)=0.59
+  GEN at rank6, 25%, h=2.5%                    E=+0.0002  P(>0)=0.29 P(=0)=0.71 P(<0)=0.00
+  Lottery: 5 cands ranks 11-15, all weak, h=0.6% each E=+0.0005  P(>0)=0.82 P(=0)=0.18 P(<0)=0.00
+  GEN v1 (h=2.5%) + lottery                    E=-0.0007  P(>0)=0.28 P(=0)=0.02 P(<0)=0.69
+  Multi-source rank2-4, 40% lists, h=2% each   E=-0.0033  P(>0)=0.11 P(=0)=0.00 P(<0)=0.89
+
+== (2b) public read (125 molecules) of GEN v1 rank2 25% h=2.5% / 5%: chance a single pair reads > 0 or >= +0.004
+  A_free(author)   h=0.025: P(pub>0)=0.16 P(pub>=0.004)=0.16 P(pub<0)=0.05 E=+0.0007
+  A_free(author)   h=0.050: P(pub>0)=0.29 P(pub>=0.004)=0.29 P(pub<0)=0.04 E=+0.0014
+  C_R10b_shape     h=0.025: P(pub>0)=0.15 P(pub>=0.004)=0.10 P(pub<0)=0.39 E=+0.0003
+  C_R10b_shape     h=0.050: P(pub>0)=0.28 P(pub>=0.004)=0.19 P(pub<0)=0.33 E=+0.0009
+  D_shallow_r2     h=0.025: P(pub>0)=0.13 P(pub>=0.004)=0.05 P(pub<0)=0.63 E=-0.0011
+  D_shallow_r2     h=0.050: P(pub>0)=0.24 P(pub>=0.004)=0.10 P(pub<0)=0.54 E=-0.0005
+
+== (3) best insertion rank for a single-source insert (all weak lists), expected private delta x1000
+-- A_free(author)
+   h=0.010: k*=2 (k2:+1.13, k3:+0.72, k4:+0.53, k6:+0.36, k10:+0.21)
+   h=0.025: k*=2 (k2:+2.77, k3:+1.80, k4:+1.37, k6:+0.91, k10:+0.54)
+   h=0.050: k*=2 (k2:+5.64, k3:+3.61, k4:+2.82, k6:+1.84, k10:+1.11)
+   h=0.100: k*=2 (k2:+11.15, k3:+7.40, k4:+5.55, k6:+3.72, k10:+2.19)
+-- C_R10b_shape
+   h=0.010: k*=6 (k2:-0.33, k3:+0.21, k4:+0.24, k6:+0.28, k10:+0.18)
+   h=0.025: k*=3 (k2:+1.20, k3:+1.28, k4:+1.04, k6:+0.80, k10:+0.50)
+   h=0.050: k*=2 (k2:+3.92, k3:+3.00, k4:+2.36, k6:+1.68, k10:+1.04)
+   h=0.100: k*=2 (k2:+9.11, k3:+6.50, k4:+4.98, k6:+3.44, k10:+2.09)
+-- D_shallow_r2
+   h=0.010: k*=3 (k2:-5.93, k3:+0.66, k4:+0.53, k6:+0.35, k10:+0.20)
+   h=0.025: k*=3 (k2:-4.42, k3:+1.64, k4:+1.29, k6:+0.84, k10:+0.50)
+   h=0.050: k*=3 (k2:-1.86, k3:+3.36, k4:+2.49, k6:+1.69, k10:+1.02)
+   h=0.100: k*=3 (k2:+3.22, k3:+6.83, k4:+5.10, k6:+3.32, k10:+2.00)

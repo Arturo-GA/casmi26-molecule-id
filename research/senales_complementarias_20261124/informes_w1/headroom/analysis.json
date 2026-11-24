@@ -1,0 +1,2228 @@
+{
+ "Stage MRR (pipeline order: pre_n035net -> pre_apex_extlib -> [APEX extlib + P5 tail + FR] -> pre_aprior -> pre_npx -> pre_e180x -> final)": [
+  {
+   "index": "all",
+   "n": 1312.0,
+   "rank_pre_n035net": 0.4743559116,
+   "rank_pre_apex": 0.4797373675,
+   "rank_pre_aprior": 0.710029096,
+   "rank_pre_npx": 0.7105115787,
+   "rank_pre_e180x": 0.6887944475,
+   "rank": 0.6907454743,
+   "rank_pre_n035net_top1": 0.4085365854,
+   "rank_pre_apex_top1": 0.4070121951,
+   "rank_pre_aprior_top1": 0.6432926829,
+   "rank_pre_npx_top1": 0.6432926829,
+   "rank_pre_e180x_top1": 0.6166158537,
+   "rank_top1": 0.6173780488
+  },
+  {
+   "index": "NP pool",
+   "n": 222.0,
+   "rank_pre_n035net": 0.7551194051,
+   "rank_pre_apex": 0.7539469664,
+   "rank_pre_aprior": 0.8014248014,
+   "rank_pre_npx": 0.8001233876,
+   "rank_pre_e180x": 0.7982469482,
+   "rank": 0.7983379483,
+   "rank_pre_n035net_top1": 0.6486486486,
+   "rank_pre_apex_top1": 0.6441441441,
+   "rank_pre_aprior_top1": 0.7117117117,
+   "rank_pre_npx_top1": 0.7117117117,
+   "rank_pre_e180x_top1": 0.7117117117,
+   "rank_top1": 0.7117117117
+  },
+  {
+   "index": "unknown",
+   "n": 1090.0,
+   "rank_pre_n035net": 0.4171728881,
+   "rank_pre_apex": 0.423889174,
+   "rank_pre_aprior": 0.6914145579,
+   "rank_pre_npx": 0.6922603663,
+   "rank_pre_e180x": 0.6665022868,
+   "rank": 0.6688321447,
+   "rank_pre_n035net_top1": 0.3596330275,
+   "rank_pre_apex_top1": 0.3587155963,
+   "rank_pre_aprior_top1": 0.6293577982,
+   "rank_pre_npx_top1": 0.6293577982,
+   "rank_pre_e180x_top1": 0.5972477064,
+   "rank_top1": 0.5981651376
+  },
+  {
+   "index": "exact spectrum in extlib",
+   "n": 374.0,
+   "rank_pre_n035net": 0.1850792646,
+   "rank_pre_apex": 0.1917879461,
+   "rank_pre_aprior": 0.9775698158,
+   "rank_pre_npx": 0.9774584076,
+   "rank_pre_e180x": 0.941050208,
+   "rank": 0.9414024701,
+   "rank_pre_n035net_top1": 0.1390374332,
+   "rank_pre_apex_top1": 0.1417112299,
+   "rank_pre_aprior_top1": 0.9759358289,
+   "rank_pre_npx_top1": 0.9759358289,
+   "rank_pre_e180x_top1": 0.922459893,
+   "rank_top1": 0.922459893
+  },
+  {
+   "index": "struct in extlib only",
+   "n": 117.0,
+   "rank_pre_n035net": 0.1808754355,
+   "rank_pre_apex": 0.1841963702,
+   "rank_pre_aprior": 0.1973419699,
+   "rank_pre_npx": 0.1938285273,
+   "rank_pre_e180x": 0.1910897914,
+   "rank": 0.195283372,
+   "rank_pre_n035net_top1": 0.1282051282,
+   "rank_pre_apex_top1": 0.1282051282,
+   "rank_pre_aprior_top1": 0.1282051282,
+   "rank_pre_npx_top1": 0.1282051282,
+   "rank_pre_e180x_top1": 0.1282051282,
+   "rank_top1": 0.1282051282
+  },
+  {
+   "index": "not in extlib",
+   "n": 821.0,
+   "rank_pre_n035net": 0.6479572291,
+   "rank_pre_apex": 0.6530277211,
+   "rank_pre_aprior": 0.6612156546,
+   "rank_pre_npx": 0.6625381354,
+   "rank_pre_e180x": 0.6448088085,
+   "rank": 0.6471685553,
+   "rank_pre_n035net_top1": 0.5712545676,
+   "rank_pre_apex_top1": 0.5676004872,
+   "rank_pre_aprior_top1": 0.5651644336,
+   "rank_pre_npx_top1": 0.5651644336,
+   "rank_pre_e180x_top1": 0.5468940317,
+   "rank_top1": 0.5481120585
+  }
+ ],
+ "All": [
+  {
+   "index": "all",
+   "n": 1312.0,
+   "MRR": 0.6907454743,
+   "top1": 0.6173780488,
+   "tail": 0.2606707317,
+   "absent": 0.1219512195,
+   "tail_mrr": 0.0733674255,
+   "mean_rr_tail": 0.2814563223,
+   "panel_loss": 0.3092545257
+  }
+ ],
+ "By ext3": [
+  {
+   "ext3": "a exact query spectrum in extlib",
+   "n": 374,
+   "MRR": 0.9414024701,
+   "top1": 0.922459893,
+   "tail": 0.0614973262,
+   "absent": 0.0160427807,
+   "tail_mrr": 0.018942577,
+   "mean_rr_tail": 0.3080227743,
+   "panel_loss": 0.016703869
+  },
+  {
+   "ext3": "b structure in extlib, other spectra",
+   "n": 117,
+   "MRR": 0.195283372,
+   "top1": 0.1282051282,
+   "tail": 0.2820512821,
+   "absent": 0.5897435897,
+   "tail_mrr": 0.0670782438,
+   "mean_rr_tail": 0.2378228642,
+   "panel_loss": 0.0717620773
+  },
+  {
+   "ext3": "c not in extlib",
+   "n": 821,
+   "MRR": 0.6471685553,
+   "top1": 0.5481120585,
+   "tail": 0.3483556638,
+   "absent": 0.1035322777,
+   "tail_mrr": 0.0990564968,
+   "mean_rr_tail": 0.2843544892,
+   "panel_loss": 0.2207885793
+  }
+ ],
+ "By np3": [
+  {
+   "np3": "NP (COCONUT/LOTUS pool)",
+   "n": 222,
+   "MRR": 0.7983379483,
+   "top1": 0.7117117117,
+   "tail": 0.2522522523,
+   "absent": 0.036036036,
+   "tail_mrr": 0.0866262366,
+   "mean_rr_tail": 0.3434111523,
+   "panel_loss": 0.0341226947
+  },
+  {
+   "np3": "no NP annotation",
+   "n": 1090,
+   "MRR": 0.6688321447,
+   "top1": 0.5981651376,
+   "tail": 0.2623853211,
+   "absent": 0.1394495413,
+   "tail_mrr": 0.0706670071,
+   "mean_rr_tail": 0.2693253067,
+   "panel_loss": 0.275131831
+  }
+ ],
+ "By np_status": [
+  {
+   "np_status": "natural_product",
+   "n": 222,
+   "MRR": 0.7983379483,
+   "top1": 0.7117117117,
+   "tail": 0.2522522523,
+   "absent": 0.036036036,
+   "tail_mrr": 0.0866262366,
+   "mean_rr_tail": 0.3434111523,
+   "panel_loss": 0.0341226947
+  },
+  {
+   "np_status": "unknown",
+   "n": 1090,
+   "MRR": 0.6688321447,
+   "top1": 0.5981651376,
+   "tail": 0.2623853211,
+   "absent": 0.1394495413,
+   "tail_mrr": 0.0706670071,
+   "mean_rr_tail": 0.2693253067,
+   "panel_loss": 0.275131831
+  }
+ ],
+ "By cohort": [
+  {
+   "cohort": "continuity_R10",
+   "n": 512,
+   "MRR": 0.7033502421,
+   "top1": 0.63671875,
+   "tail": 0.23046875,
+   "absent": 0.1328125,
+   "tail_mrr": 0.0666314921,
+   "mean_rr_tail": 0.2891129149,
+   "panel_loss": 0.1157657592
+  },
+  {
+   "cohort": "new",
+   "n": 800,
+   "MRR": 0.6826784229,
+   "top1": 0.605,
+   "tail": 0.28,
+   "absent": 0.115,
+   "tail_mrr": 0.0776784229,
+   "mean_rr_tail": 0.2774229388,
+   "panel_loss": 0.1934887666
+  }
+ ],
+ "By libmax_bin": [
+  {
+   "libmax_bin": "<0.30",
+   "n": 629,
+   "MRR": 0.7325059831,
+   "top1": 0.6645468998,
+   "tail": 0.2305246423,
+   "absent": 0.1049284579,
+   "tail_mrr": 0.0679590833,
+   "mean_rr_tail": 0.2948018164,
+   "panel_loss": 0.1282421773
+  },
+  {
+   "libmax_bin": "0.30-0.50",
+   "n": 425,
+   "MRR": 0.7156820267,
+   "top1": 0.6447058824,
+   "tail": 0.2447058824,
+   "absent": 0.1105882353,
+   "tail_mrr": 0.0709761444,
+   "mean_rr_tail": 0.2900467437,
+   "panel_loss": 0.0920999532
+  },
+  {
+   "libmax_bin": "0.50-0.70",
+   "n": 197,
+   "MRR": 0.6151645365,
+   "top1": 0.538071066,
+   "tail": 0.3248730964,
+   "absent": 0.1370558376,
+   "tail_mrr": 0.0770934705,
+   "mean_rr_tail": 0.237303339,
+   "panel_loss": 0.0577839835
+  },
+  {
+   "libmax_bin": "0.70-0.825",
+   "n": 34,
+   "MRR": 0.437745098,
+   "top1": 0.2941176471,
+   "tail": 0.5294117647,
+   "absent": 0.1764705882,
+   "tail_mrr": 0.143627451,
+   "mean_rr_tail": 0.2712962963,
+   "panel_loss": 0.0145706301
+  },
+  {
+   "libmax_bin": ">=0.825",
+   "n": 27,
+   "MRR": 0.1954144621,
+   "top1": 0.0740740741,
+   "tail": 0.4074074074,
+   "absent": 0.5185185185,
+   "tail_mrr": 0.121340388,
+   "mean_rr_tail": 0.2978354978,
+   "panel_loss": 0.0165577816
+  }
+ ],
+ "By apex_changed": [
+  {
+   "apex_changed": "APEX changed leader",
+   "n": 386,
+   "MRR": 0.8146268387,
+   "top1": 0.7668393782,
+   "tail": 0.1632124352,
+   "absent": 0.0699481865,
+   "tail_mrr": 0.0477874604,
+   "mean_rr_tail": 0.2927930115,
+   "panel_loss": 0.0545381405
+  },
+  {
+   "apex_changed": "APEX kept leader",
+   "n": 926,
+   "MRR": 0.6391059422,
+   "top1": 0.555075594,
+   "tail": 0.3012958963,
+   "absent": 0.1436285097,
+   "tail_mrr": 0.0840303483,
+   "mean_rr_tail": 0.2788964248,
+   "panel_loss": 0.2547163853
+  }
+ ],
+ "By weak_s": [
+  {
+   "weak_s": "tier group",
+   "n": 691,
+   "MRR": 0.7344559567,
+   "top1": 0.6685962373,
+   "tail": 0.2344428365,
+   "absent": 0.0969609262,
+   "tail_mrr": 0.0658597193,
+   "mean_rr_tail": 0.2809201609,
+   "panel_loss": 0.1398558948
+  },
+  {
+   "weak_s": "weak group (0.509 tier leaves alone)",
+   "n": 621,
+   "MRR": 0.6421078843,
+   "top1": 0.5603864734,
+   "tail": 0.2898550725,
+   "absent": 0.1497584541,
+   "tail_mrr": 0.0817214109,
+   "mean_rr_tail": 0.2819388676,
+   "panel_loss": 0.169398631
+  }
+ ],
+ "By heavy_bin": [
+  {
+   "heavy_bin": "<15",
+   "n": 157,
+   "MRR": 0.640679219,
+   "top1": 0.5541401274,
+   "tail": 0.2993630573,
+   "absent": 0.1464968153,
+   "tail_mrr": 0.0865390916,
+   "mean_rr_tail": 0.2890773911,
+   "panel_loss": 0.0429979898
+  },
+  {
+   "heavy_bin": "15-19",
+   "n": 572,
+   "MRR": 0.690741677,
+   "top1": 0.6258741259,
+   "tail": 0.2447552448,
+   "absent": 0.1293706294,
+   "tail_mrr": 0.0648675511,
+   "mean_rr_tail": 0.2650302802,
+   "panel_loss": 0.134829086
+  },
+  {
+   "heavy_bin": "20-24",
+   "n": 249,
+   "MRR": 0.6947731769,
+   "top1": 0.6224899598,
+   "tail": 0.2570281124,
+   "absent": 0.1204819277,
+   "tail_mrr": 0.0722832171,
+   "mean_rr_tail": 0.2812268915,
+   "panel_loss": 0.0579279565
+  },
+  {
+   "heavy_bin": "25-29",
+   "n": 105,
+   "MRR": 0.6610538093,
+   "top1": 0.580952381,
+   "tail": 0.3142857143,
+   "absent": 0.1047619048,
+   "tail_mrr": 0.0801014284,
+   "mean_rr_tail": 0.2548681812,
+   "panel_loss": 0.027126029
+  },
+  {
+   "heavy_bin": "30-39",
+   "n": 109,
+   "MRR": 0.7614977312,
+   "top1": 0.7064220183,
+   "tail": 0.2018348624,
+   "absent": 0.0917431193,
+   "tail_mrr": 0.0550757128,
+   "mean_rr_tail": 0.2728751226,
+   "panel_loss": 0.019814594
+  },
+  {
+   "heavy_bin": ">=40",
+   "n": 120,
+   "MRR": 0.7096230159,
+   "top1": 0.6,
+   "tail": 0.3,
+   "absent": 0.1,
+   "tail_mrr": 0.1096230159,
+   "mean_rr_tail": 0.3654100529,
+   "panel_loss": 0.0265588705
+  }
+ ],
+ "By lfo": [
+  {
+   "lfo": "leader formula = true",
+   "n": 1189,
+   "MRR": 0.7411872429,
+   "top1": 0.6812447435,
+   "tail": 0.2161480235,
+   "absent": 0.102607233,
+   "tail_mrr": 0.0599424995,
+   "mean_rr_tail": 0.2773215247,
+   "panel_loss": 0.2345490611
+  },
+  {
+   "lfo": "leader formula wrong",
+   "n": 123,
+   "MRR": 0.2031417104,
+   "top1": 0.0,
+   "tail": 0.6910569106,
+   "absent": 0.3089430894,
+   "tail_mrr": 0.2031417104,
+   "mean_rr_tail": 0.2939580045,
+   "panel_loss": 0.0747054646
+  }
+ ],
+ "By tfl": [
+  {
+   "tfl": "true formula NOT in list",
+   "n": 19,
+   "MRR": 0.0,
+   "top1": 0.0,
+   "tail": 0.0,
+   "absent": 1.0,
+   "tail_mrr": 0.0,
+   "mean_rr_tail": null,
+   "panel_loss": 0.0144817073
+  },
+  {
+   "tfl": "true formula in list",
+   "n": 1293,
+   "MRR": 0.7008956398,
+   "top1": 0.626450116,
+   "tail": 0.2645011601,
+   "absent": 0.1090487239,
+   "tail_mrr": 0.0744455238,
+   "mean_rr_tail": 0.2814563223,
+   "panel_loss": 0.2947728184
+  }
+ ],
+ "By pol": [
+  {
+   "pol": "neg only",
+   "n": 125,
+   "MRR": 0.5727495837,
+   "top1": 0.472,
+   "tail": 0.392,
+   "absent": 0.136,
+   "tail_mrr": 0.1007495837,
+   "mean_rr_tail": 0.2570142443,
+   "panel_loss": 0.0407060229
+  },
+  {
+   "pol": "pos only",
+   "n": 1011,
+   "MRR": 0.7030766143,
+   "top1": 0.6369930762,
+   "tail": 0.234421365,
+   "absent": 0.1285855589,
+   "tail_mrr": 0.0660835381,
+   "mean_rr_tail": 0.2819006627,
+   "panel_loss": 0.2288030053
+  },
+  {
+   "pol": "pos+neg",
+   "n": 176,
+   "MRR": 0.7037153818,
+   "top1": 0.6079545455,
+   "tail": 0.3181818182,
+   "absent": 0.0738636364,
+   "tail_mrr": 0.0957608364,
+   "mean_rr_tail": 0.3009626286,
+   "panel_loss": 0.0397454976
+  }
+ ],
+ "By adduct_grp": [
+  {
+   "adduct_grp": "[M+H]+ only",
+   "n": 774,
+   "MRR": 0.6728453584,
+   "top1": 0.5994832041,
+   "tail": 0.2596899225,
+   "absent": 0.1408268734,
+   "tail_mrr": 0.0733621543,
+   "mean_rr_tail": 0.282499042,
+   "panel_loss": 0.1930012901
+  },
+  {
+   "adduct_grp": "[M-H]- only",
+   "n": 125,
+   "MRR": 0.5727495837,
+   "top1": 0.472,
+   "tail": 0.392,
+   "absent": 0.136,
+   "tail_mrr": 0.1007495837,
+   "mean_rr_tail": 0.2570142443,
+   "panel_loss": 0.0407060229
+  },
+  {
+   "adduct_grp": "has [M+NH4]+",
+   "n": 113,
+   "MRR": 0.8135796357,
+   "top1": 0.7876106195,
+   "tail": 0.1150442478,
+   "absent": 0.0973451327,
+   "tail_mrr": 0.0259690162,
+   "mean_rr_tail": 0.2257306796,
+   "panel_loss": 0.0160560222
+  },
+  {
+   "adduct_grp": "has [M+Na]+",
+   "n": 167,
+   "MRR": 0.7786046954,
+   "top1": 0.7125748503,
+   "tail": 0.2035928144,
+   "absent": 0.0838323353,
+   "tail_mrr": 0.0660298451,
+   "mean_rr_tail": 0.3243230626,
+   "panel_loss": 0.0281806523
+  },
+  {
+   "adduct_grp": "mixed H+/H-",
+   "n": 133,
+   "MRR": 0.6911321344,
+   "top1": 0.5939849624,
+   "tail": 0.3383458647,
+   "absent": 0.0676691729,
+   "tail_mrr": 0.097147172,
+   "mean_rr_tail": 0.2871238638,
+   "panel_loss": 0.0313105382
+  }
+ ],
+ "By instr": [
+  {
+   "instr": "Orbitrap only",
+   "n": 1298,
+   "MRR": 0.6963601869,
+   "top1": 0.6224961479,
+   "tail": 0.2611710324,
+   "absent": 0.1163328197,
+   "tail_mrr": 0.073864039,
+   "mean_rr_tail": 0.2828186506,
+   "panel_loss": 0.3003997541
+  },
+  {
+   "instr": "any TOF",
+   "n": 14,
+   "MRR": 0.1701814059,
+   "top1": 0.1428571429,
+   "tail": 0.2142857143,
+   "absent": 0.6428571429,
+   "tail_mrr": 0.027324263,
+   "mean_rr_tail": 0.1275132275,
+   "panel_loss": 0.0088547716
+  }
+ ],
+ "By nspec": [
+  {
+   "nspec": "1",
+   "n": 863,
+   "MRR": 0.6731853325,
+   "top1": 0.5990730012,
+   "tail": 0.2699884125,
+   "absent": 0.1309385863,
+   "tail_mrr": 0.0741123313,
+   "mean_rr_tail": 0.2745018966,
+   "panel_loss": 0.2149703187
+  },
+  {
+   "nspec": "2",
+   "n": 313,
+   "MRR": 0.720057986,
+   "top1": 0.642172524,
+   "tail": 0.2619808307,
+   "absent": 0.0958466454,
+   "tail_mrr": 0.0778854621,
+   "mean_rr_tail": 0.2972945077,
+   "panel_loss": 0.0667849469
+  },
+  {
+   "nspec": ">=3",
+   "n": 136,
+   "MRR": 0.7347130198,
+   "top1": 0.6764705882,
+   "tail": 0.1985294118,
+   "absent": 0.125,
+   "tail_mrr": 0.0582424316,
+   "mean_rr_tail": 0.293369285,
+   "panel_loss": 0.0274992601
+  }
+ ],
+ "By cat": [
+  {
+   "cat": "PubChem tier only",
+   "n": 1035,
+   "MRR": 0.6667088931,
+   "top1": 0.593236715,
+   "tail": 0.2724637681,
+   "absent": 0.1342995169,
+   "tail_mrr": 0.0734721781,
+   "mean_rr_tail": 0.2696585262,
+   "panel_loss": 0.2629240058
+  },
+  {
+   "cat": "in neither",
+   "n": 55,
+   "MRR": 0.7087878788,
+   "top1": 0.6909090909,
+   "tail": 0.0727272727,
+   "absent": 0.2363636364,
+   "tail_mrr": 0.0178787879,
+   "mean_rr_tail": 0.2458333333,
+   "panel_loss": 0.0122078252
+  },
+  {
+   "cat": "in pool (train+COCONUT)",
+   "n": 222,
+   "MRR": 0.7983379483,
+   "top1": 0.7117117117,
+   "tail": 0.2522522523,
+   "absent": 0.036036036,
+   "tail_mrr": 0.0866262366,
+   "mean_rr_tail": 0.3434111523,
+   "panel_loss": 0.0341226947
+  }
+ ],
+ "By popb": [
+  {
+   "popb": "no doc",
+   "n": 55,
+   "MRR": 0.7087878788,
+   "top1": 0.6909090909,
+   "tail": 0.0727272727,
+   "absent": 0.2363636364,
+   "tail_mrr": 0.0178787879,
+   "mean_rr_tail": 0.2458333333,
+   "panel_loss": 0.0122078252
+  },
+  {
+   "popb": "<3",
+   "n": 379,
+   "MRR": 0.6873989856,
+   "top1": 0.6490765172,
+   "tail": 0.1556728232,
+   "absent": 0.1952506596,
+   "tail_mrr": 0.0383224685,
+   "mean_rr_tail": 0.2461731449,
+   "panel_loss": 0.090301665
+  },
+  {
+   "popb": "3-5",
+   "n": 295,
+   "MRR": 0.6330586612,
+   "top1": 0.5423728814,
+   "tail": 0.3355932203,
+   "absent": 0.1220338983,
+   "tail_mrr": 0.0906857798,
+   "mean_rr_tail": 0.2702253035,
+   "panel_loss": 0.0825058651
+  },
+  {
+   "popb": "5-8",
+   "n": 400,
+   "MRR": 0.7085519782,
+   "top1": 0.615,
+   "tail": 0.32,
+   "absent": 0.065,
+   "tail_mrr": 0.0935519782,
+   "mean_rr_tail": 0.2923499319,
+   "panel_loss": 0.0888561042
+  },
+  {
+   "popb": ">=8",
+   "n": 183,
+   "MRR": 0.7463246832,
+   "top1": 0.6557377049,
+   "tail": 0.2841530055,
+   "absent": 0.0601092896,
+   "tail_mrr": 0.0905869783,
+   "mean_rr_tail": 0.3187964813,
+   "panel_loss": 0.0353830663
+  }
+ ],
+ "By nps_bin": [
+  {
+   "nps_bin": "<-1",
+   "n": 311,
+   "MRR": 0.711833089,
+   "top1": 0.6237942122,
+   "tail": 0.2958199357,
+   "absent": 0.0803858521,
+   "tail_mrr": 0.0880388767,
+   "mean_rr_tail": 0.2976096812,
+   "panel_loss": 0.0683078577
+  },
+  {
+   "nps_bin": "-1..0",
+   "n": 588,
+   "MRR": 0.703778787,
+   "top1": 0.637755102,
+   "tail": 0.2380952381,
+   "absent": 0.1241496599,
+   "tail_mrr": 0.0660236849,
+   "mean_rr_tail": 0.2772994767,
+   "panel_loss": 0.1327576778
+  },
+  {
+   "nps_bin": "0..1",
+   "n": 272,
+   "MRR": 0.6258367041,
+   "top1": 0.5441176471,
+   "tail": 0.3014705882,
+   "absent": 0.1544117647,
+   "tail_mrr": 0.0817190571,
+   "mean_rr_tail": 0.2710680918,
+   "panel_loss": 0.0775704394
+  },
+  {
+   "nps_bin": ">=1",
+   "n": 141,
+   "MRR": 0.7150954702,
+   "top1": 0.6595744681,
+   "tail": 0.1985815603,
+   "absent": 0.1418439716,
+   "tail_mrr": 0.0555210022,
+   "mean_rr_tail": 0.2795879037,
+   "panel_loss": 0.0306185508
+  }
+ ],
+ "By chem_class": [
+  {
+   "chem_class": "N-heterocycle/alkaloid",
+   "n": 579,
+   "MRR": 0.6899739646,
+   "top1": 0.609671848,
+   "tail": 0.2780656304,
+   "absent": 0.1122625216,
+   "tail_mrr": 0.0803021165,
+   "mean_rr_tail": 0.288788357,
+   "panel_loss": 0.1368178922
+  },
+  {
+   "chem_class": "coumarin",
+   "n": 3,
+   "MRR": 0.7222222222,
+   "top1": 0.6666666667,
+   "tail": 0.3333333333,
+   "absent": 0.0,
+   "tail_mrr": 0.0555555556,
+   "mean_rr_tail": 0.1666666667,
+   "panel_loss": 0.0006351626
+  },
+  {
+   "chem_class": "fatty/lipid",
+   "n": 56,
+   "MRR": 0.7216450216,
+   "top1": 0.6785714286,
+   "tail": 0.1785714286,
+   "absent": 0.1428571429,
+   "tail_mrr": 0.0430735931,
+   "mean_rr_tail": 0.2412121212,
+   "panel_loss": 0.0118810052
+  },
+  {
+   "chem_class": "flavonoid",
+   "n": 4,
+   "MRR": 0.425,
+   "top1": 0.25,
+   "tail": 0.5,
+   "absent": 0.25,
+   "tail_mrr": 0.175,
+   "mean_rr_tail": 0.35,
+   "panel_loss": 0.0017530488
+  },
+  {
+   "chem_class": "nucleoside",
+   "n": 32,
+   "MRR": 0.7472842262,
+   "top1": 0.65625,
+   "tail": 0.3125,
+   "absent": 0.03125,
+   "tail_mrr": 0.0910342262,
+   "mean_rr_tail": 0.2913095238,
+   "panel_loss": 0.0061637994
+  },
+  {
+   "chem_class": "other CHO(S)",
+   "n": 65,
+   "MRR": 0.5444144744,
+   "top1": 0.4461538462,
+   "tail": 0.3538461538,
+   "absent": 0.2,
+   "tail_mrr": 0.0982606283,
+   "mean_rr_tail": 0.2776930799,
+   "panel_loss": 0.0225709292
+  },
+  {
+   "chem_class": "other N",
+   "n": 395,
+   "MRR": 0.6783732628,
+   "top1": 0.6101265823,
+   "tail": 0.253164557,
+   "absent": 0.1367088608,
+   "tail_mrr": 0.0682466805,
+   "mean_rr_tail": 0.269574388,
+   "panel_loss": 0.0968312204
+  },
+  {
+   "chem_class": "peptide",
+   "n": 64,
+   "MRR": 0.7787946429,
+   "top1": 0.703125,
+   "tail": 0.21875,
+   "absent": 0.078125,
+   "tail_mrr": 0.0756696429,
+   "mean_rr_tail": 0.3459183673,
+   "panel_loss": 0.0107905052
+  },
+  {
+   "chem_class": "phenylpropanoid/polyphenol",
+   "n": 39,
+   "MRR": 0.7199023199,
+   "top1": 0.6923076923,
+   "tail": 0.1282051282,
+   "absent": 0.1794871795,
+   "tail_mrr": 0.0275946276,
+   "mean_rr_tail": 0.2152380952,
+   "panel_loss": 0.0083260743
+  },
+  {
+   "chem_class": "steroid",
+   "n": 66,
+   "MRR": 0.825551482,
+   "top1": 0.7727272727,
+   "tail": 0.1818181818,
+   "absent": 0.0454545455,
+   "tail_mrr": 0.0528242093,
+   "mean_rr_tail": 0.2905331511,
+   "panel_loss": 0.0087756114
+  },
+  {
+   "chem_class": "terpenoid-like",
+   "n": 9,
+   "MRR": 0.3134920635,
+   "top1": 0.2222222222,
+   "tail": 0.4444444444,
+   "absent": 0.3333333333,
+   "tail_mrr": 0.0912698413,
+   "mean_rr_tail": 0.2053571429,
+   "panel_loss": 0.004709277
+  }
+ ],
+ "By glycoside": [
+  {
+   "glycoside": false,
+   "n": 1311,
+   "MRR": 0.6908909704,
+   "top1": 0.6178489703,
+   "tail": 0.2601067887,
+   "absent": 0.122044241,
+   "tail_mrr": 0.0730420002,
+   "mean_rr_tail": 0.2808154318,
+   "panel_loss": 0.3088734282
+  },
+  {
+   "glycoside": true,
+   "n": 1,
+   "MRR": 0.5,
+   "top1": 0.0,
+   "tail": 1.0,
+   "absent": 0.0,
+   "tail_mrr": 0.5,
+   "mean_rr_tail": 0.5,
+   "panel_loss": 0.0003810976
+  }
+ ],
+ "By lib_top": [
+  {
+   "lib_top": "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-1",
+   "n": 44,
+   "MRR": 0.8909090909,
+   "top1": 0.8863636364,
+   "tail": 0.0227272727,
+   "absent": 0.0909090909,
+   "tail_mrr": 0.0045454545,
+   "mean_rr_tail": 0.2,
+   "panel_loss": 0.0036585366
+  },
+  {
+   "lib_top": "REFRAME-POSITIVE-LIBRARY",
+   "n": 497,
+   "MRR": 0.6554230162,
+   "top1": 0.5533199195,
+   "tail": 0.3521126761,
+   "absent": 0.0945674044,
+   "tail_mrr": 0.1021030967,
+   "mean_rr_tail": 0.2899727946,
+   "panel_loss": 0.1305295434
+  },
+  {
+   "lib_top": "other GNPS libs",
+   "n": 771,
+   "MRR": 0.7020918589,
+   "top1": 0.6433203632,
+   "tail": 0.215304799,
+   "absent": 0.1413748379,
+   "tail_mrr": 0.0587714957,
+   "mean_rr_tail": 0.2729688144,
+   "panel_loss": 0.1750664457
+  }
+ ],
+ "By split": [
+  {
+   "split": "calibration",
+   "n": 328,
+   "MRR": 0.708824414,
+   "top1": 0.6402439024,
+   "tail": 0.262195122,
+   "absent": 0.0975609756,
+   "tail_mrr": 0.0685805116,
+   "mean_rr_tail": 0.2615628814,
+   "panel_loss": 0.0727938965
+  },
+  {
+   "split": "confirmation",
+   "n": 984,
+   "MRR": 0.684719161,
+   "top1": 0.6097560976,
+   "tail": 0.2601626016,
+   "absent": 0.1300813008,
+   "tail_mrr": 0.0749630635,
+   "mean_rr_tail": 0.2881392752,
+   "panel_loss": 0.2364606292
+  }
+ ],
+ "By ext3 x np3": [
+  {
+   "ext3": "a exact query spectrum in extlib",
+   "np3": "NP (COCONUT/LOTUS pool)",
+   "n": 38.0,
+   "MRR": 0.9506578947,
+   "top1": 0.9473684211,
+   "tail": 0.0263157895,
+   "absent": 0.0263157895,
+   "tail_mrr": 0.0032894737,
+   "mean_rr_tail": 0.125,
+   "panel_loss": 0.0014291159
+  },
+  {
+   "ext3": "a exact query spectrum in extlib",
+   "np3": "no NP annotation",
+   "n": 336.0,
+   "MRR": 0.9403557256,
+   "top1": 0.9196428571,
+   "tail": 0.0654761905,
+   "absent": 0.0148809524,
+   "tail_mrr": 0.0207128685,
+   "mean_rr_tail": 0.3163419913,
+   "panel_loss": 0.0152747532
+  },
+  {
+   "ext3": "b structure in extlib, other spectra",
+   "np3": "NP (COCONUT/LOTUS pool)",
+   "n": 19.0,
+   "MRR": 0.495281765,
+   "top1": 0.3684210526,
+   "tail": 0.4736842105,
+   "absent": 0.1578947368,
+   "tail_mrr": 0.1268607124,
+   "mean_rr_tail": 0.2678170595,
+   "panel_loss": 0.0073091818
+  },
+  {
+   "ext3": "b structure in extlib, other spectra",
+   "np3": "no NP annotation",
+   "n": 98.0,
+   "MRR": 0.1371204182,
+   "top1": 0.0816326531,
+   "tail": 0.2448979592,
+   "absent": 0.6734693878,
+   "tail_mrr": 0.0554877652,
+   "mean_rr_tail": 0.226575041,
+   "panel_loss": 0.0644528956
+  },
+  {
+   "ext3": "c not in extlib",
+   "np3": "NP (COCONUT/LOTUS pool)",
+   "n": 165.0,
+   "MRR": 0.7981555818,
+   "top1": 0.696969697,
+   "tail": 0.2787878788,
+   "absent": 0.0242424242,
+   "tail_mrr": 0.1011858848,
+   "mean_rr_tail": 0.3629493695,
+   "panel_loss": 0.0253843971
+  },
+  {
+   "ext3": "c not in extlib",
+   "np3": "no NP annotation",
+   "n": 656.0,
+   "MRR": 0.6091916355,
+   "top1": 0.5106707317,
+   "tail": 0.3658536585,
+   "absent": 0.1234756098,
+   "tail_mrr": 0.0985209038,
+   "mean_rr_tail": 0.2692904705,
+   "panel_loss": 0.1954041822
+  }
+ ],
+ "Hard stratum (not in extlib & library_max<0.825) by np3": [
+  {
+   "np3": "NP (COCONUT/LOTUS pool)",
+   "n": 161.0,
+   "MRR": 0.8086687639,
+   "top1": 0.7142857143,
+   "tail": 0.2670807453,
+   "absent": 0.0186335404,
+   "tail_mrr": 0.0943830497,
+   "mean_rr_tail": 0.3533876976,
+   "panel_loss": 0.0234789093
+  },
+  {
+   "np3": "no NP annotation",
+   "n": 646.0,
+   "MRR": 0.6164417641,
+   "top1": 0.5185758514,
+   "tail": 0.3637770898,
+   "absent": 0.1176470588,
+   "tail_mrr": 0.0978659127,
+   "mean_rr_tail": 0.2690271472,
+   "panel_loss": 0.1888556558
+  }
+ ],
+ "Hard stratum by heavy_bin": [
+  {
+   "heavy_bin": "15-19",
+   "n": 363.0,
+   "MRR": 0.6678557718,
+   "top1": 0.5840220386,
+   "tail": 0.3195592287,
+   "absent": 0.0964187328,
+   "tail_mrr": 0.0838337332,
+   "mean_rr_tail": 0.2623417686,
+   "panel_loss": 0.0918966119
+  },
+  {
+   "heavy_bin": "20-24",
+   "n": 117.0,
+   "MRR": 0.6559167423,
+   "top1": 0.5641025641,
+   "tail": 0.3247863248,
+   "absent": 0.1111111111,
+   "tail_mrr": 0.0918141782,
+   "mean_rr_tail": 0.2826910224,
+   "panel_loss": 0.0306842539
+  },
+  {
+   "heavy_bin": "25-29",
+   "n": 79.0,
+   "MRR": 0.6201770039,
+   "top1": 0.5189873418,
+   "tail": 0.3924050633,
+   "absent": 0.0886075949,
+   "tail_mrr": 0.1011896622,
+   "mean_rr_tail": 0.2578704294,
+   "panel_loss": 0.0228704395
+  },
+  {
+   "heavy_bin": "30-39",
+   "n": 57.0,
+   "MRR": 0.7051069703,
+   "top1": 0.6315789474,
+   "tail": 0.2631578947,
+   "absent": 0.1052631579,
+   "tail_mrr": 0.073528023,
+   "mean_rr_tail": 0.2794064872,
+   "panel_loss": 0.0128116636
+  },
+  {
+   "heavy_bin": "<15",
+   "n": 104.0,
+   "MRR": 0.604839462,
+   "top1": 0.4903846154,
+   "tail": 0.4038461538,
+   "absent": 0.1057692308,
+   "tail_mrr": 0.1144548466,
+   "mean_rr_tail": 0.2834120012,
+   "panel_loss": 0.0313237012
+  },
+  {
+   "heavy_bin": ">=40",
+   "n": 87.0,
+   "MRR": 0.6569512863,
+   "top1": 0.5057471264,
+   "tail": 0.4137931034,
+   "absent": 0.0804597701,
+   "tail_mrr": 0.1512041598,
+   "mean_rr_tail": 0.3654100529,
+   "panel_loss": 0.0227478949
+  }
+ ],
+ "Hard stratum by chem_class": [
+  {
+   "chem_class": "N-heterocycle/alkaloid",
+   "n": 417.0,
+   "MRR": 0.6443151486,
+   "top1": 0.5443645084,
+   "tail": 0.345323741,
+   "absent": 0.1103117506,
+   "tail_mrr": 0.0999506402,
+   "mean_rr_tail": 0.2894403956,
+   "panel_loss": 0.1130492249
+  },
+  {
+   "chem_class": "coumarin",
+   "n": 3.0,
+   "MRR": 0.7222222222,
+   "top1": 0.6666666667,
+   "tail": 0.3333333333,
+   "absent": 0.0,
+   "tail_mrr": 0.0555555556,
+   "mean_rr_tail": 0.1666666667,
+   "panel_loss": 0.0006351626
+  },
+  {
+   "chem_class": "fatty/lipid",
+   "n": 6.0,
+   "MRR": 0.7833333333,
+   "top1": 0.6666666667,
+   "tail": 0.3333333333,
+   "absent": 0.0,
+   "tail_mrr": 0.1166666667,
+   "mean_rr_tail": 0.35,
+   "panel_loss": 0.0009908537
+  },
+  {
+   "chem_class": "flavonoid",
+   "n": 3.0,
+   "MRR": 0.5666666667,
+   "top1": 0.3333333333,
+   "tail": 0.6666666667,
+   "absent": 0.0,
+   "tail_mrr": 0.2333333333,
+   "mean_rr_tail": 0.35,
+   "panel_loss": 0.0009908537
+  },
+  {
+   "chem_class": "nucleoside",
+   "n": 32.0,
+   "MRR": 0.7472842262,
+   "top1": 0.65625,
+   "tail": 0.3125,
+   "absent": 0.03125,
+   "tail_mrr": 0.0910342262,
+   "mean_rr_tail": 0.2913095238,
+   "panel_loss": 0.0061637994
+  },
+  {
+   "chem_class": "other CHO(S)",
+   "n": 55.0,
+   "MRR": 0.5415807425,
+   "top1": 0.4363636364,
+   "tail": 0.3818181818,
+   "absent": 0.1818181818,
+   "tail_mrr": 0.1052171061,
+   "mean_rr_tail": 0.2755686113,
+   "panel_loss": 0.0192172707
+  },
+  {
+   "chem_class": "other N",
+   "n": 220.0,
+   "MRR": 0.674065034,
+   "top1": 0.5863636364,
+   "tail": 0.3363636364,
+   "absent": 0.0772727273,
+   "tail_mrr": 0.0877013977,
+   "mean_rr_tail": 0.260733885,
+   "panel_loss": 0.054653729
+  },
+  {
+   "chem_class": "peptide",
+   "n": 36.0,
+   "MRR": 0.7317460317,
+   "top1": 0.6111111111,
+   "tail": 0.3611111111,
+   "absent": 0.0277777778,
+   "tail_mrr": 0.1206349206,
+   "mean_rr_tail": 0.3340659341,
+   "panel_loss": 0.0073606272
+  },
+  {
+   "chem_class": "phenylpropanoid/polyphenol",
+   "n": 13.0,
+   "MRR": 0.6926739927,
+   "top1": 0.6153846154,
+   "tail": 0.3076923077,
+   "absent": 0.0769230769,
+   "tail_mrr": 0.0772893773,
+   "mean_rr_tail": 0.2511904762,
+   "panel_loss": 0.003045151
+  },
+  {
+   "chem_class": "steroid",
+   "n": 15.0,
+   "MRR": 0.8227272727,
+   "top1": 0.7333333333,
+   "tail": 0.2666666667,
+   "absent": 0.0,
+   "tail_mrr": 0.0893939394,
+   "mean_rr_tail": 0.3352272727,
+   "panel_loss": 0.0020267461
+  },
+  {
+   "chem_class": "terpenoid-like",
+   "n": 7.0,
+   "MRR": 0.212585034,
+   "top1": 0.1428571429,
+   "tail": 0.4285714286,
+   "absent": 0.4285714286,
+   "tail_mrr": 0.0697278912,
+   "mean_rr_tail": 0.1626984127,
+   "panel_loss": 0.0042011469
+  }
+ ],
+ "Hard stratum by pol": [
+  {
+   "pol": "neg only",
+   "n": 125.0,
+   "MRR": 0.5727495837,
+   "top1": 0.472,
+   "tail": 0.392,
+   "absent": 0.136,
+   "tail_mrr": 0.1007495837,
+   "mean_rr_tail": 0.2570142443,
+   "panel_loss": 0.0407060229
+  },
+  {
+   "pol": "pos only",
+   "n": 512.0,
+   "MRR": 0.6543999585,
+   "top1": 0.5546875,
+   "tail": 0.34765625,
+   "absent": 0.09765625,
+   "tail_mrr": 0.0997124585,
+   "mean_rr_tail": 0.2868133637,
+   "panel_loss": 0.1348683089
+  },
+  {
+   "pol": "pos+neg",
+   "n": 170.0,
+   "MRR": 0.7162974934,
+   "top1": 0.6294117647,
+   "tail": 0.3,
+   "absent": 0.0705882353,
+   "tail_mrr": 0.0868857287,
+   "mean_rr_tail": 0.2896190955,
+   "panel_loss": 0.0367602333
+  }
+ ],
+ "Hard stratum by lfo": [
+  {
+   "lfo": "leader formula = true",
+   "n": 710.0,
+   "MRR": 0.7138850676,
+   "top1": 0.6338028169,
+   "tail": 0.2873239437,
+   "absent": 0.0788732394,
+   "tail_mrr": 0.0800822507,
+   "mean_rr_tail": 0.2787176371,
+   "panel_loss": 0.1548335381
+  },
+  {
+   "lfo": "leader formula wrong",
+   "n": 97.0,
+   "MRR": 0.2222541506,
+   "top1": 0.0,
+   "tail": 0.7628865979,
+   "absent": 0.2371134021,
+   "tail_mrr": 0.2222541506,
+   "mean_rr_tail": 0.2913331433,
+   "panel_loss": 0.057501027
+  }
+ ],
+ "Hard stratum by cat": [
+  {
+   "cat": "PubChem tier only",
+   "n": 635.0,
+   "MRR": 0.6196662146,
+   "top1": 0.5212598425,
+   "tail": 0.3653543307,
+   "absent": 0.1133858268,
+   "tail_mrr": 0.098406372,
+   "mean_rr_tail": 0.2693450269,
+   "panel_loss": 0.184079233
+  },
+  {
+   "cat": "in neither",
+   "n": 11.0,
+   "MRR": 0.4303030303,
+   "top1": 0.3636363636,
+   "tail": 0.2727272727,
+   "absent": 0.3636363636,
+   "tail_mrr": 0.0666666667,
+   "mean_rr_tail": 0.2444444444,
+   "panel_loss": 0.0047764228
+  },
+  {
+   "cat": "in pool (train+COCONUT)",
+   "n": 161.0,
+   "MRR": 0.8086687639,
+   "top1": 0.7142857143,
+   "tail": 0.2670807453,
+   "absent": 0.0186335404,
+   "tail_mrr": 0.0943830497,
+   "mean_rr_tail": 0.3533876976,
+   "panel_loss": 0.0234789093
+  }
+ ],
+ "NP-annotated (any) by ext3": [
+  {
+   "ext3": "a exact query spectrum in extlib",
+   "n": 38.0,
+   "MRR": 0.9506578947,
+   "top1": 0.9473684211,
+   "tail": 0.0263157895,
+   "absent": 0.0263157895,
+   "tail_mrr": 0.0032894737,
+   "mean_rr_tail": 0.125,
+   "panel_loss": 0.0014291159
+  },
+  {
+   "ext3": "b structure in extlib, other spectra",
+   "n": 19.0,
+   "MRR": 0.495281765,
+   "top1": 0.3684210526,
+   "tail": 0.4736842105,
+   "absent": 0.1578947368,
+   "tail_mrr": 0.1268607124,
+   "mean_rr_tail": 0.2678170595,
+   "panel_loss": 0.0073091818
+  },
+  {
+   "ext3": "c not in extlib",
+   "n": 165.0,
+   "MRR": 0.7981555818,
+   "top1": 0.696969697,
+   "tail": 0.2787878788,
+   "absent": 0.0242424242,
+   "tail_mrr": 0.1011858848,
+   "mean_rr_tail": 0.3629493695,
+   "panel_loss": 0.0253843971
+  }
+ ],
+ "NP-annotated (any) by chem_class": [
+  {
+   "chem_class": "N-heterocycle/alkaloid",
+   "n": 83.0,
+   "MRR": 0.9029451138,
+   "top1": 0.8554216867,
+   "tail": 0.1084337349,
+   "absent": 0.0361445783,
+   "tail_mrr": 0.047523427,
+   "mean_rr_tail": 0.4382716049,
+   "panel_loss": 0.0061399051
+  },
+  {
+   "chem_class": "fatty/lipid",
+   "n": 9.0,
+   "MRR": 0.6574074074,
+   "top1": 0.5555555556,
+   "tail": 0.4444444444,
+   "absent": 0.0,
+   "tail_mrr": 0.1018518519,
+   "mean_rr_tail": 0.2291666667,
+   "panel_loss": 0.0023501016
+  },
+  {
+   "chem_class": "flavonoid",
+   "n": 2.0,
+   "MRR": 0.35,
+   "top1": 0.0,
+   "tail": 1.0,
+   "absent": 0.0,
+   "tail_mrr": 0.35,
+   "mean_rr_tail": 0.35,
+   "panel_loss": 0.0009908537
+  },
+  {
+   "chem_class": "nucleoside",
+   "n": 4.0,
+   "MRR": 1.0,
+   "top1": 1.0,
+   "tail": 0.0,
+   "absent": 0.0,
+   "tail_mrr": 0.0,
+   "mean_rr_tail": null,
+   "panel_loss": 0.0
+  },
+  {
+   "chem_class": "other CHO(S)",
+   "n": 14.0,
+   "MRR": 0.4507936508,
+   "top1": 0.2142857143,
+   "tail": 0.7142857143,
+   "absent": 0.0714285714,
+   "tail_mrr": 0.2365079365,
+   "mean_rr_tail": 0.3311111111,
+   "panel_loss": 0.0058604336
+  },
+  {
+   "chem_class": "other N",
+   "n": 63.0,
+   "MRR": 0.7885682219,
+   "top1": 0.6825396825,
+   "tail": 0.3015873016,
+   "absent": 0.0158730159,
+   "tail_mrr": 0.1060285394,
+   "mean_rr_tail": 0.3515683147,
+   "panel_loss": 0.010152593
+  },
+  {
+   "chem_class": "peptide",
+   "n": 12.0,
+   "MRR": 0.875,
+   "top1": 0.75,
+   "tail": 0.25,
+   "absent": 0.0,
+   "tail_mrr": 0.125,
+   "mean_rr_tail": 0.5,
+   "panel_loss": 0.0011432927
+  },
+  {
+   "chem_class": "phenylpropanoid/polyphenol",
+   "n": 10.0,
+   "MRR": 0.7004761905,
+   "top1": 0.6,
+   "tail": 0.4,
+   "absent": 0.0,
+   "tail_mrr": 0.1004761905,
+   "mean_rr_tail": 0.2511904762,
+   "panel_loss": 0.0022829559
+  },
+  {
+   "chem_class": "steroid",
+   "n": 22.0,
+   "MRR": 0.8185261708,
+   "top1": 0.7727272727,
+   "tail": 0.1818181818,
+   "absent": 0.0454545455,
+   "tail_mrr": 0.0457988981,
+   "mean_rr_tail": 0.2518939394,
+   "panel_loss": 0.0030430063
+  },
+  {
+   "chem_class": "terpenoid-like",
+   "n": 3.0,
+   "MRR": 0.0555555556,
+   "top1": 0.0,
+   "tail": 0.3333333333,
+   "absent": 0.6666666667,
+   "tail_mrr": 0.0555555556,
+   "mean_rr_tail": 0.1666666667,
+   "panel_loss": 0.0021595528
+  }
+ ],
+ "NP-annotated (any) by heavy_bin": [
+  {
+   "heavy_bin": "15-19",
+   "n": 84.0,
+   "MRR": 0.7915159246,
+   "top1": 0.7023809524,
+   "tail": 0.2738095238,
+   "absent": 0.0238095238,
+   "tail_mrr": 0.0891349722,
+   "mean_rr_tail": 0.3255364201,
+   "panel_loss": 0.0133480658
+  },
+  {
+   "heavy_bin": "20-24",
+   "n": 40.0,
+   "MRR": 0.8392361111,
+   "top1": 0.8,
+   "tail": 0.15,
+   "absent": 0.05,
+   "tail_mrr": 0.0392361111,
+   "mean_rr_tail": 0.2615740741,
+   "panel_loss": 0.0049013381
+  },
+  {
+   "heavy_bin": "25-29",
+   "n": 17.0,
+   "MRR": 0.8877005348,
+   "top1": 0.8235294118,
+   "tail": 0.1764705882,
+   "absent": 0.0,
+   "tail_mrr": 0.064171123,
+   "mean_rr_tail": 0.3636363636,
+   "panel_loss": 0.0014550998
+  },
+  {
+   "heavy_bin": "30-39",
+   "n": 22.0,
+   "MRR": 0.8825757576,
+   "top1": 0.8636363636,
+   "tail": 0.0909090909,
+   "absent": 0.0454545455,
+   "tail_mrr": 0.0189393939,
+   "mean_rr_tail": 0.2083333333,
+   "panel_loss": 0.0019690041
+  },
+  {
+   "heavy_bin": "<15",
+   "n": 41.0,
+   "MRR": 0.6991869919,
+   "top1": 0.5365853659,
+   "tail": 0.4390243902,
+   "absent": 0.0243902439,
+   "tail_mrr": 0.162601626,
+   "mean_rr_tail": 0.3703703704,
+   "panel_loss": 0.0094004065
+  },
+  {
+   "heavy_bin": ">=40",
+   "n": 18.0,
+   "MRR": 0.7777777778,
+   "top1": 0.6666666667,
+   "tail": 0.2222222222,
+   "absent": 0.1111111111,
+   "tail_mrr": 0.1111111111,
+   "mean_rr_tail": 0.5,
+   "panel_loss": 0.0030487805
+  }
+ ],
+ "absent_profile": {
+  "n_absent": 160,
+  "cat": {
+   "PubChem tier only": 139,
+   "in neither": 13,
+   "in pool (train+COCONUT)": 8
+  },
+  "ext3": {
+   "c not in extlib": 85,
+   "b structure in extlib, other spectra": 69,
+   "a exact query spectrum in extlib": 6
+  },
+  "np3": {
+   "no NP annotation": 152,
+   "NP (COCONUT/LOTUS pool)": 8
+  },
+  "chem_class": {
+   "N-heterocycle/alkaloid": 65,
+   "other N": 54,
+   "other CHO(S)": 13,
+   "fatty/lipid": 8,
+   "phenylpropanoid/polyphenol": 7,
+   "peptide": 5,
+   "terpenoid-like": 3,
+   "steroid": 3,
+   "nucleoside": 1,
+   "flavonoid": 1
+  },
+  "lfo": {
+   "leader formula = true": 122,
+   "leader formula wrong": 38
+  },
+  "tfl": {
+   "true formula in list": 141,
+   "true formula NOT in list": 19
+  },
+  "heavy_bin": {
+   "15-19": 74,
+   "20-24": 30,
+   "<15": 23,
+   ">=40": 12,
+   "25-29": 11,
+   "30-39": 10
+  },
+  "pol": {
+   "pos only": 130,
+   "neg only": 17,
+   "pos+neg": 13
+  },
+  "libmax_bin": {
+   "<0.30": 66,
+   "0.30-0.50": 47,
+   "0.50-0.70": 27,
+   ">=0.825": 14,
+   "0.70-0.825": 6
+  },
+  "weak_s": {
+   "weak group (0.509 tier leaves alone)": 93,
+   "tier group": 67
+  },
+  "popb": {
+   "<3": 74,
+   "3-5": 36,
+   "5-8": 26,
+   "no doc": 13,
+   ">=8": 11
+  },
+  "glycoside": {
+   "false": 160
+  },
+  "absent_but_present_earlier": {
+   "rank_pre_n035net": 19,
+   "rank_pre_apex": 19,
+   "rank_pre_aprior": 0,
+   "rank_pre_npx": 0,
+   "rank_pre_e180x": 0
+  },
+  "absent_earlier_rank_hist_pre_apex": {
+   "3": 1,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "10": 1,
+   "12": 1,
+   "14": 1,
+   "15": 1,
+   "17": 1,
+   "19": 2,
+   "20": 1,
+   "21": 1,
+   "23": 5,
+   "24": 1
+  },
+  "max_tan_nontruth_quantiles": {
+   "0.1": 0.167,
+   "0.25": 0.207,
+   "0.5": 0.336,
+   "0.75": 0.491,
+   "0.9": 0.61
+  },
+  "max_tan>=0.7": 5,
+  "max_tan>=0.5": 40,
+  "best_analog_fdelta_top": {
+   "0": 131,
+   "C+2 H+1 F-3 O+2": 2,
+   "C-2 H-1 Cl-1 N+2 S+1": 2,
+   "C+1 H+4 O-5 S+2": 1,
+   "C-4 Cl-1 N+2 Na+1 S+1": 1,
+   "C-2 H+1 Na+1": 1,
+   "C+1 H-2 F+2 O-3": 1,
+   "C+3 H-4 S-1": 1,
+   "C-3 H+1 F-3 N+2 O+4": 1,
+   "C+4 O-3": 1,
+   "C+3 H-3 Cl+1 N+2 O-4 S-1": 1,
+   "C-4 H-4 N+6 O-2": 1,
+   "C+1 H+2 B+1 Cl+1 N-2 O-2": 1,
+   "C-3 H+1 F+1 O+1": 1,
+   "C-1 H+5 Cl+1 N-2": 1
+  },
+  "leader_fdelta_top": {
+   "0": 122,
+   "C+1 H+4 O-5 S+2": 4,
+   "C-2 H-4 Cl-1 F+1 N+2 O+1": 2,
+   "C-2 H-1 Cl-1 N+2 S+1": 2,
+   "C-1 H+4 N-4 O+4": 2,
+   "C+1 H-4 N+4 O-4": 2,
+   "C+4 H-4 Cl+1 I-1 O+1 S+1": 2,
+   "C-4 Cl-1 N+2 Na+1 S+1": 1,
+   "C-2 H+1 Na+1": 1,
+   "H-3 F+1 O+1 S-1": 1
+  },
+  "truth_pop_gt_leader_pop": 60,
+  "truth_pop_gt_list_max_pop": 13,
+  "truth_in_tier": 146,
+  "truth_pop_quantiles(absent, in tier)": {
+   "0.25": 1.66,
+   "0.5": 3.0,
+   "0.75": 4.99
+  },
+  "truth_pop_quantiles(top1)": {
+   "0.25": 2.56,
+   "0.5": 4.7,
+   "0.75": 7.17
+  },
+  "leader_pop_quantiles(absent)": {
+   "0.25": 1.79,
+   "0.5": 3.35,
+   "0.75": 5.68
+  }
+ },
+ "wrong_leader_profile": {
+  "n": 502,
+  "tan_leader_q": {
+   "0.25": 0.118,
+   "0.5": 0.191,
+   "0.75": 0.366
+  },
+  "same_formula_leader": 379,
+  "same_formula_and_tan_ge_0p6": 41,
+  "leader_class_eq_truth_class": 323
+ },
+ "Levers (panel-level MRR units, /1312)": [
+  {
+   "index": "all",
+   "n": 1312.0,
+   "MRR": 0.6907454743,
+   "L1_perfect_leader": 0.1873033062,
+   "L2_tail_to_2(all)": 0.0569679404,
+   "L2_ranks3-5_to_2": 0.0222815041,
+   "n_absent": 160.0,
+   "L4_insert@2_max(p=1)": 0.0609756098,
+   "L4_insert@1_max(p=1)": 0.1219512195,
+   "L4_shift_cost_if_all_lists": 0.0193035657,
+   "L4_breakeven_precision(per inserted list)": 0.0002412946
+  },
+  {
+   "index": "NP pool",
+   "n": 222.0,
+   "MRR": 0.7983379483,
+   "L1_perfect_leader": 0.0280251337,
+   "L2_tail_to_2(all)": 0.0066836703,
+   "L2_ranks3-5_to_2": 0.0029090447,
+   "n_absent": 8.0,
+   "L4_insert@2_max(p=1)": 0.0030487805,
+   "L4_insert@1_max(p=1)": 0.006097561,
+   "L4_shift_cost_if_all_lists": 0.0041966375,
+   "L4_breakeven_precision(per inserted list)": 0.0010491594
+  },
+  {
+   "index": "unknown",
+   "n": 1090.0,
+   "MRR": 0.6688321447,
+   "L1_perfect_leader": 0.1592781725,
+   "L2_tail_to_2(all)": 0.05028427,
+   "L2_ranks3-5_to_2": 0.0193724593,
+   "n_absent": 152.0,
+   "L4_insert@2_max(p=1)": 0.0579268293,
+   "L4_insert@1_max(p=1)": 0.1158536585,
+   "L4_shift_cost_if_all_lists": 0.0151069281,
+   "L4_breakeven_precision(per inserted list)": 0.0001987754
+  },
+  {
+   "index": "not in extlib",
+   "n": 821.0,
+   "MRR": 0.6471685553,
+   "L1_perfect_leader": 0.156001994,
+   "L2_tail_to_2(all)": 0.0470080915,
+   "L2_ranks3-5_to_2": 0.0184832317,
+   "n_absent": 85.0,
+   "L4_insert@2_max(p=1)": 0.0323932927,
+   "L4_insert@1_max(p=1)": 0.0647865854,
+   "L4_shift_cost_if_all_lists": 0.0163917611,
+   "L4_breakeven_precision(per inserted list)": 0.0003856885
+  },
+  {
+   "index": "hard (no extlib, libmax<0.825)",
+   "n": 807.0,
+   "MRR": 0.6547918842,
+   "L1_perfect_leader": 0.1521211505,
+   "L2_tail_to_2(all)": 0.0461760285,
+   "L2_ranks3-5_to_2": 0.0179369919,
+   "n_absent": 79.0,
+   "L4_insert@2_max(p=1)": 0.0301067073,
+   "L4_insert@1_max(p=1)": 0.0602134146,
+   "L4_shift_cost_if_all_lists": 0.0157460125,
+   "L4_breakeven_precision(per inserted list)": 0.0003986332
+  },
+  {
+   "index": "hard & NP-annotated",
+   "n": 161.0,
+   "MRR": 0.8086687639,
+   "L1_perfect_leader": 0.0211923239,
+   "L2_tail_to_2(all)": 0.0048051288,
+   "L2_ranks3-5_to_2": 0.0024644309,
+   "n_absent": 3.0,
+   "L4_insert@2_max(p=1)": 0.0011432927,
+   "L4_insert@1_max(p=1)": 0.0022865854,
+   "L4_shift_cost_if_all_lists": 0.00334277,
+   "L4_breakeven_precision(per inserted list)": 0.0022285134
+  },
+  {
+   "index": "weak group",
+   "n": 621.0,
+   "MRR": 0.6421078843,
+   "L1_perfect_leader": 0.0985144846,
+   "L2_tail_to_2(all)": 0.0299169236,
+   "L2_ranks3-5_to_2": 0.0091590447,
+   "n_absent": 93.0,
+   "L4_insert@2_max(p=1)": 0.0354420732,
+   "L4_insert@1_max(p=1)": 0.0708841463,
+   "L4_shift_cost_if_all_lists": 0.0104147776,
+   "L4_breakeven_precision(per inserted list)": 0.0002239737
+  },
+  {
+   "index": "tier group",
+   "n": 691.0,
+   "MRR": 0.7344559567,
+   "L1_perfect_leader": 0.0887888216,
+   "L2_tail_to_2(all)": 0.0270510167,
+   "L2_ranks3-5_to_2": 0.0131224593,
+   "n_absent": 67.0,
+   "L4_insert@2_max(p=1)": 0.0255335366,
+   "L4_insert@1_max(p=1)": 0.0510670732,
+   "L4_shift_cost_if_all_lists": 0.0088887881,
+   "L4_breakeven_precision(per inserted list)": 0.000265337
+  },
+  {
+   "index": "heavy>=25",
+   "n": 334.0,
+   "MRR": 0.7112834269,
+   "L1_perfect_leader": 0.0483470544,
+   "L2_tail_to_2(all)": 0.0136671764,
+   "L2_ranks3-5_to_2": 0.0058307927,
+   "n_absent": 33.0,
+   "L4_insert@2_max(p=1)": 0.0125762195,
+   "L4_insert@1_max(p=1)": 0.025152439,
+   "L4_shift_cost_if_all_lists": 0.0057300179,
+   "L4_breakeven_precision(per inserted list)": 0.0003472738
+  },
+  {
+   "index": "leader formula wrong",
+   "n": 123.0,
+   "MRR": 0.2031417104,
+   "L1_perfect_leader": 0.04574205,
+   "L2_tail_to_2(all)": 0.0133487573,
+   "L2_ranks3-5_to_2": 0.0058307927,
+   "n_absent": 38.0,
+   "L4_insert@2_max(p=1)": 0.0144817073,
+   "L4_insert@1_max(p=1)": 0.0289634146,
+   "L4_shift_cost_if_all_lists": 0.0051097384,
+   "L4_breakeven_precision(per inserted list)": 0.0002689336
+  }
+ ],
+ "L3 formula oracle (true-formula candidates moved first, order kept)": [
+  {
+   "index": "all",
+   "n": 1312.0,
+   "MRR": 0.6907454743,
+   "MRR_formula_oracle": 0.728795094,
+   "delta_within": 0.0380496197,
+   "panel_delta": 0.0380496197,
+   "top1_after": 0.6653963415,
+   "top1_before": 0.6173780488
+  },
+  {
+   "index": "NP pool",
+   "n": 222.0,
+   "MRR": 0.7983379483,
+   "MRR_formula_oracle": 0.798543511,
+   "delta_within": 0.0002055627,
+   "panel_delta": 3.47827e-05,
+   "top1_after": 0.7117117117,
+   "top1_before": 0.7117117117
+  },
+  {
+   "index": "hard",
+   "n": 807.0,
+   "MRR": 0.6547918842,
+   "MRR_formula_oracle": 0.7081573744,
+   "delta_within": 0.0533654902,
+   "panel_delta": 0.0328246574,
+   "top1_after": 0.624535316,
+   "top1_before": 0.5576208178
+  },
+  {
+   "index": "weak group",
+   "n": 621.0,
+   "MRR": 0.6421078843,
+   "MRR_formula_oracle": 0.6767936787,
+   "delta_within": 0.0346857943,
+   "panel_delta": 0.0164175901,
+   "top1_after": 0.6070853462,
+   "top1_before": 0.5603864734
+  },
+  {
+   "index": "leader formula wrong",
+   "n": 123.0,
+   "MRR": 0.2031417104,
+   "MRR_formula_oracle": 0.5845528455,
+   "delta_within": 0.3814111351,
+   "panel_delta": 0.0357572939,
+   "top1_after": 0.512195122,
+   "top1_before": 0.0
+  }
+ ],
+ "L5 retrieval ceiling (absent answers that are in PubChem tier, ranked like present answers)": [
+  {
+   "index": "all",
+   "n": 1312.0,
+   "absent": 160.0,
+   "absent_in_tier": 146.0,
+   "absent_in_pool": 8.0,
+   "absent_in_neither": 13.0,
+   "cond_rr_present": 0.7866823457,
+   "L5_gain_if_retrieved_like_present": 0.0875423952
+  },
+  {
+   "index": "hard",
+   "n": 807.0,
+   "absent": 79.0,
+   "absent_in_tier": 74.0,
+   "absent_in_pool": 3.0,
+   "absent_in_neither": 4.0,
+   "cond_rr_present": 0.7258475969,
+   "L5_gain_if_retrieved_like_present": 0.0409395748
+  },
+  {
+   "index": "NP-annotated",
+   "n": 222.0,
+   "absent": 8.0,
+   "absent_in_tier": 7.0,
+   "absent_in_pool": 8.0,
+   "absent_in_neither": 0.0,
+   "cond_rr_present": 0.8281823576,
+   "L5_gain_if_retrieved_like_present": 0.0044186559
+  }
+ ],
+ "Layer effects on R10b": [
+  {
+   "index": "APEX+P5+FR | all",
+   "n": 1312.0,
+   "delta_within": 0.2302917285,
+   "up": 442.0,
+   "down": 75.0,
+   "top1_gained": 314.0,
+   "top1_lost": 4.0
+  },
+  {
+   "index": "APEX+P5+FR | NP pool",
+   "n": 222.0,
+   "delta_within": 0.047477835,
+   "up": 22.0,
+   "down": 14.0,
+   "top1_gained": 15.0,
+   "top1_lost": 0.0
+  },
+  {
+   "index": "APEX+P5+FR | no NP annotation",
+   "n": 1090.0,
+   "delta_within": 0.2675253839,
+   "up": 420.0,
+   "down": 61.0,
+   "top1_gained": 299.0,
+   "top1_lost": 4.0
+  },
+  {
+   "index": "NPX | all",
+   "n": 1312.0,
+   "delta_within": -0.0217171312,
+   "up": 29.0,
+   "down": 94.0,
+   "top1_gained": 0.0,
+   "top1_lost": 35.0
+  },
+  {
+   "index": "NPX | NP pool",
+   "n": 222.0,
+   "delta_within": -0.0018764394,
+   "up": 1.0,
+   "down": 4.0,
+   "top1_gained": 0.0,
+   "top1_lost": 0.0
+  },
+  {
+   "index": "NPX | no NP annotation",
+   "n": 1090.0,
+   "delta_within": -0.0257580795,
+   "up": 28.0,
+   "down": 90.0,
+   "top1_gained": 0.0,
+   "top1_lost": 35.0
+  },
+  {
+   "index": "E180X | all",
+   "n": 1312.0,
+   "delta_within": 0.0019510267,
+   "up": 56.0,
+   "down": 0.0,
+   "top1_gained": 1.0,
+   "top1_lost": 0.0
+  },
+  {
+   "index": "E180X | NP pool",
+   "n": 222.0,
+   "delta_within": 9.10001e-05,
+   "up": 2.0,
+   "down": 0.0,
+   "top1_gained": 0.0,
+   "top1_lost": 0.0
+  },
+  {
+   "index": "E180X | no NP annotation",
+   "n": 1090.0,
+   "delta_within": 0.0023298579,
+   "up": 54.0,
+   "down": 0.0,
+   "top1_gained": 1.0,
+   "top1_lost": 0.0
+  },
+  {
+   "index": "APRIOR+UNIQ | all",
+   "n": 1312.0,
+   "delta_within": 0.0004824827,
+   "up": 63.0,
+   "down": 59.0,
+   "top1_gained": 0.0,
+   "top1_lost": 0.0
+  },
+  {
+   "index": "APRIOR+UNIQ | NP pool",
+   "n": 222.0,
+   "delta_within": -0.0013014138,
+   "up": 4.0,
+   "down": 7.0,
+   "top1_gained": 0.0,
+   "top1_lost": 0.0
+  },
+  {
+   "index": "APRIOR+UNIQ | no NP annotation",
+   "n": 1090.0,
+   "delta_within": 0.0008458084,
+   "up": 59.0,
+   "down": 52.0,
+   "top1_gained": 0.0,
+   "top1_lost": 0.0
+  }
+ ],
+ "NP-annotated chemistry by outcome": [
+  {
+   "index": "absent",
+   "n": 8,
+   "heavy_med": 21.0,
+   "mw_med": 282.365,
+   "rings_med": 3.0,
+   "fsp3_med": 0.4166666667,
+   "stereo_med": 2.5,
+   "nps_med": 1.3809070398,
+   "glyco": 0.0,
+   "libmax_med": 0.0072406987,
+   "extlib_any": 0.5,
+   "lfo": 0.5
+  },
+  {
+   "index": "tail",
+   "n": 56,
+   "heavy_med": 17.0,
+   "mw_med": 239.7465,
+   "rings_med": 2.0,
+   "fsp3_med": 0.4545454545,
+   "stereo_med": 1.0,
+   "nps_med": 0.3345781956,
+   "glyco": 0.0178571429,
+   "libmax_med": 0.4955647886,
+   "extlib_any": 0.1785714286,
+   "lfo": 1.0
+  },
+  {
+   "index": "top1",
+   "n": 158,
+   "heavy_med": 19.0,
+   "mw_med": 274.3415,
+   "rings_med": 2.0,
+   "fsp3_med": 0.4545454545,
+   "stereo_med": 1.0,
+   "nps_med": -0.1552774868,
+   "glyco": 0.0,
+   "libmax_med": 0.3245850652,
+   "extlib_any": 0.2721518987,
+   "lfo": 1.0
+  }
+ ],
+ "All chemistry by outcome": [
+  {
+   "index": "absent",
+   "n": 160,
+   "heavy_med": 18.0,
+   "mw_med": 258.332,
+   "rings_med": 2.0,
+   "fsp3_med": 0.4117647059,
+   "stereo_med": 1.0,
+   "nps_med": -0.2748249097,
+   "glyco": 0.0,
+   "libmax_med": 0.341034174,
+   "extlib_any": 0.46875,
+   "lfo": 0.7625
+  },
+  {
+   "index": "tail",
+   "n": 342,
+   "heavy_med": 19.0,
+   "mw_med": 265.269,
+   "rings_med": 2.0,
+   "fsp3_med": 0.3846153846,
+   "stereo_med": 0.0,
+   "nps_med": -0.471516972,
+   "glyco": 0.0029239766,
+   "libmax_med": 0.3464330286,
+   "extlib_any": 0.1637426901,
+   "lfo": 0.7514619883
+  },
+  {
+   "index": "top1",
+   "n": 810,
+   "heavy_med": 19.0,
+   "mw_med": 265.2685,
+   "rings_med": 2.0,
+   "fsp3_med": 0.4361413043,
+   "stereo_med": 0.0,
+   "nps_med": -0.4552187341,
+   "glyco": 0.0,
+   "libmax_med": 0.2913183868,
+   "extlib_any": 0.4444444444,
+   "lfo": 1.0
+  }
+ ],
+ "Heavy-atom distribution (quantiles) by np3": [
+  {
+   "np3": "NP (COCONUT/LOTUS pool)",
+   "count": 222.0,
+   "mean": 22.0900900901,
+   "std": 9.7660873657,
+   "min": 9.0,
+   "25%": 16.0,
+   "50%": 19.0,
+   "75%": 25.0,
+   "90%": 36.9,
+   "max": 52.0
+  },
+  {
+   "np3": "no NP annotation",
+   "count": 1090.0,
+   "mean": 22.3275229358,
+   "std": 9.3812267017,
+   "min": 10.0,
+   "25%": 16.0,
+   "50%": 19.0,
+   "75%": 25.0,
+   "90%": 39.0,
+   "max": 55.0
+  }
+ ],
+ "cis": {
+  "all": {
+   "n": 1312,
+   "MRR": 0.6907,
+   "ci": [
+    0.6692,
+    0.7126
+   ],
+   "absent": 0.122,
+   "absent_ci": [
+    0.1052,
+    0.1402
+   ]
+  },
+  "hard": {
+   "n": 807,
+   "MRR": 0.6548,
+   "ci": [
+    0.6274,
+    0.6838
+   ],
+   "absent": 0.098,
+   "absent_ci": [
+    0.0781,
+    0.119
+   ]
+  },
+  "hard & NP": {
+   "n": 161,
+   "MRR": 0.8087,
+   "ci": [
+    0.7573,
+    0.8555
+   ],
+   "absent": 0.019,
+   "absent_ci": [
+    0.0,
+    0.0435
+   ]
+  },
+  "not in extlib": {
+   "n": 821,
+   "MRR": 0.6472,
+   "ci": [
+    0.6179,
+    0.6753
+   ],
+   "absent": 0.104,
+   "absent_ci": [
+    0.0828,
+    0.1255
+   ]
+  },
+  "NP pool": {
+   "n": 222,
+   "MRR": 0.7983,
+   "ci": [
+    0.7543,
+    0.8415
+   ],
+   "absent": 0.036,
+   "absent_ci": [
+    0.0135,
+    0.0631
+   ]
+  },
+  "heavy>=30": {
+   "n": 229,
+   "MRR": 0.7343,
+   "ci": [
+    0.684,
+    0.7827
+   ],
+   "absent": 0.096,
+   "absent_ci": [
+    0.0568,
+    0.1354
+   ]
+  },
+  "weak group": {
+   "n": 621,
+   "MRR": 0.6421,
+   "ci": [
+    0.6082,
+    0.6762
+   ],
+   "absent": 0.15,
+   "absent_ci": [
+    0.1224,
+    0.1771
+   ]
+  }
+ }
+}

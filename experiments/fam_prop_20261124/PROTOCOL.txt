@@ -1,0 +1,50 @@
+FAM-PROP — propagación dentro del test por familias de moléculas (escrito el 2026-11-24 18:15 UTC, ANTES de ejecutar)
+
+Origen. Revisión de ideas del 24-nov (pedido de Arturo: señales nuevas complementarias a los notebooks públicos).
+Chequeo previo exploratorio (scratchpad de la sesión, sin protocolo, solo orientación): en los 250 enveda-np-examples el
+35 % tiene un análogo (Tanimoto >= 0,6) dentro del mismo conjunto, y para 30/250 la estructura verdadera es UNA edición
+química de uno de sus 3 vecinos espectrales más parecidos cuando se conoce la estructura VERDADERA del vecino (padre
+oráculo). En R10b (listas reales de la base 0.501) la misma idea dio 1 acierto en 133 inserciones: ese panel no tiene
+familias. Este experimento quita el oráculo.
+
+Pregunta. Si una molécula A queda identificada por búsqueda de biblioteca (como lo haría el overlay de biblioteca externa
+de la base), ¿con qué frecuencia una sola edición de la estructura identificada de A, aplicada hacia un vecino espectral B
+cuya masa neutra difiere exactamente en esa edición, produce la estructura de B dentro de un conjunto pequeño (<= 4
+candidatas, colocables en los puestos 2-5 sin tocar el líder)?
+
+Datos.
+- Consultas: data/train.parquet, ingest_lib == 'enveda-np-examples' (250 moléculas, 1.184 espectros timsTOF).
+- Biblioteca para identificar padres: el resto de train.parquet (todas las fuentes salvo enveda-np-examples). Para cada
+  espectro de A: referencias con el mismo aducto y precursor dentro de +-10 ppm; coseno (0,01 Da, raíz de intensidades,
+  emparejamiento uno a uno) >= 0,80 con >= 4 picos emparejados; el padre de A es la estructura de la mejor referencia
+  sobre todos sus espectros. Los errores de identificación cuentan (si la mejor referencia es otra estructura, se usa).
+- Aristas A->B: espectros fusionados por molécula y polaridad (top-150 picos, 0,01 Da), coseno modificado >= 0,70 con
+  >= 6 picos emparejados, misma polaridad; |M_B - M_A - delta| <= 5 ppm de M_B, con masas neutras calculadas desde el
+  precursor y el aducto (diez aductos) y delta en la tabla de ediciones (en ambos sentidos).
+- Ediciones (SMARTS de reacción, un paso): hidroxilación aromática/alifática, O-/N-metilación, metoxilación aromática,
+  O-hexosilación, O-desoxihexosilación, O-pentosilación, O-glucuronidación, O-acetilación, hidrogenación C=C, y las
+  inversas (salvo hidrogenación).
+- Productos: ediciones del padre de A con masa neutra de B a <= 5 ppm, sin repetir primer bloque InChIKey, sin el propio
+  padre. Si B tiene varias aristas válidas se unen los productos.
+
+Métricas (por molécula B).
+- disparo: B tiene al menos una arista válida con padre identificado y conjunto de productos no vacío.
+- acierto: el primer bloque InChIKey verdadero de B está en el conjunto.
+- RR esperado con colocación aleatoria en los puestos 2..(1+min(4,|conjunto|)): si |conjunto| <= 4, media de 1/r para
+  r = 2..1+|conjunto| si acierta; si |conjunto| > 4, (4/|conjunto|) x media de 1/r para r = 2..5 si acierta.
+- Primaria: N_aciertos con conjunto <= 4 (o entre los 4 colocados) y precisión = aciertos / disparos.
+- Referencias: la misma tubería con padre oráculo (estructura verdadera de A) y la fracción de A identificables.
+
+Criterio (fijado antes de ver los datos). Pasa si, con padres realistas: N_aciertos >= 10 de 250 con conjuntos de
+<= 4 Y precisión >= 20 %. Además, auditoría de falsos disparos en R10b (listas reales de la base 0.501, 1.312 consultas;
+padres confiables = líder de listas con library_max >= 0,85 o líder puesto por el overlay de biblioteca externa): a lo
+sumo 1 disparo por cada 100 listas con las mismas compuertas. Si pasa: proponer a Arturo una celda para el grupo débil
+(líder nunca cambia) y medirla en el leaderboard. Si no pasa: se documenta y se aparca.
+
+Presupuesto. CPU, un hilo, < 1 h, 0 USD, sin GPU ni Kaggle. Solo lectura de datos; salidas en runs/.
+
+Límites conocidos. Los np-examples son productos naturales conocidos y públicos (no clase 3); sus estructuras suelen
+estar en train por otras fuentes, así que la identificación del padre es más fácil que en el test oculto (allí solo
+~16 % sería clase 1, estimación de COMPETITION.md): la fracción de padres identificables se reporta y se debe escalar.
+La densidad de familias del test oculto es desconocida; solo el leaderboard puede medirla. El orden dentro del conjunto
+(qué isómero va al puesto 2) no se resuelve aquí: se reporta el caso aleatorio.

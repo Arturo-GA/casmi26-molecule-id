@@ -1,0 +1,120 @@
+{
+  "params": {
+    "LIB_PPM": 10.0,
+    "LIB_COS": 0.8,
+    "LIB_MIN": 4,
+    "EDGE_COS": 0.7,
+    "EDGE_MIN": 6,
+    "EDGE_PPM": 5.0,
+    "PROD_PPM": 5.0,
+    "TOL": 0.01
+  },
+  "np_parents": {
+    "identified": 204,
+    "correct": 188,
+    "of": 250
+  },
+  "np_edges": {
+    "edges": 44,
+    "targets": 39
+  },
+  "np": {
+    "realistic": {
+      "targets_with_edge": 33,
+      "fired": 27,
+      "hits": 17,
+      "hits_set_le4": 10,
+      "precision": 0.6296,
+      "sum_expected_rr": 4.821,
+      "expected_rr_per_molecule": 0.01928,
+      "set_size_median": 4.0,
+      "hit_set_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        5,
+        8,
+        10,
+        10,
+        11,
+        17,
+        17
+      ],
+      "edits": {
+        "O_demethylation": 2,
+        "dehydroxylation_al": 2,
+        "hydroxylation_ar": 2,
+        "O_dehexosylation": 3,
+        "methoxylation_ar": 1,
+        "dehydroxylation_ar": 2,
+        "hydroxylation_al": 3,
+        "O_hexosylation": 1,
+        "O_methylation": 1
+      }
+    },
+    "oracle": {
+      "targets_with_edge": 39,
+      "fired": 33,
+      "hits": 19,
+      "hits_set_le4": 9,
+      "precision": 0.5758,
+      "sum_expected_rr": 5.031,
+      "expected_rr_per_molecule": 0.02012,
+      "set_size_median": 4.0,
+      "hit_set_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        8,
+        8,
+        10,
+        10,
+        11,
+        17,
+        17,
+        22
+      ],
+      "edits": {
+        "O_demethylation": 1,
+        "dehydroxylation_al": 3,
+        "hydroxylation_ar": 2,
+        "O_hexosylation": 3,
+        "O_dehexosylation": 3,
+        "hydroxylation_al": 4,
+        "dehydroxylation_ar": 2,
+        "O_methylation": 1
+      }
+    }
+  },
+  "gate_np": {
+    "hits_set_le4": 10,
+    "precision": 0.6296,
+    "passes": true
+  },
+  "r10b": {
+    "lists": 1312,
+    "confident_parents": 403,
+    "edges": 134,
+    "fired": 19,
+    "fires_per_100": 1.448,
+    "hits": 1,
+    "passes": false
+  },
+  "passes_all": false,
+  "seconds": 55.3
+}
