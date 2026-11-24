@@ -24,7 +24,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PUBLIC = ROOT / 'research/review_20261120/public'
 BASES = {'taeyangg4_0495': ('taeyangg4_casmi26-lb-0-495-network-fr-p5-tail', 'casmi26-lb-0-495-network-fr-p5-tail.ipynb'),
-         'kozykappa_0501': ('kozykappa_casmi26-0501-0502-e180x-npx', 'casmi26-0501-0502-e180x-npx.ipynb')}
+         'kozykappa_0501': ('kozykappa_casmi26-0501-0502-e180x-npx', 'casmi26-0501-0502-e180x-npx.ipynb'),
+         # public notebooks of 23-24 Nov (another branch of the same family; downloaded to research/external, not versioned):
+         # they already run the commit in 'smoke' mode and carry their own NIST filter (EXTLIB_NIST_CLEAN = True)
+         # Code tab, 24 Nov: pablo's notebook scores 0.506; ozertuu's '0.510+' is pablo's plus one E180X line and scores 0.505
+         'pablo_0506': ('pablodiegoo_enveda-casmi26-starter-notebook', 'enveda-casmi26-starter-notebook.ipynb'),
+         'ozertuu_0510': ('ozertuu_0-510-casmi26-dual-neural-physical-isomer', '0-510-casmi26-dual-neural-physical-isomer.ipynb')}
+PLAIN_BASES = {'pablo_0506', 'ozertuu_0510'}      # copied as they are: no HR member, no inserted filter; only cells appended at the end
+PUBLIC_NEW = ROOT / 'research/external/public_bases_20261124'
 EXP = ROOT / 'experiments/exactmass_prod_20261121'
 HR_DATASET = 'jarturo/casmi26-hr-exactmass'
 EP_DATASET = 'jarturo/casmi26-eprior'          # small, separate: a new forward model does not re-upload the 1.1 GB of HR
@@ -82,7 +89,8 @@ def main():
     ap.add_argument('--gen-budget-s', type=int, default=7200, help='probe: seconds the generation may take')
     ap.add_argument('--gen-deadline-h', type=float, default=8.0, help='probe: generation stops at this hour of the session at the latest')
     args = ap.parse_args()
-    SRC = PUBLIC / BASES[args.base][0]
+    plain = args.base in PLAIN_BASES
+    SRC = (PUBLIC_NEW if plain else PUBLIC) / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
     raw = NB.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
@@ -94,78 +102,97 @@ def main():
     nb = json.loads(raw.decode('utf-8'))
     cells = nb['cells']
     code = [i for i, c in enumerate(cells) if c['cell_type'] == 'code']
-    i_mode = [i for i in code if ANCHOR_MODE in src(cells[i])]
-    i_run = [i for i in code if ANCHOR_RUN in src(cells[i])]
-    assert len(i_mode) == 1 and len(i_run) == 1, (i_mode, i_run)
-    i_mode, i_run = i_mode[0], i_run[0]
-    # 0b. DOCLEAD probe: leader-level documentation prior inside the public final layer (pxm_merge)
-    if args.doclead > 0:
-        a_pin = "        if PIN_OLD_LEADER and p[0] != v[0] and v[0] in rest and rest[0] != v[0]:" + chr(10)
-        a_top = 'LIB_MAX = {}' + chr(10)
-        block = (HERE / 'dl_block.py').read_text(encoding='utf-8')
-        hit = [i for i in code if 'def pxm_merge(' in src(cells[i])]
-        assert len(hit) == 1, hit
-        tt = src(cells[hit[0]])
-        assert tt.count(a_pin) == 1 and tt.startswith(a_top), 'final-layer anchors not found'
-        tt = (a_top + f'DL_MU, DL_K, DL_TIER = {args.doclead!r}, {args.doclead_k!r}, {bool(args.doclead_tier)!r}          # DOCLEAD probe (private addition)'
-              + chr(10) + tt[len(a_top):])
-        tt = tt.replace(a_pin, block + a_pin)
-        a_call = '    merged_tuples, counts = pxm_merge(*frames, pop_map=pop_map, spec_map=spec_map, np_map=np_map, nf_evidence=evidence_by_mid)' + chr(10)
-        assert tt.count(a_call) == 1, 'final-layer call anchor not found'
-        tt = tt.replace(a_call, (HERE / 'dl_tier_block.py').read_text(encoding='utf-8') + a_call)
-        compile(tt, 'final_layer_doclead', 'exec')
-        cells[hit[0]]['source'] = tt
-    # 1. commit mode
-    s = src(cells[i_mode])
-    assert s.count(ANCHOR_MODE) == 1
-    cells[i_mode]['source'] = s.replace(ANCHOR_MODE, f"COMMIT_MODE = '{args.commit_mode}'")
-    # 0. compliance (host rule, discussion 750330: NIST and its derivatives are not permitted): drop the NIST-derived
-    #    reference rows of the external spectral library, as the public compliant notebooks do (kchuang's filter)
-    nist_cells = []
-    if not args.no_nist_filter:
-        nl = chr(10)
-        anchor = "            meta_df = pd.read_parquet(meta_hits[0])" + nl
-        add = nl.join([
-            "            # compliance filter (host rule 750330): drop NIST-derived reference rows; the index is kept, so",
-            "            # ext_mz.npy / ext_in.npy stay aligned with the rows that remain",
-            "            _nist = meta_df['source_library'].astype(str).str.contains('NIST', case=False, na=False)",
-            "            print(f'[apex-extlib] compliance: excluded_rows={int(_nist.sum())}')",
-            "            meta_df = meta_df[~_nist].copy()", ""])
-        for i in code:
-            t = src(cells[i])
-            if anchor in t and 'compliance: excluded_rows' not in t:
-                assert t.count(anchor) == 1
-                cells[i]['source'] = t.replace(anchor, anchor + add)
-                nist_cells.append(i)
-        assert len(nist_cells) == 1 or any('compliance: excluded_rows' in src(cells[i]) for i in code), 'external-library cell not found'
-    if args.w_top is not None:
+    if plain:
+        # the notebook is kept byte for byte; these assertions are the only "changes" and they change nothing
+        assert args.hr_weight == 0 and not args.eprior and not args.ice and not args.doclead and args.w_top is None, 'plain bases take only --mist/--gen/--truncate'
+        want = "COMMIT_MODE = 'smoke'" if args.commit_mode == 'smoke' else "COMMIT_MODE = 'fast'"
+        hits = [i for i in code if "COMMIT_MODE = 'smoke'" in src(cells[i])]
+        assert len(hits) == 1, hits
+        if args.commit_mode != 'smoke':
+            cells[hits[0]]['source'] = src(cells[hits[0]]).replace("COMMIT_MODE = 'smoke'", want)
+        assert args.no_nist_filter or sum("EXTLIB_NIST_CLEAN = True" in src(cells[i]) for i in code) == 1, 'the base does not declare its NIST filter on'
+        i_mode = i_run = hits[0]
+        shas = None
+    else:
+        i_mode = [i for i in code if ANCHOR_MODE in src(cells[i])]
+        i_run = [i for i in code if ANCHOR_RUN in src(cells[i])]
+        assert len(i_mode) == 1 and len(i_run) == 1, (i_mode, i_run)
+        i_mode, i_run = i_mode[0], i_run[0]
+    if not plain:
+        # 0b. DOCLEAD probe: leader-level documentation prior inside the public final layer (pxm_merge)
+        if args.doclead > 0:
+            a_pin = "        if PIN_OLD_LEADER and p[0] != v[0] and v[0] in rest and rest[0] != v[0]:" + chr(10)
+            a_top = 'LIB_MAX = {}' + chr(10)
+            block = (HERE / 'dl_block.py').read_text(encoding='utf-8')
+            hit = [i for i in code if 'def pxm_merge(' in src(cells[i])]
+            assert len(hit) == 1, hit
+            tt = src(cells[hit[0]])
+            assert tt.count(a_pin) == 1 and tt.startswith(a_top), 'final-layer anchors not found'
+            tt = (a_top + f'DL_MU, DL_K, DL_TIER = {args.doclead!r}, {args.doclead_k!r}, {bool(args.doclead_tier)!r}          # DOCLEAD probe (private addition)'
+                  + chr(10) + tt[len(a_top):])
+            tt = tt.replace(a_pin, block + a_pin)
+            a_call = '    merged_tuples, counts = pxm_merge(*frames, pop_map=pop_map, spec_map=spec_map, np_map=np_map, nf_evidence=evidence_by_mid)' + chr(10)
+            assert tt.count(a_call) == 1, 'final-layer call anchor not found'
+            tt = tt.replace(a_call, (HERE / 'dl_tier_block.py').read_text(encoding='utf-8') + a_call)
+            compile(tt, 'final_layer_doclead', 'exec')
+            cells[hit[0]]['source'] = tt
+        # 1. commit mode
         s = src(cells[i_mode])
-        line = 'CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)'
-        assert s.count(line) == 1
-        cells[i_mode]['source'] = s.replace(line, f'CUSTOM = dict(w_top={args.w_top!r}, w_mid=0.75, rescue=0)')
-    # 3. one line in the run cell (after the base ensemble, before outsiders and consensus)
-    s = src(cells[i_run])
-    assert s.count(ANCHOR_RUN) == 1 and s.count(ANCHOR_ENS) == 1 and s.index(ANCHOR_ENS) < s.index(ANCHOR_RUN)
-    cells[i_run]['source'] = s.replace(ANCHOR_RUN, '    HR_INFO = hr_member()\n' + ANCHOR_RUN)
-    # 2. new cell with the embedded sources
-    sources = {n: (EXP / n).read_text(encoding='utf-8') for n in ('hr_model.py', 'hr_stage.py')}
-    shas = {n: hashlib.sha256(t.encode('utf-8')).hexdigest() for n, t in sources.items()}
-    cell = (HERE / 'hr_cell.py').read_text(encoding='utf-8')
-    assert cell.count('__HR_SOURCES__') == 1 and cell.count('__HR_SHA256__') == 1
-    cell = cell.replace('__HR_SOURCES__', repr(sources)).replace('__HR_SHA256__', repr(shas))
-    w_line = 'NEURAL_WEIGHTS = dict(public=1.0, ours=1.0, hr=1.0)'
-    assert cell.count(w_line) == 1
-    cell = cell.replace(w_line, f'NEURAL_WEIGHTS = dict(public=1.0, ours=1.0, hr={args.hr_weight!r})')
-    compile(cell, 'hr_cell', 'exec')
-    new_cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': cell}
-    head = {'cell_type': 'markdown', 'metadata': {}, 'source': (
-        '# Privado: base publica 0.495 + scorer de masa exacta (HR) en el ensamble neuronal\n\n'
-        f'Copia privada del notebook publico `{BASES[args.base][0]}` '
-        f'(sha256 `{sha[:16]}`), con tres cambios: modo de commit `{args.commit_mode}`, una celda nueva que define '
-        f'`hr_member()` y una linea que la llama despues del ensamble de la base. Peso de HR: `{args.hr_weight}`; w_top: `{args.w_top}` '
-        f'Filtro de cumplimiento (regla 750330, sin filas derivadas de NIST en la biblioteca externa): `{not args.no_nist_filter}`. '
-        '(0 = base sin cambios). Todo lo demas es del autor original y de los autores que el acredita abajo.\n')}
-    cells.insert(i_run, new_cell)
+        assert s.count(ANCHOR_MODE) == 1
+        cells[i_mode]['source'] = s.replace(ANCHOR_MODE, f"COMMIT_MODE = '{args.commit_mode}'")
+        # 0. compliance (host rule, discussion 750330: NIST and its derivatives are not permitted): drop the NIST-derived
+        #    reference rows of the external spectral library, as the public compliant notebooks do (kchuang's filter)
+        nist_cells = []
+        if not args.no_nist_filter:
+            nl = chr(10)
+            anchor = "            meta_df = pd.read_parquet(meta_hits[0])" + nl
+            add = nl.join([
+                "            # compliance filter (host rule 750330): drop NIST-derived reference rows; the index is kept, so",
+                "            # ext_mz.npy / ext_in.npy stay aligned with the rows that remain",
+                "            _nist = meta_df['source_library'].astype(str).str.contains('NIST', case=False, na=False)",
+                "            print(f'[apex-extlib] compliance: excluded_rows={int(_nist.sum())}')",
+                "            meta_df = meta_df[~_nist].copy()", ""])
+            for i in code:
+                t = src(cells[i])
+                if anchor in t and 'compliance: excluded_rows' not in t:
+                    assert t.count(anchor) == 1
+                    cells[i]['source'] = t.replace(anchor, anchor + add)
+                    nist_cells.append(i)
+            assert len(nist_cells) == 1 or any('compliance: excluded_rows' in src(cells[i]) for i in code), 'external-library cell not found'
+        if args.w_top is not None:
+            s = src(cells[i_mode])
+            line = 'CUSTOM = dict(w_top=0.25, w_mid=0.75, rescue=0)'
+            assert s.count(line) == 1
+            cells[i_mode]['source'] = s.replace(line, f'CUSTOM = dict(w_top={args.w_top!r}, w_mid=0.75, rescue=0)')
+        # 3. one line in the run cell (after the base ensemble, before outsiders and consensus)
+        s = src(cells[i_run])
+        assert s.count(ANCHOR_RUN) == 1 and s.count(ANCHOR_ENS) == 1 and s.index(ANCHOR_ENS) < s.index(ANCHOR_RUN)
+        cells[i_run]['source'] = s.replace(ANCHOR_RUN, '    HR_INFO = hr_member()\n' + ANCHOR_RUN)
+        # 2. new cell with the embedded sources
+        sources = {n: (EXP / n).read_text(encoding='utf-8') for n in ('hr_model.py', 'hr_stage.py')}
+        shas = {n: hashlib.sha256(t.encode('utf-8')).hexdigest() for n, t in sources.items()}
+        cell = (HERE / 'hr_cell.py').read_text(encoding='utf-8')
+        assert cell.count('__HR_SOURCES__') == 1 and cell.count('__HR_SHA256__') == 1
+        cell = cell.replace('__HR_SOURCES__', repr(sources)).replace('__HR_SHA256__', repr(shas))
+        w_line = 'NEURAL_WEIGHTS = dict(public=1.0, ours=1.0, hr=1.0)'
+        assert cell.count(w_line) == 1
+        cell = cell.replace(w_line, f'NEURAL_WEIGHTS = dict(public=1.0, ours=1.0, hr={args.hr_weight!r})')
+        compile(cell, 'hr_cell', 'exec')
+        new_cell = {'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': cell}
+        head = {'cell_type': 'markdown', 'metadata': {}, 'source': (
+            '# Privado: base publica 0.495 + scorer de masa exacta (HR) en el ensamble neuronal\n\n'
+            f'Copia privada del notebook publico `{BASES[args.base][0]}` '
+            f'(sha256 `{sha[:16]}`), con tres cambios: modo de commit `{args.commit_mode}`, una celda nueva que define '
+            f'`hr_member()` y una linea que la llama despues del ensamble de la base. Peso de HR: `{args.hr_weight}`; w_top: `{args.w_top}` '
+            f'Filtro de cumplimiento (regla 750330, sin filas derivadas de NIST en la biblioteca externa): `{not args.no_nist_filter}`. '
+            '(0 = base sin cambios). Todo lo demas es del autor original y de los autores que el acredita abajo.\n')}
+        cells.insert(i_run, new_cell)
+    if plain:
+        head = {'cell_type': 'markdown', 'metadata': {}, 'source': (
+            '# Privado: copia del notebook publico ' + BASES[args.base][0] + '\n\n'
+            f'Copia privada sin cambios de codigo (sha256 del original `{sha[:16]}`). Lo unico anadido son las celdas del final, si las hay: '
+            f'MIST `{args.mist}`, generacion `{args.gen}`, corte `{args.truncate}`. El filtro NIST es el del propio notebook (`EXTLIB_NIST_CLEAN = True`). '
+            'Todo lo demas es de sus autores y de los que ellos acreditan abajo.\n')}
     ep_shas = None
     if args.eprior:
         EPX = ROOT / 'experiments/eprior_20261122'
@@ -280,7 +307,7 @@ def main():
         'id': f'jarturo/{args.slug}', 'title': args.slug, 'code_file': name, 'language': 'python',
         'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
         'enable_internet': False,
-        'dataset_sources': base_meta['dataset_sources'] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
+        'dataset_sources': [d for d in base_meta['dataset_sources'] if d] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
                            + ([ICE_DATASET] if args.ice and args.ice_ckpt else []) + ([MIST_DATASET] if args.mist or args.gen is not None else [])
                            + (GEN_DATASETS if args.gen is not None else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
@@ -291,7 +318,7 @@ def main():
                                                     hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
-    print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas)
+    print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas, '; base sin cambios de codigo' if plain else '')
 
 
 if __name__ == '__main__':
