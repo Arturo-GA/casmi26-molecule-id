@@ -1,0 +1,64 @@
+A2(a) - Auditoria de los diez aductos en la tuberia publica de 0,509 (escrito el 2026-11-24 a las 21:27 UTC, ANTES de ejecutar)
+
+Origen. Hoja de ruta del 24-nov (docs/HOJA_DE_RUTA_SENALES_20261124.md, seccion 0, cartera 1(a)): el test oculto se
+parece a los ejemplos NP del organizador y no al test visible; mezcla mas aductos y polaridades. Una etapa que no conoce
+un aducto, o que agrega mal los espectros de una molecula, puede excluir la respuesta por construccion. Arturo autorizo
+empezar ("Si, empieza", 24-nov hacia las 16:15 Peru).
+
+Pregunta. En los 250 ejemplos NP, para cada etapa de la base publica de 0,509 que convierte precursor + aducto (+ polaridad)
+en masa neutra, formula, ventana de masa, tolerancia de precursor o entrada de un modelo: con cada uno de los diez aductos,
+la masa neutra verdadera (y la formula verdadera) cae dentro de la ventana de esa etapa?
+  (a) con los precursores tal como vienen (convencion de train);
+  (b) con la correccion del electron del test oculto simulada (precursores positivos - 0,000549 Da; negativos sin cambio).
+Que aductos rompen que etapa, y a cuantas moleculas les quita la respuesta por construccion?
+
+Datos.
+- data/train.parquet, ingest_lib == 'enveda-np-examples': 250 moleculas, 1.184 espectros timsTOF. Aductos: [M+H]+ 569,
+  [M-H]- 276, [M+CH2O2-H]- 105, [M+NH4]+ 98, [M+Na]+ 80, [M-H2O+H]+ 24, [M+K]+ 16, [M-2H2O+H]+ 8, [M+Cl]- 7, [M-H2O-H]- 1.
+  Moleculas por numero de aductos distintos: 1: 90, 2: 95, 3: 41, 4: 11, 5: 9, 6: 3, 9: 1.
+- Verdad: normalized_smiles -> masa monoisotopica neutra (RDKit ExactMolWt) y formula (CalcMolFormula), contrastada con la
+  columna molecular_formula.
+- Contraste: enveda-180 (misma campana timsTOF), muestra aleatoria de hasta 20.000 moleculas con los diez aductos
+  (semilla 0), para separar fallas de aducto de fallas de tolerancia.
+- Tamano del test oculto: lectura secundaria con moleculas submuestreadas a la distribucion de espectros por molecula del
+  test visible (mediana 3), 200 repeticiones, semilla 0, para las compuertas que agregan espectros.
+- Codigo: la base publica de 0,509 decodificada en texto (solo lectura). El mapa de compuertas por etapa sale de un mapeo con
+  verificacion adversarial y se fija en el Anexo A ANTES de la primera corrida. No se ejecuta codigo de terceros ni se cargan
+  pesos: cada compuerta se reimplementa desde su receta, con las constantes citadas por archivo y linea.
+
+Metricas.
+- Por compuerta x aducto x convencion: espectros y moleculas; fraccion de espectros cuya ventana (o formula, o soporte del
+  aducto) contiene la verdad; error de masa (ppm o Da) respecto del centro de la compuerta.
+- Por compuerta x convencion: moleculas a las que la compuerta les excluye la verdad en TODAS sus consultas (exclusion por
+  construccion) y moleculas que pierden alguna consulta (perdida parcial), segun como agregue la compuerta (por espectro,
+  por polaridad, por molecula).
+- Compuertas de modelos (huellas, simuladores, reordenadores): fraccion de espectros con aducto soportado, codificado como
+  desconocido o descartado. Su efecto en el orden no se mide aqui (necesita pesos).
+- Centro de masa (para A2(c)): mediana del error en ppm por polaridad y aducto con la convencion oculta, frente al centro
+  que usa la base.
+
+Criterio (fijado antes de correr).
+- Ventana rota por datos: para un aducto con >= 5 espectros en los ejemplos NP, la compuerta excluye la verdad en >= 20 % de
+  esos espectros con la convencion oculta, mientras contiene la verdad en >= 95 % de los espectros [M+H]+.
+- Ventana rota por codigo: el mapa verificado muestra el aducto ausente o con un desplazamiento equivocado en una compuerta
+  que excluye o pierde senal; los datos miden el impacto (aplica tambien a [M-H2O-H]-, con 1 espectro).
+- Prioridad: el arreglo va ANTES de A2(b) si, con la convencion oculta, excluye la verdad por construccion en >= 5 moleculas
+  NP (2 %) en una etapa que genera candidatas, o afecta >= 13 moleculas NP (5 %) en una etapa blanda (penalizacion, regla de
+  puesto 1, soporte de un modelo). Si ninguna compuerta cruza esos umbrales: no hay ventana rota que arreglar primero, A2(b)
+  sigue como estaba y las fallas menores se documentan para incorporarlas al primer envio constructivo si son baratas.
+
+Presupuesto. CPU local, un hilo, < 1 h de computo, 0 USD; sin GPU, sin Kaggle, sin envios. Solo lectura de datos y de
+codigo; salidas en runs/<UTC>_<tag>/ (metrics.json, gates.csv, molecules.csv, execution.log) y conclusiones en RESULTS.txt.
+
+Limites conocidos.
+- Los ejemplos NP son 250 moleculas conocidas; las proporciones de aductos del test oculto (~400 moleculas, mediana 3
+  espectros) pueden diferir.
+- Pasar una compuerta no pone la respuesta en la lista: solo dice que la ventana no la excluye. La cobertura de las bases
+  de candidatas es otra pregunta.
+- Las compuertas que dependen de predicciones de modelos solo se miden en su parte determinista.
+- La correccion del electron se simula con un desplazamiento constante de 0,000549 Da en positivo, como lo describio el
+  organizador; si el oculto usara otra convencion, la lectura (b) no aplica.
+- Parte del codigo que corre en Kaggle se carga de datasets (por ejemplo el motor 1 de casmi26-v4b-models); localmente hay
+  copias de v3 y un engine.py de v4. Cada compuerta lleva su nivel de confianza.
+
+Anexo A - mapa de compuertas (se agrega aqui, con hora UTC, antes de la primera corrida).

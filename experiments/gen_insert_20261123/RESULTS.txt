@@ -179,3 +179,18 @@ Pod: casmi-gins1 (RTX 4090, desde las 22:53 UTC; coste en tools/runpod/GASTOS.md
    jarturo/casmi26-gen-insert (el notebook publico esta a 10 KB del limite de 1 MiB de Kaggle; el cargador comprueba
    el sha256 del codigo antes de ejecutarlo). Parametros: tau 0,7, 32 muestras, solo insertar, grupo debil, presupuesto
    2 h, nunca despues de la hora 8,25 de la sesion.
+
+11. RESULTADO EN EL LEADERBOARD (2026-11-24 21:22 UTC)
+ - Envio 58833337 (jarturo/casmi26-v-gen-t07-0509 version 2): COMPLETE, publico 0,509. La referencia es el 0,509
+   publico de la base (no se envia sola, regla de Arturo). Tabla de lectura fijada antes del puntaje
+   (docs/HOJA_DE_RUTA_SENALES_20261124.md, ficha S2, commit 6ecbcc1): 0,508-0,510 = no informa.
+ - Lectura: con el lider fijo, un acierto en el puesto 2 suma ~+0,004 en el publico (~125-130 moleculas). Con los dos
+   puntajes redondeados a 0,509 la diferencia es menor que 0,001: lo mas probable es que no hubo acierto en la parte
+   publica, y cualquier coste en la cola cabe en el redondeo. No vemos los registros de la corrida oculta, asi que no
+   sabemos cuantas estructuras inserto la celda.
+ - Decision: la celda se queda en la base (senal pequena sin evidencia en contra; regla de Arturo de apilar mejoras
+   pequenas). Su puesto (2 o 3) sigue abierto; por defecto GEN v2 va al puesto 3 (hoja de ruta del 24-nov).
+ - Duracion envio -> COMPLETE: entre 7 h 14 min y 7 h 24 min (13:58:08 UTC -> PENDING a las 21:12, COMPLETE a las
+   21:22). Las reejecuciones de bases anteriores tardaban ~5 h 20 min; no se sabe cuanto de la diferencia es la capa
+   virtual de la base y cuanto la celda (presupuesto 2 h). Margen frente al limite de 9 h: ~1,6 h. GEN v2 (dos
+   codificadores) debe medir su tiempo antes de enviarse.
