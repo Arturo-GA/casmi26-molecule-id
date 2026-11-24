@@ -166,3 +166,169 @@
 VALIDATION PASSED -> C:\Kaggle\CASMI 2026\experiments\gen_insert_20261123\results\PROBES_VALIDATED.json
 2026-11-24T08:50:10Z validate_gen_probe exit 0 (0 = every check passed)
 2026-11-24T09:37:06Z waiting for the run of jarturo/casmi26-v-gen-t07-0509
+2026-11-24T13:56:38Z run COMPLETE; fetching outputs
+{
+ "slug": "jarturo/casmi26-v-gen-t07-0509",
+ "pages": 1,
+ "columns_ok": true,
+ "rows": 400,
+ "unique_ids": 400,
+ "ids_equal_sample": true,
+ "empty_lists": 0,
+ "max_candidates": 25,
+ "identical_rows_vs_control": 388,
+ "same_candidate_sets": 388,
+ "same_leader": 397,
+ "gen_insert_report.json": {
+  "tau": 0.7,
+  "samples": 32,
+  "order": "sim",
+  "promote": false,
+  "max_heavy": 0,
+  "margin": null,
+  "ckpt": "mist_ft.pt",
+  "stratum": "restpos",
+  "applied": true,
+  "gpus": 2,
+  "stratum_info": {
+   "evidence": true,
+   "pre_extlib": true,
+   "pre_uniq": false,
+   "before_vt": true,
+   "size": 270,
+   "library_match": 12,
+   "extlib_changed": 11,
+   "not_all_positive": 124,
+   "changed_by_tier": 12
+  },
+  "stratum_enforced": false,
+  "lists": 400,
+  "rows": 11,
+  "fingerprint_seconds": 4.5,
+  "wheels": 95,
+  "dlm_bytes": 2676432167,
+  "source": "/kaggle/input/datasets/jarturo/casmi26-gen-insert/frigid_src/frigid_src",
+  "setup_seconds": 53.7,
+  "worker_exit": [
+   {
+    "0": 0,
+    "1": 0
+   }
+  ],
+  "generated": 11,
+  "generation_seconds": 310.0,
+  "row_seconds_median": 11.91,
+  "row_seconds_max": 16.27,
+  "with_formula": 11,
+  "row_errors": 0,
+  "inserted": 1,
+  "promoted": 0,
+  "passing_similarity": 3,
+  "lists_changed": 1,
+  "seconds": 363.9
+ },
+ "gen_input_equals_control_final": 388,
+ "csv_sha256": "fe1ec295c6e2932114808b42c0eeb62f4e3fccbf57277aa49387322219f43685",
+ "run_seconds": 2605.6,
+ "log_lines": [
+  "GEN_INSERT {\"tau\": 0.7, \"samples\": 32, \"order\": \"sim\", \"promote\": false, \"max_heavy\": 0, \"margin\": null, \"ckpt\": \"mist_ft.pt\", \"stratum\": \"restpos\", \"applied\": true, \"gpus\": 2, \"stratum_info\": {\"evidence\": true, \"pre_extlib\": true, \"pre_uni"
+ ]
+}
+{
+ "slug": "jarturo/casmi26-v-gen-t07-0509",
+ "control": "none",
+ "checks": {
+  "columns": true,
+  "rows_400_unique": true,
+  "ids_equal_sample": true,
+  "no_empty_list": true,
+  "at_most_25": true,
+  "no_repeated_candidate": true,
+  "cell_applied": true,
+  "gpu_used": true,
+  "workers_ended_clean": true,
+  "every_row_generated": true,
+  "all_rows_merged": true,
+  "input_is_control_final": true,
+  "leaders_unchanged": true,
+  "changed_lists_have_one_new_entry_at_rank_2": true,
+  "new_entries_were_not_in_the_list": true,
+  "replay_of_the_merge_equals_output": true,
+  "counts_match_report": true,
+  "stratum_files_found": true,
+  "stratum_not_enforced_in_commit": true,
+  "tier_ran_before_the_cell": true
+ },
+ "report": {
+  "tau": 0.7,
+  "samples": 32,
+  "order": "sim",
+  "promote": false,
+  "max_heavy": 0,
+  "margin": null,
+  "ckpt": "mist_ft.pt",
+  "stratum": "restpos",
+  "applied": true,
+  "gpus": 2,
+  "stratum_info": {
+   "evidence": true,
+   "pre_extlib": true,
+   "pre_uniq": false,
+   "before_vt": true,
+   "size": 270,
+   "library_match": 12,
+   "extlib_changed": 11,
+   "not_all_positive": 124,
+   "changed_by_tier": 12
+  },
+  "stratum_enforced": false,
+  "lists": 400,
+  "rows": 11,
+  "fingerprint_seconds": 4.5,
+  "wheels": 95,
+  "dlm_bytes": 2676432167,
+  "source": "/kaggle/input/datasets/jarturo/casmi26-gen-insert/frigid_src/frigid_src",
+  "setup_seconds": 53.7,
+  "worker_exit": [
+   {
+    "0": 0,
+    "1": 0
+   }
+  ],
+  "generated": 11,
+  "generation_seconds": 310.0,
+  "row_seconds_median": 11.91,
+  "row_seconds_max": 16.27,
+  "with_formula": 11,
+  "row_errors": 0,
+  "inserted": 1,
+  "promoted": 0,
+  "passing_similarity": 3,
+  "lists_changed": 1,
+  "seconds": 363.9
+ },
+ "lists_changed": 1,
+ "inserted": 1,
+ "promoted": 0,
+ "projected_hidden_generation_minutes": 39.7,
+ "csv_sha256": "fe1ec295c6e2932114808b42c0eeb62f4e3fccbf57277aa49387322219f43685",
+ "build": {
+  "gen": 0.7,
+  "gen_samples": 32,
+  "gen_order": "sim",
+  "gen_promote": false,
+  "gen_max_heavy": 0,
+  "gen_margin": null,
+  "gen_budget_s": 7200,
+  "gen_deadline_h": 8.25,
+  "gen_stratum": "restpos",
+  "gen_in_dataset": true,
+  "gen_sources_sha256": {
+   "worker": "cf13d9dd4913a1ecf02ec83b6ce23f5dce0aef766d7df91fdd03a9dd0567a80f",
+   "len_trees": "0879d54b29af1585f5b37e5d18da8635448f175daeea7a97c0e4ebd75c050a34",
+   "body": "b028cd7d955520596c5b7835e96f6708578f0120c136643e016bfa6efaa712fa"
+  }
+ }
+}
+VALIDATION PASSED -> C:\Kaggle\CASMI 2026\experiments\gen_insert_20261123\results\PROBES_VALIDATED.json
+2026-11-24T13:57:06Z validate_gen_probe exit 0 (0 = every check passed)

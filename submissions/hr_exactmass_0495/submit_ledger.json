@@ -198,5 +198,19 @@
     "submit_returncode": 1,
     "submit_output": "HTTP 400: 400 Client Error: Bad Request for url: https://api.kaggle.com/v1/competitions.CompetitionApiService/CreateCodeSubmission | body: {\"error\":{\"code\":400,\"message\":\"Submission not allowed:  Your Notebook uses non-versioned datasets [/datasets/heliosli/casmi26-frigid-e1] (see Dataset Settings).\",\"status\":\"FAILED_PRECONDITION\"}}",
     "submitted_utc": "2026-11-24T08:58:49Z"
+  },
+  {
+    "utc": "2026-11-24T13:58:07Z",
+    "kernel": "jarturo/casmi26-v-gen-t07-0509",
+    "version": 2,
+    "kernel_status_before": "jarturo/casmi26-v-gen-t07-0509 has status \"KernelWorkerStatus.COMPLETE\"",
+    "limits_before": "Submissions today: 1\nLifetime submissions: 24\nRemaining today: 4",
+    "message": "GEN-INSERT on public base ishankarnick 0.509 (kozykappa 0.505 stack + virtual natural-product tier, code unchanged). Added cell: our fine-tuned MIST encoder (public checkpoint mist_msg_aug, MIT) predicts a fingerprint with the leader formula; FRIGID-base samples 32 structures; the best one goes to rank 2 when its Tanimoto to the predicted fingerprint is at least 0.7 and it is not in the list. Only on lists the virtual tier leaves alone. Leader never changes. Reference: public 0.509.",
+    "authorized_by": "Arturo, 24-nov-2026 (~02:50 de Peru): 'la base publica tiene que actualizarse la actual es de 0.509 actualizo eso en tus experimentos mas prometedor y has envio y nunca solo corras bases publicas [...] solo envia experimentos que valgan la pena [...] utiliza por ejemplo esa señal en la nueva base ademas de los nuevos experiemntos qu eencontraste'",
+    "notes": "smoke run: generation cell applied with 2 GPU(s), 11 of 11 molecules generated (median 11.91 s per molecule; projected 39.7 min for 400), 1 structures inserted at rank 2, 0 moved up; leaders unchanged; stratum files {'evidence': True, 'pre_extlib': True, 'pre_uniq': False, 'before_vt': True, 'size': 270, 'library_match': 12, 'extlib_changed': 11, 'not_all_positive': 124, 'changed_by_tier': 12}; the merge replayed offline from the saved generator output gives the notebook's CSV row by row; csv sha256 fe1ec295c6e29321",
+    "result": null,
+    "submit_returncode": 0,
+    "submit_output": "accepted: ",
+    "submitted_utc": "2026-11-24T13:58:11Z"
   }
 ]
