@@ -1,0 +1,44 @@
+FIX3-0509 - Primer envio constructivo sobre la base publica de 0,509: PROTOCOLO
+Fijado 2026-11-25 UTC, antes de subir el notebook a Kaggle. Autor: Claude. Subirlo y enviarlo necesita el visto bueno de Arturo.
+
+PREGUNTA
+Los tres arreglos baratos de la auditoria A2(a) y de EXTLIB-MB, aplicados juntos sobre la base publica de 0,509 con la celda
+GEN v1, suben el puntaje publico?
+
+BASE DEL DIA
+Pestana Code ordenada por puntaje, 2026-11-25 ~01:15 UTC: el maximo publico sigue en 0,509 (unos 18 notebooks empatados,
+ninguno mayor). Se mantiene ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products (sha256 5f2557c2...), la base del
+envio 58833337.
+
+NOTEBOOK
+submissions/hr_exactmass_0495/kernel_v_0509_gen_fix3 (slug jarturo/casmi26-v-gen-fix3-0509; privado, sin internet, T4):
+  build.py --base ishan_0509 --hr-weight 0 --gen 0.7 --gen-samples 32 --gen-stratum restpos --gen-in-dataset
+           --gen-deadline-h 8.25 --slug casmi26-v-gen-fix3-0509 --out kernel_v_0509_gen_fix3 --fixes mass_prior,massbank,vt_lo
+sha256 bcf322fba5584162da158a2eb0e18ade6a82fffdbf81ea2a8159005691771be3; 1.042.934 bytes (limite 1.048.576).
+Frente al notebook que puntuo 0,509 (casmi26-v-gen-t07-0509, ref 58833337) solo cambian el encabezado y tres celdas de
+codigo; la celda GEN es identica (cuerpo en el dataset jarturo/casmi26-gen-insert, sha256 b028cd7d..., sin version nueva):
+ 1. mass_prior (celda de configuracion): MASS_CENTER -1,5 -> -0,75; MASS_FREE 3,0 -> 3,75; MASS_LEAD_OFF 5,0 -> 5,75;
+    MASS_FULL 8,0 y MASS_W 0,15 sin cambio. Evidencia: A2(a) seccion 3; con la banda nueva 9 verdades NP penalizadas en
+    ambas convenciones (16 train / 27 oculta con la original). Solo se midio el lado de la verdad.
+ 2. massbank (celda ExtLib, fuente B): la masa neutra de cada fila sale del SMILES (RDKit ExactMolWt) y no de exact_mass.
+    Evidencia: EXTLIB-MB, +11 promociones correctas y 0 equivocadas en los 250 NP; +0,05 equivocadas por 100 en enveda-180.
+    Prueba del bloque tal como quedo en el notebook, sobre la biblioteca local: 124.160 referencias antes y despues,
+    ninguna perdida; 16.849 filas tienen exact_mass a mas de 2 mDa de su masa monoisotopica (2.406 estructuras); en 2.000
+    filas muestreadas, precursor = ExactMolWt + 1,007276 * modo. El bloque pasa de 2,7 s a 5,6 s.
+ 3. vt_lo (celda de la capa virtual): VT_CFG['ERR_LO'] = -4,6 (vt_core toma cfg sobre su valor por defecto -3,0; el
+    runner no quita esa clave). Evidencia: A2(a) seccion 2; exclusiones NP 9 -> 3 con la convencion oculta (enveda-180
+    88 -> 31). La ventana crece de 7,6 a 9,2 ppm (~21 % mas filas por molecula); el tope BUDGET_S 6000 s no cambia.
+Excluido: la vista fusionada A1 de A2(b) (no paso su criterio previo; queda aparcada).
+
+REFERENCIA Y LECTURA (fijada antes del puntaje)
+Referencia: 0,509 de 58833337 (misma base, misma celda GEN). Un acierto en el tablero publico vale ~0,004.
+ - 0,511 o mas: los arreglos suman; se quedan y esta pasa a ser nuestra base.
+ - 0,509 o 0,510: no informa (lo esperado: cada arreglo vale del orden de una molecula NP y solo se midio el lado de la
+   verdad). Se quedan: cada uno tiene evidencia a favor fuera de linea y ninguna en contra.
+ - 0,508 o menos: dano. No se usan juntos; se separan en sondas, primero mass_prior y vt_lo, que tocan el orden de mas listas.
+El resultado no se puede atribuir a un arreglo concreto.
+
+PRESUPUESTO
+Una subida (kernel-push con -Gpu: corrida de prueba en modo smoke, ~40 min de T4) y un envio con submit_once.py (rerun
+oculto ~7 h 20 min; margen ~1,6 h frente a 9 h, la GEN se corta a las 8,25 h). Validacion de la corrida de prueba con
+after_push_validate_gen.sh (en esta familia la etapa P5 tail falla siempre en smoke; no es fallo propio). Sin datasets nuevos.

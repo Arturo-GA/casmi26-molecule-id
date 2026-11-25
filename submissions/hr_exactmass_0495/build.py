@@ -46,6 +46,55 @@ GEN_BODY_DATASET = 'jarturo/casmi26-gen-insert'     # private: the code of the G
 # non-versioned datasets [/datasets/heliosli/casmi26-frigid-e1]", 24 Nov): the public dataset the environment came from cannot be
 # mounted, so its public third-party content was copied unchanged into our own dataset (gen/fetch_frigid_env.py).
 GEN_DATASETS = ['kvswim/frigidckpts-casmi26']    # public, versioned: the original FRIGID-base checkpoint of Zenodo 23543494 (same byte size as the release)
+# Private one-line fixes to the 0.509 base (ishan_0509 only), found by the A2(a) audit and the EXTLIB-MB replica of 24 Nov
+# (experiments/a2_diez_aductos_20261124, experiments/extlib_massbank_20261124). Each (old, new) must occur exactly once.
+FIXES = {
+    # mass prior (cell 9): the band was fitted on the train convention; the hidden test's electron correction moves the
+    # truths' ppm up. Centre -0.75 with free band 3.75 and leader rule 5.75 keeps the lower edges and penalises 9 NP truths
+    # in both conventions (16 train / 27 hidden with the original band)
+    'mass_prior': [
+        ("MASS_CENTER, MASS_FREE, MASS_FULL, MASS_W = -1.5, 3.0, 8.0, 0.15",
+         "# private fix (A2a, 24 Nov): band fitted on the train convention (-1.5 +- 3, lead 5), widened to also cover the\n"
+         "# electron-corrected masses of the hidden test\n"
+         "MASS_CENTER, MASS_FREE, MASS_FULL, MASS_W = -0.75, 3.75, 8.0, 0.15"),
+        ("MASS_LEAD_OFF, MASS_LIB_TAU = 5.0, 0.9", "MASS_LEAD_OFF, MASS_LIB_TAU = 5.75, 0.9")],
+    # external library, source B (cell 29): 12.5 % of the MassBank rows hold the average molecular weight in exact_mass;
+    # the neutral mass of every row now comes from its SMILES (rows whose SMILES does not parse are skipped, as in the replica)
+    'massbank': [
+        ("            for row in mb_df.itertuples(index=False):\n",
+         "            # private fix (EXTLIB-MB, 24 Nov): 12.5 % of these rows (mostly RIKEN, ReSpect, NPDepo) hold the AVERAGE molecular\n"
+         "            # weight in exact_mass, so their synthetic precursor never fell in the window. The neutral mass now comes from the\n"
+         "            # SMILES (monoisotopic, RDKit ExactMolWt, as the mass veto below); exact_mass only if RDKit cannot be imported.\n"
+         "            _mb_w = {}\n"
+         "            try:\n"
+         "                from rdkit import Chem as _mbC, RDLogger as _mbL\n"
+         "                from rdkit.Chem.Descriptors import ExactMolWt as _mbW\n"
+         "                _mbL.DisableLog('rdApp.*')\n"
+         "            except Exception:\n"
+         "                _mbC = None\n"
+         "\n"
+         "            def _mb_nm(row):\n"
+         "                if _mbC is None:\n"
+         "                    return float(row.exact_mass)\n"
+         "                s = str(row.smiles)\n"
+         "                if s not in _mb_w:\n"
+         "                    m = _mbC.MolFromSmiles(s)\n"
+         "                    _mb_w[s] = float(_mbW(m)) if m is not None else None\n"
+         "                return _mb_w[s]\n"
+         "\n"
+         "            for row in mb_df.itertuples(index=False):\n"),
+        ("                    nm = float(row.exact_mass)\n",
+         "                    nm = _mb_nm(row)\n"
+         "                    if nm is None:\n"
+         "                        continue\n")],
+    # virtual natural-product tier (last cell): vt_core's window floor ERR_LO is -3.0 ppm; the electron correction of the
+    # hidden test lowers positive-mode targets, so 9 NP truths fell below it (3 with -4.6). vt_core takes cfg over its defaults.
+    'vt_lo': [
+        ("VT_CFG = {'BUDGET_S': 6000,",
+         "# private fix (A2a, 24 Nov): window floor -4.6 ppm instead of vt_core's -3.0 (the hidden test's electron correction\n"
+         "# lowers positive-mode targets by 1.5-2.7 ppm)\n"
+         "VT_CFG = {'ERR_LO': -4.6, 'BUDGET_S': 6000,")],
+}
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
 ANCHOR_ENS = "print('ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)', flush=True)"
 ANCHOR_MODE = "COMMIT_MODE = 'fast'"
@@ -97,8 +146,12 @@ def main():
     ap.add_argument('--gen-deadline-h', type=float, default=8.0, help='probe: generation stops at this hour of the session at the latest')
     ap.add_argument('--gen-in-dataset', action='store_true', help='probe: keep the GEN code in the private dataset and put only a loader cell (sha256-pinned) in the notebook')
     ap.add_argument('--gen-stratum', default='all', choices=['all', 'restpos'], help="probe: 'restpos' = only the lists the virtual natural-product tier leaves alone (no library match >= 0.825, leader untouched by the library layer, positive spectra only)")
+    ap.add_argument('--fixes', default='', help='comma list of private one-line fixes to the 0.509 base: ' + ','.join(FIXES))
     args = ap.parse_args()
     plain = args.base in PLAIN_BASES
+    fixes = [f for f in args.fixes.split(',') if f]
+    assert all(f in FIXES for f in fixes), fixes
+    assert not fixes or args.base == 'ishan_0509', 'the fixes are written against the 0.509 base'
     SRC = (PUBLIC_NEW if plain else PUBLIC) / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
     raw = NB.read_bytes()
@@ -113,7 +166,7 @@ def main():
     code = [i for i, c in enumerate(cells) if c['cell_type'] == 'code']
     if plain:
         # the notebook is kept byte for byte; these assertions are the only "changes" and they change nothing
-        assert args.hr_weight == 0 and not args.eprior and not args.ice and not args.doclead and args.w_top is None, 'plain bases take only --mist/--gen/--truncate'
+        assert args.hr_weight == 0 and not args.eprior and not args.ice and not args.doclead and args.w_top is None, 'plain bases take only --mist/--gen/--truncate/--fixes'
         want = "COMMIT_MODE = 'smoke'" if args.commit_mode == 'smoke' else "COMMIT_MODE = 'fast'"
         hits = [(i, m) for i in code for m in ("COMMIT_MODE = 'smoke'", "COMMIT_MODE = 'fast'") if m in src(cells[i])]
         assert len(hits) == 1 and src(cells[hits[0][0]]).count(hits[0][1]) == 1, hits
@@ -124,6 +177,15 @@ def main():
         assert args.no_nist_filter or nist >= 1, 'the base does not carry a NIST filter'
         i_mode = i_run = hits[0]
         shas = None
+        for f in fixes:                              # the only code changes to a plain base: exact, asserted, compiled
+            for old, new in FIXES[f]:
+                hit = [i for i in code if old in src(cells[i])]
+                assert len(hit) == 1 and src(cells[hit[0]]).count(old) == 1, (f, old[:60], hit)
+                t0 = src(cells[hit[0]])
+                t1 = t0.replace(old, new)
+                compile(t0, f'base_cell_{hit[0]}', 'exec')
+                compile(t1, f'fix_{f}_cell_{hit[0]}', 'exec')
+                cells[hit[0]]['source'] = t1
     else:
         i_mode = [i for i in code if ANCHOR_MODE in src(cells[i])]
         i_run = [i for i in code if ANCHOR_RUN in src(cells[i])]
@@ -201,7 +263,10 @@ def main():
     if plain:
         head = {'cell_type': 'markdown', 'metadata': {}, 'source': (
             '# Privado: copia del notebook publico ' + BASES[args.base][0] + '\n\n'
-            f'Copia privada sin cambios de codigo (sha256 del original `{sha[:16]}`). Lo unico anadido son las celdas del final, si las hay: '
+            + (f'Copia privada (sha256 del original `{sha[:16]}`) con arreglos privados de una linea: `{",".join(fixes)}` '
+               '(comentados en su sitio como "private fix"). ' if fixes else
+               f'Copia privada sin cambios de codigo (sha256 del original `{sha[:16]}`). ')
+            + 'Lo unico anadido son las celdas del final, si las hay: '
             f'MIST `{args.mist}`, generacion `{args.gen}`, corte `{args.truncate}`. El filtro NIST es el del propio notebook (`EXTLIB_NIST_CLEAN = True`). '
             'Todo lo demas es de sus autores y de los que ellos acreditan abajo.\n')}
     ep_shas = None
@@ -349,11 +414,11 @@ def main():
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
+    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, fixes=fixes, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
                                                     hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_stratum=args.gen_stratum, gen_in_dataset=bool(args.gen_in_dataset), gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
-    print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas, '; base sin cambios de codigo' if plain else '')
+    print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas, (f'; arreglos privados {fixes}' if fixes else ('; base sin cambios de codigo' if plain else '')))
 
 
 if __name__ == '__main__':
