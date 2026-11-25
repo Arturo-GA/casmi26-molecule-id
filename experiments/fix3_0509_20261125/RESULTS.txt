@@ -1,0 +1,30 @@
+FIX3-0509 - Primer envio constructivo sobre la base publica de 0,509: RESULTADOS
+Envio 58860995 (2026-11-25 02:03:21 UTC; version 1 de jarturo/casmi26-v-gen-fix3-0509). COMPLETE antes de las 10:28 UTC.
+
+1. PUNTAJE
+ - Publico 0,509, igual a la referencia 58833337 (misma base, misma celda GEN v1) a tres decimales.
+ - Lectura segun la tabla fijada antes de subir (PROTOCOL.txt): 0,509 o 0,510 -> no informa; los tres arreglos se quedan
+   (cada uno tiene evidencia a favor fuera de linea y ninguna en contra).
+
+2. LECTURA ADICIONAL POR EL DESEMPATE (no preinscrita)
+ - Arturo vio el equipo hacia el puesto 111 con 0,509 el 25-nov. Lectura propia de la pestana Leaderboard (25-nov ~10:40 UTC,
+   sin sesion, solo se ven los 99 primeros puestos): el bloque de 0,510 empieza en el puesto 80 y sigue mas alla del 99
+   (20 equipos a la vista); por encima, 0,511 (11), 0,512 (8), 0,513 (13).
+ - Kaggle ordena por el puntaje sin redondear y desempata los empates exactos por fecha. Los clones del notebook publico
+   de 0,509 comparten el mismo puntaje exacto. La celda GEN v1 no puede superar el puntaje exacto de la base sin un acierto
+   publico en el puesto 2 (solo desplaza puestos; un acierto habria sumado ~0,004 y se habria visto). Por lo tanto, quedar
+   en lo alto del bloque de 0,509, por encima de los clones, indica que el puntaje exacto de FIX3 supera al de la base:
+   mejora menor de 0,001 en el publico (del orden de una o dos moleculas que suben uno o dos puestos).
+ - No verificado: la fila exacta del equipo y donde termina el bloque de 0,510 (la tabla completa no carga sin sesion y
+   descargar el CSV del leaderboard requiere permiso). El publico son ~130 moleculas; el signo en el privado sigue abierto.
+
+3. CORRIDA DE PRUEBA (smoke, 12 moleculas visibles)
+ - validate_gen_probe 20/20; 46 min. Frente a v_gen_t07_0509_v2 (la tuberia es determinista: v1 y v2 sin arreglos dan
+   listas identicas en todas las etapas): prior de masa 447 -> 440 candidatas penalizadas y 5 listas reordenadas antes de
+   ExtLib (mismas candidatas, lideres intactos); ventana de la capa virtual media 2.961 -> 3.226 filas y una lista mas
+   cambiada; ExtLib 322.624 referencias, igual.
+
+4. DECISION
+ - Los tres arreglos quedan en la pila propia: todo envio siguiente sobre la base de 0,509 los lleva (build.py --fixes).
+ - La lectura por desempate es util para lo que viene: un envio que mejore el puntaje exacto sube al equipo dentro del
+   bloque, aunque el redondeo no cambie; uno que empeore no se ve (la tabla muestra el mejor envio del equipo).
