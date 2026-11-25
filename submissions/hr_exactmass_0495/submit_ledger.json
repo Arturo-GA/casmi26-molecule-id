@@ -212,5 +212,19 @@
     "submit_returncode": 0,
     "submit_output": "accepted: ",
     "submitted_utc": "2026-11-24T13:58:11Z"
+  },
+  {
+    "utc": "2026-11-25T02:03:20Z",
+    "kernel": "jarturo/casmi26-v-gen-fix3-0509",
+    "version": 1,
+    "kernel_status_before": "jarturo/casmi26-v-gen-fix3-0509 has status \"KernelWorkerStatus.COMPLETE\"",
+    "limits_before": "Submissions today: 0\nLifetime submissions: 25\nRemaining today: 5",
+    "message": "FIX3 on public base ishankarnick 0.509 + GEN v1 cell (identical to 58833337) + three one-line fixes from our audit: (1) mass prior band centred at -0.75 ppm, free band 3.75, leader rule 5.75 (was -1.5/3.0/5.0, fitted on the train convention; the hidden test is electron-corrected); (2) MassBank source B of the external library takes the neutral mass from the SMILES (12.5% of rows stored the average molecular weight); (3) virtual-tier window floor -4.6 ppm (was -3.0). Reference: 58833337 = 0.509.",
+    "authorized_by": "Arturo 2026-11-25 ~01:10 UTC: 'Si subelo y Piensa en posibles siguientes experimentos' (reply to: upload to Kaggle and, if the test run passes validation, submit it?)",
+    "notes": "validate_gen_probe exit 0 (20/20 checks). Fixes active in the commit log vs v_gen_t07_0509_v2 (pipeline deterministic run to run): mass prior penalised 447->440, 5 of 12 smoke lists reordered before ExtLib with leaders unchanged; VT window mean 2961->3226 and one more list changed; ExtLib references 322624 unchanged.",
+    "result": null,
+    "submit_returncode": 0,
+    "submit_output": "accepted: ",
+    "submitted_utc": "2026-11-25T02:03:24Z"
   }
 ]
