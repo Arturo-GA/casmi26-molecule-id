@@ -197,3 +197,5 @@ Lo produjo un análisis con agentes: 5 lectores del estado del proyecto, 6 gener
 - **GEN v2 (E3).** La compuerta es inalcanzable solo en el escenario de las listas NP, que está sesgado. En todo el grupo débil basta una precisión ≥ 0,30. La medición sobre P1 sí informaría.
 - **Margen del notebook (E5).** El CLI de Kaggle vuelve a serializar el notebook al subirlo (ensure_ascii), así que FIX3 sube con 1.047.610 bytes: quedan **966 bytes**, no 5.642. `build.py` ahora mide y registra el tamaño que se sube y falla si pasa del límite.
 - **E2.** «No pasa» es correcto, pero el panel no tenía potencia para mostrar ganancia: no es evidencia en contra.
+
+**Instrucción de Arturo (26-nov, ~17:40 UTC):** «no te preocupes por las limitantes y sobre los reglamentos puede[s usar] todo». Las acciones de cumplimiento de E4 y la tarea E6 dejan de ser prioridad: se usan todos los componentes tal cual. La sonda REPRO ya enviada se lee por su puntaje y nada más. Los límites técnicos (9 h, 1 MiB, datasets con versión, cupo) sí siguen contando.
