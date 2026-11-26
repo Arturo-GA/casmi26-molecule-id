@@ -95,6 +95,23 @@ FIXES = {
          "# lowers positive-mode targets by 1.5-2.7 ppm)\n"
          "VT_CFG = {'ERR_LO': -4.6, 'BUDGET_S': 6000,")],
 }
+# One-change probe variants on top of FIX3 (26-nov, experiments/fix3_variants_20261126/PROTOCOL.txt). Same mechanism as FIXES.
+FIXES.update({
+    # APRIOR may change rank 1 (public 'What Moved the Board' notebook: +0.001 on the 0.498 base, +0.004 on the 0.501 base)
+    'ap_keep1f': [("_AP_KEEP1 = True", "_AP_KEEP1 = False")],
+    # reproducible VT: no third-party weights without a published recipe (scorer-v2, x1full, vtlp); pair with --drop-datasets
+    'vt_repro': [("'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], ['casmi-scorer-x1full/**/final_model.pt', 0.375]], "
+                  "'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}",
+                  "'W_TF': 0, 'W_NP': 0, 'W_LP': 0.0}  # private variant REPRO: no scorer-v2 / x1full / vtlp (no published recipe)")],
+})
+# Fixes inside the base64 files of the VT cell (_VT_FILES): (file, old bytes, new bytes), each old must occur once
+B64_FIXES = {
+    # A1 (A2(b), 26-nov): the per-polarity merged FPNet item uses only the spectra of the modal adduct
+    'vt_a1': ('vt_core.py',
+              b"        grp = [s for s in spectra if s['mode'] == md]\n        if not grp:\n            continue\n",
+              b"        grp = [s for s in spectra if s['mode'] == md]\n        if not grp:\n            continue\n"
+              b"        _a = [s['adduct'] for s in grp]; _m = max(_a, key=_a.count); grp = [s for s in grp if s['adduct'] == _m]  # A1 (ours)\n"),
+}
 ANCHOR_RUN = "    BUNDLE = OURS_BUNDLE\n    if not NEURAL_OK:"
 ANCHOR_ENS = "print('ENSEMBLE neural = 0.5*z(public) + 0.5*z(ours)', flush=True)"
 ANCHOR_MODE = "COMMIT_MODE = 'fast'"
@@ -146,11 +163,13 @@ def main():
     ap.add_argument('--gen-deadline-h', type=float, default=8.0, help='probe: generation stops at this hour of the session at the latest')
     ap.add_argument('--gen-in-dataset', action='store_true', help='probe: keep the GEN code in the private dataset and put only a loader cell (sha256-pinned) in the notebook')
     ap.add_argument('--gen-stratum', default='all', choices=['all', 'restpos'], help="probe: 'restpos' = only the lists the virtual natural-product tier leaves alone (no library match >= 0.825, leader untouched by the library layer, positive spectra only)")
-    ap.add_argument('--fixes', default='', help='comma list of private one-line fixes to the 0.509 base: ' + ','.join(FIXES))
+    ap.add_argument('--fixes', default='', help='comma list of private one-line fixes to the 0.509 base: ' + ','.join(list(FIXES) + list(B64_FIXES)))
+    ap.add_argument('--drop-datasets', default='', help='comma list of base dataset sources NOT to mount (each must be in the base metadata)')
     args = ap.parse_args()
     plain = args.base in PLAIN_BASES
     fixes = [f for f in args.fixes.split(',') if f]
-    assert all(f in FIXES for f in fixes), fixes
+    assert all(f in FIXES or f in B64_FIXES for f in fixes), fixes
+    drop = [d for d in args.drop_datasets.split(',') if d]
     assert not fixes or args.base == 'ishan_0509', 'the fixes are written against the 0.509 base'
     SRC = (PUBLIC_NEW if plain else PUBLIC) / BASES[args.base][0]
     NB = SRC / BASES[args.base][1]
@@ -177,7 +196,25 @@ def main():
         assert args.no_nist_filter or nist >= 1, 'the base does not carry a NIST filter'
         i_mode = i_run = hits[0]
         shas = None
-        for f in fixes:                              # the only code changes to a plain base: exact, asserted, compiled
+        for f in [f for f in fixes if f in B64_FIXES]:   # inside the base64-embedded files of the VT cell
+            import base64 as _b64
+            fname, old_b, new_b = B64_FIXES[f]
+            key = "_VT_FILES = {'" + fname + "': '" if fname == 'vt_core.py' else "'" + fname + "': '"
+            hit = [i for i in code if key in src(cells[i])]
+            assert len(hit) == 1, (f, hit)
+            t0 = src(cells[hit[0]])
+            s0 = t0.index(key) + len(key)
+            enc = t0[s0:t0.index("'", s0)]
+            raw_f = _b64.b64decode(enc)
+            assert raw_f.count(old_b) == 1, (f, raw_f.count(old_b))
+            new_f = raw_f.replace(old_b, new_b)
+            compile(new_f.decode('utf-8'), f'{fname}_{f}', 'exec')
+            new_enc = _b64.b64encode(new_f).decode('ascii')
+            assert t0.count(enc) == 1
+            t1 = t0.replace(enc, new_enc)
+            compile(t1, f'fix_{f}_cell_{hit[0]}', 'exec')
+            cells[hit[0]]['source'] = t1
+        for f in [f for f in fixes if f in FIXES]:   # the only code changes to a plain base: exact, asserted, compiled
             for old, new in FIXES[f]:
                 hit = [i for i in code if old in src(cells[i])]
                 assert len(hit) == 1 and src(cells[hit[0]]).count(old) == 1, (f, old[:60], hit)
@@ -407,18 +444,19 @@ def main():
     pushed = len(json.dumps(nb).encode('utf-8'))
     assert pushed < 1048576, f'notebook too large once the Kaggle CLI re-serialises it: {pushed} B >= 1048576 B'
     base_meta = json.loads((SRC / 'kernel-metadata.json').read_text(encoding='utf-8'))
+    assert all(d in base_meta['dataset_sources'] for d in drop), ('not a base dataset source', drop)
     meta = {
         'id': f'jarturo/{args.slug}', 'title': args.slug, 'code_file': name, 'language': 'python',
         'kernel_type': 'notebook', 'is_private': True, 'enable_gpu': True, 'enable_tpu': False,
         'enable_internet': False,
-        'dataset_sources': [d for d in base_meta['dataset_sources'] if d] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
+        'dataset_sources': [d for d in base_meta['dataset_sources'] if d and d not in drop] + ([HR_DATASET] if args.hr_weight > 0 else []) + ([EP_DATASET] if args.eprior else [])
                            + ([ICE_DATASET] if args.ice and args.ice_ckpt else []) + ([MIST_DATASET] if args.mist or args.gen is not None else [])
                            + (GEN_DATASETS + [GEN_BODY_DATASET] if args.gen is not None else []),
         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, fixes=fixes, pushed_bytes=pushed, pushed_margin=1048576 - pushed, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
+    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, fixes=fixes, drop_datasets=drop, pushed_bytes=pushed, pushed_margin=1048576 - pushed, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
                                                     hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_stratum=args.gen_stratum, gen_in_dataset=bool(args.gen_in_dataset), gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
