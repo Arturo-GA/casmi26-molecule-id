@@ -187,3 +187,13 @@ Lo produjo un análisis con agentes: 5 lectores del estado del proyecto, 6 gener
   - catalogue-experiment-saner, que está montado sin que el código lo lea: se quita en el próximo porte.
 - **E5, cargador: listo.** Pasa 102 de 102 pruebas y la celda ocupa 2.006 bytes. Con GEN dentro del manifiesto, el notebook baja 442 bytes. Hace falta permiso para crear el dataset `jarturo/casmi26-own-layers` y una corrida de prueba en Kaggle antes de usarlo; solo se activa cuando haya una capa nueva que cargar ([resultados](../submissions/hr_exactmass_0495/own_layers/RESULTS.txt)).
 - **Censo de bases del 26-nov:** el máximo sigue en 0,509; no hay porte.
+
+**Revisión independiente (26-nov, ~14:10 UTC; un revisor adversarial por banco).** E2, E3 y E5 salen bien; E4 tenía dos errores de fondo. Cada carpeta tiene su `ADENDA_REVISION_26NOV.txt`.
+- **Reproducibilidad (E4).** El anfitrión escribió el 27-oct, en D/748882: «We reserve the right to remove submissions that are not reproducible from the leaderboard, regardless of ranking, which would affect the final leaderboard and medal eligibility».
+  - La receta de los pesos de terceros condiciona la medalla, no solo el premio.
+  - Siguen sin receta: scorer-v2 de bgunshui, x1full y vtlp de ishankarnick y el DreaMS afinado de v4b (por comprobar). La de nuestro M050 está en local y falta subirla al dataset.
+  - La de fp-models-v2 de prvsiyan sí existe (repositorio público cubres/enveda-casmi-2026).
+  - **E6 (nuevo, decide Arturo):** que uno de los dos finales use solo componentes con receta, midiendo antes cuánto cuesta quitar los que no la tienen.
+- **GEN v2 (E3).** La compuerta es inalcanzable solo en el escenario de las listas NP, que está sesgado. En todo el grupo débil basta una precisión ≥ 0,30. La medición sobre P1 sí informaría.
+- **Margen del notebook (E5).** El CLI de Kaggle vuelve a serializar el notebook al subirlo (ensure_ascii), así que FIX3 sube con 1.047.610 bytes: quedan **966 bytes**, no 5.642. `build.py` ahora mide y registra el tamaño que se sube y falla si pasa del límite.
+- **E2.** «No pasa» es correcto, pero el panel no tenía potencia para mostrar ganancia: no es evidencia en contra.

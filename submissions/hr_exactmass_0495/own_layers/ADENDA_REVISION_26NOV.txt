@@ -1,0 +1,22 @@
+ADENDA DE LA REVISION INDEPENDIENTE - E5 (26-nov-2026, ~14:10 UTC)
+Revisor adversarial del workflow wf_7a273753-af6. Veredicto: OK (7 menores). Verificado por Claude el punto 1.
+
+1. Los margenes de bytes se midieron sobre el .ipynb en disco, pero el CLI de Kaggle (kernels_push) vuelve a serializar el
+   notebook con json.dumps (ensure_ascii=True) antes de subirlo. Lo que recibe Kaggle pesa 4.676 B mas:
+   - FIX3: 1.047.610 B (margen real 966 B, no 5.642);
+   - (c), GEN en el manifiesto: 1.047.168 B (margen 1.408);
+   - (b), cargador mas GEN en su cargador viejo: 1.049.721 B, pasaria el limite por 1.145 B.
+   Las diferencias (+2.111 y -442) se mantienen. build.py ahora imprime y registra el tamano serializado y falla si pasa de
+   1.048.576 B.
+2. validate_gen_probe.py toma tau de BUILD.json['gen'] y solo comprueba el estrato si gen_stratum == 'restpos'. Con GEN en el
+   manifiesto (c), BUILD.json lleva los valores por defecto (gen None, 8,0 h, 'all'): hay que adaptarlo antes de validar (c).
+   Fallaria con un error visible, no en silencio.
+3. La via POSIX del tope de tiempo (start_new_session + killpg) no se probo (todo corrio en Windows). La corrida de prueba en
+   modo smoke tampoco valida el rerun completo (memoria y GPU con el proceso hijo de GEN sobre ~400 listas). Un fallo ahi seria
+   silencioso: el runner restaura y GEN se pierde.
+4. «Cada capa futura anade 0 B» no es exacto: la linea de la cabecera markdown lista los nombres de los modulos.
+5. «GEN siempre la ultima» depende de la bandera last del spec, no del tipo de modulo.
+6. La busqueda recursiva de manifest.json no trata errores archivo por archivo: un manifest.json ilegible en otro dataset
+   montado abortaria el cargador (riesgo bajo).
+7. Las cifras de fuente de v1 y v2 no tienen la misma base (plantilla sin rellenar frente a fuente rellena). Las codificadas
+   (3.427 y 2.006 B) son correctas.

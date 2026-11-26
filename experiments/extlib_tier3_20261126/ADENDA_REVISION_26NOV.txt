@@ -1,0 +1,15 @@
+ADENDA DE LA REVISION INDEPENDIENTE - E2 (26-nov-2026, ~14:10 UTC)
+Revisor adversarial del workflow wf_7a273753-af6. Veredicto: OK (5 menores). La decision NO PASA se mantiene.
+
+1. El criterio no se podia cumplir en este panel. En la mitad de confirmacion solo hay UNA verdad de R10b con MassBank B1 en la
+   ventana, dentro del dominio y fuera de los puestos 1-3, y su mejor coincidencia (0,297) es otra estructura. El «no pasa» es
+   correcto segun el criterio, pero no informa sobre la ganancia: no leerlo como evidencia en contra. Un censo sin resultados
+   (verdad en MassBank cruzada con su puesto en la base) antes de fijar el protocolo lo habria mostrado.
+2. La particion 50/50 por hash de la clave no respeta la de R10b (por andamio Murcko); sin consecuencia aqui porque no se
+   eligio corte. Tenerlo en cuenta si se reutiliza el panel.
+3. El diseno archivado de la celda exige «ExtLib no actuo», con el veto sobre A + B. La corrida definio el dominio solo con B1
+   (los picos de la fuente A no estan en local). Si se retoma la idea, hay que alinear la regla medida con la celda.
+4. La prueba de humo (scratchpad\e2_smoke\smoke.py, 02:08:15 UTC, posterior al protocolo) y los scripts de inspeccion previos
+   (insp1-4.py) no muestran resultados de T3 y viven solo en el scratchpad. No afectan a la validez.
+5. El parche propuesta_libro_y_status.diff ya no aplica: el commit c571b77 actualizo el libro y STATUS con otra redaccion. Queda
+   como historico.

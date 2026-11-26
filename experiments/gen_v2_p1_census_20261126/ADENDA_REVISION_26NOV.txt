@@ -1,0 +1,23 @@
+ADENDA DE LA REVISION INDEPENDIENTE - E3 (26-nov-2026, ~14:10 UTC)
+Revisor adversarial del workflow wf_7a273753-af6. Veredicto: OK (7 menores). RESULTS.txt se conserva; esta adenda matiza su
+titular.
+
+1. «La compuerta, tal como esta escrita, no se puede pasar» va mas lejos que los datos.
+   - Solo vale para el escenario B2 (listas NP del grupo debil de R10b), y ahi el P_aus bajo (2,8 %) es en buena parte un
+     artefacto: en R10b, «NP anotado» significa estructura del catalogo donde busca la tuberia (140 de 144 presentes).
+   - En el escenario B1 (todo el grupo debil) la compuerta SI es alcanzable si la precision real es >= 0,30.
+2. El supuesto rho = 1 no casa con la regla del duplicado (una generada que reproduce una respuesta presente no se inserta).
+   Con el h medido en gen_insert (~13-15 %), rho ~ 0,85:
+   - B2 sigue sin poder pasarse (pi* 1,22 con v1; 0,48 sin v1);
+   - B1 con v1: a precision 0,25 bastan ~726 inserciones (no 19.800), y a 0,30, ~176 (no 474);
+   - n80 es hipersensible al valor puntual de pi* (IC95 de pi*: [0,18; 0,32]).
+3. Consecuencia practica: la medicion emparejada sobre P1 (precision de GEN v1 en el puesto 2 y aciertos de M en el segundo
+   hueco; pod ~2,7-3,1 USD con las 3.032 identidades) SI informa. Con c = 0,10 (unas 300 inserciones) tiene potencia ~0,6 a
+   precision 0,30 y ~1,0 a 0,35. GEN v2 queda «no demostrado», no archivado.
+4. Menores sin efecto en las cifras:
+   - convencion del electron en el corte de 10 ppm (P1 seria 3.044 identidades en vez de 3.032);
+   - 35 identidades equivalen por tautomero a compuestos de NPLIB1 (cota 1,2 %; NPLIB1 no es exposicion de M050 ni de M);
+   - la hora interna «02:05» de PROTOCOL.txt es imposible (el archivo es de las 02:01; el contenido es anterior a la corrida);
+   - el limite superior bootstrap de B2 esta sesgado a la baja (no se usa en el criterio);
+   - el coste no incluye la media hora de montaje del pod;
+   - el estrato X tiene 4 identidades en vez de las ~22 esperadas porque se excluye MassSpecGym entero.

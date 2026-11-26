@@ -402,6 +402,10 @@ def main():
     out.mkdir(exist_ok=True)
     name = f'{args.slug}.ipynb'
     (out / name).write_text(json.dumps(nb, ensure_ascii=False), encoding='utf-8')
+    # what `kaggle kernels push` actually sends: the CLI json.loads the file and re-serialises it with json.dumps
+    # (ensure_ascii=True), so non-ASCII text grows to \uXXXX escapes (FIX3: 1,042,934 B on disk, 1,047,610 B pushed; 26-nov review)
+    pushed = len(json.dumps(nb).encode('utf-8'))
+    assert pushed < 1048576, f'notebook too large once the Kaggle CLI re-serialises it: {pushed} B >= 1048576 B'
     base_meta = json.loads((SRC / 'kernel-metadata.json').read_text(encoding='utf-8'))
     meta = {
         'id': f'jarturo/{args.slug}', 'title': args.slug, 'code_file': name, 'language': 'python',
@@ -414,11 +418,11 @@ def main():
         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, fixes=fixes, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
+    (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, fixes=fixes, pushed_bytes=pushed, pushed_margin=1048576 - pushed, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
                                                     hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_stratum=args.gen_stratum, gen_in_dataset=bool(args.gen_in_dataset), gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
                                                     notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
                                                indent=1), encoding='utf-8')
-    print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas, (f'; arreglos privados {fixes}' if fixes else ('; base sin cambios de codigo' if plain else '')))
+    print('generado', out / name, (out / name).stat().st_size, 'bytes en disco,', pushed, f'al subir (margen {1048576 - pushed}); celda de ejecucion', i_run + 2, '; fuentes', shas, (f'; arreglos privados {fixes}' if fixes else ('; base sin cambios de codigo' if plain else '')))
 
 
 if __name__ == '__main__':

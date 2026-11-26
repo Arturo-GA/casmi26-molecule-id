@@ -1,0 +1,43 @@
+ADENDA DE LA REVISION INDEPENDIENTE - E4 (26-nov-2026, ~14:10 UTC)
+Revisor adversarial del workflow wf_7a273753-af6. Veredicto: PROBLEMAS (2 bloqueantes, 10 menores). COMPLIANCE.txt y matriz.csv
+se conservan tal como los escribio el agente; esta adenda manda donde los contradice. Verificado por Claude: la cita del anfitrion
+(research/claude_analisis_plata_20261106/foro/topic_748882.json).
+
+1. BLOQUEANTE CORREGIDO - la receta de prvsiyan/casmi26-fp-models-v2 (fila 09c) SI existe.
+   La propia instantanea (results/api_snapshot.json) trae su ficha «exact V1 bundle and recovered training source», que enlaza
+   fpmodel.py, train_fp3.py y train_fp4.py en github.com/cubres/enveda-casmi-2026 (reproduction/legacy-v2/
+   checkpoint_lineage/original_sources) con los comandos exactos (pasos, lr, semillas). Pasa de «riesgo p2, sin receta» a
+   «ok con salvedad»: falta comprobar que ese repositorio es publico y esta completo.
+
+2. BLOQUEANTE CORREGIDO - la receta no solo condiciona el premio: condiciona el tablero y la medalla.
+   Anfitrion (Marie Killian) en D/748882: el 14-oct, «Third party weights that cannot be reproduced with the original training
+   code and permitted training data are not allowed... We reserve the right to check all submissions and potentially remove
+   from the competition those that do not abide by this rule»; el 27-oct, «We reserve the right to remove submissions that are
+   not reproducible from the leaderboard, regardless of ranking, which would affect the final leaderboard and medal
+   eligibility». La frase de COMPLIANCE.txt «su peso practico es menor» queda anulada. Los huecos de receta son riesgo para
+   la medalla.
+   Huecos que quedan tras la correccion 1:
+   - bgunshui/casmi26-scorer-v2-model: licencia Unknown, ficha vacia y entrenador original inaccesible.
+   - ishankarnick x1full y vtlp: receta no publicada.
+   - nuestro M050 (jarturo/casmi26-mist-ft): receta en local (experiments/mist_ft_20261123), falta subirla al dataset.
+   - fe_D.pt (DreaMS afinado de v4b): comprobar su receta en ahmedberatozer/casmi26-training-code.
+   Accion nueva (E6, decide Arturo): que uno de los dos finales use solo componentes con receta, midiendo antes cuanto cuesta
+   quitar los que no la tienen.
+
+3. MENORES (se corrigen aqui; detalle en la salida del revisor)
+   - Inventario de 09b: el congelado SI carga fe_*.pt (vistas DreaMS) y ranker_v4b.pkl a traves del MANIFEST
+     (frozen/cell_37.py L19 y L24); frozen/cell_34.py, pubchem/RUNNER.py y vt/vt_runner.py cargan fpnet_0.pt y fpnet_1.pt de v3.
+   - Las 117 filas NIST se quitan UNA vez (celda 30 de la base); nuestro build solo comprueba que el filtro sigue presente.
+   - Intermedios marcados ok sin declarar salvedades de su propia ficha: rank_train.npz depende de caches de logits sin
+     productor enlazado; el codigo de sim_rank_rows_nofp.npz se pidio en D/753900; el script que construye vt0 no esta
+     publicado. Pasan a riesgo p3.
+   - Criterio aplicado de forma desigual: la rueda de RDKit (licencia Unknown) queda en ok por ser del anfitrion; el par FPNet
+     de megayak y spec2mol, montados y sin leer, deberian ser riesgo como las filas 14 y 09f; jarturo/casmi26-mist-ft-m (P3)
+     comparte linaje con M050 y parte de mist_msg_aug (MassSpecGym y espectros simulados), no solo de train.parquet.
+   - Denominador: los «9 riesgos» cuentan la coleccion 09 aparte de sus causas 09c y 09f; con la correccion 1 quedan 7
+     problemas distintos.
+   - Horas: COMPLIANCE.txt y RESULTS.txt dicen 13:40 y 13:45 UTC, pero se escribieron a las 13:17 UTC.
+   - A8 promete mas de lo que hace: build_matrix.py no detecta una re-ejecucion del kernel v80, y la API no detecta el
+     «non-versioned» que bloquea el envio (heliosli aparecia «Ready» y Kaggle lo rechazo).
+   - FRIGID: en D/746430 la aprobacion se pidio sobre el registro de Zenodo 19685145. La discrepancia apunta a nuestro NOTICE
+     (23543494) mas que a la ficha de kvswim. Codex compara con los dos.
