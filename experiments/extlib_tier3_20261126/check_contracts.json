@@ -1,0 +1,212 @@
+{
+ "results": [
+  {
+   "check": "cell_29 contains: TAU = 0.80",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: TIER2_TAU = 0.72",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: K_PEAKS = 4",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: LIB_TAU = 0.90",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: tol = q_prec * 10e-6 + 0.002",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: def calc_cosine(qm, qi, rm, ri, tol=0.015):",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: return abs(em - M) <= max(0.003, 10e-6 * M)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: ok = (m > 0) & (it > 0) & (m <= prec + 0.5)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: prec = nm + (1.007276 * mode)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: mode = 1 if 'pos' in str(row.ion_mode).lower() else -1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: if n_matched >= K_PEAKS and cos > best_match[0]:",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: mb_df = mb_df[(~mb_df.is_casmi_subset.astype(bool)) & mb_df.smiles.not",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: if len(mz_p) < 3:",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: if lib_max.get(mid, 0.0) >= LIB_TAU:",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: order = np.argsort([r[1] for r in refs], kind='stable')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: if _a in _ADD and _p > 0:",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 contains: # no usable adduct: keep the original behaviour",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cell_29 _ADD table == common_t3.ADD",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "FIX3 notebook: one ExtLib cell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "FIX3 ExtLib: neutral mass from the SMILES (nm = _mb_nm(row))",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "FIX3 ExtLib: thresholds unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "FIX3 ExtLib: NIST rows of source A dropped",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "FIX3 order ExtLib < P5 < FR < APRIOR < UNIQ < NPX < E180X < VT < GEN",
+   "ok": true,
+   "detail": "{'ExtLib': 15, 'P5 tail': 17, 'FR 3-25': 18, 'APRIOR': 19, 'UNIQ': 20, 'NPX': 21, 'E180X': 22, 'VT': 23, 'GEN': 24}"
+  },
+  {
+   "check": "P5 tail keeps ranks 1-2 byte for byte",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "FR 3-25 locks ranks 1-2 (_F3_KEEP = 2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "APRIOR keeps rank 1 and writes submission_pre_aprior.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "VT rule: fill block from rank 3 (fill [3, 8]), stratum notrestpos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "vt_core.merge: block placed after the pipeline ranks 1-2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "GEN: inserts at rank 2",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "GEN restpos: a list changed after submission_before_vt.csv is excluded (vt = x != s)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "FIX3 BUILD: GEN stratum restpos, tau 0.7, 32 samples",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "E180X sets: pool_meta src >= 2 and natural_products ik14/scorer_key",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cosine copy == cell_29 calc_cosine on 300 random pairs",
+   "ok": true,
+   "detail": "max diff 0.0"
+  },
+  {
+   "check": "veto_mass copy == a2 gates.veto_mass on the 250 NP examples",
+   "ok": true,
+   "detail": "0 differ"
+  },
+  {
+   "check": "hidden convention: positive precursors - 0.00054858",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "metric_key copy == tools/metric_key on 200 R10b truths",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R10b label key == metric_key(label smiles) on the sample",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "R10b: lists with ranks 1-2 changed by ExtLib == promoted + tier2_moved of the audits",
+   "ok": true,
+   "detail": "370 vs 370 (rank 1: 350 vs 350)"
+  },
+  {
+   "check": "R10b: truth rank from evidence metric keys == evaluation/per_query.csv",
+   "ok": true,
+   "detail": "0 differ of 1312"
+  },
+  {
+   "check": "MassBank B1: 124,160 references",
+   "ok": true,
+   "detail": "{'rows_file': 139744, 'rows_after_filter': 139096, 'refs': 124160, 'refs_pos': 89866, 'refs_neg': 34294, 'smiles_unparsed': 0, 'smiles_unique': 20353}"
+  },
+  {
+   "check": "E180X sets: sizes == R10b e180x_audit (pool_meta + natural_products local copies)",
+   "ok": true,
+   "detail": "{'e180': 182941, 'other': 95157, 'natural': 483364, 'tier_a': 182895, 'tier_b': 66525} vs {'e180': 182941, 'other': 95157, 'natural': 483364, 'tier_a': 182895, 'tier_b': 66525}"
+  }
+ ],
+ "passed": 41,
+ "total": 41,
+ "seconds": 13.2
+}

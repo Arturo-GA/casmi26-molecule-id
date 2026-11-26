@@ -1,0 +1,42 @@
+[PASS] cell_29 contains: TAU = 0.80 
+[PASS] cell_29 contains: TIER2_TAU = 0.72 
+[PASS] cell_29 contains: K_PEAKS = 4 
+[PASS] cell_29 contains: LIB_TAU = 0.90 
+[PASS] cell_29 contains: tol = q_prec * 10e-6 + 0.002 
+[PASS] cell_29 contains: def calc_cosine(qm, qi, rm, ri, tol=0.015): 
+[PASS] cell_29 contains: return abs(em - M) <= max(0.003, 10e-6 * M) 
+[PASS] cell_29 contains: ok = (m > 0) & (it > 0) & (m <= prec + 0.5) 
+[PASS] cell_29 contains: prec = nm + (1.007276 * mode) 
+[PASS] cell_29 contains: mode = 1 if 'pos' in str(row.ion_mode).lower() else -1 
+[PASS] cell_29 contains: if n_matched >= K_PEAKS and cos > best_match[0]: 
+[PASS] cell_29 contains: mb_df = mb_df[(~mb_df.is_casmi_subset.astype(bool)) & mb_df.smiles.not 
+[PASS] cell_29 contains: if len(mz_p) < 3: 
+[PASS] cell_29 contains: if lib_max.get(mid, 0.0) >= LIB_TAU: 
+[PASS] cell_29 contains: order = np.argsort([r[1] for r in refs], kind='stable') 
+[PASS] cell_29 contains: if _a in _ADD and _p > 0: 
+[PASS] cell_29 contains: # no usable adduct: keep the original behaviour 
+[PASS] cell_29 _ADD table == common_t3.ADD 
+[PASS] FIX3 notebook: one ExtLib cell 
+[PASS] FIX3 ExtLib: neutral mass from the SMILES (nm = _mb_nm(row)) 
+[PASS] FIX3 ExtLib: thresholds unchanged 
+[PASS] FIX3 ExtLib: NIST rows of source A dropped 
+[PASS] FIX3 order ExtLib < P5 < FR < APRIOR < UNIQ < NPX < E180X < VT < GEN {'ExtLib': 15, 'P5 tail': 17, 'FR 3-25': 18, 'APRIOR': 19, 'UNIQ': 20, 'NPX': 21, 'E180X': 22, 'VT': 23, 'GEN': 24}
+[PASS] P5 tail keeps ranks 1-2 byte for byte 
+[PASS] FR 3-25 locks ranks 1-2 (_F3_KEEP = 2) 
+[PASS] APRIOR keeps rank 1 and writes submission_pre_aprior.csv 
+[PASS] VT rule: fill block from rank 3 (fill [3, 8]), stratum notrestpos 
+[PASS] vt_core.merge: block placed after the pipeline ranks 1-2 
+[PASS] GEN: inserts at rank 2 
+[PASS] GEN restpos: a list changed after submission_before_vt.csv is excluded (vt = x != s) 
+[PASS] FIX3 BUILD: GEN stratum restpos, tau 0.7, 32 samples 
+[PASS] E180X sets: pool_meta src >= 2 and natural_products ik14/scorer_key 
+[PASS] cosine copy == cell_29 calc_cosine on 300 random pairs max diff 0.0
+[PASS] veto_mass copy == a2 gates.veto_mass on the 250 NP examples 0 differ
+[PASS] hidden convention: positive precursors - 0.00054858 
+[PASS] metric_key copy == tools/metric_key on 200 R10b truths 
+[PASS] R10b label key == metric_key(label smiles) on the sample 
+[PASS] R10b: lists with ranks 1-2 changed by ExtLib == promoted + tier2_moved of the audits 370 vs 370 (rank 1: 350 vs 350)
+[PASS] R10b: truth rank from evidence metric keys == evaluation/per_query.csv 0 differ of 1312
+[PASS] MassBank B1: 124,160 references {'rows_file': 139744, 'rows_after_filter': 139096, 'refs': 124160, 'refs_pos': 89866, 'refs_neg': 34294, 'smiles_unparsed': 0, 'smiles_unique': 20353}
+[PASS] E180X sets: sizes == R10b e180x_audit (pool_meta + natural_products local copies) {'e180': 182941, 'other': 95157, 'natural': 483364, 'tier_a': 182895, 'tier_b': 66525} vs {'e180': 182941, 'other': 95157, 'natural': 483364, 'tier_a': 182895, 'tier_b': 66525}
+41/41 contracts pass (13.2 s)

@@ -1,0 +1,29 @@
+{
+ "dataset": "jarturo/casmi26-own-layers",
+ "subtitle": "Private: own notebook layers and their runner (CASMI 2026)",
+ "description": "Private. Our own code for the last cells of our competition notebooks: a runner and one file per layer. The notebook pins manifest.json by sha256 and the manifest pins every file. GEN-INSERT calls the public FRIGID sampler (github.com/coleygroup/FRIGID), whose code and weights come from other datasets.",
+ "modules": [
+  {
+   "name": "gen",
+   "kind": "gen",
+   "budget_s": 8100,
+   "end_h": 8.5,
+   "min_s": 600,
+   "leader": false,
+   "last": true,
+   "datasets": ["jarturo/casmi26-mist-ft", "kvswim/frigidckpts-casmi26", "jarturo/casmi26-gen-insert"],
+   "gen": {
+    "tau": 0.7,
+    "samples": 32,
+    "order": "sim",
+    "promote": false,
+    "max_heavy": 0,
+    "margin": null,
+    "budget_s": 7200,
+    "deadline_h": 8.25,
+    "stratum": "restpos",
+    "body_sha256": "b028cd7d955520596c5b7835e96f6708578f0120c136643e016bfa6efaa712fa"
+   }
+  }
+ ]
+}

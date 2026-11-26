@@ -1,0 +1,58 @@
+diff --git a/submissions/hr_exactmass_0495/build.py b/submissions/hr_exactmass_0495/build.py
+--- a/submissions/hr_exactmass_0495/build.py
++++ b/submissions/hr_exactmass_0495/build.py
+@@ -146,6 +146,9 @@
+     ap.add_argument('--gen-deadline-h', type=float, default=8.0, help='probe: generation stops at this hour of the session at the latest')
+     ap.add_argument('--gen-in-dataset', action='store_true', help='probe: keep the GEN code in the private dataset and put only a loader cell (sha256-pinned) in the notebook')
+     ap.add_argument('--gen-stratum', default='all', choices=['all', 'restpos'], help="probe: 'restpos' = only the lists the virtual natural-product tier leaves alone (no library match >= 0.825, leader untouched by the library layer, positive spectra only)")
++    ap.add_argument('--own-layers', default=None, help='E5: folder (or manifest.json) of the private code dataset built by own_layers/build_dataset.py; '
++                    "one loader cell pinned to the manifest's sha256 runs its modules after every other layer (GEN last)")
++    ap.add_argument('--own-layers-run', default='', help='E5: comma list of the manifest modules to run (default: all, always in manifest order)')
+     ap.add_argument('--fixes', default='', help='comma list of private one-line fixes to the 0.509 base: ' + ','.join(FIXES))
+     args = ap.parse_args()
+     plain = args.base in PLAIN_BASES
+@@ -334,6 +337,30 @@
+             cells.insert(hits[0], mist_cell)
+         else:
+             cells.append(mist_cell)
++    ol_info = None
++    if args.own_layers:
++        # E5 (own_layers/): our layers live in a private code dataset and the notebook gets one loader cell (<= 2 KB) that pins
++        # the sha256 of its manifest.json (the manifest pins the runner and every module). The cell goes after every other
++        # layer; an inline GEN cell or the old GEN loader (--gen) still comes after it; a GEN module of the manifest runs last in it.
++        ol_mp = Path(args.own_layers)
++        ol_mp = ol_mp / 'manifest.json' if ol_mp.is_dir() else ol_mp
++        ol_raw = ol_mp.read_bytes()
++        ol_man = json.loads(ol_raw.decode('utf-8'))
++        ol_run = [x for x in args.own_layers_run.split(',') if x] or None
++        ol_names = [m['name'] for m in ol_man['modules']]
++        assert ol_run is None or (len(set(ol_run)) == len(ol_run) and set(ol_run) <= set(ol_names)), ('modules not in the manifest', ol_run, ol_names)
++        ol_sel = [m for m in ol_man['modules'] if ol_run is None or m['name'] in ol_run]
++        assert ol_sel and not any(m.get('last') for m in ol_sel[:-1]), 'a module marked last (GEN) is not the last one'
++        assert args.gen is None or not any(m.get('last') for m in ol_sel), 'GEN runs from the manifest: drop --gen (or leave GEN out of --own-layers-run)'
++        ol_lc = (HERE / 'own_layers' / 'loader_cell_v2.py').read_text(encoding='utf-8')
++        assert ol_lc.count('__OL_MANIFEST_SHA__') == 1 and ol_lc.count('__OL_RUN__') == 1
++        ol_sha = hashlib.sha256(ol_raw).hexdigest()
++        ol_lc = ol_lc.replace('__OL_MANIFEST_SHA__', repr(ol_sha)).replace('__OL_RUN__', repr(ol_run))
++        compile(ol_lc, 'own_layers_loader', 'exec')
++        cells.append({'cell_type': 'code', 'execution_count': None, 'metadata': {}, 'outputs': [], 'source': ol_lc})
++        ol_info = dict(manifest_sha256=ol_sha, dataset=ol_man['dataset'], run=[m['name'] for m in ol_sel], modules={m['name']: m['sha256'] for m in ol_sel},
++                       datasets=[ol_man['dataset']] + [d for m in ol_sel for d in m.get('datasets', [])])
++        head['source'] += f"Capas propias del dataset privado `{ol_man['dataset']}` (manifiesto `{ol_sha[:16]}`): `{','.join(ol_info['run'])}`.\n"
+     gen_shas = None
+     if args.gen is not None:
+         import base64
+@@ -413,10 +440,12 @@
+         'kernel_sources': base_meta['kernel_sources'], 'competition_sources': base_meta['competition_sources'],
+         'model_sources': [], 'docker_image_pinning_type': 'original', 'docker_image': base_meta['docker_image'],
+         'machine_shape': base_meta.get('machine_shape', 'NvidiaTeslaT4')}
++    if ol_info:
++        meta['dataset_sources'] += [d for d in dict.fromkeys(ol_info['datasets']) if d not in meta['dataset_sources']]
+     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
+     (out / 'BUILD.json').write_text(json.dumps(dict(base=args.base, base_sha256=sha, fixes=fixes, nist_filter=not args.no_nist_filter, hr_weight=args.hr_weight, w_top=args.w_top, commit_mode=args.commit_mode,
+                                                     hr_sources_sha256=shas, eprior_sources_sha256=ep_shas, eprior_lam=args.eprior_lam, eprior_free_leader=args.eprior_free_leader, truncate=args.truncate, doclead=args.doclead, doclead_k=args.doclead_k, doclead_tier=bool(args.doclead_tier), eprior_challenge=args.eprior_challenge, ice=args.ice, ice_w=args.ice_w, ice_topn=args.ice_topn, ice_ckpt=args.ice_ckpt, ice_pos=args.ice_pos, ice_score_n=args.ice_score_n, ice_pipe=bool(args.ice_pipe), mist=args.mist, mist_w=args.mist_w, mist_topn=args.mist_topn, mist_margin=args.mist_margin, mist_tau=args.mist_tau, mist_ckpt=args.mist_ckpt, mist_pos=args.mist_pos, mist_protect=args.mist_protect, gen=args.gen, gen_samples=args.gen_samples, gen_order=args.gen_order, gen_promote=bool(args.gen_promote), gen_max_heavy=args.gen_max_heavy, gen_margin=args.gen_margin, gen_budget_s=args.gen_budget_s, gen_deadline_h=args.gen_deadline_h, gen_stratum=args.gen_stratum, gen_in_dataset=bool(args.gen_in_dataset), gen_sources_sha256=gen_shas, cells=len(cells), run_cell=i_run + 2,
+-                                                    notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest()),
++                                                    notebook_sha256=hashlib.sha256((out / name).read_bytes()).hexdigest(), **({'own_layers': ol_info} if ol_info else {})),
+                                                indent=1), encoding='utf-8')
+     print('generado', out / name, (out / name).stat().st_size, 'bytes; celda de ejecucion', i_run + 2, '; fuentes', shas, (f'; arreglos privados {fixes}' if fixes else ('; base sin cambios de codigo' if plain else '')))
+ 

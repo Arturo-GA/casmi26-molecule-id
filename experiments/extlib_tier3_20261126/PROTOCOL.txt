@@ -1,0 +1,120 @@
+E2 / EXTLIB-T3 - Nivel 3 de ExtLib (MassBank, coseno [c; 0,72)) como celda tardia: PROTOCOLO
+Escrito el 2026-11-26 entre las 02:00 y las 02:30 UTC (25-nov, 21:00-21:30 hora de Peru), ANTES de ejecutar ningun calculo
+con resultados. Autor: Claude (subagente del flujo de trabajo, tarea E2). Trabajo local autorizado por Arturo ("Si, arranca").
+Plan de referencia: docs/SIGUIENTES_EXPERIMENTOS_20261125.md, seccion 2 (E2) y seccion 8 (permisos).
+
+ORIGEN
+ - La celda ExtLib de la base 0,509 (ishan/cell_29, con el arreglo B1 de FIX3: masa neutra de MassBank = ExactMolWt del
+   SMILES) promueve al puesto 1 con coseno >= 0,80 y al 2 con 0,72-0,80. Por debajo de 0,72 no hace nada.
+ - EXTLIB-MB (experiments/extlib_massbank_20261124): segun el encargo, en los 250 ejemplos NP hay 17 mejores coincidencias
+   en el tramo 0,60-0,72 y 13 son la respuesta. No se relee ese archivo de decisiones antes de escribir este protocolo; se
+   usara despues solo como comprobacion de replica (mismos cosenos B1).
+ - Las celdas posteriores a ExtLib reordenan los puestos 3-25 (P5 tail inserta en 3-25, FR 3-25, APRIOR 2-25, UNIQ SINK,
+   NPX 2-25, E180X al final, la VT mete un bloque en 3-10). Un "puesto 3" decidido dentro de la celda ExtLib seria nominal:
+   la insercion va en una celda TARDIA, despues de la VT y antes de GEN.
+
+PREGUNTA
+Si la mejor coincidencia de MassBank tiene coseno en [c; 0,72), insertar esa estructura en el puesto 3 de la lista final,
+suma respuestas correctas que la base no tenia ya en los puestos 1-3, con pocos disparos falsos?
+
+REGLA T3 (por molecula; replica de cell_29 con FIX3, fuente B sola)
+ 1. Espectros de la consulta como cell_29: mz > 0, it > 0, mz <= precursor + 0,5, ordenados; modo por ionization_mode.
+ 2. Referencias: .cache/r80_polarity/recovery_v1/mounts/casmi-2026-spectral-library-massbankharmonized/spectra.parquet,
+    is_casmi_subset falso, SMILES presente y legible por RDKit, >= 3 picos con mz > 0 e intensidad > 0; precursor
+    sintetico = ExactMolWt(SMILES) + 1,007276 * modo (B1 = lo que hace FIX3). Mismo modo que el espectro.
+ 3. Mejor coincidencia: coseno de cell_29 (raiz de intensidades, L2, tolerancia 0,015 Da, emparejamiento uno a uno voraz,
+    >= 4 picos emparejados) sobre todas las referencias con |p_ref - p_q| <= p_q * 1e-5 + 0,002, en cualquier espectro de
+    la molecula; desempate como cell_29: gana la primera en orden (espectro, precursor de referencia).
+ 4. Dominio (donde ExtLib calla): mejor coseno B1 < 0,72 (con >= 0,72 actua ExtLib: nivel 1, nivel 2 o veto) y la molecula
+    no esta protegida por library_max >= 0,90 (solo R10b tiene library_max; en NP y enveda-180 se supone < 0,90, cota
+    superior, como EXTLIB-MB). En R10b ademas se excluyen las listas cuyos puestos 1-2 cambio ExtLib
+    (submission_pre_apex_extlib.csv frente a submission_pre_aprior.csv; P5 tail y FR no tocan los puestos 1-2).
+ 5. Decision de insertar si el mejor coseno >= c y pasa el veto de masa de cell_29: |ExactMolWt - M| <= max(0,003; 10 ppm*M),
+    M = mediana sobre los espectros de precursor + desplazamiento de su aducto (tabla de diez aductos de cell_29); si no hay
+    aducto usable, pasa.
+ 6. Guardas propias de la celda tardia (regla PRINCIPAL):
+    G1 (E180X): no inserta una estructura cuyo InChIKey14 esta en el nivel A o B de E180X, construidos como cell_47
+       (train.parquet ingest_lib/inchikey14; claves de productos naturales de pool_meta.parquet con src >= 2 y de
+       natural_products.parquet ik14/scorer_key; copias locales, sha256 en el registro de la corrida). La celda corre
+       despues de E180X y no debe deshacerla.
+    G2 (UNIQ, solo R10b, el unico panel con listas): no inserta una estructura que es el lider de otra molecula.
+ 7. Aplicacion a la lista: identidad = clave de la metrica (sin estereo, tautomero canonico, InChIKey14;
+    tools/metric_key.py). Si la estructura esta en los puestos 1-3: nada (nulo). Si esta en 4-25: sube al 3. Si no esta:
+    entra en el 3 y sale el 25. El lider y el puesto 2 nunca cambian.
+ Variante SECUNDARIA (solo informativa, no decide): sin G1 ni G2.
+
+PANELES
+ (a) R10b, panel principal (experiments/r10b_external_np_0501, referencia raw0501_runpod_l40s_fp16_empty_pool_v2):
+     1.312 consultas GNPS externas (2.081 espectros), listas FINALES de la base 0,501 (submission.csv) con claves de la
+     metrica de final_candidate_evidence.parquet; verdades en panel/labels/all_labels.json (key = clave de la metrica);
+     estrato NP = np_status natural_product (222 listas). Precursores tal cual (la ventana de 10 ppm + 2 mDa cubre la
+     diferencia de un electron). Particion NUEVA 50/50 por hash de la clave:
+        mitad = int(sha256('E2-T3-20261126|' + key)) mod 2;  0 = ELECCION (639 listas, 113 NP), 1 = CONFIRMACION (673, 109 NP).
+     Los tamanos se miraron antes de escribir esto, sin ningun resultado. Se descarto la particion por andamio porque sus
+     racimos genericos (benceno 193, aciclico 92) la desequilibran (533 frente a 779).
+ (b) Ejemplos NP del organizador: data/train.parquet, ingest_lib enveda-np-examples (250 moleculas), convencion del test
+     oculto (precursores positivos - 0,00054858 Da), como EXTLIB-MB. Sin listas de la base: COTA SUPERIOR (no se sabe si la
+     verdad ya estaba en los puestos 1-3).
+ (c) enveda-180: 2.000 moleculas al azar exactamente como EXTLIB-MB (claves inchikey14 de enveda-180 sin duplicados,
+     .sample(2000, random_state=0)), todos sus espectros, convencion oculta. Disparo falso = decision de insertar cuya
+     estructura no es la verdad.
+
+METRICAS (para cada c de la rejilla 0,60; 0,62; 0,64; 0,66; 0,68; 0,70; limite superior fijo 0,72)
+ R10b, por mitad, en total y en el estrato NP: decisiones de insertar; nulos (ya en 1-3); efectivos (la lista cambia);
+   NUEVAS CORRECTAS (efectivo con la verdad: la verdad estaba fuera de 1-3 o faltaba); equivocados; precision =
+   correctos / efectivos; cambio emparejado de MRR@25 (suma y media por lista; IC95 por remuestreo de listas, 4.000
+   remuestreos, semilla 20261126, solo descriptivo).
+ Equilibrio del puesto 3, con las propias listas de la base (r = puesto de la verdad, 1-25, o ausente), por mitad:
+   coste de un disparo equivocado C = media sobre TODAS las listas de [1/r - 1/(r+1) si 3 <= r <= 24; 1/25 si r = 25; 0 si
+   r <= 2 o ausente]; ganancia de un acierto G = media sobre las listas con la verdad fuera de 1-3 de [1/3 - 1/r, o 1/3 si
+   ausente]; p* = C / (C + G).
+ NP y enveda-180: decisiones, correctas y equivocadas; en enveda-180, disparos falsos por cada 100 moleculas.
+
+ELECCION DEL CORTE (solo con la mitad de ELECCION de R10b y la regla principal)
+ El c de la rejilla con mayor cambio emparejado de MRR (suma sobre las 639 listas); a igualdad, el c mayor. Si ningun c da
+ un cambio > 0, no hay corte y la regla NO PASA (las lecturas se informan igual, como descriptivas).
+
+CRITERIO (fijado antes de correr; precisa el del encargo sin aflojarlo). Con el corte elegido, la regla PASA si se cumplen
+las cuatro condiciones:
+ 1. Mitad de CONFIRMACION de R10b: >= 4 inserciones nuevas correctas.
+ 2. Mitad de CONFIRMACION: precision > p* de esa mitad, Y cambio emparejado de MRR > 0 en esa mitad (lectura directa del
+    mismo equilibrio en las listas donde dispara).
+ 3. enveda-180: <= 1,5 disparos falsos por cada 100 moleculas.
+ 4. Guarda NP (leccion del 24-nov: el estrato de productos naturales de R10b fue el unico que acerto el signo): en el
+    estrato NP de R10b (las dos mitades) el cambio de MRR no es negativo, y en los 250 ejemplos NP la precision de las
+    decisiones (cota superior) supera el p* de la mitad de confirmacion.
+ Si pasa: candidata a una celda tardia en un envio propio sobre FIX3 (cada capa en su envio; subir y enviar necesita el
+ permiso de Arturo). Si no pasa: se documenta con todas sus lecturas y se aparca (libro de senales pequenas).
+
+LECTURAS SECUNDARIAS (no deciden)
+ - Variante sin guardas G1/G2.
+ - Interaccion con GEN v1 en R10b: listas del grupo debil (library_max < 0,825, lider sin cambio por ExtLib, solo
+   espectros positivos) donde T3 cambiaria la lista; como GEN (estrato restpos) salta toda lista cambiada despues de
+   submission_before_vt.csv, en esas listas GEN ya no actuaria. Cuantas de ellas tenian insercion de GEN v1 (salidas del
+   pod de experiments/gen_insert_20261123, 32 muestras, compuerta 0,7, solo insertar).
+ - Replica: mis cosenos B1 frente a los de EXTLIB-MB (np_decisions.csv y e180_decisions.csv, brazo B1).
+ - Alcance: la verdad tiene alguna referencia de MassBank dentro de la ventana.
+ - Tiempo de la decision T3 por molecula (para el tope de tiempo de la celda).
+
+PRESUPUESTO
+ CPU local, un hilo, < 20 min, 0 USD; sin GPU, sin Kaggle, sin pesos de modelos, sin descargas. Scripts propios con
+ .venv\Scripts\python.exe -I -B (sin bytecode en carpetas ajenas). No se usa tools/run_experiment.py porque escribe en
+ experiments/runs_ledger.jsonl, archivo existente fuera de esta carpeta; run.py deja el mismo registro (run.json,
+ execution.log, metrics.json) en runs/<UTC>_<etiqueta>/. Un solo lanzamiento de la corrida principal; si falla por un
+ error tecnico se conserva su carpeta y se corrige sin cambiar regla, rejilla, particion ni criterio.
+
+ENTREGABLES
+ PROTOCOL.txt (este), common_t3.py (funciones copiadas de cell_29, a2_diez_aductos/gates.py y EXTLIB-MB), check_contracts.py
+ y su log, run.py, runs/, RESULTS.txt (decision, diseno de la celda tardia, interacciones) y extlib_t3_cell.py (borrador de la
+ celda, NO integrado; build.py no se toca) con su prueba local check_cell.py.
+
+LIMITES CONOCIDOS (antes de ver datos)
+ - Fuente A de ExtLib: los picos de la version que monta la base (gnps-full) no estan en local. En NP y enveda-180 no se sabe
+   si una referencia de A ganaria con >= 0,72 (actuaria ExtLib y T3 callaria): cota superior de disparos. En R10b solo se
+   ven las acciones de ExtLib que cambiaron los puestos 1-2.
+ - R10b: listas de la base 0,501 (sin VT ni FIX3). La VT mete su bloque en los puestos 3-10 de las listas fuera del grupo
+   debil: ahi el puesto 3 que T3 desplazaria seria el primer inserto de la VT, no el de estas listas. Espectros Orbitrap, no
+   timsTOF. Sus identidades no estan en train, pero pueden estar en MassBank y en GNPS (exposicion de biblioteca).
+ - Ejemplos NP: sus estructuras estan en train y muchas en MassBank: cota superior.
+ - Un acierto en el puesto 3 vale ~1/3 de un lider (~0,0026 en el publico de ~130 moleculas): la capa no se puede leer en
+   el tablero con un solo envio.

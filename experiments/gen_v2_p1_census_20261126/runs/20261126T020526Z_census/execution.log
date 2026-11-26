@@ -1,0 +1,28 @@
+[    8.4s] inputs hashed 15
+[    9.2s] train rows 2539608
+[   10.4s] libraries {'drug_plus': (2545, 2539), 'enveda-180': (1153785, 182941), 'gnps': (220849, 45750), 'masaryk': (652, 416), 'massbank': (101727, 9180), 'mona': (92416, 11681), 'msdial': (40765, 9127), 'pluskal_ms2': (527581, 46821), 'riken': (347171, 15892), 'spectraverse': (50933, 9631), 'enveda-np-examples': (1184, 250)}
+[   11.3s] identities 275810 | several SMILES 1612
+[   12.2s] exposure {'msg_keys_json': 28895, 'msg_keys_mist_labels': 28929, 'msg_union': 30540, 'nplib1_keys': 8553, 'finetune_seen_identities': 142520, 'finetune_test_identities': 27368, 'train_identities_in_msg_json': 30142, 'train_identities_in_msg_mist_labels': 28787, 'train_identities_in_msg_union': 30157, 'train_identities_in_nplib1': 8564, 'train_identities_seen_by_finetune': 142521, 'np_examples_in_msg': '236 of 250'}
+[   19.6s] NP {'rule': 'np_coconut or np_lotus in pool_popularity.csv (experiments/r10b_external_np_0501/census.py, annotate)', 'train_identities_in_pool': 275809, 'np': 27342, 'np_coconut': 27018, 'np_lotus': 12394, 'np_npatlas': 2441, 'npatlas_only': 3}
+[   19.6s] structures to read 7614
+[   24.9s] structures read {'charged': 80}
+[   25.0s] P1 3032 | T 10 | X 4 | ext {'P1_heavy_31_plus': 2747, 'P1_heavy_below_8': 56, 'P1_npatlas_only_extra': 0, 'P1_without_quality_filter_extra': 409, 'P1_with_nplib1_inside_extra': 446, 'T_heavy_31_plus': 0, 'P1_or_T_or_X_unique': 3042, 'P1_and_T_overlap': 0, 'P1_and_X_overlap': 4}
+[   44.4s] nearest MassSpecGym-train neighbour done 22746 references
+[  105.3s] fine-tune scaffolds 73258 | fingerprints 142520
+[  204.5s] nearest fine-tune neighbour all panel identities 99s
+[  205.0s] formula proxy done
+[  207.4s] stratum P1: 3032 identities, 15244 eligible spectra
+[  207.5s] stratum T: 10 identities, 36 eligible spectra
+[  207.5s] stratum X: 4 identities, 6 eligible spectra
+[  207.8s] R10b weak group replicated: {'n': 621, 'leader': 348, 'tail': 180, 'missing': 93} | published {'n': 621, 'leader': 348, 'tail': 180, 'missing': 93} | identical
+[  208.0s] break-even B1_weak_all: n 621 | absent 0.150 | pi* no-v1 0.1343 [0.09844724073749211, 0.18131133140635913] | pi* v1 0.2414 | global 0.0197
+[  208.0s] break-even B2_weak_np: n 144 | absent 0.028 | pi* no-v1 0.5697 [0.21100252525252525, 2.453463203463204] | pi* v1 1.4325 | global 0.0156
+[  208.0s] break-even ref_all_lists: n 1312 | absent 0.122 | pi* no-v1 0.1780 [0.1425088617951116, 0.22227472838289578] | pi* v1 0.2641 | global 0.0212
+[  208.0s] break-even ref_all_np_lists: n 222 | absent 0.036 | pi* no-v1 0.5647 [0.2723046744921744, 1.6147601010101007] | pi* v1 1.1093 | global 0.0199
+[  209.9s] power B1_weak_all: pi*=0.2414 (1.9s) | n80 at pi1 0.25: 19800
+[  211.8s] power B1_weak_all_v1_not_inserted: pi*=0.1343 (1.9s) | n80 at pi1 0.25: 97
+[  213.3s] power B2_weak_np: pi*=1.4325 (1.5s) | n80 at pi1 0.25: None
+[  216.3s] power B2_weak_np_v1_not_inserted: pi*=0.5697 (3.0s) | n80 at pi1 0.25: None
+[  217.9s] power B2_weak_np_ci_upper: pi*=6.0571 (1.6s) | n80 at pi1 0.25: None
+[  219.4s] power B3_test_claim: pi*=0.0000 (1.6s) | n80 at pi1 0.25: 6
+[  219.8s] written {'p1_keys_rows': 3042, 'p1_keys_bytes': 603061, 'candidates_rows': 7614}

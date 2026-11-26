@@ -1,0 +1,207 @@
+E3 / GEN v2 - censo del panel P1 para la compuerta del segundo hueco: RESULTADOS
+Escrito el 26-nov-2026 hacia las 13:15 UTC (08:15 hora de Peru) por la sesion que retomo el intento cortado por la red.
+
+Protocolo: PROTOCOL.txt (02:00 UTC, escrito antes de correr; criterio SIN cambios).
+Corrida del censo: runs/20261126T020526Z_census (census.py, sha256 3fecfd88...; es el mismo archivo que hay hoy), 220 s,
+codigo 0. Salidas en results/ (census.json, power.json, p1_keys.csv, p1_candidates.parquet). No se toco nada de ese
+intento.
+Verificacion de esta sesion (archivos nuevos): verify_census.py -> runs/20261126T130814Z_verify (61 s; verify.json) y
+check_rank_keys.py -> runs/20261126T131027Z_rankkeys (rank_keys.json). Todo en CPU, un hilo, sin GPU, sin red, sin
+Kaggle, sin pesos de modelos. No hizo falta corregir census.py: no hay run_v2.
+
+0. RESUMEN
+ - P1 = 3.032 identidades de productos naturales (PN) no vistas, con 15.244 espectros elegibles. Lo recalcule con
+   codigo propio: el mismo conjunto de claves (0 diferencias) y los mismos espectros por identidad.
+ - El criterio del censo (escenario principal B2, pi1 = 0,25, c = 0,10) NO se cumple, y no lo cumpliria ningun tamano de
+   panel. En las listas PN del grupo debil de R10b el equilibrio del puesto 3 es pi* = 0,57 sin v1 y 1,43 con v1. Un
+   valor por encima de 1 no lo alcanza ni un generador perfecto.
+ - La compuerta de GEN v2, tal como esta escrita, no se puede pasar con estos datos. No es un problema de tamano: pi*
+   depende casi solo de la fraccion de listas del grupo debil que no tienen la respuesta (P_aus). En R10b-PN esa
+   fraccion es del 2,8 % (4 de 144 listas), y el grupo debil del test no se observa.
+ - El intento anterior resumio «~19.800 moleculas»: son 19.800 INSERCIONES del segundo hueco. Equivalen a 198.000
+   identidades con c = 0,10 (B1 con v1, pi1 = 0,25).
+ - Recomendacion: no gastar GPU en la corrida de la compuerta de E3 tal como esta. La alternativa util es una corrida
+   emparejada en P1 (seccion 5) que mida la precision y la tasa de paso de GEN v1 en el puesto 2, y los aciertos que M
+   anade sobre v1. La decision quedaria como funcion de P_aus, y ese valor lo tendria que fijar Arturo antes de ver los
+   resultados.
+
+1. COMPROBACION DE census.py FRENTE A PROTOCOL.txt
+ Cumple (revisado en el codigo y con un recuento independiente):
+ - Datos: de train solo lee metadatos, sin picos. Las 12 entradas que reuso tienen hoy el mismo sha256 que registro
+   census.json.
+ - Identidad: inchikey14 oficial. Contra cada lista de exposicion compara tres claves (oficial, plain_key,
+   metric_key), y basta una coincidencia para excluir.
+ - MassSpecGym: excluye la union de msg_excluded_keys.json (28.895 claves) y de las etiquetas msg de MIST en todas las
+   particiones (28.929), en total 30.540 claves y 30.157 identidades de train.
+ - NPLIB1: excluye las etiquetas canopus de todas las particiones (8.553 claves, 8.564 identidades de train).
+ - Afinado (M y M050): marca como vistas las identidades de los pliegues train o val de mist_slim (142.520; 142.521
+   por las tres claves). Comprobaciones mias:
+     * mist_slim solo tiene filas de enveda-180 (610.250) y enveda-np-examples (795).
+     * Ninguna ik14 aparece en dos pliegues, asi que el drop_duplicates previo no pierde exclusiones.
+     * Las filas MassSpecGym del afinado y lo que vio Z (y por tanto M050) quedan cubiertos por la exclusion de
+       MassSpecGym.
+ - PN: marca COCONUT o LOTUS en pool_popularity.csv. census.py busca tambien por la clave oficial; con la regla
+   estricta de R10b (solo metric_key o plain_key) P1 sigue en 3.032.
+ - Espectro elegible: modo positivo, uno de los 6 aductos, |error| <= 10 ppm y finito, >= 5 picos. En train solo hay
+   'positive' y 'negative', y los aductos no tienen variantes de escritura.
+ - Estructura elegible: un fragmento, carga 0, elementos de MIST, 8-30 atomos pesados. Se rechazaron 80 cargadas;
+   ninguna tenia varios fragmentos ni elementos fuera del vocabulario.
+ - Bibliotecas de P1: todas menos enveda-180 y enveda-np-examples. Los estratos T y X van aparte.
+ - Equilibrio: d(r) y la variante «v1 ya inserto» como dice el protocolo. pi* = 3*C3/P_aus, con IC95 por bootstrap de
+   listas.
+ - Potencia: Clopper-Pearson bilateral al 95 %. n80 = primer n con potencia >= 0,80 en n y en los 10 siguientes. Revise
+   la convolucion y lo recalcule con una busqueda directa (seccion 4).
+ Observaciones (ninguna cambia los conteos):
+ - power.json trae primary = null. No es un fallo: el pi* de B2 supera todos los pi1 de la rejilla (<= 0,50), asi que
+   no existe n.
+ - census.py no calculo la pregunta 4 del protocolo (plan y coste de la corrida en GPU). Va en la seccion 5.
+ - La mitad (A/B) y el orden por hash no los reverifique numericamente.
+ - La exposicion es solo por clave. No se calculan las claves plain/metric de las moleculas de MassSpecGym; si se usan
+   las claves de todas las variantes de SMILES de cada identidad de train, P1 sigue en 3.032. Las analogas cercanas no
+   se excluyen (el protocolo las deja como marca, ver seccion 2).
+
+2. CONTEOS DEL ESTRATO P1 (verificados)
+ Embudo por identidades (todas las bibliotecas; mi recuento):
+   PN 27.342 -> fuera de MassSpecGym 10.391 -> fuera de NPLIB1 9.404 -> no vistas por el afinado 9.375
+   -> con espectro elegible en bibliotecas P1 5.865 -> estructura elegible de 8-30 atomos: 3.032.
+   (census.json tiene el mismo embudo restringido a las bibliotecas P1: 27.299 / 10.348 / 9.361 / 9.361 / 5.865 /
+   5.835 / 3.032.)
+ Sensibilidad (recuento propio):
+   - Eleccion del SMILES representativo: afecta a 6 identidades como mucho. Si todas las variantes deben pasar quedan
+     3.031; si basta una, 3.037.
+   - Regla PN de R10b: 3.032. Exposicion con las claves de todas las variantes: 3.032.
+ Identidades por biblioteca con espectro elegible (una identidad puede estar en varias):
+   gnps 1.598, pluskal_ms2 525, massbank 446, msdial 415, riken 414, mona 322, spectraverse 270, drug_plus 109,
+   masaryk 11.
+ Espectros elegibles (15.244):
+   - Por aducto: [M+H]+ 10.095, [M+Na]+ 1.801, [M+NH4]+ 1.285, [M+K]+ 952, [M-H2O+H]+ 928, [M-2H2O+H]+ 183.
+   - Por identidad: mediana 3 (p25 1, p75 6, p95 16); 961 identidades tienen un solo espectro.
+   - Por instrumento: casi todo Orbitrap o QFT y Q-TOF. Ninguno es timsTOF.
+   - Polaridad de cada identidad en sus bibliotecas: 2.120 solo positivo, 912 mixta.
+ Atomos pesados: mediana 22 (p25 16, p75 26). Por tramos: 8-14 576, 15-19 555, 20-24 914, 25-30 987.
+ Marcas PN: COCONUT 3.027; LOTUS 1.480 (Archaeplastida 1.047, Fungi 136, Metazoa 109); NPAtlas 239.
+ Novedad:
+   - Vecina mas cercana en MassSpecGym train: < 0,5 en 1.087; 0,5-0,7 en 1.209; >= 0,7 en 736 (mediana 0,571).
+   - Andamio visto en el afinado: 313. Vecina del afinado >= 0,7: 7 (mediana 0,286).
+   - SMILES presente en el modelo de longitud: 402.
+   - P1 estricto (andamio no visto y vecina MSG < 0,7): 2.034. Mitades: A 1.452, B 1.580.
+ Proxy de formula (pool +-10 ppm, sin la respuesta):
+   - La formula verdadera es la unica de la ventana en 780 (25,7 %).
+   - Hay otra estructura con la formula verdadera en 2.847 (93,9 %).
+   - La formula de la estructura mas documentada es la verdadera en 2.156 de 3.000 (71,9 %). Ventana vacia en 32.
+   - Referencia en R10b: la formula del lider es la verdadera en el 76,2 % / 79,2 %.
+ Estratos aparte:
+   - T = 10 (enveda-180, 36 espectros, todos [M+H]+, solo marca COCONUT).
+   - X = 4 (enveda-np-examples, 6 espectros).
+   - P1 + T + X = 3.042 identidades unicas.
+ Ampliaciones posibles (no suman a P1; cada una se cuenta por separado):
+   - Mas de 30 atomos: +2.747. GEN actua hasta 30; con compuerta 0,7, por encima de 30 atomos acerto el 11 %
+     (gen_insert, 4 de 35).
+   - Sin filtro de calidad: +409. Con NPLIB1 dentro: +446. Solo NPAtlas: +0. Menos de 8 atomos: 56.
+   - Techo con 8-30 atomos: unas 3.900 identidades como mucho.
+
+3. EQUILIBRIO DEL SEGUNDO HUECO (verificado)
+ Grupo debil de R10b replicado: 621 listas (lider 348, cola 180, ausente 93; 144 con PN anotado), identico al
+ publicado. El puesto de la respuesta (tp + 1) coincide con lists_R.is_true en las 1.312 listas.
+                          listas   sin respuesta   pi* puesto 3 sin v1   pi* puesto 3 con v1   pi* puesto 2 (v1 solo)
+   B1 debil, todas          621    93 (15,0 %)     0,134 [0,097; 0,181]  0,241 [0,186; 0,317]  0,294 [0,221; 0,392]
+   B2 debil, PN             144     4 ( 2,8 %)     0,570 [0,20; 3,3]     1,433 [0,60; 6,9]     1,796 [0,76; 9,1]
+   debil, sin PN            477    89 (18,7 %)     0,115                 0,188                 0,226
+ Los IC95 son de un bootstrap propio (semilla 7). Los de census.py (semilla 20261126) coinciden en el punto y en el
+ limite inferior. El limite superior de B2 es inestable (2,45 frente a 3,30 sin v1): descansa en 4 listas.
+ Que fija pi*:
+ - El coste por lista CON la respuesta es casi igual en B1 y en B2: puesto 3 con v1, 0,0142 frente a 0,0136; puesto 2,
+   0,0259 frente a 0,0257. Toda la diferencia viene de P_aus.
+ - pi* = k * c_pres * (1 - P_aus) / P_aus, con k el puesto.
+ - Que pasaria con la misma forma de cola que B1 si solo cambiara P_aus (hipotetico):
+       P_aus                0,15    0,25    0,40    0,60
+       puesto 3 sin v1      0,134   0,071   0,035   0,016
+       puesto 3 con v1      0,241   0,128   0,064   0,028
+       puesto 2 (v1 solo)   0,293   0,155   0,078   0,035
+ - Referencias. En todo el test oculto falta la respuesta en ~40 % de las listas, segun el diagnostico del leaderboard
+   (docs/HISTORIAL_EXPERIMENTOS.md). El autor de la base 0,509 dice que en el grupo debil la respuesta esta primera o
+   falta (B3: pi* = 0). Ninguno de los dos datos esta medido en el grupo debil del test.
+ Fragilidad de B2 (check_rank_keys.py):
+ - En 19 listas tp/is_true encuentra la respuesta pero no la encuentra la clave cruda (ik14 de la lista frente a
+   key/plain_key de la etiqueta). 9 de ellas estan en el grupo debil y 5 son PN; todas van en la misma direccion
+   (respuesta presente con otra representacion).
+ - Si se contaran como ausentes, el pi* de B2 bajaria de 0,57/1,43 a 0,25/0,61, y el de B1 de 0,134/0,241 a
+   0,122/0,217.
+ - Me quedo con tp (= is_true, la identidad de la metrica). Pero 5 listas cambian el pi* principal en un factor 2.
+
+4. POTENCIA (verificada)
+ Inserciones necesarias para un 80 % de potencia (Clopper-Pearson bilateral al 95 %):
+ - B2 (principal): no hay n. pi* >= 0,57 supera todo pi1 <= 0,50; con v1, pi* > 1.
+ - B1 con v1 (pi* 0,241):
+     * pi1 0,25: 19.800 inserciones. Mi calculo directo da potencia 0,801 en 19.800 y 0,51 en 10.000; la
+       aproximacion normal, 19.522. Equivalen a 198.000 identidades con c = 0,10 o 99.000 con c = 0,20.
+     * pi1 0,30: 474 inserciones (4.740 identidades con c = 0,10; 2.370 con c = 0,20).
+     * pi1 0,35: 147 inserciones.
+ - B1 sin v1 (pi* 0,134): pi1 0,25: 97 inserciones (970 identidades con c = 0,10); pi1 0,20: 271.
+ Potencia con P1 entero (3.032 identidades):
+     escenario       c       inserciones   pi1 0,25   pi1 0,30   pi1 0,35
+     B1 con v1       0,10    303           0,05       0,62       0,98
+     B1 con v1       0,20    606           0,07       0,90       1,00
+     B1 sin v1       0,10    303           1,00       1,00       1,00
+     B2              0,10    303           0          0          0
+ CRITERIO DEL CENSO («P1 basta si alcanza las identidades que pide B2 con pi1 0,25 y c 0,10»): NO BASTA. Ninguna
+ ampliacion lo cambia (como mucho ~3.900 identidades de 8-30 atomos, o ~6.600 contando las de mas de 30 atomos, donde la
+ precision cae a ~11 %). El obstaculo es pi*, no n.
+
+5. CONCLUSION PRACTICA PARA E3
+ (1) La compuerta de GEN v2 no es alcanzable con estos numeros.
+     - Con el escenario principal fijado (B2) ningun panel la pasa; si v1 ya inserto (pi* 1,43), tampoco un generador
+       perfecto.
+     - Con B1 y v1, P1 entero solo tiene potencia >= 0,8 si la precision real es >= 0,30 y c >= 0,15-0,20. El protocolo
+       espera 0,25: M acerto 33 de 94 en E (timsTOF, quimica de cribado), y en PN no vistos su huella es peor que la de
+       M050 (0,455 frente a 0,534).
+     - P1 sobraria solo con B1 sin v1, o con cualquier supuesto en que P_aus >= 0,25.
+ (2) Un panel mas grande no ayuda: el veredicto lo decide el P_aus del grupo debil del test, que no se observa en local.
+     - En R10b, las PN anotadas (marca COCONUT/LOTUS, o sea estructuras de catalogo) tienen la respuesta en la lista en
+       140 de las 144 listas debiles.
+     - P1 tiene el mismo sesgo de catalogo: todas sus estructuras estan en COCONUT/LOTUS y en el pool publico, y FRIGID
+       se preentreno con ~230 M de estructuras.
+     - Por eso la precision que se mida en P1 sera una cota optimista para la clase 3 real. En R10b el generador acerto
+       el 2,5 % donde la respuesta faltaba de verdad, frente al 14,9 % donde la tuberia ya acertaba.
+ (3) Alternativa con sentido (no lanzada): una corrida emparejada sobre P1, o sobre las N primeras identidades por el
+     hash de orden, con la formula verdadera, que mida en las mismas identidades:
+       a) GEN v1 tal como esta en la pila (M050, compuerta 0,7, <= 30 atomos, 32 muestras, solo insertar): su tasa de
+          paso c_v1 y su precision pi_v1.
+          * Con P1 entero y c ~ 0,10 salen ~300 inserciones, con un IC95 de +-5 puntos (0,30 -> [0,25; 0,36]).
+          * Con 1.500 identidades salen ~150 inserciones y +-8 puntos.
+       b) La estructura de M distinta de la de v1 (el segundo hueco): su tasa de paso y los aciertos que v1 no tiene.
+     Para que sirve:
+       - Para la decision abierta de la seleccion final, «GEN v1 en el puesto 2 o en el 3». Con la forma de cola de B1,
+         el puesto 2 rinde mas que el 3 si pi_v1 > 6 * (c2_pres - c3_pres) * (1 - P_aus) / P_aus. El umbral vale 0,61
+         con P_aus 0,15; 0,32 con 0,25; 0,16 con 0,40; y 0,07 con 0,60.
+       - Con pi_v1 medido a +-5 puntos, la regla depende de un solo supuesto, P_aus, que habria que fijar antes de ver
+         los resultados.
+       - Igual para GEN v2: con pi_M medido, la tabla de la seccion 3 dice desde que P_aus paga el segundo hueco.
+     Lo que NO resuelve:
+       - El signo en el test.
+       - Medir v1 contra el equilibrio de B1 en el puesto 2 (0,294) tampoco tiene potencia salvo que pi_v1 >= 0,35-0,40.
+         Con P1 entero y c = 0,10 la potencia es 0,04 si pi_v1 = 0,30, 0,52 si 0,35 y 1,00 si 0,50.
+ (4) Coste estimado de esa corrida (no se lanza; requiere pod y permiso):
+     - FRIGID con 32 muestras tarda ~1,7 s por fila en una RTX 4090. Es la mitad de los 3,3 s medidos con 64 muestras en
+       gen_insert; no esta medido con P1, cuyas moleculas son algo mayores (mediana 22 atomos frente a 19).
+     - P1 entero con dos huellas = 6.064 filas: ~3 h, unos 2,7 USD a 0,89 USD/h, mas ~0,5 h de montaje.
+       Con 1.500 identidades: ~1,5 h, unos 1,3 USD.
+     - Hace falta un espectro por identidad para MIST, o la vista fusionada (P1 tiene una mediana de 3).
+     - Hace falta la formula verdadera: sin listas de la base no hay formula del lider. En R10b la diferencia fue de
+       152 frente a 146 aciertos.
+
+6. LIMITES
+ - P1 no es timsTOF, salvo T (10) y X (4): mide quimica de PN, no el instrumento del test.
+ - Son estructuras publicas, asi que la precision en P1 sera optimista. Los espectros simulados del preentrenamiento
+   publico de MIST no se pueden excluir.
+ - El equilibrio depende de P_aus y de la forma de la cola del grupo debil del test, y ninguno de los dos se observa.
+   B2 descansa en 4 listas.
+ - La verificacion reusa los mismos archivos de entrada. Es un recuento independiente (otro codigo), no otro conjunto de
+   datos.
+
+7. ARCHIVOS
+ - Del intento anterior, sin tocar: PROTOCOL.txt, census.py, runs/20261126T020526Z_census/, results/census.json,
+   results/power.json, results/p1_keys.csv, results/p1_candidates.parquet.
+ - De esta sesion: verify_census.py, runs/20261126T130814Z_verify/ (verify.json, execution.log, run.json),
+   check_rank_keys.py, runs/20261126T131027Z_rankkeys/rank_keys.json, STATUS_entry.diff (entrada propuesta para
+   experiments/STATUS.txt, sin aplicar) y este RESULTS.txt.

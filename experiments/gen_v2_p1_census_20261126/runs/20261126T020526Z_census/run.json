@@ -1,0 +1,57 @@
+{
+ "script": "census.py",
+ "script_sha256": "3fecfd88b5fb6d3277b562238283918d53acddc5742162ed8564c0843505878c",
+ "started_utc": "20261126T020526Z",
+ "seconds": 220.0,
+ "exit_code": 0,
+ "seed": 20261126,
+ "threads": 1,
+ "gpu": false,
+ "python": "3.12.15 (main, Oct  3 2026, 01:05:37) [MSC v.1944 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.19045-SP0",
+ "versions": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "pyarrow": "25.0.1",
+  "rdkit": "2026.03.3",
+  "scipy": "1.18.1"
+ },
+ "params": {
+  "adducts": [
+   "[M+H]+",
+   "[M+Na]+",
+   "[M+K]+",
+   "[M+NH4]+",
+   "[M-H2O+H]+",
+   "[M-2H2O+H]+"
+  ],
+  "ppm_max": 10.0,
+  "peaks_min": 5,
+  "heavy": [
+   8,
+   30
+  ],
+  "window_ppm": 10.0,
+  "pi1_grid": [
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.5
+  ],
+  "c_grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2
+  ],
+  "primary": {
+   "scenario": "B2",
+   "pi1": 0.25,
+   "c": 0.1
+  },
+  "nmax": 20000
+ }
+}

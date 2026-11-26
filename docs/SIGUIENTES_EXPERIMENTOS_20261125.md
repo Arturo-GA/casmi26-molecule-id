@@ -175,3 +175,15 @@ Lo produjo un análisis con agentes: 5 lectores del estado del proyecto, 6 gener
 4. **Descargas:** `kernel-pull` de las bases públicas nuevas (~1 MB cada una).
 5. **Fusión de equipos:** decisión antes del 5-dic.
 6. **Opcional:** acceso al atlas ICEBERG; baliza en zona gris.
+
+## 9. Estado al 26-nov (13:40 UTC)
+
+- **E1 (Codex):** el encargo está en [PROMPTS_CODEX_20261126.md](PROMPTS_CODEX_20261126.md); Codex todavía no lo ha empezado. La tarea 3 ahora compara también con el registro de Zenodo 19685145 que cita la ficha de kvswim.
+- **E2, nivel 3 de ExtLib: no pasa.** En R10b hay 0 aciertos nuevos y el cambio es ≤ 0 con todos los cortes, porque MassBank cubre solo el 1,7 % de esas respuestas. Queda aparcada ([resultados](../experiments/extlib_tier3_20261126/RESULTS.txt)).
+- **E3, compuerta de GEN v2: inalcanzable.** En las listas NP del grupo débil falta la respuesta en el 2,8 %, así que un segundo hueco no compensa ni con un generador perfecto. Se archiva. Queda como opción medir GEN v1 en el puesto 2 frente al 3 sobre el panel P1 (3.032 identidades), con un pod de ~1,3–2,7 USD; decide Arturo ([resultados](../experiments/gen_v2_p1_census_20261126/RESULTS.txt)).
+- **E4, cumplimiento: sin bloqueantes en la pila de FIX3.** Hay 9 riesgos ([COMPLIANCE.txt](../experiments/compliance_finals_20261126/COMPLIANCE.txt)). Los de prioridad 1:
+  - el sha256 de DLM.ckpt, que verifica Codex; la ficha de kvswim cita otro registro de Zenodo;
+  - scorer-v2 de bgunshui, con licencia desconocida y sin receta (decide Arturo: aceptarlo, reentrenar una copia o quitarlo);
+  - catalogue-experiment-saner, que está montado sin que el código lo lea: se quita en el próximo porte.
+- **E5, cargador: listo.** Pasa 102 de 102 pruebas y la celda ocupa 2.006 bytes. Con GEN dentro del manifiesto, el notebook baja 442 bytes. Hace falta permiso para crear el dataset `jarturo/casmi26-own-layers` y una corrida de prueba en Kaggle antes de usarlo; solo se activa cuando haya una capa nueva que cargar ([resultados](../submissions/hr_exactmass_0495/own_layers/RESULTS.txt)).
+- **Censo de bases del 26-nov:** el máximo sigue en 0,509; no hay porte.

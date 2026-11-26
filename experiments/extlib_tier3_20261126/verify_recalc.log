@@ -1,0 +1,15 @@
+[   6.1s] MassBank B1 (propio): {1: 89866, -1: 34294} referencias por modo (+1/-1)
+[   8.0s] E180X (propio): nivel A 182895, nivel B 66525
+[  10.8s] R10b: 1312 listas, 2081 espectros; orden submission.csv vs final_rank distinto en 0
+[  10.8s] mitades {1: 673, 0: 639}; estrato NP por mitad {1: 109, 0: 113}
+[  11.0s] R10b por molecula: |coseno mio - corrida| max 1.11e-16; puesto de la verdad distinto en 0; mitad distinta en 0; dominio distinto en 0
+[  11.0s] equilibrio del puesto 3 (propio): {"selection": {"C": 0.007522, "G": 0.254271, "p_star": 0.028734, "lists": 639, "lists_gain": 162}, "confirmation": {"C": 0.006963, "G": 0.249818, "p_star": 0.027116, "lists": 673, "lists_gain": 183}, "all": {"C": 0.007235, "G": 0.251909, "p_star": 0.027921, "lists": 1312, "lists_gain": 345}}
+[  11.0s] eleccion del corte (propia): [(0.6, -0.083333), (0.62, -0.083333), (0.64, 0.0), (0.66, 0.0), (0.68, 0.0), (0.7, 0.0)] -> c* = None
+[  11.0s] nuevas correctas en CONFIRMACION por corte (regla principal): {0.6: 0, 0.62: 0, 0.64: 0, 0.66: 0, 0.68: 0, 0.7: 0} -> la condicion 1 (>= 4) falla en todo corte: True
+[  11.0s] R10b tramo (propio): {'best_in_band': 21, 'in_band_correct_structure': 0, 'reachable': 16, 'best_ge_072': 43}; verdades alcanzables en MassBank B1: {'reachable': 16, 'best_ge_072_correct': 1, 'in_band': 2, 'in_band_correct': 0, 'below_060_with_match': 4, 'no_match_4_peaks': 6, 'truth_rank_1_3': 12}
+[  30.1s] ejemplos NP: 250 moleculas, 1184 espectros
+[  53.8s] enveda-180: 2000 moleculas, 12496 espectros
+[  53.8s] tramo np_examples (propio): {'best_in_band': 17, 'in_band_correct_structure': 13, 'reachable': 198, 'best_ge_072': 163}
+[  53.8s] tramo enveda180 (propio): {'best_in_band': 20, 'in_band_correct_structure': 0, 'reachable': 0, 'best_ge_072': 3}
+[  53.8s] corte 0,60 (propio): NP dec 16 ok 13; enveda-180 dec 10 falsos/100 0.50; R10b ELECCION {'decisions': 7, 'null': 3, 'effective': 4, 'inserted': 1, 'moved': 3, 'new_correct': 0, 'wrong': 4, 'wrong_with_cost': 1, 'delta_mrr_sum': -0.08333333333333331}; CONFIRMACION {'decisions': 7, 'null': 1, 'effective': 6, 'inserted': 2, 'moved': 4, 'new_correct': 0, 'wrong': 6, 'wrong_with_cost': 2, 'delta_mrr_sum': -0.05476190476190475}
+[  53.8s] 671/671 comprobaciones coinciden con la corrida (53.8 s)

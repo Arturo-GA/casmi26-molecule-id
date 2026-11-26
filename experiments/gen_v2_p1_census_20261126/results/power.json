@@ -1,0 +1,2966 @@
+{
+ "breakeven": {
+  "replication": {
+   "mine": {
+    "n": 621,
+    "leader": 348,
+    "tail": 180,
+    "missing": 93
+   },
+   "published": {
+    "n": 621,
+    "leader": 348,
+    "tail": 180,
+    "missing": 93
+   },
+   "identical": true
+  },
+  "B1_weak_all": {
+   "n": 621,
+   "rank_distribution": {
+    "r1": 348,
+    "r2": 57,
+    "r3": 28,
+    "r4_5": 27,
+    "r6_10": 36,
+    "r11_25": 32,
+    "absent": 93
+   },
+   "p_absent": 0.1497584541062802,
+   "v1_not_inserted": {
+    "C3": 0.006705617107981714,
+    "pi_star": 0.13432865238892402,
+    "pi_star_ci95": [
+     0.09844724073749211,
+     0.18131133140635913
+    ],
+    "pi_star_global_ARCHITECTURES": 0.01972014411666345
+   },
+   "v1_inserted": {
+    "C3": 0.01205001249786895,
+    "pi_star": 0.2413889600379554,
+    "pi_star_ci95": [
+     0.18450003278656693,
+     0.3186085993066546
+    ],
+    "pi_star_global_ARCHITECTURES": 0.03488880585388185
+   },
+   "pi_star_conservative": 0.2413889600379554
+  },
+  "B2_weak_np": {
+   "n": 144,
+   "rank_distribution": {
+    "r1": 104,
+    "r2": 17,
+    "r3": 6,
+    "r4_5": 3,
+    "r6_10": 8,
+    "r11_25": 2,
+    "absent": 4
+   },
+   "p_absent": 0.027777777777777776,
+   "v1_not_inserted": {
+    "C3": 0.005274721420554753,
+    "pi_star": 0.5696699134199134,
+    "pi_star_ci95": [
+     0.21100252525252525,
+     2.453463203463204
+    ],
+    "pi_star_global_ARCHITECTURES": 0.015577660798378235
+   },
+   "v1_inserted": {
+    "C3": 0.013263684617851282,
+    "pi_star": 1.4324779387279385,
+    "pi_star_ci95": [
+     0.5870682726364543,
+     6.057130369630368
+    ],
+    "pi_star_global_ARCHITECTURES": 0.038268317183615716
+   },
+   "pi_star_conservative": 1.4324779387279385
+  },
+  "ref_all_lists": {
+   "n": 1312,
+   "rank_distribution": {
+    "r1": 810,
+    "r2": 95,
+    "r3": 62,
+    "r4_5": 70,
+    "r6_10": 64,
+    "r11_25": 51,
+    "absent": 160
+   },
+   "p_absent": 0.12195121951219512,
+   "v1_not_inserted": {
+    "C3": 0.007235476243967758,
+    "pi_star": 0.17799271560160684,
+    "pi_star_ci95": [
+     0.1425088617951116,
+     0.22227472838289578
+    ],
+    "pi_star_global_ARCHITECTURES": 0.02124526979716114
+   },
+   "v1_inserted": {
+    "C3": 0.010733849062311247,
+    "pi_star": 0.2640526869328567,
+    "pi_star_ci95": [
+     0.21743028170912188,
+     0.32478836229631014
+    ],
+    "pi_star_global_ARCHITECTURES": 0.031196956907004112
+   },
+   "pi_star_conservative": 0.2640526869328567
+  },
+  "ref_all_np_lists": {
+   "n": 222,
+   "rank_distribution": {
+    "r1": 158,
+    "r2": 24,
+    "r3": 13,
+    "r4_5": 6,
+    "r6_10": 10,
+    "r11_25": 3,
+    "absent": 8
+   },
+   "p_absent": 0.036036036036036036,
+   "v1_not_inserted": {
+    "C3": 0.006783731783731783,
+    "pi_star": 0.564745670995671,
+    "pi_star_ci95": [
+     0.2723046744921744,
+     1.6147601010101007
+    ],
+    "pi_star_global_ARCHITECTURES": 0.019945284960626385
+   },
+   "v1_inserted": {
+    "C3": 0.013324994574994574,
+    "pi_star": 1.1093057983682983,
+    "pi_star_ci95": [
+     0.57635389164407,
+     3.0094249500499495
+    ],
+    "pi_star_global_ARCHITECTURES": 0.03843840895268584
+   },
+   "pi_star_conservative": 1.1093057983682983
+  },
+  "B3_test_claim": {
+   "note": "answer at rank 1 or absent in the weak group (author of the 0.509 base, leaderboard probes; not verifiable here)",
+   "C3": 0.0,
+   "pi_star": 0.0,
+   "pi_star_conservative": 0.0
+  }
+ },
+ "power": {
+  "method": "two-sided 95% Clopper-Pearson; power = P(lower bound > pi*); n80 = first n with power >= 0.80 at n and the next 10 sizes",
+  "nmax": 20000,
+  "scenarios": {
+   "B1_weak_all": {
+    "pi_star": 0.2413889600379554,
+    "grid": {
+     "pi1=0.10": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.15": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.20": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.001
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.25": {
+      "n80_insertions": 19800,
+      "identities_needed": {
+       "c=0.05": 396000,
+       "c=0.10": 198000,
+       "c=0.15": 132000,
+       "c=0.20": 99000
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.04
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.047
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.057
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.068
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.037
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.043
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.054
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.059
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.04
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.051
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.06
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.062
+        }
+       }
+      },
+      "kmin_at_n80": 4899
+     },
+     "pi1=0.30": {
+      "n80_insertions": 474,
+      "identities_needed": {
+       "c=0.05": 9480,
+       "c=0.10": 4740,
+       "c=0.15": 3160,
+       "c=0.20": 2370
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.364
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.615
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.793
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.898
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.263
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.459
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.643
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.761
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.364
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.629
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.801
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.891
+        }
+       }
+      },
+      "kmin_at_n80": 134
+     },
+     "pi1=0.35": {
+      "n80_insertions": 147,
+      "identities_needed": {
+       "c=0.05": 2940,
+       "c=0.10": 1470,
+       "c=0.15": 980,
+       "c=0.20": 735
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.834
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.984
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.999
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.673
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.921
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.987
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.998
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.834
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.985
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.999
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 47
+     },
+     "pi1=0.50": {
+      "n80_insertions": 30,
+      "identities_needed": {
+       "c=0.05": 600,
+       "c=0.10": 300,
+       "c=0.15": 200,
+       "c=0.20": 150
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 13
+     }
+    }
+   },
+   "B1_weak_all_v1_not_inserted": {
+    "pi_star": 0.13432865238892402,
+    "grid": {
+     "pi1=0.10": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.15": {
+      "n80_insertions": 3991,
+      "identities_needed": {
+       "c=0.05": 79820,
+       "c=0.10": 39910,
+       "c=0.15": 26607,
+       "c=0.20": 19955
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.068
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.1
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.14
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.193
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.048
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.086
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.109
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.151
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.068
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.104
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.144
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.202
+        }
+       }
+      },
+      "kmin_at_n80": 580
+     },
+     "pi1=0.20": {
+      "n80_insertions": 271,
+      "identities_needed": {
+       "c=0.05": 5420,
+       "c=0.10": 2710,
+       "c=0.15": 1807,
+       "c=0.20": 1355
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.565
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.846
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.958
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.991
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.384
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.702
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.859
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.947
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.565
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.853
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.96
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.992
+        }
+       }
+      },
+      "kmin_at_n80": 49
+     },
+     "pi1=0.25": {
+      "n80_insertions": 97,
+      "identities_needed": {
+       "c=0.05": 1940,
+       "c=0.10": 970,
+       "c=0.15": 647,
+       "c=0.20": 485
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.947
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.999
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.819
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.986
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.999
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.947
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.999
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 21
+     },
+     "pi1=0.30": {
+      "n80_insertions": 51,
+      "identities_needed": {
+       "c=0.05": 1020,
+       "c=0.10": 510,
+       "c=0.15": 340,
+       "c=0.20": 255
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.998
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.978
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.998
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 13
+     },
+     "pi1=0.35": {
+      "n80_insertions": 34,
+      "identities_needed": {
+       "c=0.05": 680,
+       "c=0.10": 340,
+       "c=0.15": 227,
+       "c=0.20": 170
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.999
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 10
+     },
+     "pi1=0.50": {
+      "n80_insertions": 15,
+      "identities_needed": {
+       "c=0.05": 300,
+       "c=0.10": 150,
+       "c=0.15": 100,
+       "c=0.20": 75
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 6
+     }
+    }
+   },
+   "B2_weak_np": {
+    "pi_star": 1.4324779387279385,
+    "grid": {
+     "pi1=0.10": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.15": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.20": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.25": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.30": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.35": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.50": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     }
+    }
+   },
+   "B2_weak_np_v1_not_inserted": {
+    "pi_star": 0.5696699134199134,
+    "grid": {
+     "pi1=0.10": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.15": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.20": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.25": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.30": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.35": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.50": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     }
+    }
+   },
+   "B2_weak_np_ci_upper": {
+    "pi_star": 6.057130369630368,
+    "grid": {
+     "pi1=0.10": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.15": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.20": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.25": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.30": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.35": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     },
+     "pi1=0.50": {
+      "n80_insertions": null,
+      "identities_needed": {
+       "c=0.05": null,
+       "c=0.10": null,
+       "c=0.15": null,
+       "c=0.20": null
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 0.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 0.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 0.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 0.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 0.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 0.0
+        }
+       }
+      },
+      "kmin_at_n80": null
+     }
+    }
+   },
+   "B3_test_claim": {
+    "pi_star": 0.0,
+    "grid": {
+     "pi1=0.10": {
+      "n80_insertions": 16,
+      "identities_needed": {
+       "c=0.05": 320,
+       "c=0.10": 160,
+       "c=0.15": 107,
+       "c=0.20": 80
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 1
+     },
+     "pi1=0.15": {
+      "n80_insertions": 10,
+      "identities_needed": {
+       "c=0.05": 200,
+       "c=0.10": 100,
+       "c=0.15": 67,
+       "c=0.20": 50
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 1
+     },
+     "pi1=0.20": {
+      "n80_insertions": 8,
+      "identities_needed": {
+       "c=0.05": 160,
+       "c=0.10": 80,
+       "c=0.15": 54,
+       "c=0.20": 40
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 1
+     },
+     "pi1=0.25": {
+      "n80_insertions": 6,
+      "identities_needed": {
+       "c=0.05": 120,
+       "c=0.10": 60,
+       "c=0.15": 40,
+       "c=0.20": 30
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 1
+     },
+     "pi1=0.30": {
+      "n80_insertions": 5,
+      "identities_needed": {
+       "c=0.05": 100,
+       "c=0.10": 50,
+       "c=0.15": 34,
+       "c=0.20": 25
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 1
+     },
+     "pi1=0.35": {
+      "n80_insertions": 4,
+      "identities_needed": {
+       "c=0.05": 80,
+       "c=0.10": 40,
+       "c=0.15": 27,
+       "c=0.20": 20
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 1
+     },
+     "pi1=0.50": {
+      "n80_insertions": 3,
+      "identities_needed": {
+       "c=0.05": 60,
+       "c=0.10": 30,
+       "c=0.15": 20,
+       "c=0.20": 15
+      },
+      "power_with_available": {
+       "P1": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 303,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 455,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 606,
+         "power": 1.0
+        }
+       },
+       "P1_strict": {
+        "c=0.05": {
+         "n_insertions": 102,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 203,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 305,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 407,
+         "power": 1.0
+        }
+       },
+       "P1_plus_T_plus_X": {
+        "c=0.05": {
+         "n_insertions": 152,
+         "power": 1.0
+        },
+        "c=0.10": {
+         "n_insertions": 304,
+         "power": 1.0
+        },
+        "c=0.15": {
+         "n_insertions": 456,
+         "power": 1.0
+        },
+        "c=0.20": {
+         "n_insertions": 608,
+         "power": 1.0
+        }
+       }
+      },
+      "kmin_at_n80": 1
+     }
+    }
+   }
+  }
+ },
+ "available": {
+  "P1": 3032,
+  "P1_strict": 2034,
+  "P1_plus_T_plus_X": 3042
+ }
+}

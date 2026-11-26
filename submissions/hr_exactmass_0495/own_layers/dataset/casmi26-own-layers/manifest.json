@@ -1,0 +1,45 @@
+{
+ "format": 1,
+ "dataset": "jarturo/casmi26-own-layers",
+ "runner": {
+  "file": "own_layers_runner.py",
+  "sha256": "760f73c4874ef64f3a9969c8a019036d25dd75bd95d6e047460f1853fb5d38ef"
+ },
+ "modules": [
+  {
+   "name": "gen",
+   "file": "gen.py",
+   "sha256": "37ffd6d54eab7370bd885b86cebb269dca22c7fac6e95a617053aaf5ee066d2f",
+   "bytes": 181027,
+   "budget_s": 8100.0,
+   "end_h": 8.5,
+   "min_s": 600.0,
+   "leader": false,
+   "last": true,
+   "datasets": [
+    "jarturo/casmi26-mist-ft",
+    "kvswim/frigidckpts-casmi26",
+    "jarturo/casmi26-gen-insert"
+   ],
+   "source": {
+    "worker_sha256": "cf13d9dd4913a1ecf02ec83b6ce23f5dce0aef766d7df91fdd03a9dd0567a80f",
+    "len_trees_sha256": "0879d54b29af1585f5b37e5d18da8635448f175daeea7a97c0e4ebd75c050a34",
+    "body_sha256": "b028cd7d955520596c5b7835e96f6708578f0120c136643e016bfa6efaa712fa",
+    "params": [
+     [
+      "GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = 0.7, 32, 'sim', False, 0, None",
+      "GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = 0.7, 32, 'sim', False, 0, None"
+     ],
+     [
+      "GEN_BUDGET_S, GEN_DEADLINE_H = 7200, 8.0",
+      "GEN_BUDGET_S, GEN_DEADLINE_H = 7200, 8.25"
+     ],
+     [
+      "GEN_STRATUM = 'all'",
+      "GEN_STRATUM = 'restpos'"
+     ]
+    ]
+   }
+  }
+ ]
+}

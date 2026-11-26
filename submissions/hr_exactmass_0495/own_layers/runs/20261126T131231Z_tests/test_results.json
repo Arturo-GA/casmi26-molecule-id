@@ -1,0 +1,738 @@
+{
+ "summary": {
+  "passed": 102,
+  "total": 102,
+  "failed": [],
+  "seconds": 12.3,
+  "loader_sizes": {
+   "OL_RUN=None": {
+    "source_utf8": 1876,
+    "cell_json": 2004,
+    "notebook_delta": 2006
+   },
+   "OL_RUN=['gen']": {
+    "source_utf8": 1879,
+    "cell_json": 2007,
+    "notebook_delta": 2009
+   }
+  },
+  "platform": "win32",
+  "python": "3.12.15"
+ },
+ "checks": [
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "final submission = genlike(swap23(ins2(initial)))",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "copy before each module = state before it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "report: manifest order, all ok",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('swap23', 'ok'), ('genlike', 'ok')]"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "report: lists changed 2/5/1",
+   "ok": true,
+   "detail": "[2, 5, 1]"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "report: rerun flag",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "module sees IS_RERUN of the notebook",
+   "ok": true,
+   "detail": "{'IS_RERUN': False, 'NB_T0': 1795698751.9501364, 'OL_DEADLINE': 1795698811.979, 'cwd': 'C:\\\\Users\\\\Arturo\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\eb800354dc7f5661\\\\bdeb9e28-9b75-4666-9d53-2a188cb062a0\\\\scratchpad\\\\e5\\\\tests_20261126T131231Z\\\\success_commit\\\\working'}"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "module sees NB_T0 of the notebook (exact)",
+   "ok": true,
+   "detail": "(1795698751.9501364, 1795698751.9501364)"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "OL_DEADLINE = start + cap (+-5 s)",
+   "ok": true,
+   "detail": "(1795698811.979, 60.0)"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "module cwd = working directory",
+   "ok": true,
+   "detail": "C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\eb800354dc7f5661\\bdeb9e28-9b75-4666-9d53-2a188cb062a0\\scratchpad\\e5\\tests_20261126T131231Z\\success_commit\\working"
+  },
+  {
+   "case": "success",
+   "mode": "commit",
+   "check": "no loader error file",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "final submission = genlike(swap23(ins2(initial)))",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "copy before each module = state before it",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "report: manifest order, all ok",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('swap23', 'ok'), ('genlike', 'ok')]"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "report: lists changed 2/5/1",
+   "ok": true,
+   "detail": "[2, 5, 1]"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "report: rerun flag",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "module sees IS_RERUN of the notebook",
+   "ok": true,
+   "detail": "{'IS_RERUN': True, 'NB_T0': 1795698752.8963766, 'OL_DEADLINE': 1795698812.91, 'cwd': 'C:\\\\Users\\\\Arturo\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\eb800354dc7f5661\\\\bdeb9e28-9b75-4666-9d53-2a188cb062a0\\\\scratchpad\\\\e5\\\\tests_20261126T131231Z\\\\success_rerun\\\\working'}"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "module sees NB_T0 of the notebook (exact)",
+   "ok": true,
+   "detail": "(1795698752.8963766, 1795698752.8963766)"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "OL_DEADLINE = start + cap (+-5 s)",
+   "ok": true,
+   "detail": "(1795698812.91, 60.0)"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "module cwd = working directory",
+   "ok": true,
+   "detail": "C:\\Users\\Arturo\\AppData\\Local\\Temp\\claude\\eb800354dc7f5661\\bdeb9e28-9b75-4666-9d53-2a188cb062a0\\scratchpad\\e5\\tests_20261126T131231Z\\success_rerun\\working"
+  },
+  {
+   "case": "success",
+   "mode": "rerun",
+   "check": "no loader error file",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "failure",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['boom']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['boom']\")"
+  },
+  {
+   "case": "failure",
+   "mode": "commit",
+   "check": "boom failed, the others ok",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('boom', 'failed'), ('swap23', 'ok')]"
+  },
+  {
+   "case": "failure",
+   "mode": "commit",
+   "check": "boom: exit code 1, restored",
+   "ok": true,
+   "detail": "{'name': 'boom', 'file': 'boom.py', 'sha256': '94e404a83c4d2cd6', 'cap_s': 60.0, 'exit_code': 1, 'status': 'failed', 'error': 'AssertionError: module exited with code 1', 'restored': True, 'seconds': 0.1}"
+  },
+  {
+   "case": "failure",
+   "mode": "commit",
+   "check": "the module after it still ran on the restored file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "failure",
+   "mode": "commit",
+   "check": "copy before swap23 = byte-for-byte state before boom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "failure",
+   "mode": "commit",
+   "check": "module log kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "failure",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "failure",
+   "mode": "rerun",
+   "check": "boom failed, the others ok",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('boom', 'failed'), ('swap23', 'ok')]"
+  },
+  {
+   "case": "failure",
+   "mode": "rerun",
+   "check": "boom: exit code 1, restored",
+   "ok": true,
+   "detail": "{'name': 'boom', 'file': 'boom.py', 'sha256': '94e404a83c4d2cd6', 'cap_s': 60.0, 'exit_code': 1, 'status': 'failed', 'error': 'AssertionError: module exited with code 1', 'restored': True, 'seconds': 0.1}"
+  },
+  {
+   "case": "failure",
+   "mode": "rerun",
+   "check": "the module after it still ran on the restored file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "failure",
+   "mode": "rerun",
+   "check": "copy before swap23 = byte-for-byte state before boom",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "failure",
+   "mode": "rerun",
+   "check": "module log kept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "manifest_sha",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['loader']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['loader']\")"
+  },
+  {
+   "case": "manifest_sha",
+   "mode": "commit",
+   "check": "nothing ran, submission unchanged byte for byte",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "manifest_sha",
+   "mode": "commit",
+   "check": "loader error recorded (JSON)",
+   "ok": true,
+   "detail": "{'rerun': False, 'loader_error': \"AssertionError('pinned manifest.json not found')\", 'restored': True}"
+  },
+  {
+   "case": "manifest_sha",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "manifest_sha",
+   "mode": "rerun",
+   "check": "nothing ran, submission unchanged byte for byte",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "manifest_sha",
+   "mode": "rerun",
+   "check": "loader error recorded (JSON)",
+   "ok": true,
+   "detail": "{'rerun': True, 'loader_error': \"AssertionError('pinned manifest.json not found')\", 'restored': True}"
+  },
+  {
+   "case": "module_sha",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['swap23']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['swap23']\")"
+  },
+  {
+   "case": "module_sha",
+   "mode": "commit",
+   "check": "swap23 not executed, ins2 kept",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('swap23', 'failed')]"
+  },
+  {
+   "case": "module_sha",
+   "mode": "commit",
+   "check": "error names the sha256",
+   "ok": true,
+   "detail": "{'name': 'swap23', 'file': 'swap23.py', 'sha256': '5b577400b466d667', 'status': 'failed', 'error': 'AssertionError: module file differs from its sha256 in the manifest', 'restored': True, 'seconds': 0.0}"
+  },
+  {
+   "case": "module_sha",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "module_sha",
+   "mode": "rerun",
+   "check": "swap23 not executed, ins2 kept",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('swap23', 'failed')]"
+  },
+  {
+   "case": "module_sha",
+   "mode": "rerun",
+   "check": "error names the sha256",
+   "ok": true,
+   "detail": "{'name': 'swap23', 'file': 'swap23.py', 'sha256': '5b577400b466d667', 'status': 'failed', 'error': 'AssertionError: module file differs from its sha256 in the manifest', 'restored': True, 'seconds': 0.0}"
+  },
+  {
+   "case": "runner_sha",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['loader']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['loader']\")"
+  },
+  {
+   "case": "runner_sha",
+   "mode": "commit",
+   "check": "nothing ran, submission unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "runner_sha",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "runner_sha",
+   "mode": "rerun",
+   "check": "nothing ran, submission unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "no_manifest",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['loader']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['loader']\")"
+  },
+  {
+   "case": "no_manifest",
+   "mode": "commit",
+   "check": "nothing ran, submission unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "no_manifest",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "no_manifest",
+   "mode": "rerun",
+   "check": "nothing ran, submission unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "time_cap",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['sleepy']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['sleepy']\")"
+  },
+  {
+   "case": "time_cap",
+   "mode": "commit",
+   "check": "sleepy stopped at the cap (<= 2 s + 3 s start/kill margin), restored",
+   "ok": true,
+   "detail": "{'name': 'sleepy', 'file': 'sleepy.py', 'sha256': '71ce8a88f8ddaf5e', 'cap_s': 2.0, 'timed_out': True, 'status': 'failed', 'error': 'TimeoutError: time cap of 2 s reached, module stopped', 'restored': True, 'seconds': 2.0}"
+  },
+  {
+   "case": "time_cap",
+   "mode": "commit",
+   "check": "ins2 ran after it on the restored file",
+   "ok": true,
+   "detail": "[('sleepy', 'failed'), ('ins2', 'ok')]"
+  },
+  {
+   "case": "time_cap",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "time_cap",
+   "mode": "rerun",
+   "check": "sleepy stopped at the cap (<= 2 s + 3 s start/kill margin), restored",
+   "ok": true,
+   "detail": "{'name': 'sleepy', 'file': 'sleepy.py', 'sha256': '71ce8a88f8ddaf5e', 'cap_s': 2.0, 'timed_out': True, 'status': 'failed', 'error': 'TimeoutError: time cap of 2 s reached, module stopped', 'restored': True, 'seconds': 2.0}"
+  },
+  {
+   "case": "time_cap",
+   "mode": "rerun",
+   "check": "ins2 ran after it on the restored file",
+   "ok": true,
+   "detail": "[('sleepy', 'failed'), ('ins2', 'ok')]"
+  },
+  {
+   "case": "no_time",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['ins2']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['ins2']\")"
+  },
+  {
+   "case": "no_time",
+   "mode": "commit",
+   "check": "ins2 did not start, swap23 ran",
+   "ok": true,
+   "detail": "[('ins2', 'failed'), ('swap23', 'ok')]"
+  },
+  {
+   "case": "no_time",
+   "mode": "commit",
+   "check": "error 'no time left'",
+   "ok": true,
+   "detail": "{'name': 'ins2', 'file': 'ins2.py', 'sha256': '46135c3b682c7de3', 'cap_s': -0.0, 'status': 'failed', 'error': 'AssertionError: no time left: cap -0 s < min_s 30.0', 'restored': True, 'seconds': 0.0}"
+  },
+  {
+   "case": "no_time",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "no_time",
+   "mode": "rerun",
+   "check": "ins2 did not start, swap23 ran",
+   "ok": true,
+   "detail": "[('ins2', 'failed'), ('swap23', 'ok')]"
+  },
+  {
+   "case": "no_time",
+   "mode": "rerun",
+   "check": "error 'no time left'",
+   "ok": true,
+   "detail": "{'name': 'ins2', 'file': 'ins2.py', 'sha256': '46135c3b682c7de3', 'cap_s': -0.0, 'status': 'failed', 'error': 'AssertionError: no time left: cap -0 s < min_s 30.0', 'restored': True, 'seconds': 0.0}"
+  },
+  {
+   "case": "validator",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['lead', 'ids', 'l26']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['lead', 'ids', 'l26']\")"
+  },
+  {
+   "case": "validator",
+   "mode": "commit",
+   "check": "lead/ids/l26 rejected, lead_ok accepted",
+   "ok": true,
+   "detail": "[('lead', 'failed'), ('ids', 'failed'), ('l26', 'failed'), ('lead_ok', 'ok')]"
+  },
+  {
+   "case": "validator",
+   "mode": "commit",
+   "check": "errors: leader changed / molecule ids changed / 26 candidates",
+   "ok": true,
+   "detail": "['AssertionError: m2: leader changed', 'AssertionError: molecule ids changed (rows, order or values)', 'AssertionError: m3: 26 candidates']"
+  },
+  {
+   "case": "validator",
+   "mode": "commit",
+   "check": "final = lead_ok(initial): each rejected module restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "validator",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "validator",
+   "mode": "rerun",
+   "check": "lead/ids/l26 rejected, lead_ok accepted",
+   "ok": true,
+   "detail": "[('lead', 'failed'), ('ids', 'failed'), ('l26', 'failed'), ('lead_ok', 'ok')]"
+  },
+  {
+   "case": "validator",
+   "mode": "rerun",
+   "check": "errors: leader changed / molecule ids changed / 26 candidates",
+   "ok": true,
+   "detail": "['AssertionError: m2: leader changed', 'AssertionError: molecule ids changed (rows, order or values)', 'AssertionError: m3: 26 candidates']"
+  },
+  {
+   "case": "validator",
+   "mode": "rerun",
+   "check": "final = lead_ok(initial): each rejected module restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "select_subset",
+   "mode": "commit",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "select_subset",
+   "mode": "commit",
+   "check": "only swap23 ran",
+   "ok": true,
+   "detail": "[('swap23', 'ok')]"
+  },
+  {
+   "case": "select_order",
+   "mode": "commit",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "select_order",
+   "mode": "commit",
+   "check": "manifest order, not OL_RUN order (GEN last)",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('genlike', 'ok')]"
+  },
+  {
+   "case": "select_unknown",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['manifest']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['manifest']\")"
+  },
+  {
+   "case": "select_unknown",
+   "mode": "commit",
+   "check": "nothing ran, submission unchanged",
+   "ok": true,
+   "detail": "selected modules not in the manifest: ['nope']"
+  },
+  {
+   "case": "select_subset",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "select_subset",
+   "mode": "rerun",
+   "check": "only swap23 ran",
+   "ok": true,
+   "detail": "[('swap23', 'ok')]"
+  },
+  {
+   "case": "select_order",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "select_order",
+   "mode": "rerun",
+   "check": "manifest order, not OL_RUN order (GEN last)",
+   "ok": true,
+   "detail": "[('ins2', 'ok'), ('genlike', 'ok')]"
+  },
+  {
+   "case": "select_unknown",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "select_unknown",
+   "mode": "rerun",
+   "check": "nothing ran, submission unchanged",
+   "ok": true,
+   "detail": "selected modules not in the manifest: ['nope']"
+  },
+  {
+   "case": "env_rerun",
+   "mode": "commit",
+   "check": "cell does not raise (rerun)",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "env_rerun",
+   "mode": "commit",
+   "check": "module sees IS_RERUN=True",
+   "ok": true,
+   "detail": "{'IS_RERUN': True, 'NB_T0': 1795698759.993435, 'OL_DEADLINE': 1795698820.01, 'cwd': 'C:\\\\Users\\\\Arturo\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\eb800354dc7f5661\\\\bdeb9e28-9b75-4666-9d53-2a188cb062a0\\\\scratchpad\\\\e5\\\\tests_20261126T131231Z\\\\env_rerun_commit\\\\working'}"
+  },
+  {
+   "case": "env_rerun",
+   "mode": "commit",
+   "check": "restored",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "gen_not_last",
+   "mode": "build",
+   "check": "build_dataset.py refuses",
+   "ok": true,
+   "detail": "a module marked last (GEN) must be the last one of the manifest"
+  },
+  {
+   "case": "gen_not_last",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['manifest']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['manifest']\")"
+  },
+  {
+   "case": "gen_not_last",
+   "mode": "commit",
+   "check": "runner refuses a hand-made manifest, nothing ran",
+   "ok": true,
+   "detail": "a module marked last (GEN) is not the last one selected"
+  },
+  {
+   "case": "gen_not_last",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "gen_not_last",
+   "mode": "rerun",
+   "check": "runner refuses a hand-made manifest, nothing ran",
+   "ok": true,
+   "detail": "a module marked last (GEN) is not the last one selected"
+  },
+  {
+   "case": "no_submission",
+   "mode": "commit",
+   "check": "cell raises RuntimeError naming ['loader']",
+   "ok": true,
+   "detail": "RuntimeError(\"OWN_LAYERS failed: ['loader']\")"
+  },
+  {
+   "case": "no_submission",
+   "mode": "commit",
+   "check": "nothing ran, no file created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "no_submission",
+   "mode": "rerun",
+   "check": "cell does not raise",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "case": "no_submission",
+   "mode": "rerun",
+   "check": "nothing ran, no file created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "determinism",
+   "mode": "build",
+   "check": "same spec -> same manifest sha256 and same files",
+   "ok": true,
+   "detail": "('6f0dc764281f200ab839bf930ebddc057479ed25174eb8aa8cedc467143dd710', '6f0dc764281f200ab839bf930ebddc057479ed25174eb8aa8cedc467143dd710')"
+  },
+  {
+   "case": "determinism",
+   "mode": "build",
+   "check": "--check finds no difference",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "case": "time_cap",
+   "mode": "commit",
+   "check": "sleepy process was killed (no late marker)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "case": "time_cap",
+   "mode": "rerun",
+   "check": "sleepy process was killed (no late marker)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

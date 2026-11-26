@@ -1,0 +1,123 @@
+E3 / GEN v2 - censo del panel P1 para la compuerta del segundo hueco (docs/SIGUIENTES_EXPERIMENTOS_20261125.md, E3)
+Protocolo escrito el 2026-11-26 a las 02:00 UTC (25-nov 21:00 Peru), ANTES de escribir y correr el censo.
+Lo unico mirado antes: esquemas y conteos ya publicados en el repo (RESULTS de mist_ft, frigid_bench, gen_insert,
+census.json y merged_view.json de research/senales_complementarias_20261124/ronda2/acquisition_and_compute). Ningun
+conteo de este censo se ha calculado todavia.
+
+POR QUE
+ GEN v1 (FRIGID con la huella de M050, compuerta 0,7, puesto 2, grupo debil) esta en la pila. GEN v2 anade un segundo
+ hueco: la estructura que genera FRIGID con la huella del afinado completo M, en el puesto 3. La compuerta de E3 pide
+ que la precision de ese segundo hueco supere el equilibrio del puesto 3 en productos naturales (PN) que ningun
+ codificador vio. Hoy solo hay 22 PN no vistos (timsTOF, ejemplos del anfitrion): dan 1-3 aciertos segun la tirada
+ (gen_insert RESULTS 7). Hace falta un panel P1 mas grande y saber cuantas identidades necesita.
+
+PREGUNTAS
+ 1. Cuantas identidades de PN de train cumplen todas las condiciones de P1 (abajo), por biblioteca, y como son:
+    aductos, polaridades, espectros por molecula, instrumento, atomos pesados (GEN actua hasta 30)?
+ 2. Hay datos para saber si la formula del lider seria la verdadera? (No hay listas de la base 0,509 para estas
+    identidades; se calcula un proxy con el pool publico y se citan las medidas de R10b.)
+ 3. Cual es el equilibrio del puesto 3 y cuantas identidades hacen falta para que la compuerta tenga potencia: que el
+    limite inferior del IC95 de la precision del segundo hueco pueda quedar por encima del equilibrio?
+ 4. Plan y coste de la corrida de la compuerta (FRIGID en GPU). No se lanza.
+
+DATOS (solo lectura; ningun peso de modelo; sin red ni Kaggle)
+ - data/train.parquet: solo columnas de metadatos (biblioteca, claves, SMILES normalizado, formula, polaridad,
+   instrumento, aducto, precursor, error de precursor, numero de picos). Sin picos.
+ - Claves: experiments/b0_e00_metric_key/results/metric_keys.parquet (inchikey14 oficial, plain_key, metric_key).
+ - MassSpecGym (exposicion del preentrenamiento publico de MIST, mist_msg_aug, y de las filas MSG del afinado):
+     a) experiments/r10_r8_confirmation_0479_gpu/cache/msg_excluded_keys.json (28.895 claves de MassSpecGym.tsv; la
+        lista que excluyo R10b);
+     b) experiments/frigid_bench_20261123/results/mist/mist_ref_keys.parquet (claves de las etiquetas que usa MIST:
+        msg train/val/test; canopus = NPLIB1). Se excluye la union, todas las particiones.
+ - NPLIB1 (canopus, todas las particiones): se excluye tambien, como en R10b (ninguna en MassSpecGym ni NPLIB1).
+ - Afinado de MIST (M y M050 = mezcla 0,5 de Z y M): experiments/mist_ft_20261123/payload/mist_slim.parquet
+   (columnas ik14, smiles, fold, lib). Visto = pliegues train o val (val elige el punto final). M050 hereda ademas lo
+   que vio Z (MassSpecGym), ya cubierto arriba.
+ - PN: research/external/pubchem_popularity_prior/pool_popularity.csv. Regla del repo (experiments/
+   r10b_external_np_0501/census.py, funcion annotate): PN = marca COCONUT o LOTUS. PN estricto = marca LOTUS (con
+   organismo documentado). Reino del organismo: research/external/np_knowledge_table/lotus_structure_genus.parquet.
+ - Modelo de longitud de FRIGID: experiments/frigid_bench_20261123/payload/len_train_smiles.txt (solo marca).
+ - Equilibrio: panel R10b (experiments/r10b_external_np_0501: listas finales de la base 0,501, etiquetas) via los
+   archivos privados de experiments/gen_insert_20261123 (lists_R, formulas_R) y el grupo debil definido como en
+   experiments/gen_insert_20261123/weak_group_r10b.py.
+
+DEFINICIONES (fijadas aqui)
+ Identidad = inchikey14 oficial de train. Contra cada lista de exposicion se compara por tres claves (oficial,
+ plain_key, metric_key); basta una coincidencia para excluir.
+ Espectro elegible = modo positivo, aducto de los diez del test que MIST representa ([M+H]+, [M+Na]+, [M+K]+,
+ [M+NH4]+, [M-H2O+H]+, [M-2H2O+H]+), |error de precursor| <= 10 ppm y finito, >= 5 picos.
+ Estructura elegible = un fragmento, carga formal 0, todos los elementos en el vocabulario de MIST (mist_lite.py:
+ C H As B Br Cl Co F Fe I K N Na O P S Se Si), 8 a 30 atomos pesados. Las de mas de 30 se cuentan aparte.
+ P1 (principal) = identidades con PN, fuera de MassSpecGym y NPLIB1, no vistas por el afinado, estructura elegible y
+ al menos un espectro elegible en una biblioteca que no sea enveda-180 ni enveda-np-examples.
+ Estratos aparte (no suman a P1): T = enveda-180 con PN, no vistas por el afinado (pliegue test o ausentes de
+ mist_slim), fuera de MSG/NPLIB1, con espectros timsTOF elegibles; X = enveda-np-examples con esas condiciones (los
+ ~22 ya observados en frigid_bench/gen_insert).
+ Marcas que NO excluyen en P1 (sirven para estratificar o para un P1 estricto): andamio de Murcko visto en el afinado;
+ vecina mas cercana en MassSpecGym train (Tanimoto Morgan r2 4096; <0,5 / 0,5-0,7 / >=0,7, como mist_seen.py); vecina
+ mas cercana en el entrenamiento del afinado; SMILES presente en el modelo de longitud. P1 estricto = P1 sin andamio
+ visto y con vecina MSG < 0,7.
+ Mitad (calibracion/confirmacion) = hash blake2b del andamio (la funcion H de mist_ft/prep_local.py) modulo 2. Orden
+ de submuestreo = hash blake2b de 'P1-20261126:' + inchikey14 (si la corrida usa N < P1, toma las N primeras).
+
+PROXY DE LA FORMULA DEL LIDER (pregunta 2)
+ Ventana de +-10 ppm alrededor de la masa monoisotopica neutra verdadera en el pool publico (pool_popularity.csv:
+ estructuras de train + COCONUT), quitando la propia respuesta (sus tres claves): numero de formulas distintas; si la
+ verdadera es la unica (todo lider de la ventana la tendria); si hay otra estructura con la formula verdadera
+ (isomeros en el pool); F_pop = formula de la estructura mas documentada (log1p_substances + log1p_pubmed) de la
+ ventana sin la respuesta, y si coincide con la verdadera. No es el lider de la base (que usa espectros, PubChem y la
+ VT). Referencias medidas en R10b: formula del lider = verdadera en 76,2 % (faltantes reales) y 79,2 % (clase 3
+ simulada).
+
+EQUILIBRIO DEL PUESTO 3 (pregunta 3)
+ Un acierto del segundo hueco solo puede ocurrir en una lista sin la respuesta (si estuviera, la generada seria un
+ duplicado y no se inserta) y vale 1/3. Una insercion en una lista con la respuesta en el puesto r cuesta
+ d(r) = 1/r - 1/(r+1) para 3 <= r <= 24, 1/25 para r = 25, 0 para r = 1, 2. Variante «v1 ya inserto en el 2»: la
+ respuesta del puesto original r esta en r+1 y cuesta 1/(r+1) - 1/(r+2) (1/25 si r+1 = 25; 0 si r = 25).
+ Con tasa de insercion igual en listas con y sin respuesta (rho = 1), el equilibrio de la precision medida en la clase
+ 3 (la que mide P1) es  pi* = 3 * rho * C3 / P_aus,  con C3 = media de d(r) por lista del grupo debil y P_aus = fraccion
+ de listas del grupo debil sin la respuesta. Se informa tambien el equilibrio «global» de docs/ARCHITECTURES.md,
+ C3 / (1/3 + C3), que mide la precision sobre todas las inserciones (no es comparable con P1).
+ Escenarios: B1 = grupo debil de R10b (todas); B2 = grupo debil de R10b, solo PN anotados; B3 = lo que el autor de la
+ base mide en el test (en el grupo debil la respuesta esta primera o falta): pi* = 0. IC95 por bootstrap de listas.
+ Principal para la potencia: B2, con la mayor de las dos variantes (conservador).
+
+POTENCIA (pregunta 3)
+ IC95 exacto de Clopper-Pearson (bilateral). Para n inserciones del segundo hueco y precision verdadera pi1:
+ potencia = P(limite inferior > pi*). n80 = menor n con potencia >= 0,80 en n y en los 10 tamanos siguientes.
+ Identidades necesarias = n80 / c, con c = fraccion de identidades de P1 con insercion del segundo hueco (la generada
+ por M pasa 0,7 y es distinta de la de v1).
+ Rejilla: pi1 en {0,10; 0,15; 0,20; 0,25; 0,30; 0,35; 0,50}; c en {0,05; 0,10; 0,15; 0,20}.
+ Escenario principal fijado AHORA: pi1 = 0,25 y c = 0,10. Motivo: con compuerta 0,7, M acerto 33 de 94 en E (timsTOF,
+ cribado) y 1 de 3 en los 22 PN no vistos; se rebaja porque en PN fuera de MassSpecGym la huella de M es peor que la
+ de M050 (Tanimoto 0,455 frente a 0,534) y porque el segundo hueco solo cuenta lo distinto de v1. c: M paso la
+ compuerta en 3 de 22 PN no vistos (13,6 %) y en 94 de 400 listas de E (23,5 %), menos el solape con v1.
+ Se informa tambien la potencia que daria el P1 alcanzable entero en cada escenario.
+
+CRITERIO (del censo)
+ P1 basta si el panel principal alcanzable tiene al menos las identidades que pide el escenario principal (B2,
+ pi1 0,25, c 0,10). Si no basta, se informa la potencia alcanzable y las ampliaciones posibles (mas de 30 atomos, PN
+ tambien por NPAtlas, espectros sin el filtro de calidad, estratos T y X, NPLIB1 dentro) con lo que cada una cuesta en
+ limpieza. El censo no decide la compuerta: solo dimensiona la corrida.
+ (Correccion antes de correr nada, 02:05 UTC: la primera redaccion decia «PN solo COCONUT», que no amplia nada porque
+ COCONUT ya esta dentro de la regla principal; se cambia por «PN tambien por NPAtlas» y se anade el filtro de calidad.)
+
+SALIDAS
+ results/census.json (embudo por biblioteca y conteos), results/power.json (equilibrio y rejilla de potencia),
+ results/p1_keys.csv (claves y metadatos pequenos de P1, T y X; sin SMILES ni espectros), results/p1_candidates.parquet
+ (todas las candidatas con sus marcas; binario local), runs/<UTC>/run.json y execution.log. No se usa
+ tools/run_experiment.py porque escribe en experiments/runs_ledger.jsonl (archivo existente): el registro de la
+ corrida queda dentro de esta carpeta.
+
+PRESUPUESTO
+ CPU local, un hilo, sin GPU, sin red, sin Kaggle, ningun peso de modelo. Estimado 5-15 min; si pasa de 20 min se
+ corta y se informa.
+
+LIMITES CONOCIDOS
+ - P1 no es timsTOF (salvo T y X): mide la quimica de PN, no el instrumento del test.
+ - Son estructuras publicas (estan en COCONUT/LOTUS): FRIGID se preentreno con ~230 M de estructuras y la clase 3
+   simulada infla los aciertos (R10b: 14,9 % donde la tuberia ya acertaba frente a 2,5 % donde la respuesta falta de
+   verdad). La precision de P1 sera una cota optimista para la clase 3 real.
+ - Los espectros simulados (~4 M) del preentrenamiento de mist_msg_aug no tienen lista local: no se pueden excluir.
+ - Sin listas de la base para P1: el lider y su formula solo por proxy.
+ - El equilibrio depende de rho y de la forma de la cola en el grupo debil del test, que no se observa.

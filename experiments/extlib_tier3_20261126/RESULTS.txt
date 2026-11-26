@@ -1,0 +1,188 @@
+E2 / EXTLIB-T3 - Nivel 3 de ExtLib (MassBank, coseno [c; 0,72)) como celda tardía: RESULTADOS
+Escrito el 2026-11-26 entre las 13:10 y las 13:30 UTC (08:10-08:30 hora de Perú). Autor: Claude (subagente del flujo, tarea E2).
+Esta sesión continúa el intento que se cortó por un error de red hacia las 02:10 UTC. No se tocaron PROTOCOL.txt (escrito a las
+02:01 UTC), la corrida de las 02:08 UTC ni sus resultados. No hizo falta corregir código ni volver a correr la regla.
+
+======================================================================================================================
+DECISIÓN: NO PASA, según el criterio preinscrito (PROTOCOL.txt, sin cambios). Se aparca en el libro de señales pequeñas.
+No hay celda candidata ni envío.
+======================================================================================================================
+ - Elección del corte (mitad de ELECCIÓN de R10b, 639 listas, regla principal). Suma del cambio emparejado de MRR por corte:
+   0,60: -0,0833 | 0,62: -0,0833 | 0,64: 0 | 0,66: 0 | 0,68: 0 | 0,70: 0.
+   Ningún corte da un cambio > 0, así que no hay corte (c* = ninguno). Por la cláusula "ELECCIÓN DEL CORTE" del protocolo,
+   la regla NO PASA.
+ - La conclusión no depende de esa cláusula. Con cualquiera de los seis cortes:
+   condición 1: FALLA. Hubo 0 inserciones nuevas correctas en la mitad de CONFIRMACIÓN, y se pedían >= 4.
+   condición 2: FALLA. La precisión fue 0 (en 0,70 no hubo disparos) y el cambio de MRR fue <= 0.
+   condición 3: se cumple. En enveda-180 hubo <= 0,50 disparos falsos por 100 moléculas, con un tope de 1,5.
+   condición 4: FALLA en 0,60-0,66, porque el estrato NP de R10b da un cambio negativo. En 0,68-0,70 se cumple.
+
+CORRIDA EVALUADA
+ runs/20261126T020840Z_main: 2026-11-26 02:08:40-02:09:37 UTC (25-nov 21:08-21:09 en Perú). Duró 56,8 s en CPU con 1 hilo y
+ sin GPU. Terminó con exit 0 (COMPLETE) y se lanzó una sola vez. Los sha256 de PROTOCOL.txt (71970e1f...), run.py (e0b199f7...)
+ y common_t3.py (53c933a2...) guardados en run.json coinciden con los archivos actuales: nada cambió después de correr. Los
+ sha256 de las entradas están en metrics.json.
+
+COMPROBACIONES HECHAS HOY
+ 1. ¿La corrida aplica exactamente el criterio? Comparé run.py y common_t3.py con PROTOCOL.txt, punto por punto. Coinciden:
+    - Regla T3, puntos 1-7:
+      . filtros de picos de cell_29;
+      . referencias B1: ExtLib usa ExactMolWt(SMILES) + 1,007276·modo, más el arreglo de FIX3;
+      . ventana p_q·1e-5 + 0,002 en el mismo modo;
+      . coseno de cell_29 con >= 4 picos emparejados; en caso de empate gana la primera referencia en orden;
+      . dominio: mejor < 0,72 y library_max < 0,90; quedan fuera las 370 listas cuyos puestos 1-2 cambió ExtLib;
+      . veto de masa con la tabla de diez aductos;
+      . G1: niveles A y B de E180X, comparados por InChIKey14;
+      . G2: líder de otra lista;
+      . aplicación por clave de la métrica. Si la estructura ya está en 1-3, no se hace nada. Si está en 4-25, sube al 3.
+        Si no está, entra en el 3 y sale el 25. El líder y el puesto 2 no cambian.
+    - Partición: sha256('E2-T3-20261126|' + clave) mod 2 da 639/673 listas, con 113/109 del estrato NP, igual que el protocolo.
+    - Rejilla 0,60-0,70 y fórmula del equilibrio (C, G, p*).
+    - Elección del corte: el máximo de la suma en ELECCIÓN; a igualdad, el corte mayor; ninguno si el máximo es <= 0.
+    - Las cuatro condiciones.
+    - Paneles de train: convención oculta (positivos - 0,00054858 Da) y dominio = mejor < 0,72, que es la cota superior que
+      fija el protocolo.
+    No encontré errores: no hay run_v2.py ni corrida nueva.
+ 2. check_contracts.log: pasan 41 de 41 contratos (13,2 s). Cubren:
+    - las constantes de cell_29 y su coseno (300 pares al azar, diferencia máxima 0,0) y la tabla de aductos;
+    - el arreglo B1 de FIX3 y el orden de sus celdas (ExtLib < P5 < FR < APRIOR < UNIQ < NPX < E180X < VT < GEN);
+    - que P5, FR y APRIOR no tocan los puestos 1-2;
+    - la clave de la métrica, con 200 verdades de R10b;
+    - los cambios de ExtLib en R10b: 370, igual a promovidas + movidas al puesto 2 en sus auditorías;
+    - el puesto de la verdad: 0 de 1312 distintos de evaluation/per_query.csv;
+    - las 124.160 referencias B1 y los tamaños de E180X, iguales a la auditoría de la propia base.
+ 3. Recálculo propio con verify_recalc.py, un archivo nuevo. No importa common_t3.py ni run.py: vuelve a escribir la carga de
+    MassBank, el coseno (con numpy y lexsort en lugar de la lista de tuplas), la ventana, el veto, E180X, UNIQ, la partición,
+    la inserción, el MRR y el equilibrio. Solo usa tools/metric_key.py para las claves. Tardó 53,8 s en CPU y 671 de 671
+    cifras coinciden con la corrida (verify_recalc.json, verify_recalc.log). Entre ellas:
+    - el coseno de cada molécula: diferencia máxima 1,1e-16 en R10b y 0 en NP y en enveda-180;
+    - en las 1312 listas, el puesto de la verdad, la mitad y el dominio, y que el orden de submission.csv es el final_rank de
+      la evidencia;
+    - el equilibrio del puesto 3 (C, G, p* y número de listas) en las tres particiones;
+    - todas las cifras de R10b: 2 variantes × 6 cortes × 5 particiones. Por casilla: decisiones, nulos, efectivas, insertadas,
+      movidas, nuevas correctas, equivocadas, equivocadas con coste y suma del cambio de MRR;
+    - en NP y enveda-180, en los 12 casos: decisiones, correctas, equivocadas y falsos por cada 100 moléculas;
+    - el corte elegido (ninguno) y el censo del tramo 0,60-0,72 en los tres paneles.
+
+EQUILIBRIO DEL PUESTO 3 (listas finales de la base 0,501 en R10b)
+ mitad          listas   verdad fuera de 1-3   C (coste de un error)   G (ganancia de un acierto)   p*
+ ELECCIÓN          639          162                  0,00752                  0,25427              0,0287
+ CONFIRMACIÓN      673          183                  0,00696                  0,24982              0,0271
+ todas            1312          345                  0,00724                  0,25191              0,0279
+ Con p* de alrededor del 3 %, bastaba con acertar 1 de cada ~35 inserciones efectivas. El umbral no fue el problema: en R10b
+ no hubo ningún acierto.
+
+CIFRAS POR PANEL - REGLA PRINCIPAL (G1 + G2)
+ R10b. Cada casilla: decisiones / efectivas / nuevas correctas / equivocadas [con coste: verdad en 3-25] / suma del cambio de MRR.
+ Ejemplos NP y enveda-180: decisiones / correctas / equivocadas.
+ c     ELECCIÓN (639)            CONFIRMACIÓN (673)        estrato NP de R10b (222)  ejemplos NP (250)  enveda-180 (2.000)
+ 0,60  7/4/0/4[1] -0,0833        7/6/0/6[2] -0,0548        5/5/0/5[2] -0,0881        16/13/3 (81 %)     10/0/10 -> 0,50 por 100
+ 0,62  7/4/0/4[1] -0,0833        6/6/0/6[2] -0,0548        5/5/0/5[2] -0,0881        14/12/2 (86 %)      6/0/6  -> 0,30
+ 0,64  5/3/0/3[0]  0             6/6/0/6[2] -0,0548        4/4/0/4[1] -0,0048        10/9/1  (90 %)      4/0/4  -> 0,20
+ 0,66  3/2/0/2[0]  0             5/5/0/5[2] -0,0548        3/3/0/3[1] -0,0048         4/4/0  (100 %)     2/0/2  -> 0,10
+ 0,68  2/2/0/2[0]  0             3/3/0/3[1] -0,0500        2/2/0/2[0]  0              3/3/0  (100 %)     0      -> 0,00
+ 0,70  2/2/0/2[0]  0             0/0/0/0[0]  0             1/1/0/1[0]  0              2/2/0  (100 %)     0      -> 0,00
+ Todo R10b en 0,60: 14 decisiones, 10 efectivas (3 inserciones y 7 subidas), 0 correctas, suma -0,1381. Media por lista:
+ -0,000105, con IC95 por remuestreo [-0,00028; 0] (solo descriptivo).
+ Las 10 listas efectivas en 0,60 (r10b_effective_c0.60.csv) tienen todas una estructura distinta de la verdad:
+   - 6 tenían la verdad en el puesto 1 o 2, así que no cuestan nada;
+   - 1 no tenía la verdad en la lista;
+   - 3 cuestan:
+     . R10Q_065b2d53b4114e1af13c (ELECCIÓN, estrato NP): la verdad pasa del 3 al 4, -0,0833;
+     . R10bQ_4e93352af6c24738815a (CONFIRMACIÓN): del 4 al 5, -0,0500;
+     . R10Q_877f83274232c608f2fc (CONFIRMACIÓN, estrato NP): del 14 al 15, -0,0048.
+   Dos consultas distintas coinciden con la misma estructura de MassBank (CCOC(=O)C1(c2ccccc2)CCN(C)CC1).
+
+ Variante SECUNDARIA sin guardas (no decide). Las cifras de R10b son casi iguales:
+   - en 0,60: ELECCIÓN 8/5/0/5[1] -0,0833; CONFIRMACIÓN 9/7/0/7[2] -0,0548; estrato NP -0,0881;
+   - 0 correctas en todos los cortes;
+   - enveda-180: 0,75 falsos por 100 en 0,60, 0,55 en 0,62, 0,40 en 0,64, 0,15 en 0,66, 0,05 en 0,68 y 0 en 0,70.
+   Las guardas solo quitan disparos equivocados: en R10b y enveda-180 ninguna guarda bloqueó una estructura correcta, y en
+   los ejemplos NP G1 no bloquea nada.
+
+CENSO DEL TRAMO 0,60-0,72 (todas las mejores coincidencias, antes de aplicar dominio y guardas)
+ R10b: 21 moléculas y 0 con la estructura correcta. 3 quedan fuera del dominio, 1 falla el veto, G1 bloquea 5 y G2 bloquea 1.
+       La verdad ya estaba en 1-2 en 13 de esas 21 listas; en el 3 en 2; en 4-25 en 4; y faltaba en 2.
+ Ejemplos NP: 17 moléculas y 13 con la estructura correcta. 1 falla el veto y G1 no bloquea ninguna. Es una cota superior.
+ enveda-180: 20 moléculas y 0 correctas. 5 fallan el veto y G1 bloquea 6, todas del nivel B.
+ Réplica de EXTLIB-MB (brazo B1): mismas 250 y 2000 moléculas, diferencia máxima de coseno 0 (a 4 decimales, como lo guarda
+ EXTLIB-MB) y 0 estructuras distintas. Las cifras del encargo (17 en el tramo, 13 son la respuesta) se reproducen exactamente.
+
+LECTURA: POR QUÉ R10b NO TIENE NINGÚN ACIERTO (cobertura de MassBank; coverage_read.py, coverage_read.json)
+ La regla solo puede acertar si la verdad tiene una referencia de MassBank en la ventana de precursor. Cuántas verdades la tienen:
+ - R10b: 22 de 1312 (1,7 %) tienen su InChIKey14 en MassBank B1 en cualquier modo; 19 en el mismo modo que algún espectro;
+   16 (1,2 %) en la ventana de la celda. 0 de 1312 están en train, como se diseñó el panel. En el estrato NP: 14 de 222 (6,3 %).
+ - Ejemplos NP: 214 de 250 (85,6 %) en MassBank y 198 (79,2 %) en la ventana. Además 163 ya tienen la mejor coincidencia >= 0,72,
+   así que ahí actúa la propia ExtLib.
+ - enveda-180: 0 de 2000.
+ De las 16 verdades alcanzables en R10b:
+   - 12 ya estaban en los puestos 1-3 de la base;
+   - 4 tienen la mejor coincidencia >= 0,72, y solo 1 de ellas es la estructura correcta (actúa ExtLib y la verdad ya era líder);
+   - 2 caen en el tramo, pero su mejor coincidencia es otra estructura;
+   - 4 quedan por debajo de 0,60;
+   - 6 no tienen ninguna referencia con >= 4 picos emparejados.
+ Solo 4 verdades alcanzables están fuera de 1-3, y en la mitad de CONFIRMACIÓN apenas 1 está dentro del dominio. Ninguna regla
+ basada en MassBank B1 podía llegar en este panel a las 4 inserciones nuevas correctas que pide la condición 1.
+ Conclusión: R10b mide bien el lado del coste. Sus identidades no están en train y casi nunca están en MassBank, y ahí las
+ coincidencias de 0,60-0,72 son otras estructuras. En cambio, R10b casi no tiene potencia para el lado de la ganancia. En los
+ ejemplos NP (85,6 % en MassBank) las mismas coincidencias aciertan 13 de 16 veces, pero allí no hay listas de la base: no se
+ sabe si esas verdades ya estaban en 1-3. Además, sus estructuras están en train y en MassBank.
+ "NO PASA" significa ganancia no demostrada en el panel del protocolo. No es un descarte universal. Su valor real depende de
+ cuánto cubre MassBank las moléculas del test oculto que no están en la biblioteca de la base, y eso no se puede medir en local.
+
+LECTURAS SECUNDARIAS (no deciden)
+ - Interacción con GEN v1 (en 0,60): de las 10 listas que T3 cambiaría en R10b, 7 están en el grupo débil (de 645 listas).
+   GEN v1 habría insertado en 0 de esas 7, así que no se observa ningún conflicto con GEN.
+ - Tiempo de la decisión por molécula:
+     R10b: media 1,1 ms, p95 4,1 ms, máximo 86 ms.
+     Ejemplos NP: media 46 ms, p95 268 ms, máximo 794 ms.
+     enveda-180: media 5,3 ms, p95 25 ms, máximo 128 ms.
+   Cargar MassBank tarda 6,7 s y los niveles de E180X 1,9 s. Con unas 400 moléculas, la celda costaría menos de 1 minuto.
+
+LÍMITES
+ - El plan (docs/SIGUIENTES_EXPERIMENTOS_20261125.md, E2) pedía como banco los 250 NP con listas de la base, sin las filas
+   enveda-np-examples en la biblioteca, contando solo las inserciones cuya respuesta no estuviera ya en 1-3. Esas listas no
+   existen en local; generarlas exige correr la base. Por eso el protocolo usó R10b como panel principal y dejó los ejemplos
+   NP como cota superior. A posteriori se ve que R10b casi no tiene cobertura de MassBank (véase la lectura).
+ - Fuente A de ExtLib (gnps-full): sus picos no están en local. En NP y en enveda-180 los disparos son una cota superior. En
+   R10b solo se ven las acciones de ExtLib que cambiaron los puestos 1-2.
+ - Las listas de R10b son de la base 0,501, sin VT ni FIX3. Fuera del grupo débil, la VT pone su bloque en 3-10, y T3
+   desplazaría su primer inserto. Los espectros de R10b son Orbitrap, no timsTOF.
+ - El valor de un acierto en el puesto 3 es ~1/3 del de un líder: ~0,0026 en el tablero público de ~130 moléculas. Con un
+   solo envío la capa no se puede leer en el tablero.
+ - Las cifras de los ejemplos NP son cota superior por partida doble: no hay listas de la base, y sus estructuras están en
+   train y en MassBank.
+ - Lo único que podría cambiar esta lectura sería un panel con listas finales de la base y verdades cubiertas por MassBank que
+   no estén en su biblioteca, por ejemplo los 250 NP sin sus filas, como pedía el plan. Generarlo necesita cómputo de la base
+   (GPU o Kaggle) y el permiso de Arturo. No se propone sin que él lo pida.
+
+DISEÑO DE LA CELDA TARDÍA - SOLO REFERENCIA ARCHIVADA (no se escribió extlib_t3_cell.py ni check_cell.py, porque la regla no
+pasa; build.py no se tocó)
+ - Posición en FIX3: después de la VT (celda 23) y antes de GEN (celda 24), es decir, después de APRIOR, UNIQ, NPX y E180X.
+ - Entradas por molécula:
+   . la mejor coincidencia de la fuente B con la masa B1: coseno, número de picos y SMILES. Conviene reutilizar lo que ya
+     calcula cell_29; si no, recalcular (< 1 min);
+   . si ExtLib actuó: nivel 1, nivel 2 o veto con la mejor global >= 0,72 sobre A + B;
+   . library_max;
+   . la lista vigente después de la VT.
+ - Regla: insertar si se cumplen todas estas condiciones:
+   . la mejor coincidencia B está en [c; 0,72);
+   . ExtLib no actuó;
+   . library_max < 0,90;
+   . el veto de masa de cell_29 pasa;
+   . la estructura no está en los niveles A ni B de E180X (G1);
+   . la estructura no es líder de otra molécula (G2).
+   La aplicación usa la clave de la métrica. Si la estructura está en 1-3, no se hace nada. Si está en 4-25, sube al 3. Si no
+   está, entra en el 3 y sale el 25. Nunca se tocan los puestos 1-2.
+ - Interacciones: GEN (estrato restpos) salta las listas que cambiaron después de submission_before_vt.csv, así que una lista
+   que cambie T3 queda fuera de GEN. El primer inserto de la VT pasa del puesto 3 al 4.
+ - Seguridad: ante cualquier excepción o si se supera un tope de tiempo, se vuelve a la lista de entrada. Se escribe
+   submission_pre_t3.csv y una auditoría JSON con decisiones, nulos, subidas, inserciones y bloqueos por G1, G2 y veto.
+
+ARCHIVOS DE ESTA SESIÓN (todos nuevos y dentro de esta carpeta; no se modificó nada fuera de ella)
+ verify_recalc.py, verify_recalc.json, verify_recalc.log: recálculo independiente, 671/671 coincidencias.
+ coverage_read.py, coverage_read.json: cobertura de MassBank por panel (descriptivo).
+ RESULTS.txt: este archivo.
+ propuesta_libro_y_status.diff: parche propuesto, no aplicado, para docs/LIBRO_SENALES_PEQUENAS.md (la fila del nivel 3) y
+   para experiments/STATUS.txt (una entrada al final).
+ Sin GPU, sin Kaggle, sin descargas, sin pesos de modelos, sin commits.

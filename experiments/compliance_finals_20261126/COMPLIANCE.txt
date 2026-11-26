@@ -1,0 +1,200 @@
+E4 · CUMPLIMIENTO DE LOS CANDIDATOS A FINAL (cierre) · 26-nov-2026 13:40 UTC (08:40 Peru)
+
+Candidato auditado: jarturo/casmi26-v-gen-fix3-0509 = base 0,509 de ishankarnick + GEN v1 + FIX3 (envio 58860995, 0,509).
+Fuentes: las 20 de su kernel-metadata.json (18 datasets, el kernel v80 y la competencia), los componentes de la
+coleccion v4g que lee el codigo y nuestros 7 datasets privados. Detalle fila a fila: matriz.csv (34 filas, 27 columnas).
+Instantanea de la API (solo lectura): results/api_snapshot.json, 26-nov 01:59 UTC. Criterio: PROTOCOL.txt.
+
+==================================================================================================================
+0. RESUMEN
+==================================================================================================================
+ - La pila vigente no tiene ningun bloqueante.
+   * Las 20 fuentes montadas pasaron el control de versiones de Kaggle con el envio 58860995 del 25-nov.
+   * Ninguna cambio de version entre ese envio y la instantanea: la mas reciente es nuestra gen-insert v2, del 24-nov
+     09:35 UTC.
+ - NIST: ningun componente que se lee esta entrenado con NIST segun su ficha. Las 117 filas de GNPS-NIST14-MATCHES estan
+   permitidas y aun asi se quitan dos veces: en la celda 29 de la base y con nist_filter=true de nuestro build.
+ - Hay 9 riesgos. Tres son de prioridad 1:
+     (a) kvswim/frigidckpts-casmi26 (DLM.ckpt de GEN v1): falta el sha256 frente a Zenodo, que verifica Codex, y su
+         ficha cita otro registro de Zenodo que el nuestro.
+     (b) bgunshui/casmi26-scorer-v2-model: licencia Unknown, ficha vacia y entrenador original inaccesible.
+     (c) sanpier/catalogue-experiment-saner: montado pero no leido, con licencia Unknown y pickles.
+ - Otros cinco son de prioridad 2 y son huecos de receta de pesos: prvsiyan fp-models-v2, x1full, vtlp, nuestro M050
+   y la coleccion v4g por su componente de prvsiyan.
+ - El noveno, de prioridad 3, es el DreaMS de hengck23: viene montado dentro de v4g y el codigo no lo lee.
+ - El unico bloqueante de la matriz es el control heliosli/casmi26-frigid-e1, que ya no se monta. Kaggle rechazo un
+   envio por el el 24-nov.
+
+==================================================================================================================
+1. LO QUE DIJO EL ANFITRION (decide el estado)
+==================================================================================================================
+ Descalifica a cualquiera (no solo a los premiados):
+  - NIST: "any solution using or trained on NIST will be disqualified" (D/744470, 29-sep; D/750330, 17-oct).
+    * Excepcion: GNPS-NIST14-MATCHES, permitido para biblioteca y entrenamiento (D/745832, 9-oct; D/749217 Q3).
+    * Solo valen checkpoints cuyo entrenamiento excluye espectros derivados de NIST (D/749217, 14-oct).
+  - Datos externos no abiertos, no gratuitos o propietarios (D/750330). Lo no comercial (CC BY-NC) se permite desde el
+    17-oct (D/750330, D/750252).
+  - "we reserve the right to check all solutions for compliance and remove ... participants" (D/750330).
+ Receta, para la solucion final y para poder cobrar premio:
+  - Pesos de terceros: "the original training code and access to permitted training data" (D/750252, 19-oct).
+  - Un derivado sin receta publicada ni registro de entrenamiento "would not be permitted" (D/749217, 16-oct).
+  - Basta un "reasonable delta" al reproducir (D/756893, D/753900, D/760397, segun kaggle_intel).
+  - Datasets pre-construidos: validos si son gratuitos, abiertos y no se entrenaron ni construyeron con datos
+    propietarios (D/753900, respuesta del 30-oct citada en el hilo).
+ Aprobados por nombre:
+  - FRIGID oficial: hay que poder dar codigo y datos; los espejos valen si cumplen la licencia y la receta (D/746430).
+  - ICEBERG y GLACIER de MassSpecGym (D/761105; D/749217).
+  - DreaMS ssl_model.ckpt (D/749217; D/760397).
+  - Pesos FR de taeyangg4, tal cual (D/746430).
+  - MassSpecGym y los modelos entrenados con el; estructuras de PubChem y COCONUT; LOTUS y NPAtlas.
+ Seleccion: un final descalificado no arrastra al otro, y el anfitrion recomienda elegir los dos a mano
+ (kaggle_intel, 24-nov).
+
+==================================================================================================================
+2. ESTADO POR FUENTE
+==================================================================================================================
+ Formato de cada linea: id  estado  fuente  version (fecha)  licencia en Kaggle; debajo, la nota.
+
+ 01  ok          samartalwar/casmi-2026-spectral-library-massbankharmonized  v1 (17-sep)  CC BY-NC-SA 4.0
+                 Datos de MassBank con licencia por registro.
+ 02  ok          sanpier/casmi-spectrum-model-v1  v1 (23-oct)  Apache 2.0
+                 Pesos con train.py, prepare.py, config y particion.
+ 03  ok          taeyangg4/casmi26-extlib-gnps-full  v1 (09-nov)  CC BY-NC-SA 4.0
+                 117 filas de GNPS-NIST14-MATCHES, permitidas y filtradas.
+ 04  ok          dmitriigluzdov/casmi26-fold-safe-fpnet  v5 (21-oct)  Other
+                 Trae train_fivefold.py, make_split.py y logs. Checkpoints bajo los terminos de la competencia.
+ 05  ok          taeyangg4/casmi26-fr3to25-clean  v1 (14-nov)  CC BY-NC-SA 4.0
+                 Trae su script; el anfitrion lo acepta tal cual.
+ 06  ok          dmitriigluzdov/casmi26-natural-product-knowledge-table  v10 (23-oct)  Other
+                 Licencias: LOTUS CC BY, NPAtlas CC BY-NC y PubChem.
+ 07  ok          dmitriigluzdov/casmi26-natural-product-panel-benchmark  v10 (20-oct)  Other
+                 Terminos de la competencia; LOTUS, NPAtlas, PubChemLite.
+ 08  ok          dmitriigluzdov/casmi26-pubchem-popularity-prior  v13 (27-oct)  Other
+                 Licencias: NCBI/NLM, LOTUS y NPAtlas. Trae los scripts de construccion.
+ 09  riesgo      dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets  v9 (28-oct)  CC BY-NC-SA 4.0
+                 Coleccion de 20,1 GB. Componentes:
+       09a ok      fpnet_full1 (Ahmed). Receta en ahmedberatozer/casmi26-training-code v2.
+       09b ok      v3/v4b (Ahmed). code/casmi + training-code. Solo se lee ranker_0.pkl.
+       09c riesgo  fp-models-v2 (prvsiyan). Son los unicos modelos de huella del motor 2 y no tienen receta localizada.
+       09d ok      Filas del ranker (megayak CC0, prvsiyan). El par FPNet de megayak no se carga.
+       09e ok      ICEBERG/GLACIER de ms-pred (MIT, MassSpecGym), aprobados.
+       09f riesgo  DreaMS de hengck23: fine-tune sin receta, montado y NO leido.
+       09g ok      spec2mol (Gluzdov): con receta y no leido.
+       09h ok      Pools y candidatas: train, COCONUT, ChEBI/LIPID MAPS, PubChemLite, PubChem.
+ 10  riesgo      bgunshui/casmi26-scorer-v2-model  v1 (02-nov)  Unknown
+                 Ficha vacia. Su entrenador da 403 desde ~4-nov. Peso 0,125 en la VT.
+ 11  riesgo      ishankarnick/casmi-scorer-x1full  v1 (08-nov)  CC BY-NC-SA 4.0
+                 Trae config e historial. Su codigo es el entrenador de bgunshui (copia local), que es el kit de Saner.
+ 12  ok          ishankarnick/casmi26-vt0  v1 (10-nov)  CC BY-NC-SA 4.0
+                 Derivados del pool con derive.py publico. Dataset pre-construido.
+ 13  riesgo      ishankarnick/casmi26-vtlp  v2 (10-nov)  CC BY-NC-SA 4.0
+                 Prior aprendido sin codigo publicado.
+ 14  riesgo      sanpier/catalogue-experiment-saner  v1 (24-oct)  Unknown
+                 Ficha vacia y pickles. El codigo no lo lee.
+ 15  ok          metric/rdkit-2026-3-3-wheel  v1 (08-sep)  Unknown
+                 Dataset del propio anfitrion; RDKit es BSD.
+ 16  riesgo      jarturo/casmi26-mist-ft (propio)  v1 (23-nov)  Other
+                 La receta de M050 esta en el repo, no en el dataset.
+ 17  riesgo      kvswim/frigidckpts-casmi26  v1 (03-oct)  Unknown
+                 PENDIENTE: sha256 de DLM.ckpt (Codex). Ademas, discrepancia de registro de Zenodo (19685145 frente a
+                 23543494).
+ 18  ok          jarturo/casmi26-gen-insert (propio)  v2 (24-nov)  Other
+                 Codigo propio + material publico. La receta del modelo de longitudes esta en el repo.
+ 19  ok          popwenman/casmi26-scorer-train-v80 (kernel)  ultima ejecucion 05-nov  Apache 2.0
+                 El kernel es su propia receta: kit de Saner, solo train.parquet.
+ 20  ok          competencia enveda-CASMI26  CC BY-NC 4.0
+                 Reglas y fusiones hasta el 7-dic 23:59 UTC; envios hasta el 14-dic 23:59 UTC.
+ C1  bloqueante  heliosli/casmi26-frigid-e1 (control, no montado)
+                 HTTP 400 "non-versioned" el 24-nov. Lo util ya esta copiado en gen-insert.
+ P1-P5 ok        Nuestros privados no montados en FIX3: hr-exactmass, eprior, mist-ft-m y dos wheels de RDKit.
+                 Estan entrenados solo con train.parquet o son software. Su version en Kaggle no se consulto.
+
+==================================================================================================================
+3. ACCIONES ANTES DE LA SELECCION FINAL DEL 12-DIC
+==================================================================================================================
+ En orden. Ninguna se ha hecho: este encargo solo lee y escribe en su carpeta.
+
+ A1 [p1 · Codex, ya encargado] sha256 de DLM.ckpt de kvswim frente al checkpoint oficial de FRIGID en Zenodo.
+    - Al llegar, corregir el registro citado en datasets/casmi26-gen-insert/NOTICE.txt. Hoy pone 23543494 y la ficha de
+      kvswim pone 19685145 con md5 1059c193...
+    - Si coincide: 17 pasa a ok, con receta = release oficial (D/746430).
+    - Si no coincide: GEN v1 descansa en un espejo sin receta, y el final prudente lleva la capa de respaldo sin GEN
+      que ya preve el plan (seccion 3).
+ A2 [p1 · Claude, 0 USD + una corrida de prueba en el proximo porte] Quitar sanpier/catalogue-experiment-saner de
+    dataset_sources.
+    - El codigo no lo lee: 0 referencias en el notebook y en las celdas decodificadas, salvo los creditos.
+    - Comprobar en la corrida de prueba que el hash de submission_control_V2 no cambia.
+    - Elimina un riesgo de licencia sin coste de puntaje esperado.
+ A3 [p1 · decision de Arturo] scorer-v2 de bgunshui (licencia Unknown). Tres salidas:
+    (a) Aceptar el riesgo: lo usan todas las bases de 0,509.
+    (b) Reentrenar una copia propia con el kit de Saner (Apache-2.0), solo con train.parquet y la config de v2, y subirla
+        como dataset privado versionado. Coste: ~2,3 h de T4 segun el notebook de 0,480, mas un dataset y un envio para
+        leerlo.
+    (c) Variante con peso 0 para v2 en la VT: una corrida de prueba y un envio.
+    - Antes de decidir, comparar config_used.json de v2 con la copia local del entrenador. Hay que leer su pagina o
+      pedir permiso para bajar dos JSON pequenos.
+ A4 [p2 · Claude; necesita permiso de dataset, punto 3 de la seccion 8 del plan] Meter la receta de nuestros pesos
+    en los datasets, en la misma version que el cargador de E5:
+    - M050: experiments/mist_ft_20261123 (prep_local.py, featurize.py, train_mist.py, interp_eval.py --save 0.5,
+      export_clean.py, holdout_ik14.txt, logs), los sha256 de las entradas y la cita de Zenodo 23303289 sobre como se
+      simularon los espectros de mist_msg_aug.
+    - Modelo de longitudes de GEN: fit_len.py, export_len.py y la lista de estructuras.
+    - Hacer lo mismo con hr-exactmass, eprior o mist-ft-m si alguno entra en el audaz.
+ A5 [p2 · Claude, 0 USD] Carpeta de recetas de terceros junto a los finales, con sha256 y sin redistribuir pesos:
+    - entrenador de v80 (copia local);
+    - entrenador de bgunshui (copia local), con la nota de que el original ya no es publico;
+    - referencias a sanpier/casmi-spectrum-model-v1, casmi26-fold-safe-fpnet, casmi26-fr3to25-clean y
+      ahmedberatozer/casmi26-training-code v2;
+    - huecos declarados: vtlp y prvsiyan fp-models-v2 sin codigo; DreaMS montado y no leido.
+ A6 [p2 · lectura y, si Arturo quiere, un mensaje suyo]
+    - Leer la respuesta del anfitrion a Shishir en D/753900, que pregunta justo por fp-models-v2, fpnet-full1 y v4g.
+    - Decidir si se pide a ishankarnick el codigo de vtlp y a prvsiyan el de fp-models-v2. Escribir en el foro es una
+      accion de Arturo.
+ A7 [p2 · necesita permiso de dataset] Fijar el puntuador v80.
+    - Hoy se enlaza la version vigente del kernel de popwenman: si lo re-ejecuta o lo borra, el puntuador cambia o
+      falta.
+    - Opcion: copiar final_model.pt + config_used.json, 12 MB, a un dataset privado versionado, como hizo Ishan.
+ A8 [p2 · Claude, solo lectura, el 11-dic] Repetir la instantanea y regenerar la matriz.
+    - Comandos: query_sources.py, luego build_matrix.py --snapshot <nueva>.
+    - La columna `alerta` marca toda fuente montada cuya version cambio respecto del 26-nov, o que da error.
+    - Un push enlaza la ultima version de cada slug.
+    - Anotar en el ledger de cada final las versiones enlazadas.
+ A9 [p3 · Claude, en cada corrida de prueba de un final] Comprobar dos lineas del log:
+    - "[apex-extlib] dropped 117 NIST-derived rows";
+    - el sha256 de gen_cell_body.py, que el cargador ya verifica.
+
+==================================================================================================================
+4. QUE RESOLVER PRIMERO
+==================================================================================================================
+ 1. A1 (DLM.ckpt). Es lo unico que puede sacar a GEN v1 de los dos finales. Ya esta encargado a Codex; falta su
+    resultado y corregir el NOTICE.
+ 2. A3 (scorer-v2 de bgunshui). Es el unico peso que SI se lee y que choca con la letra de D/750330: la licencia no
+    esta declarada.
+    - Mi propuesta: decidir antes del 1-dic (protocolo de seleccion).
+    - Si no se quiere asumir el riesgo, (b) es la salida limpia; se puede leer en el envio del porte de esa semana.
+ 3. A2 (catalogue-experiment-saner). Es gratis y va en el proximo porte.
+ 4. A4 + A5 (recetas propias y carpeta de recetas de terceros). No cuestan puntaje y son lo que pediria el anfitrion
+    si revisa.
+ El resto (A6-A9) es documental o de control.
+
+ Lectura de riesgo (interpretacion mia, no del anfitrion):
+  - Lo que descalifica a cualquiera esta cubierto, o se cierra con A1-A3: NIST y datos no abiertos.
+  - Los huecos de receta (09c, 11, 13, 16) son la condicion que el anfitrion pone para la solucion final y para cobrar
+    premio. Con el puesto actual (143 segun la API del 26-nov 01:59 UTC), su peso practico es menor.
+  - Los dos finales comparten la base: si el anfitrion rechazara la base por receta, caerian los dos. Diversificar
+    (un final sin VT) cuesta del orden de 0,004 en el tablero publico (la VT sumo +0,004 sobre 0,505).
+  - No lo propongo; lo dejo a la decision de Arturo.
+
+==================================================================================================================
+5. LIMITES
+==================================================================================================================
+ - No se descargo ningun archivo ni se repitio ninguna consulta a la API. Las licencias y procedencias salen de las
+   fichas de Kaggle y de las copias locales.
+ - No se leyeron:
+   * los README de scorer-v2 y kvswim, ni los ATTRIBUTION.md y SOURCE-LICENSES.md de v4g;
+   * las respuestas del anfitrion posteriores al 6-nov fuera de kaggle_intel.md (D/753900, D/756893, D/760397,
+     D/761105).
+ - "El codigo no lo lee" se apoya en buscar referencias en el notebook propio y en las celdas decodificadas de la base
+   0,509. Partes comprimidas que no se hayan decodificado podrian leer algo mas.
+ - "Sin NIST" significa sin NIST segun la ficha o el entrenador conocido. Nadie lo ha verificado contra los datos.
+ - Las versiones de nuestros datasets no montados (P1-P5) no estan en la instantanea.

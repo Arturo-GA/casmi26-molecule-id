@@ -1,0 +1,251 @@
+== 1. success: ins2, swap23, genlike (last); order, final content, per-module copies, report, injection
+  -- success/commit: 0.92 s, raised=None
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.7 s, 2 lists changed
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     [own_layers] genlike: start, time cap 60 s
+     [own_layers] genlike: ok in 0.1 s, 1 lists changed
+     OWN_LAYERS {"rerun": false, "failed": [], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.7, "lists_changed": 2, "error": null}, {"name": "swap23", "status": "ok", "seconds": 0.1, "lists_changed": 5, "error": null}, {"name": "genlike",
+  [PASS] success/commit: cell does not raise
+  [PASS] success/commit: final submission = genlike(swap23(ins2(initial)))
+  [PASS] success/commit: copy before each module = state before it
+  [PASS] success/commit: report: manifest order, all ok
+  [PASS] success/commit: report: lists changed 2/5/1
+  [PASS] success/commit: report: rerun flag
+  [PASS] success/commit: module sees IS_RERUN of the notebook
+  [PASS] success/commit: module sees NB_T0 of the notebook (exact)
+  [PASS] success/commit: OL_DEADLINE = start + cap (+-5 s)
+  [PASS] success/commit: module cwd = working directory
+  [PASS] success/commit: no loader error file
+  -- success/rerun: 0.28 s, raised=None
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     [own_layers] genlike: start, time cap 60 s
+     [own_layers] genlike: ok in 0.1 s, 1 lists changed
+     OWN_LAYERS {"rerun": true, "failed": [], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.1, "lists_changed": 2, "error": null}, {"name": "swap23", "status": "ok", "seconds": 0.1, "lists_changed": 5, "error": null}, {"name": "genlike", 
+  [PASS] success/rerun: cell does not raise
+  [PASS] success/rerun: final submission = genlike(swap23(ins2(initial)))
+  [PASS] success/rerun: copy before each module = state before it
+  [PASS] success/rerun: report: manifest order, all ok
+  [PASS] success/rerun: report: lists changed 2/5/1
+  [PASS] success/rerun: report: rerun flag
+  [PASS] success/rerun: module sees IS_RERUN of the notebook
+  [PASS] success/rerun: module sees NB_T0 of the notebook (exact)
+  [PASS] success/rerun: OL_DEADLINE = start + cap (+-5 s)
+  [PASS] success/rerun: module cwd = working directory
+  [PASS] success/rerun: no loader error file
+== 2. failure with restoration: ins2, boom, swap23
+  -- failure/commit: 0.24 s, raised=RuntimeError
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     [own_layers] boom: start, time cap 60 s
+     [own_layers] boom: failed in 0.1 s - AssertionError: module exited with code 1 (submission.csv restored)
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     OWN_LAYERS {"rerun": false, "failed": ["boom"], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.1, "lists_changed": 2, "error": null}, {"name": "boom", "status": "failed", "seconds": 0.1, "lists_changed": null, "error": "AssertionError
+  [PASS] failure/commit: cell raises RuntimeError naming ['boom']
+  [PASS] failure/commit: boom failed, the others ok
+  [PASS] failure/commit: boom: exit code 1, restored
+  [PASS] failure/commit: the module after it still ran on the restored file
+  [PASS] failure/commit: copy before swap23 = byte-for-byte state before boom
+  [PASS] failure/commit: module log kept
+  -- failure/rerun: 0.24 s, raised=None
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     [own_layers] boom: start, time cap 60 s
+     [own_layers] boom: failed in 0.1 s - AssertionError: module exited with code 1 (submission.csv restored)
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     OWN_LAYERS {"rerun": true, "failed": ["boom"], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.1, "lists_changed": 2, "error": null}, {"name": "boom", "status": "failed", "seconds": 0.1, "lists_changed": null, "error": "AssertionError:
+  [PASS] failure/rerun: cell does not raise
+  [PASS] failure/rerun: boom failed, the others ok
+  [PASS] failure/rerun: boom: exit code 1, restored
+  [PASS] failure/rerun: the module after it still ran on the restored file
+  [PASS] failure/rerun: copy before swap23 = byte-for-byte state before boom
+  [PASS] failure/rerun: module log kept
+== 3. pinned manifest sha256 does not match
+  -- manifest_sha/commit: 0.01 s, raised=RuntimeError
+     OWN_LAYERS {"rerun": false, "loader_error": "AssertionError('pinned manifest.json not found')", "restored": true}
+  [PASS] manifest_sha/commit: cell raises RuntimeError naming ['loader']
+  [PASS] manifest_sha/commit: nothing ran, submission unchanged byte for byte
+  [PASS] manifest_sha/commit: loader error recorded (JSON)
+  -- manifest_sha/rerun: 0.00 s, raised=None
+     OWN_LAYERS {"rerun": true, "loader_error": "AssertionError('pinned manifest.json not found')", "restored": true}
+  [PASS] manifest_sha/rerun: cell does not raise
+  [PASS] manifest_sha/rerun: nothing ran, submission unchanged byte for byte
+  [PASS] manifest_sha/rerun: loader error recorded (JSON)
+== 4. a module file does not match its sha256 in the manifest
+  -- module_sha/commit: 0.11 s, raised=RuntimeError
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     [own_layers] swap23: failed in 0.0 s - AssertionError: module file differs from its sha256 in the manifest (submission.csv restored)
+     OWN_LAYERS {"rerun": false, "failed": ["swap23"], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.1, "lists_changed": 2, "error": null}, {"name": "swap23", "status": "failed", "seconds": 0.0, "lists_changed": null, "error": "AssertionE
+  [PASS] module_sha/commit: cell raises RuntimeError naming ['swap23']
+  [PASS] module_sha/commit: swap23 not executed, ins2 kept
+  [PASS] module_sha/commit: error names the sha256
+  -- module_sha/rerun: 0.10 s, raised=None
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     [own_layers] swap23: failed in 0.0 s - AssertionError: module file differs from its sha256 in the manifest (submission.csv restored)
+     OWN_LAYERS {"rerun": true, "failed": ["swap23"], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.1, "lists_changed": 2, "error": null}, {"name": "swap23", "status": "failed", "seconds": 0.0, "lists_changed": null, "error": "AssertionEr
+  [PASS] module_sha/rerun: cell does not raise
+  [PASS] module_sha/rerun: swap23 not executed, ins2 kept
+  [PASS] module_sha/rerun: error names the sha256
+== 4b. the runner does not match its sha256 in the manifest
+  -- runner_sha/commit: 0.01 s, raised=RuntimeError
+     OWN_LAYERS {"rerun": false, "loader_error": "AssertionError('runner differs from the manifest')", "restored": true}
+  [PASS] runner_sha/commit: cell raises RuntimeError naming ['loader']
+  [PASS] runner_sha/commit: nothing ran, submission unchanged
+  -- runner_sha/rerun: 0.01 s, raised=None
+     OWN_LAYERS {"rerun": true, "loader_error": "AssertionError('runner differs from the manifest')", "restored": true}
+  [PASS] runner_sha/rerun: cell does not raise
+  [PASS] runner_sha/rerun: nothing ran, submission unchanged
+== 5. manifest absent (dataset not mounted)
+  -- no_manifest/commit: 0.00 s, raised=RuntimeError
+     OWN_LAYERS {"rerun": false, "loader_error": "AssertionError('pinned manifest.json not found')", "restored": true}
+  [PASS] no_manifest/commit: cell raises RuntimeError naming ['loader']
+  [PASS] no_manifest/commit: nothing ran, submission unchanged
+  -- no_manifest/rerun: 0.00 s, raised=None
+     OWN_LAYERS {"rerun": true, "loader_error": "AssertionError('pinned manifest.json not found')", "restored": true}
+  [PASS] no_manifest/rerun: cell does not raise
+  [PASS] no_manifest/rerun: nothing ran, submission unchanged
+== 6. time cap: sleepy (cap 2 s, writes, then sleeps 6 s), then ins2
+  -- time_cap/commit: 2.12 s, raised=RuntimeError
+     [own_layers] sleepy: start, time cap 2 s
+     [own_layers] sleepy: failed in 2.0 s - TimeoutError: time cap of 2 s reached, module stopped (submission.csv restored)
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     OWN_LAYERS {"rerun": false, "failed": ["sleepy"], "error": null, "modules": [{"name": "sleepy", "status": "failed", "seconds": 2.0, "lists_changed": null, "error": "TimeoutError: time cap of 2 s reached, module stopped"}, {"name": "ins2", "status": "ok", "seco
+  [PASS] time_cap/commit: cell raises RuntimeError naming ['sleepy']
+  [PASS] time_cap/commit: sleepy stopped at the cap (<= 2 s + 3 s start/kill margin), restored
+  [PASS] time_cap/commit: ins2 ran after it on the restored file
+  -- time_cap/rerun: 2.12 s, raised=None
+     [own_layers] sleepy: start, time cap 2 s
+     [own_layers] sleepy: failed in 2.0 s - TimeoutError: time cap of 2 s reached, module stopped (submission.csv restored)
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     OWN_LAYERS {"rerun": true, "failed": ["sleepy"], "error": null, "modules": [{"name": "sleepy", "status": "failed", "seconds": 2.0, "lists_changed": null, "error": "TimeoutError: time cap of 2 s reached, module stopped"}, {"name": "ins2", "status": "ok", "secon
+  [PASS] time_cap/rerun: cell does not raise
+  [PASS] time_cap/rerun: sleepy stopped at the cap (<= 2 s + 3 s start/kill margin), restored
+  [PASS] time_cap/rerun: ins2 ran after it on the restored file
+== 7. no time left: ins2 ends at 1 h, notebook started 1 h ago (min 30 s); swap23 ends at 8.9 h
+  -- no_time/commit: 0.10 s, raised=RuntimeError
+     [own_layers] ins2: failed in 0.0 s - AssertionError: no time left: cap -0 s < min_s 30.0 (submission.csv restored)
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     OWN_LAYERS {"rerun": false, "failed": ["ins2"], "error": null, "modules": [{"name": "ins2", "status": "failed", "seconds": 0.0, "lists_changed": null, "error": "AssertionError: no time left: cap -0 s < min_s 30.0"}, {"name": "swap23", "status": "ok", "seconds"
+  [PASS] no_time/commit: cell raises RuntimeError naming ['ins2']
+  [PASS] no_time/commit: ins2 did not start, swap23 ran
+  [PASS] no_time/commit: error 'no time left'
+  -- no_time/rerun: 0.10 s, raised=None
+     [own_layers] ins2: failed in 0.0 s - AssertionError: no time left: cap -0 s < min_s 30.0 (submission.csv restored)
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     OWN_LAYERS {"rerun": true, "failed": ["ins2"], "error": null, "modules": [{"name": "ins2", "status": "failed", "seconds": 0.0, "lists_changed": null, "error": "AssertionError: no time left: cap -0 s < min_s 30.0"}, {"name": "swap23", "status": "ok", "seconds":
+  [PASS] no_time/rerun: cell does not raise
+  [PASS] no_time/rerun: ins2 did not start, swap23 ran
+  [PASS] no_time/rerun: error 'no time left'
+== 8. validator: leader moved, ids changed, list of 26; leader moved where the manifest allows it
+  -- validator/commit: 0.36 s, raised=RuntimeError
+     [own_layers] lead: start, time cap 60 s
+     [own_layers] lead: failed in 0.1 s - AssertionError: m2: leader changed (submission.csv restored)
+     [own_layers] ids: start, time cap 60 s
+     [own_layers] ids: failed in 0.1 s - AssertionError: molecule ids changed (rows, order or values) (submission.csv restored)
+     [own_layers] l26: start, time cap 60 s
+     [own_layers] l26: failed in 0.1 s - AssertionError: m3: 26 candidates (submission.csv restored)
+     [own_layers] lead_ok: start, time cap 60 s
+     [own_layers] lead_ok: ok in 0.1 s, 1 lists changed
+     OWN_LAYERS {"rerun": false, "failed": ["lead", "ids", "l26"], "error": null, "modules": [{"name": "lead", "status": "failed", "seconds": 0.1, "lists_changed": null, "error": "AssertionError: m2: leader changed"}, {"name": "ids", "status": "failed", "seconds": 
+  [PASS] validator/commit: cell raises RuntimeError naming ['lead', 'ids', 'l26']
+  [PASS] validator/commit: lead/ids/l26 rejected, lead_ok accepted
+  [PASS] validator/commit: errors: leader changed / molecule ids changed / 26 candidates
+  [PASS] validator/commit: final = lead_ok(initial): each rejected module restored
+  -- validator/rerun: 0.31 s, raised=None
+     [own_layers] lead: start, time cap 60 s
+     [own_layers] lead: failed in 0.1 s - AssertionError: m2: leader changed (submission.csv restored)
+     [own_layers] ids: start, time cap 60 s
+     [own_layers] ids: failed in 0.1 s - AssertionError: molecule ids changed (rows, order or values) (submission.csv restored)
+     [own_layers] l26: start, time cap 60 s
+     [own_layers] l26: failed in 0.1 s - AssertionError: m3: 26 candidates (submission.csv restored)
+     [own_layers] lead_ok: start, time cap 60 s
+     [own_layers] lead_ok: ok in 0.1 s, 1 lists changed
+     OWN_LAYERS {"rerun": true, "failed": ["lead", "ids", "l26"], "error": null, "modules": [{"name": "lead", "status": "failed", "seconds": 0.1, "lists_changed": null, "error": "AssertionError: m2: leader changed"}, {"name": "ids", "status": "failed", "seconds": 0
+  [PASS] validator/rerun: cell does not raise
+  [PASS] validator/rerun: lead/ids/l26 rejected, lead_ok accepted
+  [PASS] validator/rerun: errors: leader changed / molecule ids changed / 26 candidates
+  [PASS] validator/rerun: final = lead_ok(initial): each rejected module restored
+== 9. OL_RUN selection: subset, manifest order kept, unknown name
+  -- select_subset/commit: 0.08 s, raised=None
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     OWN_LAYERS {"rerun": false, "failed": [], "error": null, "modules": [{"name": "swap23", "status": "ok", "seconds": 0.1, "lists_changed": 5, "error": null}]}
+  [PASS] select_subset/commit: cell does not raise
+  [PASS] select_subset/commit: only swap23 ran
+  -- select_order/commit: 0.16 s, raised=None
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     [own_layers] genlike: start, time cap 60 s
+     [own_layers] genlike: ok in 0.1 s, 1 lists changed
+     OWN_LAYERS {"rerun": false, "failed": [], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.1, "lists_changed": 2, "error": null}, {"name": "genlike", "status": "ok", "seconds": 0.1, "lists_changed": 1, "error": null}]}
+  [PASS] select_order/commit: cell does not raise
+  [PASS] select_order/commit: manifest order, not OL_RUN order (GEN last)
+  -- select_unknown/commit: 0.01 s, raised=RuntimeError
+     OWN_LAYERS {"rerun": false, "failed": ["manifest"], "error": "selected modules not in the manifest: ['nope']", "modules": []}
+  [PASS] select_unknown/commit: cell raises RuntimeError naming ['manifest']
+  [PASS] select_unknown/commit: nothing ran, submission unchanged
+  -- select_subset/rerun: 0.09 s, raised=None
+     [own_layers] swap23: start, time cap 60 s
+     [own_layers] swap23: ok in 0.1 s, 5 lists changed
+     OWN_LAYERS {"rerun": true, "failed": [], "error": null, "modules": [{"name": "swap23", "status": "ok", "seconds": 0.1, "lists_changed": 5, "error": null}]}
+  [PASS] select_subset/rerun: cell does not raise
+  [PASS] select_subset/rerun: only swap23 ran
+  -- select_order/rerun: 0.16 s, raised=None
+     [own_layers] ins2: start, time cap 60 s
+     [own_layers] ins2: ok in 0.1 s, 2 lists changed
+     [own_layers] genlike: start, time cap 60 s
+     [own_layers] genlike: ok in 0.1 s, 1 lists changed
+     OWN_LAYERS {"rerun": true, "failed": [], "error": null, "modules": [{"name": "ins2", "status": "ok", "seconds": 0.1, "lists_changed": 2, "error": null}, {"name": "genlike", "status": "ok", "seconds": 0.1, "lists_changed": 1, "error": null}]}
+  [PASS] select_order/rerun: cell does not raise
+  [PASS] select_order/rerun: manifest order, not OL_RUN order (GEN last)
+  -- select_unknown/rerun: 0.01 s, raised=None
+     OWN_LAYERS {"rerun": true, "failed": ["manifest"], "error": "selected modules not in the manifest: ['nope']", "modules": []}
+  [PASS] select_unknown/rerun: cell does not raise
+  [PASS] select_unknown/rerun: nothing ran, submission unchanged
+== 10. rerun detected from KAGGLE_IS_COMPETITION_RERUN even when the notebook says IS_RERUN=False
+  -- env_rerun/commit: 0.10 s, raised=None
+     [own_layers] boom: start, time cap 60 s
+     [own_layers] boom: failed in 0.1 s - AssertionError: module exited with code 1 (submission.csv restored)
+     OWN_LAYERS {"rerun": true, "failed": ["boom"], "error": null, "modules": [{"name": "boom", "status": "failed", "seconds": 0.1, "lists_changed": null, "error": "AssertionError: module exited with code 1"}]}
+  [PASS] env_rerun/commit: cell does not raise (rerun)
+  [PASS] env_rerun/commit: module sees IS_RERUN=True
+  [PASS] env_rerun/commit: restored
+== 11. GEN (last) not last
+  [PASS] gen_not_last/build: build_dataset.py refuses
+  -- gen_not_last/commit: 0.02 s, raised=RuntimeError
+     OWN_LAYERS {"rerun": false, "failed": ["manifest"], "error": "a module marked last (GEN) is not the last one selected", "modules": []}
+  [PASS] gen_not_last/commit: cell raises RuntimeError naming ['manifest']
+  [PASS] gen_not_last/commit: runner refuses a hand-made manifest, nothing ran
+  -- gen_not_last/rerun: 0.01 s, raised=None
+     OWN_LAYERS {"rerun": true, "failed": ["manifest"], "error": "a module marked last (GEN) is not the last one selected", "modules": []}
+  [PASS] gen_not_last/rerun: cell does not raise
+  [PASS] gen_not_last/rerun: runner refuses a hand-made manifest, nothing ran
+== 12. submission.csv absent
+  -- no_submission/commit: 0.00 s, raised=RuntimeError
+     OWN_LAYERS {"rerun": false, "loader_error": "FileNotFoundError(2, 'No such file or directory')", "restored": false}
+  [PASS] no_submission/commit: cell raises RuntimeError naming ['loader']
+  [PASS] no_submission/commit: nothing ran, no file created
+  -- no_submission/rerun: 0.00 s, raised=None
+     OWN_LAYERS {"rerun": true, "loader_error": "FileNotFoundError(2, 'No such file or directory')", "restored": false}
+  [PASS] no_submission/rerun: cell does not raise
+  [PASS] no_submission/rerun: nothing ran, no file created
+== 13. build_dataset.py is deterministic
+  [PASS] determinism/build: same spec -> same manifest sha256 and same files
+  [PASS] determinism/build: --check finds no difference
+== 6b. the stopped modules never wrote after their cap (late marker absent 8 s after their start)
+  [PASS] time_cap/commit: sleepy process was killed (no late marker)
+  [PASS] time_cap/rerun: sleepy process was killed (no late marker)
+== loader cell size: {"OL_RUN=None": {"source_utf8": 1876, "cell_json": 2004, "notebook_delta": 2006}, "OL_RUN=['gen']": {"source_utf8": 1879, "cell_json": 2007, "notebook_delta": 2009}}
+== TOTAL: 102/102 checks passed in 12.3 s (win32, Python 3.12.15)

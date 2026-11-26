@@ -1,0 +1,90 @@
+E5 - CARGADOR UNICO CON MANIFIESTO (own_layers) - RESULTADOS
+Claude, 26-nov-2026. Segundo intento: ~13:00-13:25 UTC (08:00-08:25 hora de Peru). El primero se corto por red hacia las
+02:10 UTC y dejo PROTOCOL.txt, loader_cell.py y runner.py; los tres se conservan sin cambios y el criterio no se toco.
+Todo local, CPU, sin GPU, sin Kaggle, sin descargas, sin commits. Computo total < 1 min.
+
+ESTADO: CRITERIO DEL PROTOCOLO CUMPLIDO -> listo para pedir permiso de dataset. No es una mejora de puntaje: se mide la
+mecanica del cargador, no el efecto de ninguna capa.
+
+1. POR QUE HAY UN loader_cell_v2.py
+   loader_cell.py (primer intento) hacia todo dentro de la celda: 3.228 B de fuente, 3.427 B codificada en el notebook,
+   por encima de los 2.048 del criterio. El primer intento ya habia escrito runner.py para llevar esa logica al dataset,
+   pero se corto antes de reescribir la celda. loader_cell_v2.py es esa celda nueva: busca manifest.json bajo
+   /kaggle/input por el sha256 fijado, comprueba el sha256 del runner que fija el manifiesto, lo ejecuta y llama a run().
+   Ademas guarda una copia de submission.csv y la restaura si el propio runner revienta, y nunca lanza en el rerun
+   (incluso si falta submission.csv). runner.py se usa tal cual (ninguna correccion fue necesaria).
+
+2. ENTREGABLES (todos nuevos, en esta carpeta)
+   loader_cell_v2.py, build_dataset.py, spec_casmi26-own-layers.json, dataset/casmi26-own-layers/ (carpeta armada, sin
+   subir), make_build_patch.py, build_py_own_layers.diff (NO aplicado), test_own_layers.py, check_gen_patch.py,
+   README.txt, runs/ (tres corridas).
+
+3. PRUEBAS DEL CARGADOR CON DATASETS FALSOS - runs/20261126T131231Z_tests: 102/102 comprobaciones, 12,3 s
+   (Windows, Python 3.12.15). Cada caso en modo commit (debe lanzar si algo falla) y rerun (no debe lanzar):
+   - exito (3 modulos): orden del manifiesto, contenido final exacto, copia previa de cada modulo = estado antes de el,
+     informe JSON (listas cambiadas 2/5/1), IS_RERUN, NB_T0 (exacto), OL_DEADLINE y cwd inyectados;
+   - fallo con restauracion: el modulo escribe basura y lanza -> codigo 1, submission.csv restaurado byte a byte, el
+     modulo siguiente corre sobre el archivo restaurado, log del modulo conservado;
+   - sha256 que no coincide: del manifiesto fijado (no corre nada, archivo intacto, own_layers_loader.json con el
+     error), de un modulo (ese modulo no se ejecuta, los demas si) y del runner (no corre nada);
+   - manifiesto ausente; sin submission.csv (commit lanza, rerun calla, no se crea nada);
+   - tope de tiempo: modulo con tope 2 s que escribe y duerme 6 s -> cortado a los 2,0 s, restaurado, el siguiente
+     corre; 8 s despues su marca tardia no existe (el proceso murio);
+   - sin tiempo restante (fin 1 h, notebook empezado hace 1 h, minimo 30 s): no arranca, el siguiente si;
+   - validador: lider cambiado, ids cambiados, lista de 26 -> rechazados y restaurados; lider cambiado con
+     "leader": true -> aceptado;
+   - OL_RUN: subconjunto, orden siempre del manifiesto (GEN ultimo), nombre inexistente -> nada corre;
+   - rerun detectado por KAGGLE_IS_COMPETITION_RERUN aunque el notebook diga IS_RERUN=False;
+   - GEN no ultimo: build_dataset.py se niega; un manifiesto hecho a mano con GEN delante -> el runner se niega;
+   - build_dataset.py determinista (mismo spec -> mismo sha256 de manifiesto) y --check sin diferencias.
+
+4. PARIDAD DE GEN, PARCHE Y BYTES - runs/20261126T131638Z_gen_patch_absdiff: 36/36
+   La corrida anterior runs/20261126T131615Z_gen_patch dio 35/36: el arnes llamaba a `git apply` para la copia desde
+   la carpeta de la copia con la ruta RELATIVA del .diff ("can't open patch"). No es un fallo del parche (en la misma
+   corrida `git apply --check` en el repo paso). Se repitio con el mismo script y los mismos archivos, ruta absoluta;
+   la corrida de 35/36 se conserva. README.txt pide ruta absoluta para --diff.
+   - GEN: el cuerpo que arma build_dataset.py tiene el sha256 b028cd7d... que fija FIX3 (BUILD.json y ultima celda), es
+     identico byte a byte a datasets/casmi26-gen-insert/gen_cell_body.py (180.569 B); worker y len_trees iguales; las
+     sustituciones del spec son exactamente GEN_PARAMS de la ultima celda de FIX3; gen.py del dataset (181.027 B,
+     sha256 37ffd6d54eab7370...) = cuerpo + GEN_PARAMS de FIX3 + epilogo, byte a byte; compila.
+     Epilogo: si GEN registro un error, el proceso termina con codigo 1 (la celda lanza en commit; en el rerun calla).
+   - Manifiesto real: sha256 0691ee5b94ac12b00681e5e63ea260cd15b7c419754b049db5fddd97ae67200e; runner
+     760f73c4874ef64f...; GEN: tope 8.100 s y fin 8,5 h (respaldo: GEN para solo a 7.200 s / 8,25 h + 180 s), minimo
+     600 s, datasets jarturo/casmi26-mist-ft, kvswim/frigidckpts-casmi26, jarturo/casmi26-gen-insert.
+   - Parche (6.277 B; 30 lineas con +, 1 con -: la linea de BUILD.json se reemplaza): `git apply --check` limpio; aplicado a una copia fuera del repo da
+     la copia parcheada byte a byte. El build.py parcheado se ejecuto con todas sus escrituras forzadas al scratchpad;
+     el build.py del repo no cambio (sha256 d798e3ee...).
+
+   Bytes del notebook (limite 1.048.576):
+     configuracion                                      bytes       margen   cambio
+     (a) FIX3 sin opciones nuevas                    1.042.934      5.642        0   sha256 bcf322fb... = FIX3; kernel-metadata y BUILD.json identicos
+     (b) FIX3 + cargador (GEN con su cargador viejo) 1.045.045      3.531   +2.111   GEN sigue ultima e identica
+     (c) GEN movido al manifiesto                    1.042.492      6.084     -442   cargador ultimo; GEN viejo fuera
+     (d) --gen con un manifiesto que trae GEN: rechazado. (e) --own-layers-run con un nombre inexistente: rechazado.
+   La celda del cargador ocupa 1.876 B de fuente y 2.006 B codificada en el notebook (2.009 con OL_RUN=['gen']); la
+   linea nueva de la cabecera markdown, 105 B (prescindible). Cada capa futura anade 0 B al notebook (va al dataset).
+
+   Extremo a extremo: la celda del notebook (c), con una copia del dataset real, ejecuto el gen.py real en un proceso
+   hijo; como aqui no hay torch, GEN fallo en su primera importacion (antes de leer ningun peso), el epilogo dio codigo
+   1, el runner restauro (archivo identico) y la celda lanzo en commit (RuntimeError ['gen']) y callo en rerun.
+
+5. CRITERIO (PROTOCOL.txt)
+   todas las pruebas pasan: si (102/102; 36/36 tras corregir la ruta del arnes) | cargador <= 2.048 B codificado: si,
+   2.006 | con GEN en el manifiesto el notebook no crece: si, -442 B, margen 6.084 >= 5.642 | el parche reproduce FIX3
+   sin las opciones nuevas: si, byte a byte.
+
+6. LIMITACIONES Y LO QUE FALTA (nada de esto se hizo; cada punto necesita permiso propio)
+   - En Windows solo se mata el proceso del modulo; la via POSIX (start_new_session + killpg, que mata tambien a los
+     trabajadores FRIGID de GEN) no se pudo ejecutar aqui. Verificar en la primera corrida de commit en Kaggle.
+   - GEN pasa del kernel a un proceso hijo: mismo codigo y mismas entradas, pero un contexto CUDA mas en la GPU 0 y el
+     arranque de torch en el hijo (no medido). Validar con una corrida de commit antes de cualquier envio; el notebook
+     (c) es nuevo (otro sha256) y su paridad de puntaje con FIX3 (0,509) no esta demostrada.
+   - Cambio deliberado: un fallo de GEN en la corrida de commit ahora hace fallar la corrida (antes callaba).
+   - La busqueda recursiva de manifest.json en /kaggle/input es el mismo patron del cargador viejo de GEN; su tiempo
+     en Kaggle no se midio.
+   - El dataset jarturo/casmi26-own-layers no existe. Pasos: dataset-create de dataset/casmi26-own-layers (comprobar
+     que queda versionado: Kaggle rechaza envios con datasets sin version), aplicar el parche, generar (c) y
+     kernel-push con GPU para la corrida de commit. Sin envio hasta validar.
+   - experiments/STATUS.txt no se toco (regla de esta tarea: solo esta carpeta). Entrada sugerida:
+     "E5 cargador unico (own_layers): pruebas 102/102 y 36/36, celda 2.006 B, notebook con GEN en el manifiesto
+     1.042.492 B (margen 6.084); listo para pedir permiso de dataset; sin Kaggle."

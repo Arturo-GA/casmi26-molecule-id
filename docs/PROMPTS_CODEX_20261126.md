@@ -60,7 +60,9 @@ informa cuales y Claude escribe un protocolo.
 
 TAREA 3 (pequena): en el mismo pod, baja el dataset publico kvswim/frigidckpts-casmi26, calcula md5 y sha256 de DLM.ckpt
 y comparalos con la suma del archivo en el registro de Zenodo 23543494 (API publica
-https://zenodo.org/api/records/23543494, campo checksum). Informa coincide o no coincide, con tamanos.
+https://zenodo.org/api/records/23543494, campo checksum). Informa coincide o no coincide, con tamanos. Ojo: la ficha del
+dataset de kvswim cita OTRO registro, Zenodo 19685145 (md5 1059c193...; ver experiments/compliance_finals_20261126/
+COMPLIANCE.txt): compara tambien con ese y di cual de los dos es el checkpoint oficial de FRIGID y cual coincide.
 
 Presupuesto y RunPod. Tope TOTAL 5 USD. GPU barata como en A2(b). Credencial cifrada en
 %LOCALAPPDATA%\Runpod\kaggle-gpu.key: solo PowerShell de Windows, nunca la imprimas ni la pidas. Usa copias de

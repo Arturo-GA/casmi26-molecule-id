@@ -1,0 +1,73 @@
+E5 - CARGADOR UNICO CON MANIFIESTO PARA NUESTRAS CELDAS (own_layers)
+Escrito por Claude el 2026-11-26 ~02:05 UTC (25-nov 21:05 hora de Peru), ANTES de correr pruebas o mediciones.
+Pedido: plan docs/SIGUIENTES_EXPERIMENTOS_20261125.md, E5; docs/HOJA_DE_RUTA_SENALES_20261124.md, T3.
+Autorizacion de Arturo para el trabajo local: "Si, arranca". Nada se sube ni se envia desde aqui.
+
+PREGUNTA
+El notebook FIX3 (kernel_v_0509_gen_fix3, 1.042.934 bytes) esta a 5.642 bytes del limite de 1 MiB de Kaggle
+(1.048.576). Cada capa propia nueva en linea ya no cabe. Se quiere saber si un unico cargador de <= 2 KB en el
+notebook puede ejecutar varias capas propias guardadas en un dataset privado de codigo, con estas garantias:
+  - manifest.json fijado por sha256 en el notebook; el manifiesto fija el sha256 de cada modulo;
+  - ejecucion en el orden del manifiesto, al final del notebook (despues de la VT), con GEN siempre la ultima;
+  - por modulo: guardia de tiempo, copia de submission.csv antes de empezar y restauracion si falla;
+  - registro JSON de lo que corrio;
+  - corrida de commit (smoke): un fallo es ruidoso (la celda lanza); rerun de puntuacion: silencioso y con
+    restauracion, como las celdas de la base;
+y cuanto anade al notebook.
+
+DISENO PREVISTO (antes de probar)
+  - Cargador (loader_cell.py, plantilla): busca manifest.json bajo /kaggle/input por el sha256 fijado, filtra
+    los modulos pedidos (OL_RUN) sin cambiar el orden, y ejecuta cada modulo en SU PROPIO PROCESO
+    (python -c <arranque> <archivo>, con IS_RERUN y NB_T0 inyectados como globales). Motivo: un segfault o un
+    OOM de un modulo no tumba el kernel (en el rerun eso seria un envio fallido), el tope de tiempo es real
+    (se mata el grupo de procesos, incluidos los hijos del modulo) y los modulos no ensucian el espacio de
+    nombres del notebook. Tras cada modulo valida la lista: mismas columnas e ids en el mismo orden; cada lista
+    tocada no vacia, <= 25, sin repetidos y con el mismo lider salvo que el manifiesto lo permita.
+  - Los reemplazos en linea de celdas base (los tres de FIX3) se quedan en build.py con count == 1.
+  - build_dataset.py arma la carpeta plana del dataset (manifest.json + <modulo>.py + dataset-metadata.json) a
+    partir de una especificacion JSON; manifiesto determinista (sin fechas), para que su sha256 sea reproducible.
+    GEN se arma con las mismas fuentes y formulas que build.py --gen-in-dataset y con un epilogo que hace
+    ruidoso un fallo de GEN en la corrida de commit (GEN hoy lo registra y sigue en silencio en ambos modos).
+  - Parche .diff para build.py (opciones --own-layers y --own-layers-run); NO se aplica al archivo del repo.
+
+DATOS
+Ningun dato de la competencia. Datasets y submissions falsos generados en un directorio temporal (scratchpad de
+la sesion). Para la paridad y los bytes: el notebook FIX3 local, el notebook base ishan_0509 local
+(research/external/public_bases_20261124, sha256 5f2557c2...) y las fuentes de GEN (gen_cell.py,
+gen/gen_worker.py, experiments/gen_insert_20261123/kaggle/len_trees.npz). No se cargan pesos de modelos.
+
+COMPROBACIONES Y METRICAS
+  1. Bytes: tamano del cargador relleno (fuente UTF-8 y celda codificada en el .ipynb) y tamano total del
+     notebook en tres configuraciones: (a) FIX3 actual; (b) FIX3 + cargador (GEN sigue con su cargador viejo);
+     (c) FIX3 con GEN movido al manifiesto (el cargador viejo de GEN desaparece).
+  2. Pruebas locales del cargador con dataset falso, cada una en modo commit (debe lanzar si algo falla) y en
+     modo rerun (no debe lanzar):
+       exito (orden, contenido final, copias previas por modulo); fallo con restauracion byte a byte (excepcion
+       y codigo de salida != 0), los modulos siguientes siguen corriendo; sha256 que no coincide (del
+       manifiesto fijado y de un modulo); manifiesto ausente; tope de tiempo (el modulo se corta en <= tope +
+       margen de arranque y se restaura); sin tiempo restante (el modulo no arranca); validador (lider
+       cambiado, ids cambiados, lista de 26); seleccion OL_RUN (subconjunto y nombre inexistente); inyeccion de
+       IS_RERUN y NB_T0.
+  3. Paridad de GEN: el cuerpo armado hoy tiene el sha256 b028cd7d... que fija FIX3; las sustituciones de
+     parametros son exactamente las GEN_PARAMS de la ultima celda del notebook FIX3; el modulo final = cuerpo +
+     esas sustituciones + epilogo; compila.
+  4. Parche: se aplica limpio (git apply --check) y, sobre una copia, sin las opciones nuevas reproduce el
+     notebook FIX3 byte a byte (sha256 bcf322fb...); con --own-layers produce un notebook cuyas celdas nuevas
+     compilan. Las escrituras de esas corridas quedan forzadas al scratchpad.
+
+CRITERIO
+E5 queda listo para pedir permiso de dataset si: todas las pruebas pasan; el cargador ocupa <= 2.048 bytes
+codificado en el notebook (si no, se informa la cifra); con GEN movido al manifiesto el notebook no crece
+(margen >= 5.642 bytes); el parche reproduce FIX3 sin las opciones nuevas.
+
+PRESUPUESTO
+CPU local, un hilo, < 5 min de computo en total. Sin GPU, sin Kaggle (ni consultas), sin descargas, sin commits.
+Solo archivos nuevos en submissions/hr_exactmass_0495/own_layers/; temporales en el scratchpad.
+
+LIMITACIONES CONOCIDAS DE ANTEMANO
+  - La maquina es Windows (sin WSL ni Docker): la ruta POSIX del tope (start_new_session + os.killpg, que mata
+    tambien a los nietos) no se puede ejecutar aqui; en Windows se mata solo al hijo. Se probara en la primera
+    corrida de commit en Kaggle.
+  - GEN pasaria del kernel a un proceso hijo: mismo codigo y mismas entradas, pero un contexto CUDA mas en la
+    GPU 0 y ~10-30 s de arranque. Debe validarse en esa corrida de commit (validate_gen_probe.py).
+  - Las pruebas locales miden la mecanica del cargador, no el efecto de ninguna capa en el puntaje.

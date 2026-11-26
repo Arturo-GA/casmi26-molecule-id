@@ -1,0 +1,122 @@
+### build_dataset.py (real spec) -> submissions/hr_exactmass_0495/own_layers/dataset/casmi26-own-layers
+submissions\hr_exactmass_0495\own_layers\dataset\casmi26-own-layers: manifest sha256 0691ee5b94ac12b00681e5e63ea260cd15b7c419754b049db5fddd97ae67200e
+  gen          gen.py             181027 B  sha256 37ffd6d54eab7370  cap 8100 s / 8.5 h  min 600 s  leader=False last=True
+  runner own_layers_runner.py sha256 760f73c4874ef64f
+  written: own_layers_runner.py, gen.py, manifest.json, dataset-metadata.json
+### make_build_patch.py
+patched copy C:/Users/Arturo/AppData/Local/Temp/claude/eb800354dc7f5661/bdeb9e28-9b75-4666-9d53-2a188cb062a0/scratchpad/e5/build_patched_20261126T131615Z.py 37250 bytes; diff submissions/hr_exactmass_0495/own_layers/build_py_own_layers.diff 6277 bytes; 30 lines added, 1 removed
+### check_gen_patch.py
+== 1. GEN parity
+  [PASS] GEN body sha256 = FIX3 BUILD.json pin = pin in the FIX3 last cell -- b028cd7d955520596c5b7835e96f6708578f0120c136643e016bfa6efaa712fa
+  [PASS] GEN body = datasets/casmi26-gen-insert/gen_cell_body.py byte for byte -- 180569
+  [PASS] worker and len_trees sha256 = FIX3 BUILD.json
+  [PASS] spec substitutions = GEN_PARAMS of the FIX3 last cell -- [["GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = 0.7, 32, 'sim', False, 0, None", "GEN_TAU, GEN_SAMPLES, GEN_ORDER, GEN_PROMOTE, GEN_MAX_HEAVY, GEN_MARGIN = 0.7, 32, 'sim', False, 0, None"], ['GEN_BUDGET_S, GEN_DEADLINE_H = 7200, 8.0', 'GEN_BUDGET_S, GEN_DEADLINE_H = 7200, 8.25'], ["GEN_STRATUM = 'all'", "GEN_STRATUM = 'restpos'"]]
+  [PASS] dataset gen.py = FIX3 body + FIX3 GEN_PARAMS + epilogue, byte for byte -- (181027, 181027)
+  [PASS] gen.py compiles
+  [PASS] manifest pins gen.py and the runner
+  [PASS] build_dataset.py --check: dataset folder up to date
+== 2. patch
+  [PASS] git apply --check on the repo -- Checking patch submissions/hr_exactmass_0495/build.py...
+  [FAIL] patch applied to a copy outside the repo = patched copy byte for byte -- (128, "error: can't open patch 'submissions/hr_exactmass_0495/own_layers/build_py_own_layers.diff': No such file or directory\n")
+== 3. patched build.py (writes forced to the scratchpad)
+  [PASS] (a) build ran -- None
+     (a) 1,042,934 bytes, margin 5,642, 52 cells, sha256 bcf322fba5584162
+  [PASS] (b) build ran -- None
+     (b) 1,045,045 bytes, margin 3,531, 53 cells, sha256 4b16735ab2affd33
+  [PASS] (c) build ran -- None
+     (c) 1,042,492 bytes, margin 6,084, 52 cells, sha256 97232f529976a067
+  [PASS] (d) rejected: GEN runs from the manifest -- AssertionError('GEN runs from the manifest: drop --gen (or leave GEN out of --own-layers-run)')
+  [PASS] (e) rejected: modules not in the manifest -- AssertionError(('modules not in the manifest', ['nope'], ['gen']))
+  [PASS] (a) without the new options: notebook = FIX3 byte for byte -- bcf322fba5584162da158a2eb0e18ade6a82fffdbf81ea2a8159005691771be3
+  [PASS] (a) kernel-metadata.json = FIX3 byte for byte
+  [PASS] (a) BUILD.json = FIX3 byte for byte
+  [PASS] (b) exactly one own-layers cell -- [51]
+  [PASS] (b) own-layers cell compiles, <= 2048 bytes in the notebook -- 2006
+  [PASS] (b) BUILD.json own_layers + dataset in kernel-metadata -- {'manifest_sha256': 'f6060b7f846b78801a4c46289aa1dd1dd36cee347e50f3fa966cb1dcf80c6a48', 'dataset': 'jarturo/casmi26-own-layers', 'run': ['noop'], 'modules': {'noop': 'fbe31c27828c1f150371aec7f1d2f80ee28e71fc32d8265de8a32e49783765cb'}, 'datasets': ['jarturo/casmi26-own-layers']}
+  [PASS] (c) exactly one own-layers cell -- [51]
+  [PASS] (c) own-layers cell compiles, <= 2048 bytes in the notebook -- 2006
+  [PASS] (c) BUILD.json own_layers + dataset in kernel-metadata -- {'manifest_sha256': '0691ee5b94ac12b00681e5e63ea260cd15b7c419754b049db5fddd97ae67200e', 'dataset': 'jarturo/casmi26-own-layers', 'run': ['gen'], 'modules': {'gen': '37ffd6d54eab7370bd885b86cebb269dca22c7fac6e95a617053aaf5ee066d2f'}, 'datasets': ['jarturo/casmi26-own-layers', 'jarturo/casmi26-mist-ft', 'kvswim/frigidckpts-casmi26', 'jarturo/casmi26-gen-insert']}
+  [PASS] (b) GEN loader still last and identical to FIX3; own-layers cell right before it; the rest as FIX3
+  [PASS] (c) own-layers cell last, old GEN loader gone, cells 1..50 as FIX3
+  [PASS] (c) GEN datasets attached through the manifest -- ['jarturo/casmi26-own-layers', 'jarturo/casmi26-mist-ft', 'kvswim/frigidckpts-casmi26', 'jarturo/casmi26-gen-insert']
+  [PASS] (c) loader cell pins the real manifest sha256
+  [PASS] (c) notebook does not grow (margin >= 5,642 bytes) -- 6084
+== 4. end to end: notebook (c) cell + real dataset + real gen.py in a child process (no torch here)
+     commit: 1.43 s, raised=RuntimeError, gen: failed AssertionError: module exited with code 1
+  [PASS] e2e/commit: gen.py ran in a child (sha256 ok) and failed on the missing torch import -- {'name': 'gen', 'file': 'gen.py', 'sha256': '37ffd6d54eab7370', 'cap_s': 8100.0, 'exit_code': 1, 'status': 'failed', 'error': 'AssertionError: module exited with code 1', 'restored': True, 'seconds': 1.4}
+  [PASS] e2e/commit: submission.csv unchanged byte for byte
+  [PASS] e2e/commit: cell raises -- RuntimeError("OWN_LAYERS failed: ['gen']")
+     rerun: 0.78 s, raised=None, gen: failed AssertionError: module exited with code 1
+  [PASS] e2e/rerun: gen.py ran in a child (sha256 ok) and failed on the missing torch import -- {'name': 'gen', 'file': 'gen.py', 'sha256': '37ffd6d54eab7370', 'cap_s': 8100.0, 'exit_code': 1, 'status': 'failed', 'error': 'AssertionError: module exited with code 1', 'restored': True, 'seconds': 0.8}
+  [PASS] e2e/rerun: submission.csv unchanged byte for byte
+  [PASS] e2e/rerun: cell silent -- None
+  [PASS] repo build.py unchanged after all the checks -- d798e3ee7d8979052d23a5b28142dca6ad162d10d08ce2e79e964b4d64f7af64
+== info: {
+ "build_py_sha256": "d798e3ee7d8979052d23a5b28142dca6ad162d10d08ce2e79e964b4d64f7af64",
+ "manifest_sha256": "0691ee5b94ac12b00681e5e63ea260cd15b7c419754b049db5fddd97ae67200e",
+ "gen_module": {
+  "bytes": 181027,
+  "sha256": "37ffd6d54eab7370bd885b86cebb269dca22c7fac6e95a617053aaf5ee066d2f",
+  "body_sha256": "b028cd7d955520596c5b7835e96f6708578f0120c136643e016bfa6efaa712fa"
+ },
+ "notebooks": {
+  "a": {
+   "bytes": 1042934,
+   "margin": 5642,
+   "sha256": "bcf322fba5584162da158a2eb0e18ade6a82fffdbf81ea2a8159005691771be3",
+   "cells": 52
+  },
+  "b": {
+   "bytes": 1045045,
+   "margin": 3531,
+   "sha256": "4b16735ab2affd33ef5a4936b51db6e4769d34845e60d91fe4ce8f10d84611b5",
+   "cells": 53,
+   "own_layers_cell_in_notebook": 2006,
+   "delta_vs_fix3": 2111
+  },
+  "c": {
+   "bytes": 1042492,
+   "margin": 6084,
+   "sha256": "97232f529976a067e6222408141d4571a0fa586a8c24486cd055f72ce6ed96b0",
+   "cells": 52,
+   "own_layers_cell_in_notebook": 2006,
+   "delta_vs_fix3": -442
+  }
+ },
+ "end_to_end": {
+  "commit": {
+   "seconds": 1.43,
+   "raised": "RuntimeError(\"OWN_LAYERS failed: ['gen']\")",
+   "module": {
+    "name": "gen",
+    "file": "gen.py",
+    "sha256": "37ffd6d54eab7370",
+    "cap_s": 8100.0,
+    "exit_code": 1,
+    "status": "failed",
+    "error": "AssertionError: module exited with code 1",
+    "restored": true,
+    "seconds": 1.4
+   },
+   "gen_report_error": "ModuleNotFoundError(\"No module named 'torch'\")"
+  },
+  "rerun": {
+   "seconds": 0.78,
+   "raised": "None",
+   "module": {
+    "name": "gen",
+    "file": "gen.py",
+    "sha256": "37ffd6d54eab7370",
+    "cap_s": 8100.0,
+    "exit_code": 1,
+    "status": "failed",
+    "error": "AssertionError: module exited with code 1",
+    "restored": true,
+    "seconds": 0.8
+   },
+   "gen_report_error": "ModuleNotFoundError(\"No module named 'torch'\")"
+  }
+ }
+}
+== TOTAL: 35/36 checks passed
+exit check: 1

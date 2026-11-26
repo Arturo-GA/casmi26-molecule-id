@@ -1,0 +1,4180 @@
+{
+ "script": "verify_recalc.py",
+ "run_checked": "20261126T020840Z_main",
+ "start_utc": "2026-11-26T13:06:50+00:00",
+ "seconds": 53.8,
+ "passed": 671,
+ "total": 671,
+ "equilibrium": {
+  "selection": {
+   "C": 0.007522489431686798,
+   "G": 0.2542706372306401,
+   "p_star": 0.02873448026536487,
+   "lists": 639,
+   "lists_gain": 162
+  },
+  "confirmation": {
+   "C": 0.006962962979551018,
+   "G": 0.24981836718239137,
+   "p_star": 0.027116313227132743,
+   "lists": 673,
+   "lists_gain": 183
+  },
+  "all": {
+   "C": 0.007235476243967758,
+   "G": 0.2519089983354821,
+   "p_star": 0.027920627116243872,
+   "lists": 1312,
+   "lists_gain": 345
+  }
+ },
+ "selection_scores": [
+  [
+   -0.08333333333333331,
+   0.6
+  ],
+  [
+   -0.08333333333333331,
+   0.62
+  ],
+  [
+   0.0,
+   0.64
+  ],
+  [
+   0.0,
+   0.66
+  ],
+  [
+   0.0,
+   0.68
+  ],
+  [
+   0.0,
+   0.7
+  ]
+ ],
+ "c_star": null,
+ "confirmation_new_correct": {
+  "0.6": 0,
+  "0.62": 0,
+  "0.64": 0,
+  "0.66": 0,
+  "0.68": 0,
+  "0.7": 0
+ },
+ "r10b_band": {
+  "best_in_band": 21,
+  "in_band_correct_structure": 0,
+  "reachable": 16,
+  "best_ge_072": 43
+ },
+ "r10b_reachable": {
+  "reachable": 16,
+  "best_ge_072_correct": 1,
+  "in_band": 2,
+  "in_band_correct": 0,
+  "below_060_with_match": 4,
+  "no_match_4_peaks": 6,
+  "truth_rank_1_3": 12
+ },
+ "cut_060": {
+  "r10b": {
+   "selection": {
+    "decisions": 7,
+    "null": 3,
+    "effective": 4,
+    "inserted": 1,
+    "moved": 3,
+    "new_correct": 0,
+    "wrong": 4,
+    "wrong_with_cost": 1,
+    "delta_mrr_sum": -0.08333333333333331
+   },
+   "confirmation": {
+    "decisions": 7,
+    "null": 1,
+    "effective": 6,
+    "inserted": 2,
+    "moved": 4,
+    "new_correct": 0,
+    "wrong": 6,
+    "wrong_with_cost": 2,
+    "delta_mrr_sum": -0.05476190476190475
+   },
+   "all": {
+    "decisions": 14,
+    "null": 4,
+    "effective": 10,
+    "inserted": 3,
+    "moved": 7,
+    "new_correct": 0,
+    "wrong": 10,
+    "wrong_with_cost": 3,
+    "delta_mrr_sum": -0.13809523809523805
+   },
+   "np_stratum_all": {
+    "decisions": 5,
+    "null": 0,
+    "effective": 5,
+    "inserted": 0,
+    "moved": 5,
+    "new_correct": 0,
+    "wrong": 5,
+    "wrong_with_cost": 2,
+    "delta_mrr_sum": -0.08809523809523807
+   },
+   "np_stratum_confirmation": {
+    "decisions": 3,
+    "null": 0,
+    "effective": 3,
+    "inserted": 0,
+    "moved": 3,
+    "new_correct": 0,
+    "wrong": 3,
+    "wrong_with_cost": 1,
+    "delta_mrr_sum": -0.004761904761904759
+   }
+  },
+  "np_examples": {
+   "decisions": 16,
+   "correct": 13,
+   "wrong": 3,
+   "wrong_per_100": 1.2
+  },
+  "enveda180": {
+   "decisions": 10,
+   "correct": 0,
+   "wrong": 10,
+   "wrong_per_100": 0.5
+  }
+ },
+ "checks": [
+  {
+   "check": "MassBank B1 refs",
+   "ok": true,
+   "mine": 124160,
+   "run": 124160
+  },
+  {
+   "check": "E180X tier A",
+   "ok": true,
+   "mine": 182895,
+   "run": 182895
+  },
+  {
+   "check": "E180X tier B",
+   "ok": true,
+   "mine": 66525,
+   "run": 66525
+  },
+  {
+   "check": "R10b listas",
+   "ok": true,
+   "mine": 1312,
+   "run": 1312
+  },
+  {
+   "check": "R10b espectros (protocolo: 2.081)",
+   "ok": true,
+   "mine": 2081,
+   "run": 2081
+  },
+  {
+   "check": "R10b orden submission.csv == final_rank",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "mitad ELECCION",
+   "ok": true,
+   "mine": 639,
+   "run": 639
+  },
+  {
+   "check": "mitad CONFIRMACION",
+   "ok": true,
+   "mine": 673,
+   "run": 673
+  },
+  {
+   "check": "NP en ELECCION (protocolo 113)",
+   "ok": true,
+   "mine": 113,
+   "run": 113
+  },
+  {
+   "check": "NP en CONFIRMACION (protocolo 109)",
+   "ok": true,
+   "mine": 109,
+   "run": 109
+  },
+  {
+   "check": "R10b coseno por molecula (max dif)",
+   "ok": true,
+   "mine": 1.1102230246251565e-16,
+   "run": 0.0
+  },
+  {
+   "check": "R10b puesto de la verdad por molecula (distintos)",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "R10b dominio por molecula (distintos)",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "equilibrio selection C",
+   "ok": true,
+   "mine": 0.007522489431686798,
+   "run": 0.007522489431686798
+  },
+  {
+   "check": "equilibrio selection G",
+   "ok": true,
+   "mine": 0.2542706372306401,
+   "run": 0.2542706372306401
+  },
+  {
+   "check": "equilibrio selection p_star",
+   "ok": true,
+   "mine": 0.02873448026536487,
+   "run": 0.02873448026536487
+  },
+  {
+   "check": "equilibrio selection lists",
+   "ok": true,
+   "mine": 639,
+   "run": 639
+  },
+  {
+   "check": "equilibrio selection lists_gain",
+   "ok": true,
+   "mine": 162,
+   "run": 162
+  },
+  {
+   "check": "equilibrio confirmation C",
+   "ok": true,
+   "mine": 0.006962962979551018,
+   "run": 0.006962962979551018
+  },
+  {
+   "check": "equilibrio confirmation G",
+   "ok": true,
+   "mine": 0.24981836718239137,
+   "run": 0.24981836718239137
+  },
+  {
+   "check": "equilibrio confirmation p_star",
+   "ok": true,
+   "mine": 0.027116313227132743,
+   "run": 0.027116313227132743
+  },
+  {
+   "check": "equilibrio confirmation lists",
+   "ok": true,
+   "mine": 673,
+   "run": 673
+  },
+  {
+   "check": "equilibrio confirmation lists_gain",
+   "ok": true,
+   "mine": 183,
+   "run": 183
+  },
+  {
+   "check": "equilibrio all C",
+   "ok": true,
+   "mine": 0.007235476243967758,
+   "run": 0.007235476243967758
+  },
+  {
+   "check": "equilibrio all G",
+   "ok": true,
+   "mine": 0.2519089983354821,
+   "run": 0.2519089983354821
+  },
+  {
+   "check": "equilibrio all p_star",
+   "ok": true,
+   "mine": 0.027920627116243872,
+   "run": 0.027920627116243872
+  },
+  {
+   "check": "equilibrio all lists",
+   "ok": true,
+   "mine": 1312,
+   "run": 1312
+  },
+  {
+   "check": "equilibrio all lists_gain",
+   "ok": true,
+   "mine": 345,
+   "run": 345
+  },
+  {
+   "check": "principal|0.60 selection decisions",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "principal|0.60 selection null",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 selection effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.60 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.60 selection moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 selection wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.60 selection wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.60 selection delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08333333333333331,
+   "run": -0.08333333333333331
+  },
+  {
+   "check": "principal|0.60 confirmation decisions",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "principal|0.60 confirmation null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.60 confirmation effective",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.60 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.60 confirmation moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.60 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 confirmation wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.60 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.60 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "principal|0.60 all decisions",
+   "ok": true,
+   "mine": 14,
+   "run": 14
+  },
+  {
+   "check": "principal|0.60 all null",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.60 all effective",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "principal|0.60 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 all moved",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "principal|0.60 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 all wrong",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "principal|0.60 all wrong_with_cost",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.13809523809523805,
+   "run": -0.13809523809523805
+  },
+  {
+   "check": "principal|0.60 np_stratum_all decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.60 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 np_stratum_all effective",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.60 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 np_stratum_all moved",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.60 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 np_stratum_all wrong",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.60 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.60 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08809523809523807,
+   "run": -0.08809523809523807
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.60 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "principal|0.62 selection decisions",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "principal|0.62 selection null",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 selection effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.62 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.62 selection moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 selection wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.62 selection wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.62 selection delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08333333333333331,
+   "run": -0.08333333333333331
+  },
+  {
+   "check": "principal|0.62 confirmation decisions",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.62 confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 confirmation effective",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.62 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.62 confirmation moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.62 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 confirmation wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.62 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.62 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "principal|0.62 all decisions",
+   "ok": true,
+   "mine": 13,
+   "run": 13
+  },
+  {
+   "check": "principal|0.62 all null",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 all effective",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "principal|0.62 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 all moved",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "principal|0.62 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 all wrong",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "principal|0.62 all wrong_with_cost",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.13809523809523805,
+   "run": -0.13809523809523805
+  },
+  {
+   "check": "principal|0.62 np_stratum_all decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.62 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 np_stratum_all effective",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.62 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 np_stratum_all moved",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.62 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 np_stratum_all wrong",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.62 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.62 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08809523809523807,
+   "run": -0.08809523809523807
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.62 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "principal|0.64 selection decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.64 selection null",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.64 selection effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.64 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.64 selection moved",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.64 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 selection wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.64 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.64 confirmation decisions",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.64 confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 confirmation effective",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.64 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.64 confirmation moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.64 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 confirmation wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.64 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.64 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "principal|0.64 all decisions",
+   "ok": true,
+   "mine": 11,
+   "run": 11
+  },
+  {
+   "check": "principal|0.64 all null",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.64 all effective",
+   "ok": true,
+   "mine": 9,
+   "run": 9
+  },
+  {
+   "check": "principal|0.64 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.64 all moved",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.64 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 all wrong",
+   "ok": true,
+   "mine": 9,
+   "run": 9
+  },
+  {
+   "check": "principal|0.64 all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.64 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "principal|0.64 np_stratum_all decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.64 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 np_stratum_all effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.64 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 np_stratum_all moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.64 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 np_stratum_all wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.64 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.64 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.64 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "principal|0.66 selection decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.66 selection null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.66 selection effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.66 selection moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.66 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 selection wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.66 confirmation decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.66 confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 confirmation effective",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.66 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 confirmation moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.66 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 confirmation wrong",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.66 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "principal|0.66 all decisions",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "principal|0.66 all null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.66 all effective",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "principal|0.66 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.66 all moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.66 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 all wrong",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "principal|0.66 all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "principal|0.66 np_stratum_all decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.66 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 np_stratum_all effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.66 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 np_stratum_all moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.66 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 np_stratum_all wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.66 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.66 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.66 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "principal|0.68 selection decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 selection null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 selection effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 selection moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 selection wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.68 confirmation decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.68 confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 confirmation effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.68 confirmation inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 confirmation moved",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 confirmation wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.68 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.04999999999999999,
+   "run": -0.04999999999999999
+  },
+  {
+   "check": "principal|0.68 all decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.68 all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 all effective",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.68 all inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 all moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.68 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 all wrong",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "principal|0.68 all wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.04999999999999999,
+   "run": -0.04999999999999999
+  },
+  {
+   "check": "principal|0.68 np_stratum_all decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_all effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_all moved",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_all wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.68 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.70 selection decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 selection null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 selection effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 selection moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 selection wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.70 confirmation decisions",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation effective",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation moved",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.70 all decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 all effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 all inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 all moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 all wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 all wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 all delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.70 np_stratum_all decisions",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_all effective",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_all moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_all wrong",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.70 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.60 selection decisions",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.60 selection null",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.60 selection effective",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.60 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.60 selection moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.60 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 selection wrong",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.60 selection wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.60 selection delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08333333333333331,
+   "run": -0.08333333333333331
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation decisions",
+   "ok": true,
+   "mine": 9,
+   "run": 9
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation null",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation effective",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation moved",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation wrong",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.60 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "sin_guardas|0.60 all decisions",
+   "ok": true,
+   "mine": 17,
+   "run": 17
+  },
+  {
+   "check": "sin_guardas|0.60 all null",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.60 all effective",
+   "ok": true,
+   "mine": 12,
+   "run": 12
+  },
+  {
+   "check": "sin_guardas|0.60 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.60 all moved",
+   "ok": true,
+   "mine": 9,
+   "run": 9
+  },
+  {
+   "check": "sin_guardas|0.60 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 all wrong",
+   "ok": true,
+   "mine": 12,
+   "run": 12
+  },
+  {
+   "check": "sin_guardas|0.60 all wrong_with_cost",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.60 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.13809523809523805,
+   "run": -0.13809523809523805
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all decisions",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all effective",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all moved",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08809523809523807,
+   "run": -0.08809523809523807
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.60 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "sin_guardas|0.62 selection decisions",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.62 selection null",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.62 selection effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.62 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.62 selection moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.62 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 selection wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.62 selection wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.62 selection delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08333333333333331,
+   "run": -0.08333333333333331
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation decisions",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation effective",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation moved",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation wrong",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.62 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "sin_guardas|0.62 all decisions",
+   "ok": true,
+   "mine": 15,
+   "run": 15
+  },
+  {
+   "check": "sin_guardas|0.62 all null",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.62 all effective",
+   "ok": true,
+   "mine": 11,
+   "run": 11
+  },
+  {
+   "check": "sin_guardas|0.62 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.62 all moved",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.62 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 all wrong",
+   "ok": true,
+   "mine": 11,
+   "run": 11
+  },
+  {
+   "check": "sin_guardas|0.62 all wrong_with_cost",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.62 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.13809523809523805,
+   "run": -0.13809523809523805
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all decisions",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all effective",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all moved",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.08809523809523807,
+   "run": -0.08809523809523807
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.62 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "sin_guardas|0.64 selection decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.64 selection null",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.64 selection effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.64 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.64 selection moved",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.64 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 selection wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.64 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation decisions",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation effective",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation moved",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation wrong",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.64 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "sin_guardas|0.64 all decisions",
+   "ok": true,
+   "mine": 13,
+   "run": 13
+  },
+  {
+   "check": "sin_guardas|0.64 all null",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.64 all effective",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "sin_guardas|0.64 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.64 all moved",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.64 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 all wrong",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "sin_guardas|0.64 all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.64 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all effective",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all moved",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all wrong",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.64 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "sin_guardas|0.66 selection decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 selection null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.66 selection effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.66 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.66 selection moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.66 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 selection wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.66 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation decisions",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation effective",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.66 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "sin_guardas|0.66 all decisions",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "sin_guardas|0.66 all null",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.66 all effective",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.66 all inserted",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 all moved",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.66 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 all wrong",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.66 all wrong_with_cost",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.66 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.05476190476190475,
+   "run": -0.05476190476190475
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.66 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.004761904761904759,
+   "run": -0.004761904761904759
+  },
+  {
+   "check": "sin_guardas|0.68 selection decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 selection null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 selection effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 selection moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 selection wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation decisions",
+   "ok": true,
+   "mine": 5,
+   "run": 5
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation effective",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": -0.04999999999999999,
+   "run": -0.04999999999999999
+  },
+  {
+   "check": "sin_guardas|0.68 all decisions",
+   "ok": true,
+   "mine": 7,
+   "run": 7
+  },
+  {
+   "check": "sin_guardas|0.68 all null",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 all effective",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.68 all inserted",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 all moved",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.68 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 all wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "sin_guardas|0.68 all wrong_with_cost",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 all delta_mrr_sum",
+   "ok": true,
+   "mine": -0.04999999999999999,
+   "run": -0.04999999999999999
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all effective",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all moved",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.70 selection decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 selection null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 selection effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 selection inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 selection moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 selection new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 selection wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 selection wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 selection delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation decisions",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation effective",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation moved",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.70 all decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 all effective",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 all inserted",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 all moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 all wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 all wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 all delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all decisions",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all effective",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all moved",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all wrong",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_all delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation decisions",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation null",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation effective",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation inserted",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation moved",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation new_correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation wrong_with_cost",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_stratum_confirmation delta_mrr_sum",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "c* (corte elegido)",
+   "ok": true,
+   "mine": null,
+   "run": null
+  },
+  {
+   "check": "tramo R10b best_in_band",
+   "ok": true,
+   "mine": 21,
+   "run": 21
+  },
+  {
+   "check": "tramo R10b in_band_correct_structure",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "tramo R10b reachable",
+   "ok": true,
+   "mine": 16,
+   "run": 16
+  },
+  {
+   "check": "tramo R10b best_ge_072",
+   "ok": true,
+   "mine": 43,
+   "run": 43
+  },
+  {
+   "check": "NP moleculas",
+   "ok": true,
+   "mine": 250,
+   "run": 250
+  },
+  {
+   "check": "NP espectros",
+   "ok": true,
+   "mine": 1184,
+   "run": 1184
+  },
+  {
+   "check": "enveda-180 moleculas",
+   "ok": true,
+   "mine": 2000,
+   "run": 2000
+  },
+  {
+   "check": "enveda-180 espectros",
+   "ok": true,
+   "mine": 12496,
+   "run": 12496
+  },
+  {
+   "check": "NP coseno por molecula (max dif)",
+   "ok": true,
+   "mine": 1.1102230246251565e-16,
+   "run": 0.0
+  },
+  {
+   "check": "enveda-180 coseno por molecula (max dif)",
+   "ok": true,
+   "mine": 9.8879238130678e-17,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.60 np_examples decisions",
+   "ok": true,
+   "mine": 16,
+   "run": 16
+  },
+  {
+   "check": "principal|0.60 enveda180 decisions",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "principal|0.60 np_examples correct",
+   "ok": true,
+   "mine": 13,
+   "run": 13
+  },
+  {
+   "check": "principal|0.60 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.60 np_examples wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.60 enveda180 wrong",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "principal|0.60 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.5,
+   "run": 0.5
+  },
+  {
+   "check": "principal|0.62 np_examples decisions",
+   "ok": true,
+   "mine": 14,
+   "run": 14
+  },
+  {
+   "check": "principal|0.62 enveda180 decisions",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.62 np_examples correct",
+   "ok": true,
+   "mine": 12,
+   "run": 12
+  },
+  {
+   "check": "principal|0.62 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.62 np_examples wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.62 enveda180 wrong",
+   "ok": true,
+   "mine": 6,
+   "run": 6
+  },
+  {
+   "check": "principal|0.62 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.3,
+   "run": 0.3
+  },
+  {
+   "check": "principal|0.64 np_examples decisions",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "principal|0.64 enveda180 decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.64 np_examples correct",
+   "ok": true,
+   "mine": 9,
+   "run": 9
+  },
+  {
+   "check": "principal|0.64 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.64 np_examples wrong",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "principal|0.64 enveda180 wrong",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.64 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.2,
+   "run": 0.2
+  },
+  {
+   "check": "principal|0.66 np_examples decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.66 enveda180 decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 np_examples correct",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "principal|0.66 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 np_examples wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.66 enveda180 wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.66 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.1,
+   "run": 0.1
+  },
+  {
+   "check": "principal|0.68 np_examples decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.68 enveda180 decisions",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_examples correct",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "principal|0.68 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 np_examples wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 enveda180 wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.68 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "principal|0.70 np_examples decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 enveda180 decisions",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_examples correct",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "principal|0.70 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 np_examples wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 enveda180 wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "principal|0.70 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "sin_guardas|0.60 np_examples decisions",
+   "ok": true,
+   "mine": 16,
+   "run": 16
+  },
+  {
+   "check": "sin_guardas|0.60 enveda180 decisions",
+   "ok": true,
+   "mine": 15,
+   "run": 15
+  },
+  {
+   "check": "sin_guardas|0.60 np_examples correct",
+   "ok": true,
+   "mine": 13,
+   "run": 13
+  },
+  {
+   "check": "sin_guardas|0.60 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.60 np_examples wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.60 enveda180 wrong",
+   "ok": true,
+   "mine": 15,
+   "run": 15
+  },
+  {
+   "check": "sin_guardas|0.60 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.75,
+   "run": 0.75
+  },
+  {
+   "check": "sin_guardas|0.62 np_examples decisions",
+   "ok": true,
+   "mine": 14,
+   "run": 14
+  },
+  {
+   "check": "sin_guardas|0.62 enveda180 decisions",
+   "ok": true,
+   "mine": 11,
+   "run": 11
+  },
+  {
+   "check": "sin_guardas|0.62 np_examples correct",
+   "ok": true,
+   "mine": 12,
+   "run": 12
+  },
+  {
+   "check": "sin_guardas|0.62 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.62 np_examples wrong",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.62 enveda180 wrong",
+   "ok": true,
+   "mine": 11,
+   "run": 11
+  },
+  {
+   "check": "sin_guardas|0.62 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.5499999999999999,
+   "run": 0.5499999999999999
+  },
+  {
+   "check": "sin_guardas|0.64 np_examples decisions",
+   "ok": true,
+   "mine": 10,
+   "run": 10
+  },
+  {
+   "check": "sin_guardas|0.64 enveda180 decisions",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.64 np_examples correct",
+   "ok": true,
+   "mine": 9,
+   "run": 9
+  },
+  {
+   "check": "sin_guardas|0.64 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.64 np_examples wrong",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.64 enveda180 wrong",
+   "ok": true,
+   "mine": 8,
+   "run": 8
+  },
+  {
+   "check": "sin_guardas|0.64 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.4,
+   "run": 0.4
+  },
+  {
+   "check": "sin_guardas|0.66 np_examples decisions",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.66 enveda180 decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 np_examples correct",
+   "ok": true,
+   "mine": 4,
+   "run": 4
+  },
+  {
+   "check": "sin_guardas|0.66 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 np_examples wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.66 enveda180 wrong",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.66 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.15,
+   "run": 0.15
+  },
+  {
+   "check": "sin_guardas|0.68 np_examples decisions",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.68 enveda180 decisions",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 np_examples correct",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  },
+  {
+   "check": "sin_guardas|0.68 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 np_examples wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.68 enveda180 wrong",
+   "ok": true,
+   "mine": 1,
+   "run": 1
+  },
+  {
+   "check": "sin_guardas|0.68 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.05,
+   "run": 0.05
+  },
+  {
+   "check": "sin_guardas|0.70 np_examples decisions",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 enveda180 decisions",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_examples correct",
+   "ok": true,
+   "mine": 2,
+   "run": 2
+  },
+  {
+   "check": "sin_guardas|0.70 enveda180 correct",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 np_examples wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 enveda180 wrong",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "sin_guardas|0.70 enveda180 wrong_per_100",
+   "ok": true,
+   "mine": 0.0,
+   "run": 0.0
+  },
+  {
+   "check": "tramo np_examples best_in_band",
+   "ok": true,
+   "mine": 17,
+   "run": 17
+  },
+  {
+   "check": "tramo np_examples in_band_correct_structure",
+   "ok": true,
+   "mine": 13,
+   "run": 13
+  },
+  {
+   "check": "tramo np_examples reachable",
+   "ok": true,
+   "mine": 198,
+   "run": 198
+  },
+  {
+   "check": "tramo np_examples best_ge_072",
+   "ok": true,
+   "mine": 163,
+   "run": 163
+  },
+  {
+   "check": "tramo enveda180 best_in_band",
+   "ok": true,
+   "mine": 20,
+   "run": 20
+  },
+  {
+   "check": "tramo enveda180 in_band_correct_structure",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "tramo enveda180 reachable",
+   "ok": true,
+   "mine": 0,
+   "run": 0
+  },
+  {
+   "check": "tramo enveda180 best_ge_072",
+   "ok": true,
+   "mine": 3,
+   "run": 3
+  }
+ ]
+}

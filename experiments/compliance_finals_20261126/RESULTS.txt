@@ -1,0 +1,92 @@
+E4 · MATRIZ DE CUMPLIMIENTO DE LOS CANDIDATOS A FINAL (cierre) · RESULTADOS
+2026-11-26 13:45 UTC (08:45 Peru). Segundo intento; el primero se corto por la red hacia las 02:10 UTC.
+
+1. QUE DEJO EL PRIMER INTENTO (no se toco nada)
+ - query_sources.py: consulta de solo lectura con el SDK oficial de Kaggle. No escribe en Kaggle ni descarga
+   archivos. Ya documentaba que get_dataset_status daba 404 para todas las fuentes.
+ - results/api_snapshot_20261126T015543Z.json: corrida parcial de 01:55 UTC, con 22 fuentes y 17 errores
+   status_error (el 404 citado).
+ - results/api_snapshot_20261126T015951Z.json: corrida completa de 01:59 UTC con 36 fuentes:
+   * 18 datasets montados y el control;
+   * el kernel v80 y nuestro kernel;
+   * 9 datasets y 5 kernels aguas arriba;
+   * la competencia.
+   Tiene un solo error: el kernel entrenador de bgunshui da 403 "Permission kernels.get was denied".
+ - results/api_snapshot.json: copia byte a byte de la de 01:59.
+ - No habia PROTOCOL.txt, aunque el encargo decia que ya existia, ni build_matrix.py, que el docstring de
+   query_sources.py ya mencionaba, ni ningun resultado.
+
+2. QUE SE HIZO EN ESTE INTENTO
+ - PROTOCOL.txt, nuevo. Se escribio antes de clasificar ninguna fuente y despues de las instantaneas; el propio
+   archivo lo deja dicho. Fija el criterio ok / riesgo / bloqueante y separa la regla que descalifica a cualquiera
+   (NIST, datos no abiertos) de la de receta (solucion final y premio).
+ - build_matrix.py, nuevo. Genera matriz.csv desde la instantanea y la evaluacion escrita en el propio script.
+   * Comprueba que toda fuente montada del kernel-metadata tenga fila.
+   * Con una instantanea nueva, la columna `alerta` marca las versiones cambiadas respecto del 26-nov.
+   * Una correccion durante este intento: el componente 09d (filas del ranker de megayak/prvsiyan) se habia marcado
+     "riesgo" hasta comprobar si se carga el par FPNet de megayak. El codigo del motor 2 filtra los modelos de huella a
+     la carpeta casmi26-fp-models-v2, asi que ese par no se carga y 09d paso a "ok", como preveia la accion escrita.
+     Al mismo tiempo, 09c (fp-models-v2 de prvsiyan) quedo confirmado como pesos leidos.
+ - matriz.csv: 34 filas y 27 columnas, en UTF-8 con BOM. Por estado: 24 ok, 9 riesgo, 1 bloqueante (el control no
+   montado).
+ - COMPLIANCE.txt: lo que dijo el anfitrion, el estado por fuente, las acciones A1-A9 antes del 12-dic y que resolver
+   primero.
+ - STATUS_entry.diff: entrada propuesta para experiments/STATUS.txt. No se aplico, porque la regla del encargo es no
+   modificar archivos fuera de esta carpeta.
+ - Sin consultas nuevas a la API, sin descargas, sin GPU, sin commits. Todo con CPU local en menos de una hora.
+
+3. RESULTADO (tal cual)
+ - Pila vigente (FIX3, envio 58860995): ningun bloqueante.
+   * Las 20 fuentes montadas pasaron el control de versiones de Kaggle en ese envio del 25-nov.
+   * La instantanea del 26-nov no muestra versiones posteriores.
+   * La metadata del ipynb arrastra 9 ids de version de datasets y kernelVersion 364605128, heredados de la base. El
+     push por kernel-metadata enlaza la version vigente de cada slug.
+ - NIST: sin componentes leidos entrenados con NIST segun sus fichas o entrenadores conocidos. Las 117 filas de
+   GNPS-NIST14-MATCHES estan permitidas (D/745832, D/749217) y aun asi se filtran en la celda 29 de la base y con el
+   nist_filter de nuestro build.
+ - Riesgos de prioridad 1:
+   * 17: kvswim DLM.ckpt.
+     - Pendiente del sha256 de Codex; hoy solo coincide el tamano, 2.676.432.167 bytes.
+     - La ficha de kvswim cita Zenodo 19685145; nuestro NOTICE y el protocolo de GEN citan 23543494.
+   * 10: scorer-v2 de bgunshui.
+     - Licencia Unknown y ficha vacia.
+     - Su entrenador original ya no es accesible; hay una copia local de una version que entrena el kit de Saner solo
+       con train.parquet.
+     - Pesa 0,125 en la VT.
+   * 14: catalogue-experiment-saner. Licencia Unknown y pickles; el codigo no lo lee.
+ - Riesgos de prioridad 2, todos huecos de receta:
+   * 09c: fp-models-v2 de prvsiyan, sin entrenador localizado; son los unicos modelos de huella del motor 2.
+   * 11: x1full. Hay config e historial; el codigo es el entrenador de bgunshui, ya no publico.
+   * 13: vtlp, prior aprendido sin codigo.
+   * 16: nuestro M050. La receta esta en el repo, no en el dataset.
+   * 09: la coleccion v4g, por 09c.
+ - Riesgo de prioridad 3: 09f, el DreaMS de hengck23, montado dentro de v4g y no leido.
+ - Receta presente, en ok: Saner, fold-safe FPNet, FR de taeyangg4, v80 (el kernel es su receta), fpnet-full1 y v3/v4b
+   de Ahmed (via ahmedberatozer/casmi26-training-code v2), ICEBERG/GLACIER (ms-pred) y spec2mol. Este ultimo no se lee.
+
+4. DECISION
+ - E4 queda cerrado como auditoria documental, con una verificacion pendiente: A1 (sha256 de DLM.ckpt, Codex).
+ - Dos decisiones son de Arturo:
+   * A3: scorer-v2. Aceptar, reentrenar una copia propia con el kit de Saner, o variante sin v2.
+   * A6: pedir en el foro el codigo de vtlp y de fp-models-v2.
+ - Propuesta de orden: A1, A3, A2, A4+A5. Las acciones que tocan Kaggle, quitar una fuente en el proximo porte o crear
+   o versionar datasets, necesitan los permisos de la seccion 8 del plan.
+ - Antes del 12-dic, el 11-dic, repetir la instantanea (query_sources.py) y regenerar la matriz con build_matrix.py.
+
+5. LIMITES
+ Ver COMPLIANCE.txt, seccion 5:
+ - No se leyeron los README de scorer-v2 y kvswim ni los ATTRIBUTION de v4g.
+ - Las respuestas del anfitrion posteriores al 6-nov se toman de kaggle_intel.md.
+ - "No leido" se apoya en buscar referencias en el notebook y en las celdas decodificadas.
+ - "Sin NIST" se apoya en las fichas.
+
+6. HUELLAS (sha256)
+ PROTOCOL.txt        ae9aca2091c2d3110410482bf0eda67f39ef40dd82d9b0e22d29d2dd239df735
+ build_matrix.py     9c6bf3e379930f00cd961e24c3664dd82fb11e1c92911340ce56873c3da1891e
+ matriz.csv          cc8c957036917f7390464f401a9abfef8138ca87f9b254f38152072d7f2830ee
+ COMPLIANCE.txt      48a71cf67ea0940163d91ee9bbb551b6b21b87cc9230c7ea07de7972173a8e68
+ query_sources.py    6e51c4ec64e7cf9c90852d797eea9962ac39be6cdd3915e73775d27c1497a5e3 (primer intento, sin cambios)
+ api_snapshot.json   a04dc4cc876d90a9f53c07233f735e979eb92e50b9facb6d15d1a69e269de118 (= ..._015951Z.json)
+ ..._015543Z.json    c76a8cc7bbae6b5d3c1a2981ad791b7b1c9cf23df2ab0437134d7b000e63fa13
+ Para regenerar la matriz:
+   .venv\Scripts\python.exe -I -X utf8 experiments\compliance_finals_20261126\build_matrix.py

@@ -1,0 +1,977 @@
+{
+ "protocol": "PROTOCOL.txt (2026-11-26 02:00 UTC)",
+ "run": "20261126T020526Z",
+ "thresholds": {
+  "adducts": [
+   "[M+H]+",
+   "[M+Na]+",
+   "[M+K]+",
+   "[M+NH4]+",
+   "[M-H2O+H]+",
+   "[M-2H2O+H]+"
+  ],
+  "ppm_max": 10.0,
+  "peaks_min": 5,
+  "heavy": [
+   8,
+   30
+  ],
+  "window_ppm": 10.0,
+  "mist_elements": [
+   "As",
+   "B",
+   "Br",
+   "C",
+   "Cl",
+   "Co",
+   "F",
+   "Fe",
+   "H",
+   "I",
+   "K",
+   "N",
+   "Na",
+   "O",
+   "P",
+   "S",
+   "Se",
+   "Si"
+  ]
+ },
+ "libraries": {
+  "drug_plus": {
+   "rows": 2545,
+   "identities": 2539,
+   "positive_rows": 2545,
+   "negative_rows": 0,
+   "rows_supported_positive_adduct": 2472,
+   "rows_eligible": 2361,
+   "rows_precursor_error_nan": 0,
+   "identities_with_eligible": 2356,
+   "instruments": {
+    "nan": 1
+   },
+   "adducts_top": {
+    "[M+H]+": 2012,
+    "[M+Na]+": 225,
+    "[M+K]+": 164,
+    "[M+NH4]+": 71,
+    "[M]+": 65,
+    "[M+2H]2+": 8
+   }
+  },
+  "enveda-180": {
+   "rows": 1153785,
+   "identities": 182941,
+   "positive_rows": 887895,
+   "negative_rows": 265890,
+   "rows_supported_positive_adduct": 610250,
+   "rows_eligible": 609677,
+   "rows_precursor_error_nan": 0,
+   "identities_with_eligible": 169598,
+   "instruments": {
+    "timsTOF": 1153785
+   },
+   "adducts_top": {
+    "[M+H]+": 588507,
+    "[2M+Na]+": 188158,
+    "[M-H]-": 184747,
+    "[2M+H]+": 89487,
+    "[2M-H]-": 52933,
+    "[M+CH2O2-H]-": 24556,
+    "[M+Na]+": 15957,
+    "[M+NH4]+": 4702
+   }
+  },
+  "gnps": {
+   "rows": 220849,
+   "identities": 45750,
+   "positive_rows": 179962,
+   "negative_rows": 40887,
+   "rows_supported_positive_adduct": 175218,
+   "rows_eligible": 155702,
+   "rows_precursor_error_nan": 91,
+   "identities_with_eligible": 39032,
+   "instruments": {
+    "Orbitrap": 118223,
+    "qTof": 29328,
+    "ToF": 26534,
+    "ESI-QFT": 21164,
+    "Hybrid FT": 9038,
+    "Flow-injection QqQ/MS": 3165
+   },
+   "adducts_top": {
+    "[M+H]+": 134815,
+    "[M-H]-": 32385,
+    "[M+Na]+": 20039,
+    "[M+NH4]+": 6898,
+    "[M+K]+": 6334,
+    "[M-H2O+H]+": 6105,
+    "[M+CH2O2-H]-": 3321,
+    "[2M-H]-": 2339
+   }
+  },
+  "masaryk": {
+   "rows": 652,
+   "identities": 416,
+   "positive_rows": 652,
+   "negative_rows": 0,
+   "rows_supported_positive_adduct": 652,
+   "rows_eligible": 549,
+   "rows_precursor_error_nan": 0,
+   "identities_with_eligible": 376,
+   "instruments": {
+    "LC-Orbitrap MS": 347,
+    "": 297,
+    "LC-Orbitrap MSLC-Orbitrap MS": 8
+   },
+   "adducts_top": {
+    "[M+H]+": 652
+   }
+  },
+  "massbank": {
+   "rows": 101727,
+   "identities": 9180,
+   "positive_rows": 68454,
+   "negative_rows": 33273,
+   "rows_supported_positive_adduct": 65786,
+   "rows_eligible": 50017,
+   "rows_precursor_error_nan": 3170,
+   "identities_with_eligible": 5868,
+   "instruments": {
+    "LC-ESI-QTOF": 46569,
+    "LC-ESI-QFT": 21066,
+    "LC-ESI-ITFT": 20080,
+    "LC-ESI-QQ": 7879,
+    "ESI-QTOF": 3423,
+    "ESI-TOF": 1149
+   },
+   "adducts_top": {
+    "[M+H]+": 64370,
+    "[M-H]-": 30231,
+    "[M]+": 2378,
+    "[M+CH2O2-H]-": 1095,
+    "[M+C2H4O2-H]-": 992,
+    "[M+Na]+": 876,
+    "[M-H2O+H]+": 332,
+    "[M+NH4]+": 317
+   }
+  },
+  "mona": {
+   "rows": 92416,
+   "identities": 11681,
+   "positive_rows": 68998,
+   "negative_rows": 23418,
+   "rows_supported_positive_adduct": 67769,
+   "rows_eligible": 61536,
+   "rows_precursor_error_nan": 746,
+   "identities_with_eligible": 9294,
+   "instruments": {
+    "ESI-QFT": 27555,
+    "LC-ESI-QTOF": 22407,
+    "LC-ESI-QFT": 15327,
+    "LC-ESI-ITFT": 8458,
+    "Maxis II HD Q-TOF Bruker": 6022,
+    "qTof": 3092
+   },
+   "adducts_top": {
+    "[M+H]+": 46268,
+    "[M-H]-": 22192,
+    "[M+Na]+": 8922,
+    "[M+NH4]+": 6576,
+    "[M+K]+": 4976,
+    "[M-H2O+H]+": 1007,
+    "[M+CH2O2-H]-": 700,
+    "[M+C2H4O2-H]-": 367
+   }
+  },
+  "msdial": {
+   "rows": 40765,
+   "identities": 9127,
+   "positive_rows": 23705,
+   "negative_rows": 17060,
+   "rows_supported_positive_adduct": 22159,
+   "rows_eligible": 18212,
+   "rows_precursor_error_nan": 0,
+   "identities_with_eligible": 6129,
+   "instruments": {
+    "LC-ESI-QTOF": 7890,
+    "LC-ESI-QQ": 4635,
+    "Flow-injection QqQ/MS": 3479,
+    "Linear Ion Trap": 3122,
+    "LC-ESI-ITFT": 2892,
+    "LC-ESI-QFT": 2140
+   },
+   "adducts_top": {
+    "[M+H]+": 15335,
+    "[M-H]-": 14494,
+    "[M+Na]+": 3401,
+    "[M+NH4]+": 2052,
+    "[M-H2O+H]+": 1115,
+    "[M+C2H4O2-H]-": 861,
+    "[M+2H]2+": 716,
+    "[2M-H]-": 620
+   }
+  },
+  "pluskal_ms2": {
+   "rows": 527581,
+   "identities": 46821,
+   "positive_rows": 319627,
+   "negative_rows": 207954,
+   "rows_supported_positive_adduct": 315421,
+   "rows_eligible": 304107,
+   "rows_precursor_error_nan": 215,
+   "identities_with_eligible": 42091,
+   "instruments": {
+    "Orbitrap": 527581
+   },
+   "adducts_top": {
+    "[M+H]+": 288671,
+    "[M-H]-": 133911,
+    "[M+CH2O2-H]-": 50785,
+    "[M+Cl]-": 23021,
+    "[M-H2O+H]+": 11406,
+    "[M+NH4]+": 8645,
+    "[M+Na]+": 5332,
+    "[M]+": 3598
+   }
+  },
+  "riken": {
+   "rows": 347171,
+   "identities": 15892,
+   "positive_rows": 313488,
+   "negative_rows": 33683,
+   "rows_supported_positive_adduct": 305689,
+   "rows_eligible": 155753,
+   "rows_precursor_error_nan": 64,
+   "identities_with_eligible": 11476,
+   "instruments": {
+    "QTOF": 125936,
+    "Orbitrap": 97824,
+    "ESI-QFT": 28254,
+    "LC-ESI-QTOF": 27357,
+    "LC-ESI-QFT": 16186,
+    "LC-ESI-ITFT": 13049
+   },
+   "adducts_top": {
+    "[M+H]+": 169287,
+    "[M+Na]+": 121677,
+    "[M-H]-": 34755,
+    "[M+NH4]+": 7283,
+    "[M+K]+": 5439,
+    "[M-H2O+H]+": 1693,
+    "[M+CH2O2-H]-": 1556,
+    "[M]+": 1134
+   }
+  },
+  "spectraverse": {
+   "rows": 50933,
+   "identities": 9631,
+   "positive_rows": 33519,
+   "negative_rows": 17414,
+   "rows_supported_positive_adduct": 33221,
+   "rows_eligible": 32395,
+   "rows_precursor_error_nan": 0,
+   "identities_with_eligible": 5874,
+   "instruments": {
+    "qtof": 26030,
+    "orbitrap": 15337,
+    "iontrap": 8595,
+    "nan": 971
+   },
+   "adducts_top": {
+    "[M+NH4]+": 16810,
+    "[M+H]+": 14099,
+    "[M-H]-": 12697,
+    "[M+C2H4O2-H]-": 3778,
+    "[M+Na]+": 1583,
+    "[M+CH2O2-H]-": 813,
+    "[M+K]+": 729,
+    "[M]+": 298
+   }
+  },
+  "enveda-np-examples": {
+   "rows": 1184,
+   "identities": 250,
+   "positive_rows": 795,
+   "negative_rows": 389,
+   "rows_supported_positive_adduct": 795,
+   "rows_eligible": 791,
+   "rows_precursor_error_nan": 0,
+   "identities_with_eligible": 232,
+   "instruments": {
+    "timsTOF": 1184
+   },
+   "adducts_top": {
+    "[M+H]+": 569,
+    "[M-H]-": 276,
+    "[M+CH2O2-H]-": 105,
+    "[M+NH4]+": 98,
+    "[M+Na]+": 80,
+    "[M-H2O+H]+": 24,
+    "[M+K]+": 16,
+    "[M-2H2O+H]+": 8
+   }
+  }
+ },
+ "identities": {
+  "train_identities": 275810,
+  "with_several_smiles": 1612,
+  "missing_metric_key": 0
+ },
+ "exposure": {
+  "msg_keys_json": 28895,
+  "msg_keys_mist_labels": 28929,
+  "msg_union": 30540,
+  "nplib1_keys": 8553,
+  "finetune_seen_identities": 142520,
+  "finetune_test_identities": 27368,
+  "train_identities_in_msg_json": 30142,
+  "train_identities_in_msg_mist_labels": 28787,
+  "train_identities_in_msg_union": 30157,
+  "train_identities_in_nplib1": 8564,
+  "train_identities_seen_by_finetune": 142521,
+  "np_examples_in_msg": "236 of 250"
+ },
+ "natural_products": {
+  "rule": "np_coconut or np_lotus in pool_popularity.csv (experiments/r10b_external_np_0501/census.py, annotate)",
+  "train_identities_in_pool": 275809,
+  "np": 27342,
+  "np_coconut": 27018,
+  "np_lotus": 12394,
+  "np_npatlas": 2441,
+  "npatlas_only": 3,
+  "by_library": {
+   "drug_plus": {
+    "identities": 2539,
+    "np": 1990,
+    "np_lotus": 1008
+   },
+   "enveda-180": {
+    "identities": 182941,
+    "np": 51,
+    "np_lotus": 4
+   },
+   "gnps": {
+    "identities": 45750,
+    "np": 17016,
+    "np_lotus": 7659
+   },
+   "masaryk": {
+    "identities": 416,
+    "np": 362,
+    "np_lotus": 138
+   },
+   "massbank": {
+    "identities": 9180,
+    "np": 5789,
+    "np_lotus": 3270
+   },
+   "mona": {
+    "identities": 11681,
+    "np": 9488,
+    "np_lotus": 5744
+   },
+   "msdial": {
+    "identities": 9127,
+    "np": 7334,
+    "np_lotus": 4911
+   },
+   "pluskal_ms2": {
+    "identities": 46821,
+    "np": 8202,
+    "np_lotus": 4242
+   },
+   "riken": {
+    "identities": 15892,
+    "np": 12556,
+    "np_lotus": 7714
+   },
+   "spectraverse": {
+    "identities": 9631,
+    "np": 3235,
+    "np_lotus": 870
+   },
+   "enveda-np-examples": {
+    "identities": 250,
+    "np": 249,
+    "np_lotus": 205
+   }
+  }
+ },
+ "structure_rejections_among_read": {
+  "charged": 80
+ },
+ "funnel": {
+  "drug_plus": {
+   "identities": 2539,
+   "np": 1990,
+   "not_massspecgym": 224,
+   "not_nplib1": 206,
+   "not_seen_by_finetune": 206,
+   "eligible_spectrum_in_this_library": 165,
+   "structure_core": 159,
+   "heavy_8_30": 109,
+   "heavy_31_plus": 33,
+   "np_lotus_in_final": 54
+  },
+  "enveda-180": {
+   "identities": 182941,
+   "np": 51,
+   "not_massspecgym": 43,
+   "not_nplib1": 43,
+   "not_seen_by_finetune": 14,
+   "eligible_spectrum_in_this_library": 10,
+   "structure_core": 10,
+   "heavy_8_30": 10,
+   "heavy_31_plus": 0,
+   "np_lotus_in_final": 0
+  },
+  "gnps": {
+   "identities": 45750,
+   "np": 17016,
+   "not_massspecgym": 4953,
+   "not_nplib1": 4345,
+   "not_seen_by_finetune": 4345,
+   "eligible_spectrum_in_this_library": 2581,
+   "structure_core": 2570,
+   "heavy_8_30": 1598,
+   "heavy_31_plus": 934,
+   "np_lotus_in_final": 672
+  },
+  "masaryk": {
+   "identities": 416,
+   "np": 362,
+   "not_massspecgym": 15,
+   "not_nplib1": 15,
+   "not_seen_by_finetune": 15,
+   "eligible_spectrum_in_this_library": 12,
+   "structure_core": 12,
+   "heavy_8_30": 11,
+   "heavy_31_plus": 0,
+   "np_lotus_in_final": 7
+  },
+  "massbank": {
+   "identities": 9180,
+   "np": 5789,
+   "not_massspecgym": 1634,
+   "not_nplib1": 1533,
+   "not_seen_by_finetune": 1533,
+   "eligible_spectrum_in_this_library": 601,
+   "structure_core": 595,
+   "heavy_8_30": 446,
+   "heavy_31_plus": 140,
+   "np_lotus_in_final": 234
+  },
+  "mona": {
+   "identities": 11681,
+   "np": 9488,
+   "not_massspecgym": 2245,
+   "not_nplib1": 1574,
+   "not_seen_by_finetune": 1574,
+   "eligible_spectrum_in_this_library": 655,
+   "structure_core": 652,
+   "heavy_8_30": 322,
+   "heavy_31_plus": 323,
+   "np_lotus_in_final": 222
+  },
+  "msdial": {
+   "identities": 9127,
+   "np": 7334,
+   "not_massspecgym": 2173,
+   "not_nplib1": 1691,
+   "not_seen_by_finetune": 1691,
+   "eligible_spectrum_in_this_library": 799,
+   "structure_core": 794,
+   "heavy_8_30": 415,
+   "heavy_31_plus": 370,
+   "np_lotus_in_final": 287
+  },
+  "pluskal_ms2": {
+   "identities": 46821,
+   "np": 8202,
+   "not_massspecgym": 2023,
+   "not_nplib1": 1696,
+   "not_seen_by_finetune": 1696,
+   "eligible_spectrum_in_this_library": 979,
+   "structure_core": 977,
+   "heavy_8_30": 525,
+   "heavy_31_plus": 452,
+   "np_lotus_in_final": 224
+  },
+  "riken": {
+   "identities": 15892,
+   "np": 12556,
+   "not_massspecgym": 3377,
+   "not_nplib1": 2578,
+   "not_seen_by_finetune": 2578,
+   "eligible_spectrum_in_this_library": 879,
+   "structure_core": 866,
+   "heavy_8_30": 414,
+   "heavy_31_plus": 445,
+   "np_lotus_in_final": 281
+  },
+  "spectraverse": {
+   "identities": 9631,
+   "np": 3235,
+   "not_massspecgym": 2036,
+   "not_nplib1": 2007,
+   "not_seen_by_finetune": 2007,
+   "eligible_spectrum_in_this_library": 1466,
+   "structure_core": 1465,
+   "heavy_8_30": 270,
+   "heavy_31_plus": 1193,
+   "np_lotus_in_final": 137
+  },
+  "enveda-np-examples": {
+   "identities": 250,
+   "np": 249,
+   "not_massspecgym": 14,
+   "not_nplib1": 12,
+   "not_seen_by_finetune": 12,
+   "eligible_spectrum_in_this_library": 8,
+   "structure_core": 8,
+   "heavy_8_30": 4,
+   "heavy_31_plus": 4,
+   "np_lotus_in_final": 4
+  },
+  "UNION_P1_LIBRARIES": {
+   "identities": 95157,
+   "np": 27299,
+   "not_massspecgym": 10348,
+   "not_nplib1": 9361,
+   "not_seen_by_finetune": 9361,
+   "eligible_spectrum": 5865,
+   "structure_core": 5835,
+   "heavy_8_30": 3032
+  }
+ },
+ "extensions": {
+  "P1_heavy_31_plus": 2747,
+  "P1_heavy_below_8": 56,
+  "P1_npatlas_only_extra": 0,
+  "P1_without_quality_filter_extra": 409,
+  "P1_with_nplib1_inside_extra": 446,
+  "T_heavy_31_plus": 0,
+  "P1_or_T_or_X_unique": 3042,
+  "P1_and_T_overlap": 0,
+  "P1_and_X_overlap": 4
+ },
+ "panels": {
+  "P1": {
+   "identities": 3032,
+   "eligible_spectra": 15244,
+   "eligible_spectra_by_library": {
+    "gnps": 5066,
+    "pluskal_ms2": 3581,
+    "riken": 2233,
+    "mona": 1604,
+    "massbank": 986,
+    "msdial": 881,
+    "spectraverse": 769,
+    "drug_plus": 109,
+    "masaryk": 15
+   },
+   "identities_by_library_with_eligible": {
+    "gnps": 1598,
+    "pluskal_ms2": 525,
+    "massbank": 446,
+    "msdial": 415,
+    "riken": 414,
+    "mona": 322,
+    "spectraverse": 270,
+    "drug_plus": 109,
+    "masaryk": 11
+   },
+   "eligible_spectra_by_adduct": {
+    "[M+H]+": 10095,
+    "[M+Na]+": 1801,
+    "[M+NH4]+": 1285,
+    "[M+K]+": 952,
+    "[M-H2O+H]+": 928,
+    "[M-2H2O+H]+": 183
+   },
+   "identities_by_adduct_set": {
+    "[M+H]+": 2127,
+    "[M+H]++[M+Na]+": 196,
+    "[M-H2O+H]+": 102,
+    "[M+Na]+": 81,
+    "[M+H]++[M+K]++[M+NH4]++[M+Na]+": 79,
+    "[M+H]++[M-H2O+H]+": 72,
+    "[M+NH4]+": 68,
+    "[M+H]++[M+Na]++[M-H2O+H]+": 40,
+    "[M+H]++[M+K]++[M+Na]+": 37,
+    "[M+H]++[M+K]++[M+Na]++[M-H2O+H]+": 34
+   },
+   "eligible_spectra_by_instrument": {
+    "Orbitrap": 5586,
+    "ESI-QFT": 3010,
+    "ToF": 1272,
+    "qTof": 855,
+    "LC-ESI-QTOF": 635,
+    "LC-ESI-QQQ": 513,
+    "orbitrap": 371,
+    "qtof": 360,
+    "LC-ESI-QFT": 290,
+    "QTOF": 286
+   },
+   "identities_by_main_instrument": {
+    "Orbitrap": 982,
+    "ToF": 426,
+    "qTof": 344,
+    "nan": 235,
+    "qtof": 175,
+    "LC-ESI-QTOF": 136,
+    "ESI-TOF": 105,
+    "ESI-QFT": 103,
+    "LC-ESI-ITFT": 85,
+    "orbitrap": 78
+   },
+   "collision_energy_top": {
+    "35HCD": 724,
+    "45HCD": 724,
+    "65HCD": 711,
+    "[60.0]": 496,
+    "20.0": 423,
+    "[20.0]": 415,
+    "60.0": 357,
+    "30.0": 175,
+    "10": 166,
+    "[30.0]": 163
+   },
+   "polarity_mix_all_spectra_in_stratum_libraries": {
+    "solo_positivo": 2120,
+    "mixta": 912
+   },
+   "eligible_spectra_per_identity": {
+    "n": 3032,
+    "mean": 5.028,
+    "p5": 1.0,
+    "p25": 1.0,
+    "median": 3.0,
+    "p75": 6.0,
+    "p95": 16.0,
+    "max": 111.0
+   },
+   "eligible_spectra_per_identity_bins": {
+    "one": 961,
+    "two": 487,
+    "three_four": 548,
+    "five_plus": 1036
+   },
+   "heavy_atoms": {
+    "n": 3032,
+    "mean": 20.857,
+    "p5": 10.0,
+    "p25": 16.0,
+    "median": 22.0,
+    "p75": 26.0,
+    "p95": 29.0,
+    "max": 30.0
+   },
+   "heavy_bins": {
+    "8-14": 576,
+    "15-19": 555,
+    "20-24": 914,
+    "25-30": 987
+   },
+   "np_lotus": 1480,
+   "np_coconut": 3027,
+   "np_npatlas": 239,
+   "lotus_kingdom": {
+    "sin_LOTUS": 1740,
+    "Archaeplastida": 1047,
+    "Fungi": 136,
+    "Metazoa": 109
+   },
+   "nn_msg_train": {
+    "<0.5": 1087,
+    "0.5-0.7": 1209,
+    ">=0.7": 736,
+    "median": 0.571
+   },
+   "scaffold_seen_finetune": 313,
+   "nn_finetune": {
+    "scope": "all panel identities",
+    "measured": 3032,
+    "ge_0_7": 7,
+    "median": 0.286
+   },
+   "in_len_model": 402,
+   "finetune_fold": {
+    "absent": 3028,
+    "test": 4
+   },
+   "formula_proxy": {
+    "answer_in_pool": 3032,
+    "window_empty_without_answer": 32,
+    "true_formula_unique_in_window": 780,
+    "true_formula_has_pool_isomer": 2847,
+    "fpop_is_true": 2156,
+    "fpop_defined": 3000,
+    "n_formulas_window": {
+     "n": 3032,
+     "mean": 4.298,
+     "p5": 1.0,
+     "p25": 1.0,
+     "median": 3.0,
+     "p75": 6.0,
+     "p95": 11.0,
+     "max": 18.0
+    }
+   },
+   "halves": {
+    "B": 1580,
+    "A": 1452
+   },
+   "strict": 2034
+  },
+  "T": {
+   "identities": 10,
+   "eligible_spectra": 36,
+   "eligible_spectra_by_library": {
+    "enveda-180": 36
+   },
+   "identities_by_library_with_eligible": {
+    "enveda-180": 10
+   },
+   "eligible_spectra_by_adduct": {
+    "[M+H]+": 36
+   },
+   "identities_by_adduct_set": {
+    "[M+H]+": 10
+   },
+   "eligible_spectra_by_instrument": {
+    "timsTOF": 36
+   },
+   "identities_by_main_instrument": {
+    "timsTOF": 10
+   },
+   "collision_energy_top": {
+    "60": 10,
+    "20,40,60": 9,
+    "40": 9,
+    "20": 8
+   },
+   "polarity_mix_all_spectra_in_stratum_libraries": {
+    "solo_positivo": 6,
+    "mixta": 4
+   },
+   "eligible_spectra_per_identity": {
+    "n": 10,
+    "mean": 3.6,
+    "p5": 1.9,
+    "p25": 4.0,
+    "median": 4.0,
+    "p75": 4.0,
+    "p95": 4.0,
+    "max": 4.0
+   },
+   "eligible_spectra_per_identity_bins": {
+    "one": 1,
+    "two": 0,
+    "three_four": 9,
+    "five_plus": 0
+   },
+   "heavy_atoms": {
+    "n": 10,
+    "mean": 20.9,
+    "p5": 18.0,
+    "p25": 19.25,
+    "median": 21.0,
+    "p75": 23.0,
+    "p95": 23.0,
+    "max": 23.0
+   },
+   "heavy_bins": {
+    "8-14": 0,
+    "15-19": 3,
+    "20-24": 7,
+    "25-30": 0
+   },
+   "np_lotus": 0,
+   "np_coconut": 10,
+   "np_npatlas": 0,
+   "lotus_kingdom": {
+    "sin_LOTUS": 10
+   },
+   "nn_msg_train": {
+    "<0.5": 2,
+    "0.5-0.7": 5,
+    ">=0.7": 3,
+    "median": 0.6085
+   },
+   "scaffold_seen_finetune": 0,
+   "nn_finetune": {
+    "scope": "all panel identities",
+    "measured": 10,
+    "ge_0_7": 1,
+    "median": 0.5854999999999999
+   },
+   "in_len_model": 0,
+   "finetune_fold": {
+    "test": 10
+   },
+   "formula_proxy": {
+    "answer_in_pool": 10,
+    "window_empty_without_answer": 0,
+    "true_formula_unique_in_window": 1,
+    "true_formula_has_pool_isomer": 10,
+    "fpop_is_true": 8,
+    "fpop_defined": 10,
+    "n_formulas_window": {
+     "n": 10,
+     "mean": 5.4,
+     "p5": 1.45,
+     "p25": 3.0,
+     "median": 4.5,
+     "p75": 7.75,
+     "p95": 10.549999999999999,
+     "max": 11.0
+    }
+   },
+   "halves": {
+    "B": 9,
+    "A": 1
+   },
+   "strict": 7
+  },
+  "X": {
+   "identities": 4,
+   "eligible_spectra": 6,
+   "eligible_spectra_by_library": {
+    "enveda-np-examples": 6
+   },
+   "identities_by_library_with_eligible": {
+    "enveda-np-examples": 4
+   },
+   "eligible_spectra_by_adduct": {
+    "[M+NH4]+": 2,
+    "[M+H]+": 2,
+    "[M+Na]+": 1,
+    "[M-H2O+H]+": 1
+   },
+   "identities_by_adduct_set": {
+    "[M+H]+": 2,
+    "[M+NH4]++[M+Na]++[M-H2O+H]+": 1,
+    "[M+NH4]+": 1
+   },
+   "eligible_spectra_by_instrument": {
+    "timsTOF": 6
+   },
+   "identities_by_main_instrument": {
+    "timsTOF": 4
+   },
+   "collision_energy_top": {
+    "20;50": 3,
+    "35": 2,
+    "15": 1
+   },
+   "polarity_mix_all_spectra_in_stratum_libraries": {
+    "mixta": 2,
+    "solo_positivo": 2
+   },
+   "eligible_spectra_per_identity": {
+    "n": 4,
+    "mean": 1.5,
+    "p5": 1.0,
+    "p25": 1.0,
+    "median": 1.0,
+    "p75": 1.5,
+    "p95": 2.6999999999999993,
+    "max": 3.0
+   },
+   "eligible_spectra_per_identity_bins": {
+    "one": 3,
+    "two": 0,
+    "three_four": 1,
+    "five_plus": 0
+   },
+   "heavy_atoms": {
+    "n": 4,
+    "mean": 25.25,
+    "p5": 20.75,
+    "p25": 23.75,
+    "median": 26.0,
+    "p75": 27.5,
+    "p95": 28.7,
+    "max": 29.0
+   },
+   "heavy_bins": {
+    "8-14": 0,
+    "15-19": 0,
+    "20-24": 1,
+    "25-30": 3
+   },
+   "np_lotus": 4,
+   "np_coconut": 4,
+   "np_npatlas": 0,
+   "lotus_kingdom": {
+    "Archaeplastida": 4
+   },
+   "nn_msg_train": {
+    "<0.5": 1,
+    "0.5-0.7": 2,
+    ">=0.7": 1,
+    "median": 0.6825
+   },
+   "scaffold_seen_finetune": 0,
+   "nn_finetune": {
+    "scope": "all panel identities",
+    "measured": 4,
+    "ge_0_7": 0,
+    "median": 0.2665
+   },
+   "in_len_model": 0,
+   "finetune_fold": {
+    "test": 4
+   },
+   "formula_proxy": {
+    "answer_in_pool": 4,
+    "window_empty_without_answer": 0,
+    "true_formula_unique_in_window": 0,
+    "true_formula_has_pool_isomer": 4,
+    "fpop_is_true": 3,
+    "fpop_defined": 4,
+    "n_formulas_window": {
+     "n": 4,
+     "mean": 5.5,
+     "p5": 3.15,
+     "p25": 3.75,
+     "median": 4.5,
+     "p75": 6.25,
+     "p95": 9.249999999999998,
+     "max": 10.0
+    }
+   },
+   "halves": {
+    "B": 2,
+    "A": 2
+   },
+   "strict": 3
+  }
+ },
+ "outputs": {
+  "p1_keys_rows": 3042,
+  "p1_keys_bytes": 603061,
+  "candidates_rows": 7614
+ },
+ "input_sha256": {
+  "train": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "keys": "c522f3a2aeea97065b1b4d74110f8d8c478ce10e73322da5d6e9a5fddef4d028",
+  "msg_json": "908c7a242ee7e7149a95f7db9c48b6c8a1c6cf6e42c37bbfaf0893cc0ac7562d",
+  "mist_ref": "617a7f4a23ed22af83a0fba509981e64a2fa991a5b0a96c9a2cfc6c8e47d2996",
+  "mist_slim": "9173a2674bdc07f304c8a5707e4edfd31489e4fb108c0184c9736b97d0807396",
+  "pool": "33955e2fb32d3e8b6d030f5585f7823097194829f434df90f8214be44b7ba764",
+  "lotus": "bbcb313b2001963e8be4485c8a3f2cb318f041b96124704bcb26d4a6004d1436",
+  "len_smiles": "8609a7f36ea8608865e70973026c9cd3989f168099c48ab8a6365860c860f030",
+  "r10b_labels": "54170fa374e5bc07c936d64f622c652235c9008ff8d4ddc052ef74125c86bf03",
+  "r10b_evidence": "9f0df829085afc66906d0e9204d4c035eebbac4949e28476e0393968f0235dfb",
+  "r10b_pre": "bab212513c88fbe842f6914f8e057dae7ffdfef0758170e372033cebcdf6b13b",
+  "r10b_lists": "fef5615b54b76b9f981afc5f6fe492cc4ead7edb942e745ecd2d6576a218fa69",
+  "r10b_forms": "0bf9b02a7879bcb1a61c3a93f2d1757f1758f118340d16ac8bca2ee4efec9a75",
+  "r10b_test": "4b2ee707fd7e4ab3693de1a6cfb6d53156c722435c2e0280d2e07d8ee746af1b",
+  "r10b_weak_published": "197b581d8480590b3cf2bb3d8b80711d512501a3d5fce75f0b41317e21f78bae"
+ },
+ "elapsed_seconds": 219.8
+}

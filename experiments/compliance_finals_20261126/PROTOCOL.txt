@@ -1,0 +1,56 @@
+E4. MATRIZ DE CUMPLIMIENTO DE LOS CANDIDATOS A FINAL (cierre)
+Protocolo escrito el 2026-11-26 13:10 UTC (08:10 Peru), en el SEGUNDO intento de esta tarea.
+
+NOTA SOBRE EL ORDEN
+ - El primer intento (corte de red hacia las 02:10 UTC del 26-nov) dejo query_sources.py y dos instantaneas de solo
+   lectura de la API (results/api_snapshot_20261126T015543Z.json y ..._015951Z.json; api_snapshot.json es copia de la
+   segunda). NO dejo PROTOCOL.txt en esta carpeta, aunque el encargo dice que ya existia. Este protocolo se escribe
+   ahora, despues de las instantaneas y ANTES de clasificar ninguna fuente. Las instantaneas no se repiten ni se tocan.
+ - No es un experimento con metrica: es una auditoria documental. No hay corrida, ni GPU, ni descargas, ni comandos
+   de Kaggle que cambien estado.
+
+PREGUNTA
+ Para cada fuente que monta el candidato a final vigente (submissions/hr_exactmass_0495/kernel_v_0509_gen_fix3/
+ kernel-metadata.json: 18 datasets, 1 kernel, la competencia) y para nuestros datasets privados (datasets/ del repo):
+ dueno/slug, version y fecha, licencia, si trae receta cuando son pesos (codigo de entrenamiento y datos), riesgo NIST
+ y lo que dijo el anfitrion. Estado por fuente y accion concreta antes de la seleccion final del 12-dic.
+
+FUENTES DE EVIDENCIA (solo locales)
+ - results/api_snapshot.json (26-nov 01:59 UTC): version actual, historial de versiones, licencia, descripcion y
+   lista de archivos (sin descargarlos) de cada dataset; ultima ejecucion y salidas de cada kernel.
+ - Declaraciones del anfitrion: research/senales_complementarias_20261124/informes_w1/kaggle_intel.md (24-nov),
+   research/nist_update/COMPETITION.md y el archivo local del foro research/claude_analisis_plata_20261106/foro/
+   (temas 744470, 745832, 746430, 749217, 750252, 750330; leidos el 6-nov).
+ - Celdas decodificadas de la base 0,509 (scratchpad w1/public_base/ishan/) y el notebook propio
+   casmi26-v-gen-fix3-0509.ipynb: que fuentes lee de verdad el codigo.
+ - Copias locales de entrenadores publicos: research/review_20261120/public/popwenman_casmi26-scorer-train-v80/ y
+   research/review_20261103/alexchilton_0480/bgunshui_casmi26-scorer-train-public.py.
+ - Fichas y recetas propias: datasets/*/dataset-metadata.json, NOTICE.txt, experiments/mist_ft_20261123/,
+   experiments/gen_insert_20261123/, experiments/frigid_bench_20261123/.
+
+CRITERIO DE ESTADO (fijado antes de clasificar)
+ bloqueante  impide usar la fuente en un final: (a) Kaggle rechaza el envio (dataset sin versiones, HTTP 400);
+             (b) entrenada con NIST o con datos derivados de NIST, salvo GNPS-NIST14-MATCHES (D/744470, D/745832,
+             D/749217, D/750330); (c) datos no abiertos, no gratuitos o propietarios (D/750330); (d) la fuente ya no
+             es accesible y el notebook la necesita para correr.
+ riesgo      permitida en principio pero con un hueco que el anfitrion pide cerrar para la solucion final: pesos de
+             terceros sin receta localizada (codigo de entrenamiento + acceso a los datos; D/749217, D/750252,
+             D/746430), licencia "Unknown" o ficha vacia, procedencia declarada pero no verificada, o fuente montada
+             que el codigo no lee (riesgo que se elimina quitandola).
+ ok          licencia abierta (incluidas las no comerciales desde el 17-oct, D/750330), version fija en Kaggle,
+             sin NIST segun su ficha y con receta incluida cuando son pesos (o no aplica: datos y codigo).
+ Lo que verifica otro responsable (sha256 de DLM.ckpt frente a Zenodo: Codex) queda como PENDIENTE en su columna y
+ no cambia el estado hasta que llegue el resultado.
+
+DISTINCION QUE SE MANTIENE
+ La regla NIST y la de datos no abiertos descalifican a cualquiera (D/744470, D/750330: "we reserve the right to check
+ all solutions"). La de receta (codigo + datos de los pesos) la formula el anfitrion para soluciones premiables
+ (D/746430) y para "your final solution" (D/750252). Se informa por separado: no son el mismo nivel de riesgo.
+
+ENTREGABLES
+ matriz.csv (una fila por fuente o componente), COMPLIANCE.txt (estado, acciones antes del 12-dic y que resolver
+ primero), RESULTS.txt (que se hizo, limites). build_matrix.py genera matriz.csv a partir de la instantanea y de la
+ evaluacion escrita a mano en el propio script, para que se pueda regenerar con una instantanea nueva.
+
+PRESUPUESTO
+ 0 USD, CPU local, menos de una hora. Sin consultas nuevas a la API salvo que falte algo imprescindible.
