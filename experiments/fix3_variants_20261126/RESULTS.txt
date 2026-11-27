@@ -1,0 +1,35 @@
+FIX3-VARIANTES - cinco sondas de un solo cambio sobre FIX3: RESULTADOS
+Puntajes del 27-nov (01:12-02:30 UTC). Protocolo y lectura fijados antes de subir (PROTOCOL.txt, commit 522b935).
+Referencia: FIX3 (58860995) = 0,509, en lo alto del bloque de 0,509.
+
+1. PUNTAJES PUBLICOS
+   variante                                           envio      publico  frente a FIX3   lectura preinscrita
+   R  VT sin scorer-v2, x1full ni vtlp (reproducible) 58960402   0,491    -0,018          <= 0,507: cuesta >= 0,002
+   K  APRIOR puede cambiar el puesto 1                58960421   0,509     0              no informa; no entra
+   A  A1 dentro de la VT                              58962144   0,506    -0,003          <= 0,508: fuera
+   G  GEN con compuerta 0,8                           58962045   0,509     0              se queda la 0,7
+   N  sin GEN                                         58963446   0,509     0              no informa; GEN se queda
+
+2. DESEMPATE (tabla bajada en cada puntaje; scores_and_ranks.json)
+ - Antes de los puntajes (26-nov 19:41 UTC): puesto 172 de 6.069, bloque de 0,509 en los puestos 160-931, con 12 equipos
+   del bloque por encima.
+ - En cada uno de los cinco puntajes (27-nov 01:12-02:30 UTC): puesto 179, bloque 167-981, los mismos 12 equipos por
+   encima. El puesto absoluto bajo porque el bloque de arriba crecio (de 160 a 167), no por nuestras variantes.
+ - Lectura: ninguna variante supero el puntaje exacto del equipo inmediatamente superior. Eso no prueba que K, G o N sean
+   <= FIX3: solo que, si alguna mejoro, fue por menos que la distancia a ese equipo. FIX3 sigue siendo nuestro mejor envio.
+
+3. LECTURA
+ - R: la capa virtual sin su reordenador neuronal (scorer-v2 y x1full) ni su prior aprendido (vtlp) puntua 0,491, peor
+   que la base sin capa virtual (0,505). La precision de las inserciones de la VT depende de esos pesos de terceros. Un
+   final reproducible costaria ~0,018; descartado (ademas, Arturo pidio no frenar por reglamentos).
+ - A: A1 dentro de la VT resta ~0,003, del orden de una molecula publica (un lider que pasa al puesto 2 vale ~0,004). Con
+   la regla preinscrita queda fuera. Un efecto de una sola molecula puede ser azar, pero no hay razon para insistir en
+   la VT.
+ - K, G, N: sin cambio visible. APRIOR con permiso para cambiar el lider no repite aqui el +0,004 que vio un notebook
+   publico en la base 0,501. GEN sigue sin efecto medible en ninguna de sus formas (0,7, 0,8 o apagado).
+ - Hallazgo util: el reordenador neuronal de la VT vale ~+0,018 frente a la VT sin el. Es la palanca que da precision a
+   la VT, y el siguiente candidato natural para sondas (pesos y cantidad de candidatas reordenadas).
+
+4. DECISION
+ - La pila propia sigue siendo FIX3.
+ - Al libro de senales: R y A pasan a descartadas por el tablero; K, G y N quedan sin efecto visible.
