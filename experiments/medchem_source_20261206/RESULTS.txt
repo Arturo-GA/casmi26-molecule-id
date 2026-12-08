@@ -1,0 +1,174 @@
+MEDCHEM_SOURCE_20261206 - RESULTADOS
+
+Pedido de Arturo (5-dic): "Si, buscala" (buscar fuera del tablero una fuente nueva de candidatos para las moleculas sin
+biblioteca). Protocolo: PROTOCOL.txt, escrito el 2026-12-06 a las 00:20 UTC, antes de medir. Solo CPU local, 0 USD; sin GPU,
+Kaggle, descargas ni envios.
+
+1. INVENTARIO: QUE FUENTES YA SE PROBARON (detalle y fuentes en PROTOCOL.txt, secciones 0 y 8)
+- En el grupo debil (sin biblioteca >= 0,825, solo modo positivo), todas las fuentes de candidatos medidas en el tablero
+  dieron 0 o perdieron:
+  - capa virtual de 47,7 M derivados del pool;
+  - analogos DreaMS;
+  - FRIGID, tambien con MIST afinado;
+  - GEN v1 propio;
+  - isomeros de un sustituyente del lider;
+  - compuestos comprables;
+  - capa SWAP;
+  - PubChem sin documentacion.
+- Las ediciones de vecinos dentro del test llegan al 11 % en productos naturales y a ninguna sintetica.
+- Todas las fuentes de derivados del 0,522 (capa virtual, motor 1 y analog_gen) usan la misma familia de ediciones de
+  productos naturales (derive.py: hidroxilo, metilo, azucares, acilos, prenilo, hidrogenacion; lo unico sintetico es el cloro
+  aromatico).
+- Nuestro R77 (11-nov) acerto 0 de 80 identidades de enveda-180 con esas ediciones.
+- El anfitrion declara "analogos y sinteticos plausibles" en el test oculto.
+- enveda-180 es el dato etiquetado mas parecido a esa parte del test: 182.941 estructuras sinteticas del mismo timsTOF, 0,03 %
+  en COCONUT, masa mediana 330 Da (348 en el test oculto). En cambio, las 251 de enveda-np-examples estan todas en COCONUT.
+- Conclusion del inventario: la unica familia de fuentes sin probar con mecanismo propio es la de ediciones de quimica
+  medicinal. Su pariente mas cercano, SWAP, se mezclo con permiso para cambiar el puesto 1 y nunca se midio en solitario.
+- Dos defectos de la tabla publica derive.py, que comparten la capa virtual y el motor 1:
+  - carboxyl_CH3 declara +31,990 y su producto sale con +29,974 (nuestro R67B ya lo habia corregido en su copia);
+  - depentose y dedeoxyhexose tambien quitan hexosas.
+  El filtro de masa descarta esos productos, asi que esas tres reglas casi no aportan.
+
+2. QUE SE MIDIO (resumen; el detalle esta en PROTOCOL.txt, secciones 2 a 5)
+- Fuente candidata: V_MC, 51 ediciones de quimica medicinal de un paso definidas en lib.py:
+  - intercambio, adicion y retiro de halogenos;
+  - CF3 y nitrilo aromaticos;
+  - aza y desaza en anillos de seis;
+  - O, S y NH en heteroaromaticos de cinco;
+  - CH2, O, NH y S en anillos saturados;
+  - homologos metilo/etilo;
+  - ester, amida y acido;
+  - OH y NH2 aromaticos.
+  No hay solapamiento con V_NP, las 46 entradas de derive.py. Cada producto se comprueba contra su masa declarada
+  (check_contracts.py: 151 contratos OK).
+- Panel S: 600 identidades de enveda-180 al azar (semilla 0) con >= 1 espectro [M+H]+ timsTOF de >= 5 picos limpios, de
+  120 a 900 Da.
+- Panel N: identidades de enveda-np-examples con espectros [M+H]+.
+- Consulta: consenso de hasta 6 espectros del objetivo.
+- Padres: estructuras de train con espectros [M+H]+, sin el objetivo (por sid, InChIKey14 y clave del scorer).
+- Lista por objetivo: productos de los 30 padres con mejor coseno modificado (>= 0,50 con >= 4 picos emparejados) que caen
+  a <= 0,003 Da de la masa del objetivo. Se quitan los productos que ya estan en train, salvo el objetivo. Puntaje = mejor
+  coseno del padre; los empates se cuentan por rango esperado.
+- Controles:
+  - (a) orden de padres al azar, 20 permutaciones entre los 100 primeros con evidencia;
+  - (b) sin padres de enveda-180.
+  Sensibilidad: conservar los productos de train.
+- Criterio fijado antes, sobre el panel S con V_MC sola:
+  - PASA: MRR@25 >= 0,10, al menos el doble que V_NP, y alcance por evidencia >= 10 %;
+  - VETO: MRR@25 < 0,03 o alcance < 5 %;
+  - INTERMEDIO en otro caso.
+
+3. DESVIACIONES DEL PROTOCOLO (ninguna cambia los datos, las listas ni el criterio)
+- Se usaron 2 procesos y no hasta 4, porque la maquina tenia solo 2,3 GB libres. Se bajaron los topes de cache (30.000
+  consensos y 60.000 huellas por proceso); eso cambia la velocidad, no los resultados.
+- El "alcance por evidencia" (reach_ev) se calcula sobre los 100 primeros padres con evidencia de cada objetivo (los mismos
+  del control a), no sobre todos. Puede subestimar un poco el alcance cuando hay mas de 100 padres con evidencia.
+- La prueba de humo (10 objetivos por panel, runs/20261206T000701Z_smoke) solo se leyo para tiempos: 4,5 s por objetivo
+  en S y 2,3 s en N. Sus metricas no se miraron.
+
+4. RESULTADOS (corrida runs/20261206T000807Z_main: COMPLETA, 865 s, CPU, 2 procesos; results/metrics.json y
+   per_target_{S,N}.jsonl)
+Panel S: 600 sinteticos de enveda-180. IC95 por bootstrap de objetivos, 1000 remuestreos, semilla 0.
+- V_MC (fuente candidata):
+  - MRR@25 = 0,0726, IC95 [0,0545; 0,0919];
+  - puesto 1 = 45, top 5 = 55, top 25 = 58 de 600;
+  - alcance por evidencia = 9,7 % (58/600); alcance estructural = 10,2 %;
+  - lista mediana de 15 candidatos; el 94,7 % de los objetivos tiene algun padre con evidencia.
+- V_NP (ediciones de productos naturales, comparacion):
+  - MRR@25 = 0,0248, IC95 [0,0157; 0,0350];
+  - puesto 1 = 27, top 25 = 33;
+  - alcance por evidencia = 5,7 %; lista mediana de 23.
+- Diferencia pareada MC - NP: +0,0477, IC95 [+0,0286; +0,0682].
+- Las dos fuentes se complementan:
+  - en el top 25 hay 47 objetivos solo con MC, 22 solo con NP y 11 con ambas;
+  - la union NP+MC da 0,0782; el maximo por objetivo daria 0,0888;
+  - MC sobre los 567 objetivos que NP no tiene en el top 25: MRR 0,064, 47 en el top 25.
+- Poder de orden:
+  - cuando MC alcanza la respuesta, la pone en el top 25 en 58 de 58 casos y en el puesto 1 en 45 (78 %);
+  - control (a), orden de padres al azar: MRR baja de 0,0726 a 0,0278 (NP: de 0,0248 a 0,0097). La evidencia espectral
+    del padre explica mas o menos el 60 % del orden.
+- Sensibilidad, conservar productos que estan en train: 0,0724 (sin cambio).
+- CONTROL (b), sin padres de enveda-180:
+  - MC = 0,0025, IC95 [0,0000; 0,0067], 2 de 600 en el top 25;
+  - NP = 0,0040, 4 de 600.
+  Casi todo el efecto viene de hermanos de campana.
+Panel N: 207 productos naturales de enveda-np-examples con [M+H]+, >= 5 picos y 120-900 Da.
+- V_NP: MRR@25 = 0,2746, IC95 [0,2272; 0,3245]; puesto 1 = 72, top 25 = 118; alcance por evidencia = 58,9 %.
+- V_MC: MRR@25 = 0,0522, IC95 [0,0261; 0,0828]; puesto 1 = 10, top 25 = 16. Sobre los 89 que NP no tiene, MC agrega 3.
+- La union NP+MC baja a 0,2557: MC diluye las listas de productos naturales.
+Lectura descriptiva posterior (analyze.py, no estaba en el protocolo; results/hits_detail_S_MC.json):
+- Los 58 aciertos de MC salen de 26 ediciones distintas. Las principales:
+  - de_F: 12;
+  - Et_to_Me_C: 6;
+  - Cl_arom y Cl_to_Me: 4 cada una;
+  - de_Cl, F_to_Cl, o_to_nH5 y O_to_CH2_ring: 3 cada una.
+- En 56 de 58 aciertos (96,6 %), el mejor padre es un hermano de enveda-180. Su coseno modificado tiene mediana 0,943
+  (minimo 0,545).
+- La masa mediana de los aciertos (318 Da) es parecida a la del panel (328 Da).
+Comprobacion de masa (descriptiva):
+- El panel uso la masa exacta del objetivo. La masa medida desde el precursor ([M+H]+) se aparta como mucho 1,5 mDa en S
+  (mediana 0,73 mDa, 2,2 ppm) y 2,9 mDa en N.
+- Los 58 aciertos sobreviven igual con la masa medida y la ventana de 3 mDa, asi que la simplificacion no infla el
+  resultado.
+
+5. DECISION SEGUN EL CRITERIO FIJADO: INTERMEDIO (decide Arturo)
+- No llega a PASA, por dos condiciones:
+  - MRR@25 0,0726 < 0,10;
+  - alcance por evidencia 9,7 % < 10 % (por poco).
+  La tercera condicion si se cumple: casi el triple que V_NP.
+- No es VETO: MRR >= 0,03 y alcance >= 5 %.
+- Lectura:
+  - Es la primera fuente propia que, en un panel parecido a los sinteticos del test, encuentra respuestas que las
+    ediciones de productos naturales no encuentran. Cuando las encuentra, casi siempre las pone en el puesto 1.
+  - Pero depende casi por completo de que el objetivo tenga hermanos de campana medidos en train: 56 de 58 aciertos;
+    sin padres de enveda-180, 2 de 600.
+  - El panel S es justo la situacion de "quitar la respuesta" advertida en el protocolo. Responde: si los sinteticos del
+    test oculto pertenecen a las mismas series de campana que enveda-180, esta fuente encontraria cerca del 10 % de
+    ellos, casi siempre en el puesto 1. No responde si pertenecen.
+- Evidencia previa sobre esa pregunta (debil y mixta):
+  - la capa virtual de derivados de todo el pool (incluye enveda-180) dio 0,000 en el grupo debil;
+  - las ediciones de vecinos llegaron a 0 en sinteticos;
+  - SWAP perdio integrada con permiso para cambiar el puesto 1 y nunca se midio sola;
+  - en contra de descartar: todo el test oculto es timsTOF, como enveda-180, y el anfitrion declara "analogos y
+    sinteticos plausibles".
+  Ningun panel fuera del tablero puede resolverla.
+- Opciones para Arturo:
+  (A) Sonda en solitario en el tablero, solo CPU, sin cuota de GPU. Requiere pedido explicito de kernel-push y de un
+      envio.
+      - Listas por molecula del test: productos de V_MC con la misma receta (consenso [M+H]+, padres de train con coseno
+        modificado >= 0,50 y >= 4 picos, 30 padres, ventana de masa). Metano donde no haya productos.
+      - Lectura propuesta, a fijar antes de enviar:
+        - >= 0,010 (dos o mas moleculas publicas encontradas): abre una capa aditiva limitada a padres de enveda-180,
+          medida contra un control pareado;
+        - <= 0,003 (ninguna en el puesto 1): cierra la fuente. Con el poder de orden medido, eso acota a lo sumo una
+          molecula alcanzable;
+        - entre ambos: inconcluso; se cierra salvo que aparezca otra evidencia.
+      - Esperado: ~0,015-0,03 si 20-40 % del set publico son sinteticos de campana; ~0,000-0,003 si no lo son.
+  (B) Cerrar la fuente ahora, por la dependencia de enveda-180.
+- En cualquier caso, MC no sirve para productos naturales: diluye sus listas (panel N). Cualquier uso debe limitarse a
+  padres sinteticos de campana.
+
+6. LO QUE ESTA PRUEBA NO MIDE
+- Si los sinteticos del test oculto tienen hermanos de campana en train: solo el tablero puede decirlo.
+- Que parte de esos sinteticos ya acierta el 0,522: la sonda en solitario mide alcance, no ganancia neta.
+- Otros aductos distintos de [M+H]+ y el modo negativo.
+- Si las estructuras de enveda-180 estan en PubChem (la capa de 105,9 M de estructuras esta solo en Kaggle, 6,4 GB). Si
+  lo estan, los sinteticos de campana del test serian de clase 2 y MC actuaria como ordenador preciso, no como cobertura
+  nueva.
+- La precision del puesto 1 condicionada a la fuerza del padre. Hara falta para integrar; no hace falta para la sonda.
+
+7. ARCHIVOS
+PROTOCOL.txt, lib.py, check_contracts.py, run.py, analyze.py, RESULTS.txt; results/metrics.json,
+per_target_S.jsonl, per_target_N.jsonl, hits_detail_S_MC.json, per_target_{S,N}_smoke.jsonl; runs/20261206T000701Z_smoke y
+runs/20261206T000807Z_main (run.json, execution.log, metrics.json).
+
+8. SONDA EN EL TABLERO (6-dic, pedido "Si, subela y enviala"): 0,000. FUENTE CERRADA
+- Envio 59416579: notebook jarturo/casmi26-medchem-probe, version 2, solo CPU. Cada lista lleva solo productos de
+  V_MC con la receta de este panel; metano donde no hay.
+- Puntaje publico 0,000. Con la lectura fijada antes (<= 0,003 cierra), la fuente se cierra.
+- Con el poder de orden medido aqui (top 25 en 58 de 58 alcanzados, 78 % en el puesto 1), ninguna molecula publica
+  es alcanzable con una edicion desde train con evidencia espectral.
+- El control sin padres de enveda-180 (0,0025) era el que anticipaba el tablero; el panel S con hermanos de campana
+  (0,0726) sobrestimo la transferencia.
+- Detalle: submissions/medchem_probe_20261206/RESULTS.txt.

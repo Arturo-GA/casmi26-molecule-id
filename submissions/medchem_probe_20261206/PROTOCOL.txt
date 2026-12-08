@@ -1,0 +1,91 @@
+MEDCHEM_PROBE_20261206 - SONDA EN SOLITARIO DE LA FUENTE DE QUIMICA MEDICINAL (diagnostico, no es una eleccion final)
+
+Pedido de Arturo, 6-dic ~00:50 UTC (5-dic ~19:50 hora de Peru): "Si, subela y enviala".
+Era la respuesta a: "Construyo la sonda en solitario solo CPU, la subo y hago 1 envio?".
+Cubre:
+- construir el notebook;
+- una subida con ejecucion solo en CPU (sin cuota de GPU);
+- un unico envio de esa version.
+No cubre reintentos en bucle, otros envios ni hacer nada publico.
+Este protocolo se escribe antes de subir y de enviar.
+
+1. PREGUNTA
+Las ediciones de quimica medicinal sobre padres de train, ordenadas por evidencia espectral, encuentran respuestas del test
+oculto?
+En el panel offline (experiments/medchem_source_20261206, veredicto INTERMEDIO):
+- 600 sinteticos de enveda-180: MRR@25 0,0726; 45 en el puesto 1; alcance 9,7 %;
+- cuando alcanza la respuesta, top 25 en 58 de 58 casos;
+- sin padres de enveda-180 cae a 0,0025.
+La sonda dice si el test oculto tiene moleculas alcanzables de esa forma, es decir, sinteticos de las mismas series de campana.
+
+2. QUE SE ENVIA
+Notebook privado jarturo/casmi26-medchem-probe, script de Python, version 1, sin internet y sin GPU.
+Datos de entrada:
+- la competencia;
+- ahmedberatozer/casmi26-v3-models: codigo casmi para construir la cache de espectros. Es el mismo codigo que la cache
+  local del panel; el kernel registra el sha256 de build.py, spectra.py y chem.py;
+- ahmedberatozer/casmi26-v2-pool: solo train_structs.parquet;
+- metric/rdkit-2026-3-3-wheel: RDKit, si la imagen no lo trae.
+
+Receta de cada molecula del test. Es la misma del panel offline, salvo lo marcado con (*):
+- Consulta:
+  - espectros [M+H]+ con >= 5 picos limpios;
+  - limpieza igual que la cache: piso 0,1 %, 512 picos, precursor + 2 Da;
+  - los primeros 6 en el orden del archivo (*);
+  - consenso ps_consensus.
+  Moleculas sin esa consulta: solo metano.
+- Masa neutra = mediana del precursor - masa del proton (*: en el panel se uso la masa exacta; alli la medida se aparto
+  <= 1,5 mDa).
+- Tolerancia = max(3 mDa, 5 ppm) (*: el panel usaba 3 mDa; no cambia nada por debajo de 600 Da).
+- Padres: estructuras de train con espectros [M+H]+ cuya masa + delta de alguna de las 51 ediciones V_MC cae en la
+  ventana.
+- Evidencia: coseno modificado >= 0,50 con >= 4 picos emparejados. Se usan los 30 mejores padres.
+- Productos:
+  - se aplican las ediciones que llevan del padre a la masa;
+  - se filtran por masa;
+  - se quitan todas las estructuras de train;
+  - puntaje = mejor coseno del padre que lo genera.
+- Lista: hasta 25 productos por puntaje; los empates se ordenan por SMILES (*: el panel promedia el rango dentro del
+  empate; en promedio da lo mismo).
+  Moleculas sin productos: metano.
+- No entra ningun candidato del 0,522 ni de otra fuente.
+
+3. COMPROBACIONES ANTES DE SUBIR (check_contracts.py)
+a) Las piezas copiadas de experiments/medchem_source_20261206/lib.py son identicas (AST): V_MC, MASS, delta_mass, rxn,
+   apply_transform, exact_mass, raw_key, ps_consensus, ps_modcos y las constantes PS.
+b) Paridad con el panel:
+   - con la masa exacta, 3 mDa y el objetivo excluido, la funcion del kernel reproduce exactamente el rr de MC
+     registrado;
+   - se comprueba en los 58 aciertos de S, los 16 de N y 60 fallos al azar (semilla 0).
+c) Corrida local de punta a punta con el test visible (400 moleculas): el CSV pasa la validacion.
+   Validacion: columnas molecule_id,smiles; un id por molecula; sin nulos; <= 25 SMILES separados por ';'; todos parseables.
+
+4. COMPROBACIONES ANTES DE ENVIAR
+- La version 1 termina COMPLETE.
+- El log muestra:
+  - el sha256 del codigo y de train_structs igual al local;
+  - la cache con 2.539.608 espectros y 133.228.108 picos.
+  Si no coinciden, no se envia: se revisa y se informa.
+- El submission.csv descargado pasa la validacion.
+- El intento se anota en submission_ledger.json, con un .lock creado de forma exclusiva antes del envio, y en STATUS.txt.
+
+5. LECTURA (fijada antes de enviar)
+Sea S el puntaje publico. Un acierto en el puesto 1 vale ~0,0077 (unas 130 moleculas publicas).
+- S >= 0,010 (dos o mas moleculas encontradas): se abre la linea.
+  - Siguiente paso: una capa aditiva limitada a padres de enveda-180 sobre nuestra base, medida contra un control
+    pareado.
+  - Necesita un pedido aparte.
+- S <= 0,003 (ninguna en el puesto 1): se cierra la fuente.
+  - Con el poder de orden medido (top 25 siempre que alcanza, 78 % en el puesto 1), esto acota a lo sumo una molecula
+    publica alcanzable.
+  - Tambien indica que los sinteticos del test no tienen hermanos de campana medidos en train.
+- 0,003 < S < 0,010: inconcluso (una molecula). Se cierra salvo que aparezca otra evidencia.
+Esperado:
+- ~0,015-0,03 si el 20-40 % del set publico son sinteticos de esas series;
+- ~0,000-0,003 si no lo son.
+
+6. LO QUE LA SONDA NO MIDE
+- Mide alcance, no ganancia neta: parte de lo que encuentre puede estar ya en el puesto 1 del 0,522.
+- No mide el set privado.
+- No cubre otros aductos ni el modo negativo.
+- Un 0,000 no descarta fuentes de analogos con otros padres (PubChem, COCONUT); solo esta.

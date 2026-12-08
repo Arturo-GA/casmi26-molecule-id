@@ -1,0 +1,96 @@
+LOWCONF_JUDGE_20261205 — RESULTADOS
+===================================
+Corrida 20261205T042851Z_main (5-dic 04:28-04:31 UTC; 4-dic 23:28 hora de Perú), 151 s, CPU local con 6 hilos.
+Protocolo y regla en PROTOCOL.txt, fijados antes de correr.
+
+Decisión
+--------
+NO PASA. Falla la condición (a): en la base primaria C, la política elegida en F (q 0,5; lam inf) baja P-S1
+-0,161 [-0,198; -0,123]. Se cumplen las otras tres:
+* (b) mezcla de P +0,039 [+0,018; +0,062];
+* (c) control gaussiano <= 0 en las 3 semillas;
+* (d) réplica con semillas (4, 5): +0,045.
+Se descarta la forma "juez con compuerta de confianza p1 aprendida en F".
+
+Bases (MRR@25 del top 25 dentro de U)
+-------------------------------------
+        P-S1    P-S2    mezcla P   F1-S2   F2-S2   F2-S1
+  A     0,598   0,891   0,844      0,993   0,882   0,865
+  B     0,668   0,795   0,775      0,967   0,820   0,851
+  C     0,884   0,745   0,767      0,854   0,764   0,883
+La respuesta está en U en el 98 % de P-S1, el 99,6 % de P-S2 y el 91-100 % de F. BUN2 es finito en el 99,6-99,9 % de U.
+
+Cambio de MRR@25 frente a cada base (IC95), con la configuración elegida en F
+---------------------------------------------------------------------------
+                       P-S1                     P-S2                     mezcla P                 todo
+  C  J2 (q 0,5; inf)   -0,161 [-0,198;-0,123]   +0,077 [+0,052;+0,104]   +0,039 [+0,018;+0,062]   +0,060*
+  C  réplica (4,5)     -0,161 [-0,197;-0,122]   +0,084 [+0,059;+0,113]   +0,045 [+0,022;+0,070]   +0,061*
+  C  J0 (sin BUN2)     -0,182 [-0,221;-0,144]   +0,059 [+0,037;+0,083]   +0,020 [+0,003;+0,040]   +0,047*
+  C  BUN2 barajado     -0,181 [-0,219;-0,143]   +0,057 [+0,036;+0,080]   +0,019 [+0,002;+0,040]   +0,045*
+  C  gaussiano (21)    -0,000                   -0,002                   -0,001 [-0,005;+0,002]   -0,003*
+  B  J2 (q 0,3; inf)   +0,032 [+0,011;+0,053]   +0,024 [+0,005;+0,043]   +0,025 [+0,009;+0,043]   +0,017*
+  B  réplica (4,5)     +0,030 [+0,009;+0,051]   +0,031 [+0,012;+0,051]   +0,030 [+0,013;+0,050]   +0,018*
+  B  J0 (sin BUN2)     +0,005 [-0,005;+0,016]   +0,001 [-0,010;+0,011]   +0,002 [-0,008;+0,011]   +0,003*
+  B  BUN2 barajado     +0,011 [-0,001;+0,023]   +0,004 [-0,008;+0,015]   +0,005 [-0,005;+0,015]   +0,004*
+  B  compuerta azar    +0,066 [+0,038;+0,093]   +0,028 [+0,007;+0,051]   +0,034 [+0,015;+0,057]   +0,020*
+  B  gaussiano (21)    +0,001                   -0,004                   -0,003 [-0,007;+0,000]   -0,003*
+  A  J2 (q 0,2; 1)     +0,017 [+0,010;+0,026]   -0,002 [-0,004;+0,001]   +0,002 [-0,001;+0,004]   +0,002*
+  A  J0 (sin BUN2)     +0,005                   -0,000                   +0,001                   +0,000
+* todo = las 2827 consultas de P y F juntas, sin ponderar. Incluye F, donde se eligió la configuración, así que no
+  es una cifra fuera de muestra.
+Gaussiano, mezcla de P en las tres semillas: C de -0,0014 a -0,0023; B de -0,0033 a -0,0041; A de -0,0016 a
+-0,0025. BUN2 barajado es la semilla 11; la 12 da +0,017 en C y +0,006 en B. Compuerta aleatoria: las tres semillas
+eligen q 1,0, es decir, el juez en todas las listas, y dan lo mismo. Tabla completa en results/deltas.csv.
+
+Por qué falla (diagnóstico fijo con q 0,3 y lam inf; results/diag.csv)
+---------------------------------------------------------------------
+* En C, p1 deja en el estrato dudoso 111 de las 250 listas P-S1 (44 %). En ellas, el líder de la base acierta el
+  84 % y el juez el 35 %. En los 67 desacuerdos, la base acierta el 85 % y el juez el 4 %.
+* p1 discrimina bien en F (AUC 0,97) y peor en P (0,87). Se calibró en F, donde la coincidencia de librería
+  correcta es casi exacta (~1,0). En P (Enveda, timsTOF) ronda 0,86. Además, en S2 del banco los señuelos de train
+  con espectros producen superposiciones falsas, así que p1 aprende a desconfiar de las coincidencias moderadas.
+  Es el mismo modo de fallo que sigbench 8.6 b.
+* C pierde en S2 frente a B (P-S2 0,745 frente a 0,795; F1-S2 0,854 frente a 0,967) por esas superposiciones
+  falsas. Parte de su ganancia en S2 (+0,077 a +0,116) consiste en reparar ese artefacto: no es evidencia
+  trasladable al test.
+
+Lo que sí muestra
+-----------------
+* El juez discrimina donde una base sin librería duda. Con B, en el estrato dudoso de P-S2 (70 listas), el juez
+  pone primero la respuesta en el 37 % y la base en el 26 %. En los 32 desacuerdos, el juez acierta el 34 % y la
+  base el 9 %. En P-S1, 40 % frente a 12,5 % (40 desacuerdos); en F, 42 % frente a 13 % (187 desacuerdos). Todo muy
+  por encima del punto de equilibrio para cambiar el líder (~17-22 %).
+* La ganancia es de BUN2: con B, J2 da +0,025 en la mezcla de P frente a +0,002 sin BUN2 y +0,005 con BUN2
+  barajado; la réplica da +0,030 y el gaussiano -0,003.
+* La compuerta no aporta en el banco: con B, el juez en todas las listas da +0,034, más que con p1 (+0,025).
+* Con A, el juez no gana en S2 (-0,002). A explota el artefacto del pool (la respuesta es la única estructura de
+  train sin espectros), que J2 no ve. En S1, A está rota (0,598) y cualquier juez sin librería la mejora.
+
+Lectura
+-------
+1. Una compuerta de confianza calibrada en F no protege la clase 1 de P. La protección tiene que ser relativa (el
+   líder de librería del grupo con brecha, sigbench 8.6 d), como en la capa isolayer ya enviada.
+2. BUN2 confirma su valor fuera de la vista ISO: dentro del top 30 de A, con bases sin librería, +0,025 a +0,034 en
+   la mezcla de P, y el juez acierta mucho más que la base cuando cambia el líder en listas dudosas.
+3. El banco no puede decir si eso se traslada al 0.520 real (base con ICE+GL, PubChem y popularidad): A y C están
+   sesgadas por artefactos del pool en sentidos opuestos. La primera medida real es el envío 59369484 (isolayer).
+   En su corrida de commit solo el 23 % de los miembros de grupo tenía puntaje, así que un puntaje igual a 0,520
+   no descartaría la señal.
+
+Contratos
+---------
+check_contracts.py: PASS. Base A dentro de U reproduce sigbench (P-S2 0,8905; F1-S2 0,9933; F2-S2 0,8823;
+P-S1 0,5976). La regla recalculada coincide. Todas las variantes y paneles están presentes. Contrato interno del
+script: 0 consultas difieren entre el top 25 de A dentro de U y el top 25 global.
+
+Archivos y costo
+----------------
+results/summary.json, results/deltas.csv, results/diag.csv; runs/20261205T042851Z_main (run.json, execution.log,
+metrics.json). Costo: 151 s de CPU local. Sin GPU, sin Kaggle y sin envíos.
+
+Nota posterior (05-dic-2026, 14:10 UTC)
+--------------------------------------
+El envío isolayer 59369484 dio 0,462 frente a 0,520 del control (-0,058). La capa usaba el mismo IR2L con BUN2, y el
+banco le predecía entre +0,0005 y +0,020, sin daño. Por eso las ganancias del juez en el banco (+0,025 a +0,034 con
+la base B) no son evidencia de ganancia sobre la base real; además, el juez es más agresivo (cambia primeros
+puestos). Detalle en experiments/sigbench_20261202/RESULTS.txt, sección 12.

@@ -1,0 +1,49 @@
+layer,panel,stratum,main,delta,ci_lo,ci_hi,n,recorded_utc,before_lb,pred_override,source,note,pred_cat,lb_delta,lb_cat,prior,right,false_pos
+HR_0495,R10,todo (512; listas de la 0.479),yes,0.0122,0.0066,0.0182,512,2026-11-21T20:05,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:109,modelos finales s0+s1,gana,-0.014,pierde,True,False,True
+HR_0495,R10,confirmacion (384),no,0.0126,0.0069,0.0189,384,2026-11-21T20:05,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:109,,gana,-0.014,pierde,True,False,True
+HR_0495,PN Enveda,B2 (207) contra la regla de la base,yes,0.038,0.022,0.053,207,2026-11-21T20:03,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:83,kit 1/3 + HR 2/3,gana,-0.014,pierde,True,False,True
+HR_0495,PN Enveda,B2 (207) contra checkpoints publicos A+B,no,0.015,-0.01,0.04,207,2026-11-22T21:46,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:174,P13,neutro,-0.014,pierde,True,False,False
+HR_FREE,R10,todo (512; listas de la 0.479),yes,-0.0178,,,512,2026-11-21T20:03,yes,,br:experiments/exactmass_prod_20261121/results/p4_decide_P2h_list_k127_aug_e4.json:484-487,"diferencia derivada: libre -0,0068 menos protegido +0,011; texto (RESULTS.txt:86): B3 empeora siempre",pierde,-0.039,pierde,True,True,False
+HR_FREE,PN Enveda,B2 (207) contra la regla de la base,yes,0.037,,,207,2026-11-21T20:03,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:86,"diferencia derivada: libre +0,075 menos protegido +0,038; texto: B2 mejora",gana,-0.039,pierde,True,False,True
+HR_FREE,estimacion escrita,expectativa antes del puntaje,yes,,,,,2026-11-23T00:20,yes,pierde,br:experiments/STATUS.txt:747,(se espera peor),pierde,-0.039,pierde,True,True,False
+HR_0501C,R10,todo (512; listas de la 0.479),yes,0.0122,0.0066,0.0182,512,2026-11-21T20:05,heredada,,br:experiments/exactmass_prod_20261121/RESULTS.txt:109,sin prediccion con listas de la base 0.501,gana,-0.015,pierde,False,False,True
+EPRIOR,E180,un modelo (15 821),yes,0.0178,0.0167,0.0189,15821,2026-11-22T20:29,yes,,br:experiments/eprior_20261122/RESULTS.txt:90,la variante enviada (PATTERN 0.55; un modelo) no tiene fila exacta,gana,-0.013,pierde,True,False,True
+EPRIOR,E180,franja lejana no vista NP_Score >= p90 (1 516),no,0.003,-0.0013,0.0072,1516,2026-11-22T22:41,yes,,br:experiments/eprior_20261122/RESULTS.txt:154,modelo SHIFT entrenado sin esa franja (E7),neutro,-0.013,pierde,True,False,False
+EPRIOR,PN Enveda,250 sobre HR,yes,,,,250,2026-11-22T19:51,yes,neutro,br:experiments/eprior_20261122/RESULTS.txt:9,"-0,021 a +0,008; IC cruza 0",neutro,-0.013,pierde,True,False,False
+EPRIOR,estimacion escrita,expectativa antes del puntaje,yes,,,,,2026-11-23T00:20,yes,neutro,br:experiments/STATUS.txt:747,E7 predice ~0,neutro,-0.013,pierde,True,False,False
+DOCLEAD,R10,todo (512; listas de la 0.479),yes,0.017,0.002,0.033,512,2026-11-23T00:41,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:384,regla enviada (P21c),gana,-0.027,pierde,True,False,True
+DOCLEAD,R10,confirmacion (384),no,0.014,-0.001,0.03,384,2026-11-22T23:18,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:308-309,con HR,neutro,-0.027,pierde,True,False,False
+DOCLEAD,R10,tipo clase 2 (457),no,0.019,0.005,0.035,457,2026-11-23T00:20,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:315,P17b,gana,-0.027,pierde,True,False,True
+DOCLEAD,PN Enveda,B2 (207) contra la regla de la base,yes,0.116,0.084,0.15,207,2026-11-22T23:06,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:250,P16b K5 mu 0.5,gana,-0.027,pierde,True,False,True
+DOCLEAD,P21,clase 2 todas (16 939),yes,-0.0255,-0.028,-0.023,16939,2026-11-23T00:41,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:368,,pierde,-0.027,pierde,True,True,False
+DOCLEAD,P21,clase 2 PN (2 898),no,0.0207,0.015,0.026,2898,2026-11-23T00:41,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:369,,gana,-0.027,pierde,True,False,True
+DOCLEAD,P21,clase 2 no PN (14 041),no,-0.0351,,,14041,2026-11-23T00:41,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:370,,pierde,-0.027,pierde,True,True,False
+DOCLEAD,estimacion escrita,expectativa antes del puntaje,yes,0.01,,,,2026-11-22T23:18,yes,,br:experiments/exactmass_prod_20261121/RESULTS.txt:298,del orden de +0.01 en el leaderboard,gana,-0.027,pierde,True,False,True
+FMTAIL,R10,todo (512; listas de la 0.479),yes,0.0149,0.0104,0.0199,512,2026-11-23T02:34,yes,,br:experiments/ice_tims_20261123/RESULTS.txt:82,receta exacta v2,gana,-0.003,neutro,True,False,False
+FMTAIL,PN Enveda,timsTOF 208 (contaminado),yes,0.007,0.0,0.0143,208,2026-11-23T02:34,yes,,br:experiments/ice_tims_20261123/RESULTS.txt:56,solo ft3; la receta enviada suma GLACIER/ICEBERG,neutro,-0.003,neutro,True,True,False
+FMTAIL,estimacion escrita,expectativa antes del puntaje,yes,0.0065,,,,2026-11-23T02:34,yes,,br:experiments/ice_tims_20261123/RESULTS.txt:111,"+0,003 a +0,010 en modo safe (centro)",gana,-0.003,neutro,True,False,False
+MISTVOTE,R10b,todo (1312),yes,0.0184,0.0111,0.0259,1312,2026-11-23T18:11,yes,,br:experiments/mist_ft_20261123/RESULTS.txt:129,celda de punta a punta,gana,-0.012,pierde,True,False,True
+MISTVOTE,R10b,calibracion (328),no,0.0094,-0.0032,0.0236,328,2026-11-23T18:11,yes,,br:experiments/mist_ft_20261123/RESULTS.txt:120,,neutro,-0.012,pierde,True,False,False
+MISTVOTE,R10b,confirmacion (984),no,0.0214,0.0128,0.0303,984,2026-11-23T18:11,yes,,br:experiments/mist_ft_20261123/RESULTS.txt:120,,gana,-0.012,pierde,True,False,True
+MISTVOTE,R10b,PN (222),no,-0.0046,-0.0173,0.0077,222,2026-11-23T18:11,yes,,br:experiments/mist_ft_20261123/RESULTS.txt:132,,neutro,-0.012,pierde,True,False,False
+MISTVOTE,R10b,no PN (1090),no,0.0231,0.0148,0.0317,1090,2026-11-23T18:11,yes,,br:experiments/mist_ft_20261123/RESULTS.txt:133,,gana,-0.012,pierde,True,False,True
+MISTVOTE,R10,todo (512; listas de la 0.479),yes,0.0112,0.0012,0.0218,512,2026-11-23T18:11,yes,,br:experiments/mist_ft_20261123/RESULTS.txt:131,,gana,-0.012,pierde,True,False,True
+MISTVOTE,estimacion escrita,expectativa antes del puntaje,yes,,,,,2026-11-23T18:11,yes,neutro,br:experiments/mist_ft_20261123/RESULTS.txt:141-142,"de ligeramente negativo a +0,02",neutro,-0.012,pierde,True,False,False
+GEN,R10b,todo (1312),yes,0.0002,-0.0007,0.0016,1312,2026-11-24T08:10,yes,,br:experiments/gen_insert_20261123/RESULTS.txt:174,listas reales de la base 0.501; el envio fue sobre la 0.509,neutro,0.0,neutro,True,True,False
+GEN,R10b,PN (222),no,-0.0005,-0.0015,0.0,222,2026-11-24T08:10,yes,,br:experiments/gen_insert_20261123/RESULTS.txt:174,,neutro,0.0,neutro,True,True,False
+GEN,clase 3 simulada,proyeccion,yes,0.028,0.022,0.034,,2026-11-24T08:10,yes,,br:experiments/gen_insert_20261123/RESULTS.txt:174,,gana,0.0,neutro,True,False,False
+GEN,estimacion escrita,expectativa antes del puntaje,yes,,,,,2026-11-24T05:36,yes,neutro,br:experiments/STATUS.txt:878,"-0,002 a +0,008",neutro,0.0,neutro,True,True,False
+FIX3_0509,estimacion escrita,expectativa antes del puntaje,yes,0.0,,,~130,2026-11-25T01:02,yes,neutro,br:experiments/fix3_0509_20261125/PROTOCOL.txt:36-37,"0,509 o 0,510: no informa; cada arreglo vale del orden de una molecula NP",neutro,0.0,neutro,True,True,False
+FIX3_0520,estimacion escrita,expectativa antes del puntaje,yes,0.0,,,~130,2026-11-25T01:02,heredada,neutro,br:experiments/fix3_0509_20261125/PROTOCOL.txt:36-37,expectativa de noviembre para la base 0.509; nadie la reestimo para la 0.520,neutro,-0.004,pierde,False,False,False
+KEEP1F,tablero ajeno,alexchilton (bases 0.498 y 0.501),yes,0.0025,,,,2026-11-26T17:23,yes,,br:experiments/fix3_variants_20261126/PROTOCOL.txt:16,"+0,001 y +0,004; promedio",neutro,0.0,neutro,True,True,False
+A1VT,PN Enveda,250 vista FPNet fusionada,yes,0.0077,0.0002,0.0168,250,2026-11-26T17:23,yes,,br:experiments/fix3_variants_20261126/PROTOCOL.txt:18-19,medido fuera del canal VT,gana,-0.003,neutro,True,False,False
+A1VT,PN Enveda,250 reponderado a los espectros del test visible,no,0.0013,-0.0069,0.0095,250,2026-11-25T00:54,yes,,br:experiments/STATUS.txt:911,,neutro,-0.003,neutro,True,True,False
+STAGE,tablero ajeno,V84 de yunlong sobre su pila 0.509 (un brazo),yes,0.002,,,~130,2026-12-03T03:25,yes,,submissions/v66ag_0520/stage_cell.py:2-3,no es un panel interno,neutro,-0.01,pierde,True,False,False
+ISOLAYER,sigbench,P mezcla base A cobertura M2,yes,0.0005,-0.0013,0.0028,250,2026-12-03T19:46,yes,,experiments/sigbench_20261202/PROTOCOL.txt:424-425,lectura fijada para leer el envio (base con libreria),neutro,-0.058,pierde,True,False,False
+ISOLAYER,sigbench,P mezcla base B cobertura M2,no,0.0197,0.0109,0.0299,250,2026-12-03T19:46,yes,,experiments/sigbench_20261202/PROTOCOL.txt:427,escenario base sin libreria,gana,-0.058,pierde,True,False,True
+ISOLAYER,sigbench,F1-S2 base A cobertura M2,no,0.0005,-0.0001,0.0017,914,2026-12-03T19:46,yes,,experiments/sigbench_20261202/PROTOCOL.txt:425,panel F1 sin memorizacion de ICE/GL,neutro,-0.058,pierde,True,False,False
+ISOLAYER,sigbench,F1-S2 base B cobertura M2,no,0.003,,,914,2026-12-03T19:46,yes,gana,experiments/sigbench_20261202/PROTOCOL.txt:428,texto: todos IC95 > 0,gana,-0.058,pierde,True,False,True
+ISOLAYER,sigbench,P-S1 base A cobertura M2,no,-0.009,,,250,2026-12-03T19:46,yes,,experiments/sigbench_20261202/PROTOCOL.txt:430,clase 1 simulada; sin IC en el texto,pierde,-0.058,pierde,True,True,False
+ISOLAYER,sigbench,P-S1 base B cobertura M2,no,-0.017,,,250,2026-12-03T19:46,yes,,experiments/sigbench_20261202/PROTOCOL.txt:428,clase 1 simulada; sin IC en el texto,pierde,-0.058,pierde,True,True,False
+ISOLAYER,sigbench,P-S2 base A cobertura M2,no,0.0023,0.0003,0.0048,224,2026-12-03T19:46,yes,,experiments/sigbench_20261202/PROTOCOL.txt:429,clase 2 simulada,gana,-0.058,pierde,True,False,True
+ISOLAYER,estimacion escrita,expectativa antes del puntaje,yes,,,,,2026-12-03T19:55,yes,neutro,experiments/sigbench_20261202/PROTOCOL.txt:435,"A ~+0,0005 o B ~+0,02; sin dano en ninguno (con B seria gana)",neutro,-0.058,pierde,True,False,False

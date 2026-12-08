@@ -1,0 +1,55 @@
+MEDCHEM_PROBE_20261206 - RESULTADO DE LA SONDA EN SOLITARIO
+
+Pedido: "Si, subela y enviala" (Arturo, 6-dic ~00:50 UTC). Protocolo y lectura fijados antes de subir: PROTOCOL.txt.
+
+1. EJECUCION
+- Version 1 (01:08:55Z): ERROR a los 4 s, sin salida ni envio.
+  - Causa: la imagen de Kaggle (Python 3.13) no trae RDKit y el kernel instalo el primer wheel del dataset (cp310).
+  - Correccion unica: elegir el wheel con la etiqueta del interprete (cp313). Receta, datos y lectura sin cambios.
+  - Se repitieron las tres comprobaciones (identidad AST, paridad del rr en 134 objetivos, corrida local): 0 fallos.
+- Version 2 (01:14:09Z): COMPLETE en 324 s, solo CPU.
+  - El log confirma el mismo codigo casmi, el mismo train_structs y la misma cache que en local (2.539.608 espectros,
+    133.228.108 picos).
+  - Test visible: 400 moleculas, 366 con consulta [M+H]+, 344 con algun padre con evidencia, 315 con candidatos
+    (mediana 11 productos).
+  - Las 400 filas del CSV son identicas a las de la corrida local.
+- Envio 59416579, 01:20:48Z: COMPLETE a las ~01:30Z. Puntaje publico 0,000.
+  - submit.py lo marco como fallido porque el CLI respondio "4 submissions remaining today."; se reconcilio con la
+    lista de envios y no hubo reintento.
+
+2. LECTURA (fijada antes de enviar: >= 0,010 abre; <= 0,003 cierra; entre ambos inconcluso)
+- 0,000 <= 0,003: SE CIERRA LA FUENTE.
+- Que acota el 0,000. Con ~130 moleculas publicas:
+  - un acierto en el puesto 1 vale ~0,0077;
+  - uno en el puesto 7, ~0,0011;
+  - 0,000 (menos de 0,0005) deja como mucho respuestas en el puesto 8 o peor.
+- En el panel offline, cuando la fuente alcanzaba la respuesta la ponia en el top 25 en 58 de 58 casos y en el puesto 1
+  en el 78 %. Por eso el 0,000 indica que ninguna molecula publica es alcanzable con una edicion de quimica medicinal
+  desde una estructura de train con evidencia espectral. Lo sumo seria una en un puesto bajo.
+- Consecuencia sobre el test oculto: sus moleculas publicas no tienen hermanos de campana medidos en train de la forma
+  en que los tienen los objetivos de enveda-180 del panel S, donde el 9,7 % era alcanzable. Pasa lo mismo con los
+  productos naturales: en el panel N, la fuente alcanzaba 16 de 207 en el top 25; en el tablero, ninguno.
+- Leccion de metodo: un panel armado quitando identidades de enveda-180 de train sobrestima la transferencia. Aqui fue
+  de 9,7 % a 0 de ~130. Es la misma trampa que en GEN (12,2 % simulado frente a 2,5 % real), ahora mas extrema. El
+  control sin hermanos de campana (MRR 0,0025) era la estimacion que se cumplio.
+
+3. QUE DEJA ESTO
+- Las fuentes de candidatos por vecindad a train o al pool suman ceros en el tablero:
+  - ediciones de productos naturales (capa virtual);
+  - ediciones de quimica medicinal (esta sonda);
+  - analogos DreaMS;
+  - isomeros de un sustituyente;
+  - SWAP;
+  - comprables.
+- Las respuestas que faltan estan lejos de train. O estan en catalogos grandes (PubChem: clase 2, alcanzable, con el
+  cuello de botella en el orden), o necesitan generacion de novo (clase 3).
+- Esta sonda no mide:
+  - el set privado;
+  - otros aductos;
+  - fuentes de analogos con padres fuera de train (por ejemplo PubChem o COCONUT como padres).
+
+4. ARCHIVOS
+PROTOCOL.txt, build.py, kernel_src.py, kernel/ (kernel.py generado y kernel-metadata.json), check_contracts.py y check_a/b/c.log,
+local_e2e/, push.py, submit.py, kernel_push_v1.lock y kernel_push_v1_receipt.txt, output_v1/ (log del error),
+kernel_push_v2.lock y kernel_push_v2_receipt.txt, output_v2/ (log, probe_report.json y submission.csv del test visible),
+submission_v2.lock, submission_v2_receipt.txt y submission_ledger.json.

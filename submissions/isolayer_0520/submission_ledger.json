@@ -1,0 +1,137 @@
+{
+ "kernel": "jarturo/casmi26-isolayer-0520",
+ "version": 1,
+ "notebook_sha256": "f0c14845b996e582c5f3cb8a011b2c5a24f94cb0f31327fd9b01c4362d2678e4",
+ "submission_csv_sha256": "847cf750f300fe7d099296b0cefbf66f0526483703195053aea168873ef66978",
+ "approval": "Arturo, 2026-12-05 ~00:10 UTC (4-dic 19:10 hora de Perú), con la cuota de GPU ya renovada: \"ya puedes enviar submission\" y \"osea usar gpu para lo que quedo pendiente\". Cubre un envío de la versión 1 de la variante GPU aprobada el 3-dic (\"Si apruebo\").",
+ "message": "isolayer_0520 v1 (T4 GPU): public 0.520 (kozykappa v66ag+Overlay+ICE+GL v6, 37 cells byte-identical) + one final cell, protected same-formula isomer layer: in each same-formula group of the top 25 the library leader (lib_max>0, margin>=0.05) keeps its slot and the other members with an IR2L score (LightGBM isomer ranker: 80 engine features, fr_pub, NP-likeness, BT/BTML/FR/K01 signals) are re-sorted in their own slots by z(1/rank)+2z(IR2L). Candidate set unchanged; PYTHONHASHSEED=0.",
+ "attempt_utc": "2026-12-05T01:06:21Z (2026-12-04 20:06 hora de Perú)",
+ "submitted": true,
+ "isolayer_commit_run": {
+  "status": "written",
+  "budget_s": 3300,
+  "returncode": 0,
+  "runner": {
+   "status": "ok",
+   "molecules_with_groups": 12,
+   "group_members": 293,
+   "matched": 66,
+   "engine": {
+    "molecules_done": 12,
+    "molecules_failed": 0,
+    "molecules_skipped_time": 0,
+    "rows": 1767,
+    "seconds": 57.18164873123169,
+    "mean_s_per_molecule": 2.765305757522583,
+    "device": "cuda",
+    "work": "reused /kaggle/working/work"
+   },
+   "signals": {
+    "seconds": 58.9,
+    "finite": {
+     "fr_pub": 66,
+     "np_likeness": 66,
+     "bt_llr": 66,
+     "bt_nb": 66,
+     "btml_nb": 66,
+     "fr_llr": 66,
+     "fr_prec1": 66,
+     "kn_w4": 66,
+     "kn_max": 66,
+     "kx_xiso": 66
+    }
+   },
+   "layer": {
+    "groups": 26,
+    "protected": 6,
+    "resorted": 13,
+    "moved": 31,
+    "with_ir": 58,
+    "unscored_kept": 227,
+    "top1_changed": 0,
+    "molecules_changed": 7
+   },
+   "error": null
+  },
+  "seconds": 129.0
+ },
+ "csv": {
+  "rows": 400,
+  "header": [
+   "molecule_id",
+   "smiles"
+  ],
+  "bad_width": 0,
+  "empty_ids": 0,
+  "duplicate_ids": 0,
+  "missing_ids": 0,
+  "extra_ids": 0,
+  "empty_lists": 0,
+  "over_25": 0,
+  "empty_tokens": 0,
+  "candidates_min": 1,
+  "candidates_max": 25
+ },
+ "checks": [
+  {
+   "check": "version 1 COMPLETE on Kaggle",
+   "ok": true,
+   "blocking": true,
+   "detail": "jarturo/casmi26-isolayer-0520 has status \"KernelWorkerStatus.COMPLETE\""
+  },
+  {
+   "check": "output downloaded to submissions\\isolayer_0520\\output_v1",
+   "ok": true,
+   "blocking": true,
+   "detail": "already downloaded; kept as it is"
+  },
+  {
+   "check": "output files present",
+   "ok": true,
+   "blocking": true,
+   "detail": "all present"
+  },
+  {
+   "check": "submission.csv valid",
+   "ok": true,
+   "blocking": true,
+   "detail": "{\"rows\": 400, \"header\": [\"molecule_id\", \"smiles\"], \"bad_width\": 0, \"empty_ids\": 0, \"duplicate_ids\": 0, \"missing_ids\": 0, \"extra_ids\": 0, \"empty_lists\": 0, \"over_25\": 0, \"empty_tokens\": 0, \"candidates_min\": 1, \"candidates_max\": 25}"
+  },
+  {
+   "check": "isolayer cell wrote its output in the commit run",
+   "ok": true,
+   "blocking": true,
+   "detail": "{\"status\": \"written\", \"budget_s\": 3300, \"returncode\": 0, \"runner\": {\"status\": \"ok\", \"molecules_with_groups\": 12, \"group_members\": 293, \"matched\": 66, \"engine\": {\"molecules_done\": 12, \"molecules_failed\": 0, \"molecules_skipped_time\": 0, \"rows\": 1767, \"seconds\": 57.18164873123169, \"mean_s_per_molecule\": 2.765305757522583, \"device\": \"cuda\", \"work\": \"reused /kaggle/working/work\"}, \"signals\": {\"seconds\": 58.9, \"finite\": {\"fr_pub\": 66, \"np_likeness\": 66, \"bt_llr\": 66, \"bt_nb\": 66, \"btml_nb\": 66, \"fr_llr\": 66, \"fr_prec1\": 66, \"kn_w4\": 66, \"kn_max\": 66, \"kx_xiso\": 66}}, \"layer\": {\"groups\": 26, \"protect"
+  },
+  {
+   "check": "submissions left today",
+   "ok": true,
+   "blocking": true,
+   "detail": "Submissions today: 1; Lifetime submissions: 34; Remaining today: 4"
+  },
+  {
+   "check": "lock absent (no earlier attempt)",
+   "ok": true,
+   "blocking": true,
+   "detail": "submissions\\isolayer_0520\\submission_gpu_v1.lock"
+  },
+  {
+   "check": "ledger absent (no earlier attempt)",
+   "ok": true,
+   "blocking": true,
+   "detail": "submissions\\isolayer_0520\\submission_ledger.json"
+  }
+ ],
+ "submit_rc": 0,
+ "submit_output": "3 submissions remaining today.",
+ "finished_utc": "2026-12-05T01:06:26Z (2026-12-04 20:06 hora de Perú)",
+ "submission": {
+  "ref": 59369484,
+  "fileName": "submission.csv",
+  "date": "2026-12-05T01:06:23.440000",
+  "description": "isolayer_0520 v1 (T4 GPU): public 0.520 (kozykappa v66ag+Overlay+ICE+GL v6, 37 cells byte-identical) + one final cell, protected same-formula isomer layer: in each same-formula group of the top 25 the library leader (lib_max>0, margin>=0.05) keeps its slot and the other members with an IR2L score (LightGBM isomer ranker: 80 engine features, fr_pub, NP-likeness, BT/BTML/FR/K01 signals) are re-sorted in their own slots by z(1/rank)+2z(IR2L). Candidate set unchanged; PYTHONHASHSEED=0.",
+  "status": "SubmissionStatus.PENDING",
+  "publicScore": "",
+  "privateScore": ""
+ }
+}

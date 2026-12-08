@@ -1,0 +1,130 @@
+MEDCHEM_SOURCE_20261206 - Una fuente de analogos sinteticos para las moleculas sin biblioteca
+
+Escrito el 2026-12-06 hacia las 00:20 UTC (19:20 del 5-dic en Peru), ANTES de medir nada sobre los paneles. Ya estaban
+escritos lib.py (vocabularios) y check_contracts.py, y este ultimo se habia corrido: 151 contratos OK; ninguno mira los
+paneles.
+Pedido de Arturo (5-dic): "Si, buscala", en respuesta a "Busco fuera del tablero una fuente nueva de candidatos para las
+moleculas sin biblioteca?".
+Alcance: solo CPU local y 0 USD. Sin GPU, Kaggle, descargas ni envios.
+
+0. INVENTARIO (solo lectura; fuentes en la seccion 8)
+Fuentes de candidatos ya probadas para el grupo debil (sin biblioteca >= 0,825, solo modo positivo). Ninguna aporto; todas
+quedaron en 0 o perdieron:
+- Capa virtual (VT): 47,7 M derivados a un paso de las 710.701 estructuras del pool, con la tabla derive.py. Sola: 0,000 en
+  el grupo debil y 0,024 fuera de el.
+- Motor 1 del pipeline base (frozen 0,465): derivados de hasta 2 pasos, con la misma tabla, de los 6 mejores analogos
+  espectrales. Ya esta dentro del 0,522.
+- Evidencia de espectro del padre (ishankarnick, +0,001). Su extension con espectros simulados es la linea A y la lleva la
+  otra sesion.
+- Vecinos dentro del test (mathleteutd; FAM-PROP propio, aparcado): llegan al 11 % en productos naturales y a ninguna
+  molecula en sinteticas de cribado.
+- FRIGID sin el lider del pipeline: 0,000, tambien con MIST afinado en train. GEN v1 propio: sin cambio.
+- Analogos DreaMS: 0,000.
+- Isomeros de un sustituyente del lider (ISOHEDGE): -0,004 a -0,006; segun su autor, "casi ninguna respuesta".
+- Compuestos comprables: -0,001 a -0,003.
+- Capa SWAP de intercambio de sustituyentes (goodpjw2008): -0,011 y -0,015. Se sumo a la VT con permiso para cambiar el
+  puesto 1 y nunca se midio en solitario.
+- PubChem sin documentacion (COV-6): familia fallida. La base de 67 M de productos naturales generados (COV-7) se descarto
+  sin medir. Glucosidos desde el ion Y0 (COV-2): como mucho 8 de 250 nuevos.
+- R77 propio (11-nov): ediciones de productos naturales sobre analogos espectrales de 7 bibliotecas ajenas a Enveda.
+  Acerto 9 de 32 productos naturales en el puesto 1 y 0 de 80 identidades de enveda-180.
+
+El hueco: todas las fuentes de derivados usan ediciones de productos naturales (hidroxilo, metilo, azucares, acilos,
+prenilo, hidrogenacion). La unica sintetica es el cloro aromatico.
+- El anfitrion declara que el test oculto trae "analogos y sinteticos plausibles", ademas de productos naturales.
+- enveda-180 es el dato etiquetado mas parecido a esa parte del test: 182.941 estructuras sinteticas medidas en el mismo
+  timsTOF, 0,03 % de ellas en COCONUT, masa mediana 330 Da (348 en el test oculto).
+- Las 251 estructuras de enveda-np-examples estan todas en COCONUT y tienen espectros en otras bibliotecas: son clase 1.
+
+1. PREGUNTA
+En moleculas sinteticas medidas en el mismo timsTOF, simulando que la molecula no esta en ninguna base:
+- se quita su identidad (InChIKey14, clave del scorer y sid) de los padres y de los espectros;
+- se aplica a estructuras de train con espectro un vocabulario de ediciones de quimica medicinal (V_MC);
+- los productos se ordenan por la evidencia espectral del padre.
+Preguntas: la respuesta queda en el top 25 con frecuencia util? Se alcanzan moleculas que la tabla actual (V_NP, derive.py)
+no alcanza?
+
+2. DATOS
+- Cache de espectros limpios de train de sigbench: experiments/sigbench_20261202/data/work, 2.539.608 espectros.
+- Tablas aux de sigbench: train_structs, structures y pool_meta.
+- Panel S (principal): identidades de enveda-180 con al menos 1 espectro [M+H]+ timsTOF de enveda-180 con >= 5 picos
+  limpios, de 120 a 900 Da. Muestra aleatoria de 600 (numpy default_rng(0)), fijada antes de generar.
+- Panel N (control): todas las identidades de enveda-np-examples con espectro [M+H]+ en esa biblioteca.
+- Consulta: consenso ps_consensus de hasta 6 espectros [M+H]+ de la identidad en la biblioteca de su panel.
+- Padres con espectro: estructuras de train con espectro [M+H]+ (consenso de hasta 6, de cualquier biblioteca), distintas
+  del objetivo por sid, InChIKey14 y clave del scorer.
+
+3. VOCABULARIOS (fijados en lib.py antes de medir)
+- V_NP: tabla de derive.py del motor base, copiada tal cual (sha256 7c1e8c3a...). Tiene 46 entradas: dehexose2 repite
+  dehexose.
+  Defectos de la tabla publica, que se conservan:
+  - carboxyl_CH3 declara +31,990 y su producto sale con +29,974;
+  - depentose y dedeoxyhexose tambien quitan hexosas.
+  En ambos casos el filtro de masa descarta esos productos, igual que en el motor base.
+- V_MC: vocabulario nuevo de 51 transformaciones de un paso.
+  - Halogenos en carbono aromatico (12): poner F, Cl o Br; cambiar entre F, Cl y Br; quitar F, Cl o Br.
+  - Otros sustituyentes aromaticos (10): H->CF3, CH3<->CF3, CH3<->Cl, OCH3<->Cl, OCH3<->F, H->CN.
+  - Heteroatomos en anillos aromaticos (8): CH->N y N->CH en anillos de 6; O<->S, NH<->O y NH<->S en anillos de 5.
+  - Heteroatomos en anillos saturados (8): CH2<->O, CH2<->NH, CH2<->S, O<->NH, solo con vecinos de carbono.
+  - Homologacion y alquilos (7): metilo->etilo y etilo->metilo en N, O y C; N-H->N-etilo.
+  - Ester y amida (4): ester<->amida, acido<->amida primaria.
+  - OH<->NH2 en carbono aromatico (2).
+  check_contracts.py prueba cada SMARTS en una molecula de juguete y compara la masa de cada producto con el delta.
+
+4. MEDIDAS (por panel y por vocabulario: V_NP, V_MC y la union de ambos)
+- Alcance estructural (oraculo de padre): el objetivo es producto de un paso de V desde alguna estructura del pool, sin exigir
+  espectro. Pool: 710.701 estructuras, excluido el objetivo; prefiltro Tanimoto >= 0,30 (Morgan radio 2, 2048 bits); hasta 200
+  padres por transformacion.
+- Alcance con evidencia: el objetivo sale de un padre con espectro [M+H]+ y coseno modificado >= 0,50 con al menos 4 picos
+  emparejados (regla PS del modulo publico).
+- Lista de cada objetivo:
+  - Padres: los 30 mejores padres con evidencia cuya masa mas el delta de alguna transformacion quede a <= 0,003 Da de la masa
+    del objetivo.
+  - Productos: los que esas transformaciones generan desde esos padres, con masa a <= 0,003 Da del objetivo, identificados
+    por InChIKey14.
+  - Se quitan los productos que ya son estructuras de train, salvo el objetivo, porque la simulacion lo saco de train. Razon:
+    en el grupo debil la respuesta no tiene espectro de biblioteca >= 0,825.
+  - Puntaje de un producto: el mejor coseno modificado de los padres que lo generan. Los empates cuentan por rango esperado.
+- Metricas:
+  - MRR@25 sobre todos los objetivos del panel (0 si la respuesta no esta en la lista);
+  - aciertos en los puestos 1, 1-5 y 1-25;
+  - tamano mediano de la lista;
+  - MRR@25 de V_MC en los objetivos que V_NP no pone en su top 25;
+  - IC95 de la diferencia MC - NP, con bootstrap pareado de objetivos (1.000 remuestreos, semilla 0).
+- Controles:
+  (a) azar de orden: los puntajes de los padres se permutan dentro de cada objetivo (20 permutaciones, semilla fija);
+  (b) sin hermanos de campana, solo en el panel S: padres sin ningun espectro de enveda-180.
+- Sensibilidad: la misma lista sin quitar los productos que estan en train.
+
+5. CRITERIO (panel S, V_MC sola; fijado antes de medir)
+- PASA: MRR@25 >= 0,10, al menos el doble que la de V_NP, y alcance con evidencia >= 10 %. Si pasa, propondre a Arturo una
+  sonda en solitario en el tablero, con pedido aparte.
+- VETO: MRR@25 < 0,03 o alcance con evidencia < 5 %. La fuente se cierra.
+- Entre ambos: INTERMEDIO; decide Arturo.
+Advertencia conocida: quitar la respuesta deja a sus hermanos en la biblioteca. En GEN, esa simulacion inflo de 3 a 5 veces
+la tasa real (12,2 % frente a 2,5 % donde la respuesta faltaba de verdad). Un PASA aqui solo justifica medir en el tablero; no
+demuestra ninguna ganancia. La variante sin hermanos de campana indica cuanto depende el resultado de enveda-180.
+
+6. PRESUPUESTO
+- CPU local, hasta 4 procesos, <= 2 h.
+- Antes de la corrida principal, una prueba de humo con 10 objetivos de cada panel, solo para medir tiempos; sus metricas no
+  se miran.
+- Un unico intento de la corrida principal. Si falla por codigo, se corrige, se documenta y se repite con los mismos datos.
+- Sin GPU, Kaggle, descargas ni envios.
+
+7. LO QUE ESTA PRUEBA NO MIDE
+- Cuantas respuestas ausentes del test oculto son sinteticas: eso solo lo dice el tablero.
+- El orden con las FPNet del pipeline, que no estan en local. Aqui solo cuenta la evidencia del padre.
+- Ediciones de dos pasos, posiciones (isomeros de igual masa), modo negativo y otros aductos.
+
+8. FUENTES DEL INVENTARIO
+- docs/HOJA_DE_RUTA_SENALES_20261124.md y research/senales_complementarias_20261124/ronda2/ideas_y_jueces.json (rama
+  origin/codex/public-base-signal-roadmap-20261116): COV-2, COV-6, COV-7, VT y GEN.
+- STATUS.txt, entradas de 2026-12-05 15:19Z (mapa del tablero; fuentes en solitario) y 20:25Z (compuerta 0 de la linea A).
+- Notas de goodpjw2008 (0,513) en el scratchpad de la otra sesion: SWAP, ISOHEDGE, FRIGID 0,000, comprables y E180X.
+- Notebook mathleteutd (virtual NPs + linked-neighbour analogues): 11 % en productos naturales y ninguna en sinteticas.
+- Notebook ishankarnick 0,509: VT = 710.701 estructuras x 45 transformaciones de derive.py.
+- Codigo del 0,522 (jiyuhao1213/casmi26-v214) desempacado: analog_gen.py, derive.py, vt_core.py y celdas 14, 15 y 33.
+- experiments/r77_spectral_analogs/README.md (0 de 80 en enveda-180).
+- research/senales_complementarias_20261124/informes_w1/kaggle_intel.md, seccion 3 (declaraciones del anfitrion).
+- Medicion local de hoy: perfil de enveda-180 y enveda-np-examples contra pool_meta y COCONUT (scratchpad np_classes.py).
