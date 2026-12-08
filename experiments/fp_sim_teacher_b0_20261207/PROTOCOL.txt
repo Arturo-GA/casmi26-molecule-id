@@ -1,0 +1,242 @@
+FP_SIM_TEACHER_B0_20261207 - Linea B, compuerta 0 (veto local): MIST afinado con espectros simulados
+Protocolo escrito el 2026-12-07 (UTC), antes de preparar datos de entrenamiento y antes de entrenar nada.
+
+0. PEDIDO Y ALCANCE
+- Pedido de Arturo: "Si, disenala", en respuesta a "Diseno la compuerta local de la linea B?" (7-dic ~03:40Z; 6-dic
+  22:40 hora de Peru). Cubre solo el diseno.
+- Ejecutado hasta ahora: solo dos censos de datos en CPU (census.py -> results/census.json; census2.py ->
+  results/census2.json; registros census.log y census2.log). Solo cuentan espectros, paneles posibles, vecinos y
+  andamios; no entrenan ni miran resultados de ningun modelo.
+- Cada paso siguiente necesita su propio pedido:
+  1) implementar y probar en local (CPU);
+  2) la corrida en un pod de RunPod con GPU, con tope de gasto;
+  3) cualquier paso en Kaggle (dataset, notebook, envio).
+
+1. POR QUE
+- Diagnostico del 5-dic (STATUS 15:19Z): los puntos que faltan son respuestas que ningun canal propone (clase 3). El
+  cuello de botella comun es la huella predicha del espectro donde no hay ancla.
+- frigid_bench_20261123 (rama codex/public-base-signal-roadmap-20261116):
+  - FRIGID con la huella VERDADERA y la formula verdadera pone la estructura exacta primero en el 74,7 % de 150
+    productos naturales y en el 97,8 % de 137 de enveda-180. Es optimista: moleculas que existen en bases publicas, y
+    FRIGID se preentreno con 230 M de estructuras.
+  - Con la huella del MIST afinado (m100, mist_ft_20261123): 18,8 % [13,2 ; 26,2] en 138 reservadas de enveda-180
+    (Tanimoto 0,562); 1 de 22 en productos naturales fuera de MassSpecGym (Tanimoto 0,47).
+- Lo que MIST sabe de productos naturales es sobre todo memoria de bibliotecas publicas: Tanimoto 0,81 en moleculas
+  que vio frente a 0,49-0,54 en las que no vio.
+- La linea A dejo espectros simulados por ICEBERG para 354.938 estructuras del pool sin espectro medido
+  (datasets/casmi26-parent-sim, sha256 en BUILD.json): el 100 % hasta 500 Da y el 91,5 % entre 500 y 700 Da.
+  Censo: 352.428 de ellas son de COCONUT sin espectro en train (src 2 de pool_meta). Es una libreria de quimica de
+  productos naturales.
+- Permisos:
+  - El anfitrion permite entrenar con espectros predichos por ICEBERG sin licencia NIST (D/745134, anotado en
+    docs/SIGUIENTES_EXPERIMENTOS_20261125.md, seccion 5). ICEBERG msg_all se entreno con MassSpecGym, sin NIST.
+  - MIST: Zenodo 23303289, licencia MIT. FRIGID: Zenodo 23543494, licencia Apache-2.0 (consultado el 7-dic).
+- HIPOTESIS: afinar MIST con los espectros reales timsTOF MAS esos espectros simulados le ensena relaciones entre
+  fragmentacion y estructura en la quimica que no tiene espectros medidos. Eso subiria la calidad de la huella en
+  espectros reales de moleculas que ningun modelo vio y, con ella, el acierto exacto de FRIGID.
+
+2. LA TRAMPA QUE ESTE DISENO DEBE EVITAR
+- GEN-INSERT (23-24 nov): FRIGID con MIST afinado acertaba la estructura exacta en el 12,2 % de un panel donde se
+  quitaba la respuesta. En las 160 listas donde la respuesta faltaba de verdad, solo en 4 (2,5 %). En el tablero no
+  sumo.
+- MEDCHEM (6-dic): el panel con hermanos de campana daba 9,7 % de alcance y el tablero 0,000. El control sin
+  hermanos (0,0025) era el que anticipaba el tablero.
+- Linea A (6-7 dic): np-examples estaba contaminado para ICEBERG. El panel limpio daba 0,286 y el tablero 0,007.
+- Ademas, FRIGID conoce las moleculas publicas por su preentrenamiento: una molecula conocida le resulta mas facil
+  que una nueva.
+- CONSECUENCIA: esta compuerta solo veta. Si no pasa, la linea B se cierra. Si pasa, no demuestra ninguna mejora:
+  solo habilita proponer la sonda en solitario en el tablero (B1), que es la que decide.
+
+3. PREGUNTA
+Con la misma receta y el mismo presupuesto de pasos, anadir los espectros simulados (sin los vecinos cercanos de las
+moleculas evaluadas) mejora, en espectros reales de moleculas que ningun modelo vio:
+  a) el parecido de la huella con la verdadera, y
+  b) el acierto exacto de FRIGID,
+frente a afinar solo con espectros reales y por encima del ruido de semilla?
+
+4. DATOS
+4.1 Espectros reales (todos los brazos)
+  - Cache de sigbench (experiments/sigbench_20261202/data/work: spec_meta, spec_mz, spec_it), construida desde el
+    train.parquet oficial: 2.539.608 espectros.
+  - Se usan los espectros de enveda-180 (lib 0) en modo positivo con los aductos que MIST representa, como en
+    mist_ft_20261123: [M+H]+, [M+Na]+, [M+K]+, [M+NH4]+, [M-H2O+H]+ y [M-2H2O+H]+. Se toman los 128 picos mas
+    intensos.
+  - Mas las filas de entrenamiento de MassSpecGym ya featurizadas (msg_compact del registro de Zenodo de MIST), como
+    el brazo M de mist_ft.
+  - enveda-np-examples queda FUERA del entrenamiento: solo sirve de techo contaminado (P3).
+4.2 Espectros simulados (brazos MS)
+  - datasets/casmi26-parent-sim: un espectro de consenso [M+H]+ por estructura, de las 354.938 con consenso.
+  - Ninguna de las 34 del panel P1 esta en la libreria (censo): son estructuras de train y la libreria solo tiene
+    estructuras del pool sin espectro.
+4.3 Paneles de evaluacion
+  - Espectros reales de enveda-180. Moleculas cuyos unicos espectros son de enveda-180: no estan en MassSpecGym, asi
+    que ni MIST ni ICEBERG vieron sus espectros.
+  - Se fijan con la semilla 20261207 antes de entrenar y nunca entran en ningun entrenamiento.
+  - Censo 2 (census2.py; muestra de 5.000 de las 165.122 moleculas solo enveda-180 con [M+H]+): la quimica de
+    enveda-180 esta LEJOS de la libreria.
+    - Mediana del mejor Tanimoto con la libreria: 0,39 (percentil 90: 0,50). Solo el 0,64 % tiene una vecina >= 0,7.
+    - Por tramos: < 0,4: 57 %; 0,4-0,5: 33 %; 0,5-0,6: 8,4 %; 0,6-0,7: 1,3 %; >= 0,7: 0,6 %.
+    - El NP_Score no sirve para elegir paneles: los 34 de P1 tienen mediana -1,39, como el resto de enveda-180
+      (-1,50).
+  - P1 (decide): los 34 productos naturales limpios de la linea A (experiments/parent_anchor_e2e_20261206/
+    p2_queries.parquet). Estan en COCONUT y solo tienen espectros de enveda-180, con [M+H]+. Mediana del mejor
+    Tanimoto con la libreria: 0,744.
+  - P1b (decide, para tener potencia): 300 moleculas solo enveda-180 con [M+H]+ cuyo mejor Tanimoto con la libreria
+    esta entre 0,5 y 0,7. Son vecinas de la quimica de productos naturales sin ser hermanas (cerca del 10 % de
+    enveda-180).
+  - P2 (guarda): 300 con mejor Tanimoto < 0,4: la quimica mayoritaria de enveda-180, lejos de la libreria.
+  - Sorteo de P1b y P2:
+    - el mejor Tanimoto se calcula para 20.000 moleculas al azar (semilla 20261207) y de ahi salen los dos paneles;
+    - se descartan del sorteo las moleculas con un andamio de Murcko que tenga mas de 1.000 estructuras en train
+      (benceno, nucleo de esteroide, indol...), para que la reserva no se lleve una parte grande de train.
+  - P3 (techo, no decide): enveda-np-examples con [M+H]+. Contaminado: MIST e ICEBERG vieron sus espectros.
+4.4 Reserva
+  - Toda estructura de train que comparta andamio de Murcko con alguna molecula de P1, P1b, P2 o P3 sale del
+    entrenamiento real en todos los brazos.
+  - Del resto, el 2 % de los andamios va a validacion.
+  - Censo: los 30 andamios de P1 tocan 8.232 estructuras de train. En la muestra del censo 2, el grupo de andamio
+    mediano tiene 3 estructuras (percentil 90: 45; percentil 99: 1.017).
+4.5 Exclusiones de la libreria simulada
+  - MS (principal, SIN HERMANOS): sin las estructuras que comparten andamio de Murcko con alguna molecula de P1, P1b o
+    P2, y sin las que tienen Tanimoto >= 0,7 (Morgan radio 2, 2048 bits) con alguna de ellas.
+  - Censo, para P1: 23 de las 34 tienen al menos una estructura de la libreria con Tanimoto >= 0,7. Son 111
+    estructuras en total. La mediana del mejor Tanimoto es 0,744 (de 0,56 a 0,98). MS les quita justo esas vecinas.
+  - MS+ (sensibilidad): la libreria entera.
+  - Si la ganancia solo aparece con MS+, depende de vecinos cercanos: es la trampa de MEDCHEM y la linea se cierra.
+
+5. BRAZOS
+- Mismo codigo y receta que el brazo M de mist_ft_20261123 (pod/train_mist.py):
+  - inicio en los pesos EMA publicos de mist_msg_aug; todos los pesos libres;
+  - AdamW lr 1e-4, calentamiento 500 pasos, coseno, lote 256, EMA 0,999, bf16;
+  - perdida y aumento del repositorio;
+  - MassSpecGym mezclado en cada epoca.
+- Mismo numero total de pasos en todos los brazos: 8 epocas del conjunto real (mismo computo).
+- Punto final: la mejor perdida de validacion timsTOF (solo espectros reales).
+- Brazos:
+  - M  (semilla 0): solo espectros reales.
+  - M2 (semilla 1): solo espectros reales; mide el ruido de semilla.
+  - MS (semilla 0): en cada lote, 25 % simulados (libreria sin hermanos) y 75 % reales. Es el brazo principal.
+  - MS+ (semilla 0): igual, con la libreria entera.
+
+6. METRICAS
+- Panel de decision: P1 + P1b (334 moleculas). P2 es guarda y P3, techo.
+- a) Huella:
+  - Tanimoto entre la huella predicha y la verdadera (Morgan-4096, forma normal sin estereo). Bits con p >= el umbral
+    calibrado en validacion por numero de bits, como en mist_ft.
+  - Por molecula; media; diferencia pareada con IC95 por remuestreo de moleculas (4.000 remuestras).
+- b) FRIGID:
+  - FRIGID-base con el checkpoint publico, formula verdadera y 64 muestras, con los ajustes del muestreador de
+    frigid_bench.
+  - Candidatos ordenados por Tanimoto a la huella de ENTRADA, nunca a la respuesta. Acierto = primer bloque del
+    InChIKey.
+  - Puesto 1 y entre los 10 primeros. Brazos M, M2 y MS sobre P1 + P1b. MS+ y 100 de P2, solo si caben en el tope.
+- c) Banco de isomeros (indicio de clase 2, barato):
+  - Puesto de la verdadera entre las estructuras del pool con la misma formula (pool_meta), ordenadas por coseno
+    entre las probabilidades predichas y los bits de cada candidata.
+  - Puesto 1 y MRR.
+
+7. CRITERIO (fijado antes de entrenar; panel P1 + P1b; MS frente a M; ruido de semilla = M2 frente a M)
+PASA (solo habilita proponer B1) si se cumplen las tres:
+ (i)   FRIGID entre los 10 primeros: MS - M >= +3 puntos (10 o mas moleculas de 334), con IC95 pareado que excluye 0
+       y al menos el doble de |M2 - M|;
+ (ii)  huella: MS - M >= +0,02 de Tanimoto, con IC95 que excluye 0;
+ (iii) guarda P2: MS - M >= -0,02 de Tanimoto.
+CIERRA la linea B si falla (i). Una huella mejor que no produce la estructura no mueve el grupo debil, aunque pase (ii).
+Se informa sin decidir:
+  - MS+ frente a MS;
+  - el banco de isomeros;
+  - P3;
+  - desglose por tamano (hasta 25, 26-30 y mas de 30 atomos pesados);
+  - puesto 1 de FRIGID.
+
+8. QUE NO MIDE
+- La incertidumbre de formula: todos los brazos usan la formula verdadera. Es una cota superior; en el tablero la
+  formula hay que inferirla.
+- La clase 3 real: las moleculas del panel existen en train, y FRIGID puede conocerlas por su preentrenamiento.
+- Otros aductos en la evaluacion, el modo negativo y la composicion del test oculto.
+- Si el test oculto se parece a enveda-180, la mayoria de sus moleculas esta lejos de la libreria (como P2), y ahi la
+  linea B no tiene por que ayudar. Solo puede aportar en la parte del test cercana a productos naturales.
+- El tablero.
+
+9. COSTO Y TIEMPO (estimado)
+- Implementacion en local, CPU, unas 4-6 h:
+  - adaptar prep/featurize/train de mist_ft para el flujo simulado;
+  - paneles y exclusiones;
+  - scripts de FRIGID de frigid_bench;
+  - check_contracts.py: reserva sin claves ni andamios compartidos, exclusiones, paridad de featurizacion en 400
+    espectros y entrenamiento de humo.
+- Pod de RunPod con GPU de 24 GB (A5000, 3090, 4090 o A4500):
+  - nube segura;
+  - el mismo controlador y las mismas reglas que sigbench y la linea A (clave descifrada en memoria, autoborrado
+    dentro del pod, sin credenciales de Kaggle, borrado confirmado al final);
+  - descargas en el pod: mist_msg_aug.ckpt (289 MB) y msg_compact.tar.gz (16 MB) del registro de Zenodo 23303289;
+    frigid_pretrained_checkpoints.tar.gz (2,6 GB) del registro de Zenodo 23543494; el tokenizador SAFE (Hugging Face
+    datamol-io/safe-gpt, solo json/txt) y los paquetes de Python;
+  - subida desde la laptop: cerca de 1 GB (espectros reales filtrados, libreria simulada, paneles y codigo).
+- Duracion:
+  - preparacion 30-40 min y featurizacion unos 10 min;
+  - 4 brazos de unos 40 min cada uno (mist_ft: 38-40 min por brazo en una 3090 compartida), unas 2,7 h;
+  - huellas unos 10 min;
+  - FRIGID: 3 brazos x 334 moleculas x unos 10 s, unas 2,8 h;
+  - total unas 6,5-7 h, unos 2,5-3,5 USD. Tope: 8 USD, con autoborrado a las 9 h.
+- Calendario: implementacion el 7-dic y resultado hacia el 8-dic. Si pasa, B1 (dataset privado, notebook con GPU en
+  Kaggle y un envio) hacia el 9-10 dic, cada parte con su pedido.
+
+10. B1 (solo si B0 pasa; con su propio protocolo y pedidos)
+- Sonda en solitario en el tablero, sin el pipeline publico:
+  - huella de MS para cada molecula con [M+H]+;
+  - FRIGID con formulas candidatas inferidas de la masa medida;
+  - sin estructuras del pool, para que un acierto sea una respuesta que nadie mas propone;
+  - todo lo demas, 'C'.
+- Lectura como la de la linea A: 0,000 veta; 0,001-0,007 intermedio; 0,008 o mas pasa.
+- Referencia: FRIGID con MIST afinado ya dio 0,000 en el grupo debil.
+
+11. ARCHIVOS
+census.py, census2.py, census.log, census2.log, results/census.json, results/census2.json y este PROTOCOL.txt. Despues, si hay pedido: prepare.py, check_contracts.py,
+pod/, runs/ y RESULTS.txt.
+
+ADENDA A (2026-12-07 07:29 UTC) - DECISIONES DE IMPLEMENTACION
+Escrita despues del pedido de Arturo ("Si, implementala", respuesta a "Implemento la B0 y la corro en RunPod con tope
+de 8 USD?") y ANTES de preparar los datos de entrenamiento, de sortear P1b/P2 y de entrenar. No cambia la pregunta, los
+brazos ni el criterio (secciones 3, 5 y 7).
+A1. Fuente de los espectros simulados (cambia 4.2).
+  - Los consensos de datasets/casmi26-parent-sim estan agrupados en bins de 0,01 Da, con intensidades en raiz cuadrada,
+    sin el pico precursor y con 60 picos. MIST anota los picos con subformulas a 20 ppm: con bins de 0,01 Da (hasta
+    50 ppm de error a m/z 100) muchos fragmentos quedarian sin anotar. No sirven para entrenar MIST.
+  - Se usan las predicciones CRUDAS de ICEBERG de las mismas 354.938 estructuras, de las mismas fuentes y en el mismo
+    orden que submissions/parent_channel_probe/build_parent_lib.py (primera fuente con las 3 energias y >= 3 bins). La
+    asignacion debe coincidir exactamente con con_consenso; si no, prepare.py se detiene.
+  - Cada estructura aporta 3 espectros [M+H]+ (20, 40 y 60 eV), con masas exactas e intensidades lineales.
+  - Limpieza: picos <= precursor + 1, intensidad relativa >= 0,1 % (como la cache de los espectros reales), los 64 mas
+    intensos. El pod compara la featurizacion con todos los picos y con 64 en 2.000 espectros; se informa la coincidencia.
+A2. Paneles (completa 4.3).
+  - Elegibilidad para el sorteo de P1b/P2 y para P3: formula con elementos C H N O P S F Cl Br I B Si Se As y como mucho
+    4e6 subformulas (el limite de la featurizacion de mist_ft). P1 queda fijo; si alguna de sus 34 no es elegible, se
+    informa.
+  - Andamio de Murcko; una molecula sin anillos usa su propia clave como andamio (como mist_ft), para que no se lleve las
+    13.920 estructuras acicilicas de train.
+  - Espectros de evaluacion: solo [M+H]+ de su biblioteca (enveda-180 para P1, P1b y P2; enveda-np-examples para P3),
+    128 picos. Huella de la molecula = media de las probabilidades por espectro (lectura "spec" de mist_fp.py).
+  - El pod busca duplicados de los paneles en MassSpecGym (huella Morgan-4096 identica en msg_compact) y lo informa.
+A3. Exclusiones (completa 4.5).
+  - Las moleculas de cualquier panel (incluido P3) que esten en la libreria salen de MS y de MS+ (seria la respuesta
+    misma, no un vecino).
+  - MS ademas quita el mismo andamio o Tanimoto >= 0,7 (Morgan radio 2, 2.048 bits) con P1, P1b o P2.
+A4. Entrenamiento (completa 5).
+  - Pasos totales = 8 x techo((espectros timsTOF de entrenamiento + filas de entrenamiento de MassSpecGym) / 256), igual
+    en los cuatro brazos. Brazos MS: cada lote tiene 192 filas reales (timsTOF y MassSpecGym mezclados) y 64 simuladas.
+  - Cambios solo de velocidad e iguales en todos los brazos: EMA con operaciones agrupadas (misma cuenta) y perdida
+    acumulada en la GPU sin sincronizar en cada paso.
+  - Un solo entorno para MIST y FRIGID: Python 3.10 con las versiones que fija FRIGID (torch 2.6.0+cu124), repositorio
+    FRIGID en el commit 5adba44b643e444b5b28e54645ce8dde11df2437 (el de mist_ft).
+  - Referencia informativa, no decide: huella del checkpoint publico sin afinar (Z).
+A5. Metricas (completa 6).
+  - Huella: bits con p >= el umbral calibrado de cada brazo (cuenta de bits igualada en validacion timsTOF, guardado en
+    el checkpoint), Tanimoto con la Morgan-4096 verdadera.
+  - Entrada de FRIGID: los K bits mas probables con K = suma de probabilidades redondeada (como la adenda C de
+    frigid_bench, que dio el 18,8 %).
+  - Orden de la generacion: M, MS y M2 sobre P1 + P1b; despues MS+ sobre P1 + P1b; despues 100 de P2 para M y MS, si el
+    tope lo permite.
+A6. Pod.
+  - Nube segura, GPU de 24 GB o mas (RTX 3090, 3090 Ti, A5000 o A40), tarifa maxima 0,62 USD/h, tope total 8 USD,
+    autoborrado a las 9 h; controlador propio (copia del de la linea A con nombre, recibo y limites propios).
