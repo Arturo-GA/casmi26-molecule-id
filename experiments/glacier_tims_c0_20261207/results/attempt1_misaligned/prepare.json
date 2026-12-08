@@ -1,0 +1,156 @@
+{
+ "seed": 20261207,
+ "reserve": {
+  "identities": 168123,
+  "spectra": 763540,
+  "excluded": 11570
+ },
+ "identities_invalid": {},
+ "validation": {
+  "scaffolds_total": 87900,
+  "scaffolds_val": 1758,
+  "identities_val": 3317,
+  "identities_train": 164806
+ },
+ "units": {
+  "total": 234198,
+  "by_adduct": {
+   "[M+H]+": 156755,
+   "[M-H]-": 58920,
+   "[M+CHO2]-": 8800,
+   "[M+Na]+": 7185,
+   "[M+NH4]+": 1264,
+   "[M+Cl]-": 919,
+   "[M+K]+": 355
+  },
+  "val": 4660,
+  "val_share_first": {
+   "1000": 0.014,
+   "20000": 0.0196,
+   "60000": 0.019816666666666666
+  },
+  "identities": 167584
+ },
+ "train_spectra": {
+  "rows": 564486,
+  "empty_dropped": 0,
+  "peaks_q05_50_95": [
+   8.0,
+   38.0,
+   191.0
+  ],
+  "ce": {
+   "40.0": 226759,
+   "60.0": 213190,
+   "20.0": 124537
+  },
+  "it_max_ok": true
+ },
+ "pool": {
+  "unique_keys_needed_formulas": 292945,
+  "invalid": {}
+ },
+ "val_selection": {
+  "eligible": 2963,
+  "selected": 500,
+  "items": {
+   "[M+H]+": 480,
+   "[M-H]-": 186
+  }
+ },
+ "panels": {
+  "P1": {
+   "molecules": 34,
+   "invalid_truth": 0,
+   "lt4_near": 0,
+   "items": {
+    "MH": 34,
+    "MmH": 18,
+    "MFA": 2,
+    "MNa": 1
+   }
+  },
+  "P1b": {
+   "molecules": 300,
+   "invalid_truth": 0,
+   "lt4_near": 18,
+   "items": {
+    "MH": 282,
+    "MFA": 17,
+    "MmH": 115,
+    "MNa": 17
+   }
+  },
+  "P2": {
+   "molecules": 300,
+   "invalid_truth": 0,
+   "lt4_near": 38,
+   "items": {
+    "MH": 262,
+    "MmH": 60,
+    "MNa": 11,
+    "MFA": 10
+   }
+  },
+  "P3": {
+   "molecules": 210,
+   "invalid_truth": 0,
+   "lt4_near": 18,
+   "items": {
+    "MH": 192,
+    "MmH": 91,
+    "MNa": 46,
+    "MFA": 20
+   }
+  }
+ },
+ "runner": {
+  "val": {
+   "items": 666,
+   "predictions_upper": 29257
+  },
+  "decide": {
+   "items": 771,
+   "predictions_upper": 34431
+  },
+  "other": {
+   "items": 407,
+   "predictions_upper": 14975
+  },
+  "wide": {
+   "items": 449,
+   "predictions_upper": 43701
+  }
+ },
+ "rivals_in_train_units": {
+  "share_all": 0.5621388200927161,
+  "by_set": {
+   "decide": 0.6635,
+   "other": 0.1229,
+   "val": 0.7038,
+   "wide": 0.5656
+  }
+ },
+ "decoys": {
+  "candidates_with_train_formula": 282364,
+  "excluded_overlapping": {
+   "panel_key": 627,
+   "val_key": 3120,
+   "panel_scaffold": 18282,
+   "tanimoto_ge_07": 1354,
+   "panel_or_val500_formula": 67472
+  },
+  "kept": 198578,
+  "formulas": 20098,
+  "train_units_with_decoys": 0.7473446662426265
+ },
+ "seconds": 172.8,
+ "files": {
+  "decoys.parquet": 7498329,
+  "runner_decide.json": 4520265,
+  "runner_other.json": 2650274,
+  "runner_val.json": 3860015,
+  "runner_wide.json": 2820409,
+  "train_spectra.parquet": 251264732
+ }
+}

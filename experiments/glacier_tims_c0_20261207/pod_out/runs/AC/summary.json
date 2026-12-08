@@ -1,0 +1,65 @@
+{
+ "arm": "AC",
+ "init": "/workspace/c0/runs/A/runner.pt",
+ "seed": 0,
+ "lr": 0.0001,
+ "warmup": 1000,
+ "batch_size": 16,
+ "workers": 8,
+ "contrastive": true,
+ "smoke": false,
+ "params": 15108154,
+ "train_trees": 109107,
+ "val_trees": 2150,
+ "train_units": 45454,
+ "val_units": 909,
+ "init_val": {
+  "val_loss": 0.28403958678245544,
+  "val_aux_spec_loss": 0.27345576882362366,
+  "val_aux_contr_loss": 0.009592300280928612
+ },
+ "best_val_loss": 0.28826457262039185,
+ "best_path": "/workspace/c0/runs/AC/best.ckpt",
+ "global_step": 17110,
+ "epochs_done": 3,
+ "stopped_early": false,
+ "max_time_reached": true,
+ "fit_seconds": 5547.8,
+ "seconds": 5548.2,
+ "max_mem_gb": 4.08,
+ "extra_keys_dropped": [],
+ "tensors_changed": 258,
+ "tensors": 264,
+ "val_history": [
+  {
+   "step": 3409,
+   "epoch": 0,
+   "val_loss": 0.2957523465156555
+  },
+  {
+   "step": 6819,
+   "epoch": 0,
+   "val_loss": 0.28998902440071106
+  },
+  {
+   "step": 10229,
+   "epoch": 1,
+   "val_loss": 0.2910761535167694
+  },
+  {
+   "step": 13639,
+   "epoch": 1,
+   "val_loss": 0.2898865342140198
+  },
+  {
+   "step": 17049,
+   "epoch": 2,
+   "val_loss": 0.2884458601474762
+  },
+  {
+   "step": 17109,
+   "epoch": 2,
+   "val_loss": 0.28826457262039185
+  }
+ ]
+}

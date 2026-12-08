@@ -1,0 +1,199 @@
+GLACIER_TIMS_C1NEG - Linea C, paso 1 (solo modo negativo): el GLACIER afinado (A) como quinto miembro en las listas
+que ICEBERG y GLACIER no puntuan, sobre el 0,531 publico
+Protocolo escrito el 2026-12-07 (23:50Z; 18:50 hora de Peru), antes de implementar nada.
+
+0. PEDIDO Y ALCANCE
+- Pedido de Arturo: "Si, disena C1-NEG", en respuesta a "Diseno C1-NEG sobre el notebook publico mas reciente?"
+  (7-dic, despues del cierre de C0). Cubre solo el diseno.
+- Hecho hasta ahora (solo lectura, 0 USD, nada descargado ni ejecutado de terceros):
+  - en el navegador: la pagina de resultados de la version 1 del notebook base (celdas 35 a 40 y sus salidas; la
+    celda 36 se descomprimio en memoria del navegador), su historial de versiones, el codigo de la competencia
+    ordenado por puntaje y la pagina de fuse.py del dataset publico casmi26-iceberg;
+  - en local: gl_fuse.py del paquete publico casmi26-glacier (copia de C0), el diff de gl_runner_neg.py y el conteo
+    por modo de data/test.parquet.
+- Cada paso siguiente necesita su propio pedido:
+  1) implementar y probar en local (CPU), con dos descargas pequenas de kaggle.com (seccion 12) y, si sigue
+     faltando, reinstalar la CLI de Kaggle en .venv;
+  2) crear el dataset privado (seccion 7);
+  3) subir el notebook y correrlo con GPU (seccion 9);
+  4) un envio (seccion 10).
+
+1. PREGUNTA
+Si A (GLACIER afinado con el timsTOF de enveda-180, el brazo que paso PASA-NEG en C0) entra como quinto miembro del
+grupo de scorers de jnliang en las listas que ICEBERG y GLACIER no puntuan (en la practica, modo negativo), tanto en
+la fusion de isomeros como en el cambio del puesto 1, sube el 0,531 publico?
+
+2. DE DONDE SALE
+- C0 (experiments/glacier_tims_c0_20261207/RESULTS.txt): PASA-NEG si, PASA-POS no.
+  - [M-H]-, paneles P1 + P1b + P2 (193): A 0,942 frente a MetFrag-lite 0,756 (+0,185, IC95 +0,143 a +0,230) y al
+    checkpoint publico 0,741.
+  - P3 negativo (enveda-np-examples, productos naturales, limpio para todos): A 0,502 frente a 0,398 (+0,104, IC95
+    +0,044 a +0,164). Formiato, todos los paneles (48): A 0,653 frente a 0,520.
+- C0, seccion 9 (escrita antes de entrenar): en las listas sin ICEBERG ni GLACIER, A entra en la fusion con peso 0,25
+  y los cuatro scorers de jnliang pasan a 0,75; todo lo demas igual, la celda del cambio del puesto 1 incluida; un
+  envio; lectura +0,008 / +0,002.
+- C0, seccion 8: C0 no mide las listas reales del base, ni la fusion con los scorers de jnliang, ni el test de
+  extractos. Eso es lo que mide este paso.
+
+3. BASE FIJADA
+- sanpier/casmi26-lb-0-531-neural-rank-1-swap, version 1 (scriptVersionId 379153727), 0,531 publico; corrio en
+  47 min 27 s. La version 2 (6-dic, diff +77 -1) se cancelo a los 0 segundos: nunca corrio.
+- Codigo de la competencia por puntaje, 7-dic 23:45Z: nada por encima de 0,531. Hay una docena de notebooks en 0,531
+  que son copias o derivados de este (por ejemplo "Six-Model Fusion + Neural Rank-1 Swap", "Silver Medals 0.531+",
+  "CASMI26 0.522 explained | ICE/GL rank-1 lock"). Se vuelve a mirar antes de subir el notebook.
+- Piezas de la version 1 que importan aqui:
+  - celda 36 (e160_0524_strat_k1_6p_h1n1; fuente comprimida con zlib, 53.881 caracteres al descomprimir): el paso 5
+    corre ICEBERG y GLACIER (politica H1N1) sobre los grupos de igual formula; el paso 6 fusiona con rerank_multi de
+    casmi26-glacier/gl_fuse.py; al final exporta los puntajes de cada miembro en _C2_E160_STATE;
+  - celda 37 (_weak_group) y celda 38 (STRAT): al grupo debil le devuelven la lista guardada antes del overlay. Debil
+    = sin biblioteca >= 0,825, la biblioteca externa no toco el puesto 1 y TODOS sus espectros son positivos;
+  - celda 39 (C2, brazo a, "NEURAL RANK-1 SWAP"): lee los puntajes exportados y las listas finales;
+  - celda 40: solo comprueba el archivo final (no cambia listas).
+
+4. COMO TRATA EL 0,531 LAS LISTAS SIN ICEBERG NI GLACIER
+- Candidatas que se mueven: ice_candidates de casmi26-iceberg/fuse.py, es decir, los miembros de grupos de igual
+  formula con al menos 2 miembros dentro del top 25.
+- Lista ciega: ICEBERG y GLACIER no devolvieron puntaje para ninguna candidata (celda 36, paso 6, has_i y has_g).
+  ICEBERG cubre [M+H]+ y [M+Na]+ positivos; GLACIER H1N1, [M+H]+ real o el sustituto hecho con [M+NH4]+ o
+  [M-H2O+H]+. Quedan ciegas las moleculas con solo espectros negativos y las que tienen solo aductos sin cobertura
+  ([M+K]+) o se quedaron sin presupuesto.
+- Fusion de isomeros (paso 6): el puesto 1 queda fijo (KEEP1). Los puestos 2-25 se reordenan dentro de cada grupo de
+  igual formula por z(1/puesto) + suma lam_k z(puntaje_k), con z dentro del grupo (desviacion con ddof 1; sin puntaje,
+  0), y los miembros vuelven a los mismos huecos. En las listas ciegas: V10 (dos semillas) 0,48, V9 0,22,
+  V7-CrossPhys (CP) 0,16 y V11 (dos semillas) 0,14.
+- STRAT no toca las listas con algun espectro negativo (no son del grupo debil): conservan la lista de la celda 36.
+- Cambio del puesto 1 (celda 39, brazo a): en las listas ciegas sin biblioteca >= 0,825, retadora = una candidata de
+  la misma formula del top 25 final, con otra clave de la metrica, que V10, V9, CP y V11 puntuan TODOS por encima de
+  la lider (puntajes crudos). Por lista se queda la de mayor margen acordado min_k (z_k(retadora) - z_k(lider)) (z con
+  ddof 0 sobre el top 25 final; desempate por el margen fusionado con los mismos cuatro pesos). Las 15 listas de
+  mayor margen acordado cambian: la retadora pasa al puesto 1 y la lider al 2. En la corrida de prueba solo simula.
+- Test visible (data/test.parquet, hecho con filas de enveda-180; no representa al oculto): 400 moleculas; 27 con solo
+  espectros negativos, 97 con los dos modos (96 con [M+H]+ y [M-H]- o formiato; 1 con [M+Cl]-) y 276 solo positivas.
+  En la corrida de prueba de la version 1 (12 listas) hubo 1 lista ciega, sin isomeros de la lider: el cambio del
+  puesto 1 no habria disparado.
+
+5. TECHO DEL CAMBIO LITERAL DE LA SECCION 9 DE C0, Y POR QUE ESTE DISENO TAMBIEN ENTRA EN EL PUESTO 1
+- El publico tiene unas 130 moleculas: subir una respuesta del puesto 2 al 1 vale unos +0,0038, y +0,008 son unas dos
+  correcciones de ese tipo.
+- La version literal (A solo en la fusion de isomeros) no puede tocar el puesto 1 por KEEP1: solo sube respuestas que
+  estan en el puesto 3 o mas abajo, como mucho hasta el 2 y dentro de su grupo de formula. Segun el mapa medido por
+  terceros sobre listas del 0,509 (STATUS 5-dic 15:19Z; experiments/lb_probes_20261205), los puestos 3-25 suman
+  ~0,009 en TODAS las listas, y las ciegas son solo una parte. Ni un A perfecto pasaria de unos +0,003: la lectura
+  seria "no" por construccion.
+- Lo que hay por cobrar esta en el puesto 2: ~0,036 (9-10 respuestas), y lb_probes infiere que al menos 6 estan en
+  moleculas con biblioteca o con espectros negativos. En las listas ciegas el unico mecanismo que toca el puesto 1 es
+  la celda 39.
+- Decision de diseno (antes de implementar): A entra en los dos lugares donde el 0,531 combina los cuatro scorers de
+  jnliang para las listas ciegas, con la misma regla de pesos (0,25 para A y los cuatro por 0,75). El modo positivo y
+  las listas con ICEBERG o GLACIER no cambian (C0 no paso POS). La version literal se descarta porque su lectura no
+  puede ser "ganancia".
+
+6. EL CAMBIO (fijado ahora; la implementacion no lo ajusta)
+6.1 Puntajes de A
+- Runner: gl_runner_neg.py de C0 (sha256 e8f82148017487932d44781d73368c92899b1b729da4aca493373458127d29a6). Es el
+  gl_runner.py publico (sha256 5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca) con dos cambios: el
+  modo -1 cuenta como cubierto y los aductos [M-H]- y [M+CHO2]- entran en la cobertura.
+- Checkpoint: A = experiments/glacier_tims_c0_20261207/pod_out/runs/A/runner.pt (60.511.702 B, sha256
+  2a9536badd2f0b4640af39784927e0c493b903e11f90e5c3850e2c165f12050a; eleccion de C0: C = A). A2 no entra.
+- Se corre como el base corre GLACIER: el paquete publico casmi26-glacier que el base ya monta como pkg, el mismo
+  site y las mismas ruedas (o la misma copia de preparacion con --any-rdkit), --ckpt apuntando a A, en GPU.
+- Guarda: antes de correr, el sha256 del gl_runner.py montado debe ser 5c4f7431... (del que sale la copia). Si no lo
+  es, A no corre y todo queda como el 0,531.
+- Listas: las ciegas despues del paso 5 (la misma prueba has_i / has_g del base) que tienen al menos un espectro
+  [M-H]- o [M+CH2O2-H]-. Espectros: solo esos, tomados de build_ice_input(covered_only=False), con [M+CH2O2-H]-
+  renombrado [M+CHO2]- (nombre de ms-pred, como en C0). Los positivos, [M+Cl]- y [M-H2O-H]- no entran (C0 no los
+  evaluo). Candidatas: las mismas que el base le da a ICEBERG y GLACIER (_ice_cands_by_mid).
+- Presupuesto: en el re-run, min(600 s, max(60 s, 0,20 x (sesion restante - 900 s))); en la corrida de prueba, 240 s.
+  Si no termina, se usa lo puntuado (el runner guarda por trozos); una lista sin puntajes de A queda como en el 0,531.
+6.2 Fusion de isomeros (celda 36, paso 6, rama de las listas ciegas)
+- Si A puntuo al menos 2 miembros de CADA grupo de igual formula que la fusion reordena en esa lista (puestos 2-25):
+  V10 0,36, V9 0,165, CP 0,12, V11 0,105 y A 0,25 (suma 1). Si no, los cuatro pesos originales: asi la falta de A no
+  cambia el peso de los cuatro frente al puntaje del ranker. KEEP1 y todo lo demas, igual.
+6.3 Cambio del puesto 1 (celda 39, brazo a)
+- En una lista ciega donde A tiene puntaje finito para la lider, A vota: la retadora tambien debe tener puntaje finito
+  de A y estar por encima de la lider en A; el margen acordado es el minimo sobre los cinco z (el de A con la misma
+  funcion _c2_z sobre el top 25 final); el desempate usa los cinco pesos de 6.2. Si A no puntuo a la lider, la lista
+  sigue la regla original (A se abstiene). Tope de 15 listas, guarda de biblioteca 0,825, simulacion en la corrida de
+  prueba y guardas de tiempo: sin cambios.
+6.4 Exportacion y registro
+- _a_out se suma a _C2_E160_STATE. Campos nuevos: a_status, a_lists, a_scored, a_seconds y n_neg_fused_a (celda 36);
+  a_mode, a_vetoed, fired_base y fired_c1 (celda 39). Ademas, c1_diff.json con cada lista cuyo orden cambio por A
+  (orden del base y orden nuevo, calculados los dos en la misma corrida).
+6.5 Prueba de humo, solo en la corrida de prueba
+- En la corrida de prueba (test visible, no en el re-run), A puntua ademas hasta 8 moleculas visibles con espectros
+  negativos y al menos 2 candidatas de igual formula en su lista, ciegas o no, y escribe c1_a_smoke.json. No entra en
+  el envio. Sirve para ver que el runner, el checkpoint y el site funcionan en Kaggle (las 12 listas de prueba del base
+  traen 0 o 1 listas ciegas). El test visible sale de enveda-180, con el que se entreno A: esos puntajes no dicen nada
+  de su calidad.
+6.6 Nada mas cambia
+- El resto del notebook queda byte a byte como la version 1 (se comprueba con el diff: solo los trozos de 6.1 a 6.5).
+  Metadatos: privado, sin internet, el mismo acelerador y las mismas fuentes que la version 1, mas el dataset privado.
+
+7. DATASET PRIVADO
+- jarturo/casmi26-c1neg-a (privado): a_runner.pt (= A, 60.511.702 B, sha256 2a9536ba...), gl_runner_neg.py (sha256
+  e8f82148...), MANIFEST.json (sha256 y procedencia) y LICENSE-NOTICE.txt: afinado desde el checkpoint GLACIER de
+  MassSpecGym del paquete publico casmi26-glacier; codigo ms-pred e2fc3a9 con licencia MIT; la licencia de los pesos
+  no esta especificada (issue #47 de ms-pred) y el base publico ya los usa; nada entrenado con NIST; datos del afinado:
+  enveda-180 de train.parquet.
+- Ningun archivo se llama gl_runner.py ni ckpt/glacier.pt (el base busca rglob('gl_runner.py') en rutas con
+  'glacier'): lo nuestro no puede reemplazar al GLACIER publico.
+
+8. CONSTRUCCION Y PRUEBAS LOCALES (CPU; primer pedido)
+- build.py lee la fuente de la version 1, descomprime la celda 36 como lo hace el notebook (base64 + zlib), aplica
+  reemplazos de conteo exacto (cada trozo debe aparecer una sola vez), la vuelve a comprimir en la misma variable,
+  edita la celda 39 igual y escribe el notebook y kernel-metadata.json; guarda el diff de cada celda.
+- Pruebas (sin torch: el runner no se ejecuta en local):
+  a) las dos celdas editadas compilan y la compresion va y vuelve igual;
+  b) la rama ciega sin A da los mismos _sdicts y _lams que el original; con A, los cinco pesos, que suman 1;
+  c) _c2_neural editada frente a la original en 1.000 casos sinteticos o mas: sin _a_out, salidas identicas; con A,
+     toda lista que dispara tiene a A a favor, y ninguna lista sin puntaje de A cambia;
+  d) entrada de A: solo espectros negativos, aductos renombrados, candidatas = _ice_cands_by_mid, solo listas ciegas;
+  e) los archivos del dataset tienen los sha256 de la seccion 7;
+  f) el resto del notebook, identico byte a byte.
+
+9. CORRIDA DE PRUEBA EN KAGGLE Y COMPROBACIONES ANTES DE ENVIAR (pedidos 2 y 3)
+- Una sola subida con GPU. Antes: mirar Code de Kaggle (base nuevo?) y la cuota de GPU.
+- Antes de enviar tiene que cumplirse todo:
+  - estado COMPLETE; registro de la celda 36 'applied' y sin errores;
+  - c1_a_smoke.json con al menos 1 molecula puntuada y a_status ok;
+  - la simulacion de la celda 39 corrio sin error;
+  - submission.csv valido: 400 filas en el orden de sample_submission, columnas molecule_id,smiles, hasta 25
+    candidatas, sin vacias ni repetidas;
+  - las filas coinciden con el submission.csv de la corrida de prueba de la version 1 (sha256 02d82175..., segun su
+    celda 40), salvo las listas que c1_diff.json marca como cambiadas por A. Si difiere otra fila, no se envia hasta
+    explicarlo (por ejemplo, no determinismo de la GPU).
+- Si algo falla: no se envia; se documenta y se redisena con pedido nuevo.
+
+10. ENVIO Y LECTURA (fijada ahora)
+- Un envio desde la version validada; el intento se anota en el ledger y en STATUS antes de enviar.
+- Lectura frente al 0,531 publicado: +0,008 o mas, ganancia; +0,002 o menos, no; entre medio, inconcluso y decide
+  Arturo. -0,008 o menos se registra como dano.
+- Consecuencias: con ganancia, C1-NEG pasa a ser la base de nuestra linea y candidato a los 2 envios finales; con "no"
+  o dano, no se adopta. En ningun caso se ajustan con el tablero el peso, el tope ni la seleccion.
+- No se envia un control del 0,531 (regla de Arturo: nunca enviar un publico copiado, ni como piso). El ruido de
+  re-correr el mismo codigo es de +-0,002 en lb_probes; los umbrales lo dejan afuera.
+- Lo esperable: el techo realista es de unos +-0,008 (dos listas publicas en el cambio del puesto 1, mas hasta 0,003
+  de la fusion). Lo mas probable es "no" o "inconcluso" aunque A ayude; "ganancia" solo sale si A redirige bien al
+  menos dos cambios del puesto 1 en el publico.
+
+11. QUE NO MIDE
+- Por separado, la parte de la fusion y la del puesto 1 (un envio mide las dos juntas).
+- A en modo positivo o en listas con ICEBERG o GLACIER: no se tocan.
+- El privado (dos tercios del test): el publico tiene unas 130 moleculas.
+- Los registros del re-run sobre el test oculto no se ven: solo el puntaje.
+
+12. TIEMPO, GPU, COSTO Y DESCARGAS
+- A en el re-run: ~50 predicciones por lista a ~75 por segundo en T4 (GLACIER en la corrida de prueba de la version 1:
+  543 en 7,7 s) mas ~13 s de carga; con 20 a 120 listas ciegas, de 15 s a 2 min; tope 600 s. El re-run del 0,531
+  dura 6,5-8 h (lb_probes); la guarda de la celda 39 (8,80 h) sigue.
+- Corrida de prueba: unos 50 min de GPU (la version 1 tardo 47 min 27 s), de la cuota semanal (se renueva el sabado
+  12-dic, 00:00 UTC). La cola de GPU de Kaggle anduvo irregular en diciembre.
+- Costo: 0 USD (sin RunPod).
+- Descargas (con aprobacion, desde kaggle.com): la fuente de la version 1 (~1 MB) y el submission.csv de su corrida de
+  prueba (~0,4 MB).
+
+13. RIESGOS Y SALIDAS
+- Falla del runner, del site, de las ruedas o del tiempo: _a_out vacio y el comportamiento del 0,531.
+- Paquete distinto (otro gl_runner.py montado): A no corre.
+- Si el envio termina en error, se reconcilia con Kaggle antes de cualquier reintento, que necesita pedido nuevo;
+  nunca en bucle.

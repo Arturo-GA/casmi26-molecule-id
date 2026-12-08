@@ -1,0 +1,20 @@
+--- casmi26-glacier/gl_runner.py
++++ pod/gl_runner_neg.py
+@@ -50,6 +50,7 @@
+ sys.dont_write_bytecode = True          # never write __pycache__ into the (read-only on Kaggle) package dir
+ 
+ COV = ('[M+H]+', '[M+Na]+')
++NEG_COV = ('[M-H]-', '[M+CHO2]-')          # C0 copy: negative-mode adducts (ms-pred names)
+ SUM_CE = (20.0, 40.0, 60.0)
+ FLOOR, TOPK, POWER, ENTW, TOL, PPM = 0.002, 256, 1.0, True, 0.01, 20.0
+ RDKIT_REQ = '2025.03'
+@@ -427,7 +428,8 @@
+ def is_covered(sp):
+     md = sp.get('mode')
+     pos = (md == 1) or (isinstance(md, str) and md.lower() in ('positive', 'pos', '+', '1'))
+-    return bool(pos and sp.get('adduct') in COV)
++    neg = (md == -1) or (isinstance(md, str) and md.lower() in ('negative', 'neg', '-', '-1'))   # C0 copy
++    return bool((pos and sp.get('adduct') in COV) or (neg and sp.get('adduct') in NEG_COV))
+ 
+ 
+ def instr_token(sp):

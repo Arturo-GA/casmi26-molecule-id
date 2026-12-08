@@ -1,0 +1,15 @@
+[gl     0.5s] stubbed (absent) modules: []
+[gl     5.2s] GLACIER loaded: 15,108,154 params 
+[gl     5.2s] model loaded on cuda (rdkit 2025.03.6, torch 2.6.0+cu124, numba True, threads 2)
+/workspace/ms-pred/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:508: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(
+[gl    31.4s] chunk: 65 mols 3049 jobs 21.8s (65/480 covered mols scored)
+[gl    53.4s] chunk: 64 mols 3014 jobs 21.3s (129/480 covered mols scored)
+[gl    75.4s] chunk: 66 mols 3000 jobs 21.4s (195/480 covered mols scored)
+[gl    96.7s] chunk: 64 mols 3020 jobs 20.6s (259/480 covered mols scored)
+[gl   117.7s] chunk: 67 mols 3012 jobs 20.3s (326/480 covered mols scored)
+[gl   137.0s] chunk: 64 mols 3024 jobs 18.7s (390/480 covered mols scored)
+[gl   157.7s] chunk: 69 mols 3051 jobs 20.0s (459/480 covered mols scored)
+[gl   163.5s] chunk: 21 mols 922 jobs 5.6s (480/480 covered mols scored)
+[gl   163.5s] status ok {'n_mols': 480, 'n_mols_covered': 480, 'n_mols_scored': 480, 'n_cands': 8586, 'n_scored': 8586}
+{"file": "score_A2_val_pos.json", "status": "ok", "items": 480, "candidates": 8586, "scored": 8586, "cover": 1.0, "items_fully_scored": 480, "seconds": 163.49, "device": "cuda", "rdkit": "2025.03.6", "torch": "2.6.0+cu124", "errors": 0, "ok": true}

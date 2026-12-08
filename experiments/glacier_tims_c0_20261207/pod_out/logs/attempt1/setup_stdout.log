@@ -1,0 +1,28 @@
+setup start 2026-12-07T16:40:54Z
+NVIDIA GeForce RTX 4090, 595.112.07, 24564 MiB
+nproc 64 | cgroup cpus 10 | memory GB 503 | disk 80G free
+ms-pred commit e2fc3a95022b585bc372f4e5b63ae3a2ca3b97c6 | checkout 79M
+Downloading cpython-3.11.17-linux-x86_64-gnu (download) (29.4MiB)
+ Downloaded cpython-3.11.17-linux-x86_64-gnu (download)
+Installed Python 3.11.17 in 3.02s
+ + cpython-3.11.17-linux-x86_64-gnu (python3.11)
+warning: `/root/.local/bin` is not on your PATH. To use installed Python executables, run `export PATH="/root/.local/bin:$PATH"` or `uv python update-shell`.
+  cause: Request failed after 3 retries in 11.3s
+  cause: Failed to fetch: https://data.dgl.ai/wheels/torch-2.6/cu124/repo.html
+  cause: error sending request for url (https://data.dgl.ai/wheels/torch-2.6/cu124/repo.html)
+  cause: client error (Connect)
+  cause: tls handshake eof
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "<stdin>", line 5, in <dictcomp>
+  File "/workspace/uvpy/cpython-3.11.17-linux-x86_64-gnu/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'torch'
+size 413M /workspace/ms-pred/.venv
+size 699M /workspace/uvcache
+setup seconds 33
+SETUP_FAILED: environment check

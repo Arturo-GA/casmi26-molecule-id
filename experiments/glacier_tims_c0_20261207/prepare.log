@@ -1,0 +1,13 @@
+[    2.0s] datos: 2539608 espectros, 275810 estructuras, 844 moleculas de paneles, pool 710701
+[   87.8s] reserva: {'identities': 168123, 'spectra': 763540, 'excluded': 11570}
+[  106.4s] identidades validas 168123; fuera {}
+[  106.7s] validacion: {'scaffolds_total': 87900, 'scaffolds_val': 1758, 'identities_val': 3317, 'identities_train': 164806}
+[  107.8s] unidades: {'total': 234198, 'by_adduct': {'[M+H]+': 156755, '[M-H]-': 58920, '[M+CHO2]-': 8800, '[M+Na]+': 7185, '[M+NH4]+': 1264, '[M+Cl]-': 919, '[M+K]+': 355}, 'val': 4660, 'val_share_first': {1000: 0.014, 20000: 0.0196, 60000: 0.019816666666666666}, 'identities': 167584}
+[  132.1s] espectros de entrenamiento: {'rows': 564486, 'empty_dropped': 0, 'peaks_q05_50_95': [11.0, 48.0, 238.0], 'ce': {40.0: 226759, 60.0: 213190, 20.0: 124537}, 'it_max_ok': True, 'rows_with_peak_above_prec_plus2': 148}
+[  208.7s] pool: {'unique_keys_needed_formulas': 292945, 'invalid': {}}
+[  242.7s] eleccion A/AC: {'eligible': 2963, 'selected': 500, 'lt4_after_dedup': 0, 'items': {'[M+H]+': 480, '[M-H]-': 186}}
+[  310.6s] paneles: {'P1': {'molecules': 34, 'invalid_truth': 0, 'lt4_near': 0, 'items': {'MH': 34, 'MmH': 18, 'MFA': 2, 'MNa': 1}}, 'P1b': {'molecules': 300, 'invalid_truth': 0, 'lt4_near': 18, 'items': {'MH': 282, 'MFA': 17, 'MmH': 115, 'MNa': 17}}, 'P2': {'molecules': 300, 'invalid_truth': 0, 'lt4_near': 38, 'items': {'MH': 262, 'MmH': 60, 'MNa': 11, 'MFA': 10}}, 'P3': {'molecules': 210, 'invalid_truth': 0, 'lt4_near': 19, 'items': {'MH': 191, 'MmH': 91, 'MNa': 45, 'MFA': 19}}}; candidatas saltadas por repetir la verdadera u otra candidata: {'val': 0, 'P1': 0, 'P1b': 0, 'P2': 0, 'P3': 0}
+[  347.6s] runner: {'val': {'items': 666, 'predictions_upper': 29257}, 'decide': {'items': 771, 'predictions_upper': 34431}, 'other': {'items': 404, 'predictions_upper': 14914}, 'wide': {'items': 449, 'predictions_upper': 43701}}; rivales que son identidades de entrenamiento: {'share_all': 0.5623266351874987, 'by_set': {'decide': 0.6635, 'other': 0.1233, 'val': 0.7038, 'wide': 0.5656}}
+[  348.6s] senuelos: {'candidates_with_train_formula': 282364, 'excluded_overlapping': {'panel_key': 627, 'val_key': 3120, 'panel_scaffold': 18282, 'tanimoto_ge_07': 1354, 'panel_or_val500_formula': 67472}, 'kept': 198578, 'formulas': 20098, 'train_units_with_decoys': 0.7473446662426265}
+[  349.1s] escrito results/prepare.json
+EXIT 0
