@@ -20,6 +20,18 @@
 - Guarda de alcaloides: +0,0012 sobre Exp64, en 2 consultas.
 - EXP86: con K=5 se generan 7 respuestas exactas de 37 omisiones con hermana; el control da 0. Ahora mismo se están puntuando con FRNet.
 
+## 14:20 Lima (19:20 UTC)
+
+**Cupo de GPU en Kaggle:** se han usado 22,2 de 30 h (quedan ~7,8). Se renueva el sábado 12-dic a las 00:00 UTC.
+- Por pedido de Arturo, borré el notebook del replay de 63 en Kaggle, que estaba consumiendo cupo. El código está en exp83/replay/kernel.
+- En Kaggle solo queda el brazo 1 (QUEUED).
+
+**GPU local:**
+- Paridad: los 400 primeros puestos son idénticos, 393/400 listas son idénticas byte a byte y 398/400 tienen el mismo conjunto. La corrida tardó 20 min.
+- Ahora corre EXP87 en la RTX: replay de 0,531 sobre el panel de 63 más las 4 capas (FRNet, Exp64, brazo 1 y solo cola), extraídas literalmente de los notebooks enviados. Tope de 7 h.
+
+**EXP86 con el atlas ICEBERG/GLACIER:** las 7 respuestas generadas no están en las ventanas de PubChem, así que el atlas no puede puntuarlas.
+
 **Pendiente:**
 1. Brazo 1: validar y enviar.
 2. Panel de 63: recalcular los 4 candidatos.
