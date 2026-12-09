@@ -1,0 +1,40 @@
+Retrieving 1108 spectra in 9 ordinal ranges
+Traceback (most recent call last):
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp34\fetch_references.py", line 141, in <module>
+    main()
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp34\fetch_references.py", line 125, in main
+    for result,receipt in pool.map(group_data,groups):
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp34\fetch_references.py", line 122, in group_data
+    write(cache,dict(rows=result,receipt=receipt))
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp34\inventory.py", line 48, in write
+    json.dump(value,handle,indent=2,ensure_ascii=False,allow_nan=False)
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 398, in _iterencode_dict
+    yield _floatstr(value)
+          ^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 240, in floatstr
+    raise ValueError(
+ValueError: Out of range float values are not JSON compliant: nan

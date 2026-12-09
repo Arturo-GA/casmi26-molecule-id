@@ -1,0 +1,38 @@
+{
+  "name": "MFSA local Full1 f.z + main pool",
+  "panel": {
+    "by_adduct": {
+      "[M+H]+": 48,
+      "[M-H]-": 31
+    },
+    "molecules": 40,
+    "sha256": "80d14a873d253f6442353745fc3ed0e1807660686b013556671d53988a36eb5c",
+    "spectra": 79
+  },
+  "sources": {
+    "pool": {
+      "sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+      "bytes": 36692358,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool/pool_meta.parquet",
+      "verification": "full"
+    },
+    "bits": {
+      "sha256": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+      "bytes": 41032,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool/fp_bits.npy",
+      "verification": "full"
+    },
+    "model": {
+      "sha256": "d13a3611e499d7783c4a6fce5b04363eb297dcf70f2d7d00bb66f9ff1f547123",
+      "bytes": 198791233,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-fpnet-full1/fpnet_full1.pt",
+      "verification": "runtime_first_last_4MiB"
+    }
+  },
+  "script_sha256": "c58264edb9bc42367c948455e77f8c5e10ef45f798714ccd9c4863f648fa107d",
+  "artifacts": {
+    "full1_pool_top25.csv": "8a0fa9ad2dbdd87a290eb5a34472f33b80510bc3896bc57d206111fd10d9a454",
+    "full1_pool_ranked.parquet": "4e37722d597acaa5cf4e1902ca22381b37d9ac1cb0d235ba8f14e96c8e7699e6",
+    "windows.json": "035d049a469b7c1a5180b13b986535ca39886e0edc725f580d83e341dd11f998"
+  }
+}

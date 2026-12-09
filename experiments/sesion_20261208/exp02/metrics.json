@@ -1,0 +1,93 @@
+{
+  "rdkit": "2026.03.3",
+  "torch": "2.12.0+cu130",
+  "seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "epochs_per_seed": 8,
+  "catalogue_size": 276940,
+  "fit_windows": 9799,
+  "fit_exclusions": {
+    "no_negative": 24
+  },
+  "fit_candidates_median": 79.0,
+  "test_structures": 250,
+  "test_scaffolds": 184,
+  "test_spectra": 642,
+  "test": {
+    "10": {
+      "mass": {
+        "mrr25": 0.3816282468305688,
+        "top1": 51,
+        "recall25": 225
+      },
+      "bce": {
+        "mrr25": 0.28159696868842116,
+        "top1": 37,
+        "recall25": 197
+      },
+      "contrastive": {
+        "mrr25": 0.3900177492631955,
+        "top1": 58,
+        "recall25": 224
+      },
+      "coverage": 250,
+      "median_candidates": 13.0,
+      "mrr25_delta": 0.10842078057477439,
+      "mrr25_delta_scaffold_bootstrap_95ci": [
+        0.061448383153063904,
+        0.15808398281511155
+      ],
+      "mrr25_delta_by_seed": [
+        0.11524669430582876,
+        0.10470560591798983,
+        0.10762682242511831
+      ],
+      "top1_gains": 35,
+      "top1_losses": 14,
+      "mrr25_delta_vs_mass": 0.00838950243262667,
+      "mrr25_delta_vs_mass_scaffold_bootstrap_95ci": [
+        -0.04375312537507254,
+        0.05599123395438193
+      ]
+    },
+    "20": {
+      "mass": {
+        "mrr25": 0.3816282468305688,
+        "top1": 51,
+        "recall25": 225
+      },
+      "bce": {
+        "mrr25": 0.2381672870869129,
+        "top1": 32,
+        "recall25": 183
+      },
+      "contrastive": {
+        "mrr25": 0.33480101510729593,
+        "top1": 45,
+        "recall25": 211
+      },
+      "coverage": 250,
+      "median_candidates": 18.0,
+      "mrr25_delta": 0.09663372802038302,
+      "mrr25_delta_scaffold_bootstrap_95ci": [
+        0.05298605906360385,
+        0.1432268463702987
+      ],
+      "mrr25_delta_by_seed": [
+        0.10319787085037725,
+        0.10101401924872513,
+        0.09732393126832485
+      ],
+      "top1_gains": 25,
+      "top1_losses": 12,
+      "mrr25_delta_vs_mass": -0.04682723172327293,
+      "mrr25_delta_vs_mass_scaffold_bootstrap_95ci": [
+        -0.09822727015977181,
+        0.0005447463992972017
+      ]
+    }
+  }
+}

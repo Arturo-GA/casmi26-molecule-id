@@ -1,0 +1,79 @@
+{
+  "measurement": "local RTX 5070 Ti, FP32, 128 draws, batch 16, formula conditioned",
+  "mean_local_query_seconds": 14.824149966666077,
+  "actual": {
+    "real": {
+      "queries": 36,
+      "samples": 4608,
+      "total_seconds": 537.0376590999804,
+      "mean_query_seconds": 14.917712752777232,
+      "median_query_seconds": 13.800029549998726,
+      "p90_query_seconds": 21.843909850000273,
+      "first_query_seconds": 31.859968999997363,
+      "samples_per_second": 8.580403854214865,
+      "mean_target_length": 53.907552083333336
+    },
+    "control": {
+      "queries": 36,
+      "samples": 4608,
+      "total_seconds": 530.3011384999772,
+      "mean_query_seconds": 14.730587180554924,
+      "median_query_seconds": 13.223033449998184,
+      "p90_query_seconds": 21.377007199998843,
+      "first_query_seconds": 32.26592560000063,
+      "samples_per_second": 8.68940242714602,
+      "mean_target_length": 53.907552083333336
+    }
+  },
+  "decoder_only_hours_by_eligible_queries_and_slowdown": {
+    "36": {
+      "1x": 0.14824149966666078,
+      "2x": 0.29648299933332156,
+      "3x": 0.44472449899998234,
+      "5x": 0.7412074983333039
+    },
+    "100": {
+      "1x": 0.41178194351850217,
+      "2x": 0.8235638870370043,
+      "3x": 1.2353458305555063,
+      "5x": 2.058909717592511
+    },
+    "200": {
+      "1x": 0.8235638870370043,
+      "2x": 1.6471277740740087,
+      "3x": 2.4706916611110126,
+      "5x": 4.117819435185022
+    },
+    "400": {
+      "1x": 1.6471277740740087,
+      "2x": 3.2942555481480174,
+      "3x": 4.941383322222025,
+      "5x": 8.235638870370044
+    }
+  },
+  "approximate_query_capacity_by_base_hours_and_slowdown": {
+    "2": {
+      "2x": 819,
+      "3x": 546,
+      "5x": 327
+    },
+    "4": {
+      "2x": 576,
+      "3x": 384,
+      "5x": 230
+    },
+    "6": {
+      "2x": 333,
+      "3x": 222,
+      "5x": 133
+    },
+    "8": {
+      "2x": 91,
+      "3x": 60,
+      "5x": 36
+    }
+  },
+  "notebook_cap_hours": 9,
+  "illustrative_reserve_hours": 0.25,
+  "t4_measured": false
+}

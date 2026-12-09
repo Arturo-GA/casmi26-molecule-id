@@ -1,0 +1,435 @@
+{
+  "msg_all": {
+    "archive_sha256": "aef7d540072f77e8a2ff698874e25868581ec2322dd5dceaac4d7acec3295ea1",
+    "members": {
+      "all_gen.ckpt": {
+        "bytes": 41561570,
+        "sha256": "2752e31fb7acbc51ce7c7b4de089fd57dbb66ce93349a4fb8521108ffc933109",
+        "state_sha256": "95a61803af1d67a2727103b781c77ff732597cb4139e72a85a4dea0e12287c26",
+        "checkpoint_keys": [
+          "callbacks",
+          "epoch",
+          "global_step",
+          "hparams_name",
+          "hyper_parameters",
+          "loops",
+          "lr_schedulers",
+          "optimizer_states",
+          "pytorch-lightning_version",
+          "state_dict",
+          "training_metadata"
+        ],
+        "tensor_count": 39,
+        "tensor_elements": 6334422,
+        "condition_shapes": {
+          "adduct_embedder": [
+            14,
+            22
+          ],
+          "collision_embedder_denominators": [
+            32
+          ],
+          "collision_embed_merged": [
+            64
+          ],
+          "instrument_embedder": [
+            4,
+            4
+          ]
+        },
+        "metadata": {
+          "epoch": 10,
+          "global_step": 64999,
+          "hyper_parameters": {
+            "hidden_size": 512,
+            "layers": 6,
+            "set_layers": 0,
+            "learning_rate": 0.000996,
+            "lr_decay_rate": 0.7214,
+            "weight_decay": 0.0,
+            "dropout": 0.2,
+            "mpnn_type": "GGNN",
+            "pool_op": "avg",
+            "node_feats": 46,
+            "pe_embed_k": 14,
+            "max_broken": 6,
+            "root_encode": "gnn",
+            "inject_early": false,
+            "warmup": 1000,
+            "embed_adduct": true,
+            "embed_collision": true,
+            "embed_instrument": true,
+            "embed_elem_group": true,
+            "encode_forms": true,
+            "add_hs": true
+          }
+        }
+      },
+      "all_inten.ckpt": {
+        "bytes": 40603693,
+        "sha256": "b0d87deabc470dfa8379287f443067cfc2bec4999f17ef0f507702b3e4640b5b",
+        "state_sha256": "dc6b19aa29f881f6c6a8c70025e59aa0ea3d79925fb98db0c7a479727e294856",
+        "checkpoint_keys": [
+          "callbacks",
+          "epoch",
+          "global_step",
+          "hparams_name",
+          "hyper_parameters",
+          "loops",
+          "lr_schedulers",
+          "optimizer_states",
+          "pytorch-lightning_version",
+          "state_dict",
+          "training_metadata"
+        ],
+        "tensor_count": 80,
+        "tensor_elements": 4117153,
+        "condition_shapes": {
+          "adduct_embedder": [
+            14,
+            22
+          ],
+          "collision_embedder_denominators": [
+            32
+          ],
+          "collision_embed_merged": [
+            64
+          ],
+          "instrument_embedder": [
+            4,
+            4
+          ]
+        },
+        "metadata": {
+          "epoch": 8,
+          "global_step": 27306,
+          "hyper_parameters": {
+            "hidden_size": 256,
+            "gnn_layers": 4,
+            "mlp_layers": 1,
+            "set_layers": 0,
+            "learning_rate": 0.000736,
+            "lr_decay_rate": 0.825,
+            "weight_decay": 1e-07,
+            "dropout": 0.1,
+            "mpnn_type": "GGNN",
+            "pool_op": "avg",
+            "node_feats": 32,
+            "pe_embed_k": 0,
+            "max_broken": 6,
+            "frag_set_layers": 3,
+            "loss_fn": "cosine",
+            "track_cosine": false,
+            "root_encode": "gnn",
+            "inject_early": false,
+            "warmup": 1000,
+            "embed_adduct": true,
+            "embed_collision": true,
+            "embed_elem_group": true,
+            "embed_instrument": true,
+            "include_unshifted_mz": true,
+            "binned_targs": true,
+            "encode_forms": true,
+            "add_hs": true,
+            "sk_tau": 0.05,
+            "contr_weight": 1.0,
+            "ppm_tol": 20.0
+          }
+        }
+      }
+    },
+    "published_configs": {
+      "gen/hparams.yaml": "hidden_size: 512\nlayers: 6\nset_layers: 0\nlearning_rate: 0.000996\nlr_decay_rate: 0.7214\nweight_decay: 0.0\ndropout: 0.2\nmpnn_type: GGNN\npool_op: avg\nnode_feats: 46\npe_embed_k: 14\nmax_broken: 6\nroot_encode: gnn\ninject_early: false\nwarmup: 1000\nembed_adduct: true\nembed_collision: true\nembed_instrument: true\nembed_elem_group: true\nencode_forms: true\nadd_hs: true\n",
+      "inten_contr/hparams.yaml": "hidden_size: 256\ngnn_layers: 4\nmlp_layers: 1\nset_layers: 0\nlearning_rate: 0.000736\nlr_decay_rate: 0.825\nweight_decay: 1.0e-07\ndropout: 0.1\nmpnn_type: GGNN\npool_op: avg\nnode_feats: 32\npe_embed_k: 0\nmax_broken: 6\nfrag_set_layers: 3\nloss_fn: cosine\ntrack_cosine: false\nroot_encode: gnn\ninject_early: false\nwarmup: 1000\nembed_adduct: true\nembed_collision: true\nembed_elem_group: true\nembed_instrument: true\ninclude_unshifted_mz: true\nbinned_targs: true\nencode_forms: true\nadd_hs: true\nsk_tau: 0.05\ncontr_weight: 1.0\nppm_tol: 20.0\n"
+    }
+  },
+  "msg_simulation": {
+    "archive_sha256": "31d65d3a72cbdad8cb2e1368813356019be776b20d251d6a41c91289aa8c8354",
+    "members": {
+      "simulation_gen.ckpt": {
+        "bytes": 41561570,
+        "sha256": "957d9eae16dacd5b88aa1d38c0493f10b4ed56d60c1d254181028965efe2d70d",
+        "state_sha256": "07ec3f86d2aecc8ca5ad4bc7e0415f1c35efbe425bf279a21bfa0ca412387b97",
+        "checkpoint_keys": [
+          "callbacks",
+          "epoch",
+          "global_step",
+          "hparams_name",
+          "hyper_parameters",
+          "loops",
+          "lr_schedulers",
+          "optimizer_states",
+          "pytorch-lightning_version",
+          "state_dict",
+          "training_metadata"
+        ],
+        "tensor_count": 39,
+        "tensor_elements": 6334422,
+        "condition_shapes": {
+          "adduct_embedder": [
+            14,
+            22
+          ],
+          "collision_embedder_denominators": [
+            32
+          ],
+          "collision_embed_merged": [
+            64
+          ],
+          "instrument_embedder": [
+            4,
+            4
+          ]
+        },
+        "metadata": {
+          "epoch": 16,
+          "global_step": 52666,
+          "hyper_parameters": {
+            "hidden_size": 512,
+            "layers": 6,
+            "set_layers": 0,
+            "learning_rate": 0.000996,
+            "lr_decay_rate": 0.7214,
+            "weight_decay": 0.0,
+            "dropout": 0.2,
+            "mpnn_type": "GGNN",
+            "pool_op": "avg",
+            "node_feats": 46,
+            "pe_embed_k": 14,
+            "max_broken": 6,
+            "root_encode": "gnn",
+            "inject_early": false,
+            "warmup": 1000,
+            "embed_adduct": true,
+            "embed_collision": true,
+            "embed_instrument": true,
+            "embed_elem_group": true,
+            "encode_forms": true,
+            "add_hs": true
+          }
+        }
+      },
+      "simulation_inten.ckpt": {
+        "bytes": 40603693,
+        "sha256": "0a9479b4a695e3158d79848134894b701e37dc60ecb0ee4d947e67e587a6b343",
+        "state_sha256": "be31cd21dfa020a186bc3e98b0c83ae6f68f54b95479e9bf03cab0060bba4d3e",
+        "checkpoint_keys": [
+          "callbacks",
+          "epoch",
+          "global_step",
+          "hparams_name",
+          "hyper_parameters",
+          "loops",
+          "lr_schedulers",
+          "optimizer_states",
+          "pytorch-lightning_version",
+          "state_dict",
+          "training_metadata"
+        ],
+        "tensor_count": 80,
+        "tensor_elements": 4117153,
+        "condition_shapes": {
+          "adduct_embedder": [
+            14,
+            22
+          ],
+          "collision_embedder_denominators": [
+            32
+          ],
+          "collision_embed_merged": [
+            64
+          ],
+          "instrument_embedder": [
+            4,
+            4
+          ]
+        },
+        "metadata": {
+          "epoch": 5,
+          "global_step": 8268,
+          "hyper_parameters": {
+            "hidden_size": 256,
+            "gnn_layers": 4,
+            "mlp_layers": 1,
+            "set_layers": 0,
+            "learning_rate": 0.000736,
+            "lr_decay_rate": 0.825,
+            "weight_decay": 1e-07,
+            "dropout": 0.1,
+            "mpnn_type": "GGNN",
+            "pool_op": "avg",
+            "node_feats": 32,
+            "pe_embed_k": 0,
+            "max_broken": 6,
+            "frag_set_layers": 3,
+            "loss_fn": "cosine",
+            "track_cosine": false,
+            "root_encode": "gnn",
+            "inject_early": false,
+            "warmup": 1000,
+            "embed_adduct": true,
+            "embed_collision": true,
+            "embed_elem_group": true,
+            "embed_instrument": true,
+            "include_unshifted_mz": true,
+            "binned_targs": true,
+            "encode_forms": true,
+            "add_hs": true,
+            "sk_tau": 0.05,
+            "contr_weight": 1.0,
+            "ppm_tol": 20.0
+          }
+        }
+      }
+    },
+    "published_configs": {
+      "gen/hparams.yaml": "hidden_size: 512\nlayers: 6\nset_layers: 0\nlearning_rate: 0.000996\nlr_decay_rate: 0.7214\nweight_decay: 0.0\ndropout: 0.2\nmpnn_type: GGNN\npool_op: avg\nnode_feats: 46\npe_embed_k: 14\nmax_broken: 6\nroot_encode: gnn\ninject_early: false\nwarmup: 1000\nembed_adduct: true\nembed_collision: true\nembed_instrument: true\nembed_elem_group: true\nencode_forms: true\nadd_hs: true\n",
+      "inten_contr/hparams.yaml": "hidden_size: 256\ngnn_layers: 4\nmlp_layers: 1\nset_layers: 0\nlearning_rate: 0.000736\nlr_decay_rate: 0.825\nweight_decay: 1.0e-07\ndropout: 0.1\nmpnn_type: GGNN\npool_op: avg\nnode_feats: 32\npe_embed_k: 0\nmax_broken: 6\nfrag_set_layers: 3\nloss_fn: cosine\ntrack_cosine: false\nroot_encode: gnn\ninject_early: false\nwarmup: 1000\nembed_adduct: true\nembed_collision: true\nembed_elem_group: true\nembed_instrument: true\ninclude_unshifted_mz: true\nbinned_targs: true\nencode_forms: true\nadd_hs: true\nsk_tau: 0.05\ncontr_weight: 1.0\nppm_tol: 20.0\n"
+    }
+  },
+  "glacier_simulation": {
+    "archive_sha256": "85de2ebcaa1d7b65d08b2c0d7945874275ed6129c24bfe70876bc42305eebc77",
+    "members": {
+      "glacier_simulation.ckpt": {
+        "bytes": 181594684,
+        "sha256": "59c8d1d7f8838fda53282bed99af3988d070f1c9928a4d78d8a96b4d7265dd2a",
+        "state_sha256": "e538757302e6ef2b50f27663db5257c1a8baee32381c75c9d28f3167b0dfb1f2",
+        "checkpoint_keys": [
+          "callbacks",
+          "epoch",
+          "global_step",
+          "hparams_name",
+          "hyper_parameters",
+          "loops",
+          "lr_schedulers",
+          "optimizer_states",
+          "pytorch-lightning_version",
+          "state_dict",
+          "training_metadata"
+        ],
+        "tensor_count": 264,
+        "tensor_elements": 15108154,
+        "condition_shapes": {
+          "adduct_embedder": [
+            14,
+            22
+          ],
+          "collision_embedder_denominators": [
+            32
+          ],
+          "collision_embed_merged": [
+            64
+          ],
+          "instrument_embedder": [
+            4,
+            4
+          ]
+        },
+        "metadata": {
+          "epoch": 23,
+          "global_step": 74352,
+          "hyper_parameters": {
+            "frag_decoder_layers": 4,
+            "frag_encoder_layers": 0,
+            "frag_dropout": 0.1,
+            "node_feats": 88,
+            "edge_feats": 28,
+            "multi_hop_max_dist": 10,
+            "num_edge_dis": 10,
+            "max_breakpoints": 200,
+            "embed_adduct": true,
+            "embed_collision": true,
+            "embed_elem_group": true,
+            "embed_instrument": true,
+            "encode_forms": true,
+            "linsat_tau": 15.0,
+            "max_broken_bonds": 6,
+            "pe_embed_k": 14,
+            "enable_aux_loss": true,
+            "enable_decoder_norm": false,
+            "inten_decoder_layers": 4,
+            "inten_encoder_layers": 3,
+            "inten_dropout": 0.1,
+            "inten_loss_fn": "cosine",
+            "sk_tau": 0.05,
+            "ppm_tol": 20,
+            "contr_weight": 1.0,
+            "contr_threshold": 0.5,
+            "contr_loss_fn": "entropy",
+            "inten_weight": 1.0,
+            "frag_weight": 0.1,
+            "graphormer_dropout": 0.1,
+            "graphormer_layers": 5,
+            "hidden_size": 256,
+            "magma_warmup_steps": 2500,
+            "magma_decay_rate": 0.9,
+            "magma_decay_steps": 2500,
+            "lr": 0.0004,
+            "lr_decay_rate": 0.9,
+            "weight_decay": 0.0,
+            "warmup": 2000,
+            "num_bins": 150000,
+            "upper_limit": 1500
+          }
+        }
+      }
+    },
+    "published_configs": {}
+  },
+  "molnet_orbitrap": {
+    "archive_sha256": "274ed8c4830c4e304ae046275c4174e4a71b7cb78da7dc5e649048c8436cc0f3",
+    "members": {
+      "molnet_orbitrap_v1.4.0.pt": {
+        "bytes": 524268805,
+        "sha256": "e98012c1e569b9484a0ea4255831a742ff1888b3ea19abf31e11e1d1aaac7a1e",
+        "state_sha256": "2fe30730cd15b60df9fce32a8b81e3988fe97cdc397d3fb94e615cf00a341834",
+        "checkpoint_keys": [
+          "config",
+          "encoder_mode",
+          "model_state_dict",
+          "seed",
+          "source_checkpoint",
+          "task",
+          "val_cos",
+          "version"
+        ],
+        "tensor_count": 110,
+        "tensor_elements": 131058138,
+        "condition_shapes": {},
+        "metadata": {
+          "config": {
+            "in_dim": 21,
+            "add_num": 6,
+            "ce_scale": "fraction",
+            "max_atom_num": 300,
+            "resolution": 0.2,
+            "max_mz": 1500,
+            "emb_dim": 2048,
+            "k": 6,
+            "dropout": 0.2,
+            "encode_layers": [
+              64,
+              64,
+              128,
+              256,
+              512,
+              1024
+            ],
+            "decode_layers": [
+              2048,
+              2048,
+              2048,
+              2048,
+              2048
+            ]
+          },
+          "task": "msms",
+          "version": "1.4.0",
+          "encoder_mode": "bond",
+          "val_cos": 0.5251192034819188
+        }
+      }
+    },
+    "published_configs": {}
+  }
+}

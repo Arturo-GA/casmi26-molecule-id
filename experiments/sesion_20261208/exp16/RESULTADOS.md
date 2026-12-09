@@ -1,0 +1,17 @@
+# Una conectividad nueva a partir de tres análogos
+
+La matriz construyó paucatalinone I, ausente de las 25 respuestas de la base, de sus 50 candidatas virtuales, de las ventanas completas de los dos simuladores y de los catálogos públicos examinados. También construyó 3′-O-methyl-5′-hydroxydiplacol, que la base ya situaba tercera. Las estructuras se generaron con las candidatas recuperadas por espectro para el conjunto del lote, sin conocer las etiquetas. [Predicciones congeladas](rypar/freeze.json) · [Identidades recuperables](rypar/exact.csv) · [Trazabilidad previa de las omisiones](../research_wide/rypar/final_misses.csv)
+
+| Colección | Identidades | Propuestas sumadas | Identidades exactas generadas | Exactas entre las ausencias de ambas ventanas |
+|---|---:|---:|---:|---:|
+| Rypar | 43 | 148 | 2 | 2/19 |
+| CIeaD | 200 | 250 | 0 | 0/20 |
+| Myco | 51 | 3 | 0 | 0/2 |
+
+Kino Lutor describió en el foro un experimento con 130 identidades fuera de sus bases de candidatas. Con análogos espectrales apropiados podía generar 100, mientras que su sistema completo situaba siete en el primer puesto. Los 130 pertenecen a su validación. En nuestros paneles registramos por separado la presencia en la biblioteca generada y los cambios efectivos del ranking para poder observar esa diferencia. [Discusión original](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/750241)
+
+En paucatalinone I se confirmaron dos tríos distintos después de deduplicar cada precursor por la clave oficial. Los mejores puestos de los tres miembros del primer trío fueron 1, 1 y 4. Los del segundo fueron 1, 1 y 2. Aparecían entre las recuperaciones de 12 consultas del lote, distintas de la propia consulta de paucatalinone I. Es evidencia de una serie compartida entre muestras. [Estructuras precursoras y consultas de origen](rypar/lineage.json)
+
+La decisión primaria exigía una ganadora única. En Rypar modificó ocho listas y recuperó **0/21**. Para paucatalinone I había cinco candidatas, una con tres tríos de apoyo, dos con dos tríos y dos con un trío. La estructura verdadera compartió los puestos 2–3. Como comparación retrospectiva, se aplicó la regla de tres plazas de cola ya utilizada en el experimento de conjugados. Recuperó **1/21**, en el puesto 24, y conservó los 22 aciertos originales. Modificó 17 listas y ganó 0,00097 de MRR. La consulta original contenía un único fragmento negativo útil. FIORA dio cero similitud a las 29 alternativas, incluida la respuesta correcta. [Regla inicial](rypar/scores.json) · [Tres plazas de cola](rypar/tail3.json) · [Comparación espectral](../exp15/matrix/rypar/miss_case_diagnostic.json)
+
+Se midieron de nuevo todas las listas al combinar los tres métodos, aplicando en orden la cola de la matriz, la cola del acuerdo directo de simuladores y la propuesta virtual en el quinto lugar. En Rypar se recuperaron **3 de 21 omisiones**, con paucatalinone I en el 24, angustone B en el 25 y tomentone B en el 5. El top 25 pasó de 22 a 25 sobre 43. Cambiaron 22 listas, se conservaron los ocho líderes correctos y el MRR pasó de 0,28246 a 0,28901. La diferencia fue +0,00655, con un intervalo pareado del 95 % de 0 a +0,01686. Rypar influyó en la política de combinación y contiene una familia química sobrerrepresentada. La matriz por sí sola no puede aportar ningún rescate en las otras 251 estructuras examinadas. [Listas completas](rypar/combined_paired.csv) · [Medición conjunta](rypar/combined_scores.json) · [CIeaD](ciead/scores.json) · [Myco](myco/scores.json)

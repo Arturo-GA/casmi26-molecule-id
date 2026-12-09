@@ -1,0 +1,3 @@
+# Confirmación secundaria del reordenamiento del equipo 62
+
+Se aplica la función publicada con peso 0,75 a los primeros 25 del ranking Full1 local con ventana completa de PubChem y pool principal de los 40 daphnanos MFSA. Se conserva el orden anterior con peso cero y se repite con el donante espectral del mismo aducto usado en las referencias locales. Se sella la salida antes de consultar las etiquetas de esta colección para esta política. La medida fijada es ΔMRR@25 contra el comparador local. Se cuentan ascensos, descensos y el número de respuestas en posiciones 2–25 que admitían mejora. Esta comparación no contiene las protecciones ni todas las etapas del replay nativo 0,531.

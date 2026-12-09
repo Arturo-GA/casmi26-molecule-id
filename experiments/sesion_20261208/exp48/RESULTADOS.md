@@ -1,0 +1,5 @@
+# Recuperación de flavonoides con vistas deshidratadas
+
+El filtro de fragmentación de la cadena C9, combinado con la huella Full1, recuperó **0 de las 68 omisiones** de Exp19 y conservó la cobertura en los tres paneles. Propuso una candidata única en 22 consultas de Rypar, una de CIeaD y tres de Myco. Solo acertó directamente en una consulta de Rypar cuya estructura ya estaba en la lista. En el control sin el filtro espectral, la huella por sí sola hizo perder un acierto en CIeaD. [Decisiones individuales](rypar_chemical_pairs.csv) · [Todas las variantes](chemical_results.json)
+
+Paulodiplacol A ilustra cuánto separa una pista de un rescate. Su huella la colocó en el puesto 26 de los derivados de masa compatible. Con la pérdida C9 en la nueva vista deshidratada pasó al puesto 2 entre los derivados que sobrevivieron. El espectro de un donante la colocó también en el puesto 2. La política predefinida añadía únicamente al ganador y dejó fuera la respuesta en ambos casos. El cambio del 60 al 26 con las seis vistas añadidas y las posiciones de cada control están desglosados en la prueba Full1. [Datos de Full1](full1/RESULTADOS.md) · [Protocolo químico](PROTOCOL.md)

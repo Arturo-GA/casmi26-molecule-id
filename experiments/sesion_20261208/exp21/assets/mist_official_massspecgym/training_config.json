@@ -1,0 +1,48 @@
+{
+  "benchmark": "massspecgym",
+  "mlm_checkpoint": "checkpoints/mlm/ms_gpt_mlm.pt",
+  "mlm_config": "configs/mlm_pretraining.yaml",
+  "tokenizer_path": "checkpoints/safe_gpt_base",
+  "mist_variant": "mist_official",
+  "mist_checkpoint": "checkpoints/mist/mist_official/mist_massspecgym.pt",
+  "training_split": "train",
+  "training_rows": 193859,
+  "threshold_low": 0.03112947114434112,
+  "threshold_high": 0.7947460954389134,
+  "density_ratio_band": [
+    0.85,
+    1.25
+  ],
+  "gamma": 0.4,
+  "recoverability_groups": {
+    "frozen_hit": {
+      "ce_weight": 0.0,
+      "kl_weight": 1.0
+    },
+    "residual": {
+      "ce_weight": 2.0,
+      "kl_weight": 0.5
+    },
+    "low_coverage": {
+      "ce_weight": 0.1,
+      "kl_weight": 0.25
+    }
+  },
+  "rank": 16,
+  "alpha": 32.0,
+  "dropout": 0.05,
+  "batch_size_per_gpu": 32,
+  "gradient_accumulation_steps": 2,
+  "world_size": 1,
+  "global_batch_size": 64,
+  "max_steps": 6000,
+  "selected_step": 3000,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "warmup_steps": 150,
+  "seed": 42,
+  "input_protocol": "annotated_topn",
+  "max_fragment_peaks": 10,
+  "stop_after_steps": 3000,
+  "mist_implementation": "mist_official"
+}

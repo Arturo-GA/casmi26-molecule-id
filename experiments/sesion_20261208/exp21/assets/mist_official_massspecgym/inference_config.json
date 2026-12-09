@@ -1,0 +1,21 @@
+{
+  "benchmark": "massspecgym",
+  "mlm_checkpoint": "checkpoints/mlm/ms_gpt_mlm.pt",
+  "mlm_config": "configs/mlm_pretraining.yaml",
+  "tokenizer_path": "checkpoints/safe_gpt_base",
+  "mist_variant": "mist_official",
+  "mist_checkpoint": "checkpoints/mist/mist_official/mist_massspecgym.pt",
+  "adapter_checkpoint": "checkpoints/posterior_aligned_adapters/ms_gpt_mlm/mist_official/massspecgym",
+  "calibration_file": "density_calibration/mist_official/canonical_band.json",
+  "num_queries": 20,
+  "samples_per_query": 5,
+  "temperature": 1.0,
+  "top_k": 50,
+  "top_p": 0.95,
+  "seed": 42,
+  "input_protocol": "annotated_topn",
+  "max_fragment_peaks": 10,
+  "cache_dir": "data/posterior_cache/mist_official/annotated_top10",
+  "batch_size": 8,
+  "mist_implementation": "mist_official"
+}

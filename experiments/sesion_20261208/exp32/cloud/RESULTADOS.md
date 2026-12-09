@@ -1,0 +1,9 @@
+# FLARE nativo en RunPod
+
+La prueba pública de paridad ejecutó FLARE con DGL nativo en Linux y PyTorch CPU. El adaptador denso en la RTX local coincidió dentro de `atol=1e-5` y `rtol=1e-5` para los ocho arrays. La diferencia absoluta máxima fue `5,96e-8` en las seis puntuaciones, `7,75e-7` en los tokens espectrales y `4,77e-6` en los seis embeddings moleculares. [Fixture nativo](../fixture_native_cpu.npz) · [Fixture denso](../fixture_dense_cuda.npz)
+
+La ejecución se limitó a `worker.py --backend native --device cpu --fixture`. El tar transferido contenía el worker y los 61 archivos públicos de HassounLab en el commit `c1cd2736dc699b3c2751672b4be9db278b04c896`, comprobados con el manifiesto. El SHA-256 del tar fue `6d81d78217d44ec535ebbe7ef5c5bc9cc8cdfe364d8343e502173f202d5d421f1`. El SHA-256 del fixture nativo es `9c1f1ad146366eb9367aa11ff284dad671bfbc25dd6f86004e61368c38a6202d`. [Manifiesto](../upstream.json)
+
+El entorno usó Python 3.11, Torch `2.0.1+cpu`, DGL `1.1.3`, DGLLife `0.3.2` y RDKit `2026.03.3`. DGL requirió `setuptools==69.5.1` y `packaging==25.0`; la instalación y las importaciones quedaron verificadas. El Pod solo expuso SSH y usó una clave exclusiva de la prueba, eliminada al cierre. [Bootstrap](bootstrap.sh) · [Transporte](transport.ps1)
+
+Se creó una única RTX A4000 Secure a USD 0,25/h con 10 GB de disco efímero, 0 GB de volumen y un máximo local de 55 minutos. Se eliminó a las 15:38:33 UTC del 8 de diciembre de 2026, unos cuatro minutos después de solicitarla. Una segunda consulta devolvió HTTP 404 `pod not found`. El cargo estimado de GPU para ese intervalo es USD 0,018. El importe histórico exacto quedó sin verificar porque RunPod respondió HTTP 403 al consultar `billing:read`. [Configuración](lease.json) · [Recibo de eliminación](cloud-result.json) · [Tarifa de A4000 Secure](https://www.runpod.io/gpu-models/rtx-a4000)

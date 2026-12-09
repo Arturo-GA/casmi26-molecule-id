@@ -1,0 +1,5 @@
+# Comprobación secundaria con ICEBERG sodiado
+
+La entrada son todas las conectividades que obtienen score de ácido positivo en cada lista ciega completa. Se predice un SMILES observado en la reconstrucción ciega por conectividad, con los pesos públicos ICEBERG `msg_all`. Se utiliza el aducto nativo `[M+Na]+`, el token `Orbitrap` y las energías de colisión de 15 y 17,5 eV tal como las registra el mzML. La predicción queda condicionada al score de ácido y a ese único SMILES representativo. Se emplea un lote de 64 estructuras y se verifica cobertura íntegra por consulta.
+
+Se calcula el producto escalar coseno con intensidades de raíz cuadrada, tolerancia de 0,02 Da y corte al precursor medido menos 1,5 Da según Exp19. Cada perfil se compara solo con las vistas medidas a la misma energía. Se promedian los scores por consulta. Un empate o perfil incompleto impide proponer candidato. Se indica cuándo el filtro de ácido deja un único candidato y se mide ese caso por separado de las listas de candidatos rivales. El líder positivo único aplica la misma política de cola en Full1 local. Se congela el ranking antes de cruzar sus resultados con las etiquetas.

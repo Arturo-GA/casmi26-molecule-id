@@ -1,0 +1,58 @@
+{
+  "sources": {
+    "MycoMSBase": {
+      "url": "https://mycomsbase.helmholtz-hzi.de/MycoMSBase-api/records",
+      "sha256": "ac96f8ee11180b55bce76d3d8bd819667bc5a76e31844bb598fcd807fdd4f646",
+      "evidence": "HZI 2026 CC BY Bruker MetaboScape experimental MS2, deposited identity with fungal isolation corroborated by NPAtlas or primary literature."
+    }
+  },
+  "source_precedence": [
+    "MycoMSBase"
+  ],
+  "source_screening": {
+    "MycoMSBase": {
+      "eligible_provenance": 92,
+      "usable_scans": 86,
+      "missing_or_mass_discordant": 5,
+      "no_usable_fragment": 1,
+      "distinct_usable_keys": 75
+    }
+  },
+  "rdkit": "2026.03.3",
+  "selection": "Keep all standard labels missing from official canonical CASMI train and three exact reference files, with first source by fixed input order, then first accession by string per supported polarity, with a numeric positive experimental precursor within 50 ppm of the assigned ion and at least one fragment below precursor minus 1.5 Da. No model results or candidate catalogs were used.",
+  "train_census": {
+    "distinct_smiles": 277566,
+    "exact_smiles_matches": 0,
+    "same_raw_confirmed": 22,
+    "formula_pass": 2475,
+    "invalid_smiles": 0,
+    "failed_metric_keys": 0,
+    "file_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  },
+  "reference_file_sha256": {
+    "ext_meta.parquet": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+    "spectra.parquet": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+    "external_reference_spectra/external_delta.parquet": "e75558832935f28e85a5419022c4cfba4d0d4b49f1063544c317c8ae61c2ac41"
+  },
+  "molecules": 51,
+  "spectra": 51,
+  "reference_scope": "train-absent labels",
+  "canonical_source_labels": 75,
+  "in_train": 24,
+  "in_reference": 0,
+  "panel_by_source": {
+    "MycoMSBase": 51
+  },
+  "files": {
+    "labels.json": "decbbe3426b1a6c22affa367e7de6a1fd0af839cc459f866294d989e9105cf99",
+    "scans.jsonl": "4b7625b822c23785f592637e348a8008bb716a0d463ff677e10c882789d2a030",
+    "overlap_census.json": "19a6493c89fc613226b2a667ecf5c3c2b6e717e6a1ef1e7bcf7319c89208fe32",
+    "blind/casmi_blind_panel.parquet": "860983350c1a2b262e313877a8025d6324150d16619f26151845f350d9d04571",
+    "blind/blind_manifest.json": "b351302576adc25cfe1466c5a1e34d751af95187ef73f818af1af81929758338"
+  },
+  "prior_frozen_labels_sha256": {
+    "panel": "270600f66c7e1975c131f2623f971d26db5c059b7742f727e46d1e583260ac54",
+    "ciead": "9802e3c7a95a01c7f98d35bee9183238dbefc176be9b53dc0b2f977eae4564cd",
+    "reserve_shortlist": "a4352c8f56532c327fad9cd716dfd63e8a87d53891ccffd6f8a16af5782e5284"
+  }
+}

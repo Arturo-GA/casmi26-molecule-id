@@ -1,0 +1,95 @@
+{
+  "virtual_queries": 43,
+  "truth_in_virtual": 4,
+  "base_misses": 21,
+  "base_misses_in_virtual": [
+    "BT_87372d6a67c71e43480c",
+    "BT_b88904df43598d5cb115"
+  ],
+  "arms": {
+    "real": {
+      "activations": 6,
+      "eligible_virtual_miss_ranks": {
+        "BT_b88904df43598d5cb115": 1
+      },
+      "policies": {
+        "fifth": {
+          "identities": 43,
+          "original_hits": 22,
+          "original_misses": 21,
+          "changed_lists": 6,
+          "rescued": 1,
+          "lost": 0,
+          "original_top1": 8,
+          "final_top1": 8,
+          "original_mrr": 0.2824560452467429,
+          "final_mrr": 0.28710720803744055,
+          "delta_mrr": 0.004651162790697674,
+          "paired_ci95": [
+            0.0,
+            0.013953488372093025
+          ]
+        },
+        "tail": {
+          "identities": 43,
+          "original_hits": 22,
+          "original_misses": 21,
+          "changed_lists": 6,
+          "rescued": 1,
+          "lost": 0,
+          "original_top1": 8,
+          "final_top1": 8,
+          "original_mrr": 0.2824560452467429,
+          "final_mrr": 0.2833862778048824,
+          "delta_mrr": 0.0009302325581395349,
+          "paired_ci95": [
+            0.0,
+            0.0027906976744186047
+          ]
+        }
+      }
+    },
+    "shuffled": {
+      "activations": 17,
+      "eligible_virtual_miss_ranks": {
+        "BT_b88904df43598d5cb115": 48
+      },
+      "policies": {
+        "fifth": {
+          "identities": 43,
+          "original_hits": 22,
+          "original_misses": 21,
+          "changed_lists": 17,
+          "rescued": 0,
+          "lost": 0,
+          "original_top1": 8,
+          "final_top1": 8,
+          "original_mrr": 0.2824560452467429,
+          "final_mrr": 0.2811271415922578,
+          "delta_mrr": -0.0013289036544850503,
+          "paired_ci95": [
+            -0.0034330011074197135,
+            0.0
+          ]
+        },
+        "tail": {
+          "identities": 43,
+          "original_hits": 22,
+          "original_misses": 21,
+          "changed_lists": 17,
+          "rescued": 0,
+          "lost": 0,
+          "original_top1": 8,
+          "final_top1": 8,
+          "original_mrr": 0.2824560452467429,
+          "final_mrr": 0.2824560452467429,
+          "delta_mrr": 0.0,
+          "paired_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

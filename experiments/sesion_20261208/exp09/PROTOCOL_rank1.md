@@ -1,0 +1,3 @@
+## Promoción al primer puesto
+
+Después de ver el efecto en Rypar del acuerdo global histórico y antes de recibir los rankings finales de CIeaD y Myco, fijamos la misma intervención para el acuerdo directo. Un único ganador congelado pasa al puesto 1. Se preserva el orden relativo de las demás estructuras y se trunca la lista en 25. Se evalúan por panel los rescates, las pérdidas, los líderes ganados y perdidos y la diferencia pareada de MRR con intervalo bootstrap por consulta. Rypar es exploratorio. CIeaD y Myco son confirmatorios respecto a la diferencia frente a la base. La exactitud aislada de las dos fuentes ya era conocida en estos paneles.

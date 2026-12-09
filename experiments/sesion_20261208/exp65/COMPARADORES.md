@@ -1,0 +1,5 @@
+# Comparadores de listas
+
+La evaluación principal conserva las listas congeladas de Exp19 en Rypar, CIeaD y Myco y el control local Full1 sobre pool principal de Exp29 en MFSA. El experimento comprueba además la misma política de una plaza sobre listas publicadas con posterioridad. En Rypar, CIeaD y Myco usa el brazo 2 de Exp64 `frnet_ice_tail`. En MFSA usa el brazo Full1 con PubChem y el pool principal guardado en Exp62. Ambos se congelan con `compare_current.py` antes de ejecutar `evaluate.py`. La intervención se aplica sin cambiar umbrales, universo ni selección de donantes. [Exp64](../exp64/README.md) · [Full1 ampliado de MFSA](../exp62/native_mfsa/README.md) · [Protocolo MINE](PROTOCOL.md)
+
+Las listas nuevas están archivadas por clave métrica. El cálculo de sus rangos iniciales usa esa clave en el orden publicado. Cada propuesta con posibilidad de cambiar el rango se coteja con el scorer oficial. Para el comparador principal y los cinco rankings MINE, el scorer recibe los SMILES de cada plaza. Las dos consultas exploratorias MFSA de Exp18 carecen de un replay actual del comparador y se evalúan como ranking puro.

@@ -1,0 +1,762 @@
+{
+  "known_prior_keys": 247,
+  "union": {
+    "canonical_keys": 220,
+    "train": 213,
+    "previously_used": 0,
+    "candidate_keys": 7
+  },
+  "train_census": {
+    "distinct_smiles": 277566,
+    "exact_smiles_matches": 3,
+    "same_raw_confirmed": 210,
+    "formula_pass": 254,
+    "invalid_smiles": 0,
+    "failed_metric_keys": 0
+  },
+  "reference_files": {
+    "ext_meta.parquet": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+    "spectra.parquet": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+    "external_reference_spectra/external_delta.parquet": "e75558832935f28e85a5419022c4cfba4d0d4b49f1063544c317c8ae61c2ac41"
+  },
+  "sources_sha256": {
+    "WINE-DB-ORBITRAP.json": "0bc7191b4be7f0298a113556207efcc43ec3e8c2b110208bbcf2956e8d2bd341",
+    "WINE-DB-QTOF.json": "cdb51bf59455ed90dd9fb30e53a7997019975ea300bf2334f33192f42a7fb1ac",
+    "ZENOTOF-STEROID-LIBRARY.json": "e4b8cc4660426688c111b7455840dcdf72a403e0b46568213f4c4aac3736bb02"
+  },
+  "libraries": {
+    "WINE-DB-ORBITRAP": {
+      "rows": 335,
+      "canonical_keys": 171,
+      "train": 170,
+      "previously_used": 0,
+      "exact_reference_absent_in_train": 0,
+      "candidate_keys": 1,
+      "candidates": {
+        "HUVFCCCYDNBREQ": [
+          {
+            "compound_name": "Myrtillin",
+            "smiles": "o1c-2cc(=O)cc(O)c-2cc(O[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3O)c1-c4cc(O)c(O)c(O)c4",
+            "adduct": "[M-H]-",
+            "spectrum_id": "CCMSLIB00013639406"
+          }
+        ]
+      }
+    },
+    "WINE-DB-QTOF": {
+      "rows": 1134,
+      "canonical_keys": 166,
+      "train": 166,
+      "previously_used": 0,
+      "exact_reference_absent_in_train": 0,
+      "candidate_keys": 0,
+      "candidates": {}
+    },
+    "ZENOTOF-STEROID-LIBRARY": {
+      "rows": 949,
+      "canonical_keys": 43,
+      "train": 37,
+      "previously_used": 0,
+      "exact_reference_absent_in_train": 0,
+      "candidate_keys": 6,
+      "candidates": {
+        "AJTCOXLCZIKMQY": [
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQJ"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQK"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQL"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQM"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQN"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQO"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQP"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQQ"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQR"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQS"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQT"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQU"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQV"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQW"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQX"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQY"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXQZ"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXR0"
+          },
+          {
+            "compound_name": "Clostebol acetate",
+            "smiles": "ClC=1C(=O)CC[C@@]2(C)C=1CC[C@H]3[C@@H]4CC[C@H](OC(=O)C)[C@@]4(C)CC[C@H]23",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXR1"
+          }
+        ],
+        "DKVSUQWCZQBWCP": [
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXT6"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXT7"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXT8"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXT9"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTA"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTB"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTC"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTD"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTE"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTF"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTG"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTH"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTI"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTJ"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTK"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTL"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTM"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTN"
+          },
+          {
+            "compound_name": "Androsta-1, 4, 6-triene-3, 17-dione",
+            "smiles": "O=C1CC[C@H]2[C@@H]3C=CC4=CC(=O)C=C[C@]4(C)[C@H]3CC[C@]12C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXTO"
+          }
+        ],
+        "FFWSSPXMEMPHCV": [
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKQ"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKR"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKS"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKT"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKU"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKV"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKW"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKX"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKY"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXKZ"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL0"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL1"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL2"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL3"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL4"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL5"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL6"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL7"
+          },
+          {
+            "compound_name": "Mibolerone",
+            "smiles": "O[C@@]1(C)CC[C@H]2[C@H]3[C@H](CC[C@]12C)[C@H]4CCC(=O)C=C4C[C@H]3C",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXL8"
+          }
+        ],
+        "KTCUGGWBUJPXEA": [
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY36"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY37"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY38"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY39"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3A"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3B"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3C"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3D"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3E"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3F"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3G"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3H"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3I"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3J"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3K"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3L"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3M"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3N"
+          },
+          {
+            "compound_name": "Norclostebol",
+            "smiles": "ClC1=C2CC[C@H]3[C@@H]4CC[C@H](O)[C@@]4(C)CC[C@@H]3[C@H]2CCC1=O",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EY3O"
+          }
+        ],
+        "PMORULVAOSQPMS": [
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXI3"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXI4"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXI5"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXI6"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXI7"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXI8"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXI9"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIA"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIB"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIC"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXID"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIE"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIF"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIG"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIH"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXII"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIJ"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIK"
+          },
+          {
+            "compound_name": "Androst-4-ene-3, 6, 17-trione (and isomer)",
+            "smiles": "O=C1CC[C@@]2(C)C(=C1)C(=O)C[C@@H]3[C@@H]2CC[C@]4(C)C(=O)CC[C@@H]34",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXIL"
+          }
+        ],
+        "VHDOTNMSJDQVEE": [
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMB"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMC"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMD"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXME"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMF"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMG"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMH"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMI"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMJ"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMK"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXML"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMM"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMN"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMO"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMP"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMQ"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMR"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMS"
+          },
+          {
+            "compound_name": "Arimistane",
+            "smiles": "O=C1C=C2C=CCC[C@]2(C)[C@H]3CC[C@]4(C)C(=O)CC[C@H]4[C@H]13",
+            "adduct": "[M+H]+",
+            "spectrum_id": "GNPS2LIB0000000EXMT"
+          }
+        ]
+      }
+    }
+  }
+}

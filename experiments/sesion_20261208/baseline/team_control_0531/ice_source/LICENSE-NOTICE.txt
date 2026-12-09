@@ -1,0 +1,12 @@
+Third-party components redistributed in this dataset (unmodified unless stated):
+
+- src/ms_pred/ : subset of ms-pred (https://github.com/coleygroup/ms-pred, commit 708148c2a8eb), MIT License,
+  Copyright (c) 2023 Samuel Goldman -- full text in src/ms_pred/LICENSE. Only the modules needed for ICEBERG inference
+  are included; plot_utils / tune_utils / base_hyperopt are omitted (replaced by empty placeholders at run time).
+- ckpt/gen.pt, ckpt/inten.pt : ICEBERG msg_all (MassSpecGym-trained) weights published with ms-pred (README
+  "open-source MassSpecGym-trained weights"), re-saved as {hyper_parameters, state_dict} only (optimizer / trainer
+  state dropped; tensors bit-identical).
+- shim/ : pure-torch stand-ins for the DGL / torch_scatter functions ICEBERG inference uses (own code).
+- wheels/*.whl.ice : unmodified PyPI wheels, renamed from *.whl --
+  rdkit 2025.3.6 (BSD-3-Clause), pytorch_lightning 2.6.6 / torchmetrics 1.9.0 / lightning_utilities 0.15.3
+  (Apache-2.0), einops 0.8.2 (MIT).

@@ -1,0 +1,105 @@
+{
+  "molecules": 40,
+  "exp19_truth_proposals": 6,
+  "counts": {
+    "e1_main_pool_official_match": 27,
+    "e1_main_pool_official_match_10ppm": 27,
+    "e2_coconut_official_match": 27,
+    "e2_coconut_official_match_10ppm": 27,
+    "bio_base_official_match": 0,
+    "bio_base_official_match_10ppm": 0,
+    "pc_delta_official_match": 0,
+    "pc_delta_official_match_10ppm": 0,
+    "pc_growth_official_match": 0,
+    "pc_growth_official_match_10ppm": 0
+  },
+  "exp19_counts": {
+    "e1_main_pool_official_match": 6,
+    "e1_main_pool_official_match_10ppm": 6,
+    "e2_coconut_official_match": 6,
+    "e2_coconut_official_match_10ppm": 6,
+    "bio_base_official_match": 0,
+    "bio_base_official_match_10ppm": 0,
+    "pc_delta_official_match": 0,
+    "pc_delta_official_match_10ppm": 0,
+    "pc_growth_official_match": 0,
+    "pc_growth_official_match_10ppm": 0
+  },
+  "raw_pc_key_any": 40,
+  "raw_pc_key_10ppm": 40,
+  "exp19_raw_pc_key_any": 6,
+  "exp19_raw_pc_key_10ppm": 6,
+  "pc_mass_window_n10_min": 272,
+  "pc_mass_window_n10_max": 3639,
+  "pc_mass_windows_at_or_below_prescreen_cap_5000": 40,
+  "raw_pc_index_missing_rows": 2027,
+  "sources": {
+    "casmi26-v2-pool/pool_meta.parquet": {
+      "sha256": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+      "bytes": 36692358,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool/pool_meta.parquet",
+      "verification": "full"
+    },
+    "coconut-casmi26-candidates/coco_meta.pkl": {
+      "sha256": "29eab3083adcb329b52ac7909b4d3ce21f9f95a4008a93356bc526310ab44091",
+      "bytes": 41450156,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/coconut-casmi26-candidates/coco_meta.pkl",
+      "verification": "runtime_first_last_4MiB"
+    },
+    "coconut-casmi26-candidates/coco_mass.npy": {
+      "sha256": "2b2af92c3185fa8cd52a4a3e3e7fd7eda4d94e8b9402662a3a4c55ffb13c6e5c",
+      "bytes": 3491240,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/coconut-casmi26-candidates/coco_mass.npy",
+      "verification": "full"
+    },
+    "casmi-chebi-lmsd-structures/bio_structures.parquet": {
+      "sha256": "6bef7106d640ed370046e79d67b86932ba26da3a3632e6901e3b040fad56aa88",
+      "bytes": 5407545,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi-chebi-lmsd-structures/bio_structures.parquet",
+      "verification": "full"
+    },
+    "delta_pubchem_tier.csv": {
+      "sha256": "58a8be91430b423f609ccf1dfd53956ccbfbb621561b4ea0b76a9b242d384d35",
+      "bytes": 4058259,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/delta_pubchem_tier.csv",
+      "verification": "full"
+    },
+    "delta_pc_mass.npy": {
+      "sha256": "ef82c84ce4ca3d9a00a2a5bbe265bda379b5e8525f8ec92bfd45cea408d7c011",
+      "bytes": 290552,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/delta_pc_mass.npy",
+      "verification": "byte_identical_reconstruction_from_verified_csv"
+    },
+    "growth_pubchem_tier.csv": {
+      "sha256": "c1f25947913aa809e63888ba66b635e02a42082a5beba8cf46ec99cd1de162f3",
+      "bytes": 2040254,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/growth_pubchem_tier.csv",
+      "verification": "full"
+    },
+    "growth_pc_mass.npy": {
+      "sha256": "ca46c1c72932c1cc6b58ab9bcb833a2125281f20c0b623af9fa30b182561ef1b",
+      "bytes": 89544,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/growth_pc_mass.npy",
+      "verification": "byte_identical_reconstruction_from_verified_csv"
+    },
+    "casmi26-pubchem-tier/pc_mass.npy": {
+      "sha256": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94",
+      "bytes": 847004040,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/casmi26-pubchem-tier/pc_mass.npy",
+      "verification": "full"
+    },
+    "pc_ik14.npy": {
+      "sha256": "b76a593259aec37be3900a77538251ec3de76e721ea253c30be47b9a63379562",
+      "bytes": 1482256974,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/pc_ik14.npy",
+      "verification": "runtime_first_last_4MiB"
+    },
+    "tier_match.json": {
+      "sha256": "4ecf39284ce3391fc0cbcd92d5706331f06843c903043639d9fd5e55559be13b",
+      "bytes": 101,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior/tier_match.json",
+      "verification": "full"
+    }
+  },
+  "final_0531_certified_queries": 0
+}

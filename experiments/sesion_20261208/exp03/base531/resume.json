@@ -1,0 +1,64 @@
+{
+  "previous_local_shutdown_utc": "2026-12-08T06:49:51.5403858Z",
+  "ciead_final_checked_utc": "2026-12-08T13:20:04.4799133Z",
+  "mycomsbase_status_checked_utc": "2026-12-08T15:02:35Z",
+  "remote_runs_cancelled_or_relaunched": false,
+  "rypar": {
+    "kernel": "jarturo/casmi26-exp03-base0531-20261207/1",
+    "status": "COMPLETE",
+    "results": "exp03/base531/results",
+    "ranking_sha256": "6615c42240e71fcc0d0dcecc5134f4bc16b1ca17023cbcd893f4fb7f7ac08c5b"
+  },
+  "ciead": {
+    "kernel": "jarturo/casmi26-exp03-ciead-base0531-20261207/1",
+    "status": "COMPLETE",
+    "ranking_sha256": "911c168393f5b910cd0ab3b461fe467f52912c69a8137c903f309cb39f62d901",
+    "required_outputs_downloaded_and_verified": true,
+    "blind_panel": "exp03/panel/ciead/blind/casmi_blind_panel.parquet",
+    "query_sha256": "2a6c9a257aae0d1f91dc4d1a6b1d63c7b6a5b70bd1975c226733168a286cb67e",
+    "live_log": "exp03/base531/ciead/live.log",
+    "download_destination": "exp03/base531/ciead/results",
+    "required_exports": [
+      "replay_ranked.csv",
+      "replay_before_rank1.csv",
+      "replay_audit.json",
+      "execution_receipt.json",
+      "e004_candidate_inputs.json",
+      "e004_verification.json",
+      "eng_lists.json",
+      "pc_lists.json",
+      "vt_lists.json",
+      "analog_cands.json",
+      "analog_audit.csv",
+      "v43_mounted_input_hashes.json",
+      "v43_execution_receipt.json",
+      "frozen_candidate_evidence.parquet",
+      "frozen_run_info.json",
+      "c2a_real_audit.json",
+      "p5tail_audit.json",
+      "fr3to25_audit.json",
+      "*.errors.json",
+      "*.log"
+    ],
+    "verify_args": [
+      "exp03/base531/verify_replay.py",
+      "exp03/base531/ciead/results",
+      "exp03/panel/ciead/blind/casmi_blind_panel.parquet",
+      "jarturo/casmi26-exp03-ciead-base0531-20261207/1"
+    ]
+  },
+  "team_control": {
+    "kernel": "jarturo/casmi26-0531-sanpier-control/1",
+    "previous_shutdown_status": "QUEUED",
+    "launch_receipt": "baseline/team_control_0531/push.json"
+  },
+  "mycomsbase": {
+    "kernel": "jarturo/casmi26-exp07-myco-base0531-20261207/1",
+    "status": "COMPLETE",
+    "results": "exp07/base531/results",
+    "ranking_sha256": "76244242be38d5905d0815e58568756efe1fd0c0d7de1c2074fa07215c64840e",
+    "private_dataset": "jarturo/casmi26-exp07-myco-blind-20261207/1",
+    "launch_receipt": "exp07/base531/launch.json",
+    "payload_audit": "exp07/base531/payload_audit.json"
+  }
+}

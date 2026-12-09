@@ -1,0 +1,290 @@
+{
+ "kind": "align-queries",
+ "params": {
+  "out": "outputs/align/dreams/queries_dreams.parquet",
+  "reader_ids": "outputs/align/dreams/dreams_rows.txt",
+  "forbid_ids": "outputs/align/forbid_ids.txt",
+  "rows": "outputs/align/dreams/dreams_rows_with_eval.txt",
+  "mol_ids": "outputs/align/emb/mol_vectors.ids.txt",
+  "pool": "outputs/pool_quotients",
+  "data_dir": null,
+  "val_rows": null,
+  "val_frac": 0.1,
+  "k_neg": 127,
+  "k_test": null,
+  "source_train": "all",
+  "source_test": "train",
+  "ppm": 5.0,
+  "split_seed": 0,
+  "seed": 0,
+  "limit": null,
+  "train_parquet": null,
+  "no_energy": false,
+  "no_tautomers": false,
+  "workers": 10,
+  "taut_cache": "outputs/align/dreams/taut_keys_v2.parquet",
+  "audit": 2000
+ },
+ "ids": {
+  "train": 1423949,
+  "val": 158617,
+  "test": 4250,
+  "extra_rows_unused": 0
+ },
+ "pool_counts": {
+  "pool_molecules": 725232,
+  "pool_with_vector": 725232,
+  "pool_without_vector": 0,
+  "vectors_not_in_pool": 335,
+  "pool_train_source": 275798
+ },
+ "key_audit": {
+  "sample": 2000,
+  "rdkit": "2026.03.3",
+  "seconds_plain_key": 1.43,
+  "key_length_not_14": 0,
+  "rdkit_failed": 0,
+  "differ": 0,
+  "with_stereo_marks": 946,
+  "with_stereo_marks_differ": 0,
+  "by_source": {
+   "coconut": {
+    "sample": 1282,
+    "differ": 0,
+    "rdkit_failed": 0
+   },
+   "train": {
+    "sample": 718,
+    "differ": 0,
+    "rdkit_failed": 0
+   }
+  }
+ },
+ "tautomers": {
+  "removed": true,
+  "recipe": {
+   "rdkit": "2026.03.3",
+   "recipe": "casmi-ik14-tautomer-canonical-v2"
+  },
+  "molecules_needed": 485160,
+  "keys_computed_now": 337447,
+  "compute_seconds": 4693.8,
+  "key_failures_among_needed": 0
+ },
+ "eval_only_identity": {
+  "tautomer_aware": true,
+  "eval_only_molecules_keyed": 36473,
+  "eval_only_formulas": 16944,
+  "eval_only_scorer_keys": 36309,
+  "molecules_keyed": 352573,
+  "keys_computed_now": 184255,
+  "tautomers_of_eval_only_in_pool_or_truths": 1725,
+  "truths_not_in_table": 0
+ },
+ "stats": {
+  "queries_read": 1586816,
+  "kept": {
+   "train": 1305831,
+   "val": 145423,
+   "test": 3739
+  },
+  "dropped": {
+   "train": {
+    "adduct unparsable": 0,
+    "truth not in molecule pool": 38,
+    "truth not in window": 99664,
+    "cohort < 2": 17128,
+    "eval-only truth in train/val": 0,
+    "val truth is a train truth": 0,
+    "no negative after eval exclusion": 1145,
+    "no negative after tautomer drop": 143
+   },
+   "val": {
+    "adduct unparsable": 0,
+    "truth not in molecule pool": 0,
+    "truth not in window": 11197,
+    "cohort < 2": 1916,
+    "eval-only truth in train/val": 0,
+    "val truth is a train truth": 0,
+    "no negative after eval exclusion": 76,
+    "no negative after tautomer drop": 5
+   },
+   "test": {
+    "adduct unparsable": 0,
+    "truth not in molecule pool": 0,
+    "truth not in window": 94,
+    "cohort < 2": 372,
+    "eval-only truth in train/val": 0,
+    "val truth is a train truth": 0,
+    "no negative after eval exclusion": 0,
+    "no negative after tautomer drop": 45
+   }
+  },
+  "forbidden_negative_queries": 1161454,
+  "forbidden_negative_candidates": 9251778,
+  "ppm": 5.0,
+  "eval_tautomer_truth_queries_dropped": {
+   "train": 0,
+   "val": 0,
+   "test": 0
+  },
+  "eval_tautomer_negative_candidates": 191481,
+  "tautomers_removed": true,
+  "tautomer_dropped_queries": {
+   "train": 5972,
+   "val": 655,
+   "test": 318
+  },
+  "tautomer_dropped_candidates": {
+   "train": 6615,
+   "val": 736,
+   "test": 329
+  },
+  "stereo_duplicates_in_negatives": 0,
+  "k_neg": {
+   "train": 127,
+   "val": 127,
+   "test": null
+  },
+  "source": {
+   "train": "all",
+   "val": "all",
+   "test": "train"
+  },
+  "same_formula_negatives_per_query": {
+   "train": {
+    "n": 1305831,
+    "min": 0.0,
+    "median": 32.0,
+    "p90": 125.0,
+    "p99": 127.0,
+    "max": 127.0
+   },
+   "val": {
+    "n": 145423,
+    "min": 0.0,
+    "median": 31.0,
+    "p90": 125.0,
+    "p99": 127.0,
+    "max": 127.0
+   },
+   "test": {
+    "n": 3739,
+    "min": 0.0,
+    "median": 8.0,
+    "p90": 103.0,
+    "p99": 315.9599999999991,
+    "max": 476.0
+   }
+  },
+  "same_formula_share_of_negatives": {
+   "train": {
+    "n": 1305831,
+    "min": 0.0,
+    "median": 0.8411214953271028,
+    "p90": 1.0,
+    "p99": 1.0,
+    "max": 1.0
+   },
+   "val": {
+    "n": 145423,
+    "min": 0.0,
+    "median": 0.8346456692913385,
+    "p90": 1.0,
+    "p99": 1.0,
+    "max": 1.0
+   },
+   "test": {
+    "n": 3739,
+    "min": 0.0,
+    "median": 1.0,
+    "p90": 1.0,
+    "p99": 1.0,
+    "max": 1.0
+   }
+  },
+  "queries_with_a_same_formula_negative": {
+   "train": 1226661,
+   "val": 135417,
+   "test": 3536
+  },
+  "window_size": {
+   "train": {
+    "n": 1305831,
+    "min": 2.0,
+    "median": 58.0,
+    "p90": 212.0,
+    "p99": 452.0,
+    "max": 1761.0
+   },
+   "val": {
+    "n": 145423,
+    "min": 2.0,
+    "median": 58.0,
+    "p90": 212.0,
+    "p99": 433.0,
+    "max": 676.0
+   },
+   "test": {
+    "n": 3739,
+    "min": 2.0,
+    "median": 13.0,
+    "p90": 122.0,
+    "p99": 318.1999999999989,
+    "max": 479.0
+   }
+  },
+  "negatives": {
+   "train": {
+    "n": 1305831,
+    "min": 1.0,
+    "median": 53.0,
+    "p90": 127.0,
+    "p99": 127.0,
+    "max": 127.0
+   },
+   "val": {
+    "n": 145423,
+    "min": 1.0,
+    "median": 53.0,
+    "p90": 127.0,
+    "p99": 127.0,
+    "max": 127.0
+   },
+   "test": {
+    "n": 3739,
+    "min": 1.0,
+    "median": 12.0,
+    "p90": 121.0,
+    "p99": 317.1999999999989,
+    "max": 478.0
+   }
+  },
+  "queries_with_fewer_negatives_than_k": {
+   "train": 999631,
+   "val": 111287,
+   "test": 0
+  },
+  "test_by_eval_split": {
+   "eval-in": 1881,
+   "eval-blind": 1638,
+   "eval-np": 220
+  },
+  "tautomer_truth_key_failed_queries": 0
+ },
+ "seconds": 5019.5,
+ "provenance": {
+  "code_commit": "111ac3973aca0f259cad32b69682a8da4970359b",
+  "branch": "explore/type-token-reader",
+  "rdkit": "2026.03.3",
+  "key_recipe": "casmi-ik14-tautomer-canonical-v2",
+  "scorer_key_recipe": "casmi-scorer-ik14-nostereo-tautomer-v1",
+  "rdkit_pin": "rdkit==2026.3.3"
+ },
+ "inputs_sha256": {
+  "reader_ids": "d23328d6c667d7df1ab2d6bca0ba399e9cab1e42b23fc05c5c2993d33634bbc8",
+  "forbid_ids": "5f2dfc96bf9034f3bc146821c9b646450ce1603cb63d25c0262b29c34eb94d3a",
+  "rows": "33473bdedeb1021443b1051b8b187dc11e025efcf545b109564eb79af52d0272",
+  "mol_ids": "d1a653abbc63f33b24516f4138ab07f19d71be05aefbc3d35229c0fe0ee3a623"
+ }
+}

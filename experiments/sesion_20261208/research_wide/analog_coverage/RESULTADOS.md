@@ -1,0 +1,17 @@
+# Cobertura de referencias experimentales en desacuerdos de líderes
+
+La base `.531` ya recupera vecinos por coseno modificado, utiliza anclas de estructura conocida en la propagación N1C-DL1 y pondera la similitud de huella con vecinos en Engine 2. El experimento histórico E6 midió recuperación ciega por m/z y pérdidas neutras entre 7.437 referencias de train. En su panel natural recuperó un análogo admisible en 22/250 consultas dentro del top 25. Esto motivó medir únicamente qué añadiría una fuente nueva al banco de referencias. [Vecinos de la base](../../baseline/kaggle_v1/source_decoded/analog_core.py#L154) · [Anclas N1C-DL1](../../baseline/kaggle_v1/source_decoded/cell_16.py) · [Engine 2](../../baseline/kaggle_v1/source_decoded/frozen_0465/engine2_casmi_engine.py) · [E6](https://github.com/Arturo-GA/casmi26-molecule-id/tree/main/experiments/blind_analog_retrieval)
+
+Cada consulta usa como referencia únicamente estándares e identidades aisladas de los demás estudios. El banco total tiene 42 Rypar, 200 CIeaD, 51 MycoMSBase y dos MFSA con RMN específico. Las conectividades de los cuatro estudios son disjuntas y los censos previos verifican que están ausentes de train y referencias `.531`. Se excluyó el depósito Rypar con discrepancia de identidad y el aislado MFSA DA14, cuya confirmación RMN específica quedó pendiente. Se verificaron el hash de cada panel y la congelación de líderes de Exp19. Ninguna etiqueta de consulta se usó para elegir candidatos ni contar coincidencias. [Rypar y CIeaD](../../exp03/panel/README.md) · [Myco](../../exp07/myco_panel/manifest.json) · [MFSA](../../exp18/mfsa_panel/README.md) · [Exp19](../../exp19/run/blind/prediction_freeze.json)
+
+Se reutilizó el coseno modificado de la base, con 30 picos por espectro, mismo aducto, tolerancia de 0,02 Da y desplazamiento observado del precursor. El criterio amplio exige coseno ≥0,50 y ≥4 pares de picos. El criterio estricto exige ≥0,60 y ≥6 pares. Se evaluó si alguna estructura de referencia también alcanza un Tanimoto Morgan de radio dos ≥0,45 frente a uno de los dos líderes en disputa. Se excluyeron coincidencias exactas con los líderes.
+
+| Panel | Desacuerdos ISDB y simulación recién calculada | ≥1 vecino amplio | ≥1 vecino estricto | ≥1 vecino estricto y químicamente próximo |
+|---|---:|---:|---:|---:|
+| Rypar | 22 | 3 | 2 | 0 |
+| CIeaD | 155 | 21 | 8 | 0 |
+| Myco | 34 | 8 | 3 | 0 |
+
+Ampliar a vecinos espectrales del criterio amplio añade cero casos a Tanimoto ≥0,45. Bajar Tanimoto a 0,30 con el criterio espectral estricto aporta un caso Rypar, cero CIeaD y cero Myco. Un único caso Myco reúne tres referencias con similitud espectral estricta y ninguna se acerca a ambos líderes ni a uno de ellos a Tanimoto ≥0,30. Incorporar el primer puesto `.531` tampoco aporta un vecino estricto y próximo en Rypar y CIeaD. La lista final `.531` de Myco no estaba disponible para ese último contraste. `.531` ya coincide con uno de los dos líderes en 7/22 Rypar y 44/155 CIeaD. [Auditoría completa y hashes](census.json)
+
+Este banco cruzado no cubre el mínimo de vecinos para estimar frecuencias químicas independientes en las cabezas en disputa. El cero acota el banco auditado bajo esos criterios. Bibliotecas más grandes, otras métricas de grafo o adquisiciones de energía e instrumento compatibles quedan fuera de esa medida. Se cerró antes de probar un señuelo o de calcular cambios de MRR. [Código de reproducción CPU](census.py)

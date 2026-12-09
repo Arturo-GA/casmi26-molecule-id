@@ -1,0 +1,7 @@
+# Sensibilidad de Exp64 a la adquisición de Enveda
+
+El objetivo es comprobar cuánto cambia la ganancia medida al dar más peso a las consultas externas que se parecen a los 250 ejemplos públicos de Enveda. La selección de vecinos usa únicamente el aducto, el precursor, el número de picos y el tipo de instrumento. Las predicciones y los comparadores permanecen congelados.
+
+Para cada identidad se toman las vistas protonadas y desprotonadas y se calcula la masa neutra mediana. Se distinguen tres grupos según la presencia de dichas vistas. Un ejemplo requiere el mismo grupo, una razón de masas de hasta 1,25 y una razón de medianas del número de picos de hasta 2 en cada modalidad compartida. Los cocientes son simétricos. Se exigen tres vecinos y se conservan hasta cinco, ordenados por la suma de las distancias logarítmicas divididas por sus respectivos límites. Cada ejemplo pesa igual y distribuye su peso uniformemente entre sus vecinos.
+
+Se aplica la misma regla con y sin exigir la misma familia instrumental. Se informa cobertura de ejemplos, número efectivo de vecinos, contribución de cada panel y diferencias pareadas contra .531, FRNet solo, Exp19 y el control donante. Los intervalos condicionales remuestrean familias estructurales externas con los pesos fijos. Los ejemplos públicos se usan para investigar transferencia de adquisición. Las proporciones de las tres clases de novedad en el test permanecen desconocidas.

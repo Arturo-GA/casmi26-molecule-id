@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "CIeaD": {
+      "url": "https://doi.org/10.1021/jasms.5c00329",
+      "sha256": "04203bb19b5a0d317e5ad26dc4f26f28f3a642f7d6e5900c1d2045aa07b7d29f",
+      "evidence": "Experimental CID MS/MS of purchased phytochemical reference standards, joined by normalized exact source name to Table S2 and corroborated with Table S1 purchase data by full InChIKey."
+    }
+  },
+  "source_precedence": [
+    "CIeaD"
+  ],
+  "source_screening": {
+    "CIeaD": {
+      "eligible_provenance": 3301,
+      "usable_scans": 3301,
+      "distinct_usable_keys": 1868
+    }
+  },
+  "rdkit": "2026.03.3",
+  "selection": "Keep all standard labels missing from official canonical CASMI train and three exact reference files, with first source by fixed input order, then first accession by string per supported polarity, with a numeric positive experimental precursor within 50 ppm of the assigned ion and at least one fragment below precursor minus 1.5 Da. No model results or candidate catalogs were used.",
+  "train_census": {
+    "distinct_smiles": 277566,
+    "exact_smiles_matches": 4,
+    "same_raw_confirmed": 1613,
+    "formula_pass": 8749,
+    "invalid_smiles": 0,
+    "failed_metric_keys": 0,
+    "file_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  },
+  "reference_file_sha256": {
+    "ext_meta.parquet": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+    "spectra.parquet": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+    "external_reference_spectra/external_delta.parquet": "e75558832935f28e85a5419022c4cfba4d0d4b49f1063544c317c8ae61c2ac41"
+  },
+  "molecules": 200,
+  "spectra": 312,
+  "reference_scope": "train-absent labels",
+  "canonical_source_labels": 1868,
+  "in_train": 1620,
+  "in_reference": 48,
+  "panel_by_source": {
+    "CIeaD": 200
+  },
+  "files": {
+    "labels.json": "9802e3c7a95a01c7f98d35bee9183238dbefc176be9b53dc0b2f977eae4564cd",
+    "scans.jsonl": "43d344d27cc681d386e04eebcb78a462303d23adf3d97afcfe7ff822d0a535a7",
+    "overlap_census.json": "2041233c6d3be2a2917ea053d9ecb6badfcac2fbc18b07641094cdbbcfdde34d",
+    "blind/casmi_blind_panel.parquet": "2a6c9a257aae0d1f91dc4d1a6b1d63c7b6a5b70bd1975c226733168a286cb67e",
+    "blind/blind_manifest.json": "4ce49cefb69fa849c6843cbb4efc8d36ed51e9f66dab9e692b176f4bc2f3d0ed"
+  },
+  "prior_frozen_labels_sha256": {
+    "panel": "270600f66c7e1975c131f2623f971d26db5c059b7742f727e46d1e583260ac54",
+    "reserve_shortlist": "a4352c8f56532c327fad9cd716dfd63e8a87d53891ccffd6f8a16af5782e5284"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "part_id": 3,
+  "num_parts": 4,
+  "input_file": "part_3_of_4.parquet",
+  "input_rows": 634902,
+  "max_molecules": 0,
+  "upstream_commit": "708148c2a8eb0c32120644436fefd2fe90cd2214",
+  "parent_policy": "inchikey14_grouped_2d_graph_cached_provided_normalized_smiles",
+  "max_peaks": 20,
+  "ppm_tolerance": 20.0,
+  "max_tree_depth": 3,
+  "max_broken_bonds": 6,
+  "mz_column": "ms2_mzs",
+  "intensity_column": "ms2_normalized_intensities",
+  "status": "completed_with_non_ok_rows",
+  "workers_used": 8,
+  "mp_context": "fork",
+  "source_rows_recorded": 634902,
+  "molecule_groups_processed": 68953,
+  "row_status_counts": {
+    "no_tree": 33958,
+    "no_usable_peaks": 2925,
+    "ok": 487805,
+    "unsupported_adduct": 110214
+  },
+  "rows_with_unknown_ce": 85837,
+  "annotation_entries": 694240,
+  "generation_worker_seconds": 14051.428,
+  "matching_worker_seconds": 1028.363,
+  "magma_stage_wall_seconds": 530.306,
+  "invocation_wall_seconds": 534.934,
+  "throughput_molecules_per_second": 130.0248,
+  "throughput_spectra_per_second": 1197.2361,
+  "extract_info": {
+    "mode": "shard",
+    "part_id": 3,
+    "num_parts": 4,
+    "part_molecules": 68953,
+    "part_spectra": 634902,
+    "total_train_rows": 2539608,
+    "total_unique_inchikey14_groups": 275810,
+    "part_rows_all_shards": [
+      634902,
+      634902,
+      634902,
+      634902
+    ],
+    "part_molecules_all_shards": [
+      68952,
+      68952,
+      68953,
+      68953
+    ],
+    "output_part_path": "/content/magma_part_3/part_3_of_4.parquet",
+    "extract_seconds": 10.752
+  },
+  "equivalence_check": null,
+  "checkpoints_published": 1,
+  "output_format": "GLACIER JSON HDF5: fragment atom masks plus raw_spec",
+  "full_dataset_projection": {
+    "total_unique_inchikey14_molecules": 275810,
+    "total_train_spectra": 2539608,
+    "estimated_single_8core_instance_hours": 0.59,
+    "estimated_4x_8core_parallel_instances_hours": 0.15,
+    "estimated_4x_8core_parallel_instances_minutes": 8.8
+  }
+}

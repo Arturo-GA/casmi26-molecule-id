@@ -1,0 +1,150 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+EXTERNAL BLIND PANEL 860983350c1a2b262e313877a8025d6324150d16619f26151845f350d9d04571 51 51
+8 modules and the pinned pipeline source ready (0.37 MB)
+Fragment source: eeacdcf0afb1
+BUNDLE FALLBACK candidates 1
+â¶ Official RDKit wheel
+Official-metric RDKit: 2026.03.3
+  done in 4 s
+OURS BUNDLE READY: ['config.json', 'config_used.json', 'features.py', 'final_model.pt', 'model.py'] from /kaggle/input/notebooks/popwenman/casmi26-scorer-train-v80/casmi_spectrum_model_ours_v80
+â¶ Public 0.465 pipeline
+  â    0.5 min   Documentation prior table                       3 s
+  â    0.5 min   Natural-product panel                           2 s
+  â    0.5 min   Natural-product knowledge table                 1 s
+  â    1.1 min   Datasets, priors and wheels                    33 s
+      engine lists 51 875s
+      engine lists 51 884s
+  â   15.8 min   Engine 2 Â· two rankers                        884 s
+      pubchem lists 51 1442s
+  â   24.6 min   PubChem channel                               524 s
+  â   26.2 min   Engine 1 Â· library, pool, spectrum cache       98 s
+  â   26.7 min   Engine 1 Â· models and rankers                  29 s
+      errors 0 | popularity re-ranked lists 50
+  â   29.4 min   Engine 1 Â· candidate lists                    161 s
+  â   40.1 min   GLACIER + ICEBERG forward models              647 s
+      merge stats {'untouched': 0, 'gentle': 49, 'aggressive': 2, 'no_pc': 0, 'promoted': 16}
+  â   41.6 min   Two-engine fusion                              85 s
+  â   43.0 min   Metric audit and safe tail                     87 s
+  â   45.6 min   Metric-identity fusion                        157 s
+  â   45.7 min   Fragment score gap                              2 s
+  â   49.0 min   Window-40 overlay                             200 s
+      RANK2_OVERLAY {"control_sha256": "123cec117f39ab847bbf9a009802eaecee2ebff7d202d7233136d9e38ff6ba25", "rows": 51, "inserted": 39, "status": "ok", "submission_sha256": "ff3419ed93225
+  â   49.8 min   Execution receipt                              49 s
+      EXPORTED FROZEN FINAL25 1275 candidate rows
+  done in 51.9 min
+â¶ Neural scorer Â· final lists
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (1275, 20) final_model.pt
+  done in 1.6 min
+â¶ Neural scorer Â· final lists
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (1275, 20) final_model.pt
+  done in 1.5 min
+ENSEMBLE primary neural = 0.5*z(public) + 0.5*z(ours)
+â¶ Outside candidates Â· collect
+      OUTSIDERS 968 candidates for 51 molecules {"fusion_overflow": 525, "pubchem": 393, "engine2": 27, "main_tail": 23} 57s
+  done in 58 s
+â¶ Neural scorer Â· outside candidates
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (968, 14) final_model.pt
+  done in 43 s
+â¶ Neural scorer Â· outside candidates (public)
+      NEURAL input failures kept at baseline: 0
+      NEURAL FEATURES (968, 14) final_model.pt
+  done in 42 s
+ENSEMBLE outsider neural = 0.5*z(public) + 0.5*z(ours)
+V1 rebuilt exactly: the new code reproduces the public 0.466 file row for row.
+Exact V2 control: 34da4513f673b606
+PARALLAX 40 / 51 elapsed 2.6 s
+PARALLAX REPORT {"control_sha256": "34da4513f673b60656a184f749c242bd4b1f4c5a89106e2e497b92f55278227d", "submission_sha256": "34da4513f673b60656a184f749c242bd4b1f4c5a89106e2e497b92f55278227d", "rows": 51, "changed_rows": 0, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 0, "time_budget_exceeded": false, "elapsed_seconds": 2.71, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+SUBMISSION READY: /kaggle/working/submission.csv rows 51 control CUSTOM
+EXPERIMENT: {"control_sha256": "34da4513f673b60656a184f749c242bd4b1f4c5a89106e2e497b92f55278227d", "submission_sha256": "34da4513f673b60656a184f749c242bd4b1f4c5a89106e2e497b92f55278227d", "rows": 51, "changed_rows": 0, "top1_changed": 0, "tail_changed": 0, "adjacent_swaps": 0, "time_budget_exceeded": false, "elapsed_seconds": 2.71, "outcome": "experimental_unvalidated", "baseline": "V2_0.468_user_reported"}
+Public provenance-aware reranker: /kaggle/working/parallax_public_provenance.py
+SUBMISSION READY: /kaggle/working/submission.csv molecules 51 provenance {'status': 'disabled in this experiment'}
+V8 MASS | mass prior {"status": "on", "molecules": 51, "candidates": 1275, "penalised": 174, "beyond_5ppm": 103, "lists_touched": 33}
+Documentation Prior: loaded 710701 pool records from pool_popularity.csv
+Final layer: dedup reclaimed 0, outsider fills 0, LOTUS fills 0, old leader pinned 0, library-hit molecules 1
+Documentation Prior: reordered secondary ranks in 51 / 51 rows.
+SUBMISSION READY: /kaggle/working/submission.csv molecules 51 MERGE {"status": "applied", "rows": 51, "merged": 51, "leader_moves": 0, "ranks_reordered": 51, "dedup_swaps": 0, "outsider_fills": 0, "lotus_fills": 0, "old_leader_pinned": 0, "lib_hit_molecules": 1, "skipped": {}, "skipped_leader_moves": 0, "output_equals_custom": false, "output_sha256": "5019881a751137cbb386be1966e87dd03de94785a05679f7a6f1d76f3a5c7e5e"} | V8 mass lead: {"status": "ran", "leader_moves": 3}
+[n1c-omni] molecules 51, spectra 51, connected 14, edges 9, changed 14, top1_changed 1, mass_guarded 0 in 4.7s
+[n1c-dl1] {'status': 'applied', 'enabled': True, 'with_spectra': 51, 'with_neighbours': 14, 'with_library_anchors': 19, 'raw_library_edges': 229, 'changed_lists': 24, 'top1_changed': 0, 'elapsed_s': 265.82}
+[dual-sync] consensus molecules=0, adjusted=0, demoted=0 in 0.1s
+[apex-extlib] Loading Source A from /kaggle/input/datasets/taeyangg4/casmi26-extlib-gnps-full/ext_meta.parquet...
+[apex-extlib] compliance (rule 750330): excluded_rows=117 matched_rows_from_excluded=0
+[apex-extlib] Loaded 198464 reference spectra from Source A.
+[apex-extlib] Loading Source B (MassBank harmonized) from /kaggle/input/datasets/samartalwar/casmi-2026-spectral-library-massbankharmonized/spectra.parquet...
+[apex-extlib] Total references after Source B: 322624 spectra.
+[apex-extlib] SUCCESS: 0 library matches (TAU=0.8, TIER2=0.72, K=4, mass_rejected=0), 0 Rank-1 promotions, 0/1 Tier-2 Rank-2 hedges applied in 69.4s.
+Stage 7 Adduct-Aware ExtLib2 + CES-FSE + TAP-SV active. Verified final submission rows: 51
+[p5tail] {"status": "applied", "rdkit": "2026.03.3", "selftest": "passed", "rerun": {"molecules": 51, "new_rows": 474, "parents_changed": 43, "n_err": 0, "is_rerun": true, "dev": "cuda", "wall_s": 403.7, "timings": {"2": 0.0, "3": 2.0, "4": 0.0, "5": 0.3, "6": 0.6, "9": 0.2, "12": 2.4, "14": 0.0, "16": 0.1, "18": 0.2, "20": 0.1, "21": 0.0, "22": 0.0, "23": 0.0, "24": 0.0, "25": 0.0, "26": 7.4, "27": 0.2, "29": 0.0, "30": 0.0, "31": 0.0, "33": 0.0, "35": 0.0, "36": 93.5, "37": 10.8, "38": 0.0, "39": 283.7}}, "counts": {"molecules": 51, "with_rerun": 51, "new_rows": 474, "parents_changed": 43, "molecules_changed": 23, "inserted": 171, "inserted_rank3": 2, "inserted_rank4_10": 36, "inserted_rank11_25": 133, "max_inserted": 19, "identities": 1080}, "total_s": 487.7, "exception": null}
+[fr3to25] {"status": "applied", "w": 3.0, "keep": 2, "n_models": 1, "counts": {"feature_errors": 0, "scored": 51, "changed": 51, "moved_candidates": 942, "rank3_changed": 24, "seconds": 31.2}, "dry_counts": null, "total_s": 41.0, "exception": null}
+[aprior] {"version": "1.0.1", "status": "applied", "lam": 0.5, "gamma": 1.5, "keep1": true, "n_train": 60000, "train_molecules": 60000, "label_rates": [0.932, 0.367, 0.057, 0.049], "engine": "lightgbm", "train_s": 111.9, "molecules": 51, "scored": 51, "changed_lists": 51, "top1_changed": 0, "elapsed_s": 114.4}
+[uniq] {"version": "1.1.1", "status": "applied", "tau_own": 0.6, "delta": 0.05, "sink": true, "tau_sink": 0.85, "delta_sink": 0.1, "min_match": 4, "cap_s": 1800.0, "molecules": 51, "with_spectra": 51, "leaders": 51, "leaders_with_references": 9, "read_s": 30.7, "duplicate_structures": 0, "duplicate_claimants": 0, "with_references": 0, "decided": 0, "demoted": 0, "sunk": 0, "rounds": 1, "decided_fp": 0, "demoted_fp": 0, "no_evidence": 0, "changed_lists": 0, "top1_changed": 0, "pairs_scored": 9, "elapsed_s": 30.66}
+[npx] {"version": "1.0.0", "status": "applied", "lam": 0.35, "rank1": true, "train": 50000, "auc_holdout": 0.9999, "np_examples": 250, "np_examples_median_p": 1.0, "np_examples_share_p_gt_0_5": 0.924, "engine": "lightgbm", "train_s": 92.3, "gate_ok": true, "table_keys": 483105, "molecules": 51, "changed_lists": 15, "top1_changed": 0, "scored": 1275, "unscored": 0, "elapsed_s": 95.5}
+[npf] {"version": "1.0.0", "status": "applied", "lam": 0.35, "families": ["Terpenoids", "Shikimates and Phenylpropanoids", "Alkaloids", "Polyketides", "Amino acids and Peptides", "Fatty acids", "Carbohydrates"], "ln_ratio": {"Terpenoids": -0.612, "Shikimates and Phenylpropanoids": 0.441, "Alkaloids": 0.666, "Polyketides": -0.444, "Amino acids and Peptides": -0.094, "Fatty acids": -0.3, "Carbohydrates": 0.832}, "examples_with_family": 204, "example_mix": {"Shikimates and Phenylpropanoids": 63, "Alkaloids": 59, "Terpenoids": 41, "Polyketides": 17, "Amino acids and Peptides": 11, "Fatty acids": 8, "Carbohydrates": 5}, "holdout_acc": 0.959, "train": 27000, "train_s": 75.4, "gate_ok": true, "molecules": 51, "changed_lists": 43, "scored": 1224, "from_table": 419, "elapsed_s": 77.5}
+[e180x] {"version": "1.0.1", "status": "applied", "use_tier_b": true, "e180": 182941, "other": 95157, "natural": 483364, "tier_a": 182895, "tier_b": 66525, "tables": ["pool_meta", "natural_products"], "sets_s": 1.8, "lead_a": 0, "top5_a": 0, "top5_b": 1, "flagged_a": 3, "flagged_b": 28, "unkeyed": 0, "molecules": 51, "changed_lists": 19, "top1_changed": 0, "elapsed_s": 2.7}
+Primary MRR@25: 0.6594 | Uncond blend: 0.6717 (248/219) | Gated(0.2): 0.6740 (126/75)
+[analog] library 1,222,450 spectra / 94,550 structures in 75s
+[analog] ['fpnet logits 51 molecules on cuda']
+[analog] dumped candidates for 24 molecules in 129s
+[vt] scorers [['/kaggle/input/datasets/bgunshui/casmi26-scorer-v2-model/final_model.pt', 0.125], ['/kaggle/input/datasets/ishankarnick/casmi-scorer-x1full/final_model.pt', 0.375], ['/kaggle/working/ours_bundle/final_model.pt', 0.15]]
+[vt] prior /kaggle/input/datasets/ishankarnick/casmi26-vtlp/vt_lp_e1.npy
+[vt] parent spectra {'w': 1.0, 'minm': 4, 'gate': False, 'pid': '/kaggle/input/datasets/ishankarnick/casmi26-vtpid/vt_pid.npy', 'train': '/kaggle/working/private_panel/train.parquet'}
+[vt] session 1.34 h, overlay budget 6000 s
+[vt] logits for 51 molecules 19s on cpu
+[vt] parent spectra: 51/51 molecules with a query spectrum, 40601 parents in the windows, 4719 with a library spectrum, 6270 consensus spectra, w 1.0, 51s
+[vt]   virtual tier 25/51 380s
+[vt]   virtual tier 50/51 708s
+[vt]   virtual tier 51/51 713s
+[vt] parent-spectrum evidence non-zero for 37/51 molecules, on the first candidate for 14
+[vt] neural rerank 51/51 molecules, top-1 changed 30, 3 scorers, 2s on cpu
+[vt] vt_runner done 51 failed 0 window median 2847 mean 3549 max 10945 715s
+[vt] stratum notrestpos: 0 of 51 molecules
+VT OVERLAY {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 1, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True} molecules 51/51 merge failures 0 changed 0 | window median 2847 max 10945 | first insert at rank 1: 0, 2-5: 0, 6+: 0, none: 0 | 742s
+[agree] {'outside': 24, 'seconds': 0}
+[snapshot] submission_pre_overlay.csv written
+[ice     0.1s] stubbed (absent) modules: ['pygmtools']
+[ice    13.1s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache
+[ice    13.5s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True)
+/kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/src/ms_pred/nn_utils/nn_utils.py:1155: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  adj = torch.sparse_coo_tensor(indices=torch.stack((row, col)), values=value, size=(N, N))
+[ice   127.9s] chunk: 43 mols 3045 jobs 107.2s (43/51 covered mols scored)
+[ice   147.8s] chunk: 8 mols 567 jobs 19.3s (51/51 covered mols scored)
+[ice   147.8s] status ok {'n_mols': 51, 'n_mols_covered': 51, 'n_mols_scored': 51, 'n_cands': 1204, 'n_scored': 1204}
+
+{'status': 'ok', 'n_mols': 51, 'n_mols_covered': 51, 'n_mols_scored': 51, 'n_cands': 1204, 'n_scored': 1204, 'seconds': 147.83, 'pred_per_s': 28.68, 'device': 'cuda', 'rdkit': '2025.03.6', 'max_mem_gb': 5.04}
+[gl     0.1s] site ready (marker matches): /kaggle/working/ice_site
+[gl     0.2s] stubbed (absent) modules: ['pygmtools']
+[gl    13.8s] GLACIER loaded: 15,108,154 params 
+[gl    13.8s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu130, numba True, threads 2)
+/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py:531: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(
+[gl    62.3s] chunk: 43 mols 3045 jobs 43.7s (43/51 covered mols scored)
+[gl    69.2s] chunk: 8 mols 567 jobs 6.7s (51/51 covered mols scored)
+[gl    69.2s] status ok {'n_mols': 51, 'n_mols_covered': 51, 'n_mols_scored': 51, 'n_cands': 1204, 'n_scored': 1204}
+
+{'status': 'ok', 'n_mols': 51, 'n_mols_covered': 51, 'n_mols_scored': 51, 'n_cands': 1204, 'n_scored': 1204, 'seconds': 69.21, 'pred_per_s': 72.56, 'device': 'cuda', 'rdkit': '2025.03.6', 'max_mem_gb': 0.44}
+[e160_0524_strat_k1_6p_h1n1] {"tag": "e160_0524_strat_k1_6p_h1n1", "status": "applied", "is_rerun": true, "w_spec_fc": 0.0, "vanilla_fc": true, "strat_0524": true, "force_lock_r1": false, "step6_keep1": true, "pos_lams": [0.25, 0.25, 0.22, 0.1, 0.1, 0.08], "neg_lams": [0.48, 0.22, 0.16, 0.14], "gl_policy": "H1N1", "n_total": 51, "n_lib_protected": 0, "n_v10_scored": 51, "n_v9_scored": 51, "n_cp_scored": 51, "n_v11_scored": 51, "n_virt_imputed": 0, "fc_changed": 51, "fc_r1_moved": 5, "n_ice_scored": 51, "n_gl_scored": 51, "n_5p_reranked": 49, "n_5p_r1_moved": 0, "n_pos_fused": 51, "n_neg_fused": 0, "errors": 0, "session_left_s": 25664.8, "n_v10_seeds": 2, "n_v11_seeds": 2, "gl_h1n1": {"h_only": 0, "na_dropped": 0, "proxy_mols": 0, "proxy_spectra": 0}, "an2": {"eligible": 4, "chosen": 2, "inserted": 1, "moved": 1, "already_top": 0, "no_smiles": 0, "error": 0, "live": true}, "elapsed_s": 400.22}
+[strat] applied: {"group": "weak", "snapshot": "submission_pre_overlay.csv", "molecules": 51, "weak": 51, "picked": 51, "changed": 51, "rank1_changed": 5, "missing": 0, "seconds": 0.0}
+[c2a] NO CHANGE (list kept): arm a: no molecule fired
+{'tag': '1202-casmi-exact-v66ag-376615142', 'rows': 51, 'analog_rows': 24, 'sha256': '76244242be38d5905d0815e58568756efe1fd0c0d7de1c2074fa07215c64840e'}
+EXTERNAL REPLAY COMPLETE 51 0 76244242be38d5905d0815e58568756efe1fd0c0d7de1c2074fa07215c64840e
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 1173084 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 1893473 bytes to __results__.html

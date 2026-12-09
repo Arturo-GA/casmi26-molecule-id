@@ -1,0 +1,71 @@
+{
+  "sources": {
+    "nihnp": {
+      "url": "https://zenodo.org/records/21105617",
+      "sha256": "c6fd05e4d1a16eb2ee43ac8438ba3282da83ee8c34cde38ecd0b7042d4447017",
+      "evidence": "Authentic reference standard from the NIH NPAC ACONN natural-product collection."
+    },
+    "tuebingen": {
+      "url": "https://library.gnps2.org/api/libraries/TUEBINGEN-NATURAL-PRODUCT-COLLECTION/mgf",
+      "sha256": "8487f1a7a2310216e58b83809381436406c926d7d06be433ed1082ab458be48c",
+      "evidence": "Authentic reference standard from the Tübingen natural-product collection."
+    }
+  },
+  "source_precedence": [
+    "nihnp",
+    "tuebingen"
+  ],
+  "source_screening": {
+    "nihnp": {
+      "eligible_provenance": 17697,
+      "not_train_absent_in_prior_census": 9151,
+      "unsupported_adduct": 8524,
+      "usable_scans": 22,
+      "distinct_usable_keys": 6
+    },
+    "tuebingen": {
+      "eligible_provenance": 839,
+      "not_train_absent_in_prior_census": 484,
+      "unsupported_adduct": 347,
+      "usable_scans": 8,
+      "distinct_usable_keys": 4
+    }
+  },
+  "rdkit": "2026.03.3",
+  "selection": "Keep all standard labels missing from official canonical CASMI train and three exact reference files, with first source by fixed input order, then first accession by string per supported polarity, with a numeric positive experimental precursor within 50 ppm of the assigned ion and at least one fragment below precursor minus 1.5 Da. No model results or candidate catalogs were used.",
+  "train_census": {
+    "distinct_smiles": 277566,
+    "exact_smiles_matches": 0,
+    "formula_pass": 305,
+    "invalid_smiles": 0,
+    "failed_metric_keys": 0,
+    "file_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  },
+  "reference_file_sha256": {
+    "ext_meta.parquet": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+    "spectra.parquet": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+    "external_reference_spectra/external_delta.parquet": "e75558832935f28e85a5419022c4cfba4d0d4b49f1063544c317c8ae61c2ac41"
+  },
+  "molecules": 4,
+  "spectra": 7,
+  "reference_scope": "train-absent labels",
+  "canonical_source_labels": 10,
+  "in_train": 0,
+  "in_reference": 6,
+  "panel_by_source": {
+    "nihnp": 1,
+    "tuebingen": 3
+  },
+  "files": {
+    "labels.json": "a4352c8f56532c327fad9cd716dfd63e8a87d53891ccffd6f8a16af5782e5284",
+    "scans.jsonl": "41597a7bbeb1c56c4999c8eac09f57b8a22a731df57be864ff8ddb41bc6cef5b",
+    "overlap_census.json": "1a3edec571f9b0eff04bff2ba28793f4af7b7fcae41858b8bacac76b2f1f8164",
+    "blind/casmi_blind_panel.parquet": "e3cba928ab071d6a33045235ebafab3597fab32d31257dd80c36831bd4decea1",
+    "blind/blind_manifest.json": "c4bcb1e7888d356f9f045fc3d6140a4eea24e243b47f6496cb4b58ed74bd2c44"
+  },
+  "prior_frozen_labels_sha256": "270600f66c7e1975c131f2623f971d26db5c059b7742f727e46d1e583260ac54",
+  "previous_train_census_sha256": {
+    "train_overlap.parquet": "5c8f65cd1511293a217d8149aafa7ae4ed5a09ed669d97ac1bc92bbd17b8da4f",
+    "tuebingen_train_overlap.parquet": "73db4437959cdabe9a5f4670c4214e483378f77312821fad550be98e384a4bde"
+  }
+}

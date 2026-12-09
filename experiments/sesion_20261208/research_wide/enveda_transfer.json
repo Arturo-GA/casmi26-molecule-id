@@ -1,0 +1,335 @@
+{
+  "public_source": {
+    "relative_path": "data/train.parquet",
+    "file_bytes": 3033286496,
+    "ingest_lib": "enveda-np-examples",
+    "rdkit": "2026.03.3",
+    "natural_product_class_map_sha256": "6ccb833e47d88715fca1d614b05cae92fa333fa388ae1d64226f2695a62081aa"
+  },
+  "enveda": {
+    "molecules": 250,
+    "spectra": 1184,
+    "instrument_spectra": {
+      "timsTOF": 1184
+    },
+    "adduct_spectra": {
+      "[M+H]+": 569,
+      "[M-H]-": 276,
+      "[M+CH2O2-H]-": 105,
+      "[M+NH4]+": 98,
+      "[M+Na]+": 80,
+      "[M-H2O+H]+": 24,
+      "[M+K]+": 16,
+      "[M-2H2O+H]+": 8,
+      "[M+Cl]-": 7,
+      "[M-H2O-H]-": 1
+    },
+    "adduct_query_counts": {
+      "[M-H]-": 122,
+      "[M+Cl]-": 5,
+      "[M+H]+": 210,
+      "[M+Na]+": 60,
+      "[M-H2O+H]+": 22,
+      "[M+K]+": 16,
+      "[M+CH2O2-H]-": 40,
+      "[M+NH4]+": 36,
+      "[M-2H2O+H]+": 7,
+      "[M-H2O-H]-": 1
+    },
+    "protonated_and_deprotonated": 98,
+    "median_spectra_per_identity": 4.0,
+    "median_peaks_all_views": 151.0,
+    "median_neutral_target": 354.19477847692997,
+    "spectra_with_harmonized_energy": 1184,
+    "spectra_with_multiple_harmonized_energies": 411,
+    "harmonized_energy_range_ev": [
+      0.0,
+      80.0
+    ],
+    "original_energy_units": {
+      "eV": 1184
+    },
+    "original_numeric_range_without_conversion": [
+      0.0,
+      80.0
+    ],
+    "chemical_pathways": {
+      "Shikimates and Phenylpropanoids": 63,
+      "Alkaloids": 59,
+      "Sin anotaci\u00f3n de v\u00eda": 45,
+      "Terpenoids": 41,
+      "Polyketides": 17,
+      "Amino acids and Peptides": 12,
+      "Fatty acids": 8,
+      "Carbohydrates": 5
+    }
+  },
+  "same_raw_connectivity_in_other_train_sources": {
+    "identities": 250,
+    "spectra": 55599,
+    "libraries": {
+      "riken": 26464,
+      "gnps": 10263,
+      "massbank": 6505,
+      "mona": 5276,
+      "pluskal_ms2": 4470,
+      "msdial": 2393,
+      "drug_plus": 145,
+      "masaryk": 83
+    }
+  },
+  "panels": {
+    "rypar": {
+      "profile": {
+        "molecules": 43,
+        "spectra": 80,
+        "instrument_spectra": {
+          "Orbitrap IQ-X (FSN50175), Thermo Scientific; LC-ESI-ITFT": 80
+        },
+        "adduct_spectra": {
+          "[M-H]-": 42,
+          "[M+H]+": 38
+        },
+        "adduct_query_counts": {
+          "[M+H]+": 38,
+          "[M-H]-": 42
+        },
+        "protonated_and_deprotonated": 37,
+        "median_spectra_per_identity": 2.0,
+        "median_peaks_all_views": 4.0,
+        "median_neutral_target": 450.16785,
+        "spectra_with_harmonized_energy": 0,
+        "spectra_with_multiple_harmonized_energies": 0,
+        "harmonized_energy_range_ev": null,
+        "original_energy_units": {
+          "undocumented": 80
+        },
+        "original_numeric_range_without_conversion": [
+          10.0,
+          20.0
+        ]
+      },
+      "chemical_pathways": {
+        "Sin anotaci\u00f3n de v\u00eda": 23,
+        "Shikimates and Phenylpropanoids": 20
+      },
+      "enveda_support_overlap": {
+        "without_instrument": 7,
+        "with_instrument": 0,
+        "strata": {
+          "[M+H]+": {
+            "external_scans": 38,
+            "external_peak_quantile_range": [
+              2.0,
+              12.300000000000004
+            ],
+            "external_neutral_measured_range": [
+              310.08412354782,
+              558.13142354782
+            ],
+            "enveda_molecules_mass_adduct_peaks": 2,
+            "enveda_molecules_also_same_instrument_family": 0
+          },
+          "[M-H]-": {
+            "external_scans": 42,
+            "external_peak_quantile_range": [
+              2.0,
+              10.0
+            ],
+            "external_neutral_measured_range": [
+              310.08407645218,
+              624.20537645218
+            ],
+            "enveda_molecules_mass_adduct_peaks": 6,
+            "enveda_molecules_also_same_instrument_family": 0
+          }
+        }
+      },
+      "peak_range_sensitivity": {
+        "5\u201395": {
+          "without_instrument": 9,
+          "with_instrument": 0
+        },
+        "25\u201375": {
+          "without_instrument": 2,
+          "with_instrument": 0
+        }
+      },
+      "chemical_pathways_of_shared_enveda": {},
+      "source": {
+        "rypar": 43
+      }
+    },
+    "ciead": {
+      "profile": {
+        "molecules": 200,
+        "spectra": 312,
+        "instrument_spectra": {
+          "QTOF": 312
+        },
+        "adduct_spectra": {
+          "[M+H]+": 190,
+          "[M-H]-": 122
+        },
+        "adduct_query_counts": {
+          "[M+H]+": 190,
+          "[M-H]-": 122
+        },
+        "protonated_and_deprotonated": 112,
+        "median_spectra_per_identity": 2.0,
+        "median_peaks_all_views": 250.0,
+        "median_neutral_target": 295.23494677391,
+        "spectra_with_harmonized_energy": 0,
+        "spectra_with_multiple_harmonized_energies": 0,
+        "harmonized_energy_range_ev": null,
+        "original_energy_units": {
+          "undocumented": 312
+        },
+        "original_numeric_range_without_conversion": [
+          -40.0,
+          40.0
+        ]
+      },
+      "chemical_pathways": {
+        "Sin anotaci\u00f3n de v\u00eda": 51,
+        "Terpenoids": 50,
+        "Shikimates and Phenylpropanoids": 50,
+        "Polyketides": 20,
+        "Alkaloids": 18,
+        "Fatty acids": 6,
+        "Carbohydrates": 2,
+        "Amino acids and Peptides": 2,
+        "Polyketides | Shikimates and Phenylpropanoids": 1
+      },
+      "enveda_support_overlap": {
+        "without_instrument": 220,
+        "with_instrument": 0,
+        "strata": {
+          "[M+H]+": {
+            "external_scans": 190,
+            "external_peak_quantile_range": [
+              38.0,
+              1138.3
+            ],
+            "external_neutral_measured_range": [
+              95.03711354782001,
+              788.20112354782
+            ],
+            "enveda_molecules_mass_adduct_peaks": 195,
+            "enveda_molecules_also_same_instrument_family": 0
+          },
+          "[M-H]-": {
+            "external_scans": 122,
+            "external_peak_quantile_range": [
+              32.1,
+              4199.2
+            ],
+            "external_neutral_measured_range": [
+              95.03711645217999,
+              788.20112645218
+            ],
+            "enveda_molecules_mass_adduct_peaks": 98,
+            "enveda_molecules_also_same_instrument_family": 0
+          }
+        }
+      },
+      "peak_range_sensitivity": {
+        "5\u201395": {
+          "without_instrument": 222,
+          "with_instrument": 0
+        },
+        "25\u201375": {
+          "without_instrument": 177,
+          "with_instrument": 0
+        }
+      },
+      "chemical_pathways_of_shared_enveda": {},
+      "source": {
+        "CIeaD": 200
+      }
+    },
+    "myco": {
+      "profile": {
+        "molecules": 51,
+        "spectra": 51,
+        "instrument_spectra": {
+          "timsTOF Pro, Bruker Daltonics": 51
+        },
+        "adduct_spectra": {
+          "[M+H]+": 51
+        },
+        "adduct_query_counts": {
+          "[M+H]+": 51
+        },
+        "protonated_and_deprotonated": 0,
+        "median_spectra_per_identity": 1.0,
+        "median_peaks_all_views": 70.0,
+        "median_neutral_target": 432.25119354782,
+        "spectra_with_harmonized_energy": 0,
+        "spectra_with_multiple_harmonized_energies": 0,
+        "harmonized_energy_range_ev": null,
+        "original_energy_units": {
+          "undocumented": 51
+        },
+        "original_numeric_range_without_conversion": [
+          30.0,
+          46.2
+        ]
+      },
+      "chemical_pathways": {
+        "Polyketides": 19,
+        "Terpenoids": 15,
+        "Alkaloids": 6,
+        "Shikimates and Phenylpropanoids": 5,
+        "Amino acids and Peptides": 4,
+        "Sin anotaci\u00f3n de v\u00eda": 2
+      },
+      "enveda_support_overlap": {
+        "without_instrument": 93,
+        "with_instrument": 93,
+        "strata": {
+          "[M+H]+": {
+            "external_scans": 51,
+            "external_peak_quantile_range": [
+              10.0,
+              198.0
+            ],
+            "external_neutral_measured_range": [
+              184.07356354782,
+              926.40887354782
+            ],
+            "enveda_molecules_mass_adduct_peaks": 93,
+            "enveda_molecules_also_same_instrument_family": 93
+          }
+        }
+      },
+      "peak_range_sensitivity": {
+        "5\u201395": {
+          "without_instrument": 115,
+          "with_instrument": 115
+        },
+        "25\u201375": {
+          "without_instrument": 63,
+          "with_instrument": 63
+        }
+      },
+      "chemical_pathways_of_shared_enveda": {
+        "Shikimates and Phenylpropanoids": 28,
+        "Alkaloids": 23,
+        "Sin anotaci\u00f3n de v\u00eda": 14,
+        "Polyketides": 8,
+        "Terpenoids": 8,
+        "Fatty acids": 6,
+        "Amino acids and Peptides": 4,
+        "Carbohydrates": 2
+      },
+      "source": {
+        "MycoMSBase": 51
+      }
+    }
+  },
+  "any_panel_overlap": {
+    "without_instrument": 223,
+    "with_instrument": 93
+  }
+}

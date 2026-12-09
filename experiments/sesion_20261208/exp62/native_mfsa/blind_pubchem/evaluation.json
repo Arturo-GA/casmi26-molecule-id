@@ -1,0 +1,6177 @@
+{
+  "freeze_sha256": "8bdbd8c628989962b082e0587f933ba27b65a7f8f59524fd011c5b445afa2521",
+  "tail_freeze_sha256": "0f736391e8fd32dd53bddc9dad035f3474bce3ff4c7bec6b5f7fdbeccf285952",
+  "scope": "post-hoc catalogue-availability sensitivity on a different ranker from .531",
+  "summary": {
+    "core_pubchem": {
+      "n": 40,
+      "available": 36,
+      "formula_agreement": 32,
+      "baseline_omissions": 13,
+      "base_top1": 6,
+      "base_top25": 27,
+      "base_mrr": 0.24850458895679484,
+      "full_catalogue_truth": 40,
+      "arms": {
+        "real_consensus": {
+          "changed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "rescued_names": [],
+          "lost_names": [],
+          "loss_details": [],
+          "delta_mrr": 0.0
+        },
+        "real_consensus_formula_guard": {
+          "changed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "rescued_names": [],
+          "lost_names": [],
+          "loss_details": [],
+          "delta_mrr": 0.0
+        },
+        "real_atlas_alone": {
+          "changed": 36,
+          "rescued": 4,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E",
+            "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+            "pimelea factor P2",
+            "gniditrin"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.003
+        },
+        "real_atlas_tail": {
+          "changed": 21,
+          "rescued": 6,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E",
+            "daphnepedunin C",
+            "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+            "wikstroelide H ",
+            "pimelea factor P2",
+            "gniditrin"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.005389492753623188
+        },
+        "real_atlas_tail_formula_guard": {
+          "changed": 18,
+          "rescued": 5,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E",
+            "daphnepedunin C",
+            "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+            "wikstroelide H ",
+            "gniditrin"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.004302536231884058
+        },
+        "donor_consensus": {
+          "changed": 8,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.0
+        },
+        "donor_consensus_formula_guard": {
+          "changed": 8,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.0
+        },
+        "donor_atlas_alone": {
+          "changed": 35,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.0
+        },
+        "donor_atlas_tail": {
+          "changed": 26,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 8.695652173913039e-05
+        },
+        "donor_atlas_tail_formula_guard": {
+          "changed": 23,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 8.695652173913039e-05
+        }
+      },
+      "cohorts": {
+        "pilot": {
+          "n": 8,
+          "available": 8,
+          "formula_agreement": 7,
+          "baseline_omissions": 5,
+          "base_top1": 0,
+          "base_top25": 3,
+          "base_mrr": 0.046043417366946775,
+          "full_catalogue_truth": 8,
+          "arms": {
+            "real_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_alone": {
+              "changed": 8,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_alone": {
+              "changed": 8,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            }
+          }
+        },
+        "confirmation": {
+          "n": 28,
+          "available": 28,
+          "formula_agreement": 25,
+          "baseline_omissions": 8,
+          "base_top1": 5,
+          "base_top25": 20,
+          "base_mrr": 0.2704227221191507,
+          "full_catalogue_truth": 28,
+          "arms": {
+            "real_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_alone": {
+              "changed": 28,
+              "rescued": 4,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E",
+                "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+                "pimelea factor P2",
+                "gniditrin"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.004285714285714286
+            },
+            "real_atlas_tail": {
+              "changed": 21,
+              "rescued": 6,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E",
+                "daphnepedunin C",
+                "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+                "wikstroelide H ",
+                "pimelea factor P2",
+                "gniditrin"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00769927536231884
+            },
+            "real_atlas_tail_formula_guard": {
+              "changed": 18,
+              "rescued": 5,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E",
+                "daphnepedunin C",
+                "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+                "wikstroelide H ",
+                "gniditrin"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00614648033126294
+            },
+            "donor_consensus": {
+              "changed": 8,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus_formula_guard": {
+              "changed": 8,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_alone": {
+              "changed": 27,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail": {
+              "changed": 26,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00012422360248447197
+            },
+            "donor_atlas_tail_formula_guard": {
+              "changed": 23,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00012422360248447197
+            }
+          }
+        },
+        "outside": {
+          "n": 4,
+          "available": 0,
+          "formula_agreement": 0,
+          "baseline_omissions": 0,
+          "base_top1": 1,
+          "base_top25": 4,
+          "base_mrr": 0.5,
+          "full_catalogue_truth": 4,
+          "arms": {
+            "real_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_alone": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_alone": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            }
+          }
+        }
+      }
+    },
+    "all_pubchem_and_main_pool": {
+      "n": 40,
+      "available": 36,
+      "formula_agreement": 32,
+      "baseline_omissions": 13,
+      "base_top1": 6,
+      "base_top25": 27,
+      "base_mrr": 0.24829362957304132,
+      "full_catalogue_truth": 40,
+      "arms": {
+        "real_consensus": {
+          "changed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "rescued_names": [],
+          "lost_names": [],
+          "loss_details": [],
+          "delta_mrr": 0.0
+        },
+        "real_consensus_formula_guard": {
+          "changed": 0,
+          "rescued": 0,
+          "lost": 0,
+          "rescued_names": [],
+          "lost_names": [],
+          "loss_details": [],
+          "delta_mrr": 0.0
+        },
+        "real_atlas_alone": {
+          "changed": 36,
+          "rescued": 4,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E",
+            "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+            "pimelea factor P2",
+            "gniditrin"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.003
+        },
+        "real_atlas_tail": {
+          "changed": 21,
+          "rescued": 6,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E",
+            "daphnepedunin C",
+            "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+            "wikstroelide H ",
+            "pimelea factor P2",
+            "gniditrin"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.005389492753623188
+        },
+        "real_atlas_tail_formula_guard": {
+          "changed": 18,
+          "rescued": 5,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E",
+            "daphnepedunin C",
+            "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+            "wikstroelide H ",
+            "gniditrin"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.004302536231884058
+        },
+        "donor_consensus": {
+          "changed": 8,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.0
+        },
+        "donor_consensus_formula_guard": {
+          "changed": 8,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.0
+        },
+        "donor_atlas_alone": {
+          "changed": 35,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 0.0
+        },
+        "donor_atlas_tail": {
+          "changed": 26,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 8.695652173913039e-05
+        },
+        "donor_atlas_tail_formula_guard": {
+          "changed": 23,
+          "rescued": 1,
+          "lost": 1,
+          "rescued_names": [
+            "daphneodorin E"
+          ],
+          "lost_names": [
+            "edgeworthianin G"
+          ],
+          "loss_details": [
+            {
+              "name": "edgeworthianin G",
+              "base_rank": 25
+            }
+          ],
+          "delta_mrr": 8.695652173913039e-05
+        }
+      },
+      "cohorts": {
+        "pilot": {
+          "n": 8,
+          "available": 8,
+          "formula_agreement": 7,
+          "baseline_omissions": 5,
+          "base_top1": 0,
+          "base_top25": 3,
+          "base_mrr": 0.046043417366946775,
+          "full_catalogue_truth": 8,
+          "arms": {
+            "real_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_alone": {
+              "changed": 8,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_alone": {
+              "changed": 8,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            }
+          }
+        },
+        "confirmation": {
+          "n": 28,
+          "available": 28,
+          "formula_agreement": 25,
+          "baseline_omissions": 8,
+          "base_top1": 5,
+          "base_top25": 20,
+          "base_mrr": 0.2701213515709314,
+          "full_catalogue_truth": 28,
+          "arms": {
+            "real_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_alone": {
+              "changed": 28,
+              "rescued": 4,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E",
+                "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+                "pimelea factor P2",
+                "gniditrin"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.004285714285714286
+            },
+            "real_atlas_tail": {
+              "changed": 21,
+              "rescued": 6,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E",
+                "daphnepedunin C",
+                "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+                "wikstroelide H ",
+                "pimelea factor P2",
+                "gniditrin"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00769927536231884
+            },
+            "real_atlas_tail_formula_guard": {
+              "changed": 18,
+              "rescued": 5,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E",
+                "daphnepedunin C",
+                "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+                "wikstroelide H ",
+                "gniditrin"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00614648033126294
+            },
+            "donor_consensus": {
+              "changed": 8,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus_formula_guard": {
+              "changed": 8,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_alone": {
+              "changed": 27,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail": {
+              "changed": 26,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00012422360248447197
+            },
+            "donor_atlas_tail_formula_guard": {
+              "changed": 23,
+              "rescued": 1,
+              "lost": 1,
+              "rescued_names": [
+                "daphneodorin E"
+              ],
+              "lost_names": [
+                "edgeworthianin G"
+              ],
+              "loss_details": [
+                {
+                  "name": "edgeworthianin G",
+                  "base_rank": 25
+                }
+              ],
+              "delta_mrr": 0.00012422360248447197
+            }
+          }
+        },
+        "outside": {
+          "n": 4,
+          "available": 0,
+          "formula_agreement": 0,
+          "baseline_omissions": 0,
+          "base_top1": 1,
+          "base_top25": 4,
+          "base_mrr": 0.5,
+          "full_catalogue_truth": 4,
+          "arms": {
+            "real_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_alone": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "real_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_consensus_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_alone": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            },
+            "donor_atlas_tail_formula_guard": {
+              "changed": 0,
+              "rescued": 0,
+              "lost": 0,
+              "rescued_names": [],
+              "lost_names": [],
+              "loss_details": [],
+              "delta_mrr": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "named_cases": {
+    "daphnepedunin C": {
+      "core_pubchem": {
+        "base": null,
+        "rank_in_full_catalogue": 41,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": null,
+        "real_atlas_tail": 24,
+        "donor_consensus": null,
+        "donor_atlas_tail": null,
+        "original_rescue": [
+          "exp62_atlas"
+        ]
+      },
+      "all_pubchem_and_main_pool": {
+        "base": null,
+        "rank_in_full_catalogue": 42,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": null,
+        "real_atlas_tail": 24,
+        "donor_consensus": null,
+        "donor_atlas_tail": null,
+        "original_rescue": [
+          "exp62_atlas"
+        ]
+      }
+    },
+    "daphnepedunin H": {
+      "core_pubchem": {
+        "base": 7,
+        "rank_in_full_catalogue": 7,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": 7,
+        "real_atlas_tail": 7,
+        "donor_consensus": 7,
+        "donor_atlas_tail": 7,
+        "original_rescue": [
+          "exp61_consensus"
+        ]
+      },
+      "all_pubchem_and_main_pool": {
+        "base": 7,
+        "rank_in_full_catalogue": 7,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": 7,
+        "real_atlas_tail": 7,
+        "donor_consensus": 7,
+        "donor_atlas_tail": 7,
+        "original_rescue": [
+          "exp61_consensus"
+        ]
+      }
+    },
+    "daphnepedunin D": {
+      "core_pubchem": {
+        "base": 11,
+        "rank_in_full_catalogue": 11,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": 11,
+        "real_atlas_tail": 11,
+        "donor_consensus": 11,
+        "donor_atlas_tail": 11,
+        "original_rescue": [
+          "exp62_atlas"
+        ]
+      },
+      "all_pubchem_and_main_pool": {
+        "base": 11,
+        "rank_in_full_catalogue": 11,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": 11,
+        "real_atlas_tail": 11,
+        "donor_consensus": 11,
+        "donor_atlas_tail": 11,
+        "original_rescue": [
+          "exp62_atlas"
+        ]
+      }
+    },
+    "daphnepedunin F": {
+      "core_pubchem": {
+        "base": 3,
+        "rank_in_full_catalogue": 3,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": 3,
+        "real_atlas_tail": 3,
+        "donor_consensus": 3,
+        "donor_atlas_tail": 3,
+        "original_rescue": [
+          "exp62_atlas",
+          "exp62_consensus"
+        ]
+      },
+      "all_pubchem_and_main_pool": {
+        "base": 3,
+        "rank_in_full_catalogue": 3,
+        "atlas_eligible": true,
+        "formula_agreement": true,
+        "real_consensus": 3,
+        "real_atlas_tail": 3,
+        "donor_consensus": 3,
+        "donor_atlas_tail": 3,
+        "original_rescue": [
+          "exp62_atlas",
+          "exp62_consensus"
+        ]
+      }
+    }
+  },
+  "rows": {
+    "core_pubchem": [
+      {
+        "mid": "BT_03cb997f977ecbc5c23a",
+        "name": "edgeworthianin C",
+        "base": 9,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": false,
+        "full_catalogue_rank": 9,
+        "real_consensus": {
+          "rank": 9,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ",
+            "ZYMKEVCSQBYVKA",
+            "HYXPWPBQFOSSJN"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 9,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ",
+            "VKHHGOSTXITQMO",
+            "SFNRGFAVPWRRBK"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_04e1a595dd9e560d4b5f",
+        "name": "wikstroelide M",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "QPMNLDCROSGTCI"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "QPMNLDCROSGTCI"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "QPMNLDCROSGTCI"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "JZMYAYRKGAHDLG"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "JZMYAYRKGAHDLG",
+            "UMZQVDPEPOESQE",
+            "WPYPKUIRMPBBHQ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "JZMYAYRKGAHDLG",
+            "UMZQVDPEPOESQE",
+            "WPYPKUIRMPBBHQ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_0ab363a39720578c5405",
+        "name": "daphneodorin E",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 29,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "CSWCFEONJJHWCY"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "CSWCFEONJJHWCY"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "LQBMHCOWXRNZGF"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "LQBMHCOWXRNZGF"
+          ]
+        }
+      },
+      {
+        "mid": "BT_0f47dcb6c48bd7c39b7e",
+        "name": "stelleralide G",
+        "base": 3,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_11d37f8e208bf08685a1",
+        "name": "pimelea factor S7",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 120,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "OSFRHUJJEKKRCH"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "OWZBTGIYKSYHIP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_17539533d713f940b235",
+        "name": "daphnepedunin A",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 30,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "GZEIGJMPHRJMAQ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "ZEPURCGDUWLGFU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_2bc8edb4cdb7b5a8dd04",
+        "name": "acutilobin C",
+        "base": 22,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 22,
+        "real_consensus": {
+          "rank": 22,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 22,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 22,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 22,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP",
+            "OIBSEHZBLZXZSH"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP",
+            "OIBSEHZBLZXZSH"
+          ]
+        }
+      },
+      {
+        "mid": "BT_2d216956f80b2d6d1245",
+        "name": "daphnepedunin C",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 41,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "RPWVYPXPSCDKKD"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 24,
+          "insertions": [
+            "RPWVYPXPSCDKKD",
+            "JGFDAPMCPYJOFW",
+            "UCTQGEZEUWGOLP"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 24,
+          "insertions": [
+            "RPWVYPXPSCDKKD",
+            "JGFDAPMCPYJOFW",
+            "UCTQGEZEUWGOLP"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "BNXMZZYOELTLRK"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "BNXMZZYOELTLRK",
+            "ZHEKIVKUCRKOGG",
+            "HUJGQNOFRYYLCL"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "BNXMZZYOELTLRK",
+            "ZHEKIVKUCRKOGG",
+            "HUJGQNOFRYYLCL"
+          ]
+        }
+      },
+      {
+        "mid": "BT_4bd28e89a726a708638b",
+        "name": "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 206,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "DQYTUBPKRGEWBN"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "DQYTUBPKRGEWBN",
+            "GEYMFNDYVSNZDZ",
+            "SVUXIPMYTDTBEE"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "DQYTUBPKRGEWBN",
+            "GEYMFNDYVSNZDZ",
+            "SVUXIPMYTDTBEE"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": [
+            "GEJNVNUFFYATKR"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "GEJNVNUFFYATKR"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "KJPMUSHBYBMACM"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "KJPMUSHBYBMACM",
+            "DKWRINHCZQMLQM",
+            "GEJNVNUFFYATKR"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "KJPMUSHBYBMACM",
+            "DKWRINHCZQMLQM",
+            "GEJNVNUFFYATKR"
+          ]
+        }
+      },
+      {
+        "mid": "BT_5154a15c818a20223dea",
+        "name": "daphnepedunin H",
+        "base": 7,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 7,
+        "real_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "GZEIGJMPHRJMAQ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "ZEPURCGDUWLGFU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_51de7faab9ab64c41b30",
+        "name": "wikstroelide H ",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 31,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "IOCIAQXURHYLIW"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 25,
+          "insertions": [
+            "IOCIAQXURHYLIW",
+            "XLSANWKQVMBJOZ",
+            "JBPNOTYVHQAHMI"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 25,
+          "insertions": [
+            "IOCIAQXURHYLIW",
+            "XLSANWKQVMBJOZ",
+            "JBPNOTYVHQAHMI"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "BKLDKKWQAOUPQJ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "BKLDKKWQAOUPQJ",
+            "WOGONBDPJJJXGH",
+            "BTOHFJOFTQGQBP"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "BKLDKKWQAOUPQJ",
+            "WOGONBDPJJJXGH",
+            "BTOHFJOFTQGQBP"
+          ]
+        }
+      },
+      {
+        "mid": "BT_56a9e1658476f9598cc5",
+        "name": "genkwanine H",
+        "base": 11,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 11,
+        "real_consensus": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "GFJJKSLKIVEGQI"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "SUIHKKLJHUFFFY"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 11,
+          "insertions": [
+            "SUIHKKLJHUFFFY",
+            "BTOLGOUQGJDQQU",
+            "CDEHIYLRKGRKGU"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": [
+            "SUIHKKLJHUFFFY",
+            "BTOLGOUQGJDQQU",
+            "CDEHIYLRKGRKGU"
+          ]
+        }
+      },
+      {
+        "mid": "BT_5c2cde18baf553b84119",
+        "name": "pimelea factor P2",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": false,
+        "full_catalogue_rank": 60,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "IAPHKDDUYAWCMB"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "IAPHKDDUYAWCMB",
+            "LVCUWWNEJYSTOS",
+            "QHCWPKZIUGIZOT"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "NFCIADMNWQAZSU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "NFCIADMNWQAZSU",
+            "BFJQEHAPSRPVEU",
+            "GOIWGDXMIGXPOI"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_67077b4e9d08eaafd432",
+        "name": "simplexin",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "JNMXERWVIWZISM"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "JNMXERWVIWZISM",
+            "OUWKVBBKEYOMSH",
+            "CQQWSAMDCPJWPC"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "JNMXERWVIWZISM",
+            "OUWKVBBKEYOMSH",
+            "CQQWSAMDCPJWPC"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": [
+            "PDTQBYSKJSRZCH"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "PDTQBYSKJSRZCH"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "OWZBTGIYKSYHIP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "OWZBTGIYKSYHIP",
+            "PDTQBYSKJSRZCH",
+            "DBMGTNRRVVUZHG"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "OWZBTGIYKSYHIP",
+            "PDTQBYSKJSRZCH",
+            "DBMGTNRRVVUZHG"
+          ]
+        }
+      },
+      {
+        "mid": "BT_6ae0e46eace670f038ab",
+        "name": "pimelotide A",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 42,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "JHLFMUKMDQDJPY"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "JHLFMUKMDQDJPY",
+            "HQFSKVWUDRYIFL"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "JHLFMUKMDQDJPY",
+            "HQFSKVWUDRYIFL"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "QQDXEQXLCKGHCC"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "QQDXEQXLCKGHCC",
+            "NPJDRRIJSXGAPQ",
+            "PFIFMAMIVQNWIG"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "QQDXEQXLCKGHCC",
+            "NPJDRRIJSXGAPQ",
+            "PFIFMAMIVQNWIG"
+          ]
+        }
+      },
+      {
+        "mid": "BT_71db2771ab530a1b50e2",
+        "name": "edgeworthianin A",
+        "base": 16,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 16,
+        "real_consensus": {
+          "rank": 16,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 16,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 16,
+          "insertions": [
+            "RBDGOPGHZOWHPZ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 16,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 16,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 16,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 16,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 16,
+          "insertions": [
+            "ANZPQLWRNZZVMK"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 16,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 16,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_75b3a9cf4ac3e6aaf9d7",
+        "name": "daphneodorin D",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW",
+            "GXYUWYSMPRLSLR"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW",
+            "GXYUWYSMPRLSLR"
+          ]
+        }
+      },
+      {
+        "mid": "BT_7717ae17facc1f3ac9c9",
+        "name": "daphneodorin A",
+        "base": 3,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_78c2d4c2b489db6993b5",
+        "name": "daphnepedunin D",
+        "base": 11,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 11,
+        "real_consensus": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "UAQUUQUVRIWKPG"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC",
+            "AUCYLYYPRRNBBI",
+            "UAQUUQUVRIWKPG"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC",
+            "AUCYLYYPRRNBBI",
+            "UAQUUQUVRIWKPG"
+          ]
+        }
+      },
+      {
+        "mid": "BT_7cb94be17fcd1c0f10b0",
+        "name": "daphneodorin F",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "WRGKPWAOWMQGHU"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "WRGKPWAOWMQGHU",
+            "UDXSEXAPVSWGPN"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "WRGKPWAOWMQGHU",
+            "UDXSEXAPVSWGPN"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "CCDFIURNRKYDLL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "CCDFIURNRKYDLL",
+            "BXMCRMOHWKMHLS",
+            "NMKZZEPZZNADLE"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "CCDFIURNRKYDLL",
+            "BXMCRMOHWKMHLS",
+            "NMKZZEPZZNADLE"
+          ]
+        }
+      },
+      {
+        "mid": "BT_8361267d7bd25077e439",
+        "name": "gnidimacrin",
+        "base": 10,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 10,
+        "real_consensus": {
+          "rank": 10,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 10,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 10,
+          "insertions": [
+            "SJGSBSLBWPOKPG"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 10,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 10,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ",
+            "XSZCUCLHJPKKGF",
+            "IMOAXXCDZGNTPS"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ",
+            "XSZCUCLHJPKKGF",
+            "IMOAXXCDZGNTPS"
+          ]
+        }
+      },
+      {
+        "mid": "BT_87c820e4f062a1aac5bd",
+        "name": "stelleralide F",
+        "base": 3,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": [
+            "FXJJKECUAKXBGX"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_8daf9d57ef4496876737",
+        "name": "stelleralide C",
+        "base": 7,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 7,
+        "real_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "LAMBYSJABSJWGB"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "DNLACXYYCCIFPM"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 7,
+          "insertions": [
+            "DNLACXYYCCIFPM",
+            "QVGJBUFNMNKRPE",
+            "SBSFDTGFZXZHRM"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": [
+            "DNLACXYYCCIFPM",
+            "QVGJBUFNMNKRPE",
+            "SBSFDTGFZXZHRM"
+          ]
+        }
+      },
+      {
+        "mid": "BT_9836050ba9ef0d9f1cdf",
+        "name": "wikstromacrin",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": false,
+        "full_catalogue_rank": 54,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "IAPHKDDUYAWCMB"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "NFCIADMNWQAZSU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_9e1decd8a6fc36814665",
+        "name": "edgeworthianin F",
+        "base": 14,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 14,
+        "real_consensus": {
+          "rank": 14,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 14,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 14,
+          "insertions": [
+            "VBWVRQIRVJCCMZ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 14,
+          "insertions": [
+            "VBWVRQIRVJCCMZ",
+            "CCUNWDJURGMVLF"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 14,
+          "insertions": [
+            "VBWVRQIRVJCCMZ",
+            "CCUNWDJURGMVLF"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 14,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 14,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 14,
+          "insertions": [
+            "CCUNWDJURGMVLF"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 14,
+          "insertions": [
+            "CCUNWDJURGMVLF",
+            "VBWVRQIRVJCCMZ",
+            "AVENXLMFUOATAM"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 14,
+          "insertions": [
+            "CCUNWDJURGMVLF",
+            "VBWVRQIRVJCCMZ",
+            "AVENXLMFUOATAM"
+          ]
+        }
+      },
+      {
+        "mid": "BT_aca935352bf46958fbfa",
+        "name": "gniditrin",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 29,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "NEIGQRKMHFDLTK"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "NEIGQRKMHFDLTK",
+            "LWVUXDVKXRZSCN",
+            "PSTGIJNCGWGWGA"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "NEIGQRKMHFDLTK",
+            "LWVUXDVKXRZSCN",
+            "PSTGIJNCGWGWGA"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "ASXOZSKFUKLCDP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "ASXOZSKFUKLCDP"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "ASXOZSKFUKLCDP"
+          ]
+        }
+      },
+      {
+        "mid": "BT_ad510a37f3678c96ac78",
+        "name": "wikstrotoxin A",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "LLRVLLQCGFQYJF"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "LLRVLLQCGFQYJF",
+            "LYKFDXCSACVQKI",
+            "VUBTXQKZFBUGEA"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "LLRVLLQCGFQYJF",
+            "LYKFDXCSACVQKI",
+            "VUBTXQKZFBUGEA"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "LYKFDXCSACVQKI"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "LYKFDXCSACVQKI",
+            "LLRVLLQCGFQYJF",
+            "FZZBQPABSWVSND"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "LYKFDXCSACVQKI",
+            "LLRVLLQCGFQYJF",
+            "FZZBQPABSWVSND"
+          ]
+        }
+      },
+      {
+        "mid": "BT_ae5824342b212401ec19",
+        "name": "excoecariatoxin",
+        "base": 15,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 15,
+        "real_consensus": {
+          "rank": 15,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 15,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 15,
+          "insertions": [
+            "FSGXTJOAFZFFSR"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 15,
+          "insertions": [
+            "FSGXTJOAFZFFSR",
+            "MLWPQQFRZUTINH"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "FSGXTJOAFZFFSR",
+            "MLWPQQFRZUTINH"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 15,
+          "insertions": [
+            "LXNOHDULDNPAKT"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "LXNOHDULDNPAKT"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 15,
+          "insertions": [
+            "ZPBDWFAEEABCPK"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 15,
+          "insertions": [
+            "ZPBDWFAEEABCPK",
+            "FSGXTJOAFZFFSR",
+            "LXNOHDULDNPAKT"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "ZPBDWFAEEABCPK",
+            "FSGXTJOAFZFFSR",
+            "LXNOHDULDNPAKT"
+          ]
+        }
+      },
+      {
+        "mid": "BT_afa4cfbfa3700342f894",
+        "name": "edgeworthianin G",
+        "base": 25,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 25,
+        "real_consensus": {
+          "rank": 25,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 25,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "BHJDJWYRCOYORB"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "BHJDJWYRCOYORB"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": [
+            "PKYCKHLMHMYUBV"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "PKYCKHLMHMYUBV"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "PKYCKHLMHMYUBV"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "PKYCKHLMHMYUBV"
+          ]
+        }
+      },
+      {
+        "mid": "BT_b3279bc4759d8ccd67cc",
+        "name": "daphneodorin G",
+        "base": 2,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 2,
+        "real_consensus": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "OIYLOAIQLAWWMM"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "OIYLOAIQLAWWMM",
+            "YONMSOLSYIGHIF",
+            "YUTXGUCHLWNPMR"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "OIYLOAIQLAWWMM",
+            "YONMSOLSYIGHIF",
+            "YUTXGUCHLWNPMR"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 2,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "YUTXGUCHLWNPMR"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "YUTXGUCHLWNPMR",
+            "QAUZUFDXCIKKCY",
+            "OIYLOAIQLAWWMM"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "YUTXGUCHLWNPMR",
+            "QAUZUFDXCIKKCY",
+            "OIYLOAIQLAWWMM"
+          ]
+        }
+      },
+      {
+        "mid": "BT_b4f5017ddafdd2441347",
+        "name": "daphneodorin B",
+        "base": 1,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_b9b885f3e7478761ef04",
+        "name": "daphnepedunin F",
+        "base": 3,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_bd7dece1cf8bffd85eeb",
+        "name": "huratoxin",
+        "base": 2,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 2,
+        "real_consensus": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "MRCRTQKOGIAMFL"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "MRCRTQKOGIAMFL"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "MRCRTQKOGIAMFL"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 2,
+          "insertions": [
+            "KNUVOWOOUNRFOJ"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "KNUVOWOOUNRFOJ"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "HLHGSJPMLADJAI"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "HLHGSJPMLADJAI",
+            "LLGNMPZUNQFGSR",
+            "KNUVOWOOUNRFOJ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "HLHGSJPMLADJAI",
+            "LLGNMPZUNQFGSR",
+            "KNUVOWOOUNRFOJ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_c152f9348ff0bd926011",
+        "name": "wikstroelide F",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 50,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "MYGSBUCQBJLHHI"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "TVZJXBFUWSERJL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_c68d11f4bffc08657a11",
+        "name": "acutilobin D",
+        "base": 6,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 6,
+        "real_consensus": {
+          "rank": 6,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 6,
+          "insertions": [
+            "UKVLVCQUVUORIL"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 6,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 6,
+          "insertions": [
+            "UKVLVCQUVUORIL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_cfed734902726ec1e037",
+        "name": "daphneodorin H",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": false,
+        "full_catalogue_rank": 177,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "MBSXVRYNJTTXGW"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "MBSXVRYNJTTXGW",
+            "UHGZLYYHRVEQJG",
+            "MWKMOBHDZWCPKW"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "SQJXFJUNVGFPOU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "SQJXFJUNVGFPOU",
+            "VDZVPNIXULMNHX",
+            "XTSPIBUBVZYMSV"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_dc70eee75a0299065e8c",
+        "name": "yuanhuajine",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 343,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "PSTGIJNCGWGWGA"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "WKBFJNDZEOTPNA"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_e28dad2cfdf4042ca556",
+        "name": "genkwanine N",
+        "base": 12,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 12,
+        "real_consensus": {
+          "rank": 12,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 12,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 12,
+          "insertions": [
+            "QLNUKHGTFPPKSK"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 12,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 12,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 12,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 12,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 12,
+          "insertions": [
+            "JNVLQCHLTOUXDV"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 12,
+          "insertions": [
+            "JNVLQCHLTOUXDV",
+            "UGEKTYHANHTKDK",
+            "WKPCMBCAJLKIJQ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 12,
+          "insertions": [
+            "JNVLQCHLTOUXDV",
+            "UGEKTYHANHTKDK",
+            "WKPCMBCAJLKIJQ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_e865a810a3096b3ee622",
+        "name": "edgeworthianin E",
+        "base": 17,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 17,
+        "real_consensus": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 17,
+          "insertions": [
+            "MMCRWVJIGKQLRO"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 17,
+          "insertions": [
+            "KVMMQMAUJXAKOL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_ecbed9f192543e437af0",
+        "name": "daphneodorin C",
+        "base": 3,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      }
+    ],
+    "all_pubchem_and_main_pool": [
+      {
+        "mid": "BT_03cb997f977ecbc5c23a",
+        "name": "edgeworthianin C",
+        "base": 9,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": false,
+        "full_catalogue_rank": 9,
+        "real_consensus": {
+          "rank": 9,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ",
+            "ZYMKEVCSQBYVKA",
+            "HYXPWPBQFOSSJN"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 9,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 9,
+          "insertions": [
+            "NEPOISHQGNEPKJ",
+            "VKHHGOSTXITQMO",
+            "SFNRGFAVPWRRBK"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 9,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_04e1a595dd9e560d4b5f",
+        "name": "wikstroelide M",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "QPMNLDCROSGTCI"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "QPMNLDCROSGTCI"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "QPMNLDCROSGTCI"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "JZMYAYRKGAHDLG"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "JZMYAYRKGAHDLG",
+            "UMZQVDPEPOESQE",
+            "WPYPKUIRMPBBHQ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "JZMYAYRKGAHDLG",
+            "UMZQVDPEPOESQE",
+            "WPYPKUIRMPBBHQ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_0ab363a39720578c5405",
+        "name": "daphneodorin E",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 29,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "CSWCFEONJJHWCY"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "CSWCFEONJJHWCY"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "MBQWOMXEQXUOTL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "LQBMHCOWXRNZGF"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "MBQWOMXEQXUOTL",
+            "HHLFMIJFLKULMV",
+            "LQBMHCOWXRNZGF"
+          ]
+        }
+      },
+      {
+        "mid": "BT_0f47dcb6c48bd7c39b7e",
+        "name": "stelleralide G",
+        "base": 3,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_11d37f8e208bf08685a1",
+        "name": "pimelea factor S7",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 123,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "OSFRHUJJEKKRCH"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "OWZBTGIYKSYHIP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_17539533d713f940b235",
+        "name": "daphnepedunin A",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 30,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "GZEIGJMPHRJMAQ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "ZEPURCGDUWLGFU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_2bc8edb4cdb7b5a8dd04",
+        "name": "acutilobin C",
+        "base": 22,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 22,
+        "real_consensus": {
+          "rank": 22,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 22,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 22,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 22,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP",
+            "OIBSEHZBLZXZSH"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 22,
+          "insertions": [
+            "IQNJWGBNKSBCJP",
+            "OIBSEHZBLZXZSH"
+          ]
+        }
+      },
+      {
+        "mid": "BT_2d216956f80b2d6d1245",
+        "name": "daphnepedunin C",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 42,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "RPWVYPXPSCDKKD"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 24,
+          "insertions": [
+            "RPWVYPXPSCDKKD",
+            "JGFDAPMCPYJOFW",
+            "UCTQGEZEUWGOLP"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 24,
+          "insertions": [
+            "RPWVYPXPSCDKKD",
+            "JGFDAPMCPYJOFW",
+            "UCTQGEZEUWGOLP"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "BNXMZZYOELTLRK"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "BNXMZZYOELTLRK",
+            "ZHEKIVKUCRKOGG",
+            "HUJGQNOFRYYLCL"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "BNXMZZYOELTLRK",
+            "ZHEKIVKUCRKOGG",
+            "HUJGQNOFRYYLCL"
+          ]
+        }
+      },
+      {
+        "mid": "BT_4bd28e89a726a708638b",
+        "name": "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 206,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "DQYTUBPKRGEWBN"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "DQYTUBPKRGEWBN",
+            "GEYMFNDYVSNZDZ",
+            "SVUXIPMYTDTBEE"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "DQYTUBPKRGEWBN",
+            "GEYMFNDYVSNZDZ",
+            "SVUXIPMYTDTBEE"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": [
+            "GEJNVNUFFYATKR"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "GEJNVNUFFYATKR"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "KJPMUSHBYBMACM"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "KJPMUSHBYBMACM",
+            "DKWRINHCZQMLQM",
+            "GEJNVNUFFYATKR"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "KJPMUSHBYBMACM",
+            "DKWRINHCZQMLQM",
+            "GEJNVNUFFYATKR"
+          ]
+        }
+      },
+      {
+        "mid": "BT_5154a15c818a20223dea",
+        "name": "daphnepedunin H",
+        "base": 7,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 7,
+        "real_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "GZEIGJMPHRJMAQ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "ZEPURCGDUWLGFU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_51de7faab9ab64c41b30",
+        "name": "wikstroelide H ",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 31,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "IOCIAQXURHYLIW"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 25,
+          "insertions": [
+            "IOCIAQXURHYLIW",
+            "XLSANWKQVMBJOZ",
+            "JBPNOTYVHQAHMI"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 25,
+          "insertions": [
+            "IOCIAQXURHYLIW",
+            "XLSANWKQVMBJOZ",
+            "JBPNOTYVHQAHMI"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "BKLDKKWQAOUPQJ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "BKLDKKWQAOUPQJ",
+            "WOGONBDPJJJXGH",
+            "BTOHFJOFTQGQBP"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "BKLDKKWQAOUPQJ",
+            "WOGONBDPJJJXGH",
+            "BTOHFJOFTQGQBP"
+          ]
+        }
+      },
+      {
+        "mid": "BT_56a9e1658476f9598cc5",
+        "name": "genkwanine H",
+        "base": 11,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 11,
+        "real_consensus": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "GFJJKSLKIVEGQI"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "SUIHKKLJHUFFFY"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 11,
+          "insertions": [
+            "SUIHKKLJHUFFFY",
+            "BTOLGOUQGJDQQU",
+            "CDEHIYLRKGRKGU"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": [
+            "SUIHKKLJHUFFFY",
+            "BTOLGOUQGJDQQU",
+            "CDEHIYLRKGRKGU"
+          ]
+        }
+      },
+      {
+        "mid": "BT_5c2cde18baf553b84119",
+        "name": "pimelea factor P2",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": false,
+        "full_catalogue_rank": 60,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "IAPHKDDUYAWCMB"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "IAPHKDDUYAWCMB",
+            "LVCUWWNEJYSTOS",
+            "QHCWPKZIUGIZOT"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "NFCIADMNWQAZSU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "NFCIADMNWQAZSU",
+            "BFJQEHAPSRPVEU",
+            "GOIWGDXMIGXPOI"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_67077b4e9d08eaafd432",
+        "name": "simplexin",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "JNMXERWVIWZISM"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "JNMXERWVIWZISM",
+            "OUWKVBBKEYOMSH",
+            "CQQWSAMDCPJWPC"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "JNMXERWVIWZISM",
+            "OUWKVBBKEYOMSH",
+            "CQQWSAMDCPJWPC"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": [
+            "PDTQBYSKJSRZCH"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "PDTQBYSKJSRZCH"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "OWZBTGIYKSYHIP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "OWZBTGIYKSYHIP",
+            "PDTQBYSKJSRZCH",
+            "DBMGTNRRVVUZHG"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "OWZBTGIYKSYHIP",
+            "PDTQBYSKJSRZCH",
+            "DBMGTNRRVVUZHG"
+          ]
+        }
+      },
+      {
+        "mid": "BT_6ae0e46eace670f038ab",
+        "name": "pimelotide A",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 42,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "JHLFMUKMDQDJPY"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "JHLFMUKMDQDJPY",
+            "HQFSKVWUDRYIFL"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "JHLFMUKMDQDJPY",
+            "HQFSKVWUDRYIFL"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "QQDXEQXLCKGHCC"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "QQDXEQXLCKGHCC",
+            "NPJDRRIJSXGAPQ",
+            "PFIFMAMIVQNWIG"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "QQDXEQXLCKGHCC",
+            "NPJDRRIJSXGAPQ",
+            "PFIFMAMIVQNWIG"
+          ]
+        }
+      },
+      {
+        "mid": "BT_71db2771ab530a1b50e2",
+        "name": "edgeworthianin A",
+        "base": 17,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 17,
+        "real_consensus": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 17,
+          "insertions": [
+            "RBDGOPGHZOWHPZ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 17,
+          "insertions": [
+            "ANZPQLWRNZZVMK"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_75b3a9cf4ac3e6aaf9d7",
+        "name": "daphneodorin D",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW",
+            "GXYUWYSMPRLSLR"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "YDAGFDUQZXIGCW",
+            "GXYUWYSMPRLSLR"
+          ]
+        }
+      },
+      {
+        "mid": "BT_7717ae17facc1f3ac9c9",
+        "name": "daphneodorin A",
+        "base": 3,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_78c2d4c2b489db6993b5",
+        "name": "daphnepedunin D",
+        "base": 11,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 11,
+        "real_consensus": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "UAQUUQUVRIWKPG"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 11,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC",
+            "AUCYLYYPRRNBBI",
+            "UAQUUQUVRIWKPG"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 11,
+          "insertions": [
+            "MATJGOCRWSQZIC",
+            "AUCYLYYPRRNBBI",
+            "UAQUUQUVRIWKPG"
+          ]
+        }
+      },
+      {
+        "mid": "BT_7cb94be17fcd1c0f10b0",
+        "name": "daphneodorin F",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "WRGKPWAOWMQGHU"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "WRGKPWAOWMQGHU",
+            "UDXSEXAPVSWGPN"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "WRGKPWAOWMQGHU",
+            "UDXSEXAPVSWGPN"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "CCDFIURNRKYDLL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "CCDFIURNRKYDLL",
+            "BXMCRMOHWKMHLS",
+            "NMKZZEPZZNADLE"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "CCDFIURNRKYDLL",
+            "BXMCRMOHWKMHLS",
+            "NMKZZEPZZNADLE"
+          ]
+        }
+      },
+      {
+        "mid": "BT_8361267d7bd25077e439",
+        "name": "gnidimacrin",
+        "base": 10,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 10,
+        "real_consensus": {
+          "rank": 10,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 10,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 10,
+          "insertions": [
+            "SJGSBSLBWPOKPG"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 10,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 10,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ",
+            "XSZCUCLHJPKKGF",
+            "IMOAXXCDZGNTPS"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 10,
+          "insertions": [
+            "JWRRORXZGLBQEZ",
+            "XSZCUCLHJPKKGF",
+            "IMOAXXCDZGNTPS"
+          ]
+        }
+      },
+      {
+        "mid": "BT_87c820e4f062a1aac5bd",
+        "name": "stelleralide F",
+        "base": 3,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": [
+            "FXJJKECUAKXBGX"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_8daf9d57ef4496876737",
+        "name": "stelleralide C",
+        "base": 7,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 7,
+        "real_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "LAMBYSJABSJWGB"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 7,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 7,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 7,
+          "insertions": [
+            "DNLACXYYCCIFPM"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 7,
+          "insertions": [
+            "DNLACXYYCCIFPM",
+            "QVGJBUFNMNKRPE",
+            "SBSFDTGFZXZHRM"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 7,
+          "insertions": [
+            "DNLACXYYCCIFPM",
+            "QVGJBUFNMNKRPE",
+            "SBSFDTGFZXZHRM"
+          ]
+        }
+      },
+      {
+        "mid": "BT_9836050ba9ef0d9f1cdf",
+        "name": "wikstromacrin",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": false,
+        "full_catalogue_rank": 54,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "IAPHKDDUYAWCMB"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "NFCIADMNWQAZSU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_9e1decd8a6fc36814665",
+        "name": "edgeworthianin F",
+        "base": 15,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 15,
+        "real_consensus": {
+          "rank": 15,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 15,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 15,
+          "insertions": [
+            "VBWVRQIRVJCCMZ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 15,
+          "insertions": [
+            "VBWVRQIRVJCCMZ",
+            "CCUNWDJURGMVLF"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "VBWVRQIRVJCCMZ",
+            "CCUNWDJURGMVLF"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 15,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 15,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 15,
+          "insertions": [
+            "CCUNWDJURGMVLF"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 15,
+          "insertions": [
+            "CCUNWDJURGMVLF",
+            "VBWVRQIRVJCCMZ",
+            "AVENXLMFUOATAM"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "CCUNWDJURGMVLF",
+            "VBWVRQIRVJCCMZ",
+            "AVENXLMFUOATAM"
+          ]
+        }
+      },
+      {
+        "mid": "BT_aca935352bf46958fbfa",
+        "name": "gniditrin",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 29,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 25,
+          "insertions": [
+            "NEIGQRKMHFDLTK"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 23,
+          "insertions": [
+            "NEIGQRKMHFDLTK",
+            "LWVUXDVKXRZSCN",
+            "PSTGIJNCGWGWGA"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 23,
+          "insertions": [
+            "NEIGQRKMHFDLTK",
+            "LWVUXDVKXRZSCN",
+            "PSTGIJNCGWGWGA"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "ASXOZSKFUKLCDP"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "ASXOZSKFUKLCDP"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "ASXOZSKFUKLCDP"
+          ]
+        }
+      },
+      {
+        "mid": "BT_ad510a37f3678c96ac78",
+        "name": "wikstrotoxin A",
+        "base": 1,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "LLRVLLQCGFQYJF"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "LLRVLLQCGFQYJF",
+            "LYKFDXCSACVQKI",
+            "VUBTXQKZFBUGEA"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "LLRVLLQCGFQYJF",
+            "LYKFDXCSACVQKI",
+            "VUBTXQKZFBUGEA"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": [
+            "LYKFDXCSACVQKI"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": [
+            "LYKFDXCSACVQKI",
+            "LLRVLLQCGFQYJF",
+            "FZZBQPABSWVSND"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": [
+            "LYKFDXCSACVQKI",
+            "LLRVLLQCGFQYJF",
+            "FZZBQPABSWVSND"
+          ]
+        }
+      },
+      {
+        "mid": "BT_ae5824342b212401ec19",
+        "name": "excoecariatoxin",
+        "base": 15,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 15,
+        "real_consensus": {
+          "rank": 15,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 15,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 15,
+          "insertions": [
+            "FSGXTJOAFZFFSR"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 15,
+          "insertions": [
+            "FSGXTJOAFZFFSR",
+            "MLWPQQFRZUTINH"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "FSGXTJOAFZFFSR",
+            "MLWPQQFRZUTINH"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 15,
+          "insertions": [
+            "LXNOHDULDNPAKT"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "LXNOHDULDNPAKT"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 15,
+          "insertions": [
+            "ZPBDWFAEEABCPK"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 15,
+          "insertions": [
+            "ZPBDWFAEEABCPK",
+            "FSGXTJOAFZFFSR",
+            "LXNOHDULDNPAKT"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 15,
+          "insertions": [
+            "ZPBDWFAEEABCPK",
+            "FSGXTJOAFZFFSR",
+            "LXNOHDULDNPAKT"
+          ]
+        }
+      },
+      {
+        "mid": "BT_afa4cfbfa3700342f894",
+        "name": "edgeworthianin G",
+        "base": 25,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 25,
+        "real_consensus": {
+          "rank": 25,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 25,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "BHJDJWYRCOYORB"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "BHJDJWYRCOYORB"
+          ]
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": [
+            "PKYCKHLMHMYUBV"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "PKYCKHLMHMYUBV"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "PKYCKHLMHMYUBV"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": [
+            "UVQOEEKKDCZYAG",
+            "PHQUROIIYUAEEB",
+            "PKYCKHLMHMYUBV"
+          ]
+        }
+      },
+      {
+        "mid": "BT_b3279bc4759d8ccd67cc",
+        "name": "daphneodorin G",
+        "base": 2,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 2,
+        "real_consensus": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "OIYLOAIQLAWWMM"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "OIYLOAIQLAWWMM",
+            "YONMSOLSYIGHIF",
+            "YUTXGUCHLWNPMR"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "OIYLOAIQLAWWMM",
+            "YONMSOLSYIGHIF",
+            "YUTXGUCHLWNPMR"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 2,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "YUTXGUCHLWNPMR"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "YUTXGUCHLWNPMR",
+            "QAUZUFDXCIKKCY",
+            "OIYLOAIQLAWWMM"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "YUTXGUCHLWNPMR",
+            "QAUZUFDXCIKKCY",
+            "OIYLOAIQLAWWMM"
+          ]
+        }
+      },
+      {
+        "mid": "BT_b4f5017ddafdd2441347",
+        "name": "daphneodorin B",
+        "base": 1,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 1,
+        "real_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 1,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 1,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 1,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_b9b885f3e7478761ef04",
+        "name": "daphnepedunin F",
+        "base": 3,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": [
+            "XHGXNCJQYFUJOZ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_bd7dece1cf8bffd85eeb",
+        "name": "huratoxin",
+        "base": 2,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 2,
+        "real_consensus": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "MRCRTQKOGIAMFL"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "MRCRTQKOGIAMFL"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "MRCRTQKOGIAMFL"
+          ]
+        },
+        "donor_consensus": {
+          "rank": 2,
+          "insertions": [
+            "KNUVOWOOUNRFOJ"
+          ]
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "KNUVOWOOUNRFOJ"
+          ]
+        },
+        "donor_atlas_alone": {
+          "rank": 2,
+          "insertions": [
+            "HLHGSJPMLADJAI"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 2,
+          "insertions": [
+            "HLHGSJPMLADJAI",
+            "LLGNMPZUNQFGSR",
+            "KNUVOWOOUNRFOJ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 2,
+          "insertions": [
+            "HLHGSJPMLADJAI",
+            "LLGNMPZUNQFGSR",
+            "KNUVOWOOUNRFOJ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_c152f9348ff0bd926011",
+        "name": "wikstroelide F",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 50,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "MYGSBUCQBJLHHI"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "TVZJXBFUWSERJL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_c68d11f4bffc08657a11",
+        "name": "acutilobin D",
+        "base": 6,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 6,
+        "real_consensus": {
+          "rank": 6,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 6,
+          "insertions": [
+            "UKVLVCQUVUORIL"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 6,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 6,
+          "insertions": [
+            "UKVLVCQUVUORIL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 6,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 6,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_cfed734902726ec1e037",
+        "name": "daphneodorin H",
+        "base": null,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": false,
+        "full_catalogue_rank": 177,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "MBSXVRYNJTTXGW"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "MBSXVRYNJTTXGW",
+            "UHGZLYYHRVEQJG",
+            "MWKMOBHDZWCPKW"
+          ]
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "SQJXFJUNVGFPOU"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": [
+            "SQJXFJUNVGFPOU",
+            "VDZVPNIXULMNHX",
+            "XTSPIBUBVZYMSV"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_dc70eee75a0299065e8c",
+        "name": "yuanhuajine",
+        "base": null,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 343,
+        "real_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "PSTGIJNCGWGWGA"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": null,
+          "insertions": [
+            "WKBFJNDZEOTPNA"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": null,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": null,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_e28dad2cfdf4042ca556",
+        "name": "genkwanine N",
+        "base": 12,
+        "available": true,
+        "cohort": "confirmation",
+        "formula_agreement": true,
+        "full_catalogue_rank": 12,
+        "real_consensus": {
+          "rank": 12,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 12,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 12,
+          "insertions": [
+            "QLNUKHGTFPPKSK"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 12,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 12,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 12,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 12,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 12,
+          "insertions": [
+            "JNVLQCHLTOUXDV"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 12,
+          "insertions": [
+            "JNVLQCHLTOUXDV",
+            "UGEKTYHANHTKDK",
+            "WKPCMBCAJLKIJQ"
+          ]
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 12,
+          "insertions": [
+            "JNVLQCHLTOUXDV",
+            "UGEKTYHANHTKDK",
+            "WKPCMBCAJLKIJQ"
+          ]
+        }
+      },
+      {
+        "mid": "BT_e865a810a3096b3ee622",
+        "name": "edgeworthianin E",
+        "base": 17,
+        "available": true,
+        "cohort": "pilot",
+        "formula_agreement": true,
+        "full_catalogue_rank": 17,
+        "real_consensus": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 17,
+          "insertions": [
+            "MMCRWVJIGKQLRO"
+          ]
+        },
+        "real_atlas_tail": {
+          "rank": 17,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 17,
+          "insertions": [
+            "KVMMQMAUJXAKOL"
+          ]
+        },
+        "donor_atlas_tail": {
+          "rank": 17,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 17,
+          "insertions": []
+        }
+      },
+      {
+        "mid": "BT_ecbed9f192543e437af0",
+        "name": "daphneodorin C",
+        "base": 3,
+        "available": false,
+        "cohort": "outside",
+        "formula_agreement": false,
+        "full_catalogue_rank": 3,
+        "real_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "real_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_consensus_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_alone": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail": {
+          "rank": 3,
+          "insertions": []
+        },
+        "donor_atlas_tail_formula_guard": {
+          "rank": 3,
+          "insertions": []
+        }
+      }
+    ]
+  }
+}

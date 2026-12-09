@@ -1,0 +1,71 @@
+{
+  "scored_sources": {
+    "Spectraverse v1.0.3": {
+      "record": "https://doi.org/10.5281/zenodo.23745627",
+      "methods": "https://doi.org/10.1021/acs.analchem.5c06256",
+      "license": "CC BY 4.0 on the pinned data record. The run uses the metadata and measured MGF only, never its prebuilt candidate JSON files."
+    },
+    "tomato_standards": {
+      "primary": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4322568/",
+      "thesis": "https://www.ebi.ac.uk/drupal_legacy_assets/shared/documents/phdtheses/Beisken.pdf#page=112",
+      "origin": "Beisken et al., standards measured on the same instrument as the tomato experiment. Spectraverse reprocessed the public reference raw files."
+    },
+    "lichen_ldb": {
+      "primary": "https://doi.org/10.1038/s41597-019-0305-1",
+      "origin": "Olivier-Jimenez et al., Huneck lichen collection. The original data are also available in GNPS, so chemical identity and spectral duplication must be checked against the frozen stores."
+    },
+    "lichen_elixdb": {
+      "primary": "https://doi.org/10.1038/s41597-025-04488-w",
+      "data": "https://www.ebi.ac.uk/metabolights/MTBLS8109",
+      "origin": "Bracegirdle et al., independent acquisitions from Jack Elix's Australian National Herbarium collection. The open GNPS2 JSON was used with the experimental PEPMASS, not the recomputed value."
+    },
+    "metabokit_standards": {
+      "primary": "https://doi.org/10.1039/D0MO00030B",
+      "origin": "Narayanaswamy et al., independently acquired primary metabolite standards."
+    },
+    "sea_cucumber": {
+      "primary": "https://doi.org/10.3390/metabo13060783",
+      "origin": "Popov et al., sea cucumber triterpene glycosides. The harmonized release contributes very few records."
+    },
+    "li_standards": {
+      "primary": "https://doi.org/10.3390/ijms24032249",
+      "data": "https://doi.org/10.5281/zenodo.6916522",
+      "origin": "Spectraverse v1.0.3 labels this stratum Li et al., Metabolites 2023. The bibliography of the Spectraverse methods resolves it to Li et al. in International Journal of Molecular Sciences, which describes 544 authentic standards with positive and negative DDA. The study also deposited raw data in GNPS, so its spectra cannot be assumed new without the copy audit."
+    }
+  },
+  "other_sources": {
+    "RIKEN ReSpect": {
+      "source": "https://gnps.ucsd.edu/ProteoSAFe/libraries.jsp",
+      "treatment": "Existing GNPS and MassBank mirrors are visible in the mounted .531 index. Not an independent signal without raw-provenance comparison."
+    },
+    "RIKEN PlanMAX": {
+      "source": "https://planmaxdb.riken.jp/menta.cgi/planmax/download/plant/v1/contents",
+      "treatment": "Inventory only. The harmonized RIKEN label mixes primary acquisitions, including lipid batteries and plant spectra of heterogeneous assignment confidence. No structure-certified new vote was inferred from the source label."
+    },
+    "BMDMS-NP": {
+      "source": "https://github.com/chalbori/bmdms-np",
+      "treatment": "The frozen index includes the GNPS mirror. The independent full export is request-only since November 2026. The repository’s AGPL applies to the code and does not establish permission to redistribute the requested database."
+    },
+    "WEIZMASS": {
+      "source": "https://doi.org/10.1038/ncomms12423",
+      "treatment": "Complete spectra available on request for academic use according to the authors. No general competition or redistribution rights verified and no export obtained."
+    },
+    "NIHNP": {
+      "source": "https://zenodo.org/records/21105617",
+      "treatment": "Prior local audit documented 3121/3130 raw keys already in train. The GNPS mirror is also in the mounted reference."
+    },
+    "CDRI Tandem Mass Spectrum Database": {
+      "source": "https://tmsdatabase.cdri.res.in/",
+      "treatment": "The site states a research-and-development purpose. No bulk export or competition redistribution right was verified."
+    },
+    "DTU fungal PCDL": {
+      "source": "https://doi.org/10.3389/fmicb.2015.00071",
+      "legacy_data": "https://www.bio.dtu.dk/english/Research/Platforms/Metabolom/MSMSLib",
+      "treatment": "The original article points to a public Agilent PCDL subset of 277 compounds. The historical download endpoint could not be reached and no independently licensed current copy was located."
+    },
+    "NIST SRD 1A": {
+      "source": "https://www.nist.gov/srd/nist-standard-reference-database-1a",
+      "treatment": "The full evaluated library is distributed by license. No proprietary copy was used."
+    }
+  }
+}

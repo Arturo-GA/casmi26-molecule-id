@@ -1,0 +1,3 @@
+# Comparación secundaria en un banco de productos naturales
+
+El banco parental histórico dio cero aciertos con el protón en los ejemplos de Enveda y en los estándares NIHNP. Para comprobar si la proyección de sodio tiene poder de discriminación se repite exactamente la comparación en ISDB positivo, con las mismas consultas, donantes, compuertas y pesos. Esta elección es posterior a la inspección del primer banco. Se conservan los resultados del comparador original. Tübingen tiene formas químicas que producen la misma conectividad según la métrica oficial. Se excluyen las parejas cuyo donante equivale a la consulta y se conserva una observación por conectividad, tomando el menor código anónimo entre los válidos.

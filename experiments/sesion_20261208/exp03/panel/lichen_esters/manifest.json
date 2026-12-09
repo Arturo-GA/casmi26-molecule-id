@@ -1,0 +1,48 @@
+{
+  "sources": {
+    "ELIXDB-LICHEN-DATABASE": {
+      "url": "https://library.gnps2.org/api/libraries/ELIXDB-LICHEN-DATABASE/mgf",
+      "sha256": "95f0a0ad4aec27d5904f71b894d4fe722fc2bb096a59d6c563173711b82297ae",
+      "evidence": "Isolated lichen reference from the Jack Elix collection, structure validated at isolation, doi:10.1038/s41597-025-04488-w."
+    }
+  },
+  "source_precedence": [
+    "ELIXDB-LICHEN-DATABASE"
+  ],
+  "source_screening": {
+    "ELIXDB-LICHEN-DATABASE": {
+      "eligible_provenance": 318,
+      "usable_scans": 318,
+      "distinct_usable_keys": 313
+    }
+  },
+  "rdkit": "2026.03.3",
+  "selection": "Keep all standard labels missing from official canonical CASMI train and three exact reference files, with first source by fixed input order, then first accession by string per supported polarity, with a numeric positive experimental precursor within 50 ppm of the assigned ion and at least one fragment below precursor minus 1.5 Da. No model results or candidate catalogs were used.",
+  "train_census": {
+    "distinct_smiles": 277566,
+    "formula_pass": 3269,
+    "invalid_smiles": 0,
+    "failed_metric_keys": 0,
+    "file_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  },
+  "reference_file_sha256": {
+    "ext_meta.parquet": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+    "spectra.parquet": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+    "external_reference_spectra/external_delta.parquet": "e75558832935f28e85a5419022c4cfba4d0d4b49f1063544c317c8ae61c2ac41"
+  },
+  "molecules": 0,
+  "spectra": 0,
+  "canonical_source_labels": 313,
+  "in_train": 313,
+  "in_reference": 20,
+  "panel_by_source": {},
+  "files": {
+    "labels.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "scans.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overlap_census.json": "14f45fcda43b0efff97c1b6b695d8d7eb5c5ee4929e3045c0d75cda16ba8b8bc",
+    "blind/casmi_blind_panel.parquet": "052df8df3d639ad9c5c9131b3411c1f4a4d8ddc2cae5bbb7bbdf551b26ca4e48",
+    "blind/blind_manifest.json": "7afdaa208556da5b6f6895d09f96c94b77946901a52e5ce22bb2702ca742a8ea"
+  },
+  "prior_frozen_labels_sha256": "270600f66c7e1975c131f2623f971d26db5c059b7742f727e46d1e583260ac54",
+  "lichen_selection": "Paper accession range CCMSLIB00012718462–CCMSLIB00012718995, GNPS quality 2, aromatic ester substructure [c]-[CX3](=[OX1])-[OX2]-[c]."
+}

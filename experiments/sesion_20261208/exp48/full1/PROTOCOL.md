@@ -1,0 +1,7 @@
+# Full1 local con vistas adicionales de Rypar
+
+Se comparan los 80 espectros Rypar originales, sus 86 espectros ampliados y un brazo con picos de donante. Se congela una unión por conectividad oficial de las listas Exp19 y todas las combinaciones núcleo–cadena elegibles por masa en Exp46. Solo se usa la masa neutra de las vistas nativas para recuperar candidatas. Si una estructura figura en ambos orígenes se usa el SMILES reconstruido de Exp46. Se conservan todos los pares de componentes que producen esa identidad. Ningún brazo puede cambiar sus candidatas.
+
+Para cada vista nueva del control se toma otra identidad del mismo aducto y de masa neutra más cercana, con desempate por ID. Se traslada la diferencia de precursores a los picos del donante y se conserva la fila de metadatos de la vista receptora. Cuando no existe ningún donante de esa especie iónica, el grupo conserva solamente sus vistas nativas. La comparación con las adquisiciones reales de los aductos únicos queda fuera del contraste pareado con picos donados.
+
+Se usan pesos y selección de bits Full1 verificados, con la media de logits por vista y por fusión de polaridad de la referencia `score_fpnet.py`, en CPU float32. Se compara f.z sobre las mismas huellas de estructura para los tres brazos. Se informan rangos con empates completos en la unión y en las estructuras Exp46. Los candidatos, las asignaciones de donante y los scores se guardan antes de cruzar etiquetas. Las listas de este control local no se consideran un replay `.531`.

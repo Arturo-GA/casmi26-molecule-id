@@ -1,0 +1,104 @@
+Scope 40 identities 44 vouchers; 419468873 primary compressed bytes; 457819483 including replicates
+Remaining 44 vouchers
+Traceback (most recent call last):
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 1478, in getresponse
+    response.begin()
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\http\client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\zipfile\__init__.py", line 1459, in _RealGetContents
+    endrec = _EndRecData(fp)
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\zipfile\__init__.py", line 315, in _EndRecData
+    data = fpin.read(sizeEndCentDir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\research_wide\verify_standard_ms2.py", line 46, in read
+    with self.session.get(self.url, headers=headers, timeout=(10, 24), stream=True) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp44\mfsa\census.py", line 298, in <module>
+    {'plan':plan,'controls':controls,'acquire':lambda:batch(a.workers,a.limit),'finish':finish}[a.stage]()
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp44\mfsa\census.py", line 298, in <lambda>
+    {'plan':plan,'controls':controls,'acquire':lambda:batch(a.workers,a.limit),'finish':finish}[a.stage]()
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp44\mfsa\census.py", line 257, in batch
+    result.result()
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp44\mfsa\census.py", line 226, in acquire
+    with SelectiveRange(remote['links']['self'],remote['size']) as stream, ZipFile(stream) as archive:
+                                                                           ^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\zipfile\__init__.py", line 1396, in __init__
+    self._RealGetContents()
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\zipfile\__init__.py", line 1461, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file

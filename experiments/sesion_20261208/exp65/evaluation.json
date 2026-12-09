@@ -1,0 +1,5341 @@
+{
+  "catalogue_sources": {
+    "exp05/data/lotus_structures.parquet": "0a5792cc2c306089d893e841feb8d4f7c83d229a42ba372c1f714fc6fc8f5c05",
+    "exp07/raw/np_atlas_2024_09.tsv": "b64beec57505100b3a185923e0b9fdea56bc552fe06e7eb3e48cd1e5d58b2aed",
+    "research_wide/catalogue_inputs/casmi26-pubchem-tier/pc_mass.npy": "e0d7b6d7f5640c1709ec52b235ee7e7ec4615efcb2e5cb80b7886d7d261f6d94",
+    "research_wide/catalogue_inputs/casmi26-v2-pool/pool_meta.parquet": "82b8c40315611289b9a4004b3af18d6d3402b3cd5baa4ee5723da07b7e2f6bb0",
+    "research_wide/catalogue_inputs/coconut-casmi26-candidates/coco_mass.npy": "2b2af92c3185fa8cd52a4a3e3e7fd7eda4d94e8b9402662a3a4c55ffb13c6e5c",
+    "research_wide/catalogue_inputs/coconut-casmi26-candidates/coco_meta.pkl": "29eab3083adcb329b52ac7909b4d3ce21f9f95a4008a93356bc526310ab44091",
+    "research_wide/catalogue_inputs/coconut_csv_lite-12-2026.zip": "03993edd42121685769cec3ef36008b1bf869dcf42393ab74f2a8b91f9059be7",
+    "research_wide/catalogue_inputs/delta_pubchem_tier.csv": "58a8be91430b423f609ccf1dfd53956ccbfbb621561b4ea0b76a9b242d384d35",
+    "research_wide/catalogue_inputs/growth_pubchem_tier.csv": "c1f25947913aa809e63888ba66b635e02a42082a5beba8cf46ec99cd1de162f3",
+    "research_wide/catalogue_inputs/natural_products.parquet": "6ccb833e47d88715fca1d614b05cae92fa333fa388ae1d64226f2695a62081aa",
+    "research_wide/catalogue_inputs/pc_ik14.npy": "b76a593259aec37be3900a77538251ec3de76e721ea253c30be47b9a63379562",
+    "research_wide/catalogue_inputs/tier_match.json": "4ecf39284ce3391fc0cbcd92d5706331f06843c903043639d9fd5e55559be13b"
+  },
+  "current": {
+    "available": 32,
+    "base_hit": 23,
+    "base_mrr25": 0.3792113222100434,
+    "donor_available": 32,
+    "in_mine": 10,
+    "insertion": {
+      "cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.3792113222100434,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "donor_cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.3792113222100434,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "mass": {
+        "added": 0,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.3792113222100434,
+        "rescues": [],
+        "tail_replaced": 0
+      }
+    },
+    "n": 32,
+    "new_catalogue_truths": 0,
+    "pure": {
+      "cfm": {
+        "mrr25": 0.020833333333333332,
+        "newly_ranked": [],
+        "top25": 2,
+        "top25_complete_ties": 2
+      },
+      "donor_cfm": {
+        "mrr25": 0.0020833333333333333,
+        "newly_ranked": [],
+        "top25": 1,
+        "top25_complete_ties": 1
+      },
+      "donor_full1": {
+        "mrr25": 0.037450396825396824,
+        "newly_ranked": [],
+        "top25": 3,
+        "top25_complete_ties": 3
+      },
+      "full1": {
+        "mrr25": 0.03366815476190476,
+        "newly_ranked": [],
+        "top25": 5,
+        "top25_complete_ties": 5
+      },
+      "mass": {
+        "mrr25": 0.0,
+        "newly_ranked": [],
+        "top25": 0,
+        "top25_complete_ties": 0
+      }
+    },
+    "truth_absent_catalogues": 2,
+    "with_cfm": 9
+  },
+  "current_by_panel": {
+    "ciead": {
+      "available": 8,
+      "base_hit": 6,
+      "base_mrr25": 0.4846014492753623,
+      "donor_available": 8,
+      "in_mine": 6,
+      "insertion": {
+        "cfm": {
+          "added": 1,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.4846014492753623,
+          "rescues": [],
+          "tail_replaced": 1
+        },
+        "donor_cfm": {
+          "added": 1,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.4846014492753623,
+          "rescues": [],
+          "tail_replaced": 1
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.4846014492753623,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.041666666666666664,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "donor_cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_full1": {
+          "mrr25": 0.13194444444444445,
+          "newly_ranked": [],
+          "top25": 2,
+          "top25_complete_ties": 2
+        },
+        "full1": {
+          "mrr25": 0.09895833333333333,
+          "newly_ranked": [],
+          "top25": 3,
+          "top25_complete_ties": 3
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 0,
+      "with_cfm": 6
+    },
+    "mfsa": {
+      "available": 8,
+      "base_hit": 3,
+      "base_mrr25": 0.1948529411764706,
+      "donor_available": 8,
+      "in_mine": 1,
+      "insertion": {
+        "cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.1948529411764706,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "donor_cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.1948529411764706,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.1948529411764706,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_full1": {
+          "mrr25": 0.017857142857142856,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "full1": {
+          "mrr25": 0.017857142857142856,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 0,
+      "with_cfm": 0
+    },
+    "myco": {
+      "available": 8,
+      "base_hit": 8,
+      "base_mrr25": 0.48600200949945194,
+      "donor_available": 8,
+      "in_mine": 1,
+      "insertion": {
+        "cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.48600200949945194,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "donor_cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.48600200949945194,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.48600200949945194,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_full1": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "full1": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 0,
+      "with_cfm": 1
+    },
+    "rypar": {
+      "available": 8,
+      "base_hit": 6,
+      "base_mrr25": 0.35138888888888886,
+      "donor_available": 8,
+      "in_mine": 2,
+      "insertion": {
+        "cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35138888888888886,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "donor_cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35138888888888886,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35138888888888886,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.041666666666666664,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "donor_cfm": {
+          "mrr25": 0.008333333333333333,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "donor_full1": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "full1": {
+          "mrr25": 0.017857142857142856,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 2,
+      "with_cfm": 2
+    }
+  },
+  "current_freeze": "be436abd477ab5dc5db60e8b5f4250d5ae0506b3efbf809ee2c8c6fd8fc62041",
+  "current_queries": [
+    {
+      "added": {
+        "cfm": [
+          "UTARBSOFHVYSAF",
+          0.73644684,
+          13,
+          "CCC1OC(=O)CC1c1ccccc1"
+        ],
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 797,
+      "cfm_candidate_count": 655,
+      "donor": "BT_9e6d7e2b193db9f3462f",
+      "donor_cfm_candidate_count": 655,
+      "donor_mass_difference": 0.036380000000008295,
+      "id": "BT_5827287f95462a2b04e9",
+      "in_mine": true,
+      "mass": 190.099383533379,
+      "mine_ids": [
+        4745
+      ],
+      "name": "Butylphthalide",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 188,
+          "candidate_count": 655,
+          "matches": 12,
+          "rank": 188,
+          "score": 0.51241739,
+          "worst": 188
+        },
+        "donor_cfm": {
+          "best": 270,
+          "candidate_count": 655,
+          "matches": 9,
+          "rank": 270,
+          "score": 0.42779095,
+          "worst": 270
+        },
+        "donor_full1": {
+          "best": 608,
+          "candidate_count": 797,
+          "matches": 0,
+          "rank": 608,
+          "score": -2011.76722372,
+          "worst": 608
+        },
+        "full1": {
+          "best": 29,
+          "candidate_count": 797,
+          "matches": 0,
+          "rank": 29,
+          "score": -312.8030317,
+          "worst": 29
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 797,
+          "matches": 0,
+          "rank": 206,
+          "score": -0.02022826,
+          "worst": 797
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 1667,
+      "cfm_candidate_count": 1383,
+      "donor": "BT_98d1da230b4fdcc9e841",
+      "donor_cfm_candidate_count": 1383,
+      "donor_mass_difference": 3.864629999999977,
+      "id": "BT_997a54a1e3111538f149",
+      "in_mine": true,
+      "mass": 324.136163533379,
+      "mine_ids": [
+        10650570
+      ],
+      "name": "Licarin B",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 8,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 89,
+          "candidate_count": 1383,
+          "matches": 11,
+          "rank": 89,
+          "score": 0.36164371,
+          "worst": 89
+        },
+        "donor_cfm": {
+          "best": 882,
+          "candidate_count": 1383,
+          "matches": 0,
+          "rank": 956,
+          "score": 0.0,
+          "worst": 1383
+        },
+        "donor_full1": {
+          "best": 1236,
+          "candidate_count": 1667,
+          "matches": 0,
+          "rank": 1236,
+          "score": -2067.45101219,
+          "worst": 1236
+        },
+        "full1": {
+          "best": 8,
+          "candidate_count": 1667,
+          "matches": 0,
+          "rank": 8,
+          "score": 606.15081027,
+          "worst": 8
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1667,
+          "matches": 0,
+          "rank": 231,
+          "score": -0.01361582,
+          "worst": 1619
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 1681,
+      "cfm_candidate_count": 1382,
+      "donor": "BT_a4a796eb726308352358",
+      "donor_cfm_candidate_count": 1382,
+      "donor_mass_difference": 0.03638999999998305,
+      "id": "BT_aadc20a8786285007726",
+      "in_mine": true,
+      "mass": 306.18311353337896,
+      "mine_ids": [
+        6710,
+        3169823
+      ],
+      "name": "Capsiate",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 1231,
+          "candidate_count": 1382,
+          "matches": 4,
+          "rank": 1231,
+          "score": 0.13307559,
+          "worst": 1231
+        },
+        "donor_cfm": {
+          "best": 1249,
+          "candidate_count": 1382,
+          "matches": 10,
+          "rank": 1249,
+          "score": 0.10985113,
+          "worst": 1249
+        },
+        "donor_full1": {
+          "best": 1475,
+          "candidate_count": 1681,
+          "matches": 0,
+          "rank": 1475,
+          "score": -1148.9042021,
+          "worst": 1475
+        },
+        "full1": {
+          "best": 1612,
+          "candidate_count": 1681,
+          "matches": 0,
+          "rank": 1612,
+          "score": -1295.92405893,
+          "worst": 1612
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1681,
+          "matches": 0,
+          "rank": 1616,
+          "score": -0.01378711,
+          "worst": 1664
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 1671,
+      "cfm_candidate_count": 1335,
+      "donor": "BT_46d0c0974a069290273b",
+      "donor_cfm_candidate_count": 1335,
+      "donor_mass_difference": 0.10915999999997439,
+      "id": "BT_bdd2596641e103af5304",
+      "in_mine": false,
+      "mass": 314.079033533379,
+      "mine_ids": [],
+      "name": "Skullcapflavone I",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": [
+          "VWEFZLXHRZKPEH",
+          0.65775408,
+          10,
+          "ON=CCC1=CC=C(O)CC1"
+        ],
+        "mass": null
+      },
+      "after": {
+        "cfm": 2,
+        "donor_cfm": 2,
+        "mass": 2
+      },
+      "base_length": 25,
+      "base_rank": 2,
+      "candidate_count": 395,
+      "cfm_candidate_count": 316,
+      "donor": "BT_ae0f1ad05a4519c6c50b",
+      "donor_cfm_candidate_count": 316,
+      "donor_mass_difference": 2.9745200000000125,
+      "id": "BT_d8ae55789b6a9d7e9611",
+      "in_mine": true,
+      "mass": 153.07898353337902,
+      "mine_ids": [
+        6697
+      ],
+      "name": "Vanillylamine",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 3,
+        "donor_cfm": 0,
+        "donor_full1": 18,
+        "full1": 2,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 3,
+          "candidate_count": 316,
+          "matches": 2,
+          "rank": 3,
+          "score": 0.47636008,
+          "worst": 3
+        },
+        "donor_cfm": {
+          "best": 58,
+          "candidate_count": 316,
+          "matches": 5,
+          "rank": 58,
+          "score": 0.39072438,
+          "worst": 58
+        },
+        "donor_full1": {
+          "best": 18,
+          "candidate_count": 395,
+          "matches": 0,
+          "rank": 18,
+          "score": -718.12301214,
+          "worst": 18
+        },
+        "full1": {
+          "best": 2,
+          "candidate_count": 395,
+          "matches": 0,
+          "rank": 2,
+          "score": 109.44588579,
+          "worst": 2
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 395,
+          "matches": 0,
+          "rank": 343,
+          "score": -0.03227993,
+          "worst": 395
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 3,
+        "donor_cfm": 3,
+        "mass": 3
+      },
+      "base_length": 25,
+      "base_rank": 3,
+      "candidate_count": 33,
+      "cfm_candidate_count": 24,
+      "donor": "BT_a38da53fe1e10e00b402",
+      "donor_cfm_candidate_count": 24,
+      "donor_mass_difference": 21.82355000000007,
+      "id": "BT_e131e81073a4c53f304b",
+      "in_mine": false,
+      "mass": 666.397913533379,
+      "mine_ids": [],
+      "name": "Niga-ichigoside F1",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 23,
+        "donor_cfm": 23,
+        "mass": 23
+      },
+      "base_length": 25,
+      "base_rank": 23,
+      "candidate_count": 378,
+      "cfm_candidate_count": 299,
+      "donor": "BT_a889d887ed23513f2f1b",
+      "donor_cfm_candidate_count": 299,
+      "donor_mass_difference": 2.0334100000000035,
+      "id": "BT_e503042a74bea3019c11",
+      "in_mine": true,
+      "mass": 128.047343533379,
+      "mine_ids": [
+        11456
+      ],
+      "name": "2,5-Furandimethanol",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 1,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 168,
+          "candidate_count": 299,
+          "matches": 9,
+          "rank": 168,
+          "score": 0.50622353,
+          "worst": 168
+        },
+        "donor_cfm": {
+          "best": 112,
+          "candidate_count": 299,
+          "matches": 7,
+          "rank": 112,
+          "score": 0.39071936,
+          "worst": 112
+        },
+        "donor_full1": {
+          "best": 1,
+          "candidate_count": 378,
+          "matches": 0,
+          "rank": 1,
+          "score": -616.54016264,
+          "worst": 1
+        },
+        "full1": {
+          "best": 67,
+          "candidate_count": 378,
+          "matches": 0,
+          "rank": 67,
+          "score": -696.16526273,
+          "worst": 67
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 378,
+          "matches": 0,
+          "rank": 58,
+          "score": -0.00455004,
+          "worst": 378
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 355,
+      "cfm_candidate_count": 261,
+      "donor": "BT_cdf552de84511625312d",
+      "donor_cfm_candidate_count": 261,
+      "donor_mass_difference": 1.9581400000000144,
+      "id": "BT_f75362e4d017de4f8cd7",
+      "in_mine": true,
+      "mass": 280.146333533379,
+      "mine_ids": [
+        9653039
+      ],
+      "name": "4-O-Methyl honokiol",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 6,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 89,
+          "candidate_count": 261,
+          "matches": 6,
+          "rank": 89,
+          "score": 0.2571713,
+          "worst": 89
+        },
+        "donor_cfm": {
+          "best": 10,
+          "candidate_count": 261,
+          "matches": 0,
+          "rank": 150,
+          "score": 0.0,
+          "worst": 261
+        },
+        "donor_full1": {
+          "best": 59,
+          "candidate_count": 355,
+          "matches": 0,
+          "rank": 59,
+          "score": -894.38428906,
+          "worst": 59
+        },
+        "full1": {
+          "best": 6,
+          "candidate_count": 355,
+          "matches": 0,
+          "rank": 6,
+          "score": -238.65353637,
+          "worst": 6
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 355,
+          "matches": 0,
+          "rank": 187,
+          "score": -0.01304097,
+          "worst": 329
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 3593,
+      "cfm_candidate_count": 1244,
+      "donor": "BT_6ae0e46eace670f038ab",
+      "donor_cfm_candidate_count": 1244,
+      "donor_mass_difference": 2.0162719619910376,
+      "id": "BT_17539533d713f940b235",
+      "in_mine": false,
+      "mass": 548.29850232643,
+      "mine_ids": [],
+      "name": "daphnepedunin A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 1533,
+      "cfm_candidate_count": 946,
+      "donor": "BT_ae5824342b212401ec19",
+      "donor_cfm_candidate_count": 946,
+      "donor_mass_difference": 9.98405421127552,
+      "id": "BT_2d216956f80b2d6d1245",
+      "in_mine": false,
+      "mass": 518.2881236187235,
+      "mine_ids": [],
+      "name": "daphnepedunin C",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 167,
+      "cfm_candidate_count": 111,
+      "donor": "BT_78c2d4c2b489db6993b5",
+      "donor_cfm_candidate_count": 111,
+      "donor_mass_difference": 3.9733975595560196,
+      "id": "BT_4bd28e89a726a708638b",
+      "in_mine": false,
+      "mass": 672.2927552994121,
+      "mine_ids": [],
+      "name": "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": true,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 474,
+      "cfm_candidate_count": 222,
+      "donor": "BT_56a9e1658476f9598cc5",
+      "donor_cfm_candidate_count": 222,
+      "donor_mass_difference": 6.047693641689648,
+      "id": "BT_51de7faab9ab64c41b30",
+      "in_mine": false,
+      "mass": 614.3079673558251,
+      "mine_ids": [],
+      "name": "wikstroelide H ",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 2817,
+      "cfm_candidate_count": 1311,
+      "donor": "BT_5154a15c818a20223dea",
+      "donor_cfm_candidate_count": 1311,
+      "donor_mass_difference": 2.0156873022890522,
+      "id": "BT_6ae0e46eace670f038ab",
+      "in_mine": false,
+      "mass": 546.282230364439,
+      "mine_ids": [],
+      "name": "pimelotide A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 17,
+        "donor_cfm": 17,
+        "mass": 17
+      },
+      "base_length": 25,
+      "base_rank": 17,
+      "candidate_count": 171,
+      "cfm_candidate_count": 115,
+      "donor": "BT_c152f9348ff0bd926011",
+      "donor_cfm_candidate_count": 115,
+      "donor_mass_difference": 6.009098550209501,
+      "id": "BT_71db2771ab530a1b50e2",
+      "in_mine": false,
+      "mass": 658.3338662180955,
+      "mine_ids": [],
+      "name": "edgeworthianin A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 2145,
+      "cfm_candidate_count": 1549,
+      "donor": "BT_04e1a595dd9e560d4b5f",
+      "donor_cfm_candidate_count": 1549,
+      "donor_mass_difference": 3.995523252159046,
+      "id": "BT_ad510a37f3678c96ac78",
+      "in_mine": true,
+      "mass": 598.349839831744,
+      "mine_ids": [
+        6025436
+      ],
+      "name": "wikstrotoxin A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 7,
+        "full1": 7,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": {
+          "best": 7,
+          "candidate_count": 2145,
+          "matches": 0,
+          "rank": 7,
+          "score": 830.74832764,
+          "worst": 7
+        },
+        "full1": {
+          "best": 7,
+          "candidate_count": 2145,
+          "matches": 0,
+          "rank": 7,
+          "score": 587.0982026,
+          "worst": 7
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 2145,
+          "matches": 0,
+          "rank": 1824,
+          "score": -1.21789663,
+          "worst": 2000
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 2,
+        "donor_cfm": 2,
+        "mass": 2
+      },
+      "base_length": 25,
+      "base_rank": 2,
+      "candidate_count": 102,
+      "cfm_candidate_count": 87,
+      "donor": "BT_75b3a9cf4ac3e6aaf9d7",
+      "donor_cfm_candidate_count": 87,
+      "donor_mass_difference": 2.0147887195099656,
+      "id": "BT_b3279bc4759d8ccd67cc",
+      "in_mine": false,
+      "mass": 692.317891172161,
+      "mine_ids": [],
+      "name": "daphneodorin G",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": true,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 17,
+        "donor_cfm": 17,
+        "mass": 17
+      },
+      "base_length": 25,
+      "base_rank": 17,
+      "candidate_count": 2071,
+      "cfm_candidate_count": 1828,
+      "donor": "BT_ce7a0ab262997414a0ec",
+      "donor_cfm_candidate_count": 1828,
+      "donor_mass_difference": 3.0836699999999837,
+      "id": "BT_13154d9e7d77be44bb87",
+      "in_mine": false,
+      "mass": 479.267173533379,
+      "mine_ids": [],
+      "name": "Cytochalasin B4",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 7,
+        "donor_cfm": 7,
+        "mass": 7
+      },
+      "base_length": 25,
+      "base_rank": 7,
+      "candidate_count": 763,
+      "cfm_candidate_count": 678,
+      "donor": "BT_c6d45eefe459b9cc430d",
+      "donor_cfm_candidate_count": 678,
+      "donor_mass_difference": 2.124810000000025,
+      "id": "BT_148503ba95e9a15c0b60",
+      "in_mine": false,
+      "mass": 384.266443533379,
+      "mine_ids": [],
+      "name": "Ophiobolin K",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 484,
+      "cfm_candidate_count": 415,
+      "donor": "BT_bf1032164e8222fc9e2f",
+      "donor_cfm_candidate_count": 415,
+      "donor_mass_difference": 2.0156499999999937,
+      "id": "BT_3c44492f73f1df7b5251",
+      "in_mine": false,
+      "mass": 320.068473533379,
+      "mine_ids": [],
+      "name": "Sparticolin G",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 23,
+        "donor_cfm": 23,
+        "mass": 23
+      },
+      "base_length": 25,
+      "base_rank": 23,
+      "candidate_count": 3916,
+      "cfm_candidate_count": 2395,
+      "donor": "BT_3cab7e593cdf8c947350",
+      "donor_cfm_candidate_count": 2395,
+      "donor_mass_difference": 22.041870000000017,
+      "id": "BT_604e120d31c161efbf93",
+      "in_mine": false,
+      "mass": 568.303613533379,
+      "mine_ids": [],
+      "name": "Helvolic acid",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 7,
+        "donor_cfm": 7,
+        "mass": 7
+      },
+      "base_length": 25,
+      "base_rank": 7,
+      "candidate_count": 1443,
+      "cfm_candidate_count": 1247,
+      "donor": "BT_8694673b4fe66a998e67",
+      "donor_cfm_candidate_count": 1247,
+      "donor_mass_difference": 8.098990000000015,
+      "id": "BT_70ece56bfe6f1d7bef15",
+      "in_mine": false,
+      "mass": 356.16237353337897,
+      "mine_ids": [],
+      "name": "Obionin A",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 502,
+      "cfm_candidate_count": 373,
+      "donor": "BT_70ece56bfe6f1d7bef15",
+      "donor_cfm_candidate_count": 373,
+      "donor_mass_difference": 8.098990000000015,
+      "id": "BT_8694673b4fe66a998e67",
+      "in_mine": false,
+      "mass": 348.06338353337895,
+      "mine_ids": [],
+      "name": "Palmarumycin C3",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 2,
+        "donor_cfm": 2,
+        "mass": 2
+      },
+      "base_length": 25,
+      "base_rank": 2,
+      "candidate_count": 1059,
+      "cfm_candidate_count": 940,
+      "donor": "BT_3f68cba43313b7d48e78",
+      "donor_cfm_candidate_count": 940,
+      "donor_mass_difference": 2.0156499999999937,
+      "id": "BT_af42aeedaa8bb006d1d0",
+      "in_mine": true,
+      "mass": 484.355263533379,
+      "mine_ids": [
+        209352
+      ],
+      "name": "Dehydrosulphurenic acid",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 327,
+          "candidate_count": 940,
+          "matches": 5,
+          "rank": 327,
+          "score": 0.16844417,
+          "worst": 327
+        },
+        "donor_cfm": {
+          "best": 297,
+          "candidate_count": 940,
+          "matches": 3,
+          "rank": 297,
+          "score": 0.08523738,
+          "worst": 297
+        },
+        "donor_full1": {
+          "best": 364,
+          "candidate_count": 1059,
+          "matches": 0,
+          "rank": 364,
+          "score": -296.37683761,
+          "worst": 364
+        },
+        "full1": {
+          "best": 177,
+          "candidate_count": 1059,
+          "matches": 0,
+          "rank": 177,
+          "score": -483.67746912,
+          "worst": 177
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1059,
+          "matches": 0,
+          "rank": 159,
+          "score": -0.00726198,
+          "worst": 1046
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 632,
+      "cfm_candidate_count": 470,
+      "donor": "BT_b936fdf4c4729e0acb4a",
+      "donor_cfm_candidate_count": 470,
+      "donor_mass_difference": 2.9268900000000144,
+      "id": "BT_e5c40e1a5cef2f2768d1",
+      "in_mine": false,
+      "mass": 466.199153533379,
+      "mine_ids": [],
+      "name": "Minutellin A",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 349,
+      "cfm_candidate_count": 287,
+      "donor": "BT_db82a4644ddd0e8d5114",
+      "donor_cfm_candidate_count": 287,
+      "donor_mass_difference": 0.03640000000001464,
+      "id": "BT_1af663bbd1eb9c69b0d4",
+      "in_mine": false,
+      "mass": 468.214823533379,
+      "mine_ids": [],
+      "name": "3`-O-methyl-5`-methoxydiplacone",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 5,
+        "donor_cfm": 5,
+        "mass": 5
+      },
+      "base_length": 25,
+      "base_rank": 5,
+      "candidate_count": 410,
+      "cfm_candidate_count": 309,
+      "donor": "BT_64ffa7a1d58865ab50b5",
+      "donor_cfm_candidate_count": 309,
+      "donor_mass_difference": 4.067700000000002,
+      "id": "BT_3dd4f729d1c3bf5b2fca",
+      "in_mine": true,
+      "mass": 310.084123533379,
+      "mine_ids": [
+        1526028
+      ],
+      "name": "6-deoxyisojacareubin",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 156,
+          "candidate_count": 309,
+          "matches": 2,
+          "rank": 156,
+          "score": 0.24982529,
+          "worst": 156
+        },
+        "donor_cfm": {
+          "best": 77,
+          "candidate_count": 309,
+          "matches": 0,
+          "rank": 288,
+          "score": 0.0,
+          "worst": 309
+        },
+        "donor_full1": {
+          "best": 168,
+          "candidate_count": 410,
+          "matches": 0,
+          "rank": 168,
+          "score": -1075.71847704,
+          "worst": 168
+        },
+        "full1": {
+          "best": 60,
+          "candidate_count": 410,
+          "matches": 0,
+          "rank": 60,
+          "score": -363.34814878,
+          "worst": 60
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 410,
+          "matches": 0,
+          "rank": 329,
+          "score": -4.715e-05,
+          "worst": 367
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 3027,
+      "cfm_candidate_count": 2618,
+      "donor": "BT_1af663bbd1eb9c69b0d4",
+      "donor_cfm_candidate_count": 2618,
+      "donor_mass_difference": 1.9791999999999916,
+      "id": "BT_56372c4800dfa8e1014e",
+      "in_mine": false,
+      "mass": 470.194023533379,
+      "mine_ids": [],
+      "name": "tomentone C",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 6,
+        "donor_cfm": 6,
+        "mass": 6
+      },
+      "base_length": 25,
+      "base_rank": 6,
+      "candidate_count": 1635,
+      "cfm_candidate_count": 1492,
+      "donor": "BT_3dd4f729d1c3bf5b2fca",
+      "donor_cfm_candidate_count": 1492,
+      "donor_mass_difference": 4.067700000000002,
+      "id": "BT_64ffa7a1d58865ab50b5",
+      "in_mine": true,
+      "mass": 314.151823533379,
+      "mine_ids": [
+        1011548
+      ],
+      "name": "5,7-dihydroxy-6-geranylchromone",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 3,
+        "donor_cfm": 15,
+        "donor_full1": 0,
+        "full1": 7,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 3,
+          "candidate_count": 1492,
+          "matches": 2,
+          "rank": 3,
+          "score": 0.53468413,
+          "worst": 3
+        },
+        "donor_cfm": {
+          "best": 15,
+          "candidate_count": 1492,
+          "matches": 1,
+          "rank": 15,
+          "score": 0.12968293,
+          "worst": 15
+        },
+        "donor_full1": {
+          "best": 101,
+          "candidate_count": 1635,
+          "matches": 0,
+          "rank": 101,
+          "score": -669.53323902,
+          "worst": 101
+        },
+        "full1": {
+          "best": 7,
+          "candidate_count": 1635,
+          "matches": 0,
+          "rank": 7,
+          "score": -415.4370652,
+          "worst": 7
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1635,
+          "matches": 0,
+          "rank": 212,
+          "score": -0.04567657,
+          "worst": 1625
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 350,
+      "cfm_candidate_count": 275,
+      "donor": "BT_427854390926171641b3",
+      "donor_cfm_candidate_count": 275,
+      "donor_mass_difference": 2.0156000000000063,
+      "id": "BT_6bdcdf40e322e8c493df",
+      "in_mine": false,
+      "mass": 486.22532353337897,
+      "mine_ids": [],
+      "name": "tomentodiplacone G",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 3,
+        "donor_cfm": 3,
+        "mass": 3
+      },
+      "base_length": 25,
+      "base_rank": 3,
+      "candidate_count": 3027,
+      "cfm_candidate_count": 2618,
+      "donor": "BT_1af663bbd1eb9c69b0d4",
+      "donor_cfm_candidate_count": 2618,
+      "donor_mass_difference": 1.9791999999999916,
+      "id": "BT_b5c7f9010b477e26cfbb",
+      "in_mine": false,
+      "mass": 470.194023533379,
+      "mine_ids": [],
+      "name": "3`-O-methyl-5`-hydroxydiplacol",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 9,
+        "donor_cfm": 9,
+        "mass": 9
+      },
+      "base_length": 25,
+      "base_rank": 9,
+      "candidate_count": 1041,
+      "cfm_candidate_count": 0,
+      "donor": "BT_c59d246184b1169f658f",
+      "donor_cfm_candidate_count": 945,
+      "donor_mass_difference": 2.015699999999981,
+      "id": "BT_bd9156e666b59ddd90fc",
+      "in_mine": false,
+      "mass": 394.141623533379,
+      "mine_ids": [],
+      "name": "gerontoxanthone A",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 781,
+      "cfm_candidate_count": 698,
+      "donor": "BT_b8636d8c347d127ebaad",
+      "donor_cfm_candidate_count": 698,
+      "donor_mass_difference": 2.0156000000000063,
+      "id": "BT_c238b7ae1651d16b9373",
+      "in_mine": false,
+      "mass": 426.204223533379,
+      "mine_ids": [],
+      "name": "(S,E)-5,7-dihydroxy-6-(7-hydroxy-3,7-dimethyloct-2-en-1-yl)-2-(4-hydroxyphenyl)-3,4-dihydro-2H-1-benzopyran-4-one",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    }
+  ],
+  "freeze": "b17b7b23b555b154bab66612a5336f84ac9d9a7e60b2e3d5744fd14a20630b4f",
+  "known_cases": [
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 1910,
+      "cfm_candidate_count": 1674,
+      "donor": "BT_5545a0fab24b0c141f53",
+      "donor_cfm_candidate_count": 1674,
+      "donor_mass_difference": 1.9428800000000024,
+      "id": "BT_52f2192df435d3a1f17a",
+      "in_mine": true,
+      "mass": 418.16276353337895,
+      "mine_ids": [
+        250595
+      ],
+      "name": "Eupalinolide O",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 209,
+          "candidate_count": 1674,
+          "matches": 5,
+          "rank": 209,
+          "score": 0.29860536,
+          "worst": 209
+        },
+        "donor_cfm": {
+          "best": 154,
+          "candidate_count": 1674,
+          "matches": 2,
+          "rank": 154,
+          "score": 0.04222914,
+          "worst": 154
+        },
+        "donor_full1": {
+          "best": 249,
+          "candidate_count": 1910,
+          "matches": 0,
+          "rank": 249,
+          "score": -1406.2067599,
+          "worst": 249
+        },
+        "full1": {
+          "best": 216,
+          "candidate_count": 1910,
+          "matches": 0,
+          "rank": 216,
+          "score": -40.22364008,
+          "worst": 216
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1910,
+          "matches": 0,
+          "rank": 838,
+          "score": -0.01018412,
+          "worst": 1845
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 8,
+        "donor_cfm": 8,
+        "mass": 8
+      },
+      "base_length": 25,
+      "base_rank": 8,
+      "candidate_count": 636,
+      "cfm_candidate_count": 497,
+      "donor": "BT_5827287f95462a2b04e9",
+      "donor_cfm_candidate_count": 497,
+      "donor_mass_difference": 2.0673000000000172,
+      "id": "BT_5912ce2e02832c962fa1",
+      "in_mine": true,
+      "mass": 188.032083533379,
+      "mine_ids": [
+        189009,
+        3759396,
+        3791404,
+        5676966
+      ],
+      "name": "Triglochinic acid",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 13,
+        "full1": 20,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 60,
+          "candidate_count": 497,
+          "matches": 4,
+          "rank": 60,
+          "score": 0.59877429,
+          "worst": 60
+        },
+        "donor_cfm": {
+          "best": 469,
+          "candidate_count": 497,
+          "matches": 1,
+          "rank": 469,
+          "score": 0.03277845,
+          "worst": 469
+        },
+        "donor_full1": {
+          "best": 13,
+          "candidate_count": 636,
+          "matches": 0,
+          "rank": 13,
+          "score": -789.54589869,
+          "worst": 13
+        },
+        "full1": {
+          "best": 20,
+          "candidate_count": 636,
+          "matches": 0,
+          "rank": 20,
+          "score": -545.28885241,
+          "worst": 20
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 636,
+          "matches": 0,
+          "rank": 579,
+          "score": -0.02362693,
+          "worst": 618
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 2,
+        "donor_cfm": 2,
+        "mass": 2
+      },
+      "base_length": 25,
+      "base_rank": 2,
+      "candidate_count": 1573,
+      "cfm_candidate_count": 1262,
+      "donor": "BT_ea4266802773ad48cfd1",
+      "donor_cfm_candidate_count": 1262,
+      "donor_mass_difference": 0.9377299999999877,
+      "id": "BT_875b077ae9ece9debb5a",
+      "in_mine": true,
+      "mass": 356.110736466621,
+      "mine_ids": [
+        3131243
+      ],
+      "name": "Lavandoside",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 1,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 193,
+          "candidate_count": 1262,
+          "matches": 2,
+          "rank": 193,
+          "score": 0.31498008,
+          "worst": 193
+        },
+        "donor_cfm": {
+          "best": 598,
+          "candidate_count": 1262,
+          "matches": 0,
+          "rank": 799,
+          "score": 0.0,
+          "worst": 1262
+        },
+        "donor_full1": {
+          "best": 98,
+          "candidate_count": 1573,
+          "matches": 0,
+          "rank": 98,
+          "score": -579.05916588,
+          "worst": 98
+        },
+        "full1": {
+          "best": 1,
+          "candidate_count": 1573,
+          "matches": 0,
+          "rank": 1,
+          "score": 373.94106928,
+          "worst": 1
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1573,
+          "matches": 0,
+          "rank": 470,
+          "score": -0.011925,
+          "worst": 1529
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 3,
+        "donor_cfm": 3,
+        "mass": 3
+      },
+      "base_length": 25,
+      "base_rank": 3,
+      "candidate_count": 3908,
+      "cfm_candidate_count": 0,
+      "donor": "BT_e2de42bb3966264bcb9e",
+      "donor_cfm_candidate_count": 3457,
+      "donor_mass_difference": 4.104070000000036,
+      "id": "BT_e1523ea222e6f6feb5e7",
+      "in_mine": true,
+      "mass": 470.33960646662103,
+      "mine_ids": [
+        3247
+      ],
+      "name": "Gypsogenin",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": {
+          "best": 439,
+          "candidate_count": 3457,
+          "matches": 0,
+          "rank": 2360,
+          "score": 0.0,
+          "worst": 3457
+        },
+        "donor_full1": {
+          "best": 2884,
+          "candidate_count": 3908,
+          "matches": 0,
+          "rank": 2884,
+          "score": -1126.6369497,
+          "worst": 2884
+        },
+        "full1": {
+          "best": 311,
+          "candidate_count": 3908,
+          "matches": 0,
+          "rank": 311,
+          "score": -299.36023664,
+          "worst": 311
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 3908,
+          "matches": 0,
+          "rank": 2456,
+          "score": -0.00741035,
+          "worst": 3876
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "base_length": 0,
+      "base_rank": null,
+      "candidate_count": 1533,
+      "cfm_candidate_count": 946,
+      "donor": "BT_ae5824342b212401ec19",
+      "donor_cfm_candidate_count": 946,
+      "donor_mass_difference": 9.984673277485058,
+      "id": "DA02",
+      "in_mine": true,
+      "mass": 518.287504552514,
+      "mine_ids": [
+        6020999
+      ],
+      "name": "daphnepedunin J",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 4,
+        "full1": 2,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": {
+          "best": 4,
+          "candidate_count": 1533,
+          "matches": 0,
+          "rank": 4,
+          "score": 374.42027708,
+          "worst": 4
+        },
+        "full1": {
+          "best": 2,
+          "candidate_count": 1533,
+          "matches": 0,
+          "rank": 2,
+          "score": 452.61731638,
+          "worst": 2
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1533,
+          "matches": 0,
+          "rank": 152,
+          "score": -0.89477651,
+          "worst": 880
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "base_length": 0,
+      "base_rank": null,
+      "candidate_count": 766,
+      "cfm_candidate_count": 262,
+      "donor": "BT_6ae0e46eace670f038ab",
+      "donor_cfm_candidate_count": 262,
+      "donor_mass_difference": 0.03699860842698399,
+      "id": "DA05",
+      "in_mine": true,
+      "mass": 546.319228972866,
+      "mine_ids": [
+        6021002
+      ],
+      "name": "daphnepedunin I",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 3,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": {
+          "best": 26,
+          "candidate_count": 766,
+          "matches": 0,
+          "rank": 26,
+          "score": 201.82455362,
+          "worst": 26
+        },
+        "full1": {
+          "best": 3,
+          "candidate_count": 766,
+          "matches": 0,
+          "rank": 3,
+          "score": 864.30156197,
+          "worst": 3
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 766,
+          "matches": 0,
+          "rank": 55,
+          "score": -0.07222725,
+          "worst": 396
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [],
+      "truth_supported_exp42": false
+    }
+  ],
+  "known_summary": {
+    "available": 6,
+    "base_hit": 3,
+    "base_mrr25": 0.23958333333333331,
+    "donor_available": 6,
+    "in_mine": 6,
+    "insertion": {
+      "cfm": {
+        "added": 0,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.23958333333333331,
+        "rescues": [],
+        "tail_replaced": 0
+      },
+      "donor_cfm": {
+        "added": 0,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.23958333333333331,
+        "rescues": [],
+        "tail_replaced": 0
+      },
+      "mass": {
+        "added": 0,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.23958333333333331,
+        "rescues": [],
+        "tail_replaced": 0
+      }
+    },
+    "n": 6,
+    "new_catalogue_truths": 2,
+    "pure": {
+      "cfm": {
+        "mrr25": 0.0,
+        "newly_ranked": [],
+        "top25": 0,
+        "top25_complete_ties": 0
+      },
+      "donor_cfm": {
+        "mrr25": 0.0,
+        "newly_ranked": [],
+        "top25": 0,
+        "top25_complete_ties": 0
+      },
+      "donor_full1": {
+        "mrr25": 0.05448717948717949,
+        "newly_ranked": [],
+        "top25": 2,
+        "top25_complete_ties": 2
+      },
+      "full1": {
+        "mrr25": 0.3138888888888889,
+        "newly_ranked": [],
+        "top25": 4,
+        "top25_complete_ties": 4
+      },
+      "mass": {
+        "mrr25": 0.0,
+        "newly_ranked": [],
+        "top25": 0,
+        "top25_complete_ties": 0
+      }
+    },
+    "truth_absent_catalogues": 2,
+    "with_cfm": 4
+  },
+  "overlap_with_historical": [],
+  "primary": {
+    "available": 32,
+    "base_hit": 25,
+    "base_mrr25": 0.39262606310640197,
+    "donor_available": 32,
+    "in_mine": 10,
+    "insertion": {
+      "cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.39262606310640197,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "donor_cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.39262606310640197,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "mass": {
+        "added": 0,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.39262606310640197,
+        "rescues": [],
+        "tail_replaced": 0
+      }
+    },
+    "n": 32,
+    "new_catalogue_truths": 0,
+    "pure": {
+      "cfm": {
+        "mrr25": 0.020833333333333332,
+        "newly_ranked": [],
+        "top25": 2,
+        "top25_complete_ties": 2
+      },
+      "donor_cfm": {
+        "mrr25": 0.0020833333333333333,
+        "newly_ranked": [],
+        "top25": 1,
+        "top25_complete_ties": 1
+      },
+      "donor_full1": {
+        "mrr25": 0.037450396825396824,
+        "newly_ranked": [],
+        "top25": 3,
+        "top25_complete_ties": 3
+      },
+      "full1": {
+        "mrr25": 0.03366815476190476,
+        "newly_ranked": [],
+        "top25": 5,
+        "top25_complete_ties": 5
+      },
+      "mass": {
+        "mrr25": 0.0,
+        "newly_ranked": [],
+        "top25": 0,
+        "top25_complete_ties": 0
+      }
+    },
+    "truth_absent_catalogues": 2,
+    "with_cfm": 9
+  },
+  "primary_by_panel": {
+    "ciead": {
+      "available": 8,
+      "base_hit": 6,
+      "base_mrr25": 0.46376811594202894,
+      "donor_available": 8,
+      "in_mine": 6,
+      "insertion": {
+        "cfm": {
+          "added": 1,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.46376811594202894,
+          "rescues": [],
+          "tail_replaced": 1
+        },
+        "donor_cfm": {
+          "added": 1,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.46376811594202894,
+          "rescues": [],
+          "tail_replaced": 1
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.46376811594202894,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.041666666666666664,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "donor_cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_full1": {
+          "mrr25": 0.13194444444444445,
+          "newly_ranked": [],
+          "top25": 2,
+          "top25_complete_ties": 2
+        },
+        "full1": {
+          "mrr25": 0.09895833333333333,
+          "newly_ranked": [],
+          "top25": 3,
+          "top25_complete_ties": 3
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 0,
+      "with_cfm": 6
+    },
+    "mfsa": {
+      "available": 8,
+      "base_hit": 5,
+      "base_mrr25": 0.35267857142857145,
+      "donor_available": 8,
+      "in_mine": 1,
+      "insertion": {
+        "cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35267857142857145,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "donor_cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35267857142857145,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35267857142857145,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_full1": {
+          "mrr25": 0.017857142857142856,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "full1": {
+          "mrr25": 0.017857142857142856,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 0,
+      "with_cfm": 0
+    },
+    "myco": {
+      "available": 8,
+      "base_hit": 8,
+      "base_mrr25": 0.40266867616611857,
+      "donor_available": 8,
+      "in_mine": 1,
+      "insertion": {
+        "cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.40266867616611857,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "donor_cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.40266867616611857,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.40266867616611857,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_cfm": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "donor_full1": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "full1": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 0,
+      "with_cfm": 1
+    },
+    "rypar": {
+      "available": 8,
+      "base_hit": 6,
+      "base_mrr25": 0.35138888888888886,
+      "donor_available": 8,
+      "in_mine": 2,
+      "insertion": {
+        "cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35138888888888886,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "donor_cfm": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35138888888888886,
+          "rescues": [],
+          "tail_replaced": 0
+        },
+        "mass": {
+          "added": 0,
+          "delta_mrr25": 0.0,
+          "losses": [],
+          "mrr25": 0.35138888888888886,
+          "rescues": [],
+          "tail_replaced": 0
+        }
+      },
+      "n": 8,
+      "new_catalogue_truths": 0,
+      "pure": {
+        "cfm": {
+          "mrr25": 0.041666666666666664,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "donor_cfm": {
+          "mrr25": 0.008333333333333333,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "donor_full1": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        },
+        "full1": {
+          "mrr25": 0.017857142857142856,
+          "newly_ranked": [],
+          "top25": 1,
+          "top25_complete_ties": 1
+        },
+        "mass": {
+          "mrr25": 0.0,
+          "newly_ranked": [],
+          "top25": 0,
+          "top25_complete_ties": 0
+        }
+      },
+      "truth_absent_catalogues": 2,
+      "with_cfm": 2
+    }
+  },
+  "primary_cfm_paired": {
+    "available": 31,
+    "base_hit": 24,
+    "base_mrr25": 0.401707190590121,
+    "donor_available": 31,
+    "in_mine": 10,
+    "insertion": {
+      "cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.401707190590121,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "donor_cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.401707190590121,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "mass": {
+        "added": 0,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.401707190590121,
+        "rescues": [],
+        "tail_replaced": 0
+      }
+    },
+    "n": 31,
+    "new_catalogue_truths": 0,
+    "pure": {
+      "cfm": {
+        "mrr25": 0.02150537634408602,
+        "newly_ranked": [],
+        "top25": 2,
+        "top25_complete_ties": 2
+      },
+      "donor_cfm": {
+        "mrr25": 0.002150537634408602,
+        "newly_ranked": [],
+        "top25": 1,
+        "top25_complete_ties": 1
+      },
+      "donor_full1": {
+        "mrr25": 0.038658474142345106,
+        "newly_ranked": [],
+        "top25": 3,
+        "top25_complete_ties": 3
+      },
+      "full1": {
+        "mrr25": 0.0347542242703533,
+        "newly_ranked": [],
+        "top25": 5,
+        "top25_complete_ties": 5
+      },
+      "mass": {
+        "mrr25": 0.0,
+        "newly_ranked": [],
+        "top25": 0,
+        "top25_complete_ties": 0
+      }
+    },
+    "truth_absent_catalogues": 2,
+    "with_cfm": 9
+  },
+  "primary_cfm_truth_scored": {
+    "available": 9,
+    "base_hit": 8,
+    "base_mrr25": 0.4714975845410627,
+    "donor_available": 9,
+    "in_mine": 9,
+    "insertion": {
+      "cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.4714975845410627,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "donor_cfm": {
+        "added": 1,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.4714975845410627,
+        "rescues": [],
+        "tail_replaced": 1
+      },
+      "mass": {
+        "added": 0,
+        "delta_mrr25": 0.0,
+        "losses": [],
+        "mrr25": 0.4714975845410627,
+        "rescues": [],
+        "tail_replaced": 0
+      }
+    },
+    "n": 9,
+    "new_catalogue_truths": 0,
+    "pure": {
+      "cfm": {
+        "mrr25": 0.07407407407407407,
+        "newly_ranked": [],
+        "top25": 2,
+        "top25_complete_ties": 2
+      },
+      "donor_cfm": {
+        "mrr25": 0.007407407407407408,
+        "newly_ranked": [],
+        "top25": 1,
+        "top25_complete_ties": 1
+      },
+      "donor_full1": {
+        "mrr25": 0.11728395061728396,
+        "newly_ranked": [],
+        "top25": 2,
+        "top25_complete_ties": 2
+      },
+      "full1": {
+        "mrr25": 0.10383597883597884,
+        "newly_ranked": [],
+        "top25": 4,
+        "top25_complete_ties": 4
+      },
+      "mass": {
+        "mrr25": 0.0,
+        "newly_ranked": [],
+        "top25": 0,
+        "top25_complete_ties": 0
+      }
+    },
+    "truth_absent_catalogues": 0,
+    "with_cfm": 9
+  },
+  "primary_queries": [
+    {
+      "added": {
+        "cfm": {
+          "catalogues": [
+            "pc_core"
+          ],
+          "key": "UTARBSOFHVYSAF",
+          "matches": 13,
+          "score": 0.73644684
+        },
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 3,
+        "donor_cfm": 3,
+        "mass": 3
+      },
+      "base_length": 25,
+      "base_rank": 3,
+      "candidate_count": 797,
+      "cfm_candidate_count": 655,
+      "donor": "BT_9e6d7e2b193db9f3462f",
+      "donor_cfm_candidate_count": 655,
+      "donor_mass_difference": 0.036380000000008295,
+      "id": "BT_5827287f95462a2b04e9",
+      "in_mine": true,
+      "mass": 190.099383533379,
+      "mine_ids": [
+        4745
+      ],
+      "name": "Butylphthalide",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 188,
+          "candidate_count": 655,
+          "matches": 12,
+          "rank": 188,
+          "score": 0.51241739,
+          "worst": 188
+        },
+        "donor_cfm": {
+          "best": 270,
+          "candidate_count": 655,
+          "matches": 9,
+          "rank": 270,
+          "score": 0.42779095,
+          "worst": 270
+        },
+        "donor_full1": {
+          "best": 608,
+          "candidate_count": 797,
+          "matches": 0,
+          "rank": 608,
+          "score": -2011.76722372,
+          "worst": 608
+        },
+        "full1": {
+          "best": 29,
+          "candidate_count": 797,
+          "matches": 0,
+          "rank": 29,
+          "score": -312.8030317,
+          "worst": 29
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 797,
+          "matches": 0,
+          "rank": 206,
+          "score": -0.02022826,
+          "worst": 797
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 1667,
+      "cfm_candidate_count": 1383,
+      "donor": "BT_98d1da230b4fdcc9e841",
+      "donor_cfm_candidate_count": 1383,
+      "donor_mass_difference": 3.864629999999977,
+      "id": "BT_997a54a1e3111538f149",
+      "in_mine": true,
+      "mass": 324.136163533379,
+      "mine_ids": [
+        10650570
+      ],
+      "name": "Licarin B",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 8,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 89,
+          "candidate_count": 1383,
+          "matches": 11,
+          "rank": 89,
+          "score": 0.36164371,
+          "worst": 89
+        },
+        "donor_cfm": {
+          "best": 882,
+          "candidate_count": 1383,
+          "matches": 0,
+          "rank": 956,
+          "score": 0.0,
+          "worst": 1383
+        },
+        "donor_full1": {
+          "best": 1236,
+          "candidate_count": 1667,
+          "matches": 0,
+          "rank": 1236,
+          "score": -2067.45101219,
+          "worst": 1236
+        },
+        "full1": {
+          "best": 8,
+          "candidate_count": 1667,
+          "matches": 0,
+          "rank": 8,
+          "score": 606.15081027,
+          "worst": 8
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1667,
+          "matches": 0,
+          "rank": 231,
+          "score": -0.01361582,
+          "worst": 1619
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 1681,
+      "cfm_candidate_count": 1382,
+      "donor": "BT_a4a796eb726308352358",
+      "donor_cfm_candidate_count": 1382,
+      "donor_mass_difference": 0.03638999999998305,
+      "id": "BT_aadc20a8786285007726",
+      "in_mine": true,
+      "mass": 306.18311353337896,
+      "mine_ids": [
+        6710,
+        3169823
+      ],
+      "name": "Capsiate",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 1231,
+          "candidate_count": 1382,
+          "matches": 4,
+          "rank": 1231,
+          "score": 0.13307559,
+          "worst": 1231
+        },
+        "donor_cfm": {
+          "best": 1249,
+          "candidate_count": 1382,
+          "matches": 10,
+          "rank": 1249,
+          "score": 0.10985113,
+          "worst": 1249
+        },
+        "donor_full1": {
+          "best": 1475,
+          "candidate_count": 1681,
+          "matches": 0,
+          "rank": 1475,
+          "score": -1148.9042021,
+          "worst": 1475
+        },
+        "full1": {
+          "best": 1612,
+          "candidate_count": 1681,
+          "matches": 0,
+          "rank": 1612,
+          "score": -1295.92405893,
+          "worst": 1612
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1681,
+          "matches": 0,
+          "rank": 1616,
+          "score": -0.01378711,
+          "worst": 1664
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 1671,
+      "cfm_candidate_count": 1335,
+      "donor": "BT_46d0c0974a069290273b",
+      "donor_cfm_candidate_count": 1335,
+      "donor_mass_difference": 0.10915999999997439,
+      "id": "BT_bdd2596641e103af5304",
+      "in_mine": false,
+      "mass": 314.079033533379,
+      "mine_ids": [],
+      "name": "Skullcapflavone I",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": {
+          "catalogues": [],
+          "key": "VWEFZLXHRZKPEH",
+          "matches": 10,
+          "score": 0.65775408
+        },
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 395,
+      "cfm_candidate_count": 316,
+      "donor": "BT_ae0f1ad05a4519c6c50b",
+      "donor_cfm_candidate_count": 316,
+      "donor_mass_difference": 2.9745200000000125,
+      "id": "BT_d8ae55789b6a9d7e9611",
+      "in_mine": true,
+      "mass": 153.07898353337902,
+      "mine_ids": [
+        6697
+      ],
+      "name": "Vanillylamine",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 3,
+        "donor_cfm": 0,
+        "donor_full1": 18,
+        "full1": 2,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 3,
+          "candidate_count": 316,
+          "matches": 2,
+          "rank": 3,
+          "score": 0.47636008,
+          "worst": 3
+        },
+        "donor_cfm": {
+          "best": 58,
+          "candidate_count": 316,
+          "matches": 5,
+          "rank": 58,
+          "score": 0.39072438,
+          "worst": 58
+        },
+        "donor_full1": {
+          "best": 18,
+          "candidate_count": 395,
+          "matches": 0,
+          "rank": 18,
+          "score": -718.12301214,
+          "worst": 18
+        },
+        "full1": {
+          "best": 2,
+          "candidate_count": 395,
+          "matches": 0,
+          "rank": 2,
+          "score": 109.44588579,
+          "worst": 2
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 395,
+          "matches": 0,
+          "rank": 343,
+          "score": -0.03227993,
+          "worst": 395
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 3,
+        "donor_cfm": 3,
+        "mass": 3
+      },
+      "base_length": 25,
+      "base_rank": 3,
+      "candidate_count": 33,
+      "cfm_candidate_count": 24,
+      "donor": "BT_a38da53fe1e10e00b402",
+      "donor_cfm_candidate_count": 24,
+      "donor_mass_difference": 21.82355000000007,
+      "id": "BT_e131e81073a4c53f304b",
+      "in_mine": false,
+      "mass": 666.397913533379,
+      "mine_ids": [],
+      "name": "Niga-ichigoside F1",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 23,
+        "donor_cfm": 23,
+        "mass": 23
+      },
+      "base_length": 25,
+      "base_rank": 23,
+      "candidate_count": 378,
+      "cfm_candidate_count": 299,
+      "donor": "BT_a889d887ed23513f2f1b",
+      "donor_cfm_candidate_count": 299,
+      "donor_mass_difference": 2.0334100000000035,
+      "id": "BT_e503042a74bea3019c11",
+      "in_mine": true,
+      "mass": 128.047343533379,
+      "mine_ids": [
+        11456
+      ],
+      "name": "2,5-Furandimethanol",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 1,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 168,
+          "candidate_count": 299,
+          "matches": 9,
+          "rank": 168,
+          "score": 0.50622353,
+          "worst": 168
+        },
+        "donor_cfm": {
+          "best": 112,
+          "candidate_count": 299,
+          "matches": 7,
+          "rank": 112,
+          "score": 0.39071936,
+          "worst": 112
+        },
+        "donor_full1": {
+          "best": 1,
+          "candidate_count": 378,
+          "matches": 0,
+          "rank": 1,
+          "score": -616.54016264,
+          "worst": 1
+        },
+        "full1": {
+          "best": 67,
+          "candidate_count": 378,
+          "matches": 0,
+          "rank": 67,
+          "score": -696.16526273,
+          "worst": 67
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 378,
+          "matches": 0,
+          "rank": 58,
+          "score": -0.00455004,
+          "worst": 378
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 355,
+      "cfm_candidate_count": 261,
+      "donor": "BT_cdf552de84511625312d",
+      "donor_cfm_candidate_count": 261,
+      "donor_mass_difference": 1.9581400000000144,
+      "id": "BT_f75362e4d017de4f8cd7",
+      "in_mine": true,
+      "mass": 280.146333533379,
+      "mine_ids": [
+        9653039
+      ],
+      "name": "4-O-Methyl honokiol",
+      "panel": "ciead",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 6,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 89,
+          "candidate_count": 261,
+          "matches": 6,
+          "rank": 89,
+          "score": 0.2571713,
+          "worst": 89
+        },
+        "donor_cfm": {
+          "best": 10,
+          "candidate_count": 261,
+          "matches": 0,
+          "rank": 150,
+          "score": 0.0,
+          "worst": 261
+        },
+        "donor_full1": {
+          "best": 59,
+          "candidate_count": 355,
+          "matches": 0,
+          "rank": 59,
+          "score": -894.38428906,
+          "worst": 59
+        },
+        "full1": {
+          "best": 6,
+          "candidate_count": 355,
+          "matches": 0,
+          "rank": 6,
+          "score": -238.65353637,
+          "worst": 6
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 355,
+          "matches": 0,
+          "rank": 187,
+          "score": -0.01304097,
+          "worst": 329
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 3593,
+      "cfm_candidate_count": 1244,
+      "donor": "BT_6ae0e46eace670f038ab",
+      "donor_cfm_candidate_count": 1244,
+      "donor_mass_difference": 2.0162719619910376,
+      "id": "BT_17539533d713f940b235",
+      "in_mine": false,
+      "mass": 548.29850232643,
+      "mine_ids": [],
+      "name": "daphnepedunin A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 1533,
+      "cfm_candidate_count": 946,
+      "donor": "BT_ae5824342b212401ec19",
+      "donor_cfm_candidate_count": 946,
+      "donor_mass_difference": 9.98405421127552,
+      "id": "BT_2d216956f80b2d6d1245",
+      "in_mine": false,
+      "mass": 518.2881236187235,
+      "mine_ids": [],
+      "name": "daphnepedunin C",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 2,
+        "donor_cfm": 2,
+        "mass": 2
+      },
+      "base_length": 4,
+      "base_rank": 2,
+      "candidate_count": 167,
+      "cfm_candidate_count": 111,
+      "donor": "BT_78c2d4c2b489db6993b5",
+      "donor_cfm_candidate_count": 111,
+      "donor_mass_difference": 3.9733975595560196,
+      "id": "BT_4bd28e89a726a708638b",
+      "in_mine": false,
+      "mass": 672.2927552994121,
+      "mine_ids": [],
+      "name": "12-O-(E)-cinnamoyl-9,13,14-ortho-(2E,4E,6E)-decatrienylidyne-5b,12b-dihydroxyresiniferonol-6a,7b-oxide",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": true,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 4,
+        "donor_cfm": 4,
+        "mass": 4
+      },
+      "base_length": 25,
+      "base_rank": 4,
+      "candidate_count": 474,
+      "cfm_candidate_count": 222,
+      "donor": "BT_56a9e1658476f9598cc5",
+      "donor_cfm_candidate_count": 222,
+      "donor_mass_difference": 6.047693641689648,
+      "id": "BT_51de7faab9ab64c41b30",
+      "in_mine": false,
+      "mass": 614.3079673558251,
+      "mine_ids": [],
+      "name": "wikstroelide H ",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 14,
+        "donor_cfm": 14,
+        "mass": 14
+      },
+      "base_length": 25,
+      "base_rank": 14,
+      "candidate_count": 2817,
+      "cfm_candidate_count": 1311,
+      "donor": "BT_5154a15c818a20223dea",
+      "donor_cfm_candidate_count": 1311,
+      "donor_mass_difference": 2.0156873022890522,
+      "id": "BT_6ae0e46eace670f038ab",
+      "in_mine": false,
+      "mass": 546.282230364439,
+      "mine_ids": [],
+      "name": "pimelotide A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 16,
+      "base_rank": 0,
+      "candidate_count": 171,
+      "cfm_candidate_count": 115,
+      "donor": "BT_c152f9348ff0bd926011",
+      "donor_cfm_candidate_count": 115,
+      "donor_mass_difference": 6.009098550209501,
+      "id": "BT_71db2771ab530a1b50e2",
+      "in_mine": false,
+      "mass": 658.3338662180955,
+      "mine_ids": [],
+      "name": "edgeworthianin A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 23,
+      "base_rank": 1,
+      "candidate_count": 2145,
+      "cfm_candidate_count": 1549,
+      "donor": "BT_04e1a595dd9e560d4b5f",
+      "donor_cfm_candidate_count": 1549,
+      "donor_mass_difference": 3.995523252159046,
+      "id": "BT_ad510a37f3678c96ac78",
+      "in_mine": true,
+      "mass": 598.349839831744,
+      "mine_ids": [
+        6025436
+      ],
+      "name": "wikstrotoxin A",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 7,
+        "full1": 7,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": {
+          "best": 7,
+          "candidate_count": 2145,
+          "matches": 0,
+          "rank": 7,
+          "score": 830.74832764,
+          "worst": 7
+        },
+        "full1": {
+          "best": 7,
+          "candidate_count": 2145,
+          "matches": 0,
+          "rank": 7,
+          "score": 587.0982026,
+          "worst": 7
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 2145,
+          "matches": 0,
+          "rank": 1824,
+          "score": -1.21789663,
+          "worst": 2000
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 6,
+      "base_rank": 1,
+      "candidate_count": 102,
+      "cfm_candidate_count": 87,
+      "donor": "BT_75b3a9cf4ac3e6aaf9d7",
+      "donor_cfm_candidate_count": 87,
+      "donor_mass_difference": 2.0147887195099656,
+      "id": "BT_b3279bc4759d8ccd67cc",
+      "in_mine": false,
+      "mass": 692.317891172161,
+      "mine_ids": [],
+      "name": "daphneodorin G",
+      "panel": "mfsa",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": true,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 17,
+        "donor_cfm": 17,
+        "mass": 17
+      },
+      "base_length": 25,
+      "base_rank": 17,
+      "candidate_count": 2071,
+      "cfm_candidate_count": 1828,
+      "donor": "BT_ce7a0ab262997414a0ec",
+      "donor_cfm_candidate_count": 1828,
+      "donor_mass_difference": 3.0836699999999837,
+      "id": "BT_13154d9e7d77be44bb87",
+      "in_mine": false,
+      "mass": 479.267173533379,
+      "mine_ids": [],
+      "name": "Cytochalasin B4",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 7,
+        "donor_cfm": 7,
+        "mass": 7
+      },
+      "base_length": 25,
+      "base_rank": 7,
+      "candidate_count": 763,
+      "cfm_candidate_count": 678,
+      "donor": "BT_c6d45eefe459b9cc430d",
+      "donor_cfm_candidate_count": 678,
+      "donor_mass_difference": 2.124810000000025,
+      "id": "BT_148503ba95e9a15c0b60",
+      "in_mine": false,
+      "mass": 384.266443533379,
+      "mine_ids": [],
+      "name": "Ophiobolin K",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 484,
+      "cfm_candidate_count": 415,
+      "donor": "BT_bf1032164e8222fc9e2f",
+      "donor_cfm_candidate_count": 415,
+      "donor_mass_difference": 2.0156499999999937,
+      "id": "BT_3c44492f73f1df7b5251",
+      "in_mine": false,
+      "mass": 320.068473533379,
+      "mine_ids": [],
+      "name": "Sparticolin G",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 23,
+        "donor_cfm": 23,
+        "mass": 23
+      },
+      "base_length": 25,
+      "base_rank": 23,
+      "candidate_count": 3916,
+      "cfm_candidate_count": 2395,
+      "donor": "BT_3cab7e593cdf8c947350",
+      "donor_cfm_candidate_count": 2395,
+      "donor_mass_difference": 22.041870000000017,
+      "id": "BT_604e120d31c161efbf93",
+      "in_mine": false,
+      "mass": 568.303613533379,
+      "mine_ids": [],
+      "name": "Helvolic acid",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 7,
+        "donor_cfm": 7,
+        "mass": 7
+      },
+      "base_length": 25,
+      "base_rank": 7,
+      "candidate_count": 1443,
+      "cfm_candidate_count": 1247,
+      "donor": "BT_8694673b4fe66a998e67",
+      "donor_cfm_candidate_count": 1247,
+      "donor_mass_difference": 8.098990000000015,
+      "id": "BT_70ece56bfe6f1d7bef15",
+      "in_mine": false,
+      "mass": 356.16237353337897,
+      "mine_ids": [],
+      "name": "Obionin A",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 502,
+      "cfm_candidate_count": 373,
+      "donor": "BT_70ece56bfe6f1d7bef15",
+      "donor_cfm_candidate_count": 373,
+      "donor_mass_difference": 8.098990000000015,
+      "id": "BT_8694673b4fe66a998e67",
+      "in_mine": false,
+      "mass": 348.06338353337895,
+      "mine_ids": [],
+      "name": "Palmarumycin C3",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 2,
+        "donor_cfm": 2,
+        "mass": 2
+      },
+      "base_length": 25,
+      "base_rank": 2,
+      "candidate_count": 1059,
+      "cfm_candidate_count": 940,
+      "donor": "BT_3f68cba43313b7d48e78",
+      "donor_cfm_candidate_count": 940,
+      "donor_mass_difference": 2.0156499999999937,
+      "id": "BT_af42aeedaa8bb006d1d0",
+      "in_mine": true,
+      "mass": 484.355263533379,
+      "mine_ids": [
+        209352
+      ],
+      "name": "Dehydrosulphurenic acid",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 327,
+          "candidate_count": 940,
+          "matches": 5,
+          "rank": 327,
+          "score": 0.16844417,
+          "worst": 327
+        },
+        "donor_cfm": {
+          "best": 297,
+          "candidate_count": 940,
+          "matches": 3,
+          "rank": 297,
+          "score": 0.08523738,
+          "worst": 297
+        },
+        "donor_full1": {
+          "best": 364,
+          "candidate_count": 1059,
+          "matches": 0,
+          "rank": 364,
+          "score": -296.37683761,
+          "worst": 364
+        },
+        "full1": {
+          "best": 177,
+          "candidate_count": 1059,
+          "matches": 0,
+          "rank": 177,
+          "score": -483.67746912,
+          "worst": 177
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1059,
+          "matches": 0,
+          "rank": 159,
+          "score": -0.00726198,
+          "worst": 1046
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 3,
+        "donor_cfm": 3,
+        "mass": 3
+      },
+      "base_length": 25,
+      "base_rank": 3,
+      "candidate_count": 632,
+      "cfm_candidate_count": 470,
+      "donor": "BT_b936fdf4c4729e0acb4a",
+      "donor_cfm_candidate_count": 470,
+      "donor_mass_difference": 2.9268900000000144,
+      "id": "BT_e5c40e1a5cef2f2768d1",
+      "in_mine": false,
+      "mass": 466.199153533379,
+      "mine_ids": [],
+      "name": "Minutellin A",
+      "panel": "myco",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "mounted_npatlas",
+        "pc_core",
+        "standalone_lotus",
+        "standalone_npatlas"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 349,
+      "cfm_candidate_count": 287,
+      "donor": "BT_db82a4644ddd0e8d5114",
+      "donor_cfm_candidate_count": 287,
+      "donor_mass_difference": 0.03640000000001464,
+      "id": "BT_1af663bbd1eb9c69b0d4",
+      "in_mine": false,
+      "mass": 468.214823533379,
+      "mine_ids": [],
+      "name": "3`-O-methyl-5`-methoxydiplacone",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 5,
+        "donor_cfm": 5,
+        "mass": 5
+      },
+      "base_length": 25,
+      "base_rank": 5,
+      "candidate_count": 410,
+      "cfm_candidate_count": 309,
+      "donor": "BT_64ffa7a1d58865ab50b5",
+      "donor_cfm_candidate_count": 309,
+      "donor_mass_difference": 4.067700000000002,
+      "id": "BT_3dd4f729d1c3bf5b2fca",
+      "in_mine": true,
+      "mass": 310.084123533379,
+      "mine_ids": [
+        1526028
+      ],
+      "name": "6-deoxyisojacareubin",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 156,
+          "candidate_count": 309,
+          "matches": 2,
+          "rank": 156,
+          "score": 0.24982529,
+          "worst": 156
+        },
+        "donor_cfm": {
+          "best": 77,
+          "candidate_count": 309,
+          "matches": 0,
+          "rank": 288,
+          "score": 0.0,
+          "worst": 309
+        },
+        "donor_full1": {
+          "best": 168,
+          "candidate_count": 410,
+          "matches": 0,
+          "rank": 168,
+          "score": -1075.71847704,
+          "worst": 168
+        },
+        "full1": {
+          "best": 60,
+          "candidate_count": 410,
+          "matches": 0,
+          "rank": 60,
+          "score": -363.34814878,
+          "worst": 60
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 410,
+          "matches": 0,
+          "rank": 329,
+          "score": -4.715e-05,
+          "worst": 367
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 3027,
+      "cfm_candidate_count": 2618,
+      "donor": "BT_1af663bbd1eb9c69b0d4",
+      "donor_cfm_candidate_count": 2618,
+      "donor_mass_difference": 1.9791999999999916,
+      "id": "BT_56372c4800dfa8e1014e",
+      "in_mine": false,
+      "mass": 470.194023533379,
+      "mine_ids": [],
+      "name": "tomentone C",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 6,
+        "donor_cfm": 6,
+        "mass": 6
+      },
+      "base_length": 25,
+      "base_rank": 6,
+      "candidate_count": 1635,
+      "cfm_candidate_count": 1492,
+      "donor": "BT_3dd4f729d1c3bf5b2fca",
+      "donor_cfm_candidate_count": 1492,
+      "donor_mass_difference": 4.067700000000002,
+      "id": "BT_64ffa7a1d58865ab50b5",
+      "in_mine": true,
+      "mass": 314.151823533379,
+      "mine_ids": [
+        1011548
+      ],
+      "name": "5,7-dihydroxy-6-geranylchromone",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 3,
+        "donor_cfm": 15,
+        "donor_full1": 0,
+        "full1": 7,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": {
+          "best": 3,
+          "candidate_count": 1492,
+          "matches": 2,
+          "rank": 3,
+          "score": 0.53468413,
+          "worst": 3
+        },
+        "donor_cfm": {
+          "best": 15,
+          "candidate_count": 1492,
+          "matches": 1,
+          "rank": 15,
+          "score": 0.12968293,
+          "worst": 15
+        },
+        "donor_full1": {
+          "best": 101,
+          "candidate_count": 1635,
+          "matches": 0,
+          "rank": 101,
+          "score": -669.53323902,
+          "worst": 101
+        },
+        "full1": {
+          "best": 7,
+          "candidate_count": 1635,
+          "matches": 0,
+          "rank": 7,
+          "score": -415.4370652,
+          "worst": 7
+        },
+        "mass": {
+          "best": 1,
+          "candidate_count": 1635,
+          "matches": 0,
+          "rank": 212,
+          "score": -0.04567657,
+          "worst": 1625
+        }
+      },
+      "retrieved": true,
+      "truth_cfm_available": true,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "mass": 0
+      },
+      "base_length": 25,
+      "base_rank": 0,
+      "candidate_count": 350,
+      "cfm_candidate_count": 275,
+      "donor": "BT_427854390926171641b3",
+      "donor_cfm_candidate_count": 275,
+      "donor_mass_difference": 2.0156000000000063,
+      "id": "BT_6bdcdf40e322e8c493df",
+      "in_mine": false,
+      "mass": 486.22532353337897,
+      "mine_ids": [],
+      "name": "tomentodiplacone G",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 3,
+        "donor_cfm": 3,
+        "mass": 3
+      },
+      "base_length": 25,
+      "base_rank": 3,
+      "candidate_count": 3027,
+      "cfm_candidate_count": 2618,
+      "donor": "BT_1af663bbd1eb9c69b0d4",
+      "donor_cfm_candidate_count": 2618,
+      "donor_mass_difference": 1.9791999999999916,
+      "id": "BT_b5c7f9010b477e26cfbb",
+      "in_mine": false,
+      "mass": 470.194023533379,
+      "mine_ids": [],
+      "name": "3`-O-methyl-5`-hydroxydiplacol",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 9,
+        "donor_cfm": 9,
+        "mass": 9
+      },
+      "base_length": 25,
+      "base_rank": 9,
+      "candidate_count": 1041,
+      "cfm_candidate_count": 0,
+      "donor": "BT_c59d246184b1169f658f",
+      "donor_cfm_candidate_count": 945,
+      "donor_mass_difference": 2.015699999999981,
+      "id": "BT_bd9156e666b59ddd90fc",
+      "in_mine": false,
+      "mass": 394.141623533379,
+      "mine_ids": [],
+      "name": "gerontoxanthone A",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "mounted_lotus",
+        "pc_core",
+        "standalone_lotus"
+      ],
+      "truth_supported_exp42": false
+    },
+    {
+      "added": {
+        "cfm": null,
+        "donor_cfm": null,
+        "mass": null
+      },
+      "after": {
+        "cfm": 1,
+        "donor_cfm": 1,
+        "mass": 1
+      },
+      "base_length": 25,
+      "base_rank": 1,
+      "candidate_count": 781,
+      "cfm_candidate_count": 698,
+      "donor": "BT_b8636d8c347d127ebaad",
+      "donor_cfm_candidate_count": 698,
+      "donor_mass_difference": 2.0156000000000063,
+      "id": "BT_c238b7ae1651d16b9373",
+      "in_mine": false,
+      "mass": 426.204223533379,
+      "mine_ids": [],
+      "name": "(S,E)-5,7-dihydroxy-6-(7-hydroxy-3,7-dimethyloct-2-en-1-yl)-2-(4-hydroxyphenyl)-3,4-dihydro-2H-1-benzopyran-4-one",
+      "panel": "rypar",
+      "pure_official": {
+        "cfm": 0,
+        "donor_cfm": 0,
+        "donor_full1": 0,
+        "full1": 0,
+        "mass": 0
+      },
+      "rankings": {
+        "cfm": null,
+        "donor_cfm": null,
+        "donor_full1": null,
+        "full1": null,
+        "mass": null
+      },
+      "retrieved": true,
+      "truth_cfm_available": false,
+      "truth_in_exp38": false,
+      "truth_sources": [
+        "current_coconut",
+        "engine2_coconut",
+        "main_pool",
+        "pc_core"
+      ],
+      "truth_supported_exp42": false
+    }
+  ],
+  "pubchem_unindexed_rows": 2027
+}

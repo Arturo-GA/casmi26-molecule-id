@@ -1,0 +1,5 @@
+# Aporte de los fragmentos a la selección virtual
+
+El control principal intercambia huellas completas. Esto cambia también la información sobre la fórmula que contiene el vector del donante. Después de observar el rescate de tomentone B se especifica una ablación para distinguir el aporte del precursor del de los fragmentos. Se vuelven a usar el mismo checkpoint, la fórmula y el aducto de cada adquisición. Se retiran únicamente sus tokens de fragmentos y se mantiene el token de precursor que el modelo construyó para esa adquisición. Se usan los mismos candidatos del ranking real, la misma regla de selección y los mismos denominadores.
+
+El contraste informa si la huella con el precursor solo ya elegía cada estructura recuperada. Un primer puesto conservado sin fragmentos debilitaría la atribución al espectro MS/MS. El modelo puede estar fuera de su dominio ordinario con un solo token. Es una ablación, no una estimación de lo que conseguiría un modelo entrenado desde cero para usar únicamente la fórmula. Rypar es exploratorio y los otros replays siguen pendientes.

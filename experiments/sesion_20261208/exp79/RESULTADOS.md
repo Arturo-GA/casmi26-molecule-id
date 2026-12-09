@@ -1,0 +1,7 @@
+# Tres redes RRC2 en CPU local
+
+La cola conjunta RRC2 + ICEBERG recuperó Bisabolangelone en el puesto 25 de CIeaD. En 294 productos naturales partíamos de 68 omisiones. Hubo un rescate, cero pérdidas y ΔMRR@25 +0,000136. Con los espectros donantes la misma regla rescató cero. ICEBERG solo recuperó Linderene acetate y Curzerenone, perdió Erinacine B y obtuvo el mismo cambio agregado de MRR por una vía distinta. Los donantes se procesaron sobre el mismo inventario de candidatos y con la evidencia ICEBERG de la consulta fijada. [Decisiones congeladas](prediction_freeze.json) · [Comparación por identidad](paired.csv)
+
+La política de promociones a primer puesto ganó cinco primeros y perdió quince frente a Exp64, con ΔMRR@25 −0,01587. Entre los 40 daphnanos de MFSA, la cola recuperó cero de 14 omisiones. La cabeza ganó tres primeros y perdió dos. El donante ganó tres y perdió uno en ese panel. La adquisición independiente de 14-deoxy-17-hydroxyandrographolide siguió fuera del top 25. RRC2 le asignó los puestos 89 y 210 al puntuar los repertorios de 100 y 250, respectivamente. [Resultados de todos los brazos](results.json)
+
+El único rescate específico de la cola merece conservarse para estudiar si aporta evidencia complementaria. El balance de primeras posiciones desaconseja usar el modelo para desplazar al líder. Los paneles externos se han usado en varios experimentos del equipo. [Protocolo](PROTOCOL.md)

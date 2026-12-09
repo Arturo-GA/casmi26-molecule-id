@@ -1,0 +1,5 @@
+# Transferencia a fórmulas compartidas
+
+Entre los **210 compuestos** de los tres paneles que quedaron después de excluir Exp61, Exp62 y Exp70, hubo 208 con fórmula y aducto elegibles. Siete coincidieron con las 84 ventanas disponibles en ambos atlas. Cinco pertenecían a Rypar y dos a CIeaD; todas las coincidencias tenían ionización negativa y entre ellas había cuatro fórmulas distintas. [Cohorte sellada y ventanas](cohort_freeze.json)
+
+**El consenso recuperó 0 de 6 omisiones, sin pérdidas.** El séptimo compuesto ya ocupaba el primer puesto. Esto deja **cero respuestas en puestos 2–5 que pudieran ascender a primer lugar** aunque mejorara el modelo. No es una prueba con potencia para confirmar o rechazar el ascenso de norartocarpetina de Exp70. GLACIER solo cambió dos cabezas sin mover el rango de las respuestas verdaderas. Dentro de la nueva muestra, reutilizar las 240 fórmulas distintas de los 250 ejemplos de Enveda cubrió dos de las siete consultas compartidas. [Resultados individuales y controles](results.json) · [Diseño](PROTOCOL.md)

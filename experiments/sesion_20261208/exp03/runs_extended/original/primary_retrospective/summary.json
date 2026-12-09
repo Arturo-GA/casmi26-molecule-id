@@ -1,0 +1,644 @@
+{
+  "train_path": "C:\\Users\\MSI\\Documents\\Codex\\Proyectos\\casmi26-molecule-id\\data\\train.parquet",
+  "train_size": 3033286496,
+  "train_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+  "mask_sha256": {},
+  "masked_connectivities": 0,
+  "script_sha256": {
+    "retrieve.py": "78782b07f62626d5547aadc786ef11894efdde973ce16471d72453e594698962",
+    "spectra.py": "fa99c2ca5df507eb3c2d97ec9aa69c269aeb46e6103e2a7984c4b21fb3bb68ab",
+    "chemistry.py": "7de0b2b235ebe1e51ba2d69fc296cea01445f75e3854e652486b2d18125373e2"
+  },
+  "rdkit": "2026.03.3",
+  "reference_spectra_indexed": {
+    "+": 310345,
+    "-": 121431
+  },
+  "blocks": [
+    {
+      "name": "glucose",
+      "family": "glycoside",
+      "key": "WQZGKKKJIJFFOK",
+      "smiles": "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "train_refs": {
+        "+": 61,
+        "-": 218
+      },
+      "permuted_refs": {
+        "+": "glucuronate-control",
+        "-": "glucuronate-control"
+      }
+    },
+    {
+      "name": "galactose",
+      "family": "glycoside",
+      "key": "WQZGKKKJIJFFOK",
+      "smiles": "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O",
+      "train_refs": {
+        "+": 61,
+        "-": 218
+      },
+      "permuted_refs": {
+        "+": "glucuronate-control",
+        "-": "glucuronate-control"
+      }
+    },
+    {
+      "name": "mannose",
+      "family": "glycoside",
+      "key": "WQZGKKKJIJFFOK",
+      "smiles": "OC[C@H]1O[C@@H](O)[C@@H](O)[C@@H](O)[C@@H]1O",
+      "train_refs": {
+        "+": 61,
+        "-": 218
+      },
+      "permuted_refs": {
+        "+": "glucuronate-control",
+        "-": "glucuronate-control"
+      }
+    },
+    {
+      "name": "xylose-control",
+      "family": "glycoside",
+      "key": "SRBFZHDQGSBBOR",
+      "smiles": "O[C@@H]1[C@@H](O)[C@@H](O)OC[C@H]1O",
+      "train_refs": {
+        "+": 24,
+        "-": 43
+      },
+      "permuted_refs": {
+        "+": "fucose-control",
+        "-": "fucose-control"
+      }
+    },
+    {
+      "name": "fucose-control",
+      "family": "glycoside",
+      "key": "SHZGCJCMOBCMKK",
+      "smiles": "C[C@@H]1O[C@H](O)[C@@H](O)[C@H](O)[C@H]1O",
+      "train_refs": {
+        "+": 22,
+        "-": 43
+      },
+      "permuted_refs": {
+        "+": "xylose-control",
+        "-": "xylose-control"
+      }
+    },
+    {
+      "name": "glucuronate-control",
+      "family": "glycoside",
+      "key": "AEMOLEFTQBMNLQ",
+      "smiles": "O=C(O)[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "train_refs": {
+        "+": 32,
+        "-": 94
+      },
+      "permuted_refs": {
+        "+": "glucose",
+        "-": "glucose"
+      }
+    },
+    {
+      "name": "glycine",
+      "family": "amide",
+      "key": "DHMQDGOQFOQNFH",
+      "smiles": "NCC(=O)O",
+      "train_refs": {
+        "+": 50,
+        "-": 19
+      },
+      "permuted_refs": {
+        "+": "alanine",
+        "-": "alanine"
+      }
+    },
+    {
+      "name": "alanine",
+      "family": "amide",
+      "key": "QNAYBMKLOCPYGJ",
+      "smiles": "C[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 104,
+        "-": 27
+      },
+      "permuted_refs": {
+        "+": "glycine",
+        "-": "glycine"
+      }
+    },
+    {
+      "name": "valine",
+      "family": "amide",
+      "key": "KZSNJWFQEVHDMF",
+      "smiles": "CC(C)[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 198,
+        "-": 25
+      },
+      "permuted_refs": {
+        "+": "serine",
+        "-": "serine"
+      }
+    },
+    {
+      "name": "leucine",
+      "family": "amide",
+      "key": "ROHFNLRQFUQHCH",
+      "smiles": "CC(C)C[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 213,
+        "-": 42
+      },
+      "permuted_refs": {
+        "+": "asparagine",
+        "-": "asparagine"
+      }
+    },
+    {
+      "name": "isoleucine",
+      "family": "amide",
+      "key": "AGPKZVBTJJNPAG",
+      "smiles": "CC[C@H](C)[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 269,
+        "-": 47
+      },
+      "permuted_refs": {
+        "+": "taurine",
+        "-": "taurine"
+      }
+    },
+    {
+      "name": "serine",
+      "family": "amide",
+      "key": "MTCFGRXMJLQNBG",
+      "smiles": "N[C@@H](CO)C(=O)O",
+      "train_refs": {
+        "+": 165,
+        "-": 54
+      },
+      "permuted_refs": {
+        "+": "valine",
+        "-": "valine"
+      }
+    },
+    {
+      "name": "threonine",
+      "family": "amide",
+      "key": "AYFVYJQAPQTCCC",
+      "smiles": "C[C@@H](O)[C@H](N)C(=O)O",
+      "train_refs": {
+        "+": 223,
+        "-": 97
+      },
+      "permuted_refs": {
+        "+": "cysteine",
+        "-": "cysteine"
+      }
+    },
+    {
+      "name": "cysteine",
+      "family": "amide",
+      "key": "XUJNEKJLAYXESH",
+      "smiles": "N[C@@H](CS)C(=O)O",
+      "train_refs": {
+        "+": 81,
+        "-": 11
+      },
+      "permuted_refs": {
+        "+": "threonine",
+        "-": "threonine"
+      }
+    },
+    {
+      "name": "methionine",
+      "family": "amide",
+      "key": "FFEARJCKVFRZRR",
+      "smiles": "CSCC[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 232,
+        "-": 42
+      },
+      "permuted_refs": {
+        "+": "glutamate",
+        "-": "glutamate"
+      }
+    },
+    {
+      "name": "aspartate",
+      "family": "amide",
+      "key": "CKLJMWTZIZZHCS",
+      "smiles": "N[C@@H](CC(=O)O)C(=O)O",
+      "train_refs": {
+        "+": 181,
+        "-": 142
+      },
+      "permuted_refs": {
+        "+": "ornithine",
+        "-": "ornithine"
+      }
+    },
+    {
+      "name": "glutamate",
+      "family": "amide",
+      "key": "WHUUTDBJXJRKMK",
+      "smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+      "train_refs": {
+        "+": 298,
+        "-": 136
+      },
+      "permuted_refs": {
+        "+": "methionine",
+        "-": "methionine"
+      }
+    },
+    {
+      "name": "asparagine",
+      "family": "amide",
+      "key": "DCXYFEDJOCDNAF",
+      "smiles": "NC(=O)C[C@H](N)C(=O)O",
+      "train_refs": {
+        "+": 145,
+        "-": 93
+      },
+      "permuted_refs": {
+        "+": "leucine",
+        "-": "leucine"
+      }
+    },
+    {
+      "name": "glutamine",
+      "family": "amide",
+      "key": "ZDXPYRJPNDTMRX",
+      "smiles": "NC(=O)CC[C@H](N)C(=O)O",
+      "train_refs": {
+        "+": 284,
+        "-": 142
+      },
+      "permuted_refs": {
+        "+": "lysine",
+        "-": "lysine"
+      }
+    },
+    {
+      "name": "lysine",
+      "family": "amide",
+      "key": "KDXKERNSBIXSRK",
+      "smiles": "NCCCC[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 258,
+        "-": 50
+      },
+      "permuted_refs": {
+        "+": "glutamine",
+        "-": "glutamine"
+      }
+    },
+    {
+      "name": "ornithine",
+      "family": "amide",
+      "key": "AHLPHDHHMVZTML",
+      "smiles": "NCCC[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 220,
+        "-": 59
+      },
+      "permuted_refs": {
+        "+": "aspartate",
+        "-": "aspartate"
+      }
+    },
+    {
+      "name": "arginine",
+      "family": "amide",
+      "key": "ODKSFYDXXFIFQN",
+      "smiles": "N=C(N)NCCC[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 284,
+        "-": 49
+      },
+      "permuted_refs": {
+        "+": "citrulline",
+        "-": "citrulline"
+      }
+    },
+    {
+      "name": "histidine",
+      "family": "amide",
+      "key": "HNDVDQJCIGZPNO",
+      "smiles": "N[C@@H](Cc1cnc[nH]1)C(=O)O",
+      "train_refs": {
+        "+": 220,
+        "-": 124
+      },
+      "permuted_refs": {
+        "+": "phenylalanine",
+        "-": "phenylalanine"
+      }
+    },
+    {
+      "name": "phenylalanine",
+      "family": "amide",
+      "key": "COLNVLDHVKWLRT",
+      "smiles": "N[C@@H](Cc1ccccc1)C(=O)O",
+      "train_refs": {
+        "+": 298,
+        "-": 110
+      },
+      "permuted_refs": {
+        "+": "histidine",
+        "-": "histidine"
+      }
+    },
+    {
+      "name": "tyrosine",
+      "family": "amide",
+      "key": "OUYCCCASQSFEME",
+      "smiles": "N[C@@H](Cc1ccc(O)cc1)C(=O)O",
+      "train_refs": {
+        "+": 290,
+        "-": 120
+      },
+      "permuted_refs": {
+        "+": "tryptophan",
+        "-": "tryptophan"
+      }
+    },
+    {
+      "name": "tryptophan",
+      "family": "amide",
+      "key": "QIVBCDIJIAJPQS",
+      "smiles": "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",
+      "train_refs": {
+        "+": 396,
+        "-": 231
+      },
+      "permuted_refs": {
+        "+": "tyrosine",
+        "-": "tyrosine"
+      }
+    },
+    {
+      "name": "citrulline",
+      "family": "amide",
+      "key": "RHGKLRLOHDJJDR",
+      "smiles": "NC(=O)NCCC[C@@H](N)C(=O)O",
+      "train_refs": {
+        "+": 224,
+        "-": 87
+      },
+      "permuted_refs": {
+        "+": "arginine",
+        "-": "arginine"
+      }
+    },
+    {
+      "name": "beta-alanine",
+      "family": "amide",
+      "key": "UCMIRNVEIXFBKS",
+      "smiles": "NCCC(=O)O",
+      "train_refs": {
+        "+": 57,
+        "-": 11
+      },
+      "permuted_refs": {
+        "+": "GABA",
+        "-": "GABA"
+      }
+    },
+    {
+      "name": "GABA",
+      "family": "amide",
+      "key": "BTCSSZJGUNDROE",
+      "smiles": "NCCCC(=O)O",
+      "train_refs": {
+        "+": 126,
+        "-": 32
+      },
+      "permuted_refs": {
+        "+": "beta-alanine",
+        "-": "beta-alanine"
+      }
+    },
+    {
+      "name": "taurine",
+      "family": "amide",
+      "key": "XOAAWQZATWQOTB",
+      "smiles": "NCCS(=O)(=O)O",
+      "train_refs": {
+        "+": 111,
+        "-": 60
+      },
+      "permuted_refs": {
+        "+": "isoleucine",
+        "-": "isoleucine"
+      }
+    },
+    {
+      "name": "glycerol",
+      "family": "ester",
+      "key": "PEDCQBHIVMGVHV",
+      "smiles": "OCC(O)CO",
+      "train_refs": {
+        "+": 7,
+        "-": 12
+      },
+      "permuted_refs": {
+        "+": "benzyl-alcohol",
+        "-": "lactate"
+      }
+    },
+    {
+      "name": "lactate",
+      "family": "ester",
+      "key": "JVTAAEKCZFNVCJ",
+      "smiles": "C[C@@H](O)C(=O)O",
+      "train_refs": {
+        "+": 8,
+        "-": 39
+      },
+      "permuted_refs": {
+        "+": "dimethylethanolamine",
+        "-": "glycerol"
+      }
+    },
+    {
+      "name": "malate",
+      "family": "ester",
+      "key": "BJEPYKJPYRNKOW",
+      "smiles": "O=C(O)C[C@@H](O)C(=O)O",
+      "train_refs": {
+        "+": 461,
+        "-": 115
+      },
+      "permuted_refs": {
+        "+": "phenethyl-alcohol",
+        "-": "benzyl-alcohol"
+      }
+    },
+    {
+      "name": "quinate",
+      "family": "ester",
+      "key": "AAWZDTNXLSGCEK",
+      "smiles": "O=C(O)[C@]1(O)C[C@@H](O)[C@@H](O)[C@H](O)C1",
+      "train_refs": {
+        "+": 65,
+        "-": 130
+      },
+      "permuted_refs": {
+        "+": "sorbitol",
+        "-": "sorbitol"
+      }
+    },
+    {
+      "name": "shikimate",
+      "family": "ester",
+      "key": "JXOHGGNKMLTUBP",
+      "smiles": "O=C(O)C1=C[C@@H](O)[C@@H](O)[C@H](O)C1",
+      "train_refs": {
+        "+": 46,
+        "-": 101
+      },
+      "permuted_refs": {
+        "+": "myo-inositol",
+        "-": "myo-inositol"
+      }
+    },
+    {
+      "name": "dimethylethanolamine",
+      "family": "ester",
+      "key": "UEEJHVSXFDXPFK",
+      "smiles": "CN(C)CCO",
+      "train_refs": {
+        "+": 1,
+        "-": 0
+      },
+      "permuted_refs": {
+        "+": "lactate"
+      }
+    },
+    {
+      "name": "hydroxytyrosol",
+      "family": "ester",
+      "key": "JUUBCHWRXWPFFH",
+      "smiles": "OCCc1ccc(O)c(O)c1",
+      "train_refs": {
+        "+": 5,
+        "-": 15
+      },
+      "permuted_refs": {
+        "+": "tyrosol",
+        "-": "tyrosol"
+      }
+    },
+    {
+      "name": "tyrosol",
+      "family": "ester",
+      "key": "YCCILVSKPBXVIP",
+      "smiles": "OCCc1ccc(O)cc1",
+      "train_refs": {
+        "+": 6,
+        "-": 1
+      },
+      "permuted_refs": {
+        "+": "hydroxytyrosol",
+        "-": "hydroxytyrosol"
+      }
+    },
+    {
+      "name": "benzyl-alcohol",
+      "family": "ester",
+      "key": "WVDDGKGOMKODPV",
+      "smiles": "OCc1ccccc1",
+      "train_refs": {
+        "+": 5,
+        "-": 3
+      },
+      "permuted_refs": {
+        "+": "glycerol",
+        "-": "malate"
+      }
+    },
+    {
+      "name": "phenethyl-alcohol",
+      "family": "ester",
+      "key": "WRMNZCZEMHIOCP",
+      "smiles": "OCCc1ccccc1",
+      "train_refs": {
+        "+": 6,
+        "-": 0
+      },
+      "permuted_refs": {
+        "+": "malate"
+      }
+    },
+    {
+      "name": "sorbitol",
+      "family": "ester",
+      "key": "FBPFZTCFMRRESA",
+      "smiles": "OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)CO",
+      "train_refs": {
+        "+": 195,
+        "-": 252
+      },
+      "permuted_refs": {
+        "+": "quinate",
+        "-": "quinate"
+      }
+    },
+    {
+      "name": "myo-inositol",
+      "family": "ester",
+      "key": "CDAISMWEOUEBRE",
+      "smiles": "O[C@H]1[C@H](O)[C@H](O)[C@@H](O)[C@@H](O)[C@H]1O",
+      "train_refs": {
+        "+": 24,
+        "-": 90
+      },
+      "permuted_refs": {
+        "+": "shikimate",
+        "-": "shikimate"
+      }
+    }
+  ],
+  "panel": "primary_retrospective",
+  "panel_sha256": "c9a58811bb27b0aa28c6468eef8d4c00ae90470217699983ee3662484fa9b529",
+  "queries": 43,
+  "statuses": {
+    "dual": {
+      "no_parent_spectral_support": 32,
+      "no_independent_b_support": 11
+    },
+    "shuffled_b": {
+      "no_parent_spectral_support": 32,
+      "no_independent_b_support": 11
+    }
+  },
+  "gate_totals": {
+    "dual": {
+      "mass_pairs": 160367,
+      "with_b_references": 158372,
+      "parent_spectral_pairs": 50,
+      "parent_spectral_with_b": 49,
+      "dual_spectral_pairs": 0,
+      "examined_pairs": 0,
+      "valid_products": 0,
+      "residual_products": 0
+    },
+    "shuffled_b": {
+      "mass_pairs": 160367,
+      "with_b_references": 158372,
+      "parent_spectral_pairs": 50,
+      "parent_spectral_with_b": 49,
+      "dual_spectral_pairs": 0,
+      "examined_pairs": 0,
+      "valid_products": 0,
+      "residual_products": 0
+    }
+  },
+  "output_sha256": {
+    "predictions": "595199d68874fd8c264f3b205bccc4696cd741c907f58ae33eb543051e0c9670",
+    "candidates": "c954b774b2bf64768708e9ecca1ffa44acd20c99f795de09dc04769cc55d0e36"
+  }
+}

@@ -1,0 +1,56 @@
+3 public byte range available 5522289447
+3 HDF5 header parsed 131073
+3 train_0000005176 [M+Cl]- True 1048577
+3 train_0001825514 [M+Cl]- False 1966081
+3 train_0000612512 [M+Cl]- True 2883585
+3 train_0000736758 [M+Cl]- True 3801089
+3 train_0000000010 [M+H]+ True 4456449
+3 train_0001643647 [M+H]+ False 5242881
+3 train_0000002284 [M+H]+ True 6029313
+3 train_0000000950 [M+H]+ True 6815745
+3 train_0000000006 [M+K]+ True 7471105
+3 train_0000004165 [M+K]+ True 8257537
+3 train_0000493070 [M+K]+ True 9175041
+3 train_0001170308 [M+K]+ True 9961473
+3 train_0000000009 [M+NH4]+ True 10485761
+3 train_0001878667 [M+NH4]+ False 11141121
+3 train_0000287528 [M+NH4]+ True 12320769
+3 train_0000051366 [M+NH4]+ True 13107201
+3 train_0000000002 [M+Na]+ True 13762561
+3 train_0001706822 [M+Na]+ False 14286849
+3 train_0000000783 [M+Na]+ True 14811137
+3 train_0000130150 [M+Na]+ True 15990785
+3 train_0000002660 [M-H]- True 16515073
+3 train_0002071901 [M-H]- False 17039361
+3 train_0000012171 [M-H]- True 17825793
+3 train_0000003613 [M-H]- True 18350081
+Traceback (most recent call last):
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp76\range_hdf.py", line 157, in <module>
+    run(args.part, args.cap_mib * 1024 * 1024)
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp76\range_hdf.py", line 147, in run
+    save(HERE / f'hdf5_samples_part{part}.json', {'source': remote.source, 'wire_bytes': remote.transferred,
+  File "C:\Users\MSI\Documents\KAGGLE\CASMI\exp76\range_hdf.py", line 28, in save
+    path.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 398, in _iterencode_dict
+    yield _floatstr(value)
+          ^^^^^^^^^^^^^^^^
+  File "C:\Users\MSI\Documents\Codex\Herramientas\python\cpython-3.12.16-windows-x86_64-none\Lib\json\encoder.py", line 240, in floatstr
+    raise ValueError(
+ValueError: Out of range float values are not JSON compliant: nan

@@ -1,0 +1,9 @@
+# Una coincidencia en extracto y dos predicciones de fragmentación
+
+En CIeaD la regla produjo una estructura por consulta para cuatro de los 200 estándares. Acertó tres. Dos aciertos surgieron en consultas donde el método de dos extracciones del experimento 5 se abstenía. Alisol C coincidió con un extracto de *Alisma* y licarin B con uno de *Staudtia*. Para esta última está publicado el aislamiento en *Staudtia kamerunensis*. El acierto se refiere a la identidad del estándar de CIeaD. La coincidencia del ion en un extracto por sí sola no identifica el compuesto de ese extracto. [Predicciones congeladas](results/ciead/freeze.json) · [Evaluación](results/ciead/evaluated.csv) · [Publicación de Staudtia](https://doi.org/10.1076/phbi.37.2.155.6088)
+
+Pennogenin permaneció correcta con la intersección de los dos simuladores. En la consulta de angoline el nuevo filtro conservó otra conectividad, aunque la lista botánica inicial sí incluía angoline entre tres posibilidades. Por ello no conviene sustituir globalmente las candidatas de dos extracciones por la intersección de simuladores. La unión descriptiva de ambos métodos contiene seis identidades correctas distintas en CIeaD. Falta medir cuántas ya estaban en la lista de la base fuerte. [Listas del experimento 5](../exp05/full/candidate_windows.jsonl)
+
+En Rypar hubo una consulta activada, 6-deoxyisojacareubin, con dos propuestas de *Garcinia*. Ambas eran incorrectas. La permutación prefijada de géneros dio cero propuestas en los dos paneles. Los recuentos son pequeños y las decisiones sobre el cruce se tomaron tras estudiar previamente esas colecciones. [Resultados en Rypar](results/rypar/evaluated.csv) · [Protocolo](PROTOCOL.md)
+
+En el panel fúngico MycoMSBase ambas reglas se abstuvieron en las 51 consultas. Por construcción se conservan las listas de la base y se rescatan cero identidades en este panel. [Predicciones congeladas](results/myco/freeze.json)

@@ -1,0 +1,59 @@
+{
+  "protocol": "32eb9cee5104fafb9c54f4bf4f6fdfa86acf8290b41475791469cd273041b09f",
+  "script": "0b42f40446149ac09a094d8a363d1f07cd98c172e154f469c4cf9919189b8552",
+  "models": {
+    "bits": {
+      "sha256": "c3869e86449d6fed6e79e9655f8a7d35bd55c3138ecddfc1dae5072627e78677",
+      "bytes": 41032,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool/fp_bits.npy",
+      "verification": "full"
+    },
+    "ckpt": {
+      "sha256": "d13a3611e499d7783c4a6fce5b04363eb297dcf70f2d7d00bb66f9ff1f547123",
+      "bytes": 198791233,
+      "runtime": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-fpnet-full1/fpnet_full1.pt",
+      "verification": "runtime_first_last_4MiB"
+    }
+  },
+  "adducts": {
+    "[M+H]+": {
+      "index": 0,
+      "mass_corrected": true,
+      "in_embedding": true
+    },
+    "[M+NH4]+": {
+      "index": 1,
+      "mass_corrected": true,
+      "in_embedding": true
+    },
+    "[M-H2O+H]+": {
+      "index": 2,
+      "mass_corrected": true,
+      "in_embedding": true
+    },
+    "[M-H2O-H]-": {
+      "index": 7,
+      "mass_corrected": true,
+      "in_embedding": true
+    },
+    "[M-H]-": {
+      "index": 6,
+      "mass_corrected": true,
+      "in_embedding": true
+    }
+  },
+  "model_embedding_size": 60,
+  "inputs": {
+    "exp03\\panel\\blind\\casmi_blind_panel.parquet": "c9a58811bb27b0aa28c6468eef8d4c00ae90470217699983ee3662484fa9b529",
+    "exp48\\rypar_expanded.parquet": "78647674c2abd3dc5e7e918109e7c8f326c7d6acabd448f1d3a1e5c3f0f2ae05",
+    "exp19\\competition_candidate\\parity\\rypar_head_tail.csv": "8ad9007dcee09eb793e3a1ba77ea69bce8d01f4b146a9edc873fde8c39712c4f",
+    "exp46\\library.json": "86347530f43611cc1ede925c87bdb71537ad1adfd62e8d996e13f8d84e7c525a",
+    "exp48\\expanded_manifest.json": "3455f7bec37dafdfdecab4473b97219e950e71ae059b73ab603c93a7d752bda3"
+  },
+  "artifacts": {
+    "candidates.parquet": "f180b21aad356a1466a2202f36c7f0b6eef468bc4b3a96a2c9820f33ceb15df2",
+    "exp46_routes.json": "d4959ae7c1c44421df7f5e41cf1ac7e045b72bf6b3c82a3b29daccccce427954",
+    "donors.json": "f77683674a42e21b3ca736da4a627602824ac5e066f3c8f01a7bfc4cd954d7fe",
+    "scores.parquet": "d4e29faafa9a525bade0f30535146051621a0a276d7727341b4b6cf9ddf0017a"
+  }
+}

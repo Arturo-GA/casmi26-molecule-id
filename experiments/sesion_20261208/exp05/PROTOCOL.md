@@ -1,0 +1,25 @@
+# Exp05. Evidencia botánica desde espectros de extractos
+
+## Pregunta
+
+¿Las coincidencias MS/MS en extractos botánicos identificados y las ocurrencias documentadas por LOTUS aportan identidades exactas adicionales al top 25 del notebook público 0,531? Se usan los mismos 43 estándares Rypar y 200 estándares CIeaD de Exp03, con sus identificadores y espectros anónimos. La extracción y el ordenamiento usan solo el precursor, el aducto, el espectro y los taxones de PF1600. No se reciben taxones ni etiquetas de las consultas.
+
+Los datos prioritarios son los MGF procesados por extracto con sus TSV taxonómicos, o un MGF alineado con la matriz original de abundancias por extracto y el identificador que vincula cada espectro con su fila. Se excluyen blancos, controles de calidad y extractos sin un taxón resuelto para el rango evaluado. La anotación química derivada de PF1600 queda fuera del prior, pues puede haber usado LOTUS. [Publicación PF1600](https://doi.org/10.1093/gigascience/giac124) · [Archivos procesados ENPKG](https://zenodo.org/records/10827917) · [LOTUS](https://doi.org/10.7554/eLife.70780)
+
+## Compuertas fijadas antes de puntuar
+
+1. Se restringen las consultas a `[M+H]+` y `[M-H]-` con precursor válido. Se exige misma polaridad y ≤10 ppm de diferencia en m/z del precursor. Si el MGF incluye un aducto explícito, debe coincidir con la consulta. Si solo presenta polaridad o carga, la identidad del aducto queda sin verificar y se informa por separado.
+2. Se conservan hasta 64 picos por espectro tras excluir el precursor, picos m/z <45 y picos con intensidad relativa <0,003. Se comparan con coseno directo, intensidades transformadas por raíz cuadrada y emparejamiento uno a uno a ≤0,02 Da. La compuerta exige coseno ≥0,80 y por lo menos seis picos coincidentes. Se informa además el techo por masa/aducto incluso si falla el espectro.
+3. Se colapsan réplicas del mismo extracto y coincidencias con idéntica huella de precursor y espectro normalizado. Una misma huella contribuye una sola vez a cada taxón y, si aparece asociada a más de un taxón, reparte su peso entre ellos. Cuando hay varios espectros de la consulta se usa el mejor aporte por extracto. La inferencia exige dos extractos distintos, dos huellas espectrales distintas y más del 50 % del peso para el género dominante. Un resultado con únicamente aductos de referencia sin verificar queda como cobertura diagnóstica.
+4. Se cruzan las identificaciones autorizadas de género con ocurrencias LOTUS originales, deduplicadas por identidad oficial de la métrica. Para incorporar una candidata externa se exige que su masa teórica esté a ≤10 ppm de una vista admitida y una ocurrencia LOTUS en el género dominante. Se conservan empates y se añaden hasta tres conectividades nuevas a la cola junto a la base, sin dividir empates. Para una prueba de reordenamiento de la lista existente, solo se permite subir al puesto 5 una conectividad con respaldo único de género entre las diez primeras. Se informa aparte del rescate.
+5. El control aleatoriza las etiquetas de género entre extractos con una permutación determinista de semilla 20261207. Conserva el número de extractos por género, los espectros, las coincidencias, sus pesos y la base. Se aplican las mismas reglas. El cruce con etiquetas de los paneles ocurre únicamente después de congelar los candidatos de ambos brazos.
+
+Ante un piloto parcial se conserva su denominador de extractos. La cota superior para la ganancia dentro del piloto es el número de consultas con vínculo espectral, taxón utilizable y alguna candidata nueva en ventana. La tasa en una muestra parcial de PF1600 no es una cota para todo el repositorio.
+
+## Brazo de anclaje al ion medido
+
+Se congela antes de escanear el tramo posterior a 192 MiB. Conserva 10 ppm en el m/z del precursor, misma polaridad, carga unitaria cuando está consignada y las mismas compuertas de fragmentación. Admite espectros PF1600 sin aducto y usa su coincidencia únicamente como evidencia de que el ion medido se observó en un extracto. Para las propuestas LOTUS se usa la masa neutra calculada solo a partir del aducto de la consulta. El brazo original sigue registrando por separado aductos documentados.
+
+Se exigen dos extracciones independientes del mismo género y al menos dos huellas espectrales distintas, con más del 50 % del peso total para el género dominante. Se colapsan registros de un mismo código de sustancia cuando está disponible. Una única fragmentación alineada presente en distintas columnas de MS1 conserva una sola huella. Se registran las coincidencias de un solo extracto o una sola huella como cobertura limitada. La permutación conserva los extractos y su evidencia y redistribuye las etiquetas de género con la misma frecuencia por género que en el brazo real.
+
+La corrida completa incluye un diagnóstico suplementario de 256 permutaciones con semilla 20261208. Compara el número de consultas que obtienen un género dominante con su distribución nula. No cambia la selección de candidatos ni el control congelado del ranking.

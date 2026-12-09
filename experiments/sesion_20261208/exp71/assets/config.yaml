@@ -1,0 +1,110 @@
+job_name: ttt-msg-wo-2d-seed3247
+working_dir: ./runs
+data_path: null  # set to your local dataset directory
+additional_train_data_path: null
+preprocessor_path: msg/preprocessor.pkl
+splitting: given_splits
+cv_split: 0
+finetuning: false
+molecules: true
+modality_dropout: null
+num_cpu: 32
+predict_class: null
+mixture: null
+seed: 3247
+eval_ckpt: last
+eval_before_training: false
+trainer:
+  log_dir: ${working_dir}
+  task: ${job_name}
+  epochs: 100
+  acc_batches: 4
+  clip_grad: 1.0
+  limit_val_batches: 1.0
+  checkpoint_monitor: val_molecular_accuracy
+  val_check_interval: null
+  early_stopping_patience: 10000
+  early_stopping_delta: 0.001
+  save_checkpoints: best_5
+  early_stopping_len_set_sel: false
+  update_dataloaders: null
+data:
+  Formula:
+    type: text
+    column: formula
+    target: false
+    preprocessor_arguments:
+      tokenizer: formula
+      tokenizer_regex: ([A-Z]{1}[a-z]?[0-9]*)
+  MSMS:
+    type: msms_text
+    column: spectrum
+    target: false
+    preprocessor_arguments: null
+  Fingerprint:
+    type: no_action
+    column: fingerprint
+    target: true
+    alignment: true
+    preprocessor_arguments: null
+  Smiles:
+    type: text
+    column: smiles
+    target: true
+    preprocessor_arguments:
+      tokenizer: smiles
+      tokenizer_regex: (\[[^\]]+]|Br?|Cl?|N|O|S|P|F|I|b|c|n|o|s|p|\(|\)|\.|=|#|-|\+|\\\\|\/|:|~|@|\?|>|\*|\$|\%[0-9]{2}|[0-9])
+augment:
+  augment_data_path: null
+  augmentations: null
+model:
+  model_type: CustomModel
+  model_name: facebook/bart-base
+  d_model: 1024
+  num_heads: 8
+  encoder_attention_heads: 8
+  decoder_attention_heads: 8
+  encoder_layers: 6
+  decoder_layers: 6
+  encoder_ffn_dim: 2048
+  decoder_ffn_dim: 2048
+  multimodal_norm: true
+  final_layer_norm: true
+  positional_encoding_type: sin_cos
+  gated_linear: true
+  post_layer_normalisation: true
+  optimiser: adamw
+  lr: 5.0e-05
+  lr_gamma: 0.95
+  lr_scheduler: exp
+  weight_decay: 0.0
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  model_checkpoint_path: msg/pt/pt.ckpt
+  batch_size: 64
+  cv_split: 0
+  guided_generation: false
+  max_position_embeddings: 1024
+  align_config:
+    align_network: mlp
+    hidden_dimension: 256
+    conv_channels: 512
+    kernel_size: 5
+    output_dimension: 128
+    loss_lambda: 1
+    loss_function: bce
+  n_beams: null
+  rejection_sampling: formula
+activeft:
+  test_portion: null
+  reduced_val: true
+  nearest_neighbors: null
+  only_faiss: true
+  save_embeddings: false
+  similarity_criterion: fingerprints
+  n_train_points: null
+  n_test_points: 1
+  n_clusters: 500
+  update_embeddings: 50
+  multiple_models: false
+  repeat_training: 1

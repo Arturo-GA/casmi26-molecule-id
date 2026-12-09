@@ -1,0 +1,26 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3c.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>
+MS-MS Fragment Viewer
+</title>
+<script language=JavaScript src="cgi-bin/top.cgi"> </SCRIPT>
+
+<frameset rows="100,60,*,80">
+  <frame src="head.html" scrolling="no" name="head" noresize>
+  <frame src="cgi-bin/search.cgi?Unknown?1" scrolling="no" name="search" noresize>
+<!--
+  <frame src="search.html" scrolling="no" name="search" noresize>
+-->
+  <frameset cols="20%,*">
+  <frame src="cgi-bin/menu.cgi" scrolling="no" name="menu" noresize>
+  <frame src="cgi-bin/main.cgi" scrolling="yes" name="main" noresize>
+  </frameset>
+  <frame src="bottom.html" scrolling="yes" name="bottom" noresize>
+</frameset>
+</head>
+<body>
+<form name=formMain method=POST action="/msmsfragmentviewer/cgi-bin/menu.cgi">
+</body>
+</html>

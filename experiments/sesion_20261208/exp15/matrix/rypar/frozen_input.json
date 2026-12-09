@@ -1,0 +1,3775 @@
+{
+  "inputs": {
+    "exp03\\base531\\results\\replay_ranked.csv": "6615c42240e71fcc0d0dcecc5134f4bc16b1ca17023cbcd893f4fb7f7ac08c5b",
+    "exp03\\panel\\blind\\casmi_blind_panel.parquet": "c9a58811bb27b0aa28c6468eef8d4c00ae90470217699983ee3662484fa9b529",
+    "exp16\\rypar\\predictions.parquet": "e548f216ecef393835c6349c66f35f81a158dce49d66e402ff3e2d1028faa337",
+    "exp16\\rypar\\freeze.json": "23cab0a80bed10757fbfcbf4a5e65a044142b7851c4f0ff50aa838323cc3cab9",
+    "exp15\\fiora_upstream\\fiora\\resources\\models\\fiora_OS_v1.0.0_state.pt": "83221e187991f116a8aed1bf272dd656cf31721a177dcbb0239f414c8df31a0e",
+    "exp15\\fiora_upstream\\fiora\\resources\\models\\fiora_OS_v1.0.0_params.json": "c214195f945b1273b7b350cfe4bd964b9a410316433966e74c0a8bf9acdb86c5",
+    "exp15\\fiora_upstream\\receipt.json": "c7de07988026f778afdc7bd1d8f7bd836fa1d4fba64df7b317c91e91aaff0de7",
+    "exp15\\matrix\\PROTOCOL.md": "03d16bc5b4e9d0a5e4443e34ff9af027686c3c459f03b5051fc3e9c2f4bff815",
+    "exp15\\matrix\\run.py": "d0cd6e54f6d012157f7f109666412bf3447f690a18b30e433598e7a2c67a1a20",
+    "exp15\\negative.py": "611dd71465a1456eaf39a384cfb76cb1a5e9c5403ee58ac5134444b00c5de795",
+    "exp15\\rypar_negative\\fiora_input.csv": "4c1ba220b633df5568d1a2410bda662e46b6c22f6782388ee854865bc1415a16",
+    "exp15\\rypar_negative\\fiora.mgf": "da4d16e1db2b33fc6e7a95661c0a7cb5a92157367fe028e82c2d3673a89527ec",
+    "exp15\\rypar_negative\\fiora_receipt.json": "d6921b29ba5de9fbaf16ce08b3471f606e74e569639451a4c3bba02531d57557"
+  },
+  "jobs_sha256": "be0d4479c79e80f2dd1c4984c66cb5df904197cdbe3d396a64aa68d017e47ae4",
+  "panel": "rypar",
+  "queries": 43,
+  "n_negative": 42,
+  "matrix_incoming": 148,
+  "windows": [
+    {
+      "molecule_id": "BT_0ae1ae26053f502af0bf",
+      "formula": "C25H28O7",
+      "donor": "BT_3eecbdcf47864015254a",
+      "candidates": [
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)C(O)C2=O",
+          "metric_key": "WAJPKDXGEUPBKY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2)CC=CC(C)(C)O",
+          "metric_key": "YLAMGCTWLHDINS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "BUPCGIYSKREVMZ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](O)CC/C(C)=C/Cc1c(O)cc2c(c1O)C(=O)C[C@@H](c1ccc(O)c(O)c1)O2",
+          "metric_key": "VALTWXVTFHGVHS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "UJUXSQGRGXTZJN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2)CO",
+          "metric_key": "IAZZIXIYBWUGFY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1O)O2",
+          "metric_key": "KFYLBTIBGPOWRH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2)CCC(O)=C(C)C",
+          "metric_key": "HRVLWQGTTIIHDH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "PAXYNFFAWYHAOC",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)ccc(C2Oc3cc(O)cc(O)c3C(=O)C2O)c1O",
+          "metric_key": "FANDOSAVQQLIFN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)CCCC(C)(O)C1Cc1c(O)cc2oc(-c3ccc(O)c(O)c3)cc(=O)c2c1O",
+          "metric_key": "IEDRNKKFHHTLRT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "UESFDRVOHWXYIQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(O)cc(O)c1)O2",
+          "metric_key": "JOQSNVSJMRUXFC",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "DSQHDPBMSIMXRJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c2c(c(O)c3c1O[C@@H](c1ccc(O)c(O)c1)CC3=O)C[C@@H](C(C)(C)O)O2",
+          "metric_key": "GHPCQDAMKFOYPM",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(O)c(CC=C(C)C)c(O)c2c1OC(c1ccc(O)c(O)c1)CC2=O",
+          "metric_key": "AZJHCBAWHISFNV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1O)O2",
+          "metric_key": "FHRXCZHPSWGMQW",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1c(O)cc(O)c2c1O[C@@H](c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "NBXHGQNYFQNPLU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@@H](O)Cc1c(O)c(/C=C/C(C)C)c2c(c1O)C(=O)C[C@@H](c1ccc(O)c(O)c1)O2",
+          "metric_key": "FAUBWJZFUIHBLR",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@@H](CC=C(C)C)Cc1c(O)cc(O)c2c1O[C@H](c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "OGLNLIXNHKHDEO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "DAQRMDJZDUGKIX",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c(C2CC(=O)c3c(O)cc(O)cc3O2)c1O",
+          "metric_key": "FUQRNMZGFJMHIV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)cc3)cc(=O)c2c1O)CCC(O)C(C)(C)O",
+          "metric_key": "NOMWYHYQEMBRMY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3c(CC=C(C)C)c(O)cc(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "DOQXPIMBWCPPGL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1cc(O)c(O)cc1O)O2",
+          "metric_key": "VAMCWHRUNLMVEF",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "FZJLMIWXXXKSHE",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C3CCC4(C)C(c5ccoc5)OC(=O)C5OC54C3C(=O)CC12",
+          "metric_key": "GXACQQZHTDNRHP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(CC=C(C)C)c(O)c3c(=O)c2c(C=CC(C)(C)O)c1OC",
+          "metric_key": "XTRVXSPNMKYGCL",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_2655317dfac1aba68593",
+      "formula": "C26H32O7",
+      "donor": "BT_6ffed4508c02b19f45ba",
+      "candidates": [
+        {
+          "smiles": "COC(C)(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "IFBKHALGBAGBGN",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)C(C)(C)O",
+          "metric_key": "ZKGYEMXPTLCHKQ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1ccc([C@@H]2CC(=O)c3c(cc4c(c3O)CCC(C)(CCCC(C)(C)O)O4)O2)cc1O",
+          "metric_key": "JKVINBILQDMNEH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CCCC(C)(C)O)c3O)O2)ccc1O",
+          "metric_key": "QDHUUXCYMGMRSO",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(CC=C(C)CCC(O)C(C)(C)O)c(O)cc2c1C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "GCCGTZJWZKFCFM",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(OC)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "XMUPAAIHKAIUSU",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2c(c(O)c1CC=C(C)CCC(O)C(C)(C)O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "XRTCXQPUMLQYBQ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(OC)c(C(=O)C=Cc2ccc(O)cc2O)c1O",
+          "metric_key": "YXLKVASXUULQJH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)ccc1C1CC(=O)c2c(O)cc(O)c(CC(CC=C(C)C)C(C)CO)c2O1",
+          "metric_key": "YWIUATOYHNLUNP",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1OC)CC2=O",
+          "metric_key": "XOPDZJVJVVORSL",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(C2CC(=O)c3c(O)cc(O)cc3O2)ccc(O)c1CC=C(C)CCCC(C)(C)O",
+          "metric_key": "UODUEHRANJYVDY",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1ccc(C2CC(=O)c3c(cc(O)c(CC=C(C)CCCC(C)(C)O)c3O)O2)cc1O",
+          "metric_key": "CNVNZCJQODKKIF",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc4c(c3O)CCC(C)(CCCC(C)(C)O)O4)O2)ccc1O",
+          "metric_key": "PWPJHHFGGYUEOK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1cc(C2CC(=O)c3c(cc(O)c(C)c3O)O2)c(O)cc1O)CCCC(C)(C)O",
+          "metric_key": "KOYBXLPRWJDVNE",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCCCC1=C(O)C(=O)C(O)=C(OC(=O)C=Cc2ccc(O)cc2)C1=O",
+          "metric_key": "JATBOCHAOCGADI",
+          "source": "native"
+        },
+        {
+          "smiles": "O=C(C=Cc1ccc(O)cc1)OCCCCCCCCCCCC1=C(O)C(=O)C=C(O)C1=O",
+          "metric_key": "AXGUEBKDQLFHCQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(CCCCCCCCCC1=C(O)C(=O)C=C(O)C1=O)OC(=O)C=Cc1ccc(O)cc1",
+          "metric_key": "PFAPWEWFOXJSOM",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(CC1=C(O)C(=O)C=C(O)C1=O)OC(=O)C=Cc1ccc(O)cc1",
+          "metric_key": "YFWRVXQKNDLXFH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(OC(=O)c2ccccc2)cc(O)c2c1CCCCCC(O)CCCC(C)OC2=O",
+          "metric_key": "HAVFXJLDWQFOEH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc(OC(=O)c2ccccc2)c2c1CCCCCC(O)CCCC(C)OC2=O",
+          "metric_key": "ARCFQWPUAQRIDH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(CC(CC=C(C)C)C(C)(C)O)c(O)cc2c1C(=O)CC(c1ccc(O)cc1O)O2",
+          "metric_key": "HZKPSYJYCJZEAD",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(OC)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "FWELYTXSUXILOC",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C1CCC2C(C)(C)C(=O)C(O)CC2(C)C1COc1c(OC)cc2ccc(=O)oc2c1OC",
+          "metric_key": "PZGPRLMCKZIWRT",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(CC=C(C)C)cc2c(c1O)CC(C(C)(C)O)C2CC(=O)c1c(O)cc(O)cc1O",
+          "metric_key": "ZCVGLTYGHRXWLX",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1CCC(C)(C)O",
+          "metric_key": "AMQGBJZMZZJABX",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(CCC(C)(C)O)c3c(=O)c2c(O)c1CC=C(C)C",
+          "metric_key": "JIKZDEUKEXXQPB",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_2bfc9093d2fd79a24916",
+      "formula": "C26H30O7",
+      "donor": "BT_574ae07e0cf7ae2df104",
+      "candidates": [
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "HXSRAKGAZOSYEH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CCC=C(C)C)c3O)O2)cc(O)c1O",
+          "metric_key": "UKCODVXNYJFPIN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "YHOYRZLJSAAOGW",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc(C2CC(=O)c3c(cc(O)c(C/C=C(\\C)CCC=C(C)C)c3O)O2)cc1O",
+          "metric_key": "GMGRYHOHJJROMP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "ORDVAGCCPFIPCY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "MJUUFRZTLSRSAJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1OC)C(O)C2=O",
+          "metric_key": "UTWSTNUAFKFONX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)c(C)c2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "MHXCSGXMKDBYRF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=C(C=C(C=C1O)C2[CH](C(=O)C3=C(O2)C=C(C(=C3O)CC=C(C)CCC=C(C)C)O)O)O",
+          "metric_key": "WMQROOTYZXJXGQ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2c(c(O)c1CC=C(C)CCC=C(C)C)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "JRGCEQWCXPQWCE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(C)c1O)O2",
+          "metric_key": "JVBPKVKYRXZTQX",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)ccc1C1Oc2cc(O)c(CC=C(C)CCC=C(C)C)c(O)c2C(=O)C1O",
+          "metric_key": "HEGVFSXBPVXPJM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1C)O2",
+          "metric_key": "JUULHZNZTZAYKT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1cc(C2Oc3cc(O)c(C)c(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "OBDCEUSXBNNHHR",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1cc(OC)c(O)cc1O)CC2=O",
+          "metric_key": "MMKLLSLNPNTOCI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(C)c1O)O2",
+          "metric_key": "WAKBZPAAVFVQCC",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c2c1OC(c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "LURNZAXIIOCBEA",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2c(c(O)c1CC=C(C)CCC=C(C)C)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "FTYLIYGJUYUIPI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(O)cc(O)c1)O2",
+          "metric_key": "KAZLZDOEEZEOAD",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c2c1OC(c1ccc(O)cc1O)C(O)C2=O",
+          "metric_key": "ORBKWGMJLDNPAA",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(C=CC(C)CCC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "PUZDIPICLBXYGM",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3c(CC=C(C)C)c(O)c(CC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "BHNISSCOCVQUMO",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CC=CC(C)(C)O)c3O)O2)ccc1O",
+          "metric_key": "SHWLJHMWQFNVAC",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)C[C@@H](c1ccc(O)c(OC)c1)O2",
+          "metric_key": "QOCMJNYAMYAFJX",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CC/C(C)=C/Cc1c(O)cc2c(c1O)C(=O)C[C@@H](c1ccc(O)c(OC)c1)O2",
+          "metric_key": "JDLZAZIAVULNSS",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1CC=C(C)CO",
+          "metric_key": "AMOXJBVXVSPKAB",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(C=CC(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "IWBPMFNSYQXANY",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(OC)cc(O)c2c1OC(c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "ZRHQEJIUDXJNLW",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_318a4872227a42559810",
+      "formula": "C27H32O9",
+      "donor": "BT_6bdcdf40e322e8c493df",
+      "candidates": [
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)c(O)c2c1C(=O)Oc1c(C)c(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "MFQPDORCAZXDCT",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(OC)c(O)c2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "YFNNJORBJZUGCV",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)c(OC)c2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "SNYWXHBXXNNHJV",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)c(O)c2c1C(=O)Oc1cc(OC)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "MAIVVXVCJLZWAM",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1c(O)c(OC)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "REVYIUQGHOAKFT",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)O)OC(=O)c1c(CC(=O)CC(O)CCC)cc(OC)cc1O2",
+          "metric_key": "PFCCUVFCZBNFGO",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1c(OC)c(O)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "XWWFCOKIXLHWIY",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1c(O)c(O)cc2c1C(=O)Oc1c(C)c(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "DUKMEWZRFJZHQV",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(OC)c1C(=O)O)OC(=O)c1c(CC(=O)CC(O)CCC)cc(O)cc1O2",
+          "metric_key": "KZGVSSMRYXMKIR",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1cc(-c2oc3cc(O)c(OC)c(O)c3c(=O)c2OC)cc(CCC(C)CO)c1O",
+          "metric_key": "JOFIZXLDARFSIK",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(c(C)c(O)c1C(=O)O)OC(=O)c1c(CC(=O)CC(O)CCC)cc(O)cc1O2",
+          "metric_key": "RWNDAAIKURJCKK",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc(-c3cc(CC=C(C)C)c(O)c(CC(O)C(C)(C)O)c3)c(OC)c(=O)c2c1O",
+          "metric_key": "RYRNVVMPKVKDKR",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc(-c3cc(CCC(C)CO)c4c(c3)CC(O)C(C)(C)O4)c(OC)c(=O)c2c1O",
+          "metric_key": "AOOXRYIETPBDAU",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=O)CC1C(C)c2oc(C3=CC(=O)OC(c4ccoc4)C3(C)CCC(=O)O)cc2C(O)C1(C)C",
+          "metric_key": "RNNCWMDVSDTVTM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=C(C)C(=O)OC1c2cc(OC)c(OC)c(OC)c2-c2c(cc3c(c2O)OCO3)CC(C)C1(C)O",
+          "metric_key": "BYZKFKFGPLUFIH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=CCCC(=O)C1=C([C]2(C3C(=C(C=CC=CC)O)C(=O)[C]4(C1[C]5([C]2(O[C]3([C]4(O5)O)O)O)C)C)C)O",
+          "metric_key": "ZZPKEQHVWCYOOD",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)C[C@@H]2CC(=O)OC[C@@]23[C@@H]1CC(=O)[C@]1(C)[C@H]3CC[C@]2(C)[C@H](C3=CC(=O)O[C@@H]3O)OC(=O)[C@@H]3O[C@@]321",
+          "metric_key": "UXAOAVICFPNZKD",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=CC(=O)OCC23CC(O)C(C)=CC2OC2CC(OC(=O)C=CC=CC(=O)OCC1)C3(C)C21CO1",
+          "metric_key": "BOMPKFLFSCDGLF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=CC(=O)OCC23CCC(C)=CC2OC2C(O)C(OC(=O)C=CC=CC(=O)OCC1)C3(C)C21CO1",
+          "metric_key": "SBDCDLYTQBGFRK",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=O)CC1C(C)C(=O)C(CC(=O)C2=CC(=O)OC(c3ccoc3)C2(C)CCC(=O)O)=CC1(C)C",
+          "metric_key": "UPESUWDQEGLMOM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=C(C)C(=O)OC1c2cc(OC)c(OC)c(O)c2-c2c(cc3c(c2OC)OCO3)CC(C)C1(C)O",
+          "metric_key": "TXIXVKOZNHGRIZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(O)=CCCCCCCCCC1Cc2cc(OC(=O)c3cc(O)c(O)c(O)c3)cc(O)c2C(=O)O1",
+          "metric_key": "WUMIGZDOMKWBPA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(O)=CCCCCCCCCC1Cc2cc(O)cc(OC(=O)c3cc(O)c(O)c(O)c3)c2C(=O)O1",
+          "metric_key": "DTJUUQLFTRJTID",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=CC(=O)OCC23CCC(CO)=CC2OC2CC(OC(=O)C=CC=CC(=O)OCC1)C3(C)C21CO1",
+          "metric_key": "QRXNQLAPUOVESU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=C[C@H]2O[C@@H]3C[C@H]4OC(=O)/C=C\\C/C=C5\\OCCC6(O[C@@H]6C(=O)OC[C@@]2(CC1)[C@@]4(C)[C@]31CO1)[C@H]5O",
+          "metric_key": "MYFXYOGWMOARGF",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(OC)c(O)c(OC)c1)O2",
+          "metric_key": "DZLSNSGTVYSSQC",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_3eecbdcf47864015254a",
+      "formula": "C25H28O7",
+      "donor": "BT_0ae1ae26053f502af0bf",
+      "candidates": [
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "BUPCGIYSKREVMZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "UESFDRVOHWXYIQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2)CC=CC(C)(C)O",
+          "metric_key": "YLAMGCTWLHDINS",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](O)CC/C(C)=C/Cc1c(O)cc2c(c1O)C(=O)C[C@@H](c1ccc(O)c(O)c1)O2",
+          "metric_key": "VALTWXVTFHGVHS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)ccc(C2Oc3cc(O)cc(O)c3C(=O)C2O)c1O",
+          "metric_key": "FANDOSAVQQLIFN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "UJUXSQGRGXTZJN",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "UJKKXRIRWLAAIR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "DSQHDPBMSIMXRJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1O)O2",
+          "metric_key": "KFYLBTIBGPOWRH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC[C@](C)(O)[C@H]1Cc2c(cc3c(c2O)C(=O)[C@H](O)[C@@H](c2ccc(O)cc2)O3)O1",
+          "metric_key": "JKWBRGNYYZJHPF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(O)cc(O)c1)O2",
+          "metric_key": "JOQSNVSJMRUXFC",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)C(O)C2=O",
+          "metric_key": "WAJPKDXGEUPBKY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)cc1O)O2",
+          "metric_key": "JXWYHTWRBJWOIK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1O)O2",
+          "metric_key": "ASFOUXZLXABJBX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c2c(c3c1O[C@H](C(C)(C)O)C3)O[C@H](c1ccc(O)c(O)c1)CC2=O",
+          "metric_key": "FMVFFMVMWVSZRC",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "WTIQDOKIDGQYSN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c2c(c(O)c3c1O[C@@H](c1ccc(O)c(O)c1)CC3=O)C[C@@H](C(C)(C)O)O2",
+          "metric_key": "GHPCQDAMKFOYPM",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](O)Cc1c(O)c(CC=C(C)C)c(O)c2c1O[C@H](c1ccc(O)c(O)c1)CC2=O",
+          "metric_key": "AZJHCBAWHISFNV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@@H](CC=C(C)C)Cc1c(O)cc(O)c2c1O[C@H](c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "OGLNLIXNHKHDEO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1c(O)cc(O)c2c1O[C@@H](c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "NBXHGQNYFQNPLU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@@H](O)Cc1c(O)c(/C=C/C(C)C)c2c(c1O)C(=O)C[C@@H](c1ccc(O)c(O)c1)O2",
+          "metric_key": "FAUBWJZFUIHBLR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(C2Oc3cc(O)cc(O)c3C(=O)C2O)ccc(O)c1O",
+          "metric_key": "CQFWIYLUGCBPKV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "DAQRMDJZDUGKIX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "IHBZIMVYBKLCGV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1cc(O)c(O)cc1O)O2",
+          "metric_key": "VAMCWHRUNLMVEF",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "FZJLMIWXXXKSHE",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C3CCC4(C)C(c5ccoc5)OC(=O)C5OC54C3C(=O)CC12",
+          "metric_key": "GXACQQZHTDNRHP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(CC=C(C)C)c(O)c3c(=O)c2c(C=CC(C)(C)O)c1OC",
+          "metric_key": "XTRVXSPNMKYGCL",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_427854390926171641b3",
+      "formula": "C27H32O8",
+      "donor": "BT_b3d9284ac8a34bd082f0",
+      "candidates": [
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)c(C)c2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "UOOXNPIAURIXAH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc(OC)c1O",
+          "metric_key": "GBRWZUMUFWROIE",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1c(C)c(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "TXCAIOLGHLMTEW",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)c(OC)cc1O",
+          "metric_key": "GJYMCZHTVKQHFN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)ccc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)c1OC",
+          "metric_key": "ITBHYWAUBFRCFJ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)cc(OC)c1C1Oc2cc(O)c(CC=C(C)CCC=C(C)C)c(O)c2C(=O)C1O",
+          "metric_key": "QAUPEBWJUSELPA",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2cc(O)cc(Oc3c(O)cc(OC)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "WAVKNSMRCWYDDL",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1cc(O)c(O)c(CC(=O)CCCCC)c1O2",
+          "metric_key": "CRSXPUIOJDCKQC",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(C2CC(=O)c3c(cc(O)c(CC=C(C)CCC=C(C)C)c3O)O2)cc(O)c(O)c1OC",
+          "metric_key": "QRDYHXYYGFNEQT",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CCC=C(C)C)c3O)O2)c(OC)c(O)c1O",
+          "metric_key": "WYRXPMVBUWSWNL",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(O)c(CC=C(C)CCC=C(C)C)c(O)c(OC)c3O2)cc(O)c1O",
+          "metric_key": "WNZSMQNMSLLJBC",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(O)cc1C1CC(=O)c2c(O)c(CC=C(C)CCC=C(C)C)c(O)c(OC)c2O1",
+          "metric_key": "FZFIXMPRGRMCDS",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(C2CC(=O)c3c(O)c(CC=C(C)CCC=C(C)C)c(O)c(OC)c3O2)ccc(O)c1O",
+          "metric_key": "OTWFYZMTFZEVMG",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)ccc1C1Oc2c(OC)c(O)c(CC=C(C)CCC=C(C)C)c(O)c2C(=O)C1O",
+          "metric_key": "AEBKIFUAZANTJK",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1ccc(O)c2c1C(=O)Oc1c(C)c(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "FKPDUEDHJMTGKI",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc(-c3cc(CC=C(C)C)c(O)c(CCC(C)CO)c3)c(OC)c(=O)c2c1O",
+          "metric_key": "HZKQZIBQTUUPIQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(OC)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "VFRGAVOQEJKXDU",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1c(C)c(O)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "PZGYPVGCRQMNDI",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1Oc1c(O)c(O)cc(CC(=O)CCCCC)c1C(=O)O2",
+          "metric_key": "IKNJYIVZSKMYQI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=O)O[C@@H]1c2c3c(cc(O)c2C(=O)O[C@@H]1C)O[C@@]1(C)[C@@H](O)C[C@H]2C(C)(C)C(=O)C=C[C@]2(C)[C@@H]1C3",
+          "metric_key": "DYQKBALSPZQWQD",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1cc(OC)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "MSKUGUAVMUYBCM",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2cc(OC)cc(Oc3c(O)cc(O)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "BIPRNJCOSPLRGT",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2c(C)c(O)cc(Oc3c(O)cc(O)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "IGRWWPTWVMYSDN",
+          "source": "native"
+        },
+        {
+          "smiles": "Cc1c(O)c(C)c2c(c1O)CO[C@]1(C[C@@]3(C)O[C@H](C)[C@@H](C)c4c(C)c(O)c(C(=O)O)c(c43)O1)[C@H]2C",
+          "metric_key": "WPSWXZLKQCPIGV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C1C2(C)C(=O)C3(O)C(C)OC(=O)C13C1(C)CCC3(C=CC(=O)OC3(C)C)C(C)=C1C2OC(C)=O",
+          "metric_key": "DBPLAZICOMCSTQ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc(O)c1OC",
+          "metric_key": "CTDKILVERPWUAB",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c2c1CCC(C)(C)OC",
+          "metric_key": "DLQOECYARKOSCC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(OC)c2c(=O)c(O)c(-c3ccc(O)cc3OC)oc12",
+          "metric_key": "HPWZHFLZWHRGPN",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(OC)c(O)c(OC)c1)O2",
+          "metric_key": "KLUBNUXYIGALFQ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(OC)c(OC)c1)O2",
+          "metric_key": "UBOBQJLOWQVUJS",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_553666942bcbcb48cf1d",
+      "formula": "C25H28O6",
+      "donor": "BT_b8636d8c347d127ebaad",
+      "candidates": [
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)ccc(C2CC(=O)c3c(O)cc(O)cc3O2)c1O",
+          "metric_key": "QNPMSYLDWCXEOI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "WWFVAIXZPACOBJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CC=CC(C)(C)O",
+          "metric_key": "PVEBXVIFSLCNFL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)c(O)c(O)c(C(=O)C=Cc2ccc(O)cc2)c1O",
+          "metric_key": "VYOSXLRCSQYXLX",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "XRYVAQQLDYTHCL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "YAAGRQFXHYHFQU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(CC=C(C)C)c(O)c(C(=O)c2c(O)cc(C)c(O)c2C=O)c1O",
+          "metric_key": "IWPNLGJWFNQEOR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)cc1O)O2",
+          "metric_key": "ZTEYEFPSJPSRRA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3cc(O)c(CC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "SWQLSWVFOKPTDT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)c(O)cc1O",
+          "metric_key": "GJFHZVPRFLHEBR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2COc3cc(O)c(CC=C(C)C)c(O)c3C2=O)cc(O)c1O",
+          "metric_key": "GQZRQSJRAROMCN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3c(CC=C(C)C)c(O)cc(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "WFHBGCVPESHDKZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)ccc(C2COc3c(CC=C(C)C)c(O)cc(O)c3C2=O)c1O",
+          "metric_key": "FSHPJPOJLGCQOJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c(C(=O)C=Cc2ccc(O)cc2O)c1O",
+          "metric_key": "VYAJPVPBFDYTBY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)cc3)cc(=O)c2c1O)CCCC(C)(C)O",
+          "metric_key": "NMEJVBCMMVRNKZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)ccc(C2COc3cc(O)c(CC=C(C)C)c(O)c3C2=O)c1O",
+          "metric_key": "RIWDYFGEQJAMKI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1cc([C@@H]2CC(=O)c3c(O)cc(O)cc3O2)cc(O)c1O",
+          "metric_key": "AMSGNHVRVKYLPO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1c(O)cccc1O)O2",
+          "metric_key": "ILTTZDSANMIMOU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2CC(=O)c3c(O)cc(O)c(CC=C(C)C)c3O2)cc(O)c1O",
+          "metric_key": "HCBKENVWCDLQOA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1)C(O)C2=O",
+          "metric_key": "MDRGICAGZCVJLY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc([C@H]2CC(=O)c3c(O)cc(O)cc3O2)c(O)c(CC=C(C)C)c1O",
+          "metric_key": "AMSGEIUDAOVLCX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)C)c3O)O2)cc(O)c1O",
+          "metric_key": "LCRYGWPAHFISLY",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(CC(=O)c2cc3c(cc2O)OC(C)(C)C(O)C3)ccc2c1C=CC(C)(C)O2",
+          "metric_key": "RMVZECFNOTWEKD",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1c(O)cc(O)c2c1O[C@H](c1cc(O)cc(O)c1)CC2=O",
+          "metric_key": "CUAHQWHCZQIDAM",
+          "source": "native"
+        },
+        {
+          "smiles": "C1=CC(=CC=C1C2=COC3=C(C2=O)C=CC(=C3)OCCCCCCCCCC(=O)O)O",
+          "metric_key": "CLHWPQYIZAZQJJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "OHFDGWGIMXFNSC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "VZJLYIVZEHIVNN",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_56372c4800dfa8e1014e",
+      "formula": "C26H30O8",
+      "donor": "BT_a16248663867594ce093",
+      "candidates": [
+        {
+          "smiles": "CC=CC=CC(=O)C1=C(O)C2(C)C3C(C(=O)CCC=CC)=C(O)C4(C)C1C1OC4(O)C3OC12O",
+          "metric_key": "FZHKMTMKTSOKBB",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "IMLYVWIWEAZRNK",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "LVSKSDAXVMANGO",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CC=CC(C)(C)O)c3O)O2)cc(O)c1O",
+          "metric_key": "KSFLYEBKEUCJCH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "JMUGXGSYXJWWTA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(OC)c(O)c1)O2",
+          "metric_key": "JJARSASYHUWLHQ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CC=CC(C)(C)O)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "WMZLUXUIXPVTHB",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "KVTYWHGIZSCFLG",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(=O)Cc1cc(O)c(O)cc1-c1oc2cc(O)cc(O)c2c(=O)c1O",
+          "metric_key": "AALHNTHYBCVMLL",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)c(O)c1",
+          "metric_key": "KFXMYCMFDKAGNE",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCC=CC(=O)c1cc(O)cc(O)c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1",
+          "metric_key": "RLBOWPWJFHUNIU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C1CCC(C)(C(O)Cc2c(O)cc3c(c2O)C(=O)CC(c2ccc(O)c(OC)c2)O3)O1",
+          "metric_key": "RCMQOODWNSIEOO",
+          "source": "native"
+        },
+        {
+          "smiles": "CCC=CCCC(=O)c1cc(O)cc(O)c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1",
+          "metric_key": "SCEIPOACOWOGHB",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "IZMSMYAPBBZFQP",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](CCC(C)(C)O)Cc1c(O)cc(OC)c2c(=O)c(O)c(-c3ccc(O)cc3O)oc12",
+          "metric_key": "DFWXCFRJHQTPPZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCC=CC(=O)Cc1cc(O)cc(O)c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1",
+          "metric_key": "RGIUXUJHWACPSF",
+          "source": "native"
+        },
+        {
+          "smiles": "C1=CC(=C(C=C1CCCCCCCCCCC2=CC(=C(C=C2)C(=O)O)C(=O)O)C(=O)O)C(=O)O",
+          "metric_key": "JRAWTGZRRDACTJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2cc(O)cc(Oc3c(O)cc(O)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "BRRNOCJIAXDCCX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)CCCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "UVTXBGRBOFVWMJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(C1=CC(=C(C=C1)C(=O)O)C(=O)O)C2=CC(=C(C=C2)C(=O)O)C(=O)O",
+          "metric_key": "BDYWHGZDQJPOHF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)C1CC(=O)C2(C)C3C(CC4(C)C(c5ccoc5)OC(=O)C5OC542)OC(=O)C=CC13C",
+          "metric_key": "JDBBJFOPZDNBDA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(CCCCC(C)CC1=CC(=C(C=C1)C(=O)O)C(=O)O)CC2=CC(=C(C=C2)C(=O)O)C(=O)O",
+          "metric_key": "WFIPWHAHFZJKHH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)C(=O)C2CC3(O)C4=CC(=O)OC(c5ccoc5)C4(C)CCC3C(C)(C2=O)C1CC(=O)O",
+          "metric_key": "UKTUQKGXNWDYAI",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H]1COc2c(C)cc3oc4c([C@@H](OC)[C@@H](O)C(C)(C)O)ccc(O)c4c(=O)c3c2[C@@H]1O",
+          "metric_key": "PPIPJGALHMEMHA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](O)Cc1c(OC)c(OC)cc2oc3cc(OC)c(/C=C/C(C)(C)O)c(O)c3c(=O)c12",
+          "metric_key": "BYOPHOQVLHWXBF",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(-c2cc(CC=C(C)C)c(O)c(CC(O)C(C)(C)O)c2)oc2cc(O)cc(O)c2c1=O",
+          "metric_key": "DPOFQUFGRBMALX",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc4c(c(O)c3C(=O)C2O)CC(C(C)(O)CCC=C(C)C)O4)ccc1O",
+          "metric_key": "IZRYTVYUXAGPGG",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CCC(C)(C)O)c(O)c3c(=O)c2c1CC=C(C)C",
+          "metric_key": "JFAWWEPZADSJCP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)c(O)c(-c3ccc(O)cc3OC)oc12",
+          "metric_key": "KXVUKIHKURCMDS",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "NFNXCEGSPLJYLJ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "NSQLTLQLDDXVOF",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "UZHKLYVDVDWZFD",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C1CC(=O)C1(C)C2C(O)CC2(C)C(c3ccco3)OC(=O)C3OC321",
+          "metric_key": "VGLXZICUVWWWGH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC)cc(CCC(C)CO)c1O",
+          "metric_key": "VRMNYVDQCVWCIK",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c2c1CCC(C)(C)O",
+          "metric_key": "ZGUCSWYICPYOBP",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_574ae07e0cf7ae2df104",
+      "formula": "C26H30O7",
+      "donor": "BT_2bfc9093d2fd79a24916",
+      "candidates": [
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CCC=C(C)C)c3O)O2)cc(O)c1O",
+          "metric_key": "UKCODVXNYJFPIN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "YHOYRZLJSAAOGW",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "HXSRAKGAZOSYEH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CCC=C(C)C)c3O)O2)cc1O",
+          "metric_key": "GMGRYHOHJJROMP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "ORDVAGCCPFIPCY",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(O)cc1C1CC(=O)c2c(cc(O)c(CC=C(C)CCC=C(C)C)c2O)O1",
+          "metric_key": "XAFQQOREMQAGTP",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(OC)cc(OC)c(C(=O)C(=O)c2ccc(O)cc2O)c1O",
+          "metric_key": "JISOJFJCKFWUGF",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1c(O)cc(O)cc1OC)CC2=O",
+          "metric_key": "ZVBYFOIYHVPHKY",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1OC)O2",
+          "metric_key": "RYBATRFGFOVVAG",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1cc(OC)c(O)cc1O)CC2=O",
+          "metric_key": "MMKLLSLNPNTOCI",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(OC)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "ZUXNJDGIZPCOCD",
+          "source": "native"
+        },
+        {
+          "smiles": "COC1C(=O)c2c(cc(O)c(CC=C(C)CCC=C(C)C)c2O)OC1c1ccc(O)c(O)c1",
+          "metric_key": "ATDNANSAAXPGFK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=C(C=C(C=C1O)C2[CH](C(=O)C3=C(O2)C=C(C(=C3O)CC=C(C)CCC=C(C)C)O)O)O",
+          "metric_key": "WMQROOTYZXJXGQ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c(C(=O)C(=O)c2ccc(OC)cc2O)c1O",
+          "metric_key": "FMOPXUWCUOOOQL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)c(C)c2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "MHXCSGXMKDBYRF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "MJUUFRZTLSRSAJ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CC=CC(C)(C)O)c3O)O2)ccc1O",
+          "metric_key": "SHWLJHMWQFNVAC",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(CC=C(C)CCC=C(C)C)c(O)cc2c1C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "GOMKKQQKPPKVHD",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c2c1OC(c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "LURNZAXIIOCBEA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c2c1OC(c1ccc(O)cc1O)C(O)C2=O",
+          "metric_key": "ORBKWGMJLDNPAA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](/C=C/C(C)(C)O)Cc1c(O)cc(O)c2c1O[C@@H](c1ccc(O)cc1OC)CC2=O",
+          "metric_key": "OUUMDNLSQJEMRV",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c([C@@]2(O)COc3cc(O)c(CC=C(C)C)c(O)c3C2=O)ccc(O)c1CC=C(C)C",
+          "metric_key": "LOSOBLQRULSHHL",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)cc(-c3ccc(O)cc3OC)oc12",
+          "metric_key": "HHMALBNOFOBZTN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(-c2cc(CC=C(C)C)c(O)c(CCC(C)CO)c2)oc2cc(O)cc(O)c2c1=O",
+          "metric_key": "DJUDTARIJQVMAT",
+          "source": "native"
+        },
+        {
+          "smiles": "COC1OC(OC)C2(C)CC(C)(C)C34Oc5c(c(=O)oc6cccc(O)c56)C3CC(C)C1=C24",
+          "metric_key": "ZVJWMJZJFIRDRA",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1CC=C(C)CO",
+          "metric_key": "AMOXJBVXVSPKAB",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(C=CC(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "IWBPMFNSYQXANY",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(C=CC(C)CCC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "PUZDIPICLBXYGM",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(OC)cc(O)c2c1OC(c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "ZRHQEJIUDXJNLW",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_629c0ef66dd4ce89979b",
+      "formula": "C25H30O7",
+      "donor": "BT_0ae1ae26053f502af0bf",
+      "candidates": [
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CCC(O)C(C)(C)O",
+          "metric_key": "CNRLXVAPOXIIJK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CCCC(C)(O)CO",
+          "metric_key": "DABGVBICMDZTKM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)CCCC1(C)CCc2c(cc3c(c2O)C(=O)CC(c2ccc(O)c(O)c2)O3)O1",
+          "metric_key": "CMJDNOOYGNOVCM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)CCCC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CO",
+          "metric_key": "YZAHXSFKVIVDNW",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2)CCCC(C)(C)O",
+          "metric_key": "VHDUKLNHMDDODG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)CCCC1(C)Oc2cc3c(c(O)c2CC1O)C(=O)CC(c1ccc(O)cc1)O3",
+          "metric_key": "CJZNBRYQROIVFN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)ccc1O)CCCC(C)(C)O",
+          "metric_key": "XWHIJQGAGOKGEW",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "PFTQIVMILQKDQN",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c(C(=O)C=Cc2ccc(O)cc2O)c1O",
+          "metric_key": "NCUWNUWTFHPVRT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC(O)C(C)(C)O)c2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "HSPZURODGUDKAX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2)CCCC(C)(C)O",
+          "metric_key": "LKKMBXHWLZIZLK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O)C(C)CO",
+          "metric_key": "ZKKGYEOMZNZTOJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(C2CC(=O)c3c(O)cc(O)cc3O2)ccc(O)c1O)CCCC(C)(C)O",
+          "metric_key": "CCNNANWAOVGRMQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)(O)CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "KOACYPDYSCNTPU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(Cc1c(O)cc(O)c2c1OC(c1c(O)cccc1O)CC2=O)C(C)(C)O",
+          "metric_key": "XSBKAPZUMVFRED",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)cc(O)c1O)CCCC(C)(C)O",
+          "metric_key": "WCDJIWAYGSJPBT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)(O)CCc1c(O)ccc(C2CC(=O)c3c(O)cc(O)cc3O2)c1O",
+          "metric_key": "QHBMCSFBEKBMMC",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)CCCC1(C)CCc2c(cc3c(c2O)C(=O)C(O)C(c2ccc(O)cc2)O3)O1",
+          "metric_key": "RAELVHYMPJJEIB",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2)CCCC(C)C",
+          "metric_key": "JRMQPBVBDSUJKP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3c(CCC(C)(C)O)c(O)cc(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "TTXHJBFFEOBUGM",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C1[C@]23C(=O)O[C@@H](C)[C@]2(O)C(=O)O[C@@]1(C)CC1=C(C)[C@@]2(C=CC(=O)OC2(C)C)CC[C@]13C",
+          "metric_key": "SMCXRHPIVKSWIP",
+          "source": "native"
+        },
+        {
+          "smiles": "C/C=C(/C)C(=O)O[C@]1(C)C(=O)O[C@H]2[C@@H]3C(C)=CC(=O)C3=C(C)C[C@H](OC(=O)C=C(C)C)[C@H]21",
+          "metric_key": "ICTWXRFYWBYTRE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CC(=O)OC1CC(C)=C2C(=O)C=C(C)C2C2OC(=O)C(C)(OC(=O)C=C(C)C)C12",
+          "metric_key": "MXFFLAQADTXLAC",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_6ffed4508c02b19f45ba",
+      "formula": "C25H28O8",
+      "donor": "BT_cab1dc3df744afadf94a",
+      "candidates": [
+        {
+          "smiles": "CC(C)(O)CCCC1(C)C=Cc2c(cc3c(c2O)C(=O)C(O)C(c2ccc(O)c(O)c2)O3)O1",
+          "metric_key": "JKMLHYGBDUGQFO",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)c(O)c(-c3ccc(O)cc3O)oc12",
+          "metric_key": "XEDWPQREESERDN",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "NTMQNHBCKRVTCV",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)O)OC(=O)c1c(cc(OC)cc1C(=O)CCCC)O2",
+          "metric_key": "JHEWMLHQNRHTQX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "LEAGODJKFAOMPF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=C(Cc2c(O)cc3c(c2O)C(=O)C(O)C(c2ccc(O)cc2O)O3)C(O)CC(C)(C)C1",
+          "metric_key": "OWYQHKAPIYCLJW",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2)CC=CC(C)(C)O",
+          "metric_key": "PFXFZHVQLOPQKU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2)CO",
+          "metric_key": "CNKSSMWIJFPUAY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)C(O)C(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "VYLJYNQWZVBUSD",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(C2CC(=O)c3c(O)cc(O)cc3O2)cc2c(c1O)OC(C)(C)C(O)C2O",
+          "metric_key": "CNJVHHYFXJIZHZ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1c(O)cc(O)cc1O)C(O)C2=O",
+          "metric_key": "BXGPGOVACKHFFV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(C2CC(=O)c3c(O)cc(O)cc3O2)cc2c1OC(C)(C)C(O)C2O",
+          "metric_key": "DVMXYUXKBZIKKF",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)O)OC(=O)c1cc(C(=O)CCCC)c(OC)cc1O2",
+          "metric_key": "RQGOSSYDPQTDRA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)CCc1c(-c2ccc(O)cc2O)oc2c3c(cc(O)c2c1=O)OC(C(C)(C)O)C3",
+          "metric_key": "RJYNSWAKOQBCMB",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCC=C1OC(=O)c2c(Oc3c(O)cc(O)c(C(=O)O)c3CCCCC)cc(OC)cc21",
+          "metric_key": "PWMMLSCJIRIVAT",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)O)OC(=O)c1c(CC(=O)CCC)cc(OC)cc1O2",
+          "metric_key": "CHJGGBXYLHBLDK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCOc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)cc2c1OC(C)(C)C(O)C2O",
+          "metric_key": "LNFRDRVVARCALE",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "QGHCNFPYOWWPEV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCC=Cc2cc(OC(=O)c3cc(O)cc(O)c3)cc(O)c2C(=O)O1",
+          "metric_key": "VYGWGFLKWQRXQK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCC=Cc2cc(O)cc(OC(=O)c3cc(O)cc(O)c3)c2C(=O)O1",
+          "metric_key": "MGGFIFNXHSWWOO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(OC(=O)c2cc(O)cc(O)c2)CCCC=Cc2cc(O)cc(O)c2C(=O)O1",
+          "metric_key": "GYDXMOZCOTWXDG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCC=Cc2cc(OC(=O)c3ccc(O)c(O)c3)cc(O)c2C(=O)O1",
+          "metric_key": "XDJHCORVMGFDQX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)c(O)c3)c(O)c(=O)c2c1O)CCCC(C)(C)O",
+          "metric_key": "NFEWNDFZUAUKSE",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C1COc2c(C)cc3oc4c(C(O)C(O)C(C)(C)O)ccc(O)c4c(=O)c3c2C1O",
+          "metric_key": "ALFVOQJWLAVUQQ",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=O)C1(Cc2ccc(O)c(CCC(C)(C)OC)c2)OC(=O)C(O)=C1c1ccc(O)cc1",
+          "metric_key": "AENHMJPEESMQMS",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1CC=C(C)CO",
+          "metric_key": "BQGOZMLGJWXPDK",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)cc2oc3cc(O)c(OC)c(CC(O)C(=C)C)c3c(=O)c2c1O",
+          "metric_key": "DQPMVDMJHUZEAU",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "GDROWQHNWCDKKR",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)c(O)cc2oc3cc(OC)c(CC=C(C)CO)c(O)c3c(=O)c12",
+          "metric_key": "MKTHIUCFIORSQH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "PWYBNEVXAMDGIS",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)cc2oc3cc(O)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c1O",
+          "metric_key": "QFOUQAOQDDHJKO",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "QFPSGJJSQUGACP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "TWNWTUGPYRPXGE",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)c(OC)cc2oc3cc(O)c(C=CC(C)(C)O)c(O)c3c(=O)c12",
+          "metric_key": "XGQPYDFIDWPTEC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(O)cc2oc3cc(OC)c(OC)c(CC(O)C(=C)C)c3c(=O)c2c1O",
+          "metric_key": "ZRCVLIBOIQHIPU",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_87372d6a67c71e43480c",
+      "formula": "C25H28O7",
+      "donor": "BT_0ae1ae26053f502af0bf",
+      "candidates": [
+        {
+          "smiles": "C=C(C)C(O)Cc1c(O)c(CC=C(C)C)c(O)c2c1OC(c1ccc(O)c(O)c1)CC2=O",
+          "metric_key": "AZJHCBAWHISFNV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1cc(O)c(O)cc1O)O2",
+          "metric_key": "VAMCWHRUNLMVEF",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)C(O)C2=O",
+          "metric_key": "WAJPKDXGEUPBKY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2)CC=CC(C)(C)O",
+          "metric_key": "YLAMGCTWLHDINS",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](O)CC/C(C)=C/Cc1c(O)cc2c(c1O)C(=O)C[C@@H](c1ccc(O)c(O)c1)O2",
+          "metric_key": "VALTWXVTFHGVHS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1O)O2",
+          "metric_key": "KFYLBTIBGPOWRH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)CO)c(O)c2c1OCC(c1ccc(O)cc1O)C2=O",
+          "metric_key": "GLUOBSXUNCRTEM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)CO)c(O)c2c1OC(c1cc(O)cc(O)c1)CC2=O",
+          "metric_key": "WDKGFGJBGUFWPU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2)CO",
+          "metric_key": "IAZZIXIYBWUGFY",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@@H](O)Cc1c(O)c(/C=C/C(C)C)c2c(c1O)C(=O)C[C@@H](c1ccc(O)c(O)c1)O2",
+          "metric_key": "FAUBWJZFUIHBLR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)CO)c2c(c1O)C(=O)C(c1ccc(O)cc1O)CO2",
+          "metric_key": "MOEOYNSZKPXCNM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "RGBUXOATBSIOSO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=CC(=CC(=C1O)CO)C(C2=CC(=C(C(=C2)C)O)CO)C3=CC(=C(C(=C3)CO)O)CO",
+          "metric_key": "PMQKBUWXULETRF",
+          "source": "native"
+        },
+        {
+          "smiles": "COC1=C(C(=C(C=C1CCC2=C(C=C(C=C2)O)O)CCC3=C(C=C(C=C3)O)O)OC)OC",
+          "metric_key": "DWYUYXVYIKUGFM",
+          "source": "native"
+        },
+        {
+          "smiles": "COC1=C(C(=C(C=C1CCC2=CC(=C(C=C2)O)O)CCC3=CC(=C(C=C3)O)O)OC)OC",
+          "metric_key": "JSCHHDSHBQFGEK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(O)cc(O)c1)O2",
+          "metric_key": "JOQSNVSJMRUXFC",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)C1Cc2c(c3c(c4c2OC(c2ccc(O)cc2)CC4=O)OC(C(C)(C)O)C3)O1",
+          "metric_key": "MLJXXOUQWDXXEA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)C(O)C(c1ccc(O)cc1O)O2",
+          "metric_key": "GKENRJIRKFSNED",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)(O)[C@H]1Oc2ccc(C(=O)/C=C/c3ccc(O)cc3)c(O)c2[C@@H]1O",
+          "metric_key": "QVZYQQARMOXBPW",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "BUPCGIYSKREVMZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "UESFDRVOHWXYIQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3c(CC=C(C)C)c(O)cc(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "DOQXPIMBWCPPGL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc2c(c1O)C(=O)C(c1c(O)cc(O)c(CC=C(C)C)c1O)CO2",
+          "metric_key": "XQKYCMGYFRCFAQ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1cc(O)c(O)cc1O)CC2=O",
+          "metric_key": "UIGZPAUSBBAJLJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)cc3)cc(=O)c2c1O)CCC(O)C(C)(C)O",
+          "metric_key": "NOMWYHYQEMBRMY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "DSQHDPBMSIMXRJ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "FZJLMIWXXXKSHE",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C3CCC4(C)C(c5ccoc5)OC(=O)C5OC54C3C(=O)CC12",
+          "metric_key": "GXACQQZHTDNRHP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(CC=C(C)C)c(O)c3c(=O)c2c(C=CC(C)(C)O)c1OC",
+          "metric_key": "XTRVXSPNMKYGCL",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_90e84f8e81d54c0effb6",
+      "formula": "C26H30O7",
+      "donor": "BT_2bfc9093d2fd79a24916",
+      "candidates": [
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CC=CC(C)(C)O)c3O)O2)ccc1O",
+          "metric_key": "SHWLJHMWQFNVAC",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "HXSRAKGAZOSYEH",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "JDLZAZIAVULNSS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "ORDVAGCCPFIPCY",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "QOCMJNYAMYAFJX",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(C=CC(C)(C)O)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1OC)CC2=O",
+          "metric_key": "OUUMDNLSQJEMRV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)CO)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1OC)CC2=O",
+          "metric_key": "ARHYYYWAQANFPZ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)ccc1C1CC(=O)c2c(O)cc(O)c(CC(CC=C(C)C)C(C)=CO)c2O1",
+          "metric_key": "BFDPEFXIAVJEBC",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "YHOYRZLJSAAOGW",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(OC)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "ZUXNJDGIZPCOCD",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CCC=C(C)C)c3O)O2)cc(O)c1O",
+          "metric_key": "UKCODVXNYJFPIN",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC(O)=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1OC)CC2=O",
+          "metric_key": "VHYOKJIAJLOYSX",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc(C2CC(=O)c3c(cc(O)c(C/C=C(\\C)CCC=C(C)C)c3O)O2)cc1O",
+          "metric_key": "GMGRYHOHJJROMP",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc([C@@H]2CC(=O)c3c(cc4c(c3O)CC(C(C)(O)CCC=C(C)C)O4)O2)ccc1O",
+          "metric_key": "OYOSUYSYAMBCFW",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2c(c(O)c1CC=C(C)CCC=C(C)C)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "FTYLIYGJUYUIPI",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1c(O)cc(O)cc1OC)CC2=O",
+          "metric_key": "ZVBYFOIYHVPHKY",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc([C@@H]2CC(=O)c3c(cc4c(c3O)CC(O)C(C)(CCC=C(C)C)O4)O2)ccc1O",
+          "metric_key": "KGEXXFMIHPTSAT",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1OC)O2",
+          "metric_key": "RYBATRFGFOVVAG",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(CC=C(C)CCC=C(C)C)c(O)cc2c1C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "KHCDLIISCKIUHP",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1cc(OC)c(O)cc1O)CC2=O",
+          "metric_key": "MMKLLSLNPNTOCI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=C(C=C(C=C1O)C2[CH](C(=O)C3=C(O2)C=C(C(=C3O)CC=C(C)CCC=C(C)C)O)O)O",
+          "metric_key": "WMQROOTYZXJXGQ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(OC)cc(OC)c(C(=O)C(=O)c2ccc(O)cc2O)c1O",
+          "metric_key": "JISOJFJCKFWUGF",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c2c1OC(c1ccc(O)cc1O)C(O)C2=O",
+          "metric_key": "ORBKWGMJLDNPAA",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2c(c(O)c1CC=C(C)CCC=C(C)C)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "BICWHAREHZLLPI",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(-c2cc(CC=C(C)C)c(O)c(CCC(C)CO)c2)oc2cc(O)cc(O)c2c1=O",
+          "metric_key": "DJUDTARIJQVMAT",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1CC=C(C)CO",
+          "metric_key": "AMOXJBVXVSPKAB",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(C=CC(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "IWBPMFNSYQXANY",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(C=CC(C)CCC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "PUZDIPICLBXYGM",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(OC)cc(O)c2c1OC(c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "ZRHQEJIUDXJNLW",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_a16248663867594ce093",
+      "formula": "C26H30O8",
+      "donor": "BT_56372c4800dfa8e1014e",
+      "candidates": [
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "IMLYVWIWEAZRNK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=CC=CC(=O)C1=C(O)C2(C)C3C(C(=O)CCC=CC)=C(O)C4(C)C1C1OC4(O)C3OC12O",
+          "metric_key": "FZHKMTMKTSOKBB",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CC=CC(C)(C)O)c3O)O2)cc(O)c1O",
+          "metric_key": "KSFLYEBKEUCJCH",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "LVSKSDAXVMANGO",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)c(O)c1",
+          "metric_key": "KFXMYCMFDKAGNE",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(CC=C(C)C(O)CC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "TYQJGASJOGZMHW",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(OC)c(O)c1)O2",
+          "metric_key": "JJARSASYHUWLHQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "KVTYWHGIZSCFLG",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CC=CC(C)(C)O)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "WMZLUXUIXPVTHB",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)C(O)CC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "MCVRUSRTNVUQKN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc4c(c(O)c3C(=O)C2O)C=CC(C)(CCCC(C)(C)O)O4)ccc1O",
+          "metric_key": "ROAKORBRDJTHAW",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(=O)Cc1cc(O)c(O)cc1-c1oc2cc(O)cc(O)c2c(=O)c1O",
+          "metric_key": "AALHNTHYBCVMLL",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C1CCC(C)(C(O)Cc2c(O)cc3c(c2O)C(=O)CC(c2ccc(O)c(OC)c2)O3)O1",
+          "metric_key": "RCMQOODWNSIEOO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)OC2CC(=O)OCC23C1CC(=O)C1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321",
+          "metric_key": "KBDSLGBFQAGHBE",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2cc(O)cc(Oc3c(O)cc(O)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "BRRNOCJIAXDCCX",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC1=C(C(=CC(=C1OC2=CC(=CC3=C2C(=O)OC3=C(C)CCC)OC)O)O)C(=O)O",
+          "metric_key": "BKCIDOCNPHMWPR",
+          "source": "native"
+        },
+        {
+          "smiles": "C1=CC(=C(C=C1CCCCCCCCCCC2=CC(=C(C=C2)C(=O)O)C(=O)O)C(=O)O)C(=O)O",
+          "metric_key": "JRAWTGZRRDACTJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)CCCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "UVTXBGRBOFVWMJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c2c1OC(c1c(O)cc(O)cc1O)C(O)C2=O",
+          "metric_key": "RBPKIYLEGACHNR",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "IZMSMYAPBBZFQP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(CCCCC(C)CC1=CC(=C(C=C1)C(=O)O)C(=O)O)CC2=CC(=C(C=C2)C(=O)O)C(=O)O",
+          "metric_key": "WFIPWHAHFZJKHH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCCC(=CCC1=C(C2=C(C=C1O)O[CH]([CH](C2=O)O)C3=CC(=C(C(=C3)OC)O)O)O)C)C",
+          "metric_key": "JMUGXGSYXJWWTA",
+          "source": "native"
+        },
+        {
+          "smiles": "CCC(=O)C1=C(O)C(C)(C)C(O)=C(Cc2c(O)c3c(c(C(=O)CC)c2O)OC(C)(C)C=C3)C1=O",
+          "metric_key": "BZUFZVRJISCZEM",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C1CC2C3(C)C=CC(=O)C(C)(C)C3=C(O)C(=O)C2(C)C2(C(=O)OC)C(=O)OC(C)C(=O)C12C",
+          "metric_key": "MKXSOVTVXOTQGE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)C(=O)C=C[C@]2(C)[C@H]3CC[C@@]4(C)[C@H](C5=CC(O)OC5=O)OC(=O)[C@H]5O[C@]54[C@]3(C)C(=O)C[C@@H]12",
+          "metric_key": "NMDAISXBNJHSFS",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(-c2cc(CC=C(C)C)c(O)c(CC(O)C(C)(C)O)c2)oc2cc(O)cc(O)c2c1=O",
+          "metric_key": "DPOFQUFGRBMALX",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc4c(c(O)c3C(=O)C2O)CC(C(C)(O)CCC=C(C)C)O4)ccc1O",
+          "metric_key": "IZRYTVYUXAGPGG",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CCC(C)(C)O)c(O)c3c(=O)c2c1CC=C(C)C",
+          "metric_key": "JFAWWEPZADSJCP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)c(O)c(-c3ccc(O)cc3OC)oc12",
+          "metric_key": "KXVUKIHKURCMDS",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "NFNXCEGSPLJYLJ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "NSQLTLQLDDXVOF",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "UZHKLYVDVDWZFD",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C1CC(=O)C1(C)C2C(O)CC2(C)C(c3ccco3)OC(=O)C3OC321",
+          "metric_key": "VGLXZICUVWWWGH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC)cc(CCC(C)CO)c1O",
+          "metric_key": "VRMNYVDQCVWCIK",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c2c1CCC(C)(C)O",
+          "metric_key": "ZGUCSWYICPYOBP",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_ad6325c508d57a786387",
+      "formula": "C25H28O7",
+      "donor": "BT_0ae1ae26053f502af0bf",
+      "candidates": [
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "UESFDRVOHWXYIQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "BUPCGIYSKREVMZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)ccc(C2Oc3cc(O)cc(O)c3C(=O)C2O)c1O",
+          "metric_key": "FANDOSAVQQLIFN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(O)cc(O)c1)O2",
+          "metric_key": "JOQSNVSJMRUXFC",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)cc1O)O2",
+          "metric_key": "JXWYHTWRBJWOIK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1O)O2",
+          "metric_key": "ASFOUXZLXABJBX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc(O)c2c1OC(c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "NBXHGQNYFQNPLU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "DSQHDPBMSIMXRJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(C2Oc3cc(O)cc(O)c3C(=O)C2O)ccc(O)c1O",
+          "metric_key": "CQFWIYLUGCBPKV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "WTIQDOKIDGQYSN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)c(O)cc1O",
+          "metric_key": "YAGOBQYGWAHORO",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)C(O)C2=O",
+          "metric_key": "WAJPKDXGEUPBKY",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1c(O)cc(O)cc1O)CC2=O",
+          "metric_key": "OGLNLIXNHKHDEO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)c(O)cc(C2CC(=O)c3c(O)cc(O)cc3O2)c1O",
+          "metric_key": "LHLDZAIWTLGVJG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1O)O2",
+          "metric_key": "KFYLBTIBGPOWRH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc(O)c(C2CC(=O)c3c(O)cc(O)cc3O2)c1O",
+          "metric_key": "ZPJQIOWVYVATED",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=C(Cc2c(O)cc3c(c2O)C(=O)C(O)C(c2ccc(O)cc2O)O3)CCC(C)(C)C1",
+          "metric_key": "YMCVXGYEPOZGDK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "DAQRMDJZDUGKIX",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(OC)c(C(=O)C(=O)c2ccc(O)cc2O)c1O",
+          "metric_key": "NYHVTLRKAYFBIT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)C(c1c(O)cc(O)cc1O)CO2",
+          "metric_key": "DJJGNXKAIQYFGP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "TUGLKQQBNSSUAZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "IHBZIMVYBKLCGV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)cc(-c3ccc(O)cc3O)oc12",
+          "metric_key": "AKHPAIVSJWSTFS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)c(O)c(CC=C(C)C)c1O",
+          "metric_key": "VESRPTMNCMGDBT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)C(O)C(c1ccc(O)cc1O)O2",
+          "metric_key": "GKENRJIRKFSNED",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "FZJLMIWXXXKSHE",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C3CCC4(C)C(c5ccoc5)OC(=O)C5OC54C3C(=O)CC12",
+          "metric_key": "GXACQQZHTDNRHP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(CC=C(C)C)c(O)c3c(=O)c2c(C=CC(C)(C)O)c1OC",
+          "metric_key": "XTRVXSPNMKYGCL",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_b3d9284ac8a34bd082f0",
+      "formula": "C27H32O8",
+      "donor": "BT_427854390926171641b3",
+      "candidates": [
+        {
+          "smiles": "CC(=O)O[C@@H]1c2c3c(cc(O)c2C(=O)O[C@@H]1C)O[C@@]1(C)[C@@H](O)C[C@H]2C(C)(C)C(=O)C=C[C@]2(C)[C@@H]1C3",
+          "metric_key": "DYQKBALSPZQWQD",
+          "source": "native"
+        },
+        {
+          "smiles": "CCC(C)C(=O)c1c(O)c(CC(C)C(C)=O)c2oc3c(C(=O)C(C)CC)c(O)cc(O)c3c2c1O",
+          "metric_key": "BIFGUHBZWGDGQW",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=CC(=O)OCC23CCC(C)=CC2OC2CC(OC(=O)C=CC=CC(=O)OCC1)C3(C)C21CO1",
+          "metric_key": "GXCGYHWSYNQVHU",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=O)CC1C2(C)C3=C(C)C(C4=CC(=O)OC4O)CC3OC2C2OCC3(C)C=CC(=O)C1(C)C23",
+          "metric_key": "LPMURYNSDQWBNC",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=O)C[C@@H]1[C@@]2(C)C=CC(=O)[C@@]3(C)CO[C@H]([C@H]4O[C@@H]5C[C@@H](C6=C[C@@H](O)OC6=O)C(C)=C5[C@]41C)[C@H]23",
+          "metric_key": "LUGYVZIXJLEPQF",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1Oc1c(O)c(O)cc(CC(=O)CCCCC)c1C(=O)O2",
+          "metric_key": "IKNJYIVZSKMYQI",
+          "source": "native"
+        },
+        {
+          "smiles": "CCC1=C(C(=CC(=C1)C(C)(C2=CC(=C(C(=C2)CO)O)CO)C3=CC(=C(C(=C3)CO)O)CO)CO)O",
+          "metric_key": "UVPSFXUOZMOMTC",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)c(C)c2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "UOOXNPIAURIXAH",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C1C2(C)C(=O)C3(O)C(C)OC(=O)C13C1(C)CCC3(C=CC(=O)OC3(C)C)C(C)=C1C2OC(C)=O",
+          "metric_key": "DBPLAZICOMCSTQ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(-c2cc(=O)c3c(O)c(CC=C(C)CCC(O)C(C)(C)OC)c(O)cc3o2)ccc1O",
+          "metric_key": "JSFUGUIARIDQBA",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc(-c3cc(CC=C(C)C)c(O)c(CCC(C)(C)O)c3)c(OC)c(=O)c2c1O",
+          "metric_key": "BQKSKZAARSZBGC",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C1C(=O)C23C(O)CC4C(C)(C)C(=O)CCC4(C)C2CCC1C3OC(=O)c1cc(O)c(O)c(O)c1",
+          "metric_key": "XBDFYAUIMBMHMI",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1c(O)c(O)cc2oc3cc(O)c(C(=O)O)c(CC(=O)CCCCC)c3c12",
+          "metric_key": "JDCQQGSAIRGKQN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc(OC)c1O",
+          "metric_key": "GBRWZUMUFWROIE",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(OC)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "VFRGAVOQEJKXDU",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2cc(O)cc(Oc3c(O)cc(OC)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "WAVKNSMRCWYDDL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1=C[C@H]2O[C@@H]3C[C@H]4OC(=O)/C=C\\C=CC(=O)OCC(C)=CCC(=O)OC[C@@]2(CC1)[C@]4(C)[C@]31CO1",
+          "metric_key": "WRNABUSJMCUJJI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)c1ccc2c(c1)C(OC(=O)c1cc(O)c(O)c(O)c1)CC1C(C)(C(=O)O)CCCC21C",
+          "metric_key": "XNDZTSACWWBIAG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(OC(=O)c1cc(O)c(O)c(O)c1)c1ccc2c(c1)C(O)CC1C(C)(C(=O)O)CCCC21C",
+          "metric_key": "PCFPBVSSJIWFQC",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=O)C=CC1(C)C(=C(C)C)C(=O)C(O)C2(C)C1CCC1(C)C(c3ccoc3)OC(=O)C3OC312",
+          "metric_key": "UFPFPYXPOKJYNY",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1c(C)c(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "TXCAIOLGHLMTEW",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1cc(OC)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "MSKUGUAVMUYBCM",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCCCC(=O)OC1=C(OC2=CC(=CC(=C2C1=O)O)O)C3=CC(=C(C=C3)O)O",
+          "metric_key": "YFTVWEZAEPBPIC",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCCCC1=C(OC(=O)c2ccccc2)C(=O)C=C(OC(=O)CC(=O)O)C1=O",
+          "metric_key": "UVXZBDZHJATYGB",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc(O)c1OC",
+          "metric_key": "CTDKILVERPWUAB",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c2c1CCC(C)(C)OC",
+          "metric_key": "DLQOECYARKOSCC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(OC)c2c(=O)c(O)c(-c3ccc(O)cc3OC)oc12",
+          "metric_key": "HPWZHFLZWHRGPN",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(OC)c(O)c(OC)c1)O2",
+          "metric_key": "KLUBNUXYIGALFQ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(OC)c(OC)c1)O2",
+          "metric_key": "UBOBQJLOWQVUJS",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_b5c7f9010b477e26cfbb",
+      "formula": "C26H30O8",
+      "donor": "BT_56372c4800dfa8e1014e",
+      "candidates": [
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "KVTYWHGIZSCFLG",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "IZMSMYAPBBZFQP",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "JMUGXGSYXJWWTA",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)c(O)c1",
+          "metric_key": "KFXMYCMFDKAGNE",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](CCC(C)(C)O)Cc1c(O)cc(OC)c2c(=O)c(O)c(-c3ccc(O)cc3O)oc12",
+          "metric_key": "DFWXCFRJHQTPPZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1ccc(O)c2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "XDIGGKWMJKULHZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)CCCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "UVTXBGRBOFVWMJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2c(C(=O)O)c(O)cc(Oc3c(O)cc(O)cc3CCCCC)c2c(=O)o1",
+          "metric_key": "QFMRTHFPBDIAHI",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(=O)Cc1cc(O)c(O)cc1-c1oc2cc(O)cc(O)c2c(=O)c1O",
+          "metric_key": "AALHNTHYBCVMLL",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "IMLYVWIWEAZRNK",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CC=CC(C)(C)O)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "WMZLUXUIXPVTHB",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)C(O)CC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "MCVRUSRTNVUQKN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1ccc(C2Oc3cc(O)c(CC=C(C)C(O)CC=C(C)C)c(O)c3C(=O)C2O)cc1O",
+          "metric_key": "TYQJGASJOGZMHW",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2cc(O)cc(Oc3c(O)cc(O)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "BRRNOCJIAXDCCX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=CC=CC(=O)C1=C(O)C2(C)C3C(C(=O)CCC=CC)=C(O)C4(C)C1C1OC4(O)C3OC12O",
+          "metric_key": "FZHKMTMKTSOKBB",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)OC)OC(=O)c1cc(C(=O)CCCC)c(OC)cc1O2",
+          "metric_key": "ICQNNVYTSDHVME",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(C1=CC(=C(C=C1)C(=O)O)C(=O)O)C2=CC(=C(C=C2)C(=O)O)C(=O)O",
+          "metric_key": "BDYWHGZDQJPOHF",
+          "source": "native"
+        },
+        {
+          "smiles": "C/C=C(/C)C(=O)O[C@H]1c2cc3c(c(O)c2-c2c(cc(OC)c(OC)c2O)C[C@@H](C)[C@H]1C)OCO3",
+          "metric_key": "HWKHEMGAAUFEKK",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(C1=C(C(=CC=C1)C(=O)O)C(=O)O)C2=C(C(=CC=C2)C(=O)O)C(=O)O",
+          "metric_key": "KHBGYWLUXGESJJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C1CC2C3(C)C=CC(=O)C(C)(C)C3=C(O)C(=O)C2(C)C2(C(=O)OC)C(=O)OC(C)C(=O)C12C",
+          "metric_key": "MKXSOVTVXOTQGE",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](O)Cc1c(OC)c(OC)cc2oc3cc(OC)c(/C=C/C(C)(C)O)c(O)c3c(=O)c12",
+          "metric_key": "BYOPHOQVLHWXBF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC12COC3C1C(C)(C=CC(=O)O2)C1CCC2(C)C(c4ccoc4)OC(=O)C4OC42C1(C)C3O",
+          "metric_key": "TVLJKMICEJUYOB",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC12CC(C1(C)C=CCC3(C)C(c4ccoc4)OC(=O)C4OC413)OC2(C)O",
+          "metric_key": "QUVIWKJKPJIMON",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCC1=CC=C(C=C1)C(CC(=O)O)(C(=O)O)C(CC(=O)O)(C2=CC=C(C=C2)CCC)C(=O)O",
+          "metric_key": "BECMGYRXMGGJGG",
+          "source": "native"
+        },
+        {
+          "smiles": "CCC(=O)C1=C(O)C(C)(C)C(O)=C(Cc2c(O)c3c(c(C(=O)CC)c2O)OC(C)(C)C=C3)C1=O",
+          "metric_key": "BZUFZVRJISCZEM",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(-c2cc(CC=C(C)C)c(O)c(CC(O)C(C)(C)O)c2)oc2cc(O)cc(O)c2c1=O",
+          "metric_key": "DPOFQUFGRBMALX",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc4c(c(O)c3C(=O)C2O)CC(C(C)(O)CCC=C(C)C)O4)ccc1O",
+          "metric_key": "IZRYTVYUXAGPGG",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CCC(C)(C)O)c(O)c3c(=O)c2c1CC=C(C)C",
+          "metric_key": "JFAWWEPZADSJCP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CC=CC(C)(C)O)c3O)O2)cc(O)c1O",
+          "metric_key": "KSFLYEBKEUCJCH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)c(O)c(-c3ccc(O)cc3OC)oc12",
+          "metric_key": "KXVUKIHKURCMDS",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "NFNXCEGSPLJYLJ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "NSQLTLQLDDXVOF",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "UZHKLYVDVDWZFD",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C1CC(=O)C1(C)C2C(O)CC2(C)C(c3ccco3)OC(=O)C3OC321",
+          "metric_key": "VGLXZICUVWWWGH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC)cc(CCC(C)CO)c1O",
+          "metric_key": "VRMNYVDQCVWCIK",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c2c1CCC(C)(C)O",
+          "metric_key": "ZGUCSWYICPYOBP",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_b8636d8c347d127ebaad",
+      "formula": "C25H28O6",
+      "donor": "BT_553666942bcbcb48cf1d",
+      "candidates": [
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "WWFVAIXZPACOBJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "GPHIDEIQYPAQLK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc(O)c2c(=O)c(CCC(C)C)c(-c3ccc(O)cc3O)oc12",
+          "metric_key": "TVEHJYDJJLPVDL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCOCC(C)=CCc1c(O)cc(O)c2c1OC(c1ccc(O)cc1)CC2=O",
+          "metric_key": "MHSYZELPYPQAQL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CC=CC(C)(C)O",
+          "metric_key": "PVEBXVIFSLCNFL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCC1=C2C(=C(C=C1O)O)C(=O)C[CH](O2)C3=CC=C(C=C3)O)CC=CC(C)(C)O",
+          "metric_key": "RPYRPRHUNFLPAJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "XRYVAQQLDYTHCL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC1(C)Oc2cc3c(c(O)c2CC1O)C(=O)CC(c1ccc(O)cc1)O3",
+          "metric_key": "KJVVOOSVOQXBFH",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "YDTFPJLCEUJNLZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCOC(Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1)CC2=O)=C(C)C",
+          "metric_key": "OKVDKBKBDHSAFG",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "RQNQKHOOFUCYRD",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c(C(=O)C=Cc2ccc(O)cc2O)c1O",
+          "metric_key": "VYAJPVPBFDYTBY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)CCc2c(c3c(c4c2O[C@@H](c2ccc(O)c(O)c2)CC4=O)OC(C)(C)CC3)O1",
+          "metric_key": "JZNUJZPOJAHBOH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c2c(c3c1O[C@@H](C(C)(C)O)C3)O[C@@H](c1ccc(O)cc1)CC2=O",
+          "metric_key": "UICPJXWESAHQFX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(-c2ccc(O)cc2O)oc2c(CCC(C)C)c(O)cc(O)c2c1=O",
+          "metric_key": "SICYSAIKFSKIPK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)cc3)cc(=O)c2c1O)CCCC(C)(C)O",
+          "metric_key": "NMEJVBCMMVRNKZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)cc1O)O2",
+          "metric_key": "ZTEYEFPSJPSRRA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)cc(-c3ccc(O)cc3)oc12",
+          "metric_key": "MJSXBZDWRGIKKT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)CO)c2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "BACKFZPNERNKPG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC(O)=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "AKNAEYDJRQWBEQ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)C)Cc1c(O)cc(O)c2c(=O)cc(-c3ccc(O)cc3O)oc12",
+          "metric_key": "WPFNNLHXQSAJDG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "QTEIROMZFSIGNG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1c(O)cc(O)c2c1O[C@H](c1cc(O)cc(O)c1)CC2=O",
+          "metric_key": "CUAHQWHCZQIDAM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1c(O)cccc1O)O2",
+          "metric_key": "ILTTZDSANMIMOU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)cc(CC=C(C)C)c1O",
+          "metric_key": "HWOOKQWPXZROBV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "OHFDGWGIMXFNSC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "VZJLYIVZEHIVNN",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_c59d246184b1169f658f",
+      "formula": "C23H24O6",
+      "donor": "BT_bd9156e666b59ddd90fc",
+      "candidates": [
+        {
+          "smiles": "CC(C)=CCc1c(O)cc2oc3cc(O)c(O)c(CC=C(C)C)c3c(=O)c2c1O",
+          "metric_key": "CHMTTZIWXMOGME",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2oc3c(O)ccc(O)c3c(=O)c2c1O",
+          "metric_key": "OJXQLGQIDIPMTE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc2oc3ccc4c(c3c(=O)c2c1O)CC(C(C)(C)O)O4",
+          "metric_key": "CSLYMKDSCPSURE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc(O)c2c(=O)c3c(O)cc(O)c(CC=C(C)C)c3oc12",
+          "metric_key": "OUIXTHBVNVJJAL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc2oc3c(CC=C(C)C)c(O)c(O)cc3c(=O)c2c1O",
+          "metric_key": "JCPPDQGXYAYZKA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=CC(C)(C)c1c(O)c(CC=C(C)C)c2oc3cc(O)c(O)cc3c(=O)c2c1O",
+          "metric_key": "QFYDCUMYVXSZFJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2oc3cc(O)cc(O)c3c(=O)c2c1O",
+          "metric_key": "IKTOIUAGXNXKJH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc2c(=O)c3c(O)cc(O)c(CC=C(C)C)c3oc2c(O)c1O",
+          "metric_key": "XZVOQXFJNRGZKR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc2oc3c(CC=C(C)C)c(O)cc(O)c3c(=O)c2c1O",
+          "metric_key": "BMTDJFBABCBOGJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCC(C)(C)c1c2c(c(O)c3c(=O)c4ccc(O)c(O)c4oc13)C=CC(C)(C)O2",
+          "metric_key": "UAIJALKHASLKGS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc2oc3c(O)cc(O)c(CC=C(C)C)c3c(=O)c2c1O",
+          "metric_key": "WYGNJAOFUSNVSP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(O)c2oc3cc(O)c(CC=C(C)C)c(O)c3c(=O)c2c1O",
+          "metric_key": "WHGAFWUAPIFFNH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c2c(c(O)c3c(=O)c4ccc(O)c(O)c4oc13)C(C)(C)C(C)O2",
+          "metric_key": "MPGIKBDCZHZTJM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2oc3cc(O)c(O)cc3c(=O)c2c1O",
+          "metric_key": "WOYJYLIGVMHOMK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCC1=C(C2=C(C=C1O)OC3=C(C2=O)C(=C(C(=C3)O)CC=C(C)C)O)O)C",
+          "metric_key": "SQOFWHHFHNJENR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(O)c2oc3c(O)ccc(O)c3c(=O)c2c1CC=C(C)C",
+          "metric_key": "AVEPIQAFXGJOBV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc(O)c2c(=O)c3c(CC=C(C)C)c(O)c(O)cc3oc12",
+          "metric_key": "LHMAPCYNIRIWLB",
+          "source": "native"
+        },
+        {
+          "smiles": "C=CC(C)(C)c1c(O)c(CC=C(C)C)c(O)c2c(=O)c3ccc(O)c(O)c3oc12",
+          "metric_key": "SHKQTNVZRNUENO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2oc3c(O)c(O)ccc3c(=O)c2c1O",
+          "metric_key": "RPRBDJMEDUZWHP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2oc3c(O)cc(O)cc3c(=O)c2c1O",
+          "metric_key": "XFOVRUSXFOUQFT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(O)cc2c(=O)c3c(O)cc(O)c(CC=C(C)C)c3oc12",
+          "metric_key": "FGQUUBKUYTYSFS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c2c(c3oc4c(O)cccc4c(=O)c3c1O)CC(C(C)(C)O)O2",
+          "metric_key": "STZQZHINUHDXTE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc2oc3cc(O)c4c(c3c(=O)c2c1O)CCC(C)(C)O4",
+          "metric_key": "VEUQWGPUUYXBDE",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(COc2ccc3c4c(c(=O)oc3c2)CCCC4)cc(OC)c1OC",
+          "metric_key": "CMKIGTJOOGOICU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=CC(C)(C)c1c(O)c(CC=C(C)C)c(O)c2c(=O)c3c(O)ccc(O)c3oc12",
+          "metric_key": "YIVXTORHRLFOMA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=CC(C)(C)c1c(O)c(CCC(=C)C)c(O)c2c(=O)c3ccc(O)c(O)c3oc12",
+          "metric_key": "BSSCGQCIMJTQHU",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=CC(C)(C)c1c(O)cc2oc3c(O)c(O)cc(CC=C(C)C)c3c(=O)c2c1O",
+          "metric_key": "FWWUJCNJSCNDIS",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)CCc1c(O)c(CC=C(C)C)c2oc3c(O)c(O)ccc3c(=O)c2c1O",
+          "metric_key": "IQAORMMXCWSTSJ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=CC(C)(C)c1c(O)c(C(C)(C)C=C)c2oc3c(O)c(O)ccc3c(=O)c2c1O",
+          "metric_key": "KKQIGUMGKNFGPP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)CCc1c(O)cc2oc3c(O)c(O)cc(CC=C(C)C)c3c(=O)c2c1O",
+          "metric_key": "QWXBGIGMXKXRNK",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)CCc1c(O)cc2oc3c(O)c(O)c(CC=C(C)C)cc3c(=O)c2c1O",
+          "metric_key": "VLGNBHQEPGIEHV",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_cab1dc3df744afadf94a",
+      "formula": "C25H28O8",
+      "donor": "BT_6ffed4508c02b19f45ba",
+      "candidates": [
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "NTMQNHBCKRVTCV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)c(O)c(-c3ccc(O)cc3O)oc12",
+          "metric_key": "XEDWPQREESERDN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2)CC=CC(C)(C)O",
+          "metric_key": "PFXFZHVQLOPQKU",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "LEAGODJKFAOMPF",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1c(O)cc(O)cc1O)C(O)C2=O",
+          "metric_key": "BXGPGOVACKHFFV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C=CCC(C)(C)O)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(O)c1)O2",
+          "metric_key": "NDSDKBKSYZPQFW",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)O)OC(=O)c1c(cc(OC)cc1C(=O)CCCC)O2",
+          "metric_key": "JHEWMLHQNRHTQX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)(O)CCCC1(C)C=Cc2c(cc3c(c2O)C(=O)C(O)C(c2ccc(O)c(O)c2)O3)O1",
+          "metric_key": "JKMLHYGBDUGQFO",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "QGHCNFPYOWWPEV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(C2CC(=O)c3c(O)cc(O)cc3O2)cc2c(c1O)OC(C)(C)C(O)C2O",
+          "metric_key": "CNJVHHYFXJIZHZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)C(O)C(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "VYLJYNQWZVBUSD",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)O)OC(=O)c1cc(C(=O)CCCC)c(OC)cc1O2",
+          "metric_key": "RQGOSSYDPQTDRA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(-c2oc3cc(O)cc(O)c3c(=O)c2O)ccc(O)c1O)CCCC(C)(C)O",
+          "metric_key": "HYLZBKSTVVFYGJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)c(O)c3)c(O)c(=O)c2c1O)CCCC(C)(C)O",
+          "metric_key": "NFEWNDFZUAUKSE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "GDROWQHNWCDKKR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(C2CC(=O)c3c(O)cc(O)cc3O2)cc2c1OC(C)(C)C(O)C2O",
+          "metric_key": "DVMXYUXKBZIKKF",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC1=C(C(=CC2=C1OC(=O)C3=C(C=C(C=C3O2)OC)C(=O)CCCC)O)C(=O)O",
+          "metric_key": "CTNIRCAZXNZUOV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCOc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)cc2c1OC(C)(C)C(O)C2O",
+          "metric_key": "LNFRDRVVARCALE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCC=Cc2cc(OC(=O)c3ccc(O)c(O)c3)cc(O)c2C(=O)O1",
+          "metric_key": "XDJHCORVMGFDQX",
+          "source": "native"
+        },
+        {
+          "smiles": "C[CH]1[CH]2[CH]([CH]3CC(=O)C(=C([C]3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)CC(C)(C)C)O",
+          "metric_key": "FDYCGQTVZMRCKU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C1COc2c(C)cc3oc4c(C(O)C(O)C(C)(C)O)ccc(O)c4c(=O)c3c2C1O",
+          "metric_key": "ALFVOQJWLAVUQQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCC=Cc2cccc(OC(=O)c3cc(O)c(O)c(O)c3)c2C(=O)O1",
+          "metric_key": "RHBHGHOWZRJPFY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCCC(=CC(=O)O[CH]1CC2=C(C=C(C=C2O[CH]1C3=CC(=C(C(=C3)O)O)O)O)O)C)C",
+          "metric_key": "JKBSRFGRVJFSNK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(OC(=O)c2cc(O)cc(O)c2)CCCC=Cc2cc(O)cc(O)c2C(=O)O1",
+          "metric_key": "GYDXMOZCOTWXDG",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=O)c1c(O)cc(O)cc1OC1=C(OC)C(=O)C(CC=C(C)C)=C(CC=C(C)C)C1=O",
+          "metric_key": "RQIFZSJESJEIBN",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1CC=C(C)CO",
+          "metric_key": "BQGOZMLGJWXPDK",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)cc2oc3cc(O)c(OC)c(CC(O)C(=C)C)c3c(=O)c2c1O",
+          "metric_key": "DQPMVDMJHUZEAU",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)c(O)cc2oc3cc(OC)c(CC=C(C)CO)c(O)c3c(=O)c12",
+          "metric_key": "MKTHIUCFIORSQH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "PWYBNEVXAMDGIS",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)cc2oc3cc(O)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c1O",
+          "metric_key": "QFOUQAOQDDHJKO",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(O)c1)O2",
+          "metric_key": "QFPSGJJSQUGACP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1c(O)cc(O)cc1O)O2",
+          "metric_key": "TWNWTUGPYRPXGE",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)c(OC)cc2oc3cc(O)c(C=CC(C)(C)O)c(O)c3c(=O)c12",
+          "metric_key": "XGQPYDFIDWPTEC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(O)cc2oc3cc(OC)c(OC)c(CC(O)C(=C)C)c3c(=O)c2c1O",
+          "metric_key": "ZRCVLIBOIQHIPU",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_db82a4644ddd0e8d5114",
+      "formula": "C26H28O8",
+      "donor": "BT_1af663bbd1eb9c69b0d4",
+      "candidates": [
+        {
+          "smiles": "COc1c(-c2ccc(O)c3c2CC(C(C)(O)CCC=C(C)C)O3)oc2cc(O)cc(O)c2c1=O",
+          "metric_key": "ZFZCFFNYBORJLD",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=CC=CC(=O)C1=C(O)C2(C)C3C(C(=O)C=CC=CC)=C(O)C4(C)C1C1OC4(O)C3OC12O",
+          "metric_key": "RQZILQQOWXJSOI",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(O)cc1-c1oc2c3c(cc(O)c2c(=O)c1CCC(C)(C)O)OC(C)(C)C=C3",
+          "metric_key": "NZOUMIQNEHTCQK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "KEEZAPPKVZFNHM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=CCCCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "IIGGONUYOLOQJG",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(-c2oc3c(CC=C(C)C)c(O)cc(O)c3c(=O)c2C(O)C=C(C)C)cc1O",
+          "metric_key": "KAWAJORUQDJNLV",
+          "source": "native"
+        },
+        {
+          "smiles": "CCC=CCCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "NOSSQDWAUDAGDW",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)cc(O)c3c(=O)c2c1CC=C(C)CC=CC(C)(C)O",
+          "metric_key": "OGWNBYUMMYMWLR",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)cc(O)c3c(=O)c2c1CC=C(C)C=CCC(C)(C)O",
+          "metric_key": "KQDVTDHTWZPAHN",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCC=CCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "FMTBIJGROCWONW",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(CC=C(C)C)c2c1C1(O)C(=O)c3c(cc(O)c(CC=C(C)C)c3O)OC1O2",
+          "metric_key": "JBEZNHGTVKSVMD",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(-c2coc3cc4c(c(O)c3c2=O)C=CC(C)(C)O4)ccc1OCC(O)C(C)(C)O",
+          "metric_key": "LBVBCHYNTTYULN",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(c1c2c(c(O)c3c(=O)c(-c4ccc(O)cc4)coc13)C=CC(C)(C)O2)C(O)C(C)(C)O",
+          "metric_key": "LZZOZGIVJWVVNH",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3c(c(=O)c2c(O)c1C=CC(C)C)CC(C(C)(C)OO)Oc1cc(O)ccc1-3",
+          "metric_key": "UYYZSBJGWJNBMX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)C(=O)C=CC2(C)C1CC(=O)C1(C)C2CCC2(C)C(C3=CC(=O)OC3=O)OC(=O)C3OC321",
+          "metric_key": "BAORCZQIWPMZHM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)OC2OC(=O)C=CC23C1CC(=O)C1(C)C3CCC2(C)C(c3ccoc3)OC(=O)C3OC321",
+          "metric_key": "ZYPFSBYGJYBBBK",
+          "source": "native"
+        },
+        {
+          "smiles": "COC(=CC(C)C)c1ccc2oc3c(c(=O)c2c1O)CC(C(C)(C)OO)Oc1cc(O)ccc1-3",
+          "metric_key": "YZFGJZUNKIWAAI",
+          "source": "native"
+        },
+        {
+          "smiles": "C=CC(C)(C)c1cc2cc(OC)c3c(c2oc1=O)OC(c1cc(OC)c(O)c(OC)c1)C(C)O3",
+          "metric_key": "BANDPCULXDZVGU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H]1COc2c(C)cc3oc4c(C[C@H](OC=O)C(C)(C)O)ccc(O)c4c(=O)c3c2[C@@H]1O",
+          "metric_key": "GOKVXLNHAYUYGV",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C(C)C)C(O)C1Cc2c(cc3oc4ccc(C)c(O)c4c(=O)c3c2OC(C)=O)OC1(C)O",
+          "metric_key": "FYMSKABOSFOUDC",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(CCc4ccc(O)cc4)cc(OC)c3OC2CO)cc(OC)c1O",
+          "metric_key": "IDLYUUYZBUSBLJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(c1ccc(O)cc1)(c1ccc(O)cc1)c1ccc(O)c(C2OC(CO)C(O)C(O)C2O)c1",
+          "metric_key": "KFCAZYIEUGVEMW",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(c1ccc(O)cc1)(c1ccc(O)cc1)c1cc(C2OC(CO)C(O)C(O)C2O)ccc1O",
+          "metric_key": "RGNUYIMZQVTGCQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(c1ccccc1)(c1ccc(O)cc1)c1ccc(O)c(O)c1C1OC(CO)C(O)C(O)C1O",
+          "metric_key": "LYAAWKNRZIYGOK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(c1ccc(O)cc1)(c1ccc(O)cc1)c1ccc(OC2OC(CO)C(O)C(O)C2O)cc1",
+          "metric_key": "DSQSPDRNFQUSAA",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c2c1C=CC(C)(C)O",
+          "metric_key": "AQBHDCQBZOGYBY",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC)c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c12",
+          "metric_key": "DLLOBPDBDADCBH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(=O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "PHACQDWJJSRZMO",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(OC(C)=O)cc2oc3cc(O)c(OC)c(CC=C(C)C)c3c(=O)c2c1O",
+          "metric_key": "QTMLWVVYYYORTR",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)CO)c(O)c3c(=O)c2c1CC=C(C)C",
+          "metric_key": "SMIMWZPAJJHAMV",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(=O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "UOAXYIOBOASUKN",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_dee3ffbbd039e4588801",
+      "formula": "C25H28O6",
+      "donor": "BT_553666942bcbcb48cf1d",
+      "candidates": [
+        {
+          "smiles": "CC(=CCC1=C2C(=C(C=C1O)O)C(=O)C[CH](O2)C3=CC=C(C=C3)O)CC=CC(C)(C)O",
+          "metric_key": "RPYRPRHUNFLPAJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CC=CC(C)(C)O",
+          "metric_key": "PVEBXVIFSLCNFL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1cc([C@@H]2CC(=O)c3c(O)cc(O)cc3O2)cc(O)c1O",
+          "metric_key": "AMSGNHVRVKYLPO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "YAAGRQFXHYHFQU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c(C(=O)C=Cc2ccc(O)cc2O)c1O",
+          "metric_key": "VYAJPVPBFDYTBY",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "GPHIDEIQYPAQLK",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "YDTFPJLCEUJNLZ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(OC2OC(C)C(C)C(C)C2C)c2c(=O)c(-c3ccc(O)cc3)coc2c1",
+          "metric_key": "SMKSDRFSKFABKS",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "XCYSQFHYFNWYFP",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "XRYVAQQLDYTHCL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)(O)C1Cc2c(cc3c(c2O)C(=O)CC(c2ccc(O)cc2)O3)O1",
+          "metric_key": "WTGUNSGYPQJOLT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "WCWOWFQELCQQCI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)ccc(C2CC(=O)c3c(O)cc(O)cc3O2)c1O",
+          "metric_key": "QNPMSYLDWCXEOI",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)cc3)cc(=O)c2c1O)CCCC(C)(C)O",
+          "metric_key": "NMEJVBCMMVRNKZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3cc(O)c(CC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "SWQLSWVFOKPTDT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1c(O)cc2c(c1O)C(=O)C[C@@H](c1cc(O)cc(O)c1)O2",
+          "metric_key": "CVIHLQPNGRNSIC",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(C2CC(=O)c3c(O)cc(O)c(CC=C(C)C)c3O2)ccc(O)c1O",
+          "metric_key": "IHKWONXAGYWJPJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)cc(O)c(C(=O)C=Cc2ccc(O)c(O)c2CC=C(C)C)c1O",
+          "metric_key": "JZSLPNVVNCNVTJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2COc3cc(O)c(CC=C(C)C)c(O)c3C2=O)cc(O)c1O",
+          "metric_key": "GQZRQSJRAROMCN",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "RQNQKHOOFUCYRD",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(OC)c(CC=C(C)C)c3c(=O)c2c(O)c1CC=C(C)C",
+          "metric_key": "CIEQCDIYOXUMFW",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)cc(CC=C(C)C)c1O",
+          "metric_key": "HWOOKQWPXZROBV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "WWFVAIXZPACOBJ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(O)c(CC=C(C)C)c(O)c3c(=O)c2c(CC=C(C)C)c1OC",
+          "metric_key": "WWVZUDKBWRFNRY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)c(CC=C(C)C)c(O)c1O",
+          "metric_key": "UIKQLGPGSJWORY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "OHFDGWGIMXFNSC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "VZJLYIVZEHIVNN",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_f152aa695f1c15ba7a0d",
+      "formula": "C26H30O8",
+      "donor": "BT_56372c4800dfa8e1014e",
+      "candidates": [
+        {
+          "smiles": "CCCCCC(=O)Cc1cc(O)cc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "KVTYWHGIZSCFLG",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "IMLYVWIWEAZRNK",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "LVSKSDAXVMANGO",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)cc(O)c1O",
+          "metric_key": "JMUGXGSYXJWWTA",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(OC)c(O)c1)O2",
+          "metric_key": "JJARSASYHUWLHQ",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1ccc(O)c2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "XDIGGKWMJKULHZ",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc4c(c(O)c3C(=O)C2O)C=CC(C)(CCCC(C)(C)O)O4)ccc1O",
+          "metric_key": "ROAKORBRDJTHAW",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2c(C(=O)O)c(O)cc(Oc3c(O)cc(O)cc3CCCCC)c2c(=O)o1",
+          "metric_key": "QFMRTHFPBDIAHI",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCC(=O)Cc1c(O)ccc2c1C(=O)Oc1cc(O)c(C(=O)O)c(CCCCC)c1O2",
+          "metric_key": "KBDFEGUQEBSSNY",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(=O)Cc1cc(O)c(O)cc1-c1oc2cc(O)cc(O)c2c(=O)c1O",
+          "metric_key": "AALHNTHYBCVMLL",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1cc2cc(O)cc(Oc3c(O)cc(O)c(C(=O)O)c3CCCCC)c2c(=O)o1",
+          "metric_key": "BRRNOCJIAXDCCX",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(O)c(C2Oc3cc(O)c(CC=C(C)CCC=C(C)C)c(O)c3C(=O)C2O)c(O)c1",
+          "metric_key": "KFXMYCMFDKAGNE",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)CCCC1(C)Oc2cc3oc(C(O)c4cc(O)cc(O)c4)cc(=O)c3c(O)c2CC1O",
+          "metric_key": "UVTXBGRBOFVWMJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](CCC(C)(C)O)Cc1c(O)cc(OC)c2c(=O)c(O)c(-c3ccc(O)cc3O)oc12",
+          "metric_key": "DFWXCFRJHQTPPZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCCCc2cc(O)c(C(=O)O)c(OC(=O)c3ccccc3)c2C(=O)O1",
+          "metric_key": "VINPKKSAPMQJLJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCCCc2cc(OC(=O)c3ccccc3)c(C(=O)O)c(O)c2C(=O)O1",
+          "metric_key": "QTTKKCPRZHECKV",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1cc(-c2cc(=O)c3c(O)c(C/C=C(\\C)CC[C@H](O)C(C)(C)O)c(O)cc3o2)ccc1O",
+          "metric_key": "BKFOSTFNPWIQKH",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCOc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)cc2c1OC(C)(C)C(O)C2O",
+          "metric_key": "SIULEMGICFOQLA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(O)CCCCCc2c(C(=O)O)c(O)cc(OC(=O)c3ccccc3)c2C(=O)O1",
+          "metric_key": "UMMJTOQCFRWBIP",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)[C@H](O)Cc1c(OC)c(OC)cc2oc3cc(OC)c(/C=C/C(C)(C)O)c(O)c3c(=O)c12",
+          "metric_key": "BYOPHOQVLHWXBF",
+          "source": "native"
+        },
+        {
+          "smiles": "CC=CC=CC(=O)C1=C(O)C2(C)C3C(C(=O)CCC=CC)=C(O)C4(C)C1C1OC4(O)C3OC12O",
+          "metric_key": "FZHKMTMKTSOKBB",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1(C)C(=O)C2CC3(O)C4=CC(=O)OC(c5ccoc5)C4(C)CCC3C(C)(C2=O)C1CC(=O)O",
+          "metric_key": "UKTUQKGXNWDYAI",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCCCCCC(=O)Cc1c(-c2oc3cc(O)cc(O)c3c(=O)c2O)ccc(O)c1O",
+          "metric_key": "NGNVDSAQYOGYNO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC1CCCC(OC(=O)c2ccccc2)CCCCCc2c(C(=O)O)c(O)cc(O)c2C(=O)O1",
+          "metric_key": "WRIWOGNLZRGBAH",
+          "source": "native"
+        },
+        {
+          "smiles": "CCCCCc1c2c(cc(O)c1C(=O)OC)OC(=O)c1cc(C(=O)CCCC)c(OC)cc1O2",
+          "metric_key": "ICQNNVYTSDHVME",
+          "source": "native"
+        },
+        {
+          "smiles": "COc1c(-c2cc(CC=C(C)C)c(O)c(CC(O)C(C)(C)O)c2)oc2cc(O)cc(O)c2c1=O",
+          "metric_key": "DPOFQUFGRBMALX",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc4c(c(O)c3C(=O)C2O)CC(C(C)(O)CCC=C(C)C)O4)ccc1O",
+          "metric_key": "IZRYTVYUXAGPGG",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CCC(C)(C)O)c(O)c3c(=O)c2c1CC=C(C)C",
+          "metric_key": "JFAWWEPZADSJCP",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2CC(=O)c3c(cc(O)c(CC=C(C)CC=CC(C)(C)O)c3O)O2)cc(O)c1O",
+          "metric_key": "KSFLYEBKEUCJCH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(CCC(C)(C)O)Cc1c(O)cc(O)c2c(=O)c(O)c(-c3ccc(O)cc3OC)oc12",
+          "metric_key": "KXVUKIHKURCMDS",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc2oc3cc(OC)c(OC)c(C=CC(C)(C)O)c3c(=O)c2c(O)c1C=CC(C)(C)O",
+          "metric_key": "NFNXCEGSPLJYLJ",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)c(OC)c1)O2",
+          "metric_key": "NSQLTLQLDDXVOF",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1cc(O)c(O)c(OC)c1)O2",
+          "metric_key": "UZHKLYVDVDWZFD",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC1(C)OC(=O)C=CC2(C)C1CC(=O)C1(C)C2C(O)CC2(C)C(c3ccco3)OC(=O)C3OC321",
+          "metric_key": "VGLXZICUVWWWGH",
+          "source": "matrix"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2OC)cc(CCC(C)CO)c1O",
+          "metric_key": "VRMNYVDQCVWCIK",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1cc(C2Oc3cc(O)c(CC=C(C)CC=CC(C)(C)O)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "WMZLUXUIXPVTHB",
+          "source": "matrix"
+        },
+        {
+          "smiles": "COc1c(O)cc2oc3cc(OC(C)=O)c(CC=C(C)C)c(O)c3c(=O)c2c1CCC(C)(C)O",
+          "metric_key": "ZGUCSWYICPYOBP",
+          "source": "matrix"
+        }
+      ]
+    },
+    {
+      "molecule_id": "BT_fb4af35aaa7c36e4d458",
+      "formula": "C25H28O6",
+      "donor": "BT_553666942bcbcb48cf1d",
+      "candidates": [
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "WCWOWFQELCQQCI",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)CCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "YDTFPJLCEUJNLZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CC=CC(C)(C)O",
+          "metric_key": "PVEBXVIFSLCNFL",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2)CO",
+          "metric_key": "BWRODHRPNDYMJR",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC(O)C(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "YAAGRQFXHYHFQU",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(CCC=C(C)C)C(O)Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "GPHIDEIQYPAQLK",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "XCYSQFHYFNWYFP",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCC1=C2C(=C(C=C1O)O)C(=O)C[CH](O2)C3=CC=C(C=C3)O)CC=CC(C)(C)O",
+          "metric_key": "RPYRPRHUNFLPAJ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=C)C(CCC(=CCC1=C2C(=C(C=C1O)O)C(=O)C[CH](O2)C3=CC=C(C=C3)O)C)O",
+          "metric_key": "CZDWJQQZLLMXNM",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(CC=C(C)C)Cc1c(O)cc(O)c(C(=O)C=Cc2ccc(O)cc2O)c1O",
+          "metric_key": "VYAJPVPBFDYTBY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc(O)c(C(=O)C=Cc2cc(O)ccc2O)c1O",
+          "metric_key": "QQIBVJOXFFIJCA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)c(O)c(O)c(C(=O)C=Cc2ccc(O)cc2)c1O",
+          "metric_key": "VYOSXLRCSQYXLX",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(=CCc1c(O)cc2oc(-c3ccc(O)cc3)cc(=O)c2c1O)CCCC(C)(C)O",
+          "metric_key": "NMEJVBCMMVRNKZ",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1c(O)cc(O)c2c1O[C@H](c1cc(O)cc(O)c1)CC2=O",
+          "metric_key": "CUAHQWHCZQIDAM",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "WWFVAIXZPACOBJ",
+          "source": "native"
+        },
+        {
+          "smiles": "C=C(C)C(O)Cc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)cc1)O2",
+          "metric_key": "RQNQKHOOFUCYRD",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3cc(O)c(CC=C(C)C)c(O)c3C(=O)C2O)ccc1O",
+          "metric_key": "SWQLSWVFOKPTDT",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1c(O)cc2c(c1O)C(=O)C[C@@H](c1cc(O)cc(O)c1)O2",
+          "metric_key": "CVIHLQPNGRNSIC",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)=CCc1c(O)cc(O)c2c1OC(c1ccc(O)cc1O)CC2=O",
+          "metric_key": "QTEIROMZFSIGNG",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c(O)c(CC=C(C)C)c2c(c1O)C(=O)CC(c1ccc(O)cc1O)O2",
+          "metric_key": "ZTEYEFPSJPSRRA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCC/C(C)=C/Cc1cc([C@@H]2CC(=O)c3c(O)cc(O)cc3O2)cc(O)c1O",
+          "metric_key": "AMSGNHVRVKYLPO",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2COc3cc(O)c(CC=C(C)C)c(O)c3C2=O)cc(O)c1O",
+          "metric_key": "GQZRQSJRAROMCN",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2Oc3cc(O)cc(O)c3C(=O)C2O)cc(CC=C(C)C)c1O",
+          "metric_key": "HWOOKQWPXZROBV",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1cc(C2CC(=O)c3c(O)cc(O)cc3O2)c(CC=C(C)C)c(O)c1O",
+          "metric_key": "UIKQLGPGSJWORY",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCc1c2c(c(O)c3c1O[C@@H](c1ccc(O)c(O)c1)CC3=O)CCC(C)(C)O2",
+          "metric_key": "LXBLJHYLZRJNSA",
+          "source": "native"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)C(O)C(c1ccc(O)cc1)O2",
+          "metric_key": "OHFDGWGIMXFNSC",
+          "source": "matrix"
+        },
+        {
+          "smiles": "CC(C)=CCCC(C)C=Cc1c(O)cc2c(c1O)C(=O)CC(c1ccc(O)c(O)c1)O2",
+          "metric_key": "VZJLYIVZEHIVNN",
+          "source": "matrix"
+        }
+      ]
+    }
+  ],
+  "fresh_simulations": 447,
+  "coverage": {
+    "negative_with_matrix": 26,
+    "negative_with_native_formula": 26,
+    "eligible": 24,
+    "matrix_candidates": 120,
+    "native_candidates": 595
+  }
+}

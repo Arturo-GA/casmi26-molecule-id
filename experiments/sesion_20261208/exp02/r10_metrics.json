@@ -1,0 +1,150 @@
+{
+  "baseline": "MIDX 0.479 R10",
+  "inputs_sha256": {
+    "labels.json": "7c46ed8ecba0da45cc8a56554beb7290727d9d2d5722547d4de133e2824f2a5c",
+    "queries.parquet": "9380d64b25b3229b5d247901679ad3d47da0e512fc16bdb653ec246aecb8ffcb",
+    "r10_baseline_0479.csv": "bcaeed60d2163d178e6d840dabfd57e19c1ad9f7211c45e671df436f70239883",
+    "r10_ranked_predictions.json": "7c9511eefdef78f0756301be37e4c28e2fabc52db4d379fd23bb6b1eeda4b1fb"
+  },
+  "calibration_structures": 128,
+  "calibration_eligible": 88,
+  "calibration_eligible_scaffolds": 56,
+  "confirmation_structures": 384,
+  "confirmation_protected": 1,
+  "confirmation_retrieved": 251,
+  "confirmation_mrr25_upper_bound": 0.6536458333333334,
+  "original": {
+    "mrr25": 0.42149379102628987,
+    "top1": 132,
+    "recall25": 251
+  },
+  "decision": "trained",
+  "calibration_window_eligible": 88,
+  "epochs": 40,
+  "seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "fusion_weight": 0.2,
+  "confirmation": {
+    "fused": {
+      "arms": {
+        "original": {
+          "mrr25": 0.42149379102628987,
+          "top1": 132,
+          "recall25": 251
+        },
+        "bce": {
+          "mrr25": 0.4191202373589782,
+          "top1": 131,
+          "recall25": 251
+        },
+        "contrastive": {
+          "mrr25": 0.4183397591958269,
+          "top1": 131,
+          "recall25": 251
+        },
+        "bce_window": {
+          "mrr25": 0.41929913812506525,
+          "top1": 132,
+          "recall25": 251
+        }
+      },
+      "paired": {
+        "contrastive_minus_bce": {
+          "mrr25_delta": -0.0007804781631513234,
+          "mrr25_scaffold_bootstrap_95ci": [
+            -0.0030360576755959884,
+            0.00216553795341302
+          ],
+          "queries_improved": 24,
+          "queries_worsened": 30,
+          "top1_gained": 1,
+          "top1_lost": 1
+        },
+        "contrastive_minus_original": {
+          "mrr25_delta": -0.003154031830462983,
+          "mrr25_scaffold_bootstrap_95ci": [
+            -0.005533998187422361,
+            0.00019224002879976652
+          ],
+          "queries_improved": 21,
+          "queries_worsened": 36,
+          "top1_gained": 0,
+          "top1_lost": 1
+        },
+        "contrastive_minus_bce_window": {
+          "mrr25_delta": -0.0009593789292383905,
+          "mrr25_scaffold_bootstrap_95ci": [
+            -0.003371368387762701,
+            0.0026257111933541445
+          ],
+          "queries_improved": 24,
+          "queries_worsened": 23,
+          "top1_gained": 0,
+          "top1_lost": 1
+        }
+      }
+    },
+    "direct": {
+      "arms": {
+        "original": {
+          "mrr25": 0.42149379102628987,
+          "top1": 132,
+          "recall25": 251
+        },
+        "bce": {
+          "mrr25": 0.09553535298932875,
+          "top1": 9,
+          "recall25": 251
+        },
+        "contrastive": {
+          "mrr25": 0.1142102844966149,
+          "top1": 14,
+          "recall25": 251
+        },
+        "bce_window": {
+          "mrr25": 0.10520835763596924,
+          "top1": 13,
+          "recall25": 251
+        }
+      },
+      "paired": {
+        "contrastive_minus_bce": {
+          "mrr25_delta": 0.018674931507286132,
+          "mrr25_scaffold_bootstrap_95ci": [
+            0.00020914373259109002,
+            0.04643143862739824
+          ],
+          "queries_improved": 116,
+          "queries_worsened": 114,
+          "top1_gained": 12,
+          "top1_lost": 7
+        },
+        "contrastive_minus_original": {
+          "mrr25_delta": -0.307283506529675,
+          "mrr25_scaffold_bootstrap_95ci": [
+            -0.38094428711440737,
+            -0.26106258145421063
+          ],
+          "queries_improved": 26,
+          "queries_worsened": 209,
+          "top1_gained": 3,
+          "top1_lost": 121
+        },
+        "contrastive_minus_bce_window": {
+          "mrr25_delta": 0.009001926860645647,
+          "mrr25_scaffold_bootstrap_95ci": [
+            -0.016187804515741464,
+            0.037216587070994164
+          ],
+          "queries_improved": 109,
+          "queries_worsened": 114,
+          "top1_gained": 10,
+          "top1_lost": 9
+        }
+      }
+    }
+  }
+}

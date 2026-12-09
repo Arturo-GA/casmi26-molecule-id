@@ -1,0 +1,37 @@
+{
+  "model": "huaqiyao/MS2forge, MSG variant, eq_cond_unordered_bfn_v1",
+  "paper": "https://doi.org/10.1021/jacsau.6c01423",
+  "pinned_revision": "e1c7977e1093e6b99ad30e7a114c1b240ff8b679",
+  "revision_time": "2026-11-29T22:39:24+08:00",
+  "checkpoint_notice": "https://github.com/huaqiyao/MS2forge/blob/e1c7977e1093e6b99ad30e7a114c1b240ff8b679/README.md#model-checkpoints",
+  "checkpoint_status": "The current official revision explicitly marks checkpoints temporarily unavailable and promises future official access instructions. Earlier indexed repository text mentioned Google Drive, but did not establish a currently released, verifiable artifact. GitHub API releases and tags were both empty. No authors’ encoder, MS2Mol weights or frozen EvidenceRank package were supplied in the clone.",
+  "license": {
+    "code": "MIT at pinned repository revision",
+    "article": "CC BY-NC-ND 4.0 on the paper, separate from the model artifacts",
+    "weights": "The current README explicitly separates the terms of weights from those of code. Public grant for competition or redistribution could not be verified.",
+    "safe_gpt": "Graph2Mol trains on SAFE-GPT v2 data. This must not be conflated with using SAFE-GPT pretrained weights.",
+    "competition_ready": false
+  },
+  "training_inventory": {
+    "source_methods": "https://pubs.acs.org/jaaucr/article-supplement/5474553/pdf/au6c01423_si_001/#page=5",
+    "alignment": "DeniMS-preprocessed FragHub Zenodo 20972446. Original alignment filtering removed MSG/NPLIB1 validation and test identities by full InChIKey or InChIKey-14, leaving 36621 molecules and 278468 spectra. A separate scaffold-disjoint control left 31320 molecules and 235440 spectra. The deployed alignment variant cannot be verified without the checkpoint.",
+    "molecular_prior": "Graph2Mol used 933332095 remaining SAFE-GPT v2 train records after removing the union of MSG/NPLIB1 validation and test identities across splits. No audit of the current external panels against the complete filtered SAFE-GPT source was available.",
+    "spectrum_supervision": "The adaptation branch uses MSG official train for this model and NPLIB1 train for a different variant. Authors report 194119 / 19429 / 17556 MSG train/val/test spectra and used the DiffMS split assignments. The ceiling report separately records an auditable local public MSG cache. A match by its raw key is exposure in that cache. An absence does not certify novelty against the full training lineage.",
+    "casmi_evaluation": "Published 2012–2022 external results are on formula-validated [M+H]+. E3 includes 73 structures / 75 spectra absent from the enumerated prior corpora. Paper reports 15.5% top 1 and 22.8% top 10; these figures are not an evaluation of the frozen inferred-formula protocol or the current panels."
+  },
+  "architecture": {
+    "generator_plus_encoder_parameters_reported": 44990000,
+    "full_pipeline_parameters_reported": 46804000,
+    "sampling_steps": 20,
+    "trajectories_per_spectrum": 100,
+    "max_heavy_atoms": 150,
+    "max_fragment_tokens": 128,
+    "formula_elements": ["H", "B", "C", "N", "O", "F", "Si", "P", "S", "Cl", "Br", "I"],
+    "fragment_encoder_elements": ["H", "C", "N", "O", "F", "S", "Cl", "Br", "I"],
+    "fixed_mass_cap_in_formula_parser": null,
+    "runtime": "Official environment Linux x86-64 Python 3.9/CUDA 11.8. Local Windows CUDA is detected and the authors’ launcher resolves the single-GPU command with --dry-run. Trained runtime and memory demand remain unmeasured."
+  },
+  "inference_performed": false,
+  "external_panel_upload": false,
+  "paid_compute": false
+}

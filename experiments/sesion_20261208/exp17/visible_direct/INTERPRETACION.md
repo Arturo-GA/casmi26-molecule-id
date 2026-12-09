@@ -1,0 +1,3 @@
+# Alcance de la ejecución local sobre el archivo visible
+
+ICEBERG completó las tres energías para los 761 SMILES seleccionados por ISDB en las 400 consultas visibles y produjo 83 propuestas de acuerdo. El CSV exportado por el notebook público tiene 12 listas completas y 388 filas con la misma respuesta de relleno. Setenta y ocho de las 83 propuestas corresponden a filas de relleno y cinco a listas completas. El archivo sirve para comprobar cobertura, tiempos y ejecución de los simuladores. Los 83 cambios de cola que registra la prueba local no estiman aciertos ni cambios que ocurrirán en el rerun de Kaggle. [Manifiesto de inferencia](predictions_manifest.json)

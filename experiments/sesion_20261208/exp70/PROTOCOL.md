@@ -1,0 +1,5 @@
+# Transferencia a 36 productos naturales nuevos para los atlas
+
+Se eligen las primeras doce consultas elegibles de cada uno de Rypar, CIeaD y Myco después de ordenar por el hash de su identificador con el prefijo fijo 70. Se excluyen todos los identificadores de Exp61 y Exp62. La fórmula requiere acuerdo de dos de los tres primeros candidatos del control anterior de Exp62 y masa compatible. Se usa el mismo aducto y el mismo criterio de donante de Exp62. Las etiquetas de estos paneles se usaron antes en otros experimentos.
+
+La base es Exp64 en las tres colecciones. Se repiten las tres reglas de cola y las tres de primer puesto de Exp68 con sus parámetros publicados y las protecciones de cabeza nativas. El análisis principal es la cobertura top 25 del consenso frente a Exp64 y a cada atlas por separado. El secundario mide primeros puestos ganados y perdidos por cada regla. Una ventana ausente deja su intervención inactiva. Se informa la respuesta con espectro de otra molécula y se cuentan las adquisiciones y ventanas disponibles. El resultado agregado de MFSA de la investigación previa queda fuera de esta muestra.

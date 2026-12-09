@@ -1,0 +1,147 @@
+{
+  "definition": "usable peaks per Exp19 prepare_scan, parent coverage from offsets only, no labels or simulated profiles read",
+  "panels": {
+    "rypar": {
+      "molecules": 43,
+      "spectra": 80,
+      "blind_sha256": "c9a58811bb27b0aa28c6468eef8d4c00ae90470217699983ee3662484fa9b529",
+      "adducts": {
+        "[M+H]+": {
+          "scans_total": 38,
+          "scans_ge_1_useful_peak": 38,
+          "scans_ge_4_useful_peaks": 22,
+          "ids_ge_1_useful_peak": 38,
+          "ids_ge_4_useful_peaks": 22,
+          "ids_without_usable_protonated_view": 0,
+          "ids_with_parent_window": 38,
+          "new_ids_with_parent_window_vs_protonated": 0
+        },
+        "[M-H]-": {
+          "scans_total": 42,
+          "scans_ge_1_useful_peak": 42,
+          "scans_ge_4_useful_peaks": 15,
+          "ids_ge_1_useful_peak": 42,
+          "ids_ge_4_useful_peaks": 15,
+          "ids_without_usable_protonated_view": 5,
+          "ids_with_parent_window": 42,
+          "new_ids_with_parent_window_vs_protonated": 5
+        }
+      }
+    },
+    "ciead": {
+      "molecules": 200,
+      "spectra": 312,
+      "blind_sha256": "2a6c9a257aae0d1f91dc4d1a6b1d63c7b6a5b70bd1975c226733168a286cb67e",
+      "adducts": {
+        "[M+H]+": {
+          "scans_total": 190,
+          "scans_ge_1_useful_peak": 190,
+          "scans_ge_4_useful_peaks": 190,
+          "ids_ge_1_useful_peak": 190,
+          "ids_ge_4_useful_peaks": 190,
+          "ids_without_usable_protonated_view": 0,
+          "ids_with_parent_window": 183,
+          "new_ids_with_parent_window_vs_protonated": 0
+        },
+        "[M-H]-": {
+          "scans_total": 122,
+          "scans_ge_1_useful_peak": 122,
+          "scans_ge_4_useful_peaks": 122,
+          "ids_ge_1_useful_peak": 122,
+          "ids_ge_4_useful_peaks": 122,
+          "ids_without_usable_protonated_view": 10,
+          "ids_with_parent_window": 117,
+          "new_ids_with_parent_window_vs_protonated": 10
+        }
+      }
+    },
+    "myco": {
+      "molecules": 51,
+      "spectra": 51,
+      "blind_sha256": "860983350c1a2b262e313877a8025d6324150d16619f26151845f350d9d04571",
+      "adducts": {
+        "[M+H]+": {
+          "scans_total": 51,
+          "scans_ge_1_useful_peak": 51,
+          "scans_ge_4_useful_peaks": 50,
+          "ids_ge_1_useful_peak": 51,
+          "ids_ge_4_useful_peaks": 50,
+          "ids_without_usable_protonated_view": 0,
+          "ids_with_parent_window": 48,
+          "new_ids_with_parent_window_vs_protonated": 0
+        }
+      }
+    },
+    "mfsa": {
+      "molecules": 3,
+      "spectra": 6,
+      "blind_sha256": "18a65110b374c4bb6ff269c0f94a2b38e0e574c38ca5e8cac4b3c81b84ddd650",
+      "adducts": {
+        "[M+H]+": {
+          "scans_total": 4,
+          "scans_ge_1_useful_peak": 4,
+          "scans_ge_4_useful_peaks": 4,
+          "ids_ge_1_useful_peak": 3,
+          "ids_ge_4_useful_peaks": 3,
+          "ids_without_usable_protonated_view": 0,
+          "ids_with_parent_window": 3,
+          "new_ids_with_parent_window_vs_protonated": 0
+        },
+        "[M-H]-": {
+          "scans_total": 2,
+          "scans_ge_1_useful_peak": 2,
+          "scans_ge_4_useful_peaks": 2,
+          "ids_ge_1_useful_peak": 2,
+          "ids_ge_4_useful_peaks": 2,
+          "ids_without_usable_protonated_view": 0,
+          "ids_with_parent_window": 2,
+          "new_ids_with_parent_window_vs_protonated": 0
+        }
+      }
+    }
+  },
+  "model": {
+    "name": "ICEBERG 2.1 msg_all",
+    "checkpoint_adduct_embedding_shape": {
+      "gen": [
+        14,
+        22
+      ],
+      "inten": [
+        14,
+        22
+      ]
+    },
+    "vocabulary_indices": {
+      "[M+H]+": 0,
+      "[M+Na]+": 1,
+      "[M-H]-": 10
+    },
+    "released_training_adducts": [
+      "[M+H]+",
+      "[M+Na]+"
+    ],
+    "production_531_adducts": [
+      "[M+H]+",
+      "[M+Na]+"
+    ],
+    "sources": [
+      "https://github.com/coleygroup/ms-pred#massspecgym-data-processing",
+      "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/blob/e7c8b5d4c190e399e620a621c3f0adc61820b6b0/README.md",
+      "https://proceedings.neurips.cc/paper_files/paper/2024/file/c6c31413d5c53b7d1c343c1498734b0f-Supplemental-Datasets_and_Benchmarks_Track.pdf"
+    ]
+  },
+  "cpu_smoke": {
+    "rdkit": "2025.03.6",
+    "instrument": "QTOF",
+    "collision_energy": 40,
+    "smiles": "CCOc1ccc(C(=O)O)cc1",
+    "nonempty_peaks_returned": {
+      "[M+H]+": 100,
+      "[M+Na]+": 100,
+      "[M-H]-": 100
+    },
+    "meaning": "The model API accepts these three ions. The test does not establish model validity on negative spectra."
+  },
+  "prior_negative": "exp15/RESULTADOS.md; FIORA OS v1.0.0 has negative-mode training and the direct Rypar reorder scored below the native .531."
+}

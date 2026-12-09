@@ -1,0 +1,7 @@
+# Transferencia externa condicionada
+
+Si se supera el control retenido preespecificado, se usan las ventanas completas y las vistas protonadas ciegas de Exp19 para Rypar, CIeaD y Myco. Se verifica primero que sus puntajes nativos y sus listas Exp19 cabeza + cola coincidan exactamente con los sellos publicados. El verificador fue entrenado para comparar isómeros. Solo reordena entre candidatas de la misma fórmula, asignándoles por orden las posiciones y puntuaciones que ese mismo grupo ocupaba en ICEBERG. Las fórmulas con una sola candidata conservan su posición. Los empates del verificador retienen el orden nativo. Esta proyección conserva las posiciones ocupadas por cada fórmula y el inventario de candidatas.
+
+Se vuelve a aplicar al ranking forward el consenso congelado de Exp19 con ISDB, sin cambiar el rango del top 5, la condición de líder único ni los cortes de cola. Se mide el comparador nativo, el verificador y el control de entrenamiento barajado. Una ventana incompleta se abstiene y mantiene la lista original. Se congelan las listas y los rangos antes de cargar las etiquetas externas.
+
+Para distinguir el orden forward del efecto del consenso se publican los cuatro líderes por consulta, los acuerdos añadidos y retirados, y los cambios observados en las listas. El ascenso directo de ICEBERG ajustado se mide solo como diagnóstico de exactitud de líder. El antecedente `isolayer_0520` del 5 de diciembre aplicó otro reranker a las posiciones de isómeros en la lista final. [Recibo 59369484](../research_wide/team_receipts.csv)

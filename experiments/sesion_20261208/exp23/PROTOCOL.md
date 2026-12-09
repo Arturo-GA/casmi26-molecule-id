@@ -1,0 +1,5 @@
+# Acuerdo complementario en cabeza y recuperación en cola
+
+Los votos de MIST e ICEBERG pueden aportar estructuras diferentes en distintas consultas. Ambos brazos exigen que el ganador sea el mismo líder único de ISDB. Por construcción, cuando ambos se activan en la misma consulta deben proponer la misma conectividad. Las ganancias individuales de MIST e ICEBERG histórico en Rypar y CIeaD se conocen antes de esta comparación. Congelamos la unión y el uso del ICEBERG regenerado antes de abrir los resultados pareados de esa unión.
+
+Se asciende al primer puesto la propuesta de al menos uno de los dos brazos. Después se añaden en la cola hasta tres estructuras clasificadas en los primeros cinco puestos tanto por ISDB como por ICEBERG regenerado, siguiendo la puntuación y el tratamiento de empates del experimento 1. Esta segunda operación solo utiliza ventanas de ICEBERG completas. Se respetan los 25 puestos y se conserva el orden relativo de las demás estructuras. Se compararán por separado cabeza sola, cabeza con cola y MIST solo, sobre los mismos replays auditados. Se registrarán desacuerdos, solapamiento, rescates, pérdidas y efectos incrementales frente a MIST.

@@ -1,0 +1,5 @@
+# Promoción de primer puesto, comparación secundaria
+
+Esta política se fija antes de evaluar los rangos verdaderos del experimento GLACIER. Se evalúa en una ejecución distinta de las inserciones de cola. El catálogo, las ventanas y los espectros son idénticos.
+
+Una molécula solo puede subir si ocupa uno de los puestos 2–5 del comparador y los dos atlas la eligen como **líder único de toda su ventana** con puntuación positiva. Para los replays nativos se mantiene el primer puesto cuando Exp64 ya lo cambió respecto a .531, así como cuando la referencia espectral de .531 alcanza 0,90 o el módulo de vecinos del pipeline nativo cambió el primer puesto. Las 40 consultas MFSA carecen de estos recibos de protección nativa y se informan por separado bajo la única protección disponible, la lista local de referencia. Se repite la decisión con los dos espectros donantes. Se cuentan primeros puestos ganados y perdidos y el cambio de MRR, además del efecto sobre el mismo comparador de las dos decisiones de un solo atlas. Ninguna promoción cambia la cobertura del top 25.

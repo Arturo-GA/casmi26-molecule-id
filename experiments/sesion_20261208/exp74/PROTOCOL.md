@@ -1,0 +1,9 @@
+# Dos entrenamientos de FRNet contra Exp64
+
+El modelo publicado por agentili, del equipo en el puesto 62, comparte arquitectura y código de fragmentos con el de Exp53. Difieren los 82 tensores del checkpoint. Se evalúan los dos sobre las 294 consultas con replay nativo, usando Exp64 como control. Primero se sellan estructuras candidatas, puntuaciones y decisiones sin etiquetas.
+
+El principal objetivo es rescatar una estructura de fuera del top 25. A las 25 candidatas existentes se añaden para el examen todas las conectividades con puntuación positiva y rango pesimista entre 1 y 5 de cualquiera de los dos rankings previamente sellados de Exp19, ICEBERG e ISDB. Una única identidad nueva entra en el puesto 25 cuando ambos FRNet le dan la puntuación única más alta de todo el conjunto. Se informa el techo que impone esta preselección. El control sustituye los fragmentos por los del donante de Exp43 con el mismo aducto y conserva el precursor, modo y preselección originales. Mide la aportación marginal de los dos FRNet condicionada a la información espectral de Exp19.
+
+La intervención secundaria asciende al primer puesto una candidata en las posiciones 2–3 si obtiene el primer puesto único en ambos modelos sobre las 25 estructuras. Se mantienen las protecciones nativas de Exp68 para referencias de alta similitud y cambios de líder anteriores. Cada red por separado es una ablación de ambos experimentos.
+
+Se evalúa también la propia función de reordenamiento de agentili con su peso publicado de 0,75 y con peso cero. Si el control de cero altera listas, se registra por separado. Se usa el empaquetador funcional de Exp53 con las mismas definiciones de fragmentos y red, ya que el paquete de agentili omite el módulo principal de su etapa Apex. La prueba mide sus pesos y su función de reordenamiento sobre las listas de Exp64.

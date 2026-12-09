@@ -1,0 +1,7 @@
+# Control de núcleo con otro éster experimental
+
+Se añade un brazo independiente al de genina libre. Una referencia puede ser un éster observado en la tabla fija que contiene exactamente el mismo resto de Exp38, con el mismo punto de unión y un acilo distinto. Su estructura debe disponer de MS/MS experimental del mismo aducto y concordancia de precursor a 10 ppm. El acilo de referencia y el de la hipótesis deben diferir al menos 0,02 Da. Se excluyen las estructuras objetivo del panel de las fuentes de referencia y se comparan solo los espectros de la estructura original del catálogo.
+
+Se eliminan de ambas vistas las coordenadas dependientes de ambos acilos. El ion complementario se calcula desde el precursor de cada vista usando el ácido o la masa de ceteno que corresponda. Se conservan picos por debajo del ion teórico de la genina y se elimina la zona de ese ion. Se mantienen la normalización, la coincidencia uno a uno, las tres compuertas y el control de espectro donado del protocolo principal. El score de una hipótesis es el máximo entre las referencias que pasan las tres compuertas. Se mide por separado cuántas estructuras distintas de referencia lo respaldan. El control de disponibilidad empata identidades con cualquier referencia experimental elegible.
+
+Se seleccionan hasta doce perfiles por conectividad y aducto con las mismas reglas que en el brazo genina. No se ajustan los umbrales por estructura, clase o panel. Los dos brazos se evaluarán y publicarán por separado.

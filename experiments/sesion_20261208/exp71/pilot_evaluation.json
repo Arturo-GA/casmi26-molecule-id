@@ -1,0 +1,775 @@
+{
+  "prediction_freeze_sha256": "01da5d5448b75b10fa34be265a03d7e9232f80ec85d128eaaac82a54a34d9986",
+  "summary": {
+    "rypar": {
+      "n": 6,
+      "scored": 6,
+      "formula_true": 6,
+      "baseline_omissions": 2,
+      "baseline_mrr": 0.4722222222222222,
+      "states": {
+        "complete": 6
+      },
+      "real": {
+        "beams": 120,
+        "valid_beams": 32,
+        "formula_beams": 0,
+        "unique_structures": 0,
+        "novel_to_list": 0,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 0,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      },
+      "permuted": {
+        "beams": 120,
+        "valid_beams": 42,
+        "formula_beams": 0,
+        "unique_structures": 0,
+        "novel_to_list": 0,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 0,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      }
+    },
+    "ciead": {
+      "n": 8,
+      "scored": 7,
+      "formula_true": 8,
+      "baseline_omissions": 2,
+      "baseline_mrr": 0.43452380952380953,
+      "states": {
+        "complete": 7,
+        "unsupported_formula_token": 1
+      },
+      "real": {
+        "beams": 140,
+        "valid_beams": 75,
+        "formula_beams": 1,
+        "unique_structures": 1,
+        "novel_to_list": 1,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 1,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      },
+      "permuted": {
+        "beams": 140,
+        "valid_beams": 81,
+        "formula_beams": 0,
+        "unique_structures": 0,
+        "novel_to_list": 0,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 0,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      }
+    },
+    "myco": {
+      "n": 8,
+      "scored": 8,
+      "formula_true": 8,
+      "baseline_omissions": 2,
+      "baseline_mrr": 0.35327380952380955,
+      "states": {
+        "complete": 8
+      },
+      "real": {
+        "beams": 160,
+        "valid_beams": 73,
+        "formula_beams": 0,
+        "unique_structures": 0,
+        "novel_to_list": 0,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 0,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      },
+      "permuted": {
+        "beams": 160,
+        "valid_beams": 41,
+        "formula_beams": 0,
+        "unique_structures": 0,
+        "novel_to_list": 0,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 0,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      }
+    },
+    "all": {
+      "n": 22,
+      "scored": 21,
+      "formula_true": 22,
+      "baseline_omissions": 6,
+      "baseline_mrr": 0.4152597402597403,
+      "states": {
+        "complete": 21,
+        "unsupported_formula_token": 1
+      },
+      "real": {
+        "beams": 420,
+        "valid_beams": 180,
+        "formula_beams": 1,
+        "unique_structures": 1,
+        "novel_to_list": 1,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 1,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      },
+      "permuted": {
+        "beams": 420,
+        "valid_beams": 164,
+        "formula_beams": 0,
+        "unique_structures": 0,
+        "novel_to_list": 0,
+        "generated_hits": 0,
+        "omission_hits": 0,
+        "changed": 0,
+        "rescued": 0,
+        "lost": 0,
+        "delta_mrr": 0.0
+      }
+    }
+  },
+  "results": {
+    "rypar": [
+      {
+        "molecule_id": "BT_c816f9225df1690f473a",
+        "panel": "rypar",
+        "name": "dihydrotricin",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 1,
+        "real": {
+          "beams": 20,
+          "valid": 8,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 13,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        }
+      },
+      {
+        "molecule_id": "BT_629c0ef66dd4ce89979b",
+        "panel": "rypar",
+        "name": "mimulone F",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 2,
+        "real": {
+          "beams": 20,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 2
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 12,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 2
+        }
+      },
+      {
+        "molecule_id": "BT_7e7b47162ccad12711f6",
+        "panel": "rypar",
+        "name": "6-isopentenyl-3`-O-methyltaxifolin",
+        "state": "complete",
+        "formula_correct": true,
+        "base": null,
+        "real": {
+          "beams": 20,
+          "valid": 9,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 4,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        }
+      },
+      {
+        "molecule_id": "BT_2655317dfac1aba68593",
+        "panel": "rypar",
+        "name": "mimulone G",
+        "state": "complete",
+        "formula_correct": true,
+        "base": null,
+        "real": {
+          "beams": 20,
+          "valid": 5,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 3,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        }
+      },
+      {
+        "molecule_id": "BT_cab1dc3df744afadf94a",
+        "panel": "rypar",
+        "name": "3,3`,4`,5,7-pentahydroxy-6[6-hydroxy-3,7-dimethyl-2(E),7-octadienyl]flavanone",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 1,
+        "real": {
+          "beams": 20,
+          "valid": 5,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 5,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        }
+      },
+      {
+        "molecule_id": "BT_fb4af35aaa7c36e4d458",
+        "panel": "rypar",
+        "name": "mimulone B",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 3,
+        "real": {
+          "beams": 20,
+          "valid": 5,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 3
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 5,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 3
+        }
+      }
+    ],
+    "ciead": [
+      {
+        "molecule_id": "BT_e7bfd1f0c71e4feed89a",
+        "panel": "ciead",
+        "name": "Angoline",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 7,
+        "real": {
+          "beams": 20,
+          "valid": 3,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 7
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 12,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 7
+        }
+      },
+      {
+        "molecule_id": "BT_df420bd5f9dcda1dd305",
+        "panel": "ciead",
+        "name": "Bruceine B",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 2,
+        "real": {
+          "beams": 20,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 2
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 2
+        }
+      },
+      {
+        "molecule_id": "BT_0773d054c409d34e89ae",
+        "panel": "ciead",
+        "name": "Deoxyshikonin",
+        "state": "complete",
+        "formula_correct": true,
+        "base": null,
+        "real": {
+          "beams": 20,
+          "valid": 20,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 17,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        }
+      },
+      {
+        "molecule_id": "BT_bf30bf89ec1b342f8a8b",
+        "panel": "ciead",
+        "name": "Tectol",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 1,
+        "real": {
+          "beams": 20,
+          "valid": 2,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 7,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        }
+      },
+      {
+        "molecule_id": "BT_60c2f3ff57ed029ebcb3",
+        "panel": "ciead",
+        "name": "Methyl N-methylanthranilate",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 1,
+        "real": {
+          "beams": 20,
+          "valid": 20,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 18,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        }
+      },
+      {
+        "molecule_id": "BT_e131e81073a4c53f304b",
+        "panel": "ciead",
+        "name": "Niga-ichigoside F1",
+        "state": "unsupported_formula_token",
+        "formula_correct": true,
+        "base": 3,
+        "real": {
+          "beams": 0,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 3
+        },
+        "permuted": {
+          "beams": 0,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 3
+        }
+      },
+      {
+        "molecule_id": "BT_2db957e27c66617bad9c",
+        "panel": "ciead",
+        "name": "Perilla ketone",
+        "state": "complete",
+        "formula_correct": true,
+        "base": null,
+        "real": {
+          "beams": 20,
+          "valid": 20,
+          "formula_matches": 1,
+          "generated": 1,
+          "novel": 1,
+          "generation_rank": null,
+          "inserted": "AVDVAVVYHMRVBP",
+          "output_rank": null
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 10,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        }
+      },
+      {
+        "molecule_id": "BT_247c1931463a1eb39310",
+        "panel": "ciead",
+        "name": "Ebeiedinone",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 2,
+        "real": {
+          "beams": 20,
+          "valid": 10,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 2
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 17,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 2
+        }
+      }
+    ],
+    "myco": [
+      {
+        "molecule_id": "BT_25d5c25a972afa73f540",
+        "panel": "myco",
+        "name": "Botryenalol",
+        "state": "complete",
+        "formula_correct": true,
+        "base": null,
+        "real": {
+          "beams": 20,
+          "valid": 20,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 2,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        }
+      },
+      {
+        "molecule_id": "BT_3f68cba43313b7d48e78",
+        "panel": "myco",
+        "name": "Sulphurenic acid",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 3,
+        "real": {
+          "beams": 20,
+          "valid": 19,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 3
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 10,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 3
+        }
+      },
+      {
+        "molecule_id": "BT_3cab7e593cdf8c947350",
+        "panel": "myco",
+        "name": "Favolon",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 1,
+        "real": {
+          "beams": 20,
+          "valid": 2,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        }
+      },
+      {
+        "molecule_id": "BT_f25ae8c08b1990777501",
+        "panel": "myco",
+        "name": "Colposetin A",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 1,
+        "real": {
+          "beams": 20,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 1
+        }
+      },
+      {
+        "molecule_id": "BT_c6d45eefe459b9cc430d",
+        "panel": "myco",
+        "name": "Rickenyl C",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 4,
+        "real": {
+          "beams": 20,
+          "valid": 2,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 4
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 5,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 4
+        }
+      },
+      {
+        "molecule_id": "BT_10d191430219d04e28c7",
+        "panel": "myco",
+        "name": "Cohaerin B",
+        "state": "complete",
+        "formula_correct": true,
+        "base": null,
+        "real": {
+          "beams": 20,
+          "valid": 2,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 7,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": null
+        }
+      },
+      {
+        "molecule_id": "BT_4089ee25d8e9ac485972",
+        "panel": "myco",
+        "name": "21-Acetoxycytochalasin J3",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 10,
+        "real": {
+          "beams": 20,
+          "valid": 11,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 10
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 0,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 10
+        }
+      },
+      {
+        "molecule_id": "BT_70ece56bfe6f1d7bef15",
+        "panel": "myco",
+        "name": "Obionin A",
+        "state": "complete",
+        "formula_correct": true,
+        "base": 7,
+        "real": {
+          "beams": 20,
+          "valid": 17,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 7
+        },
+        "permuted": {
+          "beams": 20,
+          "valid": 17,
+          "formula_matches": 0,
+          "generated": 0,
+          "novel": 0,
+          "generation_rank": null,
+          "inserted": null,
+          "output_rank": 7
+        }
+      }
+    ]
+  }
+}
