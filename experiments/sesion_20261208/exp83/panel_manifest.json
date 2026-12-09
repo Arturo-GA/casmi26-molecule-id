@@ -1,0 +1,56 @@
+{
+  "sources": {
+    "mycoext": {
+      "url": "https://mycomsbase.helmholtz-hzi.de/MycoMSBase-api/records",
+      "sha256": "ea7668012636d10d9e6c5bdf31813a671a5b03f7f54aa58f02c8d5845f824a8b",
+      "evidence": "MycoMSBase 2026.06.1 Bruker timsTOF MetaboScape [M+H]+ records with concordant deposited identity (Exp07 filters relaxed)"
+    }
+  },
+  "source_precedence": [
+    "mycoext"
+  ],
+  "source_screening": {
+    "mycoext": {
+      "eligible_provenance": 223,
+      "usable_scans": 148,
+      "missing_or_mass_discordant": 74,
+      "no_usable_fragment": 1,
+      "distinct_usable_keys": 102
+    }
+  },
+  "rdkit": "2026.03.3",
+  "selection": "Keep all standard labels missing from official canonical CASMI train and three exact reference files, with first source by fixed input order, then first accession by string per supported polarity, with a numeric positive experimental precursor within 50 ppm of the assigned ion and at least one fragment below precursor minus 1.5 Da. No model results or candidate catalogs were used.",
+  "train_census": {
+    "distinct_smiles": 277566,
+    "exact_smiles_matches": 0,
+    "same_raw_confirmed": 25,
+    "formula_pass": 3351,
+    "invalid_smiles": 0,
+    "failed_metric_keys": 0,
+    "file_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  },
+  "reference_file_sha256": {
+    "ext_meta.parquet": "617e14729dfb7eeca9ea4c4f27d4d7616b280d218ea281ba139ec09bbeb04de6",
+    "spectra.parquet": "6ebb46b32ddd344d988c3bdb90e7160d4ce46e6d0b900a1217607aa2234c9477",
+    "external_reference_spectra/external_delta.parquet": "e75558832935f28e85a5419022c4cfba4d0d4b49f1063544c317c8ae61c2ac41"
+  },
+  "molecules": 23,
+  "spectra": 23,
+  "reference_scope": "train-absent labels",
+  "canonical_source_labels": 102,
+  "in_train": 28,
+  "in_reference": 0,
+  "panel_by_source": {
+    "mycoext": 23
+  },
+  "files": {
+    "labels.json": "c53ec1f62dc0177f1773aa8ce5e627e2871449a8728b6f6cc3c1fbe68ac270bf",
+    "scans.jsonl": "a1682531f05c033d239e90e3bee315965eb72fd14b7704a8d055e14a2115ee1b",
+    "overlap_census.json": "025a0ae12b5f44d47736ae2e77a0ea16c21f1e33c7caa311204e1d7af3f6026c",
+    "blind/casmi_blind_panel.parquet": "95c8e35c77e9f1219a71ce396b36a26378b8241c4e7338f3ee41cd271b989f3d",
+    "blind/blind_manifest.json": "01ae7a127e20971ddf81660709b9f29e577e78a0983556869b25af20b9faf6d6"
+  },
+  "prior_frozen_labels_sha256": {
+    "exp83": "311021df7fe45a8c5d91f4e0654ce03871e53998827ab34cc56289418f71bb2a"
+  }
+}
