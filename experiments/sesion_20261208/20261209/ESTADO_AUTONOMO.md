@@ -1,39 +1,63 @@
-# Estado autónomo (2026-12-09)
+﻿# Estado autÃ³nomo (2026-12-09)
 
 ## 13:15 Lima (18:15 UTC)
 
-**Envíos de hoy:** 3 de 5. Los tres siguen PENDING en el rerun oculto.
+**EnvÃ­os de hoy:** 3 de 5. Los tres siguen PENDING en el rerun oculto.
 - 59612401: Exp64
 - 59612405: FRNet solo
 - 59614075: Exp19 solo cola
 
 **Kaggle:**
 - Brazo 1 sigue QUEUED, esperando GPU de Kaggle.
-- El replay del panel de 63 está RUNNING desde unos 17:58 UTC.
+- El replay del panel de 63 estÃ¡ RUNNING desde unos 17:58 UTC.
 
 **GPU local:**
-- WSL2 + Docker + la imagen exacta de Kaggle están listos, y torch 2.11 cu130 funciona en la RTX 5070 Ti.
+- WSL2 + Docker + la imagen exacta de Kaggle estÃ¡n listos, y torch 2.11 cu130 funciona en la RTX 5070 Ti.
 - Siguen bajando los datasets: assets (20 GB) y PubChem (11,6 GB).
 
 **Hallazgos en CPU:**
 - Transporte Enveda: Exp64 +0,032, brazo 1 +0,018, FRNet solo +0,017, solo cola +0,0007 (ver TRANSPORTE_FINALES.md).
 - Guarda de alcaloides: +0,0012 sobre Exp64, en 2 consultas.
-- EXP86: con K=5 se generan 7 respuestas exactas de 37 omisiones con hermana; el control da 0. Ahora mismo se están puntuando con FRNet.
+- EXP86: con K=5 se generan 7 respuestas exactas de 37 omisiones con hermana; el control da 0. Ahora mismo se estÃ¡n puntuando con FRNet.
 
+## 15:25 Lima (20:25 UTC): resultado EXP87 (panel de 63) y envío 4
+
+**Las 4 capas sobre el panel nuevo de 63 (40 MFSA + 23 Myco timsTOF), en la GPU local:**
+
+| Capa | ΔMRR uniforme | ΔMRR Enveda | Primeros puestos (+/−) |
+|---|---|---|---|
+| FRNet | 0,000 | −0,001 | +1/−1 |
+| Exp64 | **+0,030** | **+0,019** | **+4/−1**; Myco +0,083, 3 ganancias sin pérdidas |
+| Brazo 1 | 0,000 | −0,001 | +1/−1 |
+| Solo cola | 0,000 | 0,000 | 0/0 |
+
+**Combinado, 357 consultas (pesos Enveda):**
+
+| Capa | ΔMRR | IC 95 % | Primeros puestos (+/−) |
+|---|---|---|---|
+| Exp64 | **+0,0284** | [0,012, 0,048] | +23/−7 |
+| Brazo 1 | +0,0136 | [0,004, 0,025] | |
+| FRNet | +0,0130 | | |
+| Solo cola | +0,0005 | | |
+
+Exp64 domina en el panel ciego nuevo, que es independiente. Es la final 1, más la guarda de alcaloides.
+
+**Envío 59618238:** brazo 1 (FRNet + cola). El CSV de smoke es válido e idéntico al 0,531. Queda 1 envío hoy.
 ## 14:20 Lima (19:20 UTC)
 
-**Cupo de GPU en Kaggle:** se han usado 22,2 de 30 h (quedan ~7,8). Se renueva el sábado 12-dic a las 00:00 UTC.
-- Por pedido de Arturo, borré el notebook del replay de 63 en Kaggle, que estaba consumiendo cupo. El código está en exp83/replay/kernel.
+**Cupo de GPU en Kaggle:** se han usado 22,2 de 30 h (quedan ~7,8). Se renueva el sÃ¡bado 12-dic a las 00:00 UTC.
+- Por pedido de Arturo, borrÃ© el notebook del replay de 63 en Kaggle, que estaba consumiendo cupo. El cÃ³digo estÃ¡ en exp83/replay/kernel.
 - En Kaggle solo queda el brazo 1 (QUEUED).
 
 **GPU local:**
-- Paridad: los 400 primeros puestos son idénticos, 393/400 listas son idénticas byte a byte y 398/400 tienen el mismo conjunto. La corrida tardó 20 min.
-- Ahora corre EXP87 en la RTX: replay de 0,531 sobre el panel de 63 más las 4 capas (FRNet, Exp64, brazo 1 y solo cola), extraídas literalmente de los notebooks enviados. Tope de 7 h.
+- Paridad: los 400 primeros puestos son idÃ©nticos, 393/400 listas son idÃ©nticas byte a byte y 398/400 tienen el mismo conjunto. La corrida tardÃ³ 20 min.
+- Ahora corre EXP87 en la RTX: replay de 0,531 sobre el panel de 63 mÃ¡s las 4 capas (FRNet, Exp64, brazo 1 y solo cola), extraÃ­das literalmente de los notebooks enviados. Tope de 7 h.
 
-**EXP86 con el atlas ICEBERG/GLACIER:** las 7 respuestas generadas no están en las ventanas de PubChem, así que el atlas no puede puntuarlas.
+**EXP86 con el atlas ICEBERG/GLACIER:** las 7 respuestas generadas no estÃ¡n en las ventanas de PubChem, asÃ­ que el atlas no puede puntuarlas.
 
 **Pendiente:**
 1. Brazo 1: validar y enviar.
 2. Panel de 63: recalcular los 4 candidatos.
 3. Paridad de 0,531 en la RTX.
-4. Políticas de EXP86.
+4. PolÃ­ticas de EXP86.
+
