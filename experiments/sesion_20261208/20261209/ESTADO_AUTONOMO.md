@@ -20,6 +20,17 @@
 - Guarda de alcaloides: +0,0012 sobre Exp64, en 2 consultas.
 - EXP86: con K=5 se generan 7 respuestas exactas de 37 omisiones con hermana; el control da 0. Ahora mismo se estÃ¡n puntuando con FRNet.
 
+## 16:40 Lima (21:40 UTC): decisiones de la tarde
+
+- **Guarda de alcaloides: NO se empaqueta.**
+  - La versión con N básico no cambia nada.
+  - La versión con la vía NP evita 1 sola pérdida de primer puesto en 357 consultas, y en el panel de 63 no dispara nunca.
+  - Es demasiado poca evidencia para gastar cupo de GPU en Kaggle, un envío y arriesgar romper la verificación de procedencia del notebook.
+- **EXP86 cerrado:**
+  - Puntuador de sitio: 3 de 7 primeros puestos en el pool, pero como capa da ≤ +0,0013.
+  - ICEBERG local: 0 aciertos en cabeza.
+- **Aductos negativos:** masas correctas, sin corrección posible.
+- **Finales provisionales:** Exp64 (59612401) y brazo 1 (59618238). Queda 1 envío hoy, sin usar.
 ## 15:25 Lima (20:25 UTC): resultado EXP87 (panel de 63) y envío 4
 
 **Las 4 capas sobre el panel nuevo de 63 (40 MFSA + 23 Myco timsTOF), en la GPU local:**
@@ -60,4 +71,5 @@ Exp64 domina en el panel ciego nuevo, que es independiente. Es la final 1, más 
 2. Panel de 63: recalcular los 4 candidatos.
 3. Paridad de 0,531 en la RTX.
 4. PolÃ­ticas de EXP86.
+
 
