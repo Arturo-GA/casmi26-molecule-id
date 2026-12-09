@@ -101,7 +101,7 @@ def summarize(df, w, col, ref='baseline_rank', seed=8501):
                 rescues=int(((df[col] > 0) & (df[ref] == 0)).sum()), losses=int(((df[col] == 0) & (df[ref] > 0)).sum()))
 
 
-def main():
+def build():
     pub_raw = pq.read_table(TRAIN, columns=['inchikey14', 'normalized_smiles'] + FIELDS,
                             filters=[('ingest_lib', '=', 'enveda-np-examples')]).to_pandas()
     pub_raw = pub_raw.rename(columns={'inchikey14': 'molecule_id'})
@@ -126,6 +126,21 @@ def main():
                'Enveda completo (masa, picos, modos, instrumento, vía NP)': kernel_weights(pub, df.reset_index()),
                'Enveda sin química': kernel_weights(pub, df.reset_index(), use_chem=False),
                'Enveda sin instrumento': kernel_weights(pub, df.reset_index(), use_inst=False)}
+    return pub, df, weights
+
+
+def strata_of(df):
+    return {'todas': df.index == df.index,
+            'NP con modo negativo': df.modes.map(lambda s: '[M-H]-' in s),
+            '>30 átomos pesados': df.heavy > 30,
+            'glucósidos': df.glyco,
+            'terpenoides': df.pathway.map(lambda s: any('Terpenoid' in x for x in s)),
+            'alcaloides': df.pathway.map(lambda s: 'Alkaloids' in s),
+            'timsTOF (instrumento de Enveda)': df.instrument.eq('timstof')}
+
+
+def main():
+    pub, df, weights = build()
     strata = {'todas': df.index == df.index,
               'NP con modo negativo': df.modes.map(lambda s: '[M-H]-' in s),
               'sin [M+H]+': df.modes.map(lambda s: '[M+H]+' not in s),
