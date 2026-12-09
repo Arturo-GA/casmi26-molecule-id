@@ -73,3 +73,10 @@ Exp64 domina en el panel ciego nuevo, que es independiente. Es la final 1, más 
 4. PolÃ­ticas de EXP86.
 
 
+
+## 17:30 Lima (22:30 UTC): EXP88, EXP89 y hermanas sobre Exp64, todo negativo
+
+- **EXP88, propagación transductiva:** el mejor ajuste en CIeaD (base lineal, λ=0,5, umbral 0,7, top-1) da +0,008 allí, pero falla en los demás paneles: MFSA −0,021, Myco-ext −0,022, Myco 0. En Rypar da +0,008 y su control −0,008. No se confirma.
+- **EXP89, LambdaMART con validación cruzada por familia:** el híbrido da +0,017 frente a Exp64, IC [−0,005, +0,041], con primeros puestos +13/−14 y 4 pérdidas. Con etiquetas permutadas da −0,27, así que no hay fuga. No cumple el criterio.
+- **Hermanas sobre Exp64:** las variantes a–c dan entre −0,0003 y 0; sus 2 rescates son de Rypar. Como variables del ranker (d): +0,017, IC [−0,007, +0,044]. Nada.
+- **Finales sin cambios:** Exp64 y brazo 1.
