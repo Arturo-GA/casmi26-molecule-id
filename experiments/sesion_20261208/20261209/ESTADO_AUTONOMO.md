@@ -80,3 +80,17 @@ Exp64 domina en el panel ciego nuevo, que es independiente. Es la final 1, más 
 - **EXP89, LambdaMART con validación cruzada por familia:** el híbrido da +0,017 frente a Exp64, IC [−0,005, +0,041], con primeros puestos +13/−14 y 4 pérdidas. Con etiquetas permutadas da −0,27, así que no hay fuga. No cumple el criterio.
 - **Hermanas sobre Exp64:** las variantes a–c dan entre −0,0003 y 0; sus 2 rescates son de Rypar. Como variables del ranker (d): +0,017, IC [−0,007, +0,044]. Nada.
 - **Finales sin cambios:** Exp64 y brazo 1.
+
+## 18:10 Lima (23:10 UTC): EXP90 "agregar antes de rankear", negativo
+
+FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías de un modo con 0,005 Da.
+
+| Variante (frente a Exp64, CIeaD) | ΔMRR |
+|---|---|
+| Suma de log-softmax por espectro | entre −0,029 y −0,095, según el margen |
+| Consenso a 10 ppm con un solo logit | entre −0,037 y −0,096 |
+| Consenso a 10 ppm dentro de la cabeza publicada | igual que la actual |
+
+- La reconstrucción de las listas reproduce el 98 % de los votos. La variante actual reconstruida da −0,005, que es el error del método.
+- Nada mejora a la cabeza lineal publicada.
+- ICEBERG no se probó: haría falta volver a correr la simulación de Exp64.
