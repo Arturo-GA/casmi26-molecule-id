@@ -41,3 +41,17 @@ Código en `KAGGLE/CASMI/exp86/`; copia en [exp86/](exp86/). Etiquetas solo para
 No se empaqueta: no cumple el criterio de ≥2 rescates por encima del control con 0 pérdidas en la cola. Hay techo (16 omisiones con padre correcto), pero falta un puntuador que ordene los hijos. FRNet no sirve para esto.
 
 **Siguiente paso posible:** puntuar el pool con ICEBERG (simulación de fragmentos) en GPU, en la RTX local o en RunPod. Solo vale la pena si los hijos pudieran ir a la cabeza: en la cola, el techo máximo es +0,0005.
+
+## Ampliación del 9-dic, tarde: puntuador de sitio e ICEBERG local
+
+| Ordenador del pool (K=5) | Verdad 1.ª del pool | Mejor política de inserción | Control |
+| --- | ---: | --- | --- |
+| Soporte | 1/7 | — | — |
+| Sitio (ModiFinder/Ascore, `site_score.py`) | **3/7** (mediana 4) | posición 5: +0,0013 MRR/294; posición 2: −0,005 | 0 aciertos; puntaje >2 en 6 frente a 59 reales |
+| ICEBERG público en la RTX (`ice_pool.py`) | 1/4 cubiertos | cabeza: 18 disparos, 0 aciertos; cola: 1 rescate | 0 |
+
+**Decisión:** EXP86 queda cerrado para el envío.
+- El puntuador de sitio reconoce las relaciones de hermanas reales, pero acierta el hijo exacto demasiado pocas veces.
+- ICEBERG no ordena mejor.
+
+**Aductos negativos:** las masas de formiato y Cl son correctas en `eng/pv.py`. Solo 2 de 400 moléculas del test visible dependen únicamente de esos aductos, así que no hay corrección gratis.
