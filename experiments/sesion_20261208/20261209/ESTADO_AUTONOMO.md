@@ -113,3 +113,19 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
 - **EXP94 (H2), FRNet con 3 semillas en la RTX local:** script público fr_train_clean_v1.py, con entradas sustitutas.
   - Train sin las 357 ni las 250; como base de estructuras, el pool v2 de 0,531.
 - **Kaggle:** los 4 envíos del 9-dic siguen PENDING. Hoy (10-dic) no se ha usado ningún envío.
+
+
+## 21:15 Lima del 9-dic (10-dic 02:15 UTC): público de Exp64, cierre de EXP91 y EXP94
+
+- **Kaggle público:** Exp64 (59612401) **0,522**; FRNet protegido solo (59612405) **0,531**. Brazo 1 y la cola sola, pendientes.
+  - La caída de Exp64 cuadra con la clase 1: en las 250 NP, sus cabezas por acuerdo ISDB + ICEBERG bajan 4 aciertos al puesto 2.
+  - En las 357, esas cabezas dan +11/−3.
+  - Recomendación de finales (coordinador): cola sola como segura y brazo 1 como techo. Exp64 queda fuera.
+- **EXP91, GLACIER A como votante negativo (C1-NEG): negativo.**
+  - val_loss 0,512 → 0,259. A solo: MRR 0,231 en las 194 consultas con negativo de las 357 (Z 0,166; la lista, 0,445) y 0,265 en las NP (la lista, 0,926).
+  - Fusión de isómeros: Δ entre −0,003 y +0,004, igual que el barajado. El cambio de cabeza pierde de 3 a 64 primeros en las NP.
+  - El pod se borró y se confirmó por la API (~1,7 USD). runner.pt queda guardado en la PC, en exp91/A_ckpt.
+- **EXP94 (H2), ensamble de 3 semillas de FRNet:** val MRR 0,893, 0,894 y 0,895 (público 0,889).
+  - En las 250 NP: 0 primeros perdidos y 2 ganados, igual que el brazo 1.
+  - En las 357 (marco del brazo 1, escenarios base y estrés): ens3 +0,005 [−0,000; 0,015] y ens4 +0,004. Con abstención, 0.
+  - **El control donante da lo mismo (+0,004):** la ganancia no viene del espectro. No se empaqueta.
