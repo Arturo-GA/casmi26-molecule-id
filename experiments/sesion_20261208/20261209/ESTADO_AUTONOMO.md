@@ -147,3 +147,27 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
   - Aductos: las 357 solo tienen [M+H]+ (78 omisiones de 342) y [M-H]- (46 de 194).
 - **cosmorin, «0,532 Iter17»:** tres notebooks publicados hacia las 03:30 UTC (Apache 2.0). El código aún no está guardado y el puntaje no está verificado. El dataset cosmorin/casmi26-neon-3neural-scorers es público.
 - **Bloqueo:** el token OAuth de la CLI de Kaggle caducó a las 03:19 UTC y no se renueva solo. Arturo tiene que ejecutar `kaggle auth login`.
+
+
+## 00:45 Lima del 10-dic (05:45 UTC): envíos sobre el 0,532 de cosmorin; E-B y F-1 cerrados
+
+- **Leaderboard público (04:08 UTC):** cosmorin 0,532 (puesto 304). El bloque de 0,531 son 1.318 equipos (puestos 314–1.631) y estamos en el 1.195. Dentro del bloque se desempata por fecha, así que con 0,531 idéntico no hay medalla.
+- **Notebooks (exp98/build_kernels.py):**
+  - Base: el notebook público de cosmorin (Apache 2.0), con las 40 celdas del 0,531 idénticas más la celda Iter17 (fusión de 12 puntuadores en los puestos 2–25, KEEP1 y escudo lib ≥ 0,8).
+  - Encima va nuestra celda de capa, copiada tal cual: brazo 1 o solo cola.
+  - Iter17 y nuestra celda van empaquetadas con lzma+b85 y verificación sha256 para caber en el límite de 1 MB.
+  - Arturo eligió no correr código de cosmorin en la PC, así que no hay validación local.
+- **Ejecución de prueba en Kaggle:** COMPLETA en ambos.
+  - El submission.csv (sha 02d82175…) es idéntico al del brazo 1 (59618238); es lo esperado, porque Iter17 solo aplica en el rerun oculto.
+  - Recibo exp84: commit_smoke, 2 votos FRNet, igual que el brazo 1.
+- **Envíos:**
+  - 59637501: 0,532 + FRNet protegido + cola Exp19.
+  - 59637508: 0,532 + solo cola Exp19.
+  - Quedan 3 hoy.
+- **E-B, coincidencia directa con bibliotecas abiertas: no se adopta.**
+  - 431 mil espectros de MassBank-open y sergiomalv; la de yehortelnov da 403.
+  - 250 NP: 9 aciertos nuevos (todos ya en el puesto 2–5) y 6 daños. 357: 0 aciertos y 1 daño.
+- **F-1, coseno ponderado de Enveda (IDF y baja intensidad): no se adopta.**
+  - En todas las variantes, el daño a primeros puestos supera a los aciertos.
+  - Correctos menos incorrectos frente a plain: low −29, idf 0, low+idf −56.
+  - El rango del verdadero mejora poco (verdad 1.ª en 215 de 250 en vez de 210).
