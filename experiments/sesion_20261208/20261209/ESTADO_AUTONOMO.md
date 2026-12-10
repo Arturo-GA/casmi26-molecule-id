@@ -129,3 +129,21 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
   - En las 250 NP: 0 primeros perdidos y 2 ganados, igual que el brazo 1.
   - En las 357 (marco del brazo 1, escenarios base y estrés): ens3 +0,005 [−0,000; 0,015] y ens4 +0,004. Con abstención, 0.
   - **El control donante da lo mismo (+0,004):** la ganancia no viene del espectro. No se empaqueta.
+
+
+## 22:50 Lima del 9-dic (10-dic 03:50 UTC): EXP95, EXP96 y EXP97 cerrados; bloqueo de la CLI
+
+- **Kaggle público:** cola sola (59614075) **0,531**; brazo 1 (59618238) pendiente.
+- **EXP96, cola de Exp19 + reserva de fusión: no pasa.**
+  - De los 3 rescates de la reserva, 2 (Eupalinolide O y Citicoline, brazo PubChem en CIeaD) son casos de diseño. Fuera del diseño solo queda Deoxyarbutin (Engine 2).
+  - Unión con la cola: 5 rescates limpios, por debajo del mínimo de 6.
+  - Integrarla exige las etapas internas E004, que no existen para las 250 NP.
+- **EXP95, más padres para Engine 1 (analog_gen): 0 rescates.**
+  - La verdad aparece en el pool generado en 2, 5 y 5 de las 84 omisiones con 12, 30 y 60 vecinos espectrales. Con el top 25 propio como padres, en 5; en total, 7 distintas. Control con padres al azar: 0.
+  - El ranker de Engine 1 deja la verdad, como mejor caso, en el puesto 13 entre los candidatos nuevos. Un rescate en cola exigiría el top 3.
+  - Código: exp95/e95_parents.py, exp95/e95_rank.py.
+- **EXP97, contabilidad de la métrica: sin margen.**
+  - 0 duplicados por InChIKey14 y 0 inválidos en las 357. En las NP, 1 duplicado sin efecto en la verdad: deduplicar da ΔMRR 0.
+  - Aductos: las 357 solo tienen [M+H]+ (78 omisiones de 342) y [M-H]- (46 de 194).
+- **cosmorin, «0,532 Iter17»:** tres notebooks publicados hacia las 03:30 UTC (Apache 2.0). El código aún no está guardado y el puntaje no está verificado. El dataset cosmorin/casmi26-neon-3neural-scorers es público.
+- **Bloqueo:** el token OAuth de la CLI de Kaggle caducó a las 03:19 UTC y no se renueva solo. Arturo tiene que ejecutar `kaggle auth login`.
