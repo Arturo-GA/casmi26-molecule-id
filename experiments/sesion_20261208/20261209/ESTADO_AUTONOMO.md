@@ -171,3 +171,18 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
   - En todas las variantes, el daño a primeros puestos supera a los aciertos.
   - Correctos menos incorrectos frente a plain: low −29, idf 0, low+idf −56.
   - El rango del verdadero mejora poco (verdad 1.ª en 215 de 250 en vez de 210).
+
+
+## 02:40 Lima del 10-dic (07:40 UTC): G-1 negativo; réplica en RunPod pausada (PC apagada)
+
+- **G-1 (desempate estilo mzLogic, con MCS rdFMCS frente a los 12 análogos del canal TOP_NEIGHBOURS): no se adopta.**
+  - 294 réplicas, solo con cabeza cerrada (ICE < 0,05): 2 cambios, +1 −1, neto 0, IC [−3, 3].
+  - 250 NP: 3 cambios, 0 ganados y 2 perdidos.
+  - Sin disparador: neto −2 en las 294 y −3 en las 250.
+  - El control donante queda en el mismo nivel (+1 / 0), así que no hay señal.
+- **Réplica del 0,532 en RunPod (exp100): no hay datos subidos todavía.**
+  - La imagen de Kaggle trae sshd escuchando solo en 127.0.0.1 (puertos 2222 y 22).
+  - Los pods 1–4 se borraron sin datos; el gasto total es de unos 1,3 USD.
+  - Pendiente: lanzar sshd en otro puerto (por ejemplo 2200) con -o ListenAddress=0.0.0.0, que también tiene que vencer la línea ListenAddress de la configuración; o usar -f con un sshd_config propio.
+  - Después, subir unos 45 GB con exp100/upload.py, correr run100.ipynb y luego f3.py (F-3).
+- **Envíos 59637501 y 59637508:** pendientes en Kaggle.
