@@ -94,3 +94,22 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
 - La reconstrucción de las listas reproduce el 98 % de los votos. La variante actual reconstruida da −0,005, que es el error del método.
 - Nada mejora a la cabeza lineal publicada.
 - ICEBERG no se probó: haría falta volver a correr la simulación de Exp64.
+
+
+## 19:45 Lima del 9-dic a 20:00 Lima (10-dic 01:00 UTC): EXP91–EXP94
+
+- **EXP93, finales por escenario del test privado:** ver FINALES_POR_ESCENARIO.md.
+  - Exp64: +0,020 en los escenarios base y estrés, y +0,024 en alt; brazo 1: +0,007 a +0,015. IC > 0 en todos.
+  - Ninguna de las 357 consultas es de clase 1.
+- **EXP92, clase 1 aproximada en las 250 NP de Enveda:** replay de 0,531 + 4 capas, con train sin esas 250 moléculas.
+  - Los modelos de la base sí las vieron: MRR de la base 0,935. No sirve para estimar ganancia, solo pérdidas.
+  - Exp64 pierde 4 primeros puestos correctos de la base (los 4 bajan del 1 al 2) y gana 2.
+  - FRNet, brazo 1 y la cola sola pierden 0; FRNet y brazo 1 ganan 2.
+  - **Riesgo para la elección final:** las 4 pérdidas de Exp64 vienen de cambios de cabeza por ICEBERG o ISDB, y el brazo 1 las conserva.
+- **EXP91, GLACIER A:** pod RTX 4090 (3zg8697hio95k4), con autoborrado a las 04:02 UTC y topes de 12 USD y 6 h.
+  - Payload rehecho desde train.parquet: enveda-180, sin hermanas de los paneles ni de las NP.
+  - MAGMa + subfórmulas sobre 72.857 unidades (fin 23:11 UTC). Entrenamiento de A desde 23:11 UTC, con tope de 2,5 h.
+  - El pod puntúa solo, con A y con Z, las listas con espectros negativos: p63 (30), NP (148) y 294 (164).
+- **EXP94 (H2), FRNet con 3 semillas en la RTX local:** script público fr_train_clean_v1.py, con entradas sustitutas.
+  - Train sin las 357 ni las 250; como base de estructuras, el pool v2 de 0,531.
+- **Kaggle:** los 4 envíos del 9-dic siguen PENDING. Hoy (10-dic) no se ha usado ningún envío.
