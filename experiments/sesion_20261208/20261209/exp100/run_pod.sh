@@ -1,16 +1,20 @@
 #!/bin/bash
-# EXP100 on the pod: execute run100.ipynb inside the Kaggle image as the local replay does (Batch run, panel rerun forced
-# by the notebook's first cell). Detached from ssh (nohup). Outputs copied to /root/run/out; progress tail in /tmp/pub.
+# EXP100 on the pod: execute the replay notebooks inside the Kaggle image as the local replay does (Batch run, panel
+# rerun forced by the notebook's first cell), one after the other, detached from ssh (nohup).
+# Each run's /kaggle/working is moved to /root/run/w_<tag>; progress tail in /tmp/pub (logs only).
 set -u
 R=/root/run
-mkdir -p /kaggle/working /kaggle/tmp $R/out
-cd /kaggle/working
 export KAGGLE_KERNEL_RUN_TYPE=Batch KAGGLE_IS_COMPETITION_RERUN=
-( while true; do tail -c 4000 $R/run.log > /tmp/pub/run_tail.txt 2>/dev/null; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader > /tmp/pub/gpu.txt; sleep 60; done ) &
-timeout 11h jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
-  --output $R/executed.ipynb $R/run100.ipynb > $R/run.log 2>&1
-echo "exit=$?" >> $R/run.log
-cp /kaggle/working/*.csv /kaggle/working/*.json /kaggle/working/*.pkl $R/out/ 2>/dev/null
-for d in /kaggle/working/layer_*; do [ -d "$d" ] && cp -r "$d" $R/out/; done
-tail -c 4000 $R/run.log > /tmp/pub/run_tail.txt
+( while true; do for f in $R/run_*.log; do tail -c 3000 "$f" > /tmp/pub/$(basename "$f" .log)_tail.txt 2>/dev/null; done
+  nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader > /tmp/pub/gpu.txt; sleep 60; done ) &
+for tag in base novt; do
+  nb=$R/run100.ipynb; [ "$tag" = novt ] && nb=$R/run100_novt.ipynb
+  rm -rf /kaggle/working; mkdir -p /kaggle/working /kaggle/tmp; cd /kaggle/working
+  date -u > /tmp/pub/start_$tag.txt
+  timeout 7h jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 \
+    --output $R/executed_$tag.ipynb $nb > $R/run_$tag.log 2>&1
+  echo "exit=$?" >> $R/run_$tag.log
+  cd /; rm -rf $R/w_$tag; mv /kaggle/working $R/w_$tag
+  touch /tmp/pub/DONE_$tag
+done
 touch $R/DONE /tmp/pub/DONE

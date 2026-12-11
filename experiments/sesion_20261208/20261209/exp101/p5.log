@@ -1,0 +1,843 @@
+﻿python.exe : C:\Users\MSI\AppData\Local\Temp\fr3to25_code_hcew4rng\model.py:38: UserWarning: enable_nested_tensor is 
+True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+En línea: 1 Carácter: 533
++ ... smi26-molecule-id\.venv\Scripts\python.exe'; & $py -B p5.py *> p5.log
++                                                  ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\MSI\Ap..._first was True:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self.peak_tf = nn.TransformerEncoder(enc, peak_layers)
+C:\Users\MSI\AppData\Local\Temp\fr3to25_code_hcew4rng\model.py:38: UserWarning: enable_nested_tensor is True, but 
+self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.peak_tf = nn.TransformerEncoder(enc, peak_layers)
+C:\Users\MSI\AppData\Local\Temp\fr3to25_code_hcew4rng\model.py:61: UserWarning: index_reduce() is in beta and the API 
+may change at any time. (Triggered internally at 
+C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\native\TensorAdvancedIndexing.cpp:1515.)
+  hmax = torch.full((ng, h.shape[1]), -1e4, device=h.device).index_reduce_(0, g, h, 'amax')
+C:\Users\MSI\Documents\KAGGLE\CASMI\exp100\f3.py:116: RuntimeWarning: Mean of empty slice
+  return np.nanmean(np.array(out), axis=0)
+rypar 19 20 21
+rypar 39 40 44
+ciead 16 60 55
+ciead 36 80 64
+ciead 56 100 76
+ciead 76 120 86
+ciead 96 140 92
+ciead 116 160 101
+C:\Users\MSI\Documents\KAGGLE\CASMI\exp100\f3.py:116: RuntimeWarning: Mean of empty slice
+  return np.nanmean(np.array(out), axis=0)
+ciead 136 180 106
+ciead 156 200 112
+ciead 176 220 117
+ciead 196 240 123
+myco 16 260 135
+myco 36 280 146
+np250 5 300 156
+np250 25 320 162
+np250 45 340 171
+np250 65 360 179
+np250 85 380 189
+np250 105 400 199
+np250 125 420 208
+np250 145 440 214
+np250 165 460 223
+np250 185 480 231
+np250 205 500 241
+np250 225 520 246
+np250 245 540 252
+mfsa 15 560 266
+mfsa 35 580 284
+C:\Users\MSI\Documents\KAGGLE\CASMI\exp100\f3.py:116: RuntimeWarning: Mean of empty slice
+  return np.nanmean(np.array(out), axis=0)
+mycoext 15 600 296
+{
+ "np250": {
+  "n": 250,
+  "on": 0.9346,
+  "off": 0.9431,
+  "on_p": 0.9371,
+  "off_p": 0.9463,
+  "on_p_fr0.1_actual": {
+   "vs": "on_p",
+   "d": -0.0001,
+   "ci": [
+    -0.0004,
+    0.0002
+   ]
+  },
+  "on_fr0.1_actual": {
+   "vs": "on",
+   "d": -0.0002,
+   "ci": [
+    -0.0005,
+    0.0
+   ]
+  },
+  "on_p_fr0.2_actual": {
+   "vs": "on_p",
+   "d": -0.0003,
+   "ci": [
+    -0.0008,
+    0.0001
+   ]
+  },
+  "on_fr0.2_actual": {
+   "vs": "on",
+   "d": -0.0002,
+   "ci": [
+    -0.0009,
+    0.0004
+   ]
+  },
+  "on_p_fr0.3_actual": {
+   "vs": "on_p",
+   "d": -0.0005,
+   "ci": [
+    -0.0013,
+    0.0001
+   ]
+  },
+  "on_fr0.3_actual": {
+   "vs": "on",
+   "d": -0.0002,
+   "ci": [
+    -0.0014,
+    0.0012
+   ]
+  },
+  "on_p_fr0.5_actual": {
+   "vs": "on_p",
+   "d": -0.0009,
+   "ci": [
+    -0.0021,
+    0.0
+   ]
+  },
+  "on_fr0.5_actual": {
+   "vs": "on",
+   "d": -0.0008,
+   "ci": [
+    -0.0032,
+    0.0016
+   ]
+  },
+  "on_p_fr0.1_donor": {
+   "vs": "on_p",
+   "d": 0.0,
+   "ci": [
+    -0.0003,
+    0.0003
+   ]
+  },
+  "on_fr0.1_donor": {
+   "vs": "on",
+   "d": 0.0002,
+   "ci": [
+    0.0,
+    0.0008
+   ]
+  },
+  "on_p_fr0.2_donor": {
+   "vs": "on_p",
+   "d": 0.0005,
+   "ci": [
+    -0.0002,
+    0.0019
+   ]
+  },
+  "on_fr0.2_donor": {
+   "vs": "on",
+   "d": -0.0011,
+   "ci": [
+    -0.0032,
+    0.0007
+   ]
+  },
+  "on_p_fr0.3_donor": {
+   "vs": "on_p",
+   "d": 0.0005,
+   "ci": [
+    -0.0003,
+    0.0017
+   ]
+  },
+  "on_fr0.3_donor": {
+   "vs": "on",
+   "d": -0.0018,
+   "ci": [
+    -0.0052,
+    0.0008
+   ]
+  },
+  "on_p_fr0.5_donor": {
+   "vs": "on_p",
+   "d": -0.0013,
+   "ci": [
+    -0.0036,
+    0.0008
+   ]
+  },
+  "on_fr0.5_donor": {
+   "vs": "on",
+   "d": -0.0054,
+   "ci": [
+    -0.0102,
+    -0.0008
+   ]
+  },
+  "off_p_fr0.1_actual": {
+   "vs": "off_p",
+   "d": -0.0001,
+   "ci": [
+    -0.0004,
+    0.0002
+   ]
+  },
+  "off_fr0.1_actual": {
+   "vs": "off",
+   "d": -0.0002,
+   "ci": [
+    -0.0005,
+    0.0
+   ]
+  },
+  "off_p_fr0.2_actual": {
+   "vs": "off_p",
+   "d": -0.0003,
+   "ci": [
+    -0.0008,
+    0.0001
+   ]
+  },
+  "off_fr0.2_actual": {
+   "vs": "off",
+   "d": -0.0001,
+   "ci": [
+    -0.0007,
+    0.0004
+   ]
+  },
+  "off_p_fr0.3_actual": {
+   "vs": "off_p",
+   "d": -0.0005,
+   "ci": [
+    -0.0014,
+    0.0001
+   ]
+  },
+  "off_fr0.3_actual": {
+   "vs": "off",
+   "d": -0.0007,
+   "ci": [
+    -0.0026,
+    0.0011
+   ]
+  },
+  "off_p_fr0.5_actual": {
+   "vs": "off_p",
+   "d": -0.0015,
+   "ci": [
+    -0.0034,
+    -0.0
+   ]
+  },
+  "off_fr0.5_actual": {
+   "vs": "off",
+   "d": -0.002,
+   "ci": [
+    -0.0052,
+    0.001
+   ]
+  },
+  "off_p_fr0.1_donor": {
+   "vs": "off_p",
+   "d": 0.0,
+   "ci": [
+    -0.0003,
+    0.0003
+   ]
+  },
+  "off_fr0.1_donor": {
+   "vs": "off",
+   "d": 0.0002,
+   "ci": [
+    0.0,
+    0.0006
+   ]
+  },
+  "off_p_fr0.2_donor": {
+   "vs": "off_p",
+   "d": 0.0,
+   "ci": [
+    -0.0003,
+    0.0003
+   ]
+  },
+  "off_fr0.2_donor": {
+   "vs": "off",
+   "d": -0.0019,
+   "ci": [
+    -0.0047,
+    0.0002
+   ]
+  },
+  "off_p_fr0.3_donor": {
+   "vs": "off_p",
+   "d": -0.0001,
+   "ci": [
+    -0.0004,
+    0.0002
+   ]
+  },
+  "off_fr0.3_donor": {
+   "vs": "off",
+   "d": -0.002,
+   "ci": [
+    -0.0052,
+    0.0007
+   ]
+  },
+  "off_p_fr0.5_donor": {
+   "vs": "off_p",
+   "d": -0.0018,
+   "ci": [
+    -0.0041,
+    -0.0001
+   ]
+  },
+  "off_fr0.5_donor": {
+   "vs": "off",
+   "d": -0.0044,
+   "ci": [
+    -0.0086,
+    -0.0007
+   ]
+  }
+ },
+ "p294": {
+  "n": 294,
+  "on": 0.411,
+  "off": 0.4265,
+  "on_p": 0.4265,
+  "off_p": 0.4393,
+  "on_p_fr0.1_actual": {
+   "vs": "on_p",
+   "d": -0.0004,
+   "ci": [
+    -0.0032,
+    0.0024
+   ]
+  },
+  "on_fr0.1_actual": {
+   "vs": "on",
+   "d": 0.0,
+   "ci": [
+    -0.0004,
+    0.0004
+   ]
+  },
+  "on_p_fr0.2_actual": {
+   "vs": "on_p",
+   "d": 0.0018,
+   "ci": [
+    -0.0024,
+    0.006
+   ]
+  },
+  "on_fr0.2_actual": {
+   "vs": "on",
+   "d": 0.0024,
+   "ci": [
+    -0.0007,
+    0.0056
+   ]
+  },
+  "on_p_fr0.3_actual": {
+   "vs": "on_p",
+   "d": 0.0042,
+   "ci": [
+    -0.0013,
+    0.0097
+   ]
+  },
+  "on_fr0.3_actual": {
+   "vs": "on",
+   "d": 0.0046,
+   "ci": [
+    -0.0003,
+    0.0093
+   ]
+  },
+  "on_p_fr0.5_actual": {
+   "vs": "on_p",
+   "d": 0.0049,
+   "ci": [
+    -0.0021,
+    0.0116
+   ]
+  },
+  "on_fr0.5_actual": {
+   "vs": "on",
+   "d": 0.0048,
+   "ci": [
+    -0.0023,
+    0.0118
+   ]
+  },
+  "on_p_fr0.1_donor": {
+   "vs": "on_p",
+   "d": -0.003,
+   "ci": [
+    -0.0051,
+    -0.0012
+   ]
+  },
+  "on_fr0.1_donor": {
+   "vs": "on",
+   "d": -0.0008,
+   "ci": [
+    -0.0015,
+    -0.0002
+   ]
+  },
+  "on_p_fr0.2_donor": {
+   "vs": "on_p",
+   "d": -0.0057,
+   "ci": [
+    -0.0091,
+    -0.0025
+   ]
+  },
+  "on_fr0.2_donor": {
+   "vs": "on",
+   "d": -0.0043,
+   "ci": [
+    -0.0069,
+    -0.002
+   ]
+  },
+  "on_p_fr0.3_donor": {
+   "vs": "on_p",
+   "d": -0.0092,
+   "ci": [
+    -0.0142,
+    -0.0047
+   ]
+  },
+  "on_fr0.3_donor": {
+   "vs": "on",
+   "d": -0.0105,
+   "ci": [
+    -0.0154,
+    -0.0057
+   ]
+  },
+  "on_p_fr0.5_donor": {
+   "vs": "on_p",
+   "d": -0.0137,
+   "ci": [
+    -0.0214,
+    -0.0071
+   ]
+  },
+  "on_fr0.5_donor": {
+   "vs": "on",
+   "d": -0.0168,
+   "ci": [
+    -0.0243,
+    -0.0097
+   ]
+  },
+  "off_p_fr0.1_actual": {
+   "vs": "off_p",
+   "d": 0.0013,
+   "ci": [
+    -0.0023,
+    0.0047
+   ]
+  },
+  "off_fr0.1_actual": {
+   "vs": "off",
+   "d": 0.0,
+   "ci": [
+    -0.0005,
+    0.0008
+   ]
+  },
+  "off_p_fr0.2_actual": {
+   "vs": "off_p",
+   "d": 0.0021,
+   "ci": [
+    -0.0024,
+    0.0067
+   ]
+  },
+  "off_fr0.2_actual": {
+   "vs": "off",
+   "d": 0.001,
+   "ci": [
+    -0.0017,
+    0.0037
+   ]
+  },
+  "off_p_fr0.3_actual": {
+   "vs": "off_p",
+   "d": 0.0035,
+   "ci": [
+    -0.0017,
+    0.0087
+   ]
+  },
+  "off_fr0.3_actual": {
+   "vs": "off",
+   "d": 0.0037,
+   "ci": [
+    -0.0005,
+    0.0079
+   ]
+  },
+  "off_p_fr0.5_actual": {
+   "vs": "off_p",
+   "d": 0.0034,
+   "ci": [
+    -0.003,
+    0.0103
+   ]
+  },
+  "off_fr0.5_actual": {
+   "vs": "off",
+   "d": 0.0013,
+   "ci": [
+    -0.0051,
+    0.0075
+   ]
+  },
+  "off_p_fr0.1_donor": {
+   "vs": "off_p",
+   "d": -0.0037,
+   "ci": [
+    -0.0063,
+    -0.0015
+   ]
+  },
+  "off_fr0.1_donor": {
+   "vs": "off",
+   "d": -0.0006,
+   "ci": [
+    -0.0011,
+    -0.0002
+   ]
+  },
+  "off_p_fr0.2_donor": {
+   "vs": "off_p",
+   "d": -0.0036,
+   "ci": [
+    -0.0075,
+    0.0001
+   ]
+  },
+  "off_fr0.2_donor": {
+   "vs": "off",
+   "d": -0.0032,
+   "ci": [
+    -0.0055,
+    -0.0011
+   ]
+  },
+  "off_p_fr0.3_donor": {
+   "vs": "off_p",
+   "d": -0.0071,
+   "ci": [
+    -0.0121,
+    -0.0022
+   ]
+  },
+  "off_fr0.3_donor": {
+   "vs": "off",
+   "d": -0.0088,
+   "ci": [
+    -0.014,
+    -0.0042
+   ]
+  },
+  "off_p_fr0.5_donor": {
+   "vs": "off_p",
+   "d": -0.0145,
+   "ci": [
+    -0.0221,
+    -0.0071
+   ]
+  },
+  "off_fr0.5_donor": {
+   "vs": "off",
+   "d": -0.0155,
+   "ci": [
+    -0.023,
+    -0.0085
+   ]
+  }
+ },
+ "p63": {
+  "n": 63,
+  "on": 0.4911,
+  "off": 0.4911,
+  "on_p": 0.502,
+  "off_p": 0.502,
+  "on_p_fr0.1_actual": {
+   "vs": "on_p",
+   "d": 0.0029,
+   "ci": [
+    0.0006,
+    0.0062
+   ]
+  },
+  "on_fr0.1_actual": {
+   "vs": "on",
+   "d": 0.0011,
+   "ci": [
+    -0.0,
+    0.0026
+   ]
+  },
+  "on_p_fr0.2_actual": {
+   "vs": "on_p",
+   "d": 0.0082,
+   "ci": [
+    0.0019,
+    0.0181
+   ]
+  },
+  "on_fr0.2_actual": {
+   "vs": "on",
+   "d": 0.0032,
+   "ci": [
+    0.0004,
+    0.007
+   ]
+  },
+  "on_p_fr0.3_actual": {
+   "vs": "on_p",
+   "d": 0.0098,
+   "ci": [
+    0.0021,
+    0.0197
+   ]
+  },
+  "on_fr0.3_actual": {
+   "vs": "on",
+   "d": 0.0032,
+   "ci": [
+    -0.0043,
+    0.0103
+   ]
+  },
+  "on_p_fr0.5_actual": {
+   "vs": "on_p",
+   "d": 0.0101,
+   "ci": [
+    -0.0045,
+    0.0271
+   ]
+  },
+  "on_fr0.5_actual": {
+   "vs": "on",
+   "d": 0.0098,
+   "ci": [
+    -0.0048,
+    0.0243
+   ]
+  },
+  "on_p_fr0.1_donor": {
+   "vs": "on_p",
+   "d": 0.0014,
+   "ci": [
+    -0.0002,
+    0.0043
+   ]
+  },
+  "on_fr0.1_donor": {
+   "vs": "on",
+   "d": -0.0001,
+   "ci": [
+    -0.0005,
+    0.0001
+   ]
+  },
+  "on_p_fr0.2_donor": {
+   "vs": "on_p",
+   "d": 0.0043,
+   "ci": [
+    -0.0051,
+    0.0162
+   ]
+  },
+  "on_fr0.2_donor": {
+   "vs": "on",
+   "d": -0.006,
+   "ci": [
+    -0.0129,
+    -0.001
+   ]
+  },
+  "on_p_fr0.3_donor": {
+   "vs": "on_p",
+   "d": -0.0013,
+   "ci": [
+    -0.0159,
+    0.0144
+   ]
+  },
+  "on_fr0.3_donor": {
+   "vs": "on",
+   "d": -0.005,
+   "ci": [
+    -0.0171,
+    0.0046
+   ]
+  },
+  "on_p_fr0.5_donor": {
+   "vs": "on_p",
+   "d": -0.0012,
+   "ci": [
+    -0.0229,
+    0.0199
+   ]
+  },
+  "on_fr0.5_donor": {
+   "vs": "on",
+   "d": -0.0092,
+   "ci": [
+    -0.0301,
+    0.0111
+   ]
+  },
+  "off_p_fr0.1_actual": {
+   "vs": "off_p",
+   "d": 0.0029,
+   "ci": [
+    0.0006,
+    0.0061
+   ]
+  },
+  "off_fr0.1_actual": {
+   "vs": "off",
+   "d": 0.0011,
+   "ci": [
+    -0.0,
+    0.0026
+   ]
+  },
+  "off_p_fr0.2_actual": {
+   "vs": "off_p",
+   "d": 0.0082,
+   "ci": [
+    0.0018,
+    0.0179
+   ]
+  },
+  "off_fr0.2_actual": {
+   "vs": "off",
+   "d": 0.0032,
+   "ci": [
+    0.0003,
+    0.0069
+   ]
+  },
+  "off_p_fr0.3_actual": {
+   "vs": "off_p",
+   "d": 0.0098,
+   "ci": [
+    0.002,
+    0.0204
+   ]
+  },
+  "off_fr0.3_actual": {
+   "vs": "off",
+   "d": 0.0032,
+   "ci": [
+    -0.0046,
+    0.01
+   ]
+  },
+  "off_p_fr0.5_actual": {
+   "vs": "off_p",
+   "d": 0.0101,
+   "ci": [
+    -0.0059,
+    0.0258
+   ]
+  },
+  "off_fr0.5_actual": {
+   "vs": "off",
+   "d": 0.0098,
+   "ci": [
+    -0.0047,
+    0.0238
+   ]
+  },
+  "off_p_fr0.1_donor": {
+   "vs": "off_p",
+   "d": 0.0014,
+   "ci": [
+    -0.0002,
+    0.0042
+   ]
+  },
+  "off_fr0.1_donor": {
+   "vs": "off",
+   "d": -0.0001,
+   "ci": [
+    -0.0004,
+    0.0001
+   ]
+  },
+  "off_p_fr0.2_donor": {
+   "vs": "off_p",
+   "d": 0.0043,
+   "ci": [
+    -0.0049,
+    0.0151
+   ]
+  },
+  "off_fr0.2_donor": {
+   "vs": "off",
+   "d": -0.006,
+   "ci": [
+    -0.0127,
+    -0.001
+   ]
+  },
+  "off_p_fr0.3_donor": {
+   "vs": "off_p",
+   "d": -0.0013,
+   "ci": [
+    -0.0169,
+    0.0149
+   ]
+  },
+  "off_fr0.3_donor": {
+   "vs": "off",
+   "d": -0.005,
+   "ci": [
+    -0.0168,
+    0.0045
+   ]
+  },
+  "off_p_fr0.5_donor": {
+   "vs": "off_p",
+   "d": -0.0012,
+   "ci": [
+    -0.022,
+    0.0209
+   ]
+  },
+  "off_fr0.5_donor": {
+   "vs": "off",
+   "d": -0.0092,
+   "ci": [
+    -0.0298,
+    0.0119
+   ]
+  }
+ }
+}

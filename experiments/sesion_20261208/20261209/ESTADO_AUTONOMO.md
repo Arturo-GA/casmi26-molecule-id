@@ -206,3 +206,11 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
   - jarturo/casmi26-0532-nostrat-frnet-tail: 59637501 con STRAT_ON=False.
   - jarturo/casmi26-0532-nostrat-prior-frnet-tail: lo mismo más la celda final de prior en los puestos 2–25.
 - **RunPod (exp100):** pod 5 con SSH arreglado (sshd con config propia en 0.0.0.0:22). Subida de datos en curso.
+
+## 11-dic 05:30 UTC — estado al apagar la PC
+- Enviados: 59681173 (0.532 + sin STRAT + prior popularidad 2-25 w=0.3) y 59681180 (0.532 + sin STRAT). Puntaje público pendiente.
+- Cerrados: H-1 nulo, P-5 (FRNet columna 2-25) no pasa, P-4 (C2 filtrado FRNet) nulo (C2 actúa en 8 casos).
+- P-2 (auditoría por etapa, primer orden): la etapa VT (celda 33) resta -0.030 en 294, -0.012 en NP, -0.016 en 63; e160 recupera después.
+- RunPod pod h3vaid5nc7dcuq (4090, 0.89 USD/h), con nohup: base (0.532 completa) -> novt (VT deshecha + STRAT off) -> nostrat (0.532 STRAT off) -> ana_pod.py.
+  Resultados en /root/run/w_*, /root/run/ana/ana.txt (también https://h3vaid5nc7dcuq-8000.proxy.runpod.net/ana.txt).
+  El temporizador del pod lo DETIENE ~17:15 UTC 11-dic (tope ~15.5 USD total). Detener borra el disco del contenedor: descargar antes.
