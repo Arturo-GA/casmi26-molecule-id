@@ -186,3 +186,23 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
   - Pendiente: lanzar sshd en otro puerto (por ejemplo 2200) con -o ListenAddress=0.0.0.0, que también tiene que vencer la línea ListenAddress de la configuración; o usar -f con un sshd_config propio.
   - Después, subir unos 45 GB con exp100/upload.py, correr run100.ipynb y luego f3.py (F-3).
 - **Envíos 59637501 y 59637508:** pendientes en Kaggle.
+
+
+## 11-dic, 01:10–02:10 UTC: 0,532 público (puesto 403); P-1, H-3 y H-3b positivos; H-1 nulo
+
+- **Envíos 59637501 y 59637508: 0,532 los dos.** Puesto 403 de 7.258 en el público; el corte de bronce está en el ~725 y pide 0,531.
+- **H-3, diagnóstico de prior:** reordenando el top-25 del 0,531 solo por popularidad (pool_popularity), el 1.º queda bien en 202 de 250 NP, frente a 223 del 0,531. 189 de esos 223 aciertos también los da el prior solo. En FRNet-cabeza, el espectro real suma +7 primeros y el de otra molécula +3.
+- **H-3b, el prior como columna en los puestos 2–25 (KEEP1), con w = 0,3:**
+  - 294: +0,0155 [0,010; 0,022].
+  - 250 NP: +0,0025 [0,0004; 0,005].
+  - Holdout de 63: +0,0109 [0,0015; 0,022].
+  - Control con el prior barajado: negativo.
+- **P-1, STRAT_ON=False** (reconstruido desde los snapshots pre_strat, con la C2 reaplicada):
+  - 294: +0,0155 [0,008; 0,024], con +4 primeros y −0.
+  - 250 NP: +0,0085 [0,002; 0,017], con +4 primeros y −0.
+- **P-1 + H-3b juntos:** 294 +0,0283 [0,019; 0,039]; 250 NP +0,0117 [0,004; 0,021].
+- **H-1, prior de familia estructural tipo SNAP-MS** (familias con coseno ≥ 0,7 y bonus Dice-Morgan): nulo, ΔMRR entre −0,001 y +0,0003 con IC que incluye 0, igual que el control aleatorio. No se adopta.
+- **Kernels en Kaggle:**
+  - jarturo/casmi26-0532-nostrat-frnet-tail: 59637501 con STRAT_ON=False.
+  - jarturo/casmi26-0532-nostrat-prior-frnet-tail: lo mismo más la celda final de prior en los puestos 2–25.
+- **RunPod (exp100):** pod 5 con SSH arreglado (sshd con config propia en 0.0.0.0:22). Subida de datos en curso.
