@@ -41,9 +41,9 @@ from pathlib import Path
 # EXP100: replay of the 0.531 stack + cosmorin Iter17 + our layers on the 607 panel, inside the exact Kaggle GPU image
 # (the same digest the competition notebooks run on). The image has no sshd/runpodctl: the boot command installs
 # openssh-server and the self-delete timer calls the REST API with the pod-scoped key Runpod injects in the pod.
-NAME = 'casmi26-exp100-replay0532-20261211'
+NAME = os.environ.get('POD_NAME', 'casmi26-exp100-replay0532-20261211')
 HERE = Path(__file__).resolve().parent
-RECEIPT = HERE / 'pod.json'
+RECEIPT = HERE / (os.environ['POD_RECEIPT'] if os.environ.get('POD_RECEIPT') else 'pod.json')
 WIRE = Path(os.environ['LOCALAPPDATA']) / 'casmi26-exp91-wire'
 IDENTITY = WIRE / 'exp91_ed25519'
 KNOWN = WIRE / 'known_hosts_exp100'
@@ -52,8 +52,8 @@ ENDPOINT = 'https://api.runpod.io/v2/pods'
 GRAPHQL = 'https://api.runpod.io/graphql'
 GPUS = ['NVIDIA GeForce RTX 4090', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA A40']
 RATE_CAP = 1.10           # USD per compute hour
-BUDGET = 18.70            # USD, all in (20 minus the 1.3 of the 10-dic pods)
-LIFETIME_S = 16 * 3600    # the pod deletes itself this long after creation (also capped by budget / rate)
+BUDGET = float(os.environ.get('POD_BUDGET', '18.70'))     # USD for this pod (11-dic: 20 cap - 13.5 spent)
+LIFETIME_S = int(os.environ.get('POD_LIFETIME_S', 16 * 3600))  # pod deletes itself this long after creation
 IMAGE = 'gcr.io/kaggle-gpu-images/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf'
 DISK_GB = 220
 MIN_CUDA = os.environ.get('GPUCHECK_MIN_CUDA', '13.0')   # torch 2.11+cu130 in the Kaggle image
@@ -225,11 +225,13 @@ def launch(api):
             print(f'skip {gpu}: listed {rates[gpu]} > cap {RATE_CAP}', flush=True)
             continue
         # C0: the pod's own timer keeps the budget even without the local guard: lifetime <= budget / rate - 10 min
-        life = min(LIFETIME_S, int(BUDGET / (rates.get(gpu) or RATE_CAP) * 3600) - 600)
+        life = max(60, min(LIFETIME_S, int(BUDGET / (rates.get(gpu) or RATE_CAP) * 3600) - 600))
         deadline = int(time.time()) + life
         boot = (f'(left=$(({deadline} - $(date +%s))); if [ "$left" -gt {life} ]; then left={life}; fi; '
                 f'if [ "$left" -gt 0 ]; then sleep "$left"; fi; while true; do '
-                f'curl -s -X POST "https://rest.runpod.io/v1/pods/$RUNPOD_POD_ID/stop" -H "Authorization: Bearer $RUNPOD_API_KEY"; '
+                # 11-dic: rest.runpod.io does not resolve and the stop path refused our key; the timer now DELETEs through the
+                # endpoint finish() uses. MUST be tested on a fresh pod (short timer) before any long run.
+                f'curl -s -X DELETE "{ENDPOINT}/$RUNPOD_POD_ID" -H "Authorization: Bearer $RUNPOD_API_KEY"; '
                 f'sleep 60; done) >/tmp/time-limit.log 2>&1 & '
                 f'echo {B64BOOT} | base64 -d > /tmp/boot.sh; exec bash /tmp/boot.sh')
         body = dict(name=NAME, gpu=dict(id=gpu, count=1, minCudaVersion=MIN_CUDA, minRamPerGpu=16), cloud='SECURE',

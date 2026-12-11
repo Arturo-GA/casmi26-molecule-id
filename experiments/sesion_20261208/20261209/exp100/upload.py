@@ -6,12 +6,12 @@ Layout on the pod mirrors the local replay mounts:
   /kaggle/input/datasets/jarturo/casmi-blind-panel-607                 = exp98/in607/blind
   /root/run/run100.ipynb
 Usage: python upload.py [stream ...]   (streams 1-4; default all, in parallel)"""
-import json, shlex, subprocess, sys, time
+import json, os, shlex, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-SSH = (HERE / 'runpod/sshcmd.txt').read_text(encoding='ascii').strip()
+SSH = (HERE / 'runpod' / os.environ.get('SSHCMD_FILE', 'sshcmd.txt')).read_text(encoding='ascii').strip()
 meta = json.loads((ROOT / 'exp98/kernels/arm1/kernel-metadata.json').read_text())
 big = ['dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets', 'dmitriigluzdov/casmi26-pubchem-popularity-prior']
 rest = [d for d in meta['dataset_sources'] if d not in big]

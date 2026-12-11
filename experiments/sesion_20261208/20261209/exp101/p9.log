@@ -1,0 +1,29 @@
+﻿python.exe : C:\Users\MSI\AppData\Local\Temp\fr3to25_code_d5eysps1\model.py:38: UserWarning: enable_nested_tensor is 
+True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+En línea: 1 Carácter: 440
++ ... lecule-id\.venv\Scripts\python.exe'; & $py -B p9.py *> p9.log; Get-Co ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\MSI\Ap..._first was True:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  self.peak_tf = nn.TransformerEncoder(enc, peak_layers)
+C:\Users\MSI\AppData\Local\Temp\fr3to25_code_d5eysps1\model.py:38: UserWarning: enable_nested_tensor is True, but 
+self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.peak_tf = nn.TransformerEncoder(enc, peak_layers)
+C:\Users\MSI\AppData\Local\Temp\fr3to25_code_d5eysps1\model.py:61: UserWarning: index_reduce() is in beta and the API 
+may change at any time. (Triggered internally at 
+C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\native\TensorAdvancedIndexing.cpp:1515.)
+  hmax = torch.full((ng, h.shape[1]), -1e4, device=h.device).index_reduce_(0, g, h, 'amax')
+C:\Users\MSI\Documents\KAGGLE\CASMI\exp100\f3.py:116: RuntimeWarning: Mean of empty slice
+  return np.nanmean(np.array(out), axis=0)
+C:\Users\MSI\Documents\KAGGLE\CASMI\exp100\f3.py:116: RuntimeWarning: Mean of empty slice
+  return np.nanmean(np.array(out), axis=0)
+C:\Users\MSI\Documents\KAGGLE\CASMI\exp100\f3.py:116: RuntimeWarning: Mean of empty slice
+  return np.nanmean(np.array(out), axis=0)
+C:\Users\MSI\Documents\KAGGLE\CASMI\exp100\f3.py:116: RuntimeWarning: Mean of empty slice
+  return np.nanmean(np.array(out), axis=0)
+active lists {'np250': 18, 'p294': 186, 'p63': 51} prior right {'np250': 4, 'p294': 15, 'p63': 3} base right {'np250': 14, 'p294': 62, 'p63': 19}
+fitp294 {"n_fit": 186, "fit_pos": 15, "tau": 0.1692, "np250": {"active": 18, "swaps": 2, "gained": 2, "lost": 0, "net": 2, "d": 0.0047, "ci": [0.0, 0.012]}, "p63": {"active": 51, "swaps": 12, "gained": 2, "lost": 2, "net": 0, "d": -0.0024, "ci": [-0.0402, 0.0439]}, "coef": {"lrank": -0.665, "zp_lead": 0.455, "zp_top": -0.059, "zp_diff": 0.307, "fr_lead": 0.183, "fr_top": -0.301, "fr_diff": 0.49, "libmax": -0.49, "n_formula": 0.129, "two_pol": -0.231}}
+fitp294_ctrl {"n_fit": 186, "fit_pos": 15, "tau": 0.1648, "np250": {"active": 18, "swaps": 3, "gained": 0, "lost": 3, "net": -3, "d": -0.006, "ci": [-0.014, 0.0]}, "p63": {"active": 51, "swaps": 5, "gained": 1, "lost": 3, "net": -2, "d": -0.0159, "ci": [-0.0476, 0.0159]}, "coef": {"lrank": 0.064, "zp_lead": -0.451, "zp_top": -0.418, "zp_diff": 0.083, "fr_lead": -0.022, "fr_top": -0.35, "fr_diff": 0.308, "libmax": 0.425, "n_formula": 0.16, "two_pol": -0.188}}
+fitnp250+p63 {"n_fit": 69, "fit_pos": 7, "tau": 0.2179, "p294": {"active": 186, "swaps": 38, "gained": 6, "lost": 5, "net": 1, "d": 0.0028, "ci": [-0.0105, 0.0156]}, "coef": {"lrank": -0.727, "zp_lead": 0.144, "zp_top": -0.317, "zp_diff": 0.303, "fr_lead": 0.226, "fr_top": -0.262, "fr_diff": 0.556, "libmax": 0.33, "n_formula": 0.431, "two_pol": 0.253}}
+fitnp250+p63_ctrl {"n_fit": 69, "fit_pos": 7, "tau": null, "p294": {"active": 186, "swaps": 0, "gained": 0, "lost": 0, "net": 0, "d": 0.0, "ci": [0.0, 0.0]}, "coef": {"lrank": -0.053, "zp_lead": -0.093, "zp_top": 0.013, "zp_diff": -0.066, "fr_lead": -0.163, "fr_top": -0.058, "fr_diff": -0.119, "libmax": 0.058, "n_formula": -0.067, "two_pol": -0.05}}

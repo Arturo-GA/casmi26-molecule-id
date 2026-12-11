@@ -214,3 +214,14 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
 - RunPod pod h3vaid5nc7dcuq (4090, 0.89 USD/h), con nohup: base (0.532 completa) -> novt (VT deshecha + STRAT off) -> nostrat (0.532 STRAT off) -> ana_pod.py.
   Resultados en /root/run/w_*, /root/run/ana/ana.txt (también https://h3vaid5nc7dcuq-8000.proxy.runpod.net/ana.txt).
   El temporizador del pod lo DETIENE ~17:15 UTC 11-dic (tope ~15.5 USD total). Detener borra el disco del contenedor: descargar antes.
+
+## 11-dic 22:30 UTC — la VT vale ~0,05 en la LB; los paneles no sirven para juzgarla
+- Puntajes: 59681180 (sin STRAT) 0,529; 59681173 (+ prior) 0,528; 59704742 (sin VT ni STRAT) 0,483; 59704752 (+ prior) 0,478. Base 0,532.
+- LECCIÓN: quitar la VT daba +0,025/+0,010/+0,036 en los paneles 294/NP/63 y −0,049 en la LB. Nuestros paneles casi no tienen verdades alcanzables solo por la VT (la verdad está en la lista en 521/607). No usar los paneles para juzgar la VT ni el prior de popularidad.
+- P-10b (RunPod, base sin VT ni STRAT) detenido; los 3 pods borrados. RunPod total ≈ 18–19 USD.
+- E-1 (reordenador apilado sobre los rangos por etapa): no pasa (ajustado en NP, resta 0,017–0,030 en 294).
+- Q-1 proxy (exp101/q1.py): verdad sacada de la lista y dada a la VT con su fz real, 519 consultas; control sin enmascarar.
+  ΔMRR enmascarado / control: c05 +0,029/−0,018; fill12 +0,002/−0,003; k2 +0,001/−0,002; VT en todas (sin estrato) +0,066/−0,014; todas+c05 +0,108/−0,035.
+  Con ~35 % de clase 3 (lo que encaja con el −0,049), lo esperado es: todas +0,014, todas+c05 +0,015, c05 −0,002.
+- Kernels (exp101/build_kernels_vt.py; sobrescriben VT_RULE dentro del blob de la celda 34 de arm1 = 59637501):
+  casmi26-0532-vt-c05, -vt-fill12 (corriendo); -vt-all, -vt-c05-all (se lanzan al liberarse GPU). exp101/kernels/chain.ps1 envía c05, vt-all y vt-c05-all al terminar.
