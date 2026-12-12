@@ -1,0 +1,46 @@
+﻿SpecBridge scores available for 273 molecules (panels: ciead, myco, rypar)
+pairs where SpecBridge scores BOTH candidates: 272
+  truth at rank 2: 43 | at rank 1: 83 | neither: 146
+  by group: {'p294': 272}
+
+does the margin separate the two cases at all?
+  truth at rank 2 : n  43 | margin mean -0.0020 | median +0.0000 | share > 0 51%
+  truth at rank 1 : n  83 | margin mean -0.0008 | median +0.0008 | share > 0 51%
+  neither         : n 146 | margin mean +0.0022 | median +0.0021 | share > 0 57%
+  Mann-Whitney (rank-2 truths have a larger margin): p = 0.469
+
+half A 136 (truth at 2: 27) | half B 136 (truth at 2: 16)
+
+margin threshold on half A (threshold, fired, win, lose, precision, net)
+  >0.00: fired  76  win 15  lose 22  prec 0.41  net -7
+  >0.01: fired  50  win 11  lose 14  prec 0.44  net -3
+  >0.02: fired  30  win  5  lose  7  prec 0.42  net -2
+  >0.03: fired  25  win  3  lose  6  prec 0.33  net -3
+  >0.04: fired  21  win  2  lose  6  prec 0.25  net -4
+  >0.05: fired  18  win  2  lose  6  prec 0.25  net -4
+  >0.06: fired  16  win  1  lose  6  prec 0.14  net -5
+  >0.07: fired  14  win  1  lose  5  prec 0.17  net -4
+  >0.08: fired  12  win  0  lose  4  prec 0.00  net -4
+  >0.09: fired  10  win  0  lose  3  prec 0.00  net -3
+  >0.10: fired   9  win  0  lose  3  prec 0.00  net -3
+  >0.11: fired   5  win  0  lose  2  prec 0.00  net -2
+  >0.12: fired   4  win  0  lose  1  prec 0.00  net -1
+  >0.13: fired   3  win  0  lose  1  prec 0.00  net -1
+  >0.14: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.15: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.16: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.17: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.18: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.19: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.20: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.21: fired   2  win  0  lose  1  prec 0.00  net -1
+  >0.22: fired   1  win  0  lose  1  prec 0.00  net -1
+  >0.23: fired   1  win  0  lose  1  prec 0.00  net -1
+  >0.24: fired   1  win  0  lose  1  prec 0.00  net -1
+
+the threshold chosen on A (margin > 0.25) measured on half B:
+  fired 0 | win 0 | lose 0 | neutral 0 | precision nan | net +0
+  MRR effect on half B: +0.00000 over its 136 molecules
+  bootstrap of that effect on B: +0.00000 95% [+0.00000, +0.00000]
+
+  bar (precision >= 0.65 and net >= +3 on held-out): FAILS
