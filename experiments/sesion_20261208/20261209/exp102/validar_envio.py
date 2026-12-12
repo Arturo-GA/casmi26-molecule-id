@@ -49,6 +49,16 @@ def main(path):
         bad.append(f'{nempty} rows with no usable SMILES')
     if nover:
         bad.append(f'{nover} rows with more than 25 SMILES')
+    # A commit run of this pipeline writes a PLACEHOLDER: only the 12 "visible smoke" molecules get
+    # full lists and the other 388 carry a single candidate, so the file averages 1.72 candidates.
+    # The format allows 1..25, which is why the earlier version of this check passed it - and a file
+    # like that is worthless as a submission. Demand real lists.
+    counts = t.iloc[:, 1].astype(str).str.split(';').map(lambda a: len([p for p in a if p.strip()]))
+    full = int((counts >= 20).sum())
+    print(f'candidates per row: mean {counts.mean():.2f} | rows with >=20: {full} of {len(counts)}')
+    if counts.mean() < 10 or full < .9 * len(counts):
+        bad.append(f'lists are not full (mean {counts.mean():.2f}, only {full} rows with >=20 '
+                   f'candidates): this looks like a commit-run placeholder, not a submission')
     print(f'rows {len(t)} (sample has {len(s)}) | unparseable SMILES {nunparse}')
     if nunparse:
         print('  note: unparseable entries only waste their own slot, they do not invalidate the file')
