@@ -1,0 +1,50 @@
+﻿train.parquet: columna �inchikey14�, 2538424 filas
+claves distintas en train: 275810
+
+(b) MRR segun si la verdad esta en train o no
+subconjunto                 n     A arm1    A final  B nostrat  C cartera
+limpias / verdad EN train    0
+limpias / verdad fuera de train  357    0.45540    0.44106    0.45660    0.49386
+np250 / verdad EN train   248    0.94223    0.93820    0.94593    0.94093
+np250 / verdad fuera de train    2    0.66667    0.66667    0.66667    1.00000
+
+(c) MRR por subpanel
+subconjunto                 n     A arm1    A final  B nostrat  C cartera
+ciead                     200    0.48257    0.46487    0.48340    0.53401
+rypar                      43    0.27886    0.27789    0.27789    0.28672
+myco                       51    0.40203    0.38164    0.39391    0.42060
+mfsa                       40    0.64901    0.63651    0.64567    0.64581
+mycoext                    23    0.33088    0.33088    0.36792    0.43009
+np250                     250    0.94003    0.93603    0.94370    0.94141
+
+(d) cabezas divergentes de C
+
+  C contra A arm1:
+    limpias   n= 92 | acierta solo C 27 | solo A arm1 13 | ninguna 52
+       ciead     n= 45 | C  18 | A arm1   6 | ninguna 21
+       mfsa      n=  8 | C   1 | A arm1   2 | ninguna 5
+       myco      n= 25 | C   5 | A arm1   5 | ninguna 15
+       mycoext   n= 10 | C   3 | A arm1   0 | ninguna 7
+       rypar     n=  4 | C   0 | A arm1   0 | ninguna 4
+    np250     n= 17 | acierta solo C 7 | solo A arm1 7 | ninguna 3
+       np250     n= 17 | C   7 | A arm1   7 | ninguna 3
+
+  C contra A final:
+    limpias   n=108 | acierta solo C 36 | solo A final 13 | ninguna 59
+       ciead     n= 57 | C  24 | A final   6 | ninguna 27
+       mfsa      n= 11 | C   3 | A final   3 | ninguna 5
+       myco      n= 25 | C   6 | A final   4 | ninguna 15
+       mycoext   n= 11 | C   3 | A final   0 | ninguna 8
+       rypar     n=  4 | C   0 | A final   0 | ninguna 4
+    np250     n= 19 | acierta solo C 9 | solo A final 7 | ninguna 3
+       np250     n= 19 | C   9 | A final   7 | ninguna 3
+
+  C contra B nostrat:
+    limpias   n= 97 | acierta solo C 33 | solo B nostrat 14 | ninguna 50
+       ciead     n= 52 | C  21 | B nostrat   7 | ninguna 24
+       mfsa      n= 11 | C   3 | B nostrat   3 | ninguna 5
+       myco      n= 21 | C   6 | B nostrat   4 | ninguna 11
+       mycoext   n=  9 | C   3 | B nostrat   0 | ninguna 6
+       rypar     n=  4 | C   0 | B nostrat   0 | ninguna 4
+    np250     n= 14 | acierta solo C 5 | solo B nostrat 7 | ninguna 2
+       np250     n= 14 | C   5 | B nostrat   7 | ninguna 2
