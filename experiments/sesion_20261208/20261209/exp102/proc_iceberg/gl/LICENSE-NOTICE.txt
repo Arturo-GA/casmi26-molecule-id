@@ -1,0 +1,15 @@
+Third-party components redistributed in this dataset (unmodified unless stated):
+
+- src/ms_pred/ : subset of ms-pred (https://github.com/coleygroup/ms-pred, commit 708148c2a8eb), MIT License,
+  Copyright (c) 2023 Samuel Goldman -- full text in src/ms_pred/LICENSE. Only the modules needed for GLACIER inference
+  are included; plot_utils / tune_utils / base_hyperopt are omitted (replaced by empty placeholders at run time).
+- ckpt/glacier.pt : GLACIER weights published by the ms-pred authors as "open-source MassSpecGym-trained weights"
+  (ms-pred README, link "GLACIER"; GLACIER_checkpoint.zip -> best.ckpt, sha256 5a47cecca707d3ab...). The download
+  carries no separate license file; used under the ms-pred repository's MIT License (src/ms_pred/LICENSE), the same
+  basis as the ICEBERG weights in casmi26-iceberg. Re-saved as {hyper_parameters, state_dict} only (optimizer /
+  trainer / scheduler state dropped; tensors bit-identical, fp32).
+- shim/ : pure-torch stand-ins for the DGL / torch_scatter functions ms-pred inference uses and for
+  LinSATNet.linsat_layer (equality-constrained Sinkhorn projection, used only for GLACIER's top-k breakpoint
+  selection; LinSATNet by Wang et al., ICML 2023, is MIT-licensed -- this is an independent re-implementation, own code).
+- No wheels are shipped: the runner uses the wheels of the casmi26-iceberg dataset (rdkit 2025.3.6 BSD-3-Clause,
+  pytorch_lightning / torchmetrics / lightning_utilities Apache-2.0, einops MIT).
