@@ -8,6 +8,52 @@ Se reportan **los dos replays que se han estado llamando «A»**, porque no son 
   Es la base contra la que mide Codex.
 - **A final** = `exp100/out/w_base/submission.csv` — 607: 0,644917 · limpias: 0,441057.
 
+## El hallazgo que condiciona todo lo demás: el test es 100 % timsTOF y el panel no
+
+Leí el campo `instrument_type` de los espectros del panel
+(`exp100/out/w_base/effective_query_spectra.parquet`, 1 729 espectros, 607 moléculas, **ninguna con
+más de un instrumento**) y del test visible (`exp92/np_input/comp/test.parquet`).
+
+| Subpanel | n | Instrumento |
+|---|---:|---|
+| ciead | 200 | QTOF |
+| rypar | 43 | Orbitrap IQ-X (FSN50175), Thermo Scientific; LC-ESI-ITFT |
+| myco | 51 | **timsTOF Pro, Bruker Daltonics** |
+| mfsa | 40 | Thermo Scientific Q Exactive Orbitrap |
+| mycoext | 23 | **timsTOF Pro, Bruker Daltonics** |
+| np250 | 250 | **timsTOF** |
+| **test visible** | **400** | **timsTOF, 1 213 de 1 213 espectros, 400 de 400 moléculas** |
+
+**El test visible es timsTOF puro. De las 357 limpias, solo 74 lo son** (myco 51 + mycoext 23); las
+otras 283 son QTOF u Orbitrap, instrumentos que **no aparecen en el test**. Las 250 de np250 sí son
+timsTOF, pero están memorizadas en train y por eso puntúan 0,94.
+
+Es decir: **el 79 % de nuestra evidencia limpia viene de instrumentos que la competición no usa.**
+Esto no invalida las mediciones, pero sí obliga a mirar primero el subconjunto de 74.
+
+### Lo mismo, restringido a timsTOF (limpias)
+
+| Comparación | n | desde | hasta | ΔMRR | IC 95 % | cabezas | a favor | en contra |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+| **C − B**, timsTOF | 74 | 0,41340 | 0,42355 | **+0,01015** | **[−0,03697, +0,05846]** | 26 | 6 | 5 |
+| C − B, no timsTOF | 283 | 0,49012 | 0,51224 | +0,02212 | [+0,00220, +0,04333] | 49 | 15 | 9 |
+| C − arm1, timsTOF | 74 | 0,37991 | 0,42355 | +0,04364 | [−0,01293, +0,10332] | 35 | 8 | 5 |
+| C − arm1, no timsTOF | 283 | 0,47514 | 0,51224 | +0,03710 | [+0,01497, +0,06057] | 57 | 19 | 8 |
+| **B − arm1**, timsTOF | 74 | 0,37991 | 0,41340 | **+0,03349** | **[+0,00880, +0,06605]** | 12 | 2 | 0 |
+| B − arm1, no timsTOF | 283 | 0,47514 | 0,49012 | +0,01498 | [+0,00590, +0,02561] | 10 | 5 | 0 |
+
+**Donde importa, C no tiene ventaja demostrable sobre B:** +0,01015 con un intervalo que cruza el
+cero de sobra y cabezas 6-5, un empate. Su ventaja se concentra en las 283 moléculas de instrumentos
+que el test no contiene.
+
+**B, en cambio, gana más en timsTOF que fuera** (+0,03349 contra +0,01498), con **2-0 en cabezas y
+cero retrocesos**. Es el mejor argumento que se ha medido hoy a favor de B.
+
+Esto coincide con la réplica timsTOF de 96 moléculas de Codex, donde C caía frente a B′, y con su
+recomendación de dejar C en reserva. **Dos vías independientes llegan a lo mismo.**
+
+Reproducir: `exp102/instrumentos.py` → `exp102/instrumentos.log`.
+
 ## Nota de corrección (2026-12-12, posterior)
 
 **Toda comparación anterior de B contra A usaba archivos desparejados, y eso incluye las cifras que

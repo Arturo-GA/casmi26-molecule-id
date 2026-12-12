@@ -1,0 +1,28 @@
+﻿1729 espectros para 607 moleculas del panel
+moleculas con mas de un instrumento: 0
+
+--- instrumentos por subpanel ---
+  ciead     n= 200 | QTOF 200
+  rypar     n=  43 | Orbitrap IQ-X (FSN50175), Thermo Scientific; LC-ESI-ITFT 43
+  myco      n=  51 | timsTOF Pro, Bruker Daltonics 51
+  mfsa      n=  40 | Thermo Scientific Q Exactive Orbitrap 40
+  mycoext   n=  23 | timsTOF Pro, Bruker Daltonics 23
+  np250     n= 250 | timsTOF 250
+
+--- instrumentos del test visible ---
+  1213 espectros, 400 moleculas | timsTOF 1213
+  moleculas del test con algun espectro timsTOF: 400 de 400
+
+--- comparaciones en limpias, por tipo de instrumento ---
+
+  C frente a B:
+    timsTOF     n=  74 | B 0.41340 -> C 0.42355 | delta +0.01015 [-0.03697, +0.05846] | cabezas 26 (6 a C, 5 a B)
+    no timsTOF  n= 283 | B 0.49012 -> C 0.51224 | delta +0.02212 [+0.00220, +0.04333] | cabezas 49 (15 a C, 9 a B)
+
+  C frente a arm1:
+    timsTOF     n=  74 | arm1 0.37991 -> C 0.42355 | delta +0.04364 [-0.01293, +0.10332] | cabezas 35 (8 a C, 5 a arm1)
+    no timsTOF  n= 283 | arm1 0.47514 -> C 0.51224 | delta +0.03710 [+0.01497, +0.06057] | cabezas 57 (19 a C, 8 a arm1)
+
+  B frente a arm1:
+    timsTOF     n=  74 | arm1 0.37991 -> C 0.41340 | delta +0.03349 [+0.00880, +0.06605] | cabezas 12 (2 a B, 0 a arm1)
+    no timsTOF  n= 283 | arm1 0.47514 -> C 0.49012 | delta +0.01498 [+0.00590, +0.02561] | cabezas 10 (5 a B, 0 a arm1)
