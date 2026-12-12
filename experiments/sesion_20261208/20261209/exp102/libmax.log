@@ -1,0 +1,15 @@
+﻿columnas: ['molecule_id', 'smiles', 'metric_key', 'baseline_rank', 'processed', 'library_max', 'proxy_gl', 'ice', 'gl', 'main_rank', 'prefusion_rank', 'engine2_rank', 'pubchem_rank']
+
+library_max por molecula: n=607
+
+limpias: n=357
+  library_max  min 0.0000 | p25 0.1061 | mediana 0.3596 | p75 0.5925 | max 0.9892
+  por debajo de 0.825: 340 (95.2%)
+  lib_max < 0.825    n=340 | MRR 0.45489 | top-1 111/340 (32.6%) | verdad en los dos primeros 163/340 (47.9%)
+  lib_max >= 0.825   n= 17 | MRR 0.16440 | top-1 0/17 (0.0%) | verdad en los dos primeros 2/17 (11.8%)
+
+np250: n=250
+  library_max  min 0.2526 | p25 0.8088 | mediana 0.8613 | p75 0.9007 | max 0.9676
+  por debajo de 0.825: 75 (30.0%)
+  lib_max < 0.825    n= 75 | MRR 0.90333 | top-1 62/75 (82.7%) | verdad en los dos primeros 72/75 (96.0%)
+  lib_max >= 0.825   n=175 | MRR 0.95004 | top-1 162/175 (92.6%) | verdad en los dos primeros 167/175 (95.4%)

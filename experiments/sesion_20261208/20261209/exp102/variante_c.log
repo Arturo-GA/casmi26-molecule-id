@@ -1,0 +1,42 @@
+﻿A (0,532)        607 listas  (submission.csv)
+B (sin STRAT)    607 listas  (submission.csv)
+C (calibrada)    607 listas  (panel607_cartera_notebook.csv)
+C sin MT8        607 listas  (panel607_cartera_sin_MT8.csv)
+
+subconjunto         n      A (0,532)  B (sin STRAT)  C (calibrada)      C sin MT8
+limpias 357       357        0.44106        0.45660        0.49386        0.49386
+np250             250        0.93603        0.94370        0.94141        0.94141
+  panel ciead     200        0.46487        0.48340        0.53401        0.53401
+  panel rypar      43        0.27789        0.27789        0.28672        0.28672
+  panel myco       51        0.38164        0.39391        0.42060        0.42060
+  panel mfsa       40        0.63651        0.64567        0.64581        0.64581
+  panel mycoext    23        0.33088        0.36792        0.43009        0.43009
+
+comparaciones contra A, con IC bootstrap pareado por molecula:
+  limpias 357      B (sin STRAT)    n= 357 dMRR +0.01555 [+0.00843, +0.02343] | cabezas gana 4 pierde 0
+  limpias 357      C (calibrada)    n= 357 dMRR +0.05280 [+0.02995, +0.07634] | cabezas gana 36 pierde 13
+  limpias 357      C sin MT8        n= 357 dMRR +0.05280 [+0.02935, +0.07622] | cabezas gana 36 pierde 13
+  np250            B (sin STRAT)    n= 250 dMRR +0.00767 [+0.00133, +0.01600] | cabezas gana 4 pierde 0
+  np250            C (calibrada)    n= 250 dMRR +0.00538 [-0.01093, +0.02186] | cabezas gana 9 pierde 7
+  np250            C sin MT8        n= 250 dMRR +0.00538 [-0.01054, +0.02167] | cabezas gana 9 pierde 7
+    panel ciead    B (sin STRAT)    n= 200 dMRR +0.01853 [+0.00856, +0.03050] | cabezas gana 4 pierde 0
+    panel ciead    C (calibrada)    n= 200 dMRR +0.06914 [+0.03608, +0.10399] | cabezas gana 24 pierde 6
+    panel ciead    C sin MT8        n= 200 dMRR +0.06914 [+0.03668, +0.10280] | cabezas gana 24 pierde 6
+    panel rypar    B (sin STRAT)    n=  43 dMRR +0.00000 [+0.00000, +0.00000] | cabezas gana 0 pierde 0
+    panel rypar    C (calibrada)    n=  43 dMRR +0.00884 [-0.00912, +0.03056] | cabezas gana 0 pierde 0
+    panel rypar    C sin MT8        n=  43 dMRR +0.00884 [-0.00856, +0.03046] | cabezas gana 0 pierde 0
+    panel myco     B (sin STRAT)    n=  51 dMRR +0.01228 [-0.00174, +0.02749] | cabezas gana 0 pierde 0
+    panel myco     C (calibrada)    n=  51 dMRR +0.03896 [-0.03360, +0.11188] | cabezas gana 6 pierde 4
+    panel myco     C sin MT8        n=  51 dMRR +0.03896 [-0.02857, +0.10969] | cabezas gana 6 pierde 4
+    panel mfsa     B (sin STRAT)    n=  40 dMRR +0.00917 [-0.00458, +0.03208] | cabezas gana 0 pierde 0
+    panel mfsa     C (calibrada)    n=  40 dMRR +0.00931 [-0.06351, +0.08786] | cabezas gana 3 pierde 3
+    panel mfsa     C sin MT8        n=  40 dMRR +0.00931 [-0.06596, +0.08958] | cabezas gana 3 pierde 3
+    panel mycoext  B (sin STRAT)    n=  23 dMRR +0.03704 [+0.00968, +0.06965] | cabezas gana 0 pierde 0
+    panel mycoext  C (calibrada)    n=  23 dMRR +0.09922 [+0.01371, +0.20212] | cabezas gana 3 pierde 0
+    panel mycoext  C sin MT8        n=  23 dMRR +0.09922 [+0.01661, +0.20496] | cabezas gana 3 pierde 0
+
+### fuga: las moleculas de calibracion (GNPS384) contra las 357 limpias ###
+columnas del panel de calibracion: ['molecule_id', 'smiles', 'real', 'centrado', 'fondo', 'sham']
+claves distintas en la calibracion: 9288
+solape con las 357 limpias: 1
+solape con np250:            6

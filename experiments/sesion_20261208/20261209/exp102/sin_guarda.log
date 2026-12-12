@@ -1,0 +1,26 @@
+﻿rangos disponibles por candidata: ['baseline_rank', 'main_rank', 'prefusion_rank', 'engine2_rank', 'pubchem_rank']
+no nulos: {'baseline_rank': 15117, 'main_rank': 15117, 'prefusion_rank': 15117, 'engine2_rank': 15117, 'pubchem_rank': 15117}
+
+### reordenando por baseline_rank (la guarda no se aplica) ###
+  limpias  lib_max >= 0.825       n= 17 | MRR 0.16440 -> 0.22374 (+0.05933) | top-1 0 -> 0 | suben 9 bajan 2
+  limpias  todo el subconjunto    n=357 | MRR 0.44106 -> 0.40333 (-0.03772) | top-1 111 -> 103 | suben 47 bajan 102
+  np250    lib_max >= 0.825       n=175 | MRR 0.95004 -> 0.95796 (+0.00791) | top-1 162 -> 163 | suben 10 bajan 3
+  np250    todo el subconjunto    n=250 | MRR 0.93603 -> 0.95024 (+0.01421) | top-1 224 -> 230 | suben 17 bajan 7
+
+### reordenando por prefusion_rank (la guarda no se aplica) ###
+  limpias  lib_max >= 0.825       n= 17 | MRR 0.16440 -> 0.12180 (-0.04261) | top-1 0 -> 0 | suben 4 bajan 10
+  limpias  todo el subconjunto    n=357 | MRR 0.44106 -> 0.13220 (-0.30885) | top-1 111 -> 8 | suben 21 bajan 240
+  np250    lib_max >= 0.825       n=175 | MRR 0.95004 -> 0.20178 (-0.74826) | top-1 162 -> 2 | suben 1 bajan 171
+  np250    todo el subconjunto    n=250 | MRR 0.93603 -> 0.19237 (-0.74366) | top-1 224 -> 2 | suben 1 bajan 245
+
+### reordenando por engine2_rank (la guarda no se aplica) ###
+  limpias  lib_max >= 0.825       n= 17 | MRR 0.16440 -> 0.19469 (+0.03028) | top-1 0 -> 2 | suben 5 bajan 8
+  limpias  todo el subconjunto    n=357 | MRR 0.44106 -> 0.11413 (-0.32693) | top-1 111 -> 14 | suben 31 bajan 231
+  np250    lib_max >= 0.825       n=175 | MRR 0.95004 -> 0.10656 (-0.84348) | top-1 162 -> 2 | suben 1 bajan 173
+  np250    todo el subconjunto    n=250 | MRR 0.93603 -> 0.10913 (-0.82690) | top-1 224 -> 3 | suben 2 bajan 246
+
+### reordenando por pubchem_rank (la guarda no se aplica) ###
+  limpias  lib_max >= 0.825       n= 17 | MRR 0.16440 -> 0.19456 (+0.03015) | top-1 0 -> 0 | suben 7 bajan 4
+  limpias  todo el subconjunto    n=357 | MRR 0.44106 -> 0.40808 (-0.03298) | top-1 111 -> 103 | suben 55 bajan 88
+  np250    lib_max >= 0.825       n=175 | MRR 0.95004 -> 0.96512 (+0.01508) | top-1 162 -> 165 | suben 11 bajan 1
+  np250    todo el subconjunto    n=250 | MRR 0.93603 -> 0.95959 (+0.02357) | top-1 224 -> 234 | suben 19 bajan 4
