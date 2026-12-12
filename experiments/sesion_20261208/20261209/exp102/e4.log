@@ -1,0 +1,18 @@
+﻿panel truth metric keys: 607
+
+=== Source A: GNPS rebuild: C:\casmi_data\datasets\taeyangg4\casmi26-extlib-gnps-full
+  ext_meta.parquet: 198581 rows, 9 cols
+     cols: inchikey14, normalized_smiles, adduct, ionization_mode, instrument_type, precursor_mz, source_library, source_id, licence
+  [ext_meta.parquet] source_library PRESENT | rows 198581 | NIST-marked 117
+     top values: MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-1=45974, MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-4=37973, MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-5=34371, MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-2=33468, MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-3=33324, MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-6=9542, gnps2:GNPS-ALKYLAMINES-LIBRARY=995, ms2deepscore:positive_training_spectra=303
+     via inchikey14: rows matching a PANEL TRUTH key = 135 (75 distinct of 607 truths)
+
+=== Source B: MassBank harmonized: C:\casmi_data\datasets\samartalwar\casmi-2026-spectral-library-massbankharmonized
+  spectra.parquet: 139744 rows, 24 cols
+     cols: spectrum_id, source, source_institution, name, smiles, inchikey, formula, exact_mass, precursor_mz, adduct, ion_mode, ms_type, instrument_type, collision_energy, resolution, retention_time_min, num_peaks, mzs ...
+  structures_with_fingerprints.parquet: 20204 rows, 7 cols
+     cols: inchikey, smiles, formula, exact_mass, name, morgan_fp_1024_hex, maccs_fp_hex
+  [spectra.parquet] source_library ABSENT -> the NIST guard short-circuits for this file
+     via smiles: 20422 distinct SMILES; first 20422 give 215 panel truths
+  [structures_with_fingerprints.parquet] source_library ABSENT -> the NIST guard short-circuits for this file
+     via smiles: 20204 distinct SMILES; first 20204 give 215 panel truths
