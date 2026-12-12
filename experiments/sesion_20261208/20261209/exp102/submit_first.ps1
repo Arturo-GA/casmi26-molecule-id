@@ -22,9 +22,11 @@ while ((Get-Date) -lt $deadline -and $watch.Count -gt 0) {
       & $kg kernels output $k -p $out
       $csv = Get-ChildItem $out -Filter submission.csv -Recurse | Select-Object -First 1
       if (-not $csv) { Write-Log "$k COMPLETE but no submission.csv in its output; dropping it"; $watch = @($watch | Where-Object { $_ -ne $k }); continue }
-      $rows = (Get-Content $csv.FullName | Measure-Object -Line).Lines
-      Write-Log "$k submission.csv rows (header included): $rows"
-      if ($rows -lt 500) { Write-Log "$k csv too short; NOT submitting"; $watch = @($watch | Where-Object { $_ -ne $k }); continue }
+      # A 400-molecule file is CORRECT here: Kaggle recomputes the scored file on the hidden test.
+      $py = 'C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Scripts\python.exe'
+      $v = (& $py -B -W ignore 'C:\Users\MSI\Documents\KAGGLE\CASMI\exp102\validar_envio.py' $csv.FullName | Out-String).Trim()
+      Write-Log "$k validation: $v"
+      if ($v -notmatch 'OK: safe to submit') { Write-Log "$k validation failed; NOT submitting"; $watch = @($watch | Where-Object { $_ -ne $k }); continue }
       & $kg competitions submit -c $comp -f $csv.FullName -m $desc
       Write-Log "SUBMITTED $k ; the other twin is deliberately NOT submitted"
       exit 0

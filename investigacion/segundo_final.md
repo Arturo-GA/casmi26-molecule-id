@@ -68,16 +68,25 @@ directamente sobre el test real. Lo que llegó **no son los archivos puntuados**
 | 59724571 VT c05 todas (público 0,529) | 400 | 1 | 1 |
 | vt-all-tf (nunca enviado) | 400 | 2 | 12 |
 
-**Son contradictorios por construcción:** 59724575 puntuó 0,531 y la base 0,532, así que sus archivos
-**tienen** que diferir, y aquí salen idénticos en las 400. Lo que `kernels output` devuelve es la salida
-de la **última ejecución de commit** de cada kernel, sobre un subconjunto de 400 moléculas, no la del
-envío que se puntuó. Que vt-all-tf sí muestre 12 listas distintas confirma que el subconjunto **puede**
-mostrar diferencias: el cero de vt-all es señal de que esa versión no es el brazo enviado.
+**Corrección de una conclusión mía anterior.** Primero escribí que este 0/0 era «imposible», razonando
+que 59724575 puntuó 0,531 contra 0,532 de la base y que por tanto sus archivos tenían que diferir. **Eso
+era un error de razonamiento sobre cómo puntúa una competición de código:** el archivo que se puntúa lo
+**recalcula Kaggle sobre el test oculto** al enviar, mientras que estas 400 moléculas son las de
+`sample_submission.csv`, el test visible. Dos brazos pueden coincidir exactamente en las 400 visibles y
+diferir en el oculto, que es donde sale el 0,531 contra 0,532. **Así que el 0/0 es perfectamente posible
+y lo anoto como tal.**
 
-Por tanto **esa columna queda vacía a propósito**. Publicar esos números como divergencia en el test
-sería pasar por medición algo que la propia tabla desmiente. La divergencia que sí está medida con
-réplicas exactas del pipeline completo es la del panel, en la tabla de arriba: 19 cabezas de 607 para
-59681180. 59637508 no tiene réplica local, así que no entra con números.
+Lo que no cambia es la utilidad de la columna: si los dos brazos coinciden en las 400 visibles, esta
+medición **no distingue** divergencia, y por eso **la columna sigue vacía** — no por contradictoria, sino
+por poco informativa. La divergencia que sí está medida, con réplicas exactas del pipeline completo, es
+la del panel de la tabla de arriba: 19 cabezas de 607 para 59681180. 59637508 no tiene réplica local, así
+que no entra con números.
+
+**Y una consecuencia operativa que casi costó caro:** los vigilantes de envío validaban exigiendo «al
+menos 500 filas», pensando que un CSV de 400 era un subconjunto recortado. **Con 400 moléculas en
+`sample_submission.csv`, esa regla habría bloqueado todos los envíos.** Está corregida: ahora validan con
+`exp102/validar_envio.py`, que comprueba el conjunto exacto de `molecule_id`, la ausencia de celdas
+vacías, entre 1 y 25 SMILES por fila y que todos parseen con RDKit.
 
 ## Reproducir
 
