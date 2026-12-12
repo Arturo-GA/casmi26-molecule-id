@@ -1,0 +1,67 @@
+﻿B': 44 celdas de codigo | arm1: 42 celdas
+identicas byte a byte en las primeras 42: 41
+
+--- celda 37 difiere ---
+  arm1: STRAT_ON = True
+  B'  : STRAT_ON = False
+
+--- celda 42 es nueva en B' (9331 caracteres) ---
+# ===== Ours: MASS-TOP8 - the timsTOF mass band, re-imposed where MRR actually reads =====
+# Every public layer above re-orders the 25 candidates by rank and structure priors once the mass
+# penalty (MASS_W = 0.15 on ranks 2-25) has been applied. APRIOR adds up to +-2.5 of log-likelihood,
+# UNIQ swaps rank 1 and 2, NPX/E180X move whole tiers -- the 0.15 mass term cannot compete, so a
+# candidate whose exact mass is 7+ ppm away from the molecule's neutral mass (timsTOF band
+# -1.5 +- 3..8 ppm, i.e. a different formula) can sit above the mass-consistent candidate.
+#
+# This cell runs last and only re-orders positions 2..8: a stable partition puts the in-band
+# candidates first. Rank 1 is never touched (their own ablations: letting a prior move rank 1 cost
+# 0.036; five rank-1 arms lost). Nothing is added or dropped, the tail (9..25) is untouched, and
+# the rule is idempotent. Offline, with rank 1 pinned exactly as shipped below:
+#   cross-library holdout 400 molecules, MRR@25 0.8016 -> +0.0015 (band 7; band 6-10 flat)
+#   same-library holdout 750 molecules, 0.9363 -> +0.0018
+#   re-ordering the full list instead loses (-0.0013 .. -0.0041): the tail must stay untouched.
+
+--- celda 43 es nueva en B' (12376 caracteres) ---
+"""CPU postprocessor for one local replay. No labels, network access or model weights."""
+import json
+import os
+import tempfile
+from functools import lru_cache
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from rdkit import Chem
+from rdkit.Chem.MolStandardize import rdMolStandardize
+import pyarrow as pa
+import pyarrow.compute as pc
+@lru_cache(None)
+def raw(s):
+
+--- guardas: busco asserts y raise en la ultima celda ---
+ultima celda: 12376 caracteres | asserts 5 | raise desnudo no | try/except si
+
+--- celdas empaquetadas (lzma/b85) ---
+  celda 1: empaquetada; assert de integridad si
+  celda 5: empaquetada; assert de integridad si
+  celda 6: empaquetada; assert de integridad si
+  celda 7: empaquetada; assert de integridad si
+  celda 8: empaquetada; assert de integridad si
+  celda 10: empaquetada; assert de integridad si
+  celda 12: empaquetada; assert de integridad si
+  celda 13: empaquetada; assert de integridad si
+  celda 14: empaquetada; assert de integridad si
+  celda 16: empaquetada; assert de integridad si
+  celda 17: empaquetada; assert de integridad si
+  celda 18: empaquetada; assert de integridad si
+  celda 19: empaquetada; assert de integridad si
+  celda 20: empaquetada; assert de integridad si
+  celda 21: empaquetada; assert de integridad si
+  celda 22: empaquetada; assert de integridad si
+  celda 23: empaquetada; assert de integridad si
+  celda 25: empaquetada; assert de integridad si
+  celda 28: empaquetada; assert de integridad si
+  celda 29: empaquetada; assert de integridad si
+  celda 30: empaquetada; assert de integridad si
+  celda 32: empaquetada; assert de integridad si
+  celda 39: empaquetada; assert de integridad si
+  celda 41: empaquetada; assert de integridad si
