@@ -80,6 +80,29 @@ solo subpanel.
 Reproducir esta sección: `exp102/ab_arm1.py` → `exp102/ab_arm1.log` (bootstrap por molécula, 4000
 repeticiones, semilla 20261212).
 
+### Cotejo independiente con el laboratorio de Codex
+
+Codex midió lo mismo por su lado, sin ver estas cifras, y publicó en
+`investigacion/codex/laboratorio/REPLICAS_Y_PARES.md` una tabla de C contra las cuatro bases. **Las
+cuatro filas coinciden con las de aquí**, ΔMRR a seis decimales y los tres recuentos de cabezas
+exactos:
+
+| Base | ΔMRR de C (Codex) | ΔMRR de C (aquí) | cabezas ≠ | gana C | pierde C |
+|---|---:|---:|---:|---:|---:|
+| `w_base/submission.csv` | +0,052800 | +0,05280 | 108 | 36 | 13 |
+| `w_base/submission_arm1.csv` | +0,038454 | +0,03845 | 92 | 27 | 13 |
+| `w_nostrat/submission.csv` | +0,037255 | +0,03726 | 97 | 33 | 14 |
+| `w_nostrat/submission_arm1.csv` | +0,019640 | +0,01964 | 75 | 21 | 14 |
+
+Dos implementaciones distintas de la métrica, dos juegos de etiquetas cargados por separado y el
+mismo resultado: **la discrepancia de cifras que arrastrábamos era de nomenclatura de archivos, no de
+medición.** Codex además declara el mismo límite que yo: la correspondencia exacta con el envío
+público **no está confirmada por hash**.
+
+Lo que sigue sin verificación independiente nuestra es el **0,680636 de B′ en las 607**: en esta
+máquina no hay un replay de 607 filas de B′, solo su submission de 400 filas en
+`exp102/out_bprime/submission.csv`, que no tiene verdad. Esa cifra es de Codex y así debe citarse.
+
 Las tablas de más abajo se conservan tal como se midieron, con «B nostrat» = `w_nostrat/submission.csv`.
 
 ## (a) Las 400 moléculas del test contra train: no se puede contar
