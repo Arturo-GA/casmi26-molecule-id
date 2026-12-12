@@ -1,0 +1,35 @@
+﻿--- mapa clave -> SMILES ---
+  exp03\panel\ciead\labels.json: +200 claves
+  exp07\myco_panel\labels.json: +51 claves
+  exp03\panel\labels.json: +43 claves
+  exp29\labels.json: +40 claves
+  exp40\labels.json: +8 claves
+  exp92\labels.json: +250 claves
+  baseline\historical_r10_inputs\labels.json: +512 claves
+  exp03\panel\reserve_shortlist\labels.json: +4 claves
+  exp18\mfsa_panel\labels.json: +3 claves
+  exp40\provisional\labels.json: +1 claves
+  exp72\acantha_positive\custody\labels.json: +1 claves
+  exp83\panel\labels.json: +23 claves
+  total 1136 claves -> investigacion\mapa_inchikey14_smiles.json
+
+--- pool por molecula ---
+  frozen_candidate_evidence: 15117 filas, 607 moleculas
+  eng_lists.json: +0 candidatas
+  pc_lists.json: +0 candidatas
+  vt_lists.json: +0 candidatas
+  claves en train: 275810
+
+357 limpias (n=357): clase 1 0 (0.0%) | clase 2 276 (77.3%) | clase 3 81 (22.7%)   [referencia 16/45/39]
+
+74 timsTOF (n=74): clase 1 0 (0.0%) | clase 2 55 (74.3%) | clase 3 19 (25.7%)   [referencia 16/45/39]
+
+--- novt frente a arm1, por clase (limpias) ---
+  clase 1: n=0
+  clase 2 n= 276 | arm1 0.58905 -> novt 0.62224 | delta +0.03318 [+0.01544, +0.05145] | cabezas 27 (9 a favor, 4 en contra)
+  clase 3 n=  81 | arm1 0.00000 -> novt 0.00000 | delta +0.00000 [+0.00000, +0.00000] | cabezas 16 (0 a favor, 0 en contra)
+
+--- B frente a arm1, por clase (limpias) ---
+  clase 1: n=0
+  clase 2 n= 276 | arm1 0.58905 -> B 0.61339 | delta +0.02434 [+0.01260, +0.03745] | cabezas 16 (7 a favor, 0 en contra)
+  clase 3 n=  81 | arm1 0.00000 -> B 0.00000 | delta +0.00000 [+0.00000, +0.00000] | cabezas 6 (0 a favor, 0 en contra)

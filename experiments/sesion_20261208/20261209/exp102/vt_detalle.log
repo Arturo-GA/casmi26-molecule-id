@@ -1,0 +1,70 @@
+﻿mov = moleculas cuya verdad cambia de posicion | cab = cambios de cabeza (rango 1)
+
+--- novt frente a arm1 ---
+  357 limpias     n= 357 | mov   98 | cab   43 | dMRR +0.02565
+  74 timsTOF      n=  74 | mov   20 | cab   12 | dMRR +0.03349
+  283 no timsTOF  n= 283 | mov   78 | cab   31 | dMRR +0.02361
+  np250           n= 250 | mov   10 | cab    3 | dMRR +0.00562
+  p294            n= 294 | mov   83 | cab   39 | dMRR +0.02166
+  p63             n=  63 | mov   15 | cab    4 | dMRR +0.04431
+  607 completo    n= 607 | mov  108 | cab   46 | dMRR +0.01740
+
+--- B frente a arm1 ---
+  357 limpias     n= 357 | mov   41 | cab   22 | dMRR +0.01881
+  74 timsTOF      n=  74 | mov   20 | cab   12 | dMRR +0.03349
+  283 no timsTOF  n= 283 | mov   21 | cab   10 | dMRR +0.01498
+  np250           n= 250 | mov    3 | cab    3 | dMRR +0.00367
+  p294            n= 294 | mov   31 | cab   18 | dMRR +0.01700
+  p63             n=  63 | mov   10 | cab    4 | dMRR +0.02728
+  607 completo    n= 607 | mov   44 | cab   25 | dMRR +0.01258
+
+--- C frente a B ---
+  357 limpias     n= 357 | mov  132 | cab   75 | dMRR +0.01964
+  74 timsTOF      n=  74 | mov   35 | cab   26 | dMRR +0.01015
+  283 no timsTOF  n= 283 | mov   97 | cab   49 | dMRR +0.02212
+  np250           n= 250 | mov   19 | cab   14 | dMRR -0.00229
+  p294            n= 294 | mov  111 | cab   61 | dMRR +0.02237
+  p63             n=  63 | mov   21 | cab   14 | dMRR +0.00691
+  607 completo    n= 607 | mov  151 | cab   89 | dMRR +0.01061
+
+--- C frente a arm1 ---
+  357 limpias     n= 357 | mov  133 | cab   92 | dMRR +0.03845
+  74 timsTOF      n=  74 | mov   34 | cab   35 | dMRR +0.04364
+  283 no timsTOF  n= 283 | mov   99 | cab   57 | dMRR +0.03710
+  np250           n= 250 | mov   21 | cab   17 | dMRR +0.00138
+  p294            n= 294 | mov  112 | cab   74 | dMRR +0.03937
+  p63             n=  63 | mov   21 | cab   18 | dMRR +0.03419
+  607 completo    n= 607 | mov  154 | cab  109 | dMRR +0.02318
+
+--- novt frente a B ---
+  357 limpias     n= 357 | mov   58 | cab   21 | dMRR +0.00684
+  74 timsTOF      n=  74 | mov    0 | cab    0 | dMRR +0.00000
+  283 no timsTOF  n= 283 | mov   58 | cab   21 | dMRR +0.00863
+  np250           n= 250 | mov    7 | cab    0 | dMRR +0.00195
+  p294            n= 294 | mov   53 | cab   21 | dMRR +0.00466
+  p63             n=  63 | mov    5 | cab    0 | dMRR +0.01703
+  607 completo    n= 607 | mov   65 | cab   21 | dMRR +0.00483
+
+--- |delta rango reciproco| por subpanel, sin VT frente a arm1 ---
+subpanel      n  movidas   suma |d|  media por movida
+ciead       200       58   10.22237           0.17625
+rypar        43       12    2.35909           0.19659
+myco         51       13    1.64549           0.12658
+mfsa         40        8    1.60635           0.20079
+mycoext      23        7    1.35198           0.19314
+np250       250       10    1.75110           0.17511
+
+--- mismo desglose para B frente a arm1 ---
+subpanel      n  movidas   suma |d|  media por movida
+ciead       200       18    3.99047           0.22169
+rypar        43        0    0.00000           0.00000
+myco         51       13    1.64549           0.12658
+mfsa         40        3    0.53333           0.17778
+mycoext      23        7    1.35198           0.19314
+np250       250        3    1.08333           0.36111
+
+--- busco el replay cuyos deltas frente a B dan +0,025 / +0,010 / +0,036 ---
+  (sin coincidencias impresas = ningun replay local reproduce el trio)
+  sin VT contra B: p294 +0.00466 | np250 +0.00195 | p63 +0.01703
+  sin VT contra arm1: p294 +0.02166 | np250 +0.00562 | p63 +0.04431
+  tamanos: p294 294 | np250 250 | p63 63

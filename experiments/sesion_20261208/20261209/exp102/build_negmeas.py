@@ -65,27 +65,46 @@ def arreglar_rdkit(dst):
     Never fatal: if the download fails the original wheel is left exactly as it was, and the runner
     fails as before with the same message, which is no worse than today.
     """
+    # The wheels are stored as *.whl.ice, renamed on purpose so a notebook glob for rdkit-*.whl can
+    # never pick them up (see install_site's own docstring). v7 failed because my check required the
+    # name to END in .whl, so it matched nothing and printed nothing - a detector that finds zero and
+    # says zero. Hence '.whl' in f, and the replacement is written back with the same .whl.ice name.
     tag = f'cp{sys.version_info.major}{sys.version_info.minor}'
     for root, _dirs, files in os.walk(dst):
-        malas = [f for f in files if f.startswith('rdkit') and f.endswith('.whl') and tag not in f]
-        if not malas:
+        ruedas = [f for f in files if 'rdkit' in f and '.whl' in f]
+        if not ruedas:
             continue
-        if any(f.startswith('rdkit') and tag in f for f in files):
-            print(f'[rdkit] {root}: ya hay una rueda {tag}; no toco nada', flush=True)
+        print(f'[rdkit] {root}: ruedas de rdkit presentes {ruedas}', flush=True)
+        if any(tag in f for f in ruedas):
+            print(f'[rdkit] ya hay una para {tag}; no toco nada', flush=True)
             continue
-        print(f'[rdkit] {root}: {malas} no sirven para {tag}; descargando una que si', flush=True)
-        r = subprocess.run([sys.executable, '-m', 'pip', 'download', 'rdkit',
-                            '--only-binary', ':all:', '--no-deps', '-d', root],
-                           capture_output=True, text=True)
-        nuevas = [f for f in os.listdir(root)
-                  if f.startswith('rdkit') and f.endswith('.whl') and tag in f]
+        # The VERSION matters, not just the tag: v8 fetched the latest (2026.09.3) and ICEBERG
+        # refused it on its own - "ICEBERG needs 2025.03.x (Kekulize differs in 2026.03)". So ask
+        # for the required series first and only fall back to latest, which at least gets the same
+        # explicit refusal instead of a silent difference in aromaticity.
+        print(f'[rdkit] ninguna sirve para {tag}; descargando', flush=True)
+        tmp = os.path.join(WORK, '_rdkit_dl')
+        os.makedirs(tmp, exist_ok=True)
+        nuevas = []
+        for spec in ('rdkit==2025.3.6', 'rdkit~=2025.3.0', 'rdkit'):
+            r = subprocess.run([sys.executable, '-m', 'pip', 'download', spec,
+                                '--only-binary', ':all:', '--no-deps', '-d', tmp],
+                               capture_output=True, text=True)
+            nuevas = [f for f in os.listdir(tmp)
+                      if 'rdkit' in f and f.endswith('.whl') and tag in f]
+            print(f'[rdkit] «{spec}» -> {nuevas if nuevas else "nada para " + tag}', flush=True)
+            if nuevas:
+                break
         if not nuevas:
             print(f'[rdkit] la descarga no dio una rueda {tag}; dejo todo como estaba.\n'
-                  f'        {r.stdout[-700:]}\n        {r.stderr[-700:]}', flush=True)
+                  f'        {r.stdout[-600:]}\n        {r.stderr[-600:]}', flush=True)
             continue
-        for f in malas:
+        for f in ruedas:
             os.remove(os.path.join(root, f))
-        print(f'[rdkit] {root}: ahora {nuevas}, retiradas {malas}', flush=True)
+        for f in nuevas:
+            shutil.copyfile(os.path.join(tmp, f), os.path.join(root, f + '.ice'))
+        print(f'[rdkit] {root}: ahora {[f + ".ice" for f in nuevas]}, retiradas {ruedas}',
+              flush=True)
 
 # ── guard: the adducts we are about to widen to must map to the 2.1 indices, and every negative one
 # must come back as a negative ion. [M+H-CH2O2]+ (index 8) looks like formate but is positive.
@@ -136,7 +155,12 @@ for tag, pkg, runner, extra in (('ice', ICE_PKG, 'ice_runner.py', ['--bs', '96']
                '--device', 'cuda', '--budget', str(min(5400, left)),
                '--site', '/kaggle/working/ice_site'] + extra
         if tag == 'gl':
-            cmd += ['--wheels', os.path.join(ICE_PKG, 'wheels')]
+            # The PATCHED copy of the ice package, not the mounted original: in v8 GLACIER still
+            # died on the cp312 wheel because this pointed at the read-only mount, which the wheel
+            # fix never touches. ice's own copy is made first in the loop, so it exists by now.
+            ice_dst = os.path.join(WORK, 'pkg_' + os.path.basename(ICE_PKG), 'wheels')
+            cmd += ['--wheels', ice_dst if os.path.isdir(ice_dst)
+                    else os.path.join(ICE_PKG, 'wheels')]
         print('>>', ' '.join(cmd), flush=True)
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=max(600, min(5700, left + 300)))
         print(r.stdout[-4000:], flush=True)
