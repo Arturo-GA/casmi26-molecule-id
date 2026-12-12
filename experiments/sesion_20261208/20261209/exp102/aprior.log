@@ -1,0 +1,36 @@
+﻿casmi26-0532-repro-iter17-keep1.ipynb: 43 cells
+
+=== cell 2, lines 134-147 (context of the override) ===
+   134| if V29_PARITY_ROLLBACK:
+   135|     ENABLE_NPX = False
+   136| 
+   137| if V28_PARITY_ROLLBACK:
+   138|     EXTLIB_TIER2_TAU = None
+   139|     RUN_FR325_AFTER_P5 = False
+   140|     FR325_SESSION_S = 8.4 * 3600
+   141|     P5_TAIL_SESSION_S = 8.6 * 3600
+   142|     ENABLE_APRIOR = False
+   143|     ENABLE_UNIQ = False
+   144|     ENABLE_NPX = False
+   145|     ENABLE_E180X = False
+
+=== cell 2 (7743 chars) ===
+    36| POP_W, SPEC_W, NP_W = 0.12, 0.12, 0.12
+    80| P5_TAIL_SESSION_S = 8.0 * 3600  # Hard session guard leaving time for FR 3-25, APRIOR, UNIQ, and E180X
+    84| FR325_SESSION_S = 8.2 * 3600  # Hard session guard before APRIOR/UNIQ/E180X and 9h Kaggle GPU limit
+    86| # ── Stage 8a: APRIOR Empirical Adduct-Pattern Prior (goodpjw2008 / omerfarukmerey 0.500 LB, Ranks 2-25) ──
+    87| ENABLE_APRIOR = True
+    88| APRIOR_LAM = 0.5
+    89| APRIOR_GAMMA = 1.5
+    90| APRIOR_KEEP1 = True           # Strictly lock Rank-1 (validated 0.500 LB; moving Rank-1 without shield dropped to 0.459)
+    91| APRIOR_PROTECT = True
+    92| APRIOR_PROTECT_LIB = 0.90
+    93| APRIOR_N_TRAIN = 60000
+    94| APRIOR_TREES = 300
+    95| APRIOR_BUDGET_S = 1500.0
+    96| APRIOR_SESSION_S = 8.65 * 3600
+   142| ENABLE_APRIOR = False
+
+=== cell 26 (4270 chars) ===
+    46| (f'Stage 8a: APRIOR Adduct-Pattern Prior (LAM={APRIOR_LAM:.2f}, ranks 2-25)', ROOT / 'submission_pre_uniq.csv'),
+
