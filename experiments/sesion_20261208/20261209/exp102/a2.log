@@ -1,0 +1,15 @@
+﻿607 lists | 14568 distinct SMILES | popularity known for 5794
+  a_full: built
+  b_frag: built
+  p_pop: built
+
+clean molecules (no train leakage): 357
+B baseline MRR: 607 0.66758 | clean 0.47422
+
+variant   MRR clean       dMRR                 95% CI  heads  won  lost
+a_full   clean   0.48283   +0.00861 [-0.00107,+0.01874]     32    6     4
+a_full   607     0.67479   +0.00721 [+0.00052,+0.01387]     36    9     5
+b_frag   clean   0.47363   -0.00059 [-0.00166,+0.00057]      0    0     0
+b_frag   607     0.66718   -0.00040 [-0.00103,+0.00027]      0    0     0
+p_pop    clean   0.47765   +0.00344 [-0.00786,+0.01476]     31    6     7
+p_pop    607     0.67098   +0.00340 [-0.00421,+0.01108]     36    9     9
