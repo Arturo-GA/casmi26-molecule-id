@@ -1,0 +1,77 @@
+﻿train.parquet: 2538424 filas, 18 columnas
+columnas: ['ingest_lib', 'normalized_smiles', 'inchikey', 'inchikey14', 'molecular_formula', 'ionization_mode', 'instrument_type', 'adduct', 'adduct_orig', 'precursor_mz', 'precursor_error_ppm', 'ms2_mzs', 'ms2_normalized_intensities', 'num_peaks', 'base_peak_intensity', 'collision_energy_ev', 'collision_energy_orig', 'collision_energy_orig_units']
+
+uso: biblioteca='ingest_lib' instrumento='instrument_type' clave='inchikey14'
+leidas 2538424 filas
+
+--- biblioteca x instrumento (las 30 mayores) ---
+                                       espectros  estructuras
+ingest_lib   instrument_type                                 
+enveda-180   timsTOF                     1153785       182941
+pluskal_ms2  Orbitrap                     527581        46821
+riken        QTOF                         125936         2524
+gnps         Orbitrap                     118223        29108
+riken        Orbitrap                      97824         3099
+massbank     LC-ESI-QTOF                   46569         4925
+gnps         qTof                          29328        10837
+riken        ESI-QFT                       28254         2226
+mona         ESI-QFT                       27555         2236
+riken        LC-ESI-QTOF                   27357         4961
+gnps         ToF                           26534         8853
+spectraverse qtof                          26030         7447
+mona         LC-ESI-QTOF                   22407         4526
+gnps         ESI-QFT                       21164         2206
+massbank     LC-ESI-QFT                    21066         3288
+             LC-ESI-ITFT                   20080         2087
+riken        LC-ESI-QFT                    16186         3189
+spectraverse orbitrap                      15337         2744
+mona         LC-ESI-QFT                    15327         3221
+riken        LC-ESI-ITFT                   13049         1336
+gnps         Hybrid FT                      9038         1511
+spectraverse iontrap                        8595         1195
+mona         LC-ESI-ITFT                    8458         1060
+msdial       LC-ESI-QTOF                    7890         2859
+massbank     LC-ESI-QQ                      7879         1352
+riken        Linear Ion Trap                6354         2219
+mona         Maxis II HD Q-TOF Bruker       6022         3274
+msdial       LC-ESI-QQ                      4635          771
+riken        LC-ESI-QQ                      4454          873
+msdial       Flow-injection QqQ/MS          3479          623
+
+--- por biblioteca: estructuras unicas, y cuantas medidas en timsTOF ---
+              estructuras  en timsTOF      %
+ingest_lib                                  
+enveda-180         182941      182941  100.0
+drug_plus            2539           0    0.0
+gnps                45750           0    0.0
+masaryk               416           0    0.0
+massbank             9180           0    0.0
+mona                11681           0    0.0
+msdial               9127           0    0.0
+pluskal_ms2         46821           0    0.0
+riken               15892           0    0.0
+spectraverse         9631           0    0.0
+
+--- las cuatro que pides ---
+  riken                  estructuras   15892 | en timsTOF       0 (0.0%)
+  gnps                   estructuras   45750 | en timsTOF       0 (0.0%)
+  massbank               estructuras    9180 | en timsTOF       0 (0.0%)
+  mona                   estructuras   11681 | en timsTOF       0 (0.0%)
+
+total de estructuras distintas en timsTOF: 182941
+instrumentos distintos: 82
+
+--- instrumentos mas frecuentes ---
+instrument_type
+timsTOF        1153785
+Orbitrap        745562
+QTOF            125936
+LC-ESI-QTOF     104482
+ESI-QFT          77342
+LC-ESI-QFT       55024
+LC-ESI-ITFT      45109
+qTof             33777
+ToF              26535
+qtof             26111
+LC-ESI-QQ        19283
+orbitrap         15361
