@@ -68,18 +68,32 @@ Ese esquema basta: **no pide espectros, ni modelo preentrenado, ni GPU.** Se pue
 `msagg` directamente, o reimplementarlo en 200 líneas; el formato es lo que importa, porque
 es lo que permite comparar contra sus fusiones fijas (sección 6).
 
-### 2.1 Aviso: no he podido inspeccionar `exp100/out/`
+### 2.1 Aviso: `exp100/out/` no existe en mi copia; esto es lo que SÍ localicé
 
-Esa carpeta no existe en mi contenedor, sólo en la PC. **No sé qué columnas emite hoy**, así
-que especifico el contrato, no los nombres de archivo. Lo que sí he verificado en el repo:
+`exp100/out/` no está en mi contenedor, así que **no sé qué columnas emite**. Especifico el
+contrato, no los nombres de archivo. Lo que sí encontré y sirve de punto de partida:
 
-- `exp03/base531/ciead/results/replay_ranked.csv` y los `submission_*.csv` por etapa
-  contienen **sólo** `molecule_id,smiles` con los SMILES en orden. **No llevan puntajes.**
-- `analog_audit.csv` lleva unos pocos escalares por consulta
-  (`direct,n_nb,n_cands,top_pred,top_smiles,top_sc`), no una matriz por candidato.
-- `cell_14.py` lee `ROOT/neural_candidate_features.parquet` con columnas
-  `molecule_id, smiles`, y construye en memoria `MASS_PPM[mid][smiles]`,
-  `MASS_PEN[mid][smiles]` y usa `V8_LIB[mid]`.
+- **La fusión real está en `experiments/sesion_20261208/20261209/exp98/iter17_cell.py`**,
+  función `_zscore_dict_for_cands` (línea 819) y `run_neon17_e160_12arch_fdb_fusion`. Ése es
+  el linaje cosmorin Iter17. Es el archivo del que hay que leer los nombres de los canales.
+- **`exp100/pod2/labels607.json`** son las etiquetas de las 607 listas del replay. Ésa es la
+  fuente de `reference_keys`.
+- `exp100/g1_rows.csv` (1.074 filas,
+  `set,group,truth,k1,k2,ice_gap,mid,arm,n_nb,g1,g2,used1,used2,sec`) son comparaciones por
+  pares de misma fórmula, no la matriz por candidato. No sirve como `X`, pero sí como
+  ejemplo del formato de volcado.
+- `exp74/rypar_blind.json` ya volca `arms.<arm>.scores` como lista de 2 × 31 (dos
+  puntuadores por 31 candidatos: 25 base + 6 extras). **Es exactamente la forma que hace
+  falta, con dos columnas en vez de veinte.** Ampliar ese volcado es la vía más corta.
+- `research_wide/leaders_1208/above_0531/fr62/harmonized_fr_blend.py` tiene `_zscore`,
+  `_dedup_cap` y `blend_apex_with_frnet`, con `DEFAULT_W=.75`, `MAX_W=1.`,
+  `MAX_CANDIDATES=25` y **`FRNET_MAX_PROMOTE_RANK=3`**. Ese último es ya una guarda de
+  promoción: conviene heredar la idea en la sección 5 en vez de inventar otra.
+
+Lo que verifiqué que **no** sirve: `replay_ranked.csv` y los `submission_*.csv` por etapa
+llevan **sólo** `molecule_id,smiles` con los SMILES en orden, sin puntajes; y
+`analog_audit.csv` lleva unos pocos escalares por consulta
+(`direct,n_nb,n_cands,top_pred,top_smiles,top_sc`), no una matriz.
 
 **Primera tarea, por tanto:** comprobar si la réplica ya materializa puntajes por candidato.
 Si sólo emite listas ordenadas, hay que **instrumentar la réplica para que los volque**, y
@@ -130,9 +144,38 @@ pueda faltar. La misma convención en el ajuste y en la predicción, y escrita e
 Esto no es cosmético. Hay **49 listas ciegas** en el panel (33 por modo negativo, 16 por
 `[M+NH4]+`), con MRR 0,296 contra 0,447 de las cubiertas. Si un simulador ausente entra hoy
 como 0 y **sólo algunos** candidatos de la lista están ausentes, esos candidatos se hunden
-frente a los que sí tienen puntaje: eso es sesgo, no falta de información. **Mientras se
-exporta la matriz, comprobar y anotar qué hace hoy la Z-RRF con los ausentes.** Es un dato
-gratis y de valor propio, independiente de que la fusión aprendida funcione o no.
+frente a los que sí tienen puntaje: eso es sesgo, no falta de información. **Ya comprobé qué hace hoy la Z-RRF, y la respuesta es tranquilizadora.** En
+`exp98/iter17_cell.py`, `_zscore_dict_for_cands` termina así, literal:
+
+```python
+ok = np.isfinite(vals)
+if int(ok.sum()) < 2:
+    return None
+sd = float(np.std(vals[ok]))
+if sd < 1e-9:
+    return None
+return np.where(ok, (vals - float(np.mean(vals[ok]))) / sd, 0.0)
+```
+
+Es decir: la media y la desviación se calculan **sólo sobre los valores finitos**, la columna
+se **descarta entera** si hay menos de dos finitos o si no tiene varianza, y un candidato
+ausente recibe **0,0, que tras estandarizar es la media de la columna**. O sea **neutro, no
+el peor**. Mi sospecha fuerte de la ronda 50 queda retirada: no hay un «ausente = 0 = peor».
+
+Queda un matiz real, menor, que Codex debe tener presente al construir `X`: un candidato
+ausente queda clavado en la media exacta, así que **empata con todos los demás ausentes** y
+queda por encima de cualquier candidato que el simulador sí puntuó **por debajo** de la
+media. En una lista parcialmente cubierta eso eleva a los no puntuados sobre los que el
+simulador rechazó. Si la verdad es uno de los rechazados por error del simulador, pierde.
+No es «no contribución» como en RRF, es «contribución neutra», y conviene que el modelo
+aprendido reciba además una columna indicadora `is_missing_<canal>` para poder distinguir
+las dos situaciones en vez de heredar la convención a ciegas.
+
+Nota de inconsistencia entre rutas de código, que vale la pena anotar: `exp74/score.py`
+usa otra convención en su función `top()` — `if len(pairs) != len(keys) or not pairs:
+return` — es decir **se abstiene por completo** si a cualquier candidato le falta el
+puntaje. Dos rutas del mismo proyecto tratan los ausentes de forma distinta. No es
+necesariamente un error (son decisiones distintas), pero hay que declarar cuál se usa.
 
 ---
 
