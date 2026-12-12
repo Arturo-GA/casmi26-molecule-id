@@ -1,0 +1,52 @@
+﻿
+=== A = 59637501 (w_base) ===
+pairs with a head margin on the clean panel: 302 | truth at 1: 96 | at 2: 52 | MRR 0.46000
+  decile of |margin| | n | truth at 1 (95%) | truth at 2 (95%) | p1 - p2
+    1 |  31 | 0.39 [0.24,0.56] | 0.13 [0.05,0.29] | +0.26  (|margin| <= 0.071)
+    2 |  30 | 0.47 [0.30,0.64] | 0.33 [0.19,0.51] | +0.13  (|margin| <= 0.148)
+    3 |  30 | 0.33 [0.19,0.51] | 0.10 [0.03,0.26] | +0.23  (|margin| <= 0.248)
+    4 |  30 | 0.30 [0.17,0.48] | 0.13 [0.05,0.30] | +0.17  (|margin| <= 0.367)
+    5 |  30 | 0.33 [0.19,0.51] | 0.20 [0.10,0.37] | +0.13  (|margin| <= 0.500)
+    6 |  30 | 0.40 [0.25,0.58] | 0.13 [0.05,0.30] | +0.27  (|margin| <= 0.682)
+    7 |  30 | 0.33 [0.19,0.51] | 0.13 [0.05,0.30] | +0.20  (|margin| <= 0.942)
+    8 |  30 | 0.23 [0.12,0.41] | 0.20 [0.10,0.37] | +0.03  (|margin| <= 1.281)
+    9 |  30 | 0.27 [0.14,0.44] | 0.13 [0.05,0.30] | +0.13  (|margin| <= 1.818)
+   10 |  31 | 0.13 [0.05,0.29] | 0.23 [0.11,0.40] | -0.10  (|margin| <= 4.312)
+  choosing the cut on half A (want heads changed high, dMRR not below -0.005):
+  half A: cut |margin| <= 0.072 | heads changed 16 of 150 | dMRR -0.01667 95% [-0.03333, +0.00000] | truths lost 6, gained 1
+  half A: cut |margin| <= 0.148 | heads changed 26 of 150 | dMRR -0.02000 95% [-0.04333, +0.00333] | truths lost 10, gained 4
+  half A: cut |margin| <= 0.249 | heads changed 45 of 150 | dMRR -0.02333 95% [-0.05333, +0.00667] | truths lost 14, gained 7
+  half A: cut |margin| <= 0.370 | heads changed 59 of 150 | dMRR -0.03667 95% [-0.07000, +0.00000] | truths lost 20, gained 9
+  half A: cut |margin| <= 0.510 | heads changed 68 of 150 | dMRR -0.03667 95% [-0.07333, +0.00000] | truths lost 23, gained 12
+  half A: cut |margin| <= 1.142 | heads changed 108 of 150 | dMRR -0.06667 95% [-0.11667, -0.02000] | truths lost 36, gained 16
+  half A: cut |margin| <= 4.312 | heads changed 150 of 150 | dMRR -0.08000 95% [-0.13000, -0.02667] | truths lost 47, gained 23
+  -> cut chosen on A: 0.072
+  half B (held out): cut |margin| <= 0.072 | heads changed 15 of 152 | dMRR -0.00987 95% [-0.02961, +0.00987] | truths lost 6, gained 3
+  all 357 clean: cut |margin| <= 0.072 | heads changed 31 of 302 | dMRR -0.01325 95% [-0.02649, +0.00000] | truths lost 12, gained 4
+  bar (>=50 heads changed and no worse than -0.005 on the 357): FAILS
+
+=== sin STRAT = 59681180 (w_nostrat) ===
+pairs with a head margin on the clean panel: 301 | truth at 1: 98 | at 2: 58 | MRR 0.47360
+  decile of |margin| | n | truth at 1 (95%) | truth at 2 (95%) | p1 - p2
+    1 |  31 | 0.45 [0.29,0.62] | 0.13 [0.05,0.29] | +0.32  (|margin| <= 0.064)
+    2 |  30 | 0.47 [0.30,0.64] | 0.33 [0.19,0.51] | +0.13  (|margin| <= 0.139)
+    3 |  30 | 0.37 [0.22,0.54] | 0.13 [0.05,0.30] | +0.23  (|margin| <= 0.242)
+    4 |  30 | 0.37 [0.22,0.54] | 0.10 [0.03,0.26] | +0.27  (|margin| <= 0.362)
+    5 |  30 | 0.40 [0.25,0.58] | 0.20 [0.10,0.37] | +0.20  (|margin| <= 0.488)
+    6 |  30 | 0.33 [0.19,0.51] | 0.13 [0.05,0.30] | +0.20  (|margin| <= 0.657)
+    7 |  30 | 0.23 [0.12,0.41] | 0.17 [0.07,0.34] | +0.07  (|margin| <= 0.942)
+    8 |  30 | 0.27 [0.14,0.44] | 0.30 [0.17,0.48] | -0.03  (|margin| <= 1.259)
+    9 |  30 | 0.27 [0.14,0.44] | 0.17 [0.07,0.34] | +0.10  (|margin| <= 1.680)
+   10 |  30 | 0.10 [0.03,0.26] | 0.27 [0.14,0.44] | -0.17  (|margin| <= 4.312)
+  choosing the cut on half A (want heads changed high, dMRR not below -0.005):
+  half A: cut |margin| <= 0.064 | heads changed 14 of 150 | dMRR -0.01667 95% [-0.03667, +0.00333] | truths lost 7, gained 2
+  half A: cut |margin| <= 0.139 | heads changed 22 of 150 | dMRR -0.01667 95% [-0.04000, +0.01000] | truths lost 10, gained 5
+  half A: cut |margin| <= 0.242 | heads changed 41 of 150 | dMRR -0.02000 95% [-0.05000, +0.01000] | truths lost 14, gained 8
+  half A: cut |margin| <= 0.362 | heads changed 54 of 150 | dMRR -0.03333 95% [-0.07000, +0.00000] | truths lost 20, gained 10
+  half A: cut |margin| <= 0.488 | heads changed 67 of 150 | dMRR -0.05667 95% [-0.09667, -0.01667] | truths lost 29, gained 12
+  half A: cut |margin| <= 1.038 | heads changed 104 of 150 | dMRR -0.06333 95% [-0.11333, -0.01667] | truths lost 36, gained 17
+  half A: cut |margin| <= 4.312 | heads changed 150 of 150 | dMRR -0.05333 95% [-0.10667, +0.00333] | truths lost 46, gained 30
+  -> cut chosen on A: 0.064
+  half B (held out): cut |margin| <= 0.064 | heads changed 17 of 151 | dMRR -0.01656 95% [-0.03642, +0.00331] | truths lost 7, gained 2
+  all 357 clean: cut |margin| <= 0.064 | heads changed 31 of 301 | dMRR -0.01661 95% [-0.02990, -0.00332] | truths lost 14, gained 4
+  bar (>=50 heads changed and no worse than -0.005 on the 357): FAILS
