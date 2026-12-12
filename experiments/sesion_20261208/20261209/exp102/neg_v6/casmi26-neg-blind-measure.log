@@ -1,0 +1,46 @@
+[{"stream_name":"stderr","time":5.6068011559999995,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.606839742,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.353198901,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.353256977,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.353265119,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.353269912,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.893691926,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.893715298,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.893718529,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.893721252,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.70277323,"data":"ICE_PKG /kaggle/input/datasets/ahmedberatozer/casmi26-iceberg \n"}
+,{"stream_name":"stdout","time":21.702825538,"data":"GL_PKG  /kaggle/input/datasets/ahmedberatozer/casmi26-glacier \n"}
+,{"stream_name":"stdout","time":21.702831997,"data":"items   /kaggle/input/datasets/jarturo/casmi26-neg-blind/neg_items.json\n"}
+,{"stream_name":"stdout","time":22.311751743,"data":"\n"}
+,{"stream_name":"stdout","time":22.311778265,"data":"adduct map: 21 keys, max index 13 (2.1 OK)\n"}
+,{"stream_name":"stdout","time":22.312845614,"data":"   [M+H]+           -\u003e index 0 -\u003e [M+H]+           signo ok\n"}
+,{"stream_name":"stdout","time":22.313769936,"data":"   [M+Na]+          -\u003e index 1 -\u003e [M+Na]+          signo ok\n"}
+,{"stream_name":"stdout","time":22.314701284,"data":"   [M-H]-           -\u003e index 10 -\u003e [M-H]-           signo ok\n"}
+,{"stream_name":"stdout","time":22.315664817,"data":"   [M+Cl]-          -\u003e index 11 -\u003e [M+Cl]-          signo ok\n"}
+,{"stream_name":"stdout","time":22.316600339,"data":"   [M+CHO2]-        -\u003e index 9 -\u003e [M+CHO2]-        signo ok\n"}
+,{"stream_name":"stdout","time":22.317487393,"data":"   [M+NH4]+         -\u003e index 4 -\u003e [M+H3N+H]+       signo ok\n"}
+,{"stream_name":"stdout","time":22.31824838,"data":"   [M+H-CH2O2]+     -\u003e index 8 -\u003e [M+H-CH2O2]+     signo ok\n"}
+,{"stream_name":"stdout","time":22.430061677,"data":"46 molecules | 145 spectra | 1150 candidates\n"}
+,{"stream_name":"stdout","time":22.477638111,"data":"\n"}
+,{"stream_name":"stdout","time":22.477656454,"data":"python of this notebook: 3.13.16\n"}
+,{"stream_name":"stdout","time":23.783751531,"data":"patched /kaggle/working/pkg_casmi26-iceberg/ice_runner.py: 2 adducts -\u003e 6, mode gate dropped\n"}
+,{"stream_name":"stdout","time":23.78457439,"data":"\u003e\u003e /usr/bin/python3 /kaggle/working/pkg_casmi26-iceberg/ice_runner.py /kaggle/working/pkg_casmi26-iceberg /kaggle/working/neg_in.json /kaggle/working/ice_neg_out.json --device cuda --budget 5400 --site /kaggle/working/ice_site --bs 96\n"}
+,{"stream_name":"stdout","time":26.025212046,"data":"\n"}
+,{"stream_name":"stdout","time":26.026571117,"data":"ice: 46 molecules, 0 non-null candidate scores\n"}
+,{"stream_name":"stdout","time":26.027807673,"data":"ice meta: {\"status\": \"error\", \"n_mols\": 46, \"n_mols_scored\": 0, \"n_mols_covered\": 0, \"n_cands\": 1150, \"n_scored\": 0, \"errors\": [\"Traceback (most recent call last):\\n  File \\\"/kaggle/working/pkg_casmi26-iceberg/ice_runner.py\\\", line 666, in main\\n    meta['rdkit'] = setup_env(a, log)\\n                    ~~~~~~~~~^^^^^^^^\\n  File \\\"/kaggle/working/pkg_casmi26-iceberg/ice_runner.py\\\", line 139, in setup_env\\n    install_site(pkg, a.site, log)\\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\\n  File \\\"/kaggle/working/pkg_casmi26-iceberg/ice_runner.py\\\", line 83, in install_site\\n    raise RuntimeError('pip install failed: ' + r.stdout[-2000:])\\nRuntimeError: pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\nProcessing ./ice_site/.wheels/pytorch_lightning-2.6.6-py3-none-any.whl\\nERROR: rdkit-2025.3.6-cp312-cp3\n"}
+,{"stream_name":"stdout","time":27.507212624,"data":"patched /kaggle/working/pkg_casmi26-glacier/gl_runner.py: 2 adducts -\u003e 6, mode gate dropped\n"}
+,{"stream_name":"stdout","time":27.508282567,"data":"\u003e\u003e /usr/bin/python3 /kaggle/working/pkg_casmi26-glacier/gl_runner.py /kaggle/working/pkg_casmi26-glacier /kaggle/working/neg_in.json /kaggle/working/gl_neg_out.json --device cuda --budget 5400 --site /kaggle/working/ice_site --bs 32 --wheels /kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/wheels\n"}
+,{"stream_name":"stdout","time":29.645090641,"data":"\n"}
+,{"stream_name":"stdout","time":29.648020726,"data":"gl: 46 molecules, 0 non-null candidate scores\n"}
+,{"stream_name":"stdout","time":29.649075755,"data":"gl meta: {\"model\": \"glacier\", \"status\": \"error\", \"n_mols\": 46, \"n_mols_scored\": 0, \"n_mols_covered\": 0, \"n_cands\": 1150, \"n_scored\": 0, \"errors\": [\"Traceback (most recent call last):\\n  File \\\"/kaggle/working/pkg_casmi26-glacier/gl_runner.py\\\", line 801, in main\\n    meta['rdkit'] = setup_env(a, log)\\n                    ~~~~~~~~~^^^^^^^^\\n  File \\\"/kaggle/working/pkg_casmi26-glacier/gl_runner.py\\\", line 176, in setup_env\\n    install_site(find_wheels(pkg, a.wheels), a.site, log)\\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/kaggle/working/pkg_casmi26-glacier/gl_runner.py\\\", line 118, in install_site\\n    raise RuntimeError('pip install failed: ' + r.stdout[-2000:])\\nRuntimeError: pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\nProcessing ./ice_site/.wheels/pytorch_l\n"}
+,{"stream_name":"stdout","time":29.650664916,"data":"\n"}
+,{"stream_name":"stdout","time":29.650684002,"data":"DONE {'ice': 0, 'gl': 0} 22s\n"}
+,{"stream_name":"stderr","time":32.085892239,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":32.085931984,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":32.23019119,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":32.230216461,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":33.036902866,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":33.112858034,"data":"[NbConvertApp] Writing 12025 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":35.722532915,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":36.22938161,"data":"[NbConvertApp] Writing 309973 bytes to __results__.html\n"}
+]

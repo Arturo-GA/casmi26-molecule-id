@@ -48,7 +48,44 @@ def patched_copy(pkg, runner):
     assert OLD_GATE in src, f'{runner}: coverage gate not found - refusing to guess'
     open(p, 'w', encoding='utf-8').write(src.replace(OLD_COV, NEW_COV).replace(OLD_GATE, NEW_GATE))
     print(f'patched {p}: 2 adducts -> 6, mode gate dropped', flush=True)
+    arreglar_rdkit(dst)
     return dst
+
+
+def arreglar_rdkit(dst):
+    """Replace a mismatched RDKit wheel in the COPIED package with one for this interpreter.
+
+    v2 to v6 all died the same way: the package ships rdkit-2025.3.6-cp312 and the kernel runs
+    Python 3.13, so the runner's own pip install raises before any molecule is scored. Pinning
+    docker_image does not work on a freshly pushed kernel - it was pinned by digest in v6 and the
+    log still said 3.13.16. So instead of fighting the image, this fetches a wheel that fits the
+    interpreter actually running. Internet is ON for this kernel, which is allowed: it measures, it
+    does not submit.
+
+    Never fatal: if the download fails the original wheel is left exactly as it was, and the runner
+    fails as before with the same message, which is no worse than today.
+    """
+    tag = f'cp{sys.version_info.major}{sys.version_info.minor}'
+    for root, _dirs, files in os.walk(dst):
+        malas = [f for f in files if f.startswith('rdkit') and f.endswith('.whl') and tag not in f]
+        if not malas:
+            continue
+        if any(f.startswith('rdkit') and tag in f for f in files):
+            print(f'[rdkit] {root}: ya hay una rueda {tag}; no toco nada', flush=True)
+            continue
+        print(f'[rdkit] {root}: {malas} no sirven para {tag}; descargando una que si', flush=True)
+        r = subprocess.run([sys.executable, '-m', 'pip', 'download', 'rdkit',
+                            '--only-binary', ':all:', '--no-deps', '-d', root],
+                           capture_output=True, text=True)
+        nuevas = [f for f in os.listdir(root)
+                  if f.startswith('rdkit') and f.endswith('.whl') and tag in f]
+        if not nuevas:
+            print(f'[rdkit] la descarga no dio una rueda {tag}; dejo todo como estaba.\n'
+                  f'        {r.stdout[-700:]}\n        {r.stderr[-700:]}', flush=True)
+            continue
+        for f in malas:
+            os.remove(os.path.join(root, f))
+        print(f'[rdkit] {root}: ahora {nuevas}, retiradas {malas}', flush=True)
 
 # ── guard: the adducts we are about to widen to must map to the 2.1 indices, and every negative one
 # must come back as a negative ion. [M+H-CH2O2]+ (index 8) looks like formate but is positive.
@@ -88,7 +125,7 @@ inp = os.path.join(WORK, 'neg_in.json')
 json.dump(items, open(inp, 'w', encoding='utf-8'))
 
 results = {}
-print('\npython of this notebook:', sys.version.split()[0], flush=True)   # must be 3.12 for the wheels
+print('\npython of this notebook:', sys.version.split()[0], flush=True)   # the wheel is fetched to fit it
 for tag, pkg, runner, extra in (('ice', ICE_PKG, 'ice_runner.py', ['--bs', '96']),
                                 ('gl',  GL_PKG,  'gl_runner.py',  ['--bs', '32'])):
     out = os.path.join(WORK, f'{tag}_neg_out.json')
@@ -136,20 +173,25 @@ def main():
           'nbformat': 4, 'nbformat_minor': 5}
     name = 'casmi26-neg-blind-measure.ipynb'
     (DST / name).write_text(json.dumps(nb, ensure_ascii=False), encoding='utf-8')
-    # Copy mt8-p100's metadata WHOLESALE and change only what must differ. That kernel installed the
-    # cp312 RDKit wheel successfully, so its environment is the one that works; declaring docker_image
-    # alone did not reproduce it (three runs landed on Python 3.13, which rejects the wheel).
+    # Metadata copied from mt8-p100, but the image pin is NOT what makes this work and should not be
+    # treated as if it were. v6 carried that same docker_image pinned by digest and still ran Python
+    # 3.13.16 - four runs now have landed on 3.13 regardless of the pin, so on a freshly pushed kernel
+    # Kaggle ignores it. The fix is enable_internet: the notebook fetches an RDKit wheel that fits
+    # whatever interpreter it got. Internet is allowed here because this kernel measures and does not
+    # submit; the submission kernels stay offline.
     ref = json.loads((HERE / 'kernels/mt8p100/kernel-metadata.json').read_text(encoding='utf-8-sig'))
     meta = dict(ref)
     meta['id'] = SLUG
     meta['title'] = 'casmi26-neg-blind-measure'
     meta['code_file'] = name
+    meta['enable_internet'] = True
     meta['dataset_sources'] = list(ref['dataset_sources'])
     if 'jarturo/casmi26-neg-blind' not in meta['dataset_sources']:
         meta['dataset_sources'].append('jarturo/casmi26-neg-blind')
     (DST / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    print(f'metadata copied from mt8-p100: image {meta.get("docker_image", "")[-12:]} | '
-          f'machine {meta.get("machine_shape")} | {len(meta["dataset_sources"])} datasets')
+    print(f'metadata: internet {meta["enable_internet"]} | gpu {meta.get("enable_gpu")} | '
+          f'image ...{str(meta.get("docker_image", ""))[-12:]} (no es lo que lo arregla) | '
+          f'{len(meta["dataset_sources"])} datasets')
     print(f'built {DST / name}')
 
 
