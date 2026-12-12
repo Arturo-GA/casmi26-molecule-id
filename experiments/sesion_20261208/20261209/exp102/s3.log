@@ -1,0 +1,31 @@
+﻿pairs built 529 | truth at rank 2 67 | truth at rank 1 298 | neither 164
+feature coverage: d_neural_score 100%, d_gl 86%, d_ice 84%, prefer2 median 1
+
+how often each channel count prefers rank 2, by label
+label    -1    0   1
+prefer2             
+0        61  178  21
+1        47   71  14
+2        31   39  20
+3        14    8   7
+4        11    2   5
+
+half A 263 (truth at 2: 29) | half B 266 (truth at 2: 38)
+
+best rules on half A (net, precision, fired, name)
+  net +1  prec 1.00  fired   2 (win 1 lose 0 neutral 1)  prefer2>=2 & d_neural_score>1.0 & a_library_max<0.3
+  net +1  prec 1.00  fired   3 (win 1 lose 0 neutral 2)  prefer2>=2 & d_neural_score>1.0 & a_library_max<0.5
+  net +1  prec 1.00  fired   2 (win 1 lose 0 neutral 1)  prefer2>=2 & d_ice>0.3
+  net +1  prec 1.00  fired   1 (win 1 lose 0 neutral 0)  prefer2>=3 & d_ice>0.3
+  net +1  prec 0.60  fired   8 (win 3 lose 2 neutral 3)  prefer2>=3 & d_ice>0.0
+  net +1  prec 0.54  fired  22 (win 7 lose 6 neutral 9)  prefer2>=2 & d_ice>0.0
+  net +0  prec 0.50  fired   5 (win 1 lose 1 neutral 3)  prefer2>=2 & d_neural_score>0.5 & a_library_max<0.3
+  net +0  prec 0.50  fired   6 (win 1 lose 1 neutral 4)  prefer2>=2 & d_neural_score>0.5 & a_library_max<0.5
+
+the rule chosen on A, measured on half B it never saw:
+  prefer2>=2 & d_neural_score>1.0 & a_library_max<0.3
+  fired on 3 molecules: 0 win, 1 lose, 2 neutral
+  precision 0.00 | net swaps -1
+  MRR effect on half B: -0.00188 over its 266 molecules
+
+  bar to ship: precision >= 0.70 and net >= 4 on held-out -> FAILS
