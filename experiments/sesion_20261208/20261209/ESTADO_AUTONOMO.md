@@ -225,3 +225,52 @@ FRNet ya puntúa un espectro consenso: `merge_spectra` une todas las energías d
   Con ~35 % de clase 3 (lo que encaja con el −0,049), lo esperado es: todas +0,014, todas+c05 +0,015, c05 −0,002.
 - Kernels (exp101/build_kernels_vt.py; sobrescriben VT_RULE dentro del blob de la celda 34 de arm1 = 59637501):
   casmi26-0532-vt-c05, -vt-fill12 (corriendo); -vt-all, -vt-c05-all (se lanzan al liberarse GPU). exp101/kernels/chain.ps1 envía c05, vt-all y vt-c05-all al terminar.
+
+## 12-dic 14:40 UTC — el linaje publico esta en su techo
+
+Tablero publico (descarga del 12-dic 13:44 UTC): puesto 637 de 7299 con 0,532. Corte de bronce
+(10 %) = 0,532, de plata (5 %) = 0,533, de oro (10 primeros) = 0,561, primero 0,591. **1414 equipos
+estan en 0,532 o mas**, porque casi todos corren la misma tuberia publica. Falta +0,001 para plata.
+
+### Lecciones medidas hoy, todas negativas salvo una
+
+- **Reforzar la VT no sirve.** 59724575 (VT en todas) 0,531; 59721959 (c=0,5) 0,530; 59724571 (las
+  dos) 0,529, contra 0,532 de la base. Monotono: mas VT, menos puntaje. El panel aproximado de Q-1
+  decia +0,066; no se traduce. **No volver a decidir envios con ese panel.**
+- **Las listas ya estan limpias** (exp102/c1.py sobre la replica de 607): 4 listas con menos de 25
+  (49 puestos libres), 1 duplicado bajo la clave del scorer, 0 ilegibles, 0 vacias, 0 'CCO',
+  0 sales con contraion. Techo de la limpieza: ~0,0001. El notebook ya desala y deduplica.
+- **HSQC-Atlas (Zenodo 24566286, CC BY 4.0) descartado como capa.** 5450 de sus 7964 estructuras
+  (68 %) faltan en el pool de 710.701, y 3 de las 607 verdades del panel son de ese grupo; 58 de las
+  607 verdades no estan en el pool. Pero (exp102/p1b.py): en la cola +0,00015 en p294 y -0,0007 en
+  p63; en el puesto 3 **-0,0035 con 45 listas peores y 2 mejores**; en huecos, 0 moleculas. Mediana
+  de Tanimoto al vecino mas cercano del pool 0,573, solo 2,9 % >= 0,9: **la VT no puede alcanzarlas**,
+  y sin un modelo espectral que las puntue, insertarlas es ruido.
+- **S-2 (modelo de lenguaje de COCONUT, Tay 2023) imposible.** Los pesos piden 97 tokens; las 325.535
+  moleculas de entrenamiento dan 86 (+3 especiales = 89), y el orden no se deduce de los pesos.
+- **Bancos publicos (LOTUS, PubChemLite, ChEBI/LMSD) ya cubiertos** por los assets v4g.
+- **Los 5 notebooks publicos mejor puntuados son un solo linaje**, V66AG -> e160 -> intercambio de
+  puesto 1 de sanpier, con los mismos 23-24 datasets que nosotros y la misma cabeza. El
+  "Twelve-Model Rank 2-25 Fusion" **ya es nuestra celda 41** (12-Architecture fusion, post-STRAT,
+  KEEP1). No hay un 0,533 gratis en lo publico.
+- **Unica candidata viva: MT8** (banda de masa timsTOF en los puestos 2-8, puesto 1 fijo, cola 9-25
+  intacta, idempotente, falla cerrada). Offline: p63 +0,0008 (1 ganada, 0 perdidas), p294 +0,0001,
+  np250 0. Kernel jarturo/casmi26-0532-mt8, se envia solo al terminar (exp102/submit_mt8.ps1).
+
+### Que hace STRAT (para elegir finales)
+
+No anade candidatas. Devuelve la lista anterior al overlay **solo al grupo debil** (196 de 607):
+deshace consenso de formula, inserto del analogo en el puesto 2 y fusion de isomeros ICE+GL. Quitarlo
+costo 0,003 reales (0,529 vs 0,532).
+
+### Divergencia de cabeza entre candidatas a final (replicas de 607)
+
+base 0,532 vs sin STRAT: 19 cabezas (3,1 %). base vs sin VT: 28 (4,6 %). Remezclado offline de VT
+(exp101/v1.py): VT en todas cambia 196 listas y 10 cabezas; c=0,5, 118 listas y 41 cabezas; c=0,
+246 listas y 115 cabezas.
+
+### Operativa
+
+El acceso OAuth de Kaggle caduco a las 14:15:47 UTC y paro todo. Arturo creo un token de API; quedo
+en `~/.kaggle/access_token.txt`, que el CLI no lee, asi que se armo `~/.kaggle/kaggle.json` con su
+usuario y esa clave. Ese token no caduca.

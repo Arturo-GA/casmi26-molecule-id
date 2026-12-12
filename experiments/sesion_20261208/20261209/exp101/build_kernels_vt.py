@@ -15,12 +15,20 @@ VARIANTS = {
     'vt_k2': (dict(BASE, kmax=2), 'casmi26-0532-vt-k2'),
     'vt_all': ({k: v for k, v in BASE.items() if k != 'strat'}, 'casmi26-0532-vt-all'),
     'vt_c05_all': ({k: v for k, v in dict(BASE, c=0.5, c1=1.0).items() if k != 'strat'}, 'casmi26-0532-vt-c05-all'),
+    # VT on every molecule, midpoint thresholds
+    'vt_c075_all': ({k: v for k, v in dict(BASE, c=0.75, c1=1.25).items() if k != 'strat'}, 'casmi26-0532-vt-c075-all'),
+    # Q-3: VT on every molecule + the tier author's transform / parent-count prior (vt_core defaults W_TF 0.25, W_NP 0.6;
+    # the 0.532 config sets both to 0). logodds[t] = how often transform t's products are themselves known structures.
+    'vt_all_tf': ({k: v for k, v in BASE.items() if k != 'strat'}, 'casmi26-0532-vt-all-tf', {'W_TF': 0.25, 'W_NP': 0.6}),
 }
+CFG_OLD = "'W_TF': 0, 'W_NP': 0,"
 d = ROOT / 'exp98/kernels/arm1'
 meta0 = json.loads((d / 'kernel-metadata.json').read_text())
 txt = lambda c: c['source'] if isinstance(c['source'], str) else ''.join(c['source'])  # noqa: E731
 for name in (sys.argv[1:] or VARIANTS):
-    rule, slug = VARIANTS[name]
+    rule, slug, *cfg = VARIANTS[name]
+    cfg = cfg[0] if cfg else {}
+    cfg_new = f"'W_TF': {cfg.get('W_TF', 0)}, 'W_NP': {cfg.get('W_NP', 0)},"
     nb = json.loads((d / meta0['code_file']).read_text(encoding='utf-8'))
     idx = [i for i, c in enumerate(nb['cells']) if c['cell_type'] == 'code' and 'v66ag_source_cell_31' in txt(c)]
     assert len(idx) == 1, idx
@@ -33,7 +41,9 @@ for name in (sys.argv[1:] or VARIANTS):
            f"_v66ag_old = {repr('VT_RULE = ' + repr(BASE))}\n"
            "assert _v66ag_src.count(_v66ag_old) == 1, 'VT_RULE line not found'\n"
            f"_v66ag_src = _v66ag_src.replace(_v66ag_old, {repr('VT_RULE = ' + repr(rule))})\n"
-           f"print('EXP101 VT rule override:', {repr(repr(rule))}, flush=True)\n"
+           + (f"assert _v66ag_src.count({CFG_OLD!r}) == 1, 'VT_CFG W_TF/W_NP not found'\n"
+              f"_v66ag_src = _v66ag_src.replace({CFG_OLD!r}, {cfg_new!r})\n" if cfg else "") +
+           f"print('EXP101 VT rule override:', {repr(repr(rule))}, {repr(cfg_new if cfg else '')}, flush=True)\n"
            "exec(compile(_v66ag_src, 'v66ag_source_cell_31', 'exec'), globals())")
     nb['cells'][idx[0]]['source'] = cell.replace(old, new)
     out = HERE / 'kernels' / name
