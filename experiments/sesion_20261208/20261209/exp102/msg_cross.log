@@ -1,0 +1,20 @@
+﻿blind 49 | of those negative-mode-only 33 | clean blind 15
+MassSpecGym 1.5: 28929 distinct InChIKey14 over every fold
+
+all 49 blind: n=49 | in MSG 25 | outside MSG 24
+   in MSG       n= 25 | MRR@25 0.95333 | top-1 23/25
+   outside MSG  n= 24 | MRR@25 0.49036 | top-1 9/24
+   folds of the MSG hits: {'val': 3, 'train': 20, 'test': 2}
+
+15 clean blind: n=15 | in MSG 0 | outside MSG 15
+   outside MSG  n= 15 | MRR@25 0.29569 | top-1 3/15
+
+33 negative-mode-only: n=33 | in MSG 12 | outside MSG 21
+   in MSG       n= 12 | MRR@25 0.90278 | top-1 10/12
+   outside MSG  n= 21 | MRR@25 0.44137 | top-1 7/21
+   folds of the MSG hits: {'test': 2, 'train': 10}
+
+342 covered clean (contrast): n=342 | in MSG 0 | outside MSG 342
+   outside MSG  n=342 | MRR@25 0.44743 | top-1 108/342
+
+share of covered clean truths inside MSG: 0/342 = 0.000
