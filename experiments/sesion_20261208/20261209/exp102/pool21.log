@@ -1,0 +1,39 @@
+﻿estructura disponible por molecula:
+  vt: smiles[50], keys[50], fz[50], prior[50], s[50], pc[50], nb[50], ps[50], n_window[int], fz_mean[float], fz_sd[float], n_in_pool[int], tower_keys[25], tower_fz[25], secs[float], best_pool_fz[float], pool_fz_mean[float], n_pool[int], target[float], sn[40]
+  pc: pc[25], pc_fz[25], pc_keys[25], fz_top[float], S[float], top_pop[float], promotion_evidence[dict], best_pool_fz[float], target[float]
+  eng: smiles[40], keys[40]
+
+verdades limpias fuera del 25 que SI estan en el pool: 21
+
+en que fuente aparecen, y en que puesto de esa fuente:
+  eng.keys         n= 12 | puesto mediano 21 (min 9, max 34)
+  eng.smiles       n= 12 | puesto mediano 21 (min 9, max 34)
+  pc.pc            n=  5 | puesto mediano 4 (min 1, max 6)
+  pc.pc_keys       n=  5 | puesto mediano 4 (min 1, max 6)
+  vt.keys          n=  4 | puesto mediano 15 (min 9, max 16)
+  vt.smiles        n=  4 | puesto mediano 15 (min 9, max 16)
+
+comparten formula con el puesto 1 actual: 1 de 21
+
+detalle:
+  ciead     BT_d46d7eac7c887908d754      misma_formula=False eng.keys=33/40, eng.smiles=33/40
+  ciead     BT_4dd1f132d3f8f47e8892      misma_formula=False eng.keys=34/40, eng.smiles=34/40
+  ciead     BT_52f2192df435d3a1f17a      misma_formula=True  pc.pc_keys=1/25, pc.pc=1/25
+  ciead     BT_f5bfc569607cdbf1fbf6      misma_formula=False pc.pc_keys=2/25, pc.pc=2/25
+  ciead     BT_17c65282240585abea88      misma_formula=False eng.keys=32/40, eng.smiles=32/40
+  ciead     BT_72b77311f6a8a562b7e5      misma_formula=False eng.keys=27/40, eng.smiles=27/40
+  ciead     BT_5c334ba823268f73f53e      misma_formula=False eng.keys=20/40, eng.smiles=20/40
+  ciead     BT_90186d04d3d0189bccb1      misma_formula=False eng.keys=9/40, eng.smiles=9/40
+  mfsa      BT_5154a15c818a20223dea      misma_formula=False pc.pc_keys=6/25, pc.pc=6/25
+  mfsa      BT_2d216956f80b2d6d1245      misma_formula=False pc.pc_keys=6/25, pc.pc=6/25
+  mfsa      BT_17539533d713f940b235      misma_formula=False pc.pc_keys=4/25, pc.pc=4/25
+  myco      BT_10d191430219d04e28c7      misma_formula=False eng.keys=12/40, eng.smiles=12/40
+  myco      BT_13154d9e7d77be44bb87      misma_formula=False eng.keys=17/30, eng.smiles=17/30
+  myco      BT_441e2af13518f9113d75      misma_formula=False vt.keys=9/50, vt.smiles=9/50
+  myco      BT_26edffed576dbfc2e4c0      misma_formula=False eng.keys=12/40, eng.smiles=12/40
+  mycoext   BT_4fa679ef7aa9463cc822      misma_formula=False vt.keys=15/50, vt.smiles=15/50
+  rypar     BT_553666942bcbcb48cf1d      misma_formula=False eng.keys=26/40, eng.smiles=26/40
+  rypar     BT_b88904df43598d5cb115      misma_formula=False vt.keys=10/50, vt.smiles=10/50
+  rypar     BT_100ee0c0bbbc21960c5f      misma_formula=False eng.keys=15/40, eng.smiles=15/40
+  rypar     BT_940cdffef0e39fa9ce31      misma_formula=False eng.keys=21/40, eng.smiles=21/40
+  rypar     BT_87372d6a67c71e43480c      misma_formula=False vt.keys=16/50, vt.smiles=16/50
