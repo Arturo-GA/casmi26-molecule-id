@@ -4,7 +4,7 @@ $kg   = 'C:\Users\MSI\Documents\Codex\Proyectos\casmi26-molecule-id\.venv\Script
 $log  = 'C:\Users\MSI\Documents\KAGGLE\CASMI\exp102\submit_first.log'
 $comp = 'enveda-CASMI26-molecule-id-mass-spectra'
 $desc = 'EXP102 MT8: 59637501 (0.532) + MASS-TOP8 tail layer (ranks 2-8 by timsTOF mass band, rank 1 pinned)'
-$watch = @('jarturo/casmi26-0532-mt8', 'jarturo/casmi26-0532-mt8-cpu')
+$watch = @('jarturo/casmi26-0532-mt8-p100', 'jarturo/casmi26-0532-mt8')
 $deadline = (Get-Date).AddHours(8)
 
 function Write-Log($m) {

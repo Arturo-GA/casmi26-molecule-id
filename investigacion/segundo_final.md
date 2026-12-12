@@ -56,12 +56,28 @@ Las dos finales cubren las dos hipótesis opuestas sobre qué mide el test ocult
 al público, A aguanta; si se parece a los paneles de literatura limpios, B aguanta. Elegir dos envíos que
 solo se diferencien en la cola sería desperdiciar la segunda plaza.
 
-## Lo que falta en la tabla
+## La columna del test visible: no se puede llenar con estos archivos, y lo digo en vez de inventarla
 
-La columna de **cabezas que cambian en el test visible** se está midiendo con los CSV que los propios
-kernels enviaron (`casmi26-0532-iter17-frnet-exp19tail`, `casmi26-0532-vt-all`, `casmi26-0532-vt-c05-all`,
-`casmi26-0532-vt-all-tf`), que es la medición directa sobre el test real y no sobre el panel. Se añade en
-cuanto terminen las descargas. 59637508 no tiene réplica local, así que no entra con números.
+Descargué la salida de los cuatro kernels (`casmi26-0532-iter17-frnet-exp19tail`,
+`casmi26-0532-vt-all`, `casmi26-0532-vt-c05-all`, `casmi26-0532-vt-all-tf`) para medir la divergencia
+directamente sobre el test real. Lo que llegó **no son los archivos puntuados**:
+
+| Comparación con la base | Moléculas comunes | Cabezas distintas | Listas distintas |
+|---|---|---|---|
+| 59724575 VT todas (público 0,531) | 400 | **0** | **0** |
+| 59724571 VT c05 todas (público 0,529) | 400 | 1 | 1 |
+| vt-all-tf (nunca enviado) | 400 | 2 | 12 |
+
+**Son contradictorios por construcción:** 59724575 puntuó 0,531 y la base 0,532, así que sus archivos
+**tienen** que diferir, y aquí salen idénticos en las 400. Lo que `kernels output` devuelve es la salida
+de la **última ejecución de commit** de cada kernel, sobre un subconjunto de 400 moléculas, no la del
+envío que se puntuó. Que vt-all-tf sí muestre 12 listas distintas confirma que el subconjunto **puede**
+mostrar diferencias: el cero de vt-all es señal de que esa versión no es el brazo enviado.
+
+Por tanto **esa columna queda vacía a propósito**. Publicar esos números como divergencia en el test
+sería pasar por medición algo que la propia tabla desmiente. La divergencia que sí está medida con
+réplicas exactas del pipeline completo es la del panel, en la tabla de arriba: 19 cabezas de 607 para
+59681180. 59637508 no tiene réplica local, así que no entra con números.
 
 ## Reproducir
 
