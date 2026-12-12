@@ -74,7 +74,14 @@ try:
                     _cands.append(_c)
             _p2_have[_row[0].strip()] = _cands[:25]
 
-        _p2_fixed, _p2_blank = 0, 0
+        # The original text per id, to decide honestly whether anything actually changed. An
+        # under-reporting flag would be worse than no flag: a log that says "nothing repaired"
+        # while silently truncating is the kind of detector that hides a real problem.
+        _p2_raw = {}
+        for _row in _p2_rows[1:]:
+            if _row and _row[0].strip():
+                _p2_raw[_row[0].strip()] = (_row[1] if len(_row) > 1 else '')
+        _p2_blank = 0
         _p2_out = [_p2_head]
         for _mid in _p2_order:
             _cands = _p2_have.get(_mid, [])
@@ -82,15 +89,15 @@ try:
                 _cands = [_p2_fallback]
                 _p2_blank += 1
             _p2_out.append([_mid, ';'.join(_cands)])
-        if len(_p2_have) != len(_p2_order) or _p2_blank or \
-                [r[0] for r in _p2_rows[1:] if r] != _p2_order:
-            _p2_fixed = 1
+        _p2_fixed = sum(1 for _m, _s in _p2_out[1:] if _p2_raw.get(_m) != _s)
+        _p2_reordered = [r[0] for r in _p2_rows[1:] if r] != _p2_order
         _p2_tmp = _p2_work / 'submission.p2.tmp'
         with open(_p2_tmp, 'w', newline='', encoding='utf-8') as _f:
             _p2_csv.writer(_f).writerows(_p2_out)
         _p2_os.replace(_p2_tmp, _p2_sub)
         print(f'[P-2] submission.csv: {len(_p2_out) - 1} filas en el orden del sample, '
-              f'{_p2_blank} rellenadas, reparacion aplicada={bool(_p2_fixed)}', flush=True)
+              f'{_p2_fixed} filas cambiadas, {_p2_blank} rellenadas, '
+              f'reordenado={_p2_reordered}', flush=True)
     else:
         print('[P-2] submission.csv o el sample no estan todavia; nada que reparar aqui',
               flush=True)
