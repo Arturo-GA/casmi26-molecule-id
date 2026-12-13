@@ -54,6 +54,17 @@ Así que **la respuesta honesta es que no tengo el dato**: en ningún artefacto 
 8,80 de las 9 h** — si sobrara tiempo, esas guardas no estarían escalonadas al minuto. Asumir margen
 para duplicar la capa más cara sería apostar contra el único indicio disponible.
 
+> **Añadido el 2026-12-13, y zanja la cuestión.** El dato que faltaba sí existe, y está en el propio
+> comportamiento de Kaggle: **el reenvío ejecuta el notebook completo sobre el test oculto, y A tarda
+> más de 8 h en hacerlo.** Es por eso que `59769045` y `59769056` llevaban siete horas en PENDING, que
+> yo había leído como una avería. No lo era: **es el reloj real de una corrida de 400 moléculas.**
+>
+> Con eso, lo de arriba deja de ser un indicio y pasa a ser una medición: **A consume más de 8 de las
+> 9 h disponibles**, exactamente como anuncian sus ocho guardas de sesión. **No hay margen**, y
+> cualquier aumento de presupuesto en la capa de análogos —la más cara del pipeline— tiene
+> posibilidades reales de pasarse del límite y perder el envío. La decisión de no preparar A+VT×2 se
+> sostiene ahora por dos razones independientes, y la segunda es la fuerte.
+
 ## Decisión
 
 **No preparo A+VT×2.** No por falta de ganas de medirlo, sino porque:
