@@ -11,6 +11,7 @@ $out  = 'C:\Users\MSI\Documents\KAGGLE\CASMI\exp102\out_bprime'
 $k    = 'jarturo/casmi26-0529-bprime-codex'
 $comp = 'enveda-CASMI26-molecule-id-mass-spectra'
 $desc = "B' sin STRAT + MT8 + Codex pop+frag"
+$ver  = 1   # kernel version to submit; a code submission needs it explicitly
 $pushDeadline = [datetime]::new(2026,12,12,22,30,0,[DateTimeKind]::Utc)
 
 function Write-Log($m) {
@@ -45,7 +46,11 @@ while ((Get-Date) -lt (Get-Date).Date.AddDays(1)) {
     if ([datetime]::UtcNow -gt [datetime]::new(2026,12,12,23,50,0,[DateTimeKind]::Utc)) {
       Write-Log 'finished too late to submit safely today; NOT submitting'; exit 3
     }
-    & $kg competitions submit -c $comp -f $csv.FullName -m $desc
+    # CORRECTED 2026-12-13: uploading the file is REFUSED by this competition - the API answers
+    # "This competition only accepts Submissions from Notebooks". A code submission names the kernel
+    # and its version, and -f is then just the NAME of the output file, not a local path. Verified by
+    # submitting C this way: ref 59780274.
+    & $kg competitions submit -c $comp -k $k -v $ver -f submission.csv -m $desc
     Write-Log "SUBMITTED B prime"
     exit 0
   }
