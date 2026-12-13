@@ -1,0 +1,66 @@
+﻿=== train: 2538424 espectros | mediana global 42 | media 158.2
+
+  por ingest_lib:
+    valor                                         mediana    media         n
+    enveda-180                                        138    246.5   1153785
+    pluskal_ms2                                        21     35.1    527581
+    riken                                               9     36.7    347171
+    gnps                                               46    218.5    220849
+    massbank                                           11     26.0    101727
+    mona                                               57    293.6     92416
+    spectraverse                                       47    113.6     50933
+    msdial                                             11     43.0     40765
+    drug_plus                                         108    112.3      2545
+    masaryk                                             9     11.1       652
+
+  por instrument_type:
+    valor                                         mediana    media         n
+    timsTOF                                           138    246.5   1153785
+    Orbitrap                                           20     35.7    745562
+    QTOF                                                5     17.7    125936
+    LC-ESI-QTOF                                        15    105.9    104482
+    ESI-QFT                                           286    345.5     77342
+    LC-ESI-QFT                                         13     26.5     55024
+    LC-ESI-ITFT                                        10     16.7     45109
+    qTof                                              109    599.3     33777
+    None                                               28     82.2     33053
+    ToF                                                54     61.8     26535
+    qtof                                               35    134.4     26111
+    LC-ESI-QQ                                          10     16.3     19283
+    orbitrap                                           65    104.4     15361
+    Linear Ion Trap                                     4      5.8     10241
+    Hybrid FT                                          31     55.7      9137
+    Flow-injection QqQ/MS                               5      6.6      8721
+    iontrap                                            53     72.3      8595
+    Maxis II HD Q-TOF Bruker                          157    331.2      7589
+    ESI-QTOF                                           17   1944.7      5708
+    LC-ESI-QQQ                                         37    106.7      3097
+
+  timsTOF del train:    n= 1153785 | mediana    138 | media   246.5
+  no timsTOF del train: n= 1384639 | mediana     20 | media    84.6
+
+  ingest_lib de los espectros timsTOF:
+    valor                                         mediana    media         n
+    enveda-180                                        138    246.5   1153785
+
+=== test: 1213 espectros | columnas de lista en posiciones [2, 3, 10] (['ms2_mzs', 'ms2_normalized_intensities', 'collision_energy_ev'])
+  mediana global 230 | media 330.3 | min 4 | max 3259
+
+  por instrument_type:
+    valor                                         mediana    media         n
+    timsTOF                                           230    330.3      1213
+
+  por adduct:
+    valor                                         mediana    media         n
+    [M+H]+                                            276    376.7       959
+    [M-H]-                                             60    175.9       193
+    [M+CH2O2-H]-                                       27     88.1        31
+    [M+Na]+                                            38     55.0        22
+    [M+NH4]+                                          216    255.0         4
+    [M+K]+                                            230    229.5         2
+    [M+Cl]-                                            30     30.5         2
+
+  por ionization_mode:
+    valor                                         mediana    media         n
+    positive                                          270    368.8       987
+    negative                                           56    162.5       226

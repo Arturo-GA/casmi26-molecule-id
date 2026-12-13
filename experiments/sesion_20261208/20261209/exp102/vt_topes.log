@@ -1,0 +1,111 @@
+﻿notebooks de arm1: ['casmi26-0532-iter17-frnet-exp19tail.ipynb']
+celdas de codigo: 42
+
+--- constantes con pinta de tope o presupuesto ---
+  c33  AGREE_MIN_PRED               = -1.0
+  c33  AGREE_ON                     = True
+  c33  AGREE_VARIANTS               = ()             # extra weights written as submission_agree_w<W>.cs
+  c31  ANALOG_DIRECT_TAU            = 0.80        # molecules with a direct library match (class 1) keep
+  c31  ANALOG_DUMP_K                = 200             # dump: candidates kept per molecule
+  c31  ANALOG_END_HOURS             = 7.25         # stop starting new molecules past 7.25h
+  c31  ANALOG_FPNET                 = True
+  c31  ANALOG_INSERT_PRED           = -1e9       # insert: ranker-score floor for inserting analogs that
+  c31  ANALOG_KEEP_LEADER           = False      # rerank: never move the pipeline's rank 1
+  c31  ANALOG_LOOP_CAP_S            = 2700        # safe wall cap on per-molecule analog loop
+  c31  ANALOG_MAX_HOURS             = 6.5
+  c31  ANALOG_MIN_PRED              = -1e9          # ranker-score floor for inserting the top analog
+  c31  ANALOG_MODE                  = 'dump'
+  c31  ANALOG_MODEL                 = 'analog_ranker3.txt'
+  c31  ANALOG_ON                    = True
+  c31  ANALOG_RERANK_W              = 2.0           # rerank: score = -log(rank) + W * (1 + clip(pred, -
+  c31  ANALOG_SLOTS                 = (2, 4, 6)        # 1-based ranks given to the top analogs
+  c31  ANALOG_TOP1_PRED             = None         # ranker score above which the top analog takes rank 
+  c00  APRIOR_BUDGET_S              = 1500.0
+  c00  APRIOR_N_TRAIN               = 60000
+  c00  APRIOR_SESSION_S             = 8.65 * 3600
+  c38  C2_CAP                       = {'a': 15, 'b': 15, 'c': 25}.get(C2_ARM, 25)   # molecules probed a
+  c38  C2_START_MAX_H               = 8.80       # session hours: later -> list kept unchanged
+  c00  DUAL_MODE_MAX_PPM            = 3.0             # Strict 3.0 ppm tolerance when [M+H]+ & [M-H]- ag
+  c00  E180X_BUDGET_S               = 900.0
+  c00  E180X_SESSION_S              = 8.80 * 3600
+  c00  ENABLE_APRIOR                = True
+  c00  ENABLE_DUAL_MODE_MASS_SYNC   = True   # Dual-mode ([M+H]+ & [M-H]-) neutral mass consensus guard 
+  c00  ENABLE_E180X                 = True
+  c00  ENABLE_EXTLIB2               = False        # Ablation gate: isolate N-1c on v14 ExtLib (Source A
+  c00  ENABLE_FR325                 = True           # Rollback flag: set False to disable FR 3-25 fragm
+  c00  ENABLE_K14_DEDUP             = True
+  c00  ENABLE_N1C                   = True
+  c00  ENABLE_N1C_DL1               = True         # Rollback flag: set False to preserve exact v26/v27 
+  c00  ENABLE_NPX                   = True
+  c00  ENABLE_P5_TAIL               = True         # Rollback flag: set False to disable P5 Tail Engine-
+  c00  ENABLE_TAIL_SLOT             = True
+  c00  ENABLE_UNIQ                  = True
+  c00  EXTLIB_MAX_PPM               = 15.0         # Candidate exact-mass sanity gate against query neut
+  c00  EXTLIB_NIST_CLEAN            = True      # Host rule 750330 compliance filter: drop NIST-derived 
+  c00  FR325_BUDGET_S               = 2400.0       # Max wall-clock budget for FR 3-25 fragment featuriz
+  c00  FR325_SESSION_S              = 8.2 * 3600  # Hard session guard before APRIOR/UNIQ/E180X and 9h K
+  c00  FRAG_ON_V2                   = True
+  c00  MASS_ON                      = V8 in ('MASS', 'BOTH')
+  c00  N1C_DL1_BUDGET_S             = 1800.0     # Max wall-clock budget for D-L1 train library + 2-step
+  c00  N1C_DL1_SESSION_S            = 8.2 * 3600  # Hard session guard before Stage 7/7b/7c & 9h Kaggle 
+  c00  NPX_ALT_MIN                  = 0.60
+  c00  NPX_BUDGET_S                 = 1200.0
+  c00  NPX_LEAD_MAX                 = 0.02
+  c00  NPX_N_TRAIN                  = 25000
+  c00  NPX_RANK1                    = True
+  c00  NPX_SESSION_S                = 8.72 * 3600
+  c00  NP_PROMO_MARGIN              = None        # None strictly protects consensus Rank-1 leaders agai
+  c00  P5_TAIL_BUDGET_S             = 5400.0     # Max wall-clock budget for Engine 1 P5 rerun + atomic 
+  c00  P5_TAIL_SESSION_S            = 8.0 * 3600  # Hard session guard leaving time for FR 3-25, APRIOR,
+  c09  PARALLAX_DIAGNOSTICS         = {'status': 'disabled in this experiment'}
+  c00  PHYSICAL_POST_SECONDS        = 1500
+  c00  PIN_OLD_LEADER               = True
+  c00  PROVENANCE                   = False
+  c11  PROVENANCE_REPORT            = {'status':'disabled in this experiment'}
+  c00  RUN_FR325_AFTER_P5           = True     # True (v29): P5 Tail -> FR 3-25 so FRNet scores newly in
+  c37  STRAT_ON                     = True
+  c37  STRAT_SNAPSHOT               = 'submission_pre_overlay.csv'    # snapshot file in /kaggle/working
+  c31  SUPPORT_ON                   = False
+  c00  UNIQ_BUDGET_S                = 1800.0
+  c00  UNIQ_DELTA                   = 0.05
+  c00  UNIQ_DELTA_FP                = 0.0
+  c00  UNIQ_DELTA_SINK              = 0.10
+  c00  UNIQ_FP                      = True
+  c00  UNIQ_FP_BUDGET_S             = 1200.0
+  c00  UNIQ_FP_TOP                  = 3
+  c00  UNIQ_MAX_REFS                = 48
+  c00  UNIQ_MIN_MATCH               = 4
+  c00  UNIQ_ROUNDS                  = 3
+  c00  UNIQ_SESSION_S               = 8.75 * 3600
+  c00  UNIQ_SINK                    = True
+  c00  UNIQ_TAU_OWN                 = 0.60
+  c00  UNIQ_TAU_SINK                = 0.85
+  c00  VARIANT                      = 'CUSTOM'
+
+--- lineas que mencionan analogos o semillas ---
+  c00: SEED_DATASET = 'casmi26-self-trained-scorer-seeds'
+  c02: def toy_fusion(mus, n=24000, seed=11, rules=((0.25, 0.25), (0.25, 0.50), (0.25, 0.75))):
+  c26: def simulate_lists(n=1500, n_skel=30, signal=1.5, shared=1.0, jitter=0.15, max_forms=4, seed=1):
+  c27: def _sim_rank1_gate(n_queries=4000, n_cands=25, sec_weight=0.30, seed=42):
+  c31: ANALOG_ON = True
+  c31: ANALOG_DIRECT_TAU = 0.80        # molecules with a direct library match (class 1) keep the pipeline list
+  c31: ANALOG_SLOTS = (2, 4, 6)        # 1-based ranks given to the top analogs
+  c31: ANALOG_MIN_PRED = -1e9          # ranker-score floor for inserting the top analog
+  c31: ANALOG_MAX_HOURS = 6.5
+  c31: ANALOG_TOP1_PRED = None         # ranker score above which the top analog takes rank 1 (None: never)
+  c31: ANALOG_MODEL = 'analog_ranker3.txt'
+  c31: ANALOG_FPNET = True
+  c31: ANALOG_MODE = 'dump'
+  c31: ANALOG_DUMP_K = 200             # dump: candidates kept per molecule
+  c31: ANALOG_RERANK_W = 2.0           # rerank: score = -log(rank) + W * (1 + clip(pred, -3, 3) / 3) for list members that are
+  c31: ANALOG_INSERT_PRED = -1e9       # insert: ranker-score floor for inserting analogs that are not in the list
+  c31: ANALOG_KEEP_LEADER = False      # rerank: never move the pipeline's rank 1
+  c31: ANALOG_LOOP_CAP_S = 2700        # safe wall cap on per-molecule analog loop
+  c31: ANALOG_END_HOURS = 7.25         # stop starting new molecules past 7.25h
+  c31: rows.append(dict(molecule_id=mid, direct=dm, n_nb=len(nb), n_cands=len(f), top_pred=f.pred.iloc[0],
+  c31: if ANALOG_MODE == 'dump':             # record candidates only (read later by the VT agreement cell)
+  c31: if ANALOG_MODE == 'rerank':
+  c31: f = f[~f.ik14.isin(keys) & (f.pred >= ANALOG_INSERT_PRED)] if ANALOG_MODE == 'both' else f
+  c31: slots = (1,) + tuple(ANALOG_SLOTS[1:])
+  c31: if ANALOG_MODE == 'dump':
+  c40: _v66ag_artifact = dict(tag='1202-casmi-exact-v66ag-376615142', rows=len(_pred_rows), analog_rows=_v66ag_n_analog,

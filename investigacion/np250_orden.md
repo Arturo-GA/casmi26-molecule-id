@@ -1,4 +1,12 @@
-# np250 no predice el público: lo predice **al revés**, y el orden es una inversión exacta
+# np250 no predice el público, y en el único contraste que se puede resolver va **al revés**
+
+> **Corrección del 2026-12-13, de mi propia redacción.** La primera versión de esta nota decía
+> «inversión exacta de los cuatro puestos, correlación de rangos −1». **Eso sobrevende el dato.** El
+> público se calcula sobre unas **130 moléculas** (≈33 % del test), así que un primer puesto vale
+> ≈0,0077 y el ruido del tablero ronda **0,012**. Con eso, **0,532 / 0,532 / 0,529 de A, tail_only y
+> B son el mismo número**, y ordenarlos entre sí no significa nada. **El único contraste público que
+> se resuelve es «sin VT» (0,483) contra el resto**, y ése sí va al revés que np250. Lo que sigue
+> abajo mantiene los números medidos; la frase del orden es la que estaba mal.
 
 Medido el 2026-12-13 con `exp102/np250_tabla.py` → `exp102/np250_tabla.log`. 4000 repeticiones de
 bootstrap pareado contra A, semilla 20261213.
@@ -23,13 +31,18 @@ por np250, de peor a mejor:   tail_only  <  A  <  B  <  sin VT
 por público, de peor a mejor: sin VT     <  B  <  A  <  tail_only
 ```
 
-**Es la inversión exacta.** Los cuatro puestos están al revés, uno por uno; la correlación de rangos
-es **−1**. La afirmación externa no solo no se sostiene: np250 es, de todos los paneles que tenemos,
-**el peor predictor posible del público**, y lo es de forma sistemática, no ruidosa.
+Sobre el papel es la inversión de los cuatro puestos, pero **solo uno de los tres contrastes es
+real**: A, tail_only y B están separados por 0,003 en público, y el ruido del tablero es 0,012, así
+que su orden relativo es azar y no hay nada que np250 pudiera acertar o fallar ahí.
 
-El caso extremo lo dice todo: **«sin VT» es la mejor de las cuatro en np250, con el único intervalo
-de confianza que no cruza el cero (+0,00562), y es la que se hundió a 0,483 en público** — 0,049 por
-debajo de A. Y a la inversa, tail_only es la peor en np250 y empata con A en el primer puesto público.
+**El contraste que sí se resuelve va al revés, y por mucho: «sin VT» es la mejor de las cuatro en
+np250 —con el único intervalo de confianza que no cruza el cero, +0,00562— y es la que se hundió a
+0,483 en público**, 0,049 por debajo de A, o sea cuatro veces el ruido. Una candidata que np250
+señalaba como la mejor resultó ser la única claramente peor del tablero.
+
+Con eso, la afirmación externa queda **refutada en el único sitio donde era comprobable**, y np250
+no queda establecido como «el peor predictor», sino como un panel **sin poder predictivo demostrado y
+con una señal invertida en el caso grande**.
 
 ## Por qué, que es lo que lo hace útil
 
