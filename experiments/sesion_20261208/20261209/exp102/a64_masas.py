@@ -46,8 +46,18 @@ PPM = 20.0
 
 
 def claves_a_smiles():
-    """metric_key -> a SMILES, from every label file that carries both."""
+    """metric_key -> a SMILES, from every label file that carries both.
+
+    First run only globbed baseline/historical_*_inputs and the ranked parquets, which covered 42 of
+    the 82 truths. The panels' own label files (exp03/panel/ciead, exp07/myco_panel, exp03/panel,
+    exp29, exp83/panel, exp92) carry SMILES too; c72_clases.py gathered them into one map of 1136
+    keys, loaded here first so the other sources only fill gaps.
+    """
     m = {}
+    mapa = R / 'investigacion/mapa_inchikey14_smiles.json'
+    if mapa.is_file():
+        m.update(json.loads(mapa.read_text(encoding='utf-8')))
+        print(f'mapa guardado: {len(m)} claves de partida')
     for p in R.glob('baseline/historical_*_inputs/labels.json'):
         for r in json.loads(p.read_text(encoding='utf-8')):
             s = r.get('smiles')
