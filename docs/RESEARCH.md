@@ -4,7 +4,8 @@
 > público pasó de 0.339 a 0.405 (canal de PubChem, candidatos generados y modelos
 > molécula → espectro). Lo nuevo está en [PUBLIC_PIPELINES.md](PUBLIC_PIPELINES.md),
 > [FORUM.md](FORUM.md) y [PAPERS.md](PAPERS.md); las conclusiones de diseño, en
-> [ARCHITECTURES.md](ARCHITECTURES.md).
+> [ARCHITECTURES.md](ARCHITECTURES.md). Lo que enseña la literatura sobre las librerías
+> de NIST está en [research/](research/README.md).
 
 Resumen de lo leído en los notebooks públicos más votados, el tutorial oficial y la
 literatura. Las cifras entre paréntesis son las que reportan sus autores, no
