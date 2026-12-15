@@ -1,0 +1,152 @@
+16:54:37Z up attempt1 
+16:57:40Z up CHECKS ENV_OK SETUP_DONE attempt1 
+  checks downloaded
+  setup: env ok | python 3.11.17 | numpy 2.4.6 | torch 2.6.0+cu124 | dgl 0.0-shim | torch_scatter 2.1.2+pt26cu124 | pygmtools 0.6.0 | LinSATNet 0.1.3 | rdkit 2025.03.6 | pytorch_lightning 2.6.6 | h5py 3.16.0 | pyarrow 26.0.1 | pandas 3.1.2 | numba 0.68.1 | pathos 0.3.5 | dgl from /workspace/c0/in/casmi26-gla
+17:00:51Z up CHECKS DECOYS ENV_OK SCORE_Z_val_pos SETUP_DONE attempt1 
+  score Z_val_pos downloaded
+17:04:03Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_val_neg SCORE_Z_val_pos SETUP_DONE SMOKE attempt1 
+  plan: {"pilot_units": 1000, "magma_seconds": 77, "forms_seconds": 33, "magma_units_per_s": 12.987, "forms_units_per_s": 30.303, "cpus": 10, "total_units": 234198, "factor": 0.85, "magma_budget_s": 7200, "forms_budget_s": 1800, "N": 46363}
+  score Z_val_neg downloaded
+  smoke downloaded
+17:07:18Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_val_neg SCORE_Z_val_pos SETUP_DONE SMOKE attempt1 
+  score Z_decide_neg downloaded
+  score Z_decide_pos downloaded
+17:10:30Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SETUP_DONE SMOKE attempt1 
+  score Z_other_neg downloaded
+  score Z_other_pos downloaded
+17:13:52Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+  score Z_wide_pos downloaded
+17:17:01Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+  score Z_wide_neg downloaded
+17:20:08Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:23:16Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:26:21Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:29:24Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:32:28Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:35:32Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:38:35Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:41:38Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:44:41Z up CHECKS DECOYS ENV_OK PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:47:45Z up CHECKS DECOYS ENV_OK MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+  MAGMa log downloaded
+17:50:53Z up CHECKS DECOYS ENV_OK MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+17:53:56Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+  subformulae/intensities: { "name": "c0", "max_order": 46363, "units": 46363, "spectra": 111769, "split": {  "train": 45454,  "val": 909 }, "adducts": {  "[M+H]+": 31013,  "[M-H]-": 11669,  "[M+CHO2]-": 1722,  "[M+Na]+": 1425,
+17:57:03Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:00:07Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:03:10Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:06:14Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:09:18Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:12:21Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:15:25Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:18:29Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:21:32Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:24:37Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:27:40Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:30:44Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:33:47Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:36:54Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:39:57Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:43:01Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:46:04Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:49:07Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:52:10Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:55:13Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+18:58:16Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:01:19Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:04:22Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:07:26Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:10:29Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:13:32Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:16:35Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:19:38Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:22:41Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:25:45Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:28:48Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:31:51Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:34:54Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:37:57Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:41:00Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:44:03Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:47:06Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:50:13Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:53:16Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:56:20Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+19:59:23Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:02:26Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:05:30Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:08:33Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:11:36Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:14:39Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:17:42Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:20:45Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:23:48Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:27:03Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:30:06Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:33:09Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:36:12Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:39:15Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:42:18Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:45:21Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:48:24Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:51:27Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE attempt1 
+20:54:30Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+  train A downloaded
+  train A2 downloaded
+20:57:40Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+  score A_val_neg downloaded
+  score A_val_pos downloaded
+21:00:52Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:03:55Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:06:58Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:10:02Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:13:05Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:16:08Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:19:11Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:22:15Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:25:18Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:28:21Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:31:24Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:34:27Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:37:30Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:40:34Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:43:37Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:46:40Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:49:43Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:52:46Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:55:49Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+21:58:52Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:01:57Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:05:00Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:08:03Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:11:07Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:14:10Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:17:13Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:20:16Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:23:20Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 attempt1 
+22:26:23Z up CHECKS DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 TRAIN_AC attempt1 
+  train AC downloaded
+22:29:29Z up CHECKS CHOICE DECOYS ENV_OK FORMS MAGMA PILOT SCORE_AC_val_neg SCORE_AC_val_pos SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 TRAIN_AC attempt1 
+  choice: {"C": "A", "reason": "AC - A = -0.0061 (< 0.01)", "values": {"Z": 0.820059403315982, "A": 0.9518388282732447, "A2": null, "AC": 0.9457629994201981}}
+  score AC_val_neg downloaded
+  score AC_val_pos downloaded
+22:32:47Z up CHECKS CHOICE DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A2_val_neg SCORE_A2_val_pos SCORE_AC_val_neg SCORE_AC_val_pos SCORE_A_decide_pos SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 TRAIN_AC attempt1 
+  score A2_val_neg downloaded
+  score A2_val_pos downloaded
+  score A_decide_pos downloaded
+22:36:03Z up CHECKS CHOICE DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A2_decide_pos SCORE_A2_val_neg SCORE_A2_val_pos SCORE_AC_val_neg SCORE_AC_val_pos SCORE_A_decide_neg SCORE_A_decide_pos SCORE_A_other_neg SCORE_A_other_pos SCORE_A_val_neg SCORE_A_val_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 TRAIN_AC attempt1 
+  score A2_decide_pos downloaded
+  score A_decide_neg downloaded
+  score A_other_neg downloaded
+  score A_other_pos downloaded
+22:39:33Z up CHECKS CHOICE DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A2_decide_neg SCORE_A2_decide_pos SCORE_A2_other_pos SCORE_A2_val_neg SCORE_A2_val_pos SCORE_AC_val_neg SCORE_AC_val_pos SCORE_A_decide_neg SCORE_A_decide_pos SCORE_A_other_neg SCORE_A_other_pos SCORE_A_val_neg SCORE_A_val_pos SCORE_A_wide_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 TRAIN_AC attempt1 
+  score A2_decide_neg downloaded
+  score A2_other_pos downloaded
+  score A_wide_pos downloaded
+22:42:50Z up ALL_DONE CHECKS CHOICE DECOYS ENV_OK FORMS MAGMA PILOT SCORE_A2_decide_neg SCORE_A2_decide_pos SCORE_A2_other_neg SCORE_A2_other_pos SCORE_A2_val_neg SCORE_A2_val_pos SCORE_AC_val_neg SCORE_AC_val_pos SCORE_A_decide_neg SCORE_A_decide_pos SCORE_A_other_neg SCORE_A_other_pos SCORE_A_val_neg SCORE_A_val_pos SCORE_A_wide_neg SCORE_A_wide_pos SCORE_Z_decide_neg SCORE_Z_decide_pos SCORE_Z_other_neg SCORE_Z_other_pos SCORE_Z_val_neg SCORE_Z_val_pos SCORE_Z_wide_neg SCORE_Z_wide_pos SETUP_DONE SMOKE TRAIN_A TRAIN_A2 TRAIN_AC attempt1 
+  score A2_other_neg downloaded
+  score A_wide_neg downloaded
+  final outputs and checkpoints downloaded (154 files)
+deletion confirmed
+no experiment pod
+COLLECT_END done_all=1 2026-12-07T22:43:51Z

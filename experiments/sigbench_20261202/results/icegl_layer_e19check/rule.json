@@ -1,0 +1,101 @@
+{
+ "shards": [
+  "p",
+  "f1a",
+  "f1b",
+  "f2a",
+  "f2b"
+ ],
+ "scored_queries": 1866,
+ "by_panel": {
+  "F1S2": 914,
+  "F2S2": 728,
+  "PS2": 224
+ },
+ "parity": {
+  "A": {
+   "queries": 1866,
+   "mismatches": 0
+  },
+  "B": {
+   "queries": 1866,
+   "mismatches": 0
+  }
+ },
+ "counters": {
+  "A_s01": {
+   "cell36_moved_q": 1584,
+   "layer_after_moved_q": 1519,
+   "layer_bare_moved_q": 1469
+  },
+  "A_s45": {
+   "cell36_moved_q": 1584,
+   "layer_after_moved_q": 1515,
+   "layer_bare_moved_q": 1471
+  },
+  "A_s67": {
+   "cell36_moved_q": 1584,
+   "layer_after_moved_q": 1520,
+   "layer_bare_moved_q": 1459
+  },
+  "B_s01": {
+   "cell36_moved_q": 1598,
+   "layer_after_moved_q": 1553,
+   "layer_bare_moved_q": 1534
+  },
+  "B_s45": {
+   "cell36_moved_q": 1598,
+   "layer_after_moved_q": 1557,
+   "layer_bare_moved_q": 1536
+  },
+  "B_s67": {
+   "cell36_moved_q": 1598,
+   "layer_after_moved_q": 1557,
+   "layer_bare_moved_q": 1534
+  }
+ },
+ "rule": {
+  "a": true,
+  "a_values": {
+   "A_PS2": 0.006163709802102659,
+   "A_F1S2": 0.0007402486888263695,
+   "B_PS2": 0.07263510299224585,
+   "B_F1S2": 0.012727935813274981
+  },
+  "b": true,
+  "b_panels": [
+   "PS2",
+   "F1S2"
+  ],
+  "c": true,
+  "c_panels_holding": [
+   "PS2",
+   "F1S2"
+  ],
+  "c_floor_values": {
+   "s45_A_PS2": 0.006280631570810141,
+   "s45_A_F1S2": 0.0007384252023201696,
+   "s45_B_PS2": 0.06806452476095333,
+   "s45_B_F1S2": 0.012545587162654996,
+   "s67_A_PS2": 0.005472808441558441,
+   "s67_A_F1S2": 0.0007422307393765867,
+   "s67_B_PS2": 0.06983225108225108,
+   "s67_B_F1S2": 0.012727935813274981
+  },
+  "keep_layer": true,
+  "reading": "(c) holds if at least one panel that met (b) stays > 0 with both other seed pairs"
+ },
+ "approx_mix": {
+  "A": {
+   "P_S1_bare": -0.0274,
+   "P_S2_after": 0.0062,
+   "mix": 0.0008
+  },
+  "B": {
+   "P_S1_bare": -0.043,
+   "P_S2_after": 0.0726,
+   "mix": 0.0541
+  }
+ },
+ "seconds": 10.3
+}

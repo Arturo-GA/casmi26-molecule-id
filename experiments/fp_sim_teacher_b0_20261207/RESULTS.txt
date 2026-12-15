@@ -1,0 +1,139 @@
+fp_sim_teacher_b0_20261207 - Linea B, compuerta 0: MIST afinado con espectros simulados de ICEBERG
+Escrito el 2026-12-07 (12:19Z; 07:19 hora de Peru). Protocolo: PROTOCOL.txt, con la adenda A escrita antes de preparar
+los datos. Puntuacion: results/score.json (score.py, en esta PC; las identidades de los paneles no salieron de ella).
+
+Veredicto: NO PASA y la linea B se cierra (criterio de la seccion 7, fijado antes de entrenar; panel P1 + P1b, 334
+moleculas; MS frente a M; ruido de semilla = M2 frente a M).
+  (i)   FRIGID entre los 10 primeros: MS - M = -3,0 puntos (IC95 -7,2 a +0,9; 20 ganadas, 30 perdidas). Hacia falta
+        +3 puntos con IC95 que excluya 0 y el doble de |M2 - M| = 2,1. FALLA, y por la seccion 7 eso cierra la linea B.
+  (ii)  Huella: MS - M = -0,004 de Tanimoto (IC95 -0,010 a +0,003). Hacia falta +0,02 con IC95 que excluya 0. FALLA.
+  (iii) Guarda P2: MS - M = -0,013 (limite -0,02). Se cumple, pero el IC95 es entero negativo (-0,018 a -0,008).
+Anadir espectros simulados de las estructuras de la libreria (sin los vecinos cercanos de los paneles) no mejora la
+huella ni el acierto exacto de FRIGID en espectros reales de moleculas que ningun modelo vio. En las moleculas lejanas
+de la libreria la huella empeora un poco. B1 (sonda en solitario en el tablero) no se propone.
+
+Que se corrio
+  Cuatro brazos desde el mismo checkpoint publico de MIST (mist_msg_aug, EMA), receta del repositorio (AdamW 1e-4,
+  500 pasos de calentamiento, coseno, lote 256, EMA 0,999, bf16, perdida y aumentacion del repositorio, MassSpecGym
+  mezclado), 23.632 pasos en todos (8 x techo(756.123 / 256)):
+    M (semilla 0) y M2 (semilla 1): solo espectros reales (562.004 timsTOF de entrenamiento + 194.119 de MassSpecGym).
+    MS (semilla 0): 192 reales + 64 simulados por lote; libreria sin hermanos de los paneles (334.575 estructuras,
+      1.003.725 espectros simulados).
+    MS+ (semilla 0): igual, con la libreria entera (354.938 estructuras: suma los 20.363 hermanos quitados de MS).
+  Paneles (espectros reales [M+H]+ de enveda-180; huella = media de las probabilidades por espectro):
+    P1   34 productos naturales del panel limpio de la linea A (mediana del mejor Tanimoto a la libreria 0,74);
+    P1b 300 sorteadas con mejor Tanimoto a la libreria entre 0,5 y 0,7 (mediana 0,53);
+    P2  300 con mejor Tanimoto < 0,4 (mediana 0,35), guarda;
+    P3  210 de enveda-np-examples, techo contaminado (ver abajo).
+  Reserva: 766 andamios de los paneles fuera de los datos reales (10.011 estructuras); validacion timsTOF por andamio
+  (2.937 estructuras, 10.482 espectros).
+  FRIGID-base (checkpoint publico, formula verdadera, 64 muestras, ajustes de frigid_bench, modelo de longitud propio):
+  entrada = los K bits mas probables con K = suma de probabilidades redondeada; candidatos con la formula correcta
+  ordenados por Tanimoto a la huella de ENTRADA; acierto = primer bloque del InChIKey.
+
+FRIGID (criterio i)
+                 P1 + P1b (334)                     P1 (34)            P1b (300)
+                 puesto 1         top 10            p.1 / top 10       p.1 / top 10
+      M          97 (29,0 %)      128 (38,3 %)      18 / 19            79 / 109
+      M2         96 (28,7 %)      121 (36,2 %)      16 / 19            80 / 102
+      MS         102 (30,5 %)     118 (35,3 %)      17 / 17            85 / 101
+      MS+        93 (27,8 %)      120 (35,9 %)      18 / 22            75 / 98
+  Diferencias pareadas (IC95 por remuestreo de moleculas):
+      MS - M     puesto 1 +1,5 [-2,1; +5,1] (21/16)    top 10 -3,0 [-7,2; +0,9] (20/30)
+      M2 - M     puesto 1 -0,3 [-3,3; +3,0] (14/15)    top 10 -2,1 [-6,3; +2,1] (21/28)
+      MS+ - MS   puesto 1 -2,7 [-6,3; +0,9] (13/22)    top 10 +0,6 [-3,6; +4,5] (26/24)
+  P2 (100 de las 300): M 12 / 16, MS 11 / 15 (puesto 1 / top 10); MS - M = -1 y -1 molecula (4/5 y 5/6).
+  Por tamano (P1 + P1b; nadie supera 30 atomos pesados): hasta 25 atomos (269) M 76 / 102, MS 78 / 93; 26-30 (65)
+  M 21 / 26, MS 24 / 25. Ningun tramo muestra una ganancia de MS fuera del ruido.
+  Nivel absoluto: con la formula verdadera, FRIGID acierta la estructura exacta en cerca del 29 % de P1 + P1b y del
+  12 % de P2. Es una cota superior inflada: estas moleculas existen en train y FRIGID puede conocerlas por su
+  preentrenamiento (seccion 8 del protocolo). La pregunta de B0 es la diferencia entre brazos, y es nula.
+
+Huella (criterio ii; bits con p >= el umbral calibrado de cada brazo; Tanimoto con la Morgan-4096 verdadera)
+  Umbral (cuenta de bits igualada en la validacion timsTOF del mejor paso): Z 0,156; M 0,160; M2 0,158; MS 0,169;
+  MS+ 0,169.
+  Media por panel:
+                 P1 (34)   P1b (300)   P2 (300)   P3 (210)
+      Z          0,647     0,462       0,330      0,813     (checkpoint publico sin afinar, solo referencia)
+      M          0,660     0,612       0,521      0,834
+      M2         0,658     0,609       0,518      0,836
+      MS         0,675     0,605       0,508      0,828
+      MS+        0,681     0,605       0,506      0,824
+  Diferencias pareadas (IC95, 4.000 remuestras):
+      MS - M     P1+P1b -0,004 [-0,010; +0,003]   P2 -0,013 [-0,018; -0,008]   P1 +0,015 [-0,012; +0,043]   P3 -0,006 [-0,020; +0,008]
+      M2 - M     P1+P1b -0,003 [-0,008; +0,002]   P2 -0,004 [-0,009; +0,001]   P1 -0,002 [-0,025; +0,021]   P3 +0,002 [-0,003; +0,008]
+      MS+ - MS   P1+P1b -0,000 [-0,006; +0,005]   P2 -0,002 [-0,006; +0,002]   P1 +0,006 [-0,017; +0,027]   P3 -0,004 [-0,009; +0,000]
+      M - Z      P1+P1b +0,136 [+0,119; +0,153]   P2 +0,191 [+0,177; +0,206]   P1 +0,013 [-0,036; +0,063]   P3 +0,022 [+0,007; +0,036]
+  Lectura: los simulados no mejoran la huella de las moleculas cercanas a la libreria (P1b) y la empeoran un poco en
+  las lejanas (P2). En P1 (34) la diferencia favorece a MS, pero cabe en el ruido y FRIGID no la convierte en
+  aciertos (top 10: 17 frente a 19). MS+, que ademas ve los vecinos simulados de los paneles, da lo mismo que MS: ni
+  siquiera ver a los hermanos cercanos ayuda. Afinar con timsTOF si ayuda mucho frente al checkpoint publico (+0,14 en
+  P1 + P1b; +0,19 en P2), salvo en P1 (+0,01).
+
+Banco de isomeros (informativo; puesto de la verdadera entre las estructuras del pool con su formula, coseno)
+                 P1 (34)          P1b (300)        P2 (300)         P3 (210)
+                 p.1     MRR      p.1     MRR      p.1     MRR      p.1     MRR
+      Z          0,676   0,822    0,670   0,768    0,460   0,586    0,852   0,890
+      M          0,735   0,844    0,830   0,896    0,797   0,880    0,867   0,895
+      M2         0,765   0,863    0,860   0,911    0,813   0,890    0,876   0,903
+      MS         0,735   0,828    0,837   0,895    0,790   0,870    0,881   0,902
+      MS+        0,765   0,855    0,837   0,896    0,800   0,876    0,876   0,900
+  MS - M en P1 + P1b: MRR -0,003 (IC95 -0,019 a +0,013). La diferencia entre semillas (M2 - M) es mayor que la de los
+  simulados. Medianas de candidatos por formula: P1 62,5; P1b 70,5; P2 34; P3 44 (la verdadera insertada).
+
+Entrenamiento (mejor paso = el ultimo en los cuatro brazos)
+                 segundos   validacion timsTOF        test MassSpecGym (Tanimoto)
+                            perdida   Tanimoto        inicio -> final
+      M          5.179      0,4286    0,524           0,433 -> 0,369
+      M2         5.180      0,4291    0,524           0,433 -> 0,370
+      MS         5.627      0,4439    0,508           0,433 -> 0,399
+      MS+        5.626      0,4444    0,507           0,433 -> 0,399
+  MS ve 192 espectros reales por lote en vez de 256 (6 pasadas por los reales en vez de 8). Se adapta algo menos a
+  timsTOF (0,508 frente a 0,524) y olvida menos MassSpecGym (0,399 frente a 0,369). En 8.192 filas simuladas de
+  control, MS sube de 0,47 a 0,57: aprende los simulados, pero eso no se transfiere a los espectros reales de los
+  paneles.
+
+P3 y MassSpecGym
+  196 de las 210 moleculas de P3 (enveda-np-examples) estan en MassSpecGym (181 en entrenamiento, 7 en validacion y 8
+  en test; huella Morgan-4096 identica). El checkpoint publico se entreno con ellas y el afinado las mezcla: P3 queda
+  como techo contaminado, como preveia el protocolo. P1, P1b y P2 no tienen ninguna.
+
+Controles y verificaciones
+  - check_contracts.py PASS (results/check_contracts.json): ninguna molecula ni andamio de los paneles en los datos
+    reales; ninguna molecula de los paneles en las librerias simuladas; Tanimoto maximo de la libreria MS a P1/P1b/P2
+    0,698 (< 0,7) y ningun andamio compartido; P1 identico al panel limpio de la linea A; precursores de los paneles a
+    8,7 ppm como maximo; el modelo de longitud de FRIGID no comparte andamios con los paneles; manifiesto del payload.
+  - Featurizacion: la asignacion rapida reproduce la del repositorio (0 diferencias en 400 espectros reales y 400
+    simulados). El recorte a 64 picos no cambia nada: 2.000 de 2.000 espectros simulados dan los mismos tokens con
+    todos los picos.
+  - Pruebas de humo en el pod con reales y con simulados; entorno (torch 2.6.0+cu124, bf16 finito) antes de entrenar.
+  - Las descargas se verificaron por sha256 contra io/SHA256SUMS del pod.
+  - Ruido de semilla: M y M2 difieren en menos de 0,001 en la validacion timsTOF, pero en los paneles difieren en 2,1
+    puntos de top 10 y en 0,015-0,019 de MRR de isomeros (P1b y P1). Las diferencias de MS caen en ese mismo rango.
+
+Incidencias (todas antes de entrenar; ninguna cambia datos ni criterio)
+  - prepare.py: el primer intento fallo solo al escribir results/prepare.json (claves de intervalo de pandas). Se
+    corrigio y se repitio con cache: los 8 archivos del payload salieron con sha256 identicos (checks/).
+  - setup.sh: un "wait" sin argumentos tambien esperaba al tee del log (bash 5.2) y dejo la instalacion detenida unos
+    15 minutos con todo descargado. Se corrigio para esperar solo las descargas y se relanzo; el resto de la
+    instalacion tardo 19 s.
+  - collect.sh: se corrigieron, antes de usarlo, la descarga final (sha256sum sobre carpetas) y la deteccion de
+    contacto con el pod sin marcadores.
+  - Los tiempos fueron menores que lo estimado (featurizacion 4 + 7 min; brazos de 86-94 min en paralelo); FRIGID tardo
+    unos 11 s por molecula con dos flujos en paralelo.
+
+Que no mide (seccion 8)
+  La incertidumbre de formula (todos los brazos usan la verdadera), la clase 3 real (las moleculas existen en train y
+  FRIGID puede conocerlas), otros aductos, el modo negativo y el tablero. Un resultado nulo con formula verdadera y
+  moleculas conocidas no deja margen para que la version de tablero sume.
+
+Costo y tiempo
+  Pod casmi26-b0-mistsim-20261207 (A40, nube segura, 0,59 USD/h): creado 07:41:35Z, borrado 12:13:52Z y confirmado por
+  la API (404) a las 12:13:58Z. 4 h 32 min, unos 2,68 USD (tope 8 USD). Sin Kaggle, sin envios, sin commits.
+
+Archivos
+  PROTOCOL.txt (con la adenda A), prepare.py, check_contracts.py, score.py, pod/ (setup, cadena, entrenamiento,
+  huellas, FRIGID), runpod/ (controlador, envio, recogida, recibo pod.json, collect.log), results/ (prepare.json,
+  check_contracts.json, score.json, score.log, score_provisional_sin_frigid.json), checks/ (log y manifiesto del primer
+  intento de prepare.py). Locales e ignorados por git: payload/, private/, prep_cache/ y pod_out/ (huellas, salidas de
+  FRIGID, registros y los checkpoints afinados de M y MS, 581 MB).

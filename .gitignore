@@ -98,3 +98,12 @@ upstream/
 /experiments/r6_multiview_transfer_gpu/upload/molecules.json
 /experiments/r6_multiview_transfer_gpu/upload/panel.json
 /experiments/r71_chemical_case_review/CASMI_comparador_sin_internet.zip
+
+# Linea C (glacier_tims_c0_20261207): copia del paquete publico casmi26-glacier (terceros; se vuelve a bajar de
+# Kaggle) y entradas del runner (29 MB; las rehace prepare.py, sha256 en runpod/PAYLOAD_SHA256).
+/experiments/glacier_tims_c0_20261207/payload/casmi26-glacier/
+/experiments/glacier_tims_c0_20261207/payload/runner_*.json
+# Dataset privado casmi26-isolayer: en Git solo sus metadatos; codigo, modelos y estado viven en Kaggle y en disco.
+/datasets/casmi26-isolayer/code/
+/datasets/casmi26-isolayer/model/
+/datasets/casmi26-isolayer/state/

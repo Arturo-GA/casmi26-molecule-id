@@ -1,0 +1,196 @@
+LB_PROBES_20261205 — DISEÑO DE SONDAS DEL TABLERO SOBRE EL CONTROL 0,522
+========================================================================
+5-dic-2026, hacia las 23:30 UTC (18:30 hora de Perú). Pedido de Arturo: «Sí, diséñalas», en respuesta a «¿Diseño
+sondas del tablero para ubicar dónde se pierden los puntos?». Fue solo lectura y diseño en CPU: nada subido ni enviado,
+sin GPU, 0 USD. El control es nuestro 0,522: jarturo/casmi26-v66ag-0522-keep1, que es jiyuhao1213/casmi26-v214 tal
+cual (envío 59371275).
+
+Corrección previa
+-----------------
+Al proponer este paso dije que las sondas medirían tres cosas:
+* cuánto aporta el puesto 1;
+* cuántas respuestas quedan en el puesto 2;
+* cuántas fallan por fórmula equivocada.
+Las dos primeras ya están medidas en el tablero por terceros (sección 1), y la otra sesión las resumió en STATUS a las
+15:19 UTC. Las propuse sin haber leído esa entrada. La tercera no se puede medir en el tablero (sección 3).
+
+Pregunta
+--------
+¿En qué grupo de moléculas y en qué puestos se pierden los puntos del 0,522? ¿Qué sonda del tablero que todavía no
+exista cambiaría la elección de la apuesta grande?
+
+1. Lo que ya está medido en el tablero (no se repite)
+-----------------------------------------------------
+Público de unas 130 moléculas. Una respuesta en el puesto 1 vale ~0,0077; pasar del puesto 2 al 1 vale ~0,0038. Cada
+fila es un envío de su autor.
+
+ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence. Listas de su 0,509, cortadas:
+  solo puesto 1 = 0,464; puestos 1-2 = 0,500; completas = 0,509.
+  Lectura: ~61 aciertos en el puesto 1; 9-10 respuestas en el puesto 2 (0,036); los puestos 3-25 juntos valen 0,009.
+  En casi la mitad de las moléculas la respuesta no está entre las dos primeras, y en la mayoría de esas no está en
+  la lista.
+
+ghazarosbarseghyan91/casmi26-0511-vt3scorer-ours. Grupo débil: library_max < 0,825, el paso de la biblioteca externa
+no cambió el puesto 1 y todos los espectros están en modo positivo.
+  * Vale 0,127 de 0,500.
+  * Con sus listas invertidas vale 0,006: la respuesta está arriba o no está.
+  * El top 25 propio del VT, en solitario: 0,000 en el grupo débil y 0,024 fuera de él.
+
+goodpjw2008/enveda-casmi-parent-spectra-ice-gl-lb-0-513.
+  * Metano o etano en los puestos 2-3 de las listas débiles: 0,505 frente a 0,509 (-0,004). Quedan unas pocas
+    respuestas en esos puestos.
+  * Los candidatos de FRIGID en solitario (sin el puesto 1 del pipeline, metano en lo demás): 0,000.
+  * Corridas idénticas varían ±0,002.
+
+omerfarukmerey/casmi26-lb-0-524-rerank-only-where-it-helps.
+  * Rellenar los puestos 2-9 de las listas débiles: -0,004 y -0,003.
+  * Deshacer el overlay, AN2 e ICE+GL solo en el grupo débil: +0,003 (0,524).
+
+ishankarnick (el mismo notebook).
+  * FRIGID en solitario en las moléculas sin coincidencia de biblioteca: 0,011.
+  * El tier VT en solitario en sus moléculas: 0,019-0,023.
+
+alexchilton/casmi26-0-514-what-moved-the-board-78-arms: de 78 brazos de un solo cambio, 5 ganaron más de +0,002.
+
+Nuestro 0,522 no es el 0,509 de esas sondas. Los dos linajes difieren en 0,013, unas dos moléculas.
+
+2. Qué implica (inferencias, no mediciones)
+-------------------------------------------
+I1. Faltan unas 55 respuestas de ~130 que ninguna lista contiene; valen hasta ~0,42. Lo que hay por reordenar es poco:
+    ~0,036 en el puesto 2 y 0,009 en los puestos 3-25.
+I2. La reserva del puesto 2 está sobre todo fuera del grupo débil. El metano en los puestos 2-3 de las listas débiles
+    costó 0,004, que equivale a 1-3 respuestas en esos puestos contando el ruido de ±0,002. Por lo tanto, al menos 6 de
+    las 9-10 respuestas en el puesto 2 están en moléculas con biblioteca o con espectros en modo negativo.
+I3. El tamaño del grupo débil en el test oculto no se conoce.
+    * Como el MRR no pasa de 1, el resto necesita al menos 0,373 × 130 ≈ 49 moléculas, así que el grupo débil tiene
+      como mucho ~80.
+    * En el test visible es 270 de 400 (67,5 %), pero ese archivo está hecho con filas de enveda-180 (química sintética
+      que ya está en train) y no representa al oculto.
+    * Si el grupo débil tiene 60-80 moléculas, su MRR es 0,21-0,28 y concentra el 70-100 % de los ~64 puntos-molécula
+      perdidos.
+    * El «resto» no equivale a «con biblioteca»: incluye toda molécula con algún espectro negativo. En el visible son
+      124 de 400.
+
+3. Lo que el tablero no puede medir, y por qué
+----------------------------------------------
+* La fórmula de las respuestas que faltan. Una respuesta ausente vale 0 tenga o no la fórmula correcta, y la métrica
+  no da crédito parcial por fórmula. Fuera del tablero solo hay bancos con la respuesta presente por construcción
+  (sigbench: cobertura 1,0 en los paneles P), que no son el caso que interesa.
+* La clase (2 o 3) de las que faltan, por la misma razón. Solo se ve proponiendo candidatos de una fuente (sonda en
+  solitario). Un 0,000 es ambiguo si no se conoce antes el poder de orden de esa fuente.
+* El tamaño de un estrato en el público. El tablero da masa (suma de 1/puesto), no conteos, y las proporciones del test
+  visible no se trasladan.
+
+4. Sondas consideradas
+----------------------
+Costo de cualquier sonda:
+* una versión nueva del notebook con GPU (la de prueba procesa 12 moléculas visibles: ~45 min de T4);
+* un envío del cupo diario compartido;
+* 6,5-8 h de re-run de puntuación.
+El archivo enviado debe llamarse submission.csv, así que no se puede elegir otra salida de una versión ya corrida.
+El 0,522 trae COMMIT_MODE = 'fast' (celda 1): la corrida de prueba salta el pipeline y ahorra ~20 min de GPU, pero
+entonces la celda de la sonda no se prueba con listas reales hasta el re-run. Para una sonda conviene 'smoke'.
+Desde fines de noviembre la cola de GPU de Kaggle anda irregular: la compuerta 1 de la otra sesión estuvo horas en
+QUEUED el 5-dic.
+
+M1. «Solo puesto 1» y «puestos 1-2» sobre el 0,522.
+    Ya medidas sobre el 0,509, y la diferencia es de unas dos moléculas. Decisión: NO.
+M2. Cualquier sonda de fórmula. No se puede medir (sección 3). Decisión: NO.
+M3. Partición por modo: las moléculas con al menos un espectro negativo conservan su lista final; metano en las demás.
+    * Nadie la midió.
+    * El tamaño del estrato en el oculto se desconoce. Se toma un rango de 20-40 % (26-52 moléculas públicas); el 31 %
+      del visible sale de filas sintéticas.
+    * Lectura prerregistrada:
+      - R <= 0,07: MRR <= 0,35 aunque fueran 26 moléculas; segundo hueco.
+      - R >= 0,20: MRR >= 0,50 aunque fueran 52; no hay hueco.
+      - Entre 0,07 y 0,20: inconcluso.
+    * Si esas moléculas rinden como el promedio, R ≈ 0,16 y cae en la franja inconclusa. Información esperada: baja.
+    Decisión: NO por ahora.
+M4. Descartes del pipeline.
+    * Qué es: la unión de los candidatos que proponen los canales propios del 0,522 y que la lista final deja fuera:
+      - motor 1, su lista hasta el puesto 60 (base_tail);
+      - desborde de la fusión, puestos 26-40;
+      - motor 2, top 40;
+      - PubChem, top 25;
+      - P5, top 60;
+      - VT, 50.
+      Se quitan los que ya están entre las 25 finales (por InChIKey-14), se intercalan por el puesto propio de cada
+      canal (el primero de cada canal, luego el segundo...) hasta 25, y se pone metano donde no queda ninguno.
+    * Qué mide: si las respuestas que faltan las proponen los canales y la fusión las bota, o si nunca se proponen.
+      Nadie la midió en el tablero.
+    * Ojo: el 0,522 ya intenta rescatarlas.
+      - El módulo outsiders.py (celda 6) recorre por turnos el desborde de la fusión, el motor 2, la cola del motor 1
+        y PubChem.
+      - Guarda hasta 20 candidatos nuevos por molécula (OUTSIDERS_PER_MOLECULE, celda 1, línea 18) en
+        outsider_evidence.parquet.
+      - Los vuelve a puntuar con los modelos neuronales para el rescate de la cola y el relleno.
+      Por eso M4 mediría solo lo que queda después de ese rescate, más lo de VT y P5. Su esquema ya se conoce
+      (molecule_id, smiles, metric_key, source, source_rank, baseline_rank, processed).
+    * Lectura esperada: 0,002-0,009, por continuidad con los 0,009 de los puestos 3-25 y con las listas débiles
+      invertidas.
+    * Lectura prerregistrada:
+      - R >= 0,015 (dos o más aciertos-puesto-1): abrir una línea de reordenador sobre la unión o de reparto de
+        puestos.
+      - R <= 0,004: cerrar esa puerta; las apuestas van solo a fuentes nuevas.
+      - En medio: no se actúa.
+    * Requisito antes de construirla: los formatos de esos archivos salen del mapa del código y no se comprobaron
+      contra salidas reales. De ellos, en local solo está vt_lists.json. La celda tendría que imprimir el conteo por
+      canal en la corrida de prueba y fallar (no rellenar) si falta todo.
+    Decisión: opcional. Es la única sonda de mapa nueva con algo de valor, pero no debe quitarle el cupo a la sonda en
+    solitario de la línea A.
+M5. Sondas en solitario de fuentes nuevas (la línea C de la otra sesión).
+    * Es el único instrumento que puede ver respuestas que hoy faltan.
+    * El 0,522 ya trae la maquinaria para fuentes del tier VT (celda 33):
+      - VT_RULE['mode'] = 'vonly' o 'vnew', o VT_RULE['probe'];
+      - VT_RULE['strat'] = 'restpos' (grupo débil) o 'notrestpos';
+      - escribe 'C' (metano) fuera del estrato y en las moléculas sin puntaje.
+      En el 0,522 el VT corre con strat 'notrestpos', solo fuera del grupo débil.
+    * La línea A (evidencia del padre) se puede medir sobre este control cambiando esas perillas.
+    Decisión: SÍ, cuando pase la compuerta 1 de la línea A.
+
+5. Protocolo para sondas en solitario
+-------------------------------------
+* Lista: solo candidatos nuevos de la fuente, sin el líder del pipeline, hasta 25, en el estrato donde actúa.
+  - Candidato nuevo = fuera de las 25 finales del control, comparado por InChIKey-14.
+  - En todo lo demás va metano 'C'. Es SMILES válido, ya usado en sondas públicas, y no puede ser respuesta: el test
+    va de 157 a 1.159 Da.
+  - Nada de cadenas basura: hay un reporte de 0,000 con relleno basura, que el anfitrión está investigando.
+* Lectura: el puntaje es la masa de respuestas nuevas que trae la fuente al público.
+  - Una en el puesto 1 ≈ 0,0077; en el puesto 2 ≈ 0,0038.
+  - Redondeo ±0,0005.
+  - Puede variar entre corridas por los presupuestos de tiempo del 0,522 (ICE, GLACIER, VT, FR325) y por empates de
+    GPU.
+* Antes de enviar, escribir el poder de orden de la fuente medido fuera del tablero, con la respuesta retenida:
+  - q = probabilidad de que una respuesta alcanzable quede en su top 25;
+  - E[1/r] = su recíproco medio.
+  Con eso, un 0,000 acota cuántas respuestas faltantes cubre la fuente: n ≲ 1 / (q · E[1/r]) al nivel de un acierto.
+* Regla:
+  - integrar solo si la lectura en solitario es >= 0,008, una respuesta-puesto-1;
+  - medir la integración contra un control pareado;
+  - nunca decidir solo con paneles (calib_panels_20261205).
+
+6. Decisión de diseño
+---------------------
+* No gastar envíos en sondas de mapa ahora. El mapa que importa ya está medido: los puntos que faltan son respuestas que
+  ningún canal pone en la lista, sobre todo en moléculas sin evidencia de biblioteca. La fórmula y la clase de esas
+  respuestas no se pueden medir en el tablero.
+* Los próximos envíos de diagnóstico van a sondas en solitario de fuentes nuevas. La primera candidata es la fuente de
+  la línea A, con el modo sonda de la celda 33 sobre el 0,522. Es línea de la otra sesión: coordinar en STATUS.
+* M4 queda especificada y sin construir. M3 queda descrita y no recomendada.
+
+7. Fuentes
+----------
+* Textos públicos: la lista de slugs de la sección 1. Leídos de copias locales en el scratchpad de la otra sesión
+  (carpetas nb/, nb4/ y agents_b/out/grep_probe.txt); no están en el repo.
+* Código del 0,522: refs/jiyuhao1213_casmi26-v214/casmi26-v214.ipynb, con las celdas comprimidas descomprimidas en
+  el scratchpad de esta sesión.
+  - celda 33, líneas 98-134: estrato y modo sonda del VT;
+  - celda 36, líneas 129-135 y 211-238: lista final y lectura del test;
+  - celda 2, líneas 114-120: IS_RERUN;
+  - celda 1, línea 15: COMMIT_MODE 'smoke', 12 moléculas.
+  El mapa de archivos y señales lo hizo un subagente de solo lectura; las citas de la celda 33 están comprobadas a mano.
+* Test visible: data/test.parquet. 400 moléculas, todas timsTOF: 276 solo positivo, 97 con los dos modos, 27 solo
+  negativo.
+* research/nist_update/COMPETITION.md, líneas 40 y 140-142: submission.csv obligatorio; test visible hecho con filas
+  de enveda-180.
+* experiments/STATUS.txt, entrada 2026-12-05T15:19Z (análisis de la otra sesión).

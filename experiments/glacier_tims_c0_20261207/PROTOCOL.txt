@@ -1,0 +1,328 @@
+GLACIER_TIMS_C0_20261207 - Linea C, compuerta 0 (veto local): GLACIER adaptado al timsTOF de Enveda, en los dos modos
+Protocolo escrito el 2026-12-07 (UTC), antes de preparar datos de entrenamiento y antes de entrenar nada.
+
+0. PEDIDO Y ALCANCE
+- Pedido de Arturo: "Si, disenala", en respuesta a "Diseno la opcion 1, el simulador adaptado?" (7-dic 14:10Z;
+  09:10 hora de Peru). Cubre solo el diseno.
+- Ejecutado hasta ahora, todo en CPU local y solo contando (no entrena ni mira resultados de ningun modelo):
+  census.py (espectros, paneles, isomeros del pool y reserva sin hermanos), census_cands.py (candidatas por
+  molecula), census_jobs.py (predicciones que pide puntuar los paneles) y census_train.py (conjunto de
+  entrenamiento); salidas en results/ y registros *.log.
+- Leido, sin ejecutar nada: la pagina publica del paquete casmi26-glacier (MANIFEST, README, gl_runner.py), el
+  codigo de ms-pred en el commit e2fc3a9 (copia de texto en el scratchpad de la sesion) y el articulo de GLACIER
+  (arXiv 2606.29161v2). Precios publicos de GPU de RunPod leidos sin clave.
+- Cada paso siguiente necesita su propio pedido:
+  1) implementar y probar en local (CPU);
+  2) la corrida en un pod de RunPod con GPU, con tope de gasto;
+  3) cualquier paso en Kaggle (dataset, notebook, envio).
+
+1. POR QUE
+- Mapa del tablero (STATUS 5-dic 15:19Z, medido por terceros sobre listas del 0,509): ~61 aciertos en el puesto 1,
+  ~10 respuestas en el puesto 2 (0,036), 0,009 en los puestos 3-25 y ~55 moleculas sin la respuesta en la lista. La
+  reserva del puesto 2 no la ha cobrado ningun notebook publico.
+- Simuladores fisicos en los bases publicos (0,526 e160 y 0,531):
+  - ICEBERG msg_all y GLACIER MassSpecGym, sin adaptar, pesan 0,25 + 0,25 en la fusion de isomeros de modo positivo;
+  - GLACIER solo puntua [M+H]+ (politica H1N1: [M+H]+ real o, si no hay, un sustituto hecho con [M+NH4]+ o
+    [M-H2O+H]+) y toma el timsTOF como 'QTOF';
+  - ninguno ve el modo negativo: ahi la fusion usa solo los cuatro scorers neuronales de jnliang (V10 0,48, V9 0,22,
+    CrossPhys 0,16, V11 0,14). La pieza nueva del 0,531 actua justo en esas listas y gano ~1 molecula.
+  - En el linaje publico, restringir GLACIER a [M+H]+ subio +0,006 (v27 -> v29): el checkpoint de MassSpecGym no
+    generaliza bien a otros aductos.
+- Linea B (7-dic): afinar MIST con espectros timsTOF subio la huella +0,136 de Tanimoto en P1 + P1b y +0,191 en P2
+  frente al checkpoint publico. La brecha de instrumento es grande en el modelo inverso; en el directo nunca se midio.
+- docs/ARCHITECTURES.md 3.5: afinar ICEBERG o GLACIER con train.parquet (aductos del test, dos polaridades, energia en
+  eV, tramo final solo timsTOF) era la palanca con mas respaldo. Nunca se corrio.
+- Afuera (Discussion, 6-7 dic): SpectraAI (puesto 14, 0,547 con 15 envios) declara un modelo directo propio
+  preentrenado en MassSpecGym y afinado con train.parquet, sobre el 0,524 publico. CHU1PC (puesto 40) declara GLACIER
+  afinado con train.
+- HIPOTESIS: GLACIER afinado con los espectros timsTOF de enveda-180 (aductos del test, dos modos) ordena mejor a la
+  estructura verdadera entre los isomeros de su formula, en espectros reales de moleculas que no vio:
+  a) mejor que el checkpoint publico en [M+H]+;
+  b) con senal util en [M-H]-, donde hoy no hay simulador.
+
+2. LA TRAMPA QUE ESTE DISENO DEBE EVITAR
+- Ningun panel propio anticipo una ganancia en el tablero (calib_panels_20261205: 0 de 21 pronosticos de ganancia;
+  las 6 de dano acertaron). Esta compuerta solo veta: si pasa, no demuestra mejora; solo habilita proponer C1.
+- Los reordenadores nuevos perdieron en el tablero: ISOLAYER -0,058 (reescribia los puestos 2-25), capa de etapas
+  -0,010. Por eso el modelo entraria en una ranura que ya existe (miembro de la fusion de isomeros del base, con el
+  mismo peso y las demas reglas del base sin tocar) y no como capa nueva.
+- Hermanos: los paneles con vecinos en el entrenamiento sobrestiman (MEDCHEM, linea A). Aqui el entrenamiento excluye
+  andamios y vecinas (Tanimoto >= 0,7) de todas las moleculas de los paneles.
+- Memoria: GLACIER se preentreno con MassSpecGym, que contiene casi todo enveda-np-examples (P3 queda como techo
+  contaminado, sin decidir). Los paneles P1, P1b y P2 solo tienen espectros de enveda-180, que no estan en
+  MassSpecGym.
+
+3. PREGUNTA
+En espectros reales timsTOF de moleculas que ningun modelo vio (ni ellas ni sus vecinas), GLACIER afinado con
+enveda-180:
+  a) en [M+H]+, ordena mejor a la verdadera entre los isomeros de su formula que el checkpoint publico, por encima
+     del ruido de semilla?
+  b) en [M-H]-, ordena mejor que el MetFrag-lite sin entrenar (frag_rescore.py) y claramente mejor que el azar?
+
+4. DATOS
+4.1 Espectros de entrenamiento
+  - Cache de sigbench (experiments/sigbench_20261202/data/work: spec_meta, spec_mz, spec_it), construida desde el
+    train.parquet oficial: 2.539.608 espectros.
+  - Solo enveda-180 (lib 0, el unico timsTOF de train ademas de enveda-np-examples) y solo los aductos del test que
+    tiene: [M+H]+, [M-H]-, [M+CH2O2-H]-, [M+Na]+, [M+NH4]+, [M+Cl]- y [M+K]+. No tiene [M-H2O+H]+, [M-2H2O+H]+ ni
+    [M-H2O-H]-. Sin dimeros.
+  - Tras la reserva (4.4) quedan 168.123 identidades: [M+H]+ 552.242 espectros, [M-H]- 166.688, [M+CH2O2-H]- 22.654,
+    [M+Na]+ 14.598, [M+NH4]+ 4.092, [M+Cl]- 2.240 y [M+K]+ 1.026; 66.839 identidades con modo negativo.
+  - Energias 20/40/60 eV y espectros fusionados de varias energias (ce_n 3, unos 26 %).
+  - enveda-np-examples queda FUERA del entrenamiento (techo P3).
+  - Solo espectros de una energia (census_train): 564.486 de los 763.540 que quedan; [M+H]+ 403.652, [M-H]- 129.138,
+    [M+CH2O2-H]- 15.879, [M+Na]+ 10.846, [M+NH4]+ 2.854, [M+Cl]- 1.488, [M+K]+ 629; energias 40 eV 226.759,
+    60 eV 213.190, 20 eV 124.537. Los fusionados quedan fuera: el runner del base los consulta con la energia media
+    (40 eV), y entrenar con ellos mezclaria bajo 40 eV dos espectros distintos. Se puntuan igual en todos los brazos
+    y se informan aparte (6). Atomos pesados: mediana 23 (p5 19, p95 28); ninguno pasa de 100.
+  - Como entra cada cosa en GLACIER (ms-pred e2fc3a9, common/chem_utils.py):
+    - aducto: one-hot de 14 clases mas 9 bits (positivo, negativo, alcalino, +H, -H, +Cl, -H2O, -CO2, +NH3); los
+      siete aductos de arriba existen; [M+CH2O2-H]- se llama [M+CHO2]- (para el test, ademas, [M-H2O+H]+ es
+      [M+H-H2O]+ y [M-2H2O+H]+ es [M+H-2H2O]+). No se agregan clases: cambiaria el ancho de entrada y romperia la
+      carga del checkpoint;
+    - energia: codificacion seno/coseno del numero en eV (NaN = vector cero);
+    - instrumento: one-hot (Orbitrap, QTOF, IT-FT, Unknown); el timsTOF entra como 'QTOF', igual que en el runner;
+    - el precursor solo se usa en la perdida, no como entrada del modelo (el runner le pasa 0).
+  - El checkpoint de MassSpecGym solo vio modo positivo ([M+H]+, quiza [M+Na]+): los pesos de entrada de los aductos
+    negativos nunca se entrenaron. El modo negativo se aprende aqui; la fragmentacion y las intensidades aprendidas
+    se reutilizan. El articulo entreno el mismo modelo con las dos polaridades de NIST20.
+  - Unidad = (identidad, aducto): un archivo .ms de ms-pred con un bloque por energia; MAGMa fragmenta la molecula
+    una vez por unidad. Hay 234.198 unidades ([M+H]+ 156.755, [M-H]- 58.920, [M+CHO2]- 8.800, [M+Na]+ 7.185,
+    [M+NH4]+ 1.264, [M+Cl]- 919, [M+K]+ 355) de 167.584 identidades (65.409 con modo negativo).
+  - Submuestreo: MAGMa es el cuello de botella (la cuota de CPU del pod de la linea B fue 7,65). En el pod se mide el
+    ritmo de MAGMa en 1.000 unidades y se fija N = las unidades que caben en 2 h (todas, si caben). Orden fijo:
+    identidades barajadas con la semilla 20261207, tomando todas sus unidades (los dos modos), hasta N. N, el ritmo y
+    la mezcla por aducto quedan en el registro antes de entrenar.
+4.2 Paneles (los de la linea B, private/panels.parquet, fijados con la semilla 20261207 antes de su entrenamiento;
+    ningun modelo de la linea B se evalua aqui)
+  - Positivo, [M+H]+ de enveda-180: P1 + P1b, 334 moleculas (decide); P2, 300 (guarda); P3, 210 de
+    enveda-np-examples con [M+H]+ timsTOF (techo, contaminado).
+  - Negativo, [M-H]- de enveda-180: P1 18 + P1b 123 + P2 76 = 217 moleculas (deciden juntas: en negativo no hay
+    referencia fisica que proteger); P3, 98 (techo). [M+CH2O2-H]- se informa aparte.
+4.3 Candidatas por molecula (el pool de sigbench, pool_meta: 710.701 estructuras; la verdadera esta en el pool en las
+    634 moleculas de P1, P1b y P2)
+  - ISO-cerca (decide): la verdadera mas hasta 19 estructuras del pool con la misma formula e InChIKey14 distinto,
+    las de mayor Tanimoto con la verdadera (Morgan radio 2, 2048 bits). Imita la decision del puesto 1 frente al 2,
+    donde las rivales son analogas cercanas. Moleculas con menos de 4 candidatas en total: fuera de la decision (se
+    informa cuantas).
+  - ISO-amplio (informa): la verdadera mas hasta 49 isomeros del pool al azar (semilla 20261207); solo P1 + P1b y
+    solo los brazos Z y C (seccion 5), para no gastar el pod en lo que no decide.
+  - Las mismas candidatas para todos los brazos.
+4.4 Reserva sin hermanos
+  - Sale del entrenamiento toda identidad de enveda-180 que sea de un panel, comparta andamio de Murcko con alguna
+    molecula de P1, P1b, P2 o P3, o tenga Tanimoto >= 0,7 con alguna de ellas.
+  - Censo: 766 andamios de paneles; 11.410 identidades por andamio y 1.046 por Tanimoto; salen 11.570 de 179.693.
+  - Del resto, el 2 % de los andamios va a validacion (semilla 20261207): fija el punto final de cada entrenamiento
+    por val_loss y, con 500 de sus moleculas al azar, la eleccion entre A y AC de la seccion 5. Nunca decide la
+    compuerta.
+
+5. BRAZOS Y RECETA
+Codigo: ms-pred (github.com/coleygroup/ms-pred, MIT), commit e2fc3a9 (3-nov-2026): src/ms_pred/glacier
+(train_joint.py, train_contr_joint.py), configs/glacier/joint_train_msg.yaml y joint_contr_finetune_msg.yaml, y el
+preprocesado de data_scripts/dag/run_magma.sh. Es el repositorio oficial del checkpoint publico; el paquete del base
+trae solo el codigo de inferencia, del commit 708148c.
+Preprocesado, el mismo que ms-pred usa para MassSpecGym: MAGMa (6 enlaces rotos como maximo, profundidad 3, los 50
+picos mayores, 20 ppm, por energia) -> 01_assign_subformulae.py --use-all -> add_dag_intens.py --magma-output ->
+magma_tree_with_inten.hdf5.
+- Z: el checkpoint publico sin afinar, exactamente el ckpt/glacier.pt del paquete casmi26-glacier que usa el base
+  (15.108.154 parametros; su MANIFEST da como fuente el sha256 5a47cecc...).
+- A (semilla 0): afinado desde Z con la perdida conjunta del repositorio (fragmentos supervisados por MAGMa con un
+  forzado que decae cada 2.500 pasos, mas coseno de intensidades). Hiperparametros del YAML de MassSpecGym (lote 32,
+  AdamW sin decaimiento de pesos, 5 capas Graphormer de 256, 150.000 bins), salvo: tasa 2e-4 (la mitad: se afina,
+  no se entrena de cero), calentamiento de 1.000 pasos, sin minimo de epocas y a lo sumo 3 h de GPU; punto final =
+  menor val_loss (paciencia 3). Cambios minimos al repositorio, cada uno con su prueba: arranque desde Z (carga
+  estricta; train_joint.py no tiene esa opcion), los 7 aductos y los instrumentos Orbitrap y QTOF declarados, un solo
+  GPU sin DDP, y procesos de carga segun la cuota real de CPU (cgroup), no los 32 del YAML.
+- A2 (semilla 1): igual que A, en paralelo en el mismo GPU; mide el ruido de semilla.
+- AC: A mas una etapa contrastiva (train_contr_joint.py y su perdida: probabilidad suave, por Sinkhorn, de que la
+  verdadera quede primera segun la distancia de entropia; umbral 0,4; peso 1). Cinco senuelos por espectro y epoca,
+  todos de la misma formula, del pool de sigbench sin los paneles ni sus hermanos (filtro de 4.4) ni las moleculas de
+  validacion. El repositorio mezcla 50 % de isomeros de PubChem y 50 % de mutaciones: aqui pubchem_rate = 1, con un
+  mapa propio en su formato. Tasa 1e-4, lote 16, a lo sumo 1,5 h; punto final por val_loss. En el articulo esta
+  etapa subio el acierto en el puesto 1 de NIST20 de 38,4 a 46,0 % (separacion por andamio) y casi nada en
+  MassSpecGym (69,7 a 70,0 %).
+- Eleccion de C antes de mirar los paneles: en 500 moleculas de validacion (candidatas ISO-cerca del pool, puntaje
+  del runner), C = AC si su MRR medio en [M+H]+ y [M-H]- supera al de A en 0,01 o mas; si no, C = A. La replica C2
+  es A2 o, si C = AC, AC2 (la misma etapa desde A2, que solo se entrena en ese caso).
+- F: MetFrag-lite sin entrenar (experiments/sigbench_20261202/data/aux/frag_rescore.py, configuracion por defecto),
+  en los dos modos. Referencia.
+- Azar: rango esperado con candidatas al azar (empates repartidos).
+
+6. METRICAS
+- Puntaje de una candidata = gl_ex_mean, calculado con el propio gl_runner.py del paquete publico casmi26-glacier
+  (--ckpt con cada checkpoint, --site none, rdkit 2025.03 del entorno de ms-pred). Es el mismo camino que usaria C1,
+  asi que la compuerta tambien prueba que nuestro checkpoint carga en el runner del base (JointModel de ms-pred
+  708148c, carga estricta). Para el modo negativo, una copia del runner con dos cambios (acepta modo -1 y los
+  aductos [M-H]- y [M+CHO2]-), guardada con su diff. La definicion (cabecera del runner):
+  - prediccion: picos con intensidad y m/z > 0, m/z repetidas (4 decimales) unidas por maximo, 100 picos mayores,
+    normalizados al maximo;
+  - consulta: clean_peaks(precursor, piso 0,001, 512 picos, hasta precursor + 2) y prep_query(piso 0,002, 256 picos,
+    potencia 1, ponderacion por entropia), del motor casmi (experiments/sigbench_20261202/data/code/casmi/spectra.py);
+  - similitud de entropia con tolerancia 0,01 Da / 20 ppm; media sobre los espectros de la molecula del modo evaluado.
+- Rango de la verdadera entre sus candidatas (empates: rango medio); MRR, puesto 1 y entre los 3 primeros.
+- Diferencias pareadas por molecula con IC95 por remuestreo de moleculas (4.000 remuestras).
+- Se informa sin decidir: ISO-amplio; P3; tamano (hasta 25, 26-35 y mas de 35 atomos pesados); energia unica frente
+  a fusionada; [M+Na]+ y [M+CH2O2-H]-; y la fusion z(C) + z(F) frente a cada una (indicio de complementariedad).
+- Orden de la inferencia (census_jobs: predicciones por brazo): primero lo que decide, ISO-cerca de P1, P1b y P2 en
+  [M+H]+ y [M-H]- (34.789 por brazo, con Z, C y C2); despues ISO-cerca de P3, [M+Na]+ y [M+CH2O2-H]- (15.129); al
+  final ISO-amplio de P1 + P1b con Z y C (43.809). Lo que informa se recorta si no cabe en el tope de reloj; lo que
+  decide, no. El articulo mide 369 espectros por segundo en una A5000, asi que todo deberia caber en menos de 1 h.
+
+7. CRITERIO (fijado antes de entrenar; ISO-cerca)
+C es el checkpoint elegido en validacion (A o AC, seccion 5) y C2 su replica de semilla.
+PASA-POS (habilita proponer cambiar el checkpoint de GLACIER en la ranura de modo positivo) si se cumplen las dos:
+ (i)   [M+H]+, P1 + P1b: MRR C - Z >= +0,03, con IC95 pareado que excluye 0 y al menos el doble de |C2 - C|;
+ (ii)  guarda [M+H]+, P2: MRR C - Z >= -0,01.
+PASA-NEG (habilita proponer un miembro nuevo en la fusion de modo negativo) si se cumple:
+ (iii) [M-H]-, P1 + P1b + P2: MRR C - F >= +0,03 con IC95 pareado que excluye 0, MRR C - azar >= +0,10 y
+       |C2 - C| <= la mitad de C - F.
+Si no pasa ninguna, la linea C se cierra.
+Son dos lecturas con dos ranuras distintas; cada una exige IC95 que excluye 0, margen y ruido de semilla acotado.
+
+8. QUE NO MIDE
+- Las listas reales del base (que otros canales proponen) ni la fusion con los scorers de jnliang: esos modelos se
+  entrenaron con train.parquet, que contiene los paneles, y no se pueden comparar limpios en local.
+- La clase 3, la incertidumbre de formula (se usa la verdadera) y la composicion del test oculto.
+- enveda-180 es sobre todo quimica sintetica y el test oculto viene de extractos: lo que deberia trasladarse es la
+  adaptacion al instrumento, no la quimica.
+- El tablero.
+
+9. C1 (solo si C0 pasa; con su propio protocolo y pedidos)
+- Dataset privado con el paquete publico casmi26-glacier y nuestro checkpoint en lugar de glacier.pt; el runner,
+  ampliado a los aductos negativos si pasa NEG (la misma copia con la que C0 puntua el modo negativo).
+- Pesos: un mantenedor de ms-pred escribio que los checkpoints de MassSpecGym no involucran modelos entrenados con
+  NIST y que la licencia de los pesos no esta especificada (issue #47); el base publico ya los usa. El afinado
+  hereda esa condicion; aqui no entra nada de NIST.
+- Notebook: el 0,531 publico con el cambio minimo, fijado antes del envio:
+  - POS: GLACIER apunta a nuestro checkpoint, misma politica de entrada y mismo peso (0,25);
+  - NEG: en las listas sin ICEBERG ni GLACIER, nuestro modelo entra en la fusion con peso 0,25 y los cuatro scorers
+    de jnliang se reescalan a 0,75;
+  - todo lo demas del 0,531 queda igual, su celda nueva (cambio del puesto 1 por acuerdo de jnliang) incluida.
+- Un envio. Lectura frente al 0,531 publicado: +0,008 o mas (dos moleculas) es ganancia; +0,002 o menos, no; entre
+  medio, inconcluso y decide Arturo. Un control propio del 0,531 solo si sobra GPU.
+- GPU de Kaggle: hasta ~9 h por corrida, de la cuota semanal compartida (se renueva el sabado 12-dic, 00:00 UTC).
+
+10. COSTO, TIEMPO Y DESCARGAS (estimado; cada paso con su pedido)
+- Implementacion local, en CPU y sin costo, unas 4-6 h:
+  - prepare.py: reserva, unidades de entrenamiento y validacion en formato ms-pred (labels.tsv, spec_files.hdf5,
+    splits), mapa de senuelos y entradas del runner para los paneles;
+  - check_contracts.py y los scripts del pod.
+- Pod de RunPod en nube segura: A40 de 48 GB a 0,59 USD/h. Precios publicos leidos el 7-dic a las 14:35Z: RTX A5000
+  0,27; L40S 1,09; A100 80 GB 2,09 USD/h. Se usa el controlador de la linea B con nombre, recibo y topes propios,
+  autoborrado y guardia local. Tope de reloj por fase:
+  - entorno y pruebas de humo, 0,75 h: torch 2.6.0+cu124, dgl, torch-scatter, torch-sparse, torch-geometric, rdkit
+    2025.03, pytorch-lightning, pygmtools desde git y linsatnet;
+  - piloto de MAGMa (1.000 unidades) y MAGMa de las N unidades, 2,25 h;
+  - subformulas e intensidades, 0,5 h;
+  - A y A2 en paralelo, 3 h;
+  - AC, 1,5 h; AC2, 1,5 h mas, solo si se elige AC;
+  - eleccion en validacion y puntajes de los paneles, 1 h.
+- Total 9-11 h, unos 5,5-6,5 USD. Tope de 15 USD y 16 h de vida del pod.
+- Descargas (piden la aprobacion de Arturo):
+  1) En local, con la CLI de Kaggle y las credenciales locales: el dataset publico ahmedberatozer/casmi26-glacier,
+     version 1, 61,1 MB en 39 archivos (ckpt/glacier.pt de 60.531.887 B, gl_runner.py, src/ms_pred en 708148c y los
+     shims). Trae Z tal como lo usa el base y el runner con el que se puntua; se sube al pod por scp.
+  2) En el pod: ms-pred de GitHub en el commit e2fc3a9 (repositorio de unos 61 MB, MIT).
+  3) En el pod: los paquetes de Python del pyproject de ms-pred, unos 5-6 GB (casi todo es torch con CUDA).
+- No hace falta descargar:
+  - el mapa de PubChem por formula (Zenodo 15529765, 6,2 GB): se usa el pool propio;
+  - el checkpoint completo de Dropbox (unos 182 MB): Z sale del paquete del base;
+  - los pesos de GLACIER entrenados con NIST20: estan prohibidos.
+- Sin credenciales de Kaggle en el pod; la clave de RunPod queda solo en memoria local.
+- Calendario si se aprueba hoy, en hora de Peru:
+  - implementacion, la tarde del 7-dic;
+  - pod, de la noche del 7-dic a la madrugada del 8-dic;
+  - resultados de C0, el 8-dic por la manana;
+  - C1, si pasa, el 8 o el 9-dic.
+  Cierre de envios: 14-dic.
+
+11. ARCHIVOS
+census.py, census_cands.py, census_jobs.py, census_train.py, sus *.log y results/*.json, y este PROTOCOL.txt.
+Despues, si hay pedido: prepare.py, check_contracts.py, pod/, runpod/, runs/ y RESULTS.txt.
+
+12. ADENDA A (2026-12-07 16:05Z, escrita despues de prepare.py y antes de lanzar el pod; ningun modelo ha entrenado
+    ni puntuado nada; pedido de implementacion de Arturo: "Si, implementala")
+12.1 Rivales que son moleculas de entrenamiento. prepare.py encontro que el 66 % de las rivales ISO-cerca de lo que
+     decide (mediana 12 de 19 por item; Tanimoto con la verdadera igual al de las demas, mediana 0,23) son identidades
+     de enveda-180 con unidades de entrenamiento: el pool contiene la libreria de train y las analogas mas cercanas
+     suelen estar en ella. A y C veran el espectro real de las que caigan en las primeras N unidades; eso puede mover
+     el rango de la verdadera por memoria de las rivales y no por adaptacion al instrumento, en cualquier direccion.
+     Veto agregado, sin tocar el criterio de la seccion 7: si PASA-POS o PASA-NEG se cumple, se recalcula la misma
+     diferencia de MRR (C - Z en (i); C - F en (iii)) quitando de cada lista las rivales cuya identidad tiene alguna
+     unidad entrenada (orden < N, pliegue train); fuera los items que queden con menos de 4 candidatas. Si en esa
+     lectura la diferencia no llega a +0,015 (la mitad del margen) o su IC95 incluye 0, el pase se informa como dudoso
+     y C1 no se propone sin hablarlo con Arturo. Se informa siempre, pase o no.
+12.2 Senuelos de la etapa contrastiva. Ademas del filtro de 4.4 y de las identidades de validacion, ninguna estructura
+     de una formula de algun panel (P1-P3) ni de las 500 moleculas de validacion entra como senuelo (67.472 fuera).
+     Motivo: la etapa aleja las predicciones de los senuelos de los espectros reales; si las rivales de esas listas
+     pudieran ser senuelos y las verdaderas nunca, AC aprenderia a hundir justo a esas rivales. Quedan 198.578
+     estructuras en 20.098 formulas; el 74,7 % de las unidades de entrenamiento tiene senuelos y las demas entran con
+     termino contrastivo 0 (el codigo del repositorio lo admite). Senuelos solo de la misma formula (sin mutaciones):
+     c0_contr.py. AC usa calentamiento de 1.000 pasos, como A.
+12.3 Orden de las unidades: identidades de validacion y de entrenamiento barajadas juntas con la semilla, de modo que
+     la validacion queda en ~2 % de cualquier N (4.1). Validacion: 1.758 de 87.900 andamios, 3.317 identidades.
+12.4 Candidatas validas: fuera las estructuras que el runner no puntua o que no son un isomero neutro de un fragmento
+     (elementos fuera de VALID_ELEMENTS, mas de 100 atomos pesados, carga neta distinta de 0, varios fragmentos); en
+     las formulas usadas no hubo ninguna. Fuera de la decision por tener menos de 4 candidatas: P1b 18, P2 38 y P3 18
+     moleculas. Items que deciden: [M+H]+ 578 (P1 34, P1b 282, P2 262) y [M-H]- 193 (P1 18, P1b 115, P2 60).
+     Eleccion A/AC: 500 de 2.963 moleculas de validacion elegibles; 480 items [M+H]+ y 186 [M-H]-.
+12.5 GPU: se prefiere RTX 4090 (21 vCPU, 0,89 USD/h) a A40 (9 vCPU, 0,59 USD/h) porque MAGMa y la carga de datos del
+     entrenamiento dependen de la CPU: con el mismo tope de 2 h de MAGMa entran mas unidades. Si no hay, L40S
+     (16 vCPU, 1,09 USD/h) o A40. Costo estimado 8-11 USD, dentro del tope de 15 USD y 16 h.
+
+13. ADENDA B (2026-12-07 16:37Z, antes de lanzar el pod; ningun modelo ha entrenado ni puntuado nada)
+13.1 Error de preparacion detectado por check_contracts.py y corregido. En la primera corrida de prepare.py, el paso 6
+     leyo la fila de la cache de picos despues de un merge de pandas que reinicia el indice: cada espectro de
+     entrenamiento quedo con los picos de otra fila (otra molecula). Lo delato el contrato 3: el 46 % de los espectros
+     tenia picos sobre el precursor + 2 Da; con un emparejamiento al azar sale 37 % y con las filas correctas 0 (la
+     cache ya esta limpia hasta precursor + 2). Corregido: la fila se guarda antes del merge y prepare.py comprueba
+     que el sid y el precursor de cada fila son los de spec_meta. Contrato nuevo 3b: 3.000 filas al azar son, pico por
+     pico, espectros de la cache de su estructura, aducto, energia y precursor (3.000 de 3.000). No hizo falta filtrar
+     espectros: los 148 que superaban precursor + 2 lo hacen por redondeo a float32 (menos de 0,001 Da). Los
+     registros de la corrida fallida quedan en results/attempt1_misaligned/; su payload no salio de esta maquina y se
+     sobrescribio.
+13.2 Candidatas repetidas. En P3 la verdadera reaparecia como rival con otra clave del pool (misma estructura). Ahora
+     quedan fuera las rivales con la clave del panel o de train_structs, el mismo InChIKey14 de RDKit o el mismo SMILES
+     canonico que la verdadera, y las repetidas entre si; el contrato 4 lo comprueba en cada lista. Efecto: P3 pierde
+     una molecula (19 con menos de 4 candidatas); P1, P1b, P2 y validacion sin cambio en los conteos. Items: decide
+     [M+H]+ 578 y [M-H]- 193; other 265 + 139; wide 316 + 133; validacion 480 + 186.
+13.3 Veto de 12.1: la identidad entrenada de cada rival se busca por clave o por SMILES canonico
+     (private/cands.parquet, cand_train_min_order = orden de la primera unidad de entrenamiento de esa estructura, -1 si
+     ninguna); en la lectura del veto cuentan las de orden menor que N.
+13.4 N y calendario del pod. N = unidades que caben en 2 h de MAGMa y en 0,5 h de subformulas + intensidades, al
+     ritmo medido en el piloto de 1.000 unidades, por 0,85 (todas si caben); N, los ritmos y la mezcla por aducto se
+     guardan en io/magma_plan.json e io/build_c0.json antes de entrenar. Las pruebas de humo (conjunta y contrastiva,
+     20 pasos cada una, y el runner con el checkpoint resultante en los dos modos) corren sobre las unidades del
+     piloto mientras MAGMa procesa las N. A y A2 corren en paralelo si dos caben en la memoria de la GPU (pico de la
+     prueba de humo x 2 x 2 + 1 GB); si no, A primero y A2 al lado de AC (mismo tope de 3 h para cada uno).
+13.5 Contrato 7: el manifiesto del paquete lista dataset-metadata.json, que la descarga de Kaggle no trae (no es
+     codigo ni pesos); se acepta solo esa ausencia. Todos los contratos pasan (check_contracts.json, all_pass true).
+
+14. ADENDA C (2026-12-07 16:58Z, con el pod creado y antes de cualquier entrenamiento o puntuacion: ningun modelo ha
+    corrido en el pod)
+14.1 DGL no disponible. uv sync --extra cu124 fallo porque data.dgl.ai, el unico origen de ruedas de DGL para torch
+     2.6, corta el saludo TLS ("tls handshake eof") desde el pod y desde esta maquina; www.dgl.ai si responde. Sin esa
+     rueda no se instalo nada (registro en logs/attempt1/ del pod). El pod factura desde las 16:37Z.
+14.2 Cambio. En el pod se quita dgl del pyproject de ms-pred e2fc3a9: los 3 extras, la fuente y los 3 indices. El
+     original queda como pyproject.toml.orig y el diff en io/pyproject_no_dgl.diff. `import dgl` resuelve al sustituto
+     en torch puro del paquete publico casmi26-glacier v1 (shim/dgl, verificado por sha256 con el payload), el mismo
+     que el runner ya usaba para puntuar. Solo ese paquete dgl entra en la ruta (un .pth en el entorno); LinSATNet y
+     torch_scatter siguen siendo los reales para entrenar, y setup.sh comprueba las tres procedencias. El repositorio
+     no trae uv.lock: las versiones se resuelven al instalar, como antes; el uv.lock resultante se guarda en io/uv.lock.
+14.3 Por que no cambia el experimento. GLACIER codifica la raiz con Graphormer (torch puro) y decodifica con un
+     transformer; joint_model.py importa dgl pero no lo usa. Con root_encode='graphormer', las unicas llamadas a DGL del
+     entrenamiento son dgl.graph con ndata/edata/edges dentro de random_walk_pe (codigo propio de ms-pred,
+     nn_utils.py) y un isinstance en collate_fn; las capas GNN de DGL (GINE, PNA, GGNN) no se construyen. El sustituto
+     cubre esas llamadas con la misma semantica (orden de aristas = orden de ids), asi que la codificacion de posicion
+     es la misma que con DGL. Se verifica en la propia cadena antes de entrenar A/A2/AC: Z carga estricto y el runner
+     puntua 4 + 4 moleculas (paso 1), y las pruebas de humo entrenan 20 pasos, conjunta y contrastiva, sobre el piloto
+     y el runner puntua ese checkpoint en los dos modos. Un fallo detiene la cadena (CHAIN_STOPPED) sin gastar GPU de
+     entrenamiento.
+14.4 Igual para todos los brazos: Z, A, A2, AC y AC2 se puntuan con el mismo runner y el mismo sustituto. El criterio,
+     las referencias F y azar, los paneles y los topes no cambian.
+14.5 Otras desviaciones de 12.5. El RTX 4090 obtenido tiene una cuota de CPU de 10 (cgroup v1: 1.020.000 / 100.000),
+     no 21. setup.sh y run_all.sh leen la cuota de cgroup v1 y v2; con nproc habrian usado 64. Menos CPU reduce N por
+     la regla de 13.4; el criterio no cambia. pod_ctl.py fija por GPU el temporizador de autoborrado del pod en
+     min(16 h, 15 USD / tarifa listada - 10 min): 16 h en el 4090.
+14.6 stage.sh arranca la cadena con setsid -f. Con nohup y & la sesion ssh local quedaba abierta, aunque la cadena
+     remota si arrancaba.

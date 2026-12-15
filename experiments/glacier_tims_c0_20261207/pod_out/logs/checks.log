@@ -1,0 +1,17 @@
+{"sha_ok": true, "params": 15108154, "params_ok": true, "tensors": 264}
+[gl     0.4s] stubbed (absent) modules: []
+[gl     4.9s] GLACIER loaded: 15,108,154 params 
+[gl     4.9s] model loaded on cuda (rdkit 2025.03.6, torch 2.6.0+cu124, numba True, threads 1)
+/workspace/ms-pred/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:508: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(
+[gl    10.8s] chunk: 4 mols 175 jobs 2.0s (4/4 covered mols scored)
+[gl    10.8s] status ok {'n_mols': 4, 'n_mols_covered': 4, 'n_mols_scored': 4, 'n_cands': 65, 'n_scored': 65}
+[gl     0.4s] stubbed (absent) modules: []
+[gl     5.0s] GLACIER loaded: 15,108,154 params 
+[gl     5.0s] model loaded on cuda (rdkit 2025.03.6, torch 2.6.0+cu124, numba True, threads 1)
+/workspace/ms-pred/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:508: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(
+[gl    10.5s] chunk: 4 mols 106 jobs 1.7s (4/4 covered mols scored)
+[gl    10.5s] status ok {'n_mols': 4, 'n_mols_covered': 4, 'n_mols_scored': 4, 'n_cands': 53, 'n_scored': 53}
+{"file": "tiny_pos_Z.json", "status": "ok", "items": 4, "candidates": 65, "scored": 65, "cover": 1.0, "items_fully_scored": 4, "seconds": 10.81, "device": "cuda", "rdkit": "2025.03.6", "torch": "2.6.0+cu124", "errors": 0, "ok": true}
+{"file": "tiny_neg_Z.json", "status": "ok", "items": 4, "candidates": 53, "scored": 53, "cover": 1.0, "items_fully_scored": 4, "seconds": 10.49, "device": "cuda", "rdkit": "2025.03.6", "torch": "2.6.0+cu124", "errors": 0, "ok": true}

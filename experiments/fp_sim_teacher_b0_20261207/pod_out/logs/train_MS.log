@@ -1,0 +1,131 @@
+rows: timsTOF {'train': 562004, 'val': 10482, 'test': 0} | MassSpecGym {'train': 194119, 'val': 19429, 'test': 17556} | real training rows 756123 | simulated {'rows': 1003725, 'molecules': 334575, 'libs': ['sim_ms'], 'rows_by_lib': {'sim_ms': 1003725, 'sim_plus': 61089}}
+intermediate stages [256, 512, 1024, 2048] | agreement by folding convention {'mod': 0.7398419231176376, 'blk': 0.13178305327892303} -> using mod
+steps 23632 (every 2954) | batch 256 = 192 real + 64 simulated | seed 0
+{"step": 0, "seconds": 0, "tims_val": {"loss": 0.6725647083290477, "cos": 0.557993011969552, "tani": 0.3390995645040866, "bits": 43.75863384850219, "true": 46.95334859759588, "thr_count_matched": 0.15625}, "msg_val": {"loss": 0.5630257524190643, "cos": 0.6302976247500917, "tani": 0.43560090944361923, "bits": 63.78496062586855, "true": 63.68958772968244, "thr_count_matched": 0.1865234375}, "msg_test": {"loss": 0.5646625517929679, "cos": 0.6290571413107521, "tani": 0.43293670946331114, "bits": 61.486728184096606, "true": 61.30935292777398, "thr_count_matched": 0.18359375}, "sim_probe": {"loss": 0.5105431228876114, "cos": 0.6701776087284088, "tani": 0.4704558327794075, "bits": 48.1256103515625, "true": 49.600341796875, "thr_count_matched": 0.1689453125}}
+step 200/23632 | train loss 0.5184 | lr 4.00e-05 | 3.5 it/s | real epochs 1 | sim epochs 1
+step 400/23632 | train loss 0.4964 | lr 8.00e-05 | 3.9 it/s | real epochs 1 | sim epochs 1
+step 600/23632 | train loss 0.4904 | lr 1.00e-04 | 4.0 it/s | real epochs 1 | sim epochs 1
+step 800/23632 | train loss 0.4810 | lr 1.00e-04 | 4.1 it/s | real epochs 1 | sim epochs 1
+step 1000/23632 | train loss 0.4771 | lr 9.99e-05 | 4.1 it/s | real epochs 1 | sim epochs 1
+step 1200/23632 | train loss 0.4725 | lr 9.98e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 1400/23632 | train loss 0.4696 | lr 9.96e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 1600/23632 | train loss 0.4667 | lr 9.94e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 1800/23632 | train loss 0.4610 | lr 9.92e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 2000/23632 | train loss 0.4583 | lr 9.90e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 2200/23632 | train loss 0.4556 | lr 9.87e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 2400/23632 | train loss 0.4548 | lr 9.84e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 2600/23632 | train loss 0.4515 | lr 9.80e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 2800/23632 | train loss 0.4494 | lr 9.76e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+{"step": 2954, "seconds": 696, "tims_val": {"loss": 0.5177402419912931, "cos": 0.6675158746141078, "tani": 0.43908563812960427, "bits": 46.46355657317306, "true": 46.95334859759588, "thr_count_matched": 0.181640625}, "msg_val": {"loss": 0.5664563466409346, "cos": 0.6283070945513954, "tani": 0.429037010180698, "bits": 65.58757527407484, "true": 63.68958772968244, "thr_count_matched": 0.2060546875}, "msg_test": {"loss": 0.571876239059563, "cos": 0.624265537361915, "tani": 0.4233521961030506, "bits": 63.00768967874231, "true": 61.30935292777398, "thr_count_matched": 0.20077233995982624}, "sim_probe": {"loss": 0.4395342990756035, "cos": 0.7190466076135635, "tani": 0.5222210586071014, "bits": 49.0008544921875, "true": 49.600341796875, "thr_count_matched": 0.1767578125}}
+step 3000/23632 | train loss 0.4490 | lr 9.72e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 3200/23632 | train loss 0.4450 | lr 9.67e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 3400/23632 | train loss 0.4433 | lr 9.62e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 3600/23632 | train loss 0.4433 | lr 9.57e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 3800/23632 | train loss 0.4407 | lr 9.51e-05 | 4.2 it/s | real epochs 1 | sim epochs 1
+step 4000/23632 | train loss 0.4347 | lr 9.45e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 4200/23632 | train loss 0.4294 | lr 9.39e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 4400/23632 | train loss 0.4294 | lr 9.32e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 4600/23632 | train loss 0.4253 | lr 9.25e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 4800/23632 | train loss 0.4261 | lr 9.18e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 5000/23632 | train loss 0.4257 | lr 9.10e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 5200/23632 | train loss 0.4236 | lr 9.03e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 5400/23632 | train loss 0.4209 | lr 8.94e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 5600/23632 | train loss 0.4212 | lr 8.86e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 5800/23632 | train loss 0.4209 | lr 8.77e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+{"step": 5908, "seconds": 1392, "tims_val": {"loss": 0.4862571997261302, "cos": 0.6883033617060049, "tani": 0.4659262695196043, "bits": 46.76721999618393, "true": 46.95334859759588, "thr_count_matched": 0.1865234375}, "msg_val": {"loss": 0.5889653074274441, "cos": 0.6124664845398631, "tani": 0.41291438469927766, "bits": 65.63786092953832, "true": 63.68958772968244, "thr_count_matched": 0.203125}, "msg_test": {"loss": 0.5900058776758124, "cos": 0.6117785530498833, "tani": 0.4108055533676165, "bits": 62.88710412394623, "true": 61.30935292777398, "thr_count_matched": 0.19921875}, "sim_probe": {"loss": 0.42485324293375015, "cos": 0.728795662522316, "tani": 0.5349901467561722, "bits": 48.839111328125, "true": 49.600341796875, "thr_count_matched": 0.171875}}
+step 6000/23632 | train loss 0.4204 | lr 8.68e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 6200/23632 | train loss 0.4173 | lr 8.59e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 6400/23632 | train loss 0.4160 | lr 8.49e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 6600/23632 | train loss 0.4162 | lr 8.40e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 6800/23632 | train loss 0.4149 | lr 8.30e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 7000/23632 | train loss 0.4124 | lr 8.19e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 7200/23632 | train loss 0.4126 | lr 8.09e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 7400/23632 | train loss 0.4130 | lr 7.98e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 7600/23632 | train loss 0.4100 | lr 7.87e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 7800/23632 | train loss 0.4096 | lr 7.76e-05 | 4.2 it/s | real epochs 2 | sim epochs 1
+step 8000/23632 | train loss 0.4034 | lr 7.65e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 8200/23632 | train loss 0.4001 | lr 7.53e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 8400/23632 | train loss 0.3984 | lr 7.41e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 8600/23632 | train loss 0.3992 | lr 7.30e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 8800/23632 | train loss 0.3974 | lr 7.17e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+{"step": 8862, "seconds": 2088, "tims_val": {"loss": 0.46922963576743537, "cos": 0.6993048962143809, "tani": 0.4815552436174998, "bits": 46.66981492081664, "true": 46.95334859759588, "thr_count_matched": 0.185546875}, "msg_val": {"loss": 0.598338245382225, "cos": 0.6059924604791002, "tani": 0.40511966999636495, "bits": 65.33702197745637, "true": 63.68958772968244, "thr_count_matched": 0.201171875}, "msg_test": {"loss": 0.6023200576792657, "cos": 0.6031405348309516, "tani": 0.4028437508621963, "bits": 62.40339485076327, "true": 61.30935292777398, "thr_count_matched": 0.197265625}, "sim_probe": {"loss": 0.4145866930484772, "cos": 0.7356738746166229, "tani": 0.5445390939712524, "bits": 48.7510986328125, "true": 49.600341796875, "thr_count_matched": 0.16802715411176905}}
+step 9000/23632 | train loss 0.3974 | lr 7.05e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 9200/23632 | train loss 0.3963 | lr 6.93e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 9400/23632 | train loss 0.3951 | lr 6.80e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 9600/23632 | train loss 0.3947 | lr 6.68e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 9800/23632 | train loss 0.3928 | lr 6.55e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 10000/23632 | train loss 0.3942 | lr 6.42e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 10200/23632 | train loss 0.3921 | lr 6.29e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 10400/23632 | train loss 0.3914 | lr 6.16e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 10600/23632 | train loss 0.3900 | lr 6.03e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 10800/23632 | train loss 0.3897 | lr 5.90e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 11000/23632 | train loss 0.3883 | lr 5.76e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 11200/23632 | train loss 0.3866 | lr 5.63e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 11400/23632 | train loss 0.3879 | lr 5.50e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 11600/23632 | train loss 0.3864 | lr 5.36e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+step 11800/23632 | train loss 0.3860 | lr 5.23e-05 | 4.2 it/s | real epochs 3 | sim epochs 1
+{"step": 11816, "seconds": 2783, "tims_val": {"loss": 0.45782618458046753, "cos": 0.7067017113973657, "tani": 0.49289048880344355, "bits": 46.423487883991605, "true": 46.95334859759588, "thr_count_matched": 0.1806640625}, "msg_val": {"loss": 0.6015420052056526, "cos": 0.6037048531471962, "tani": 0.4032217166434719, "bits": 64.86293684698131, "true": 63.68958772968244, "thr_count_matched": 0.19921875}, "msg_test": {"loss": 0.6042424078328812, "cos": 0.6017843625843728, "tani": 0.40138091832419737, "bits": 62.494417862838915, "true": 61.30935292777398, "thr_count_matched": 0.1953125}, "sim_probe": {"loss": 0.407004751265049, "cos": 0.7407179474830627, "tani": 0.5515831261873245, "bits": 48.546142578125, "true": 49.600341796875, "thr_count_matched": 0.16705059161176905}}
+step 12000/23632 | train loss 0.3784 | lr 5.10e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 12200/23632 | train loss 0.3766 | lr 4.96e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 12400/23632 | train loss 0.3779 | lr 4.83e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 12600/23632 | train loss 0.3763 | lr 4.69e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 12800/23632 | train loss 0.3776 | lr 4.56e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 13000/23632 | train loss 0.3769 | lr 4.42e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 13200/23632 | train loss 0.3764 | lr 4.29e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 13400/23632 | train loss 0.3754 | lr 4.16e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 13600/23632 | train loss 0.3740 | lr 4.03e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 13800/23632 | train loss 0.3753 | lr 3.90e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 14000/23632 | train loss 0.3727 | lr 3.77e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 14200/23632 | train loss 0.3728 | lr 3.64e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 14400/23632 | train loss 0.3722 | lr 3.51e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 14600/23632 | train loss 0.3707 | lr 3.38e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+{"step": 14770, "seconds": 3479, "tims_val": {"loss": 0.4509480794270833, "cos": 0.711007368425858, "tani": 0.5003021129600148, "bits": 46.175252814348404, "true": 46.95334859759588, "thr_count_matched": 0.1748046875}, "msg_val": {"loss": 0.6071086979555368, "cos": 0.5996824387533616, "tani": 0.3991576513865388, "bits": 64.95110401976427, "true": 63.68958772968244, "thr_count_matched": 0.19921875}, "msg_test": {"loss": 0.6061196108835655, "cos": 0.6003521571373391, "tani": 0.40034912137187784, "bits": 62.178001822738665, "true": 61.30935292777398, "thr_count_matched": 0.19140625}, "sim_probe": {"loss": 0.40086884051561356, "cos": 0.7448015511035919, "tani": 0.5570416450500488, "bits": 48.480712890625, "true": 49.600341796875, "thr_count_matched": 0.1640625}}
+step 14800/23632 | train loss 0.3692 | lr 3.25e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 15000/23632 | train loss 0.3704 | lr 3.13e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 15200/23632 | train loss 0.3692 | lr 3.01e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 15400/23632 | train loss 0.3704 | lr 2.89e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 15600/23632 | train loss 0.3699 | lr 2.76e-05 | 4.2 it/s | real epochs 4 | sim epochs 1
+step 15800/23632 | train loss 0.3660 | lr 2.65e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 16000/23632 | train loss 0.3606 | lr 2.53e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 16200/23632 | train loss 0.3605 | lr 2.42e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 16400/23632 | train loss 0.3592 | lr 2.30e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 16600/23632 | train loss 0.3584 | lr 2.19e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 16800/23632 | train loss 0.3603 | lr 2.08e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 17000/23632 | train loss 0.3580 | lr 1.98e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 17200/23632 | train loss 0.3583 | lr 1.87e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 17400/23632 | train loss 0.3596 | lr 1.77e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 17600/23632 | train loss 0.3593 | lr 1.67e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+{"step": 17724, "seconds": 4175, "tims_val": {"loss": 0.447046409101801, "cos": 0.7133885401620412, "tani": 0.5048890407702732, "bits": 46.04207212364053, "true": 46.95334859759588, "thr_count_matched": 0.171875}, "msg_val": {"loss": 0.6089117466510676, "cos": 0.5984279839314781, "tani": 0.39855304552895315, "bits": 64.60450872407226, "true": 63.68958772968244, "thr_count_matched": 0.1943359375}, "msg_test": {"loss": 0.6082102249086405, "cos": 0.5988954138609129, "tani": 0.39921968937680674, "bits": 61.78007518796993, "true": 61.30935292777398, "thr_count_matched": 0.1875}, "sim_probe": {"loss": 0.3956903964281082, "cos": 0.7481774240732193, "tani": 0.5617397278547287, "bits": 48.336669921875, "true": 49.600341796875, "thr_count_matched": 0.158203125}}
+step 17800/23632 | train loss 0.3578 | lr 1.57e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 18000/23632 | train loss 0.3565 | lr 1.48e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 18200/23632 | train loss 0.3588 | lr 1.39e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 18400/23632 | train loss 0.3590 | lr 1.30e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 18600/23632 | train loss 0.3589 | lr 1.21e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 18800/23632 | train loss 0.3571 | lr 1.13e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 19000/23632 | train loss 0.3571 | lr 1.05e-05 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 19200/23632 | train loss 0.3570 | lr 9.70e-06 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 19400/23632 | train loss 0.3558 | lr 8.96e-06 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 19600/23632 | train loss 0.3559 | lr 8.24e-06 | 4.2 it/s | real epochs 5 | sim epochs 2
+step 19800/23632 | train loss 0.3570 | lr 7.56e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 20000/23632 | train loss 0.3533 | lr 6.90e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 20200/23632 | train loss 0.3527 | lr 6.28e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 20400/23632 | train loss 0.3507 | lr 5.70e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 20600/23632 | train loss 0.3526 | lr 5.14e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+{"step": 20678, "seconds": 4798, "tims_val": {"loss": 0.4446516919513623, "cos": 0.7148959285952258, "tani": 0.5072347433188107, "bits": 45.90955924441901, "true": 46.95334859759588, "thr_count_matched": 0.169921875}, "msg_val": {"loss": 0.6102458528387816, "cos": 0.5973937539054458, "tani": 0.3980216699213724, "bits": 64.45426939111637, "true": 63.68958772968244, "thr_count_matched": 0.1923828125}, "msg_test": {"loss": 0.6101415029661779, "cos": 0.5974619290257782, "tani": 0.398567191015536, "bits": 61.61414900888585, "true": 61.30935292777398, "thr_count_matched": 0.1865234375}, "sim_probe": {"loss": 0.39312510937452316, "cos": 0.7498417496681213, "tani": 0.5645425468683243, "bits": 48.2403564453125, "true": 49.600341796875, "thr_count_matched": 0.1572265625}}
+step 20800/23632 | train loss 0.3521 | lr 4.62e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 21000/23632 | train loss 0.3535 | lr 4.13e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 21200/23632 | train loss 0.3534 | lr 3.68e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 21400/23632 | train loss 0.3528 | lr 3.26e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 21600/23632 | train loss 0.3512 | lr 2.87e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 21800/23632 | train loss 0.3522 | lr 2.53e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 22000/23632 | train loss 0.3498 | lr 2.21e-06 | 4.3 it/s | real epochs 6 | sim epochs 2
+step 22200/23632 | train loss 0.3531 | lr 1.93e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 22400/23632 | train loss 0.3512 | lr 1.69e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 22600/23632 | train loss 0.3514 | lr 1.49e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 22800/23632 | train loss 0.3501 | lr 1.32e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 23000/23632 | train loss 0.3524 | lr 1.18e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 23200/23632 | train loss 0.3521 | lr 1.09e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 23400/23632 | train loss 0.3531 | lr 1.02e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+step 23600/23632 | train loss 0.3511 | lr 1.00e-06 | 4.2 it/s | real epochs 6 | sim epochs 2
+{"step": 23632, "seconds": 5615, "tims_val": {"loss": 0.4439080348794548, "cos": 0.7153549063321721, "tani": 0.508208247364716, "bits": 45.847357374546846, "true": 46.95334859759588, "thr_count_matched": 0.16905784217988185}, "msg_val": {"loss": 0.6093813520040114, "cos": 0.5979836106735984, "tani": 0.39872508682454383, "bits": 64.42076277729167, "true": 63.68958772968244, "thr_count_matched": 0.1904296875}, "msg_test": {"loss": 0.6092993283657475, "cos": 0.598029111669666, "tani": 0.39919082492107844, "bits": 61.56368193210299, "true": 61.30935292777398, "thr_count_matched": 0.185546875}, "sim_probe": {"loss": 0.3920605555176735, "cos": 0.7505592405796051, "tani": 0.5658115595579147, "bits": 48.2158203125, "true": 49.600341796875, "thr_count_matched": 0.15728496661176905}}
+TRAIN_DONE 5627 s | best step 23632

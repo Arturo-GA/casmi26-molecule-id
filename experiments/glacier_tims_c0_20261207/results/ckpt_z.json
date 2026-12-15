@@ -1,0 +1,90 @@
+{
+ "top_keys": [
+  "hyper_parameters",
+  "source",
+  "state_dict"
+ ],
+ "n_tensors": 264,
+ "n_numel": 15108154,
+ "hyper_parameters": {
+  "frag_decoder_layers": 4,
+  "frag_encoder_layers": 0,
+  "frag_dropout": 0.1,
+  "node_feats": 88,
+  "edge_feats": 28,
+  "multi_hop_max_dist": 10,
+  "num_edge_dis": 10,
+  "max_breakpoints": 200,
+  "embed_adduct": true,
+  "embed_collision": true,
+  "embed_elem_group": true,
+  "embed_instrument": true,
+  "encode_forms": true,
+  "linsat_tau": 15.0,
+  "max_broken_bonds": 6,
+  "pe_embed_k": 14,
+  "enable_aux_loss": true,
+  "enable_decoder_norm": false,
+  "inten_decoder_layers": 4,
+  "inten_encoder_layers": 3,
+  "inten_dropout": 0.1,
+  "inten_loss_fn": "cosine",
+  "sk_tau": 0.05,
+  "ppm_tol": 20,
+  "contr_weight": 1.0,
+  "contr_threshold": 0.5,
+  "contr_loss_fn": "entropy",
+  "inten_weight": 1.0,
+  "frag_weight": 0.1,
+  "graphormer_dropout": 0.1,
+  "graphormer_layers": 5,
+  "hidden_size": 256,
+  "magma_warmup_steps": 2500,
+  "magma_decay_rate": 0.9,
+  "magma_decay_steps": 2500,
+  "lr": 0.0004,
+  "lr_decay_rate": 0.9,
+  "weight_decay": 0.0,
+  "warmup": 2000,
+  "num_bins": 150000,
+  "upper_limit": 1500
+ },
+ "selected": {
+  "adduct_embedder": [
+   14,
+   22
+  ],
+  "collision_embedder_denominators": [
+   32
+  ],
+  "collision_embed_merged": [
+   64
+  ],
+  "instrument_embedder": [
+   4,
+   4
+  ],
+  "embedder._extra_embeddings": [
+   1,
+   8
+  ],
+  "embedder.int_to_feat_matrix": [
+   255,
+   8
+  ]
+ },
+ "first_keys": [
+  "adduct_embedder",
+  "collision_embedder_denominators",
+  "collision_embed_merged",
+  "instrument_embedder",
+  "root_module.graph_node_feature.atom_encoder.weight",
+  "root_module.graph_node_feature.atom_encoder.bias",
+  "root_module.graph_node_feature.degree_encoder.weight",
+  "root_module.graph_node_feature.graph_token.weight",
+  "root_module.graph_attn_bias.edge_encoder.weight",
+  "root_module.graph_attn_bias.edge_encoder.bias",
+  "root_module.graph_attn_bias.edge_dis_encoder.weight",
+  "root_module.graph_attn_bias.spatial_pos_encoder.weight"
+ ]
+}

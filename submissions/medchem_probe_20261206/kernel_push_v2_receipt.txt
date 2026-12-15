@@ -1,0 +1,20 @@
+Subida de jarturo/casmi26-medchem-probe (medchem_probe_20261206), solo CPU
+
+Aprobacion: Arturo, 2026-12-06 ~00:50 UTC (5-dic ~19:50 hora de Peru): "Si, subela y enviala" (pregunta: "Construyo la sonda en solitario solo CPU, la subo y hago 1 envio?"). Cubre la subida solo CPU y un envio. La version 1 fallo al instalar RDKit (wheel cp310 en Python 3.13) sin producir salida; la version 2 corrige solo eso.
+Intento: 2026-12-06T01:14:09Z (2026-12-05 20:14 hora de Peru) -> fin del comando: 2026-12-06T01:14:13Z (2026-12-05 20:14 hora de Peru)
+Comando (raiz del repo): kaggle -W kernels push -p submissions\medchem_probe_20261206\kernel -t 28800
+Codigo de salida: 0
+Salida:
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/jarturo/casmi26-medchem-probe
+
+Estado leido despues (2026-12-06T01:14:14Z (2026-12-05 20:14 hora de Peru)): jarturo/casmi26-medchem-probe has status "KernelWorkerStatus.RUNNING"
+
+kernel.py sha256 4df8920d501f549dc4e131e61dd421a3f74c4127ab3098333366a836155f0682
+
+Comprobaciones previas:
+  [PASS] check_contracts b: check_b.log
+  [PASS] check_contracts c: check_c.log
+  [PASS] kernel.py = build.py actual: 4df8920d501f549dc4e131e61dd421a3f74c4127ab3098333366a836155f0682 vs 4df8920d501f549dc4e131e61dd421a3f74c4127ab3098333366a836155f0682
+  [PASS] kernel-metadata.json: ok
+  [PASS] version 1 registrada y terminada en ERROR (se reconcilia antes de subir otra): jarturo/casmi26-medchem-probe has status "KernelWorkerStatus.ERROR"
+  [PASS] lock ausente: submissions\medchem_probe_20261206\kernel_push_v2.lock

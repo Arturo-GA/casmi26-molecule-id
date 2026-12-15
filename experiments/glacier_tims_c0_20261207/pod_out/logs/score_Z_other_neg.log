@@ -1,0 +1,9 @@
+[gl     0.4s] stubbed (absent) modules: []
+[gl     5.8s] GLACIER loaded: 15,108,154 params 
+[gl     5.8s] model loaded on cuda (rdkit 2025.03.6, torch 2.6.0+cu124, numba True, threads 2)
+/workspace/ms-pred/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:508: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(
+[gl    45.5s] chunk: 95 mols 3047 jobs 34.7s (95/139 covered mols scored)
+[gl    65.5s] chunk: 44 mols 1728 jobs 19.4s (139/139 covered mols scored)
+[gl    65.5s] status ok {'n_mols': 139, 'n_mols_covered': 139, 'n_mols_scored': 139, 'n_cands': 2345, 'n_scored': 2345}
+{"file": "score_Z_other_neg.json", "status": "ok", "items": 139, "candidates": 2345, "scored": 2345, "cover": 1.0, "items_fully_scored": 139, "seconds": 65.5, "device": "cuda", "rdkit": "2025.03.6", "torch": "2.6.0+cu124", "errors": 0, "ok": true}

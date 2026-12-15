@@ -1,0 +1,528 @@
+SIGBENCH 2026-12-02 — banco honesto para medir señales complementarias a la base pública
+==================================================================================
+
+Escrito antes de ejecutar (2026-12-02 ~04:30 UTC del 3-dic / 23:30 hora de Perú del 2-dic).
+
+Pregunta
+--------
+¿Qué señales nuevas (una por idea de las ~100 fuentes revisadas) añaden información a la de los
+componentes de la base pública (FPNet, búsqueda en librería, propagación de análogos,
+fragmentación, subfórmulas, popularidad)? El banco no intenta reproducir el 0,520 público; mide
+si una señal mejora una réplica honesta del canal principal v4g sobre moléculas que ningún
+componente vio.
+
+Por qué un banco nuevo
+----------------------
+Las ganancias fuera de línea de noviembre (EPRIOR +0,018, MIST +0,018, masa exacta +0,074,
+FM-TAIL +0,015) no se trasladaron al tablero (−0,003 a −0,014). Una causa probable es que los
+bancos usaban componentes entrenados con todo train (fpnet_full1, rankers y scorers públicos), así
+que la base del banco estaba inflada y sus errores no eran los del test. Aquí todos los
+componentes de la base son honestos para cada consulta.
+
+Datos
+-----
+* train.parquet oficial. Spectra en caché con build.py del motor público v4g (ahmedberatozer,
+  casmi26-v3-models), sin cambios.
+* Pool de candidatos: casmi26-v2-pool (estructuras de train ∪ COCONUT), ventana ±10 ppm sobre la
+  masa neutra medida (precursor y aducto), como en el test.
+* Pliegues por identidad: casmi26-identity-disjoint-validation-folds (copia incluida en
+  casmi26-natural-product-panel-benchmark).
+* FPNet fold-safe (dmitriigluzdov): el modelo k nunca vio el pliegue k ni las 250 NP del panel.
+
+Paneles (semilla 20261202)
+--------------------------
+P   250 productos naturales de enveda-np-examples (timsTOF, lo más parecido al test). Consulta =
+    grupo de identidad con todos sus espectros de esa librería (≤16, solo los 10 aductos del test).
+    FPNet = promedio de los 5 modelos fold-safe (ninguno vio el panel).
+F1  200 estructuras por pliegue con espectros de enveda-180 (timsTOF, química de cribado).
+    FPNet = modelo del pliegue retenido.
+F2  200 estructuras por pliegue con espectros de librerías públicas (gnps, riken, massbank, mona,
+    spectraverse, msdial, masaryk, pluskal_ms2); se usa la librería con más espectros del grupo.
+    FPNet = modelo del pliegue retenido. Sin solape de grupos con F1 ni con P.
+
+Escenarios
+----------
+S2  clase 2: se ocultan todos los espectros de referencia del grupo de identidad en todas las
+    librerías (canales L y A). La estructura sigue en el pool.
+S1  clase 1: solo se oculta la librería de la consulta; quedan las referencias de otras librerías.
+    Solo para consultas que tienen esas referencias.
+No hay escenario de clase 3 en esta versión (la respuesta no estaría en el pool).
+
+Rasgos de la base (por candidato)
+---------------------------------
+Los ~100 rasgos de Engine.run del motor público (canales L, A, M, F, S y priors), con la FPNet
+honesta. También se guardan los logits de FPNet por consulta (vista por espectro y fusionada), los
+100 análogos con similitud y desplazamiento, y los espectros de consulta, para calcular señales
+nuevas en local sin volver a Kaggle.
+
+Base de comparación (en local)
+------------------------------
+LightGBM lambdarank (parámetros de ranker.py público) entrenado con validación cruzada agrupada
+por pliegue de identidad sobre F1+F2 (predicción fuera de pliegue) y aplicado a P. Más el prior de
+popularidad cuando se una por clave.
+
+Métricas
+--------
+MRR@25 por panel y escenario (cobertura y MRR condicional por separado); AUC por pares dentro de la
+misma fórmula; cambio de MRR al añadir una señal al ranker (mismos pliegues, 5 semillas),
+IC95 por bootstrap emparejado por molécula, rescates frente a pérdidas, correlación con la base.
+
+Criterio para una señal
+-----------------------
+Pasa a la siguiente fase si mejora la base en P y en al menos un panel F con IC95 > 0, sin pérdida
+en el otro panel F (Δ ≥ −0,002), y si no cambia líderes de forma masiva. La confirmación final
+de cualquier candidata es un envío emparejado sobre la base pública, que requiere la aprobación de
+Arturo.
+
+Presupuesto
+-----------
+Construcción: un notebook privado de Kaggle con GPU T4 (estimado 1,5–3 h; corte a las 10 h).
+Análisis: CPU local. No se envía nada a la competencia desde este experimento.
+
+Enmienda 1 (2026-12-03 ~11:55 UTC, después de ver la base y antes de evaluar cualquier señal)
+-------------------------------------------------------------------------------------------
+Corrección de hora: el protocolo se escribió hacia las 03:20 UTC del 3-dic (22:20 de Perú del 2-dic), no a las
+04:30; el banco v1 corrió en Kaggle CPU (no T4: la cuota semanal de GPU estaba agotada), 2827 consultas, 120 min.
+
+Hallazgo: la base completa está inflada (MRR P-S2 0,890; F1-S2 0,993; F2-S2 0,882). En S2 la respuesta es la única
+estructura de train sin espectros visibles, así que los rasgos de librería descartan gratis al 30–72 % de los
+señuelos; además el pool (train ∪ COCONUT) no trae los miles de isómeros de PubChem del test real. Con un
+entrenamiento casi todo S2, la base castiga a los candidatos con espectro y falla en S1 (P-S1 0,598 aunque
+lib_max solo da 0,929).
+
+Cambio de diseño (vista primaria ISO): consultas S2 con ≥ 2 candidatos de la fórmula verdadera; candidatos limitados
+a esos isómeros; base LightGBM sin los 12 rasgos de librería. ISO+ añade a la base el re-puntuador de fragmentos
+público del 0.520 (frag_rescore DEFAULT_CFG, FR 3-25) y NP-likeness: una señal de fragmentos nueva tiene que
+superarlos. La vista TOP (lista completa, top-30 de la base inflada) queda como secundaria.
+Variante SX (Kaggle CPU, jarturo/casmi26-sigbench-px): consultas P con los 250 grupos del panel ocultos en todas las
+librerías, para las señales transductivas (los hermanos del panel dejan de ser referencias etiquetadas).
+El criterio de aceptación no cambia: mejorar P y al menos un panel F con IC95 > 0 sin pérdida en el otro F.
+
+Enmienda 2 (2026-12-03 ~15:34 UTC, antes de la evaluación completa de K01; prueba técnica previa en 12 consultas)
+--------------------------------------------------------------------------------------------------------------
+a) Fuga en ISO+: pool_meta.np_likeness solo existe para candidatos de COCONUT; todas las respuestas del banco
+   (estructuras de train) tienen NaN. En ISO la respuesta es NaN en el 100 % de las consultas frente al 20 % (P),
+   51 % (F2) y 85 % (F1) de los señuelos ("NaN primero" solo da MRR P 0,254). ISO+ queda invalidada; la vista
+   corregida ISO+r usa el NP_Score de RDKit para todos los candidatos (np_rdkit.py). Todo resultado ISO+ anterior
+   (A13 bt_llr y A15 fr_llr "PASA", ablación, rankblend, seen_gate) se reevalúa o se marca como contaminado.
+b) K01 (signals_knn.py), modelo directo por vecinos estructurales: para cada candidato, sus 10 estructuras de la
+   librería más parecidas (Morgan r2, Tanimoto >= 0,2, +-200 Da), excluidos el propio candidato y el grupo de la
+   consulta según el escenario; similitud con desplazamiento del motor entre la consulta y sus espectros reales.
+   Señal principal registrada: kn_w4 (media de la similitud ponderada por Tanimoto^4). Variantes: kn_top1, kn_max,
+   kn_sum4, kn_neg. Controles sin espectro: kn_ntan (Tanimoto máximo a la librería) y kn_n5 (vecinos >= 0,5).
+   Vistas ISO, ISO+r y TOP con el mismo criterio. Lectura: si los controles dan la misma ganancia, el efecto es
+   cercanía a la librería y no transferencia espectral. Prueba de robustez fijada antes de ver resultados:
+   recalcular kn_w4 sin vecinos con Tanimoto >= 0,95 (casi duplicados de la respuesta) y por panel.
+
+Enmienda 3 (2026-12-03 ~15:54 UTC, antes de calcular K02 y de ver los resultados completos de K01)
+-------------------------------------------------------------------------------------------------
+a) K02 (signals_k02.py), transferencia de fragmentos conservados (complemento de K01 para isómeros posicionales):
+   picos del mejor espectro de cada uno de los 3 vecinos más cercanos de K01, anotados con los fragmentos in
+   silico del vecino (cortes simples acíclicos y cortes dobles de anillo, ion +-H, clave estructural del fragmento);
+   un pico es "conservado" en el candidato si este produce un fragmento con la misma clave. Los conservados deben
+   verse en la consulta en su masa; los no conservados no (pueden verse desplazados por M_consulta - M_vecino).
+   Señal registrada: k2_score (acuerdo menos contradicción, ponderado por Tanimoto^4). Variantes: k2_cons y k2_xiso
+   (sin vecinos de la misma masa, desplegable). Solo vistas ISO e ISO+r. Mismo criterio de aceptación.
+b) Robustez de K01 añadida antes de ver los resultados (run_knn_robust.py): variantes x95, x90, w2, w8, top3,
+   null (vínculo candidato-espectro barajado), xs90 (sin vecinos con espectro casi idéntico), xiso (sin vecinos de
+   la misma masa = variante desplegable), xP (sin hermanos del panel P), resid (descontada la cercanía a la
+   librería); vista ISO+r-train (solo candidatos que son estructuras de train, porque todas las respuestas lo son);
+   vista TOP con S1 para la variante desplegable. Capa solo por rango (run_rankblend.py) con las formas -ln(rango)
+   y z(1/rango) del 0.520, y K01 como rasgos de la base (run_knn_feat.py).
+
+Enmienda 4 (2026-12-03 ~16:30 UTC, antes de ejecutar run_bundle.py)
+--------------------------------------------------------------------
+Motivo: K01 resultó robusto pero parcial (F2 +0,008 a +0,011 con IC95 > 0 en todas las variantes; P positivo no
+significativo), la capa solo por rango pierde casi toda la ganancia y K02 es nulo o negativo. Ninguna señal suelta
+cumple el criterio. Pregunta: ¿las señales parciales suman? Paquetes fijados antes de correr, como rasgos extra de
+la base ISO+r (mismo OOF) y como una sola señal z-blend (media de los z dentro de la consulta, lambda anidado en F):
+  BUN1 verosimilitudes espectrales: bt_llr, bt_nb, btml_nb, fr_llr, fr_prec1
+  BUN2 BUN1 + K01: kn_w4, kn_max, kx_xiso
+  BUN3 BUN2 + otras parciales: s2v_tan, fp_hubz, fp_learn, w2_ana_tan
+  BUN4 mínimo desplegable: bt_llr, bt_nb, fr_llr, kx_xiso
+"Fuerte" se fija ahora: criterio del protocolo Y todo >= +0,010 Y P >= +0,015. Una señal que pasa el criterio con
+efecto < +0,002 (por ejemplo la capa por rango keep2 de kn_w4) se informa como efecto despreciable, no como señal.
+Nota post hoc registrada: el diagnóstico de fallos de P (respuesta vs. señuelo ganador) se miró antes de esta
+enmienda; no se usa para elegir los paquetes.
+
+Enmienda 5 (2026-12-03 ~16:35 UTC, tras ver BUN1 y BUN2, antes de BUN3/BUN4 y de los controles)
+-----------------------------------------------------------------------------------------------
+BUN1 y BUN2 como rasgos de la base superan el umbral fijado (BUN2: P +0,0392 [+0,0177,+0,0637], F2 +0,0204,
+todo +0,0137). Antes de aceptarlo se mide el ruido de reentrenar la base (run_bundle_ctl.py): BUN2 barajado dentro
+de cada consulta (3 semillas), 8 columnas de ruido gaussiano, ISO+r reentrenada con semillas (2, 3) y BUN2 con
+semillas (2, 3). Regla fijada ahora: el efecto se acepta si BUN2 con ambas semillas supera el umbral "fuerte" y
+el mayor Δ de P de los controles nulos es menor que la mitad del Δ de P de BUN2.
+Revisión de fugas hecha: bt_* y btml_* se aprenden solo con pliegues de identidad de F (P usa todo F); fr_llr y
+fr_prec1 son de parámetros fijos; K01 excluye el grupo de la consulta (S2). Ninguna etiqueta de P entra en rasgos
+ni en el entrenamiento de la base de P.
+
+Enmienda 6 (2026-12-03 ~16:42 UTC, tras los controles de la Enmienda 5, antes de run_stage2.py)
+------------------------------------------------------------------------------------------------
+Resultado de la regla de la Enmienda 5: BUN2 semillas (0,1) P +0,0392 / todo +0,0137; semillas (2,3) P +0,0231
+[+0,0036,+0,0443] / todo +0,0100 [+0,0051,+0,0149]; controles nulos (3 barajados, ruido, ISO+r semillas 2,3):
+P entre -0,0052 y +0,0055, todo entre -0,0044 y +0,0005. Se cumple: BUN2 se acepta como señal fuerte en el banco
+(vista ISO+r, simulación de clase 2). La variación entre semillas (P 0,039 frente a 0,023) muestra que el punto de P
+tiene un ruido de entrenamiento de unos +-0,008.
+Forma desplegable (run_stage2.py): segundo modelo lambdarank sobre la lista final, con entradas de posición
+(1/r, log r, log n), los rasgos del paquete y su rango dentro de la consulta ("rank"), y la variante "score" que
+añade z y brecha del puntaje de la base. Paquetes BUN2 y BUN4. Vistas ISO+r y TOP (top-30 de la base inflada con
+S1 = clase 1). Control: el mismo modelo solo con la posición. Criterio de despliegue fijado ahora: la variante
+"rank" de BUN4 (la única calculable sobre la salida del 0.520) debe pasar el criterio en ISO+r y no empeorar P-S1
+ni P-S2 en TOP (Δ >= -0,002).
+
+Enmienda 7 (2026-12-03 ~16:47 UTC, tras run_stage2.py, antes de run_bundle_more.py)
+-----------------------------------------------------------------------------------
+run_stage2: la etapa 2 sobre una lista ya ordenada (posición + paquete) conserva F2 (+0,012 a +0,015*) pero no P
+(BUN2:rank +0,0012, BUN4:rank -0,0164 ns); el control solo con posición pierde -0,005 en todo. No cumple el criterio
+de despliegue fijado en la Enmienda 6. La ganancia de P aparece solo cuando el paquete se aprende junto con los
+rasgos de la base. Confirmación (run_bundle_more.py): (1) ISO+r y ISO+r + BUN2 con semillas (4,5) y (6,7),
+comparados con la base en caché y entre sí con las mismas semillas; (2) vista TOP: base entrenada solo en el
+top-30 con los 80 rasgos (incluidos los de librería) frente a la misma + BUN2 / BUN4, con S1 (clase 1).
+
+Enmienda 8 (2026-12-03 ~16:52 UTC, tras run_bundle_more.py, antes de run_top_stack.py)
+---------------------------------------------------------------------------------------
+Semillas: BUN2 frente a ISO+r con las mismas semillas: (4,5) P +0,0435 [+0,0224,+0,0658], todo +0,0158; (6,7)
+P +0,0267 [+0,0025,+0,0501], todo +0,0127. Con las 4 parejas, P +0,023 a +0,044 y todo +0,010 a +0,016; ISO+r
+reentrenada: P +0,000 a +0,006. Vista TOP: base entrenada en el top-30 + BUN2 frente a la misma sin BUN2: todo
++0,0047 [+0,0010,+0,0082], F2-S2 +0,0092*, P-S2 +0,0102 ns, P-S1 +0,0100 ns; pero entrenar solo en el top-30 pierde
+clase 1 frente a la base completa (P-S1 -0,0442*). Forma desplegable dentro de Engine 1 (run_top_stack.py):
+re-ranker del top-30 con los 80 rasgos + puntaje de la base completa (z, brecha, 1/rango) + paquete, comparado con
+el orden de la base completa. Regla fijada ahora: stack+BUN4 no debe perder P-S1 ni P-S2 (Δ >= -0,002) y debe
+mejorar todo con IC95 > 0.
+Enmienda 8b (2026-12-03 ~16:53 UTC, tras run_top_stack.py): la regla falla (stack+BUN4 P-S1 -0,0303*). La pérdida
+es del re-ranker entrenado en el top-30 del banco (stack sin paquete P-S1 -0,0254*), no del paquete (BUN4 frente a
+stack: P-S1 -0,0049 ns, todo +0,0024*). Hipótesis: los 12 rasgos de librería aprenden el sesgo S2 del banco (la
+respuesta nunca tiene espectros). Variante run_top_stack_nolib.py: mismo diseño sin esos 12 rasgos; misma regla.
+
+Enmienda 9 (2026-12-03 ~17:05 UTC, antes de run_iso_layer.py)
+-------------------------------------------------------------
+Los re-rankers del top-30 (Enmiendas 6-8b) no son la forma en que el 0.520 decide isómeros. Su celda 36 reordena
+los grupos de misma fórmula dentro del top-25 con z(1/(i+1)) + suma_k lam_k z(puntaje_k) (gl_fuse.rerank_multi;
+ICE y GL con lam 0,5) y devuelve los miembros a las mismas posiciones. Prueba del paquete en esa forma
+(run_iso_layer.py): un ranker de isómeros IR (lambdarank entrenado solo con grupos de misma fórmula, filas ISO de
+S2) como un re-puntuador más de esa capa. Solo el grupo de la fórmula verdadera puede mover la respuesta (los demás
+grupos conservan sus posiciones), así que IR se predice sobre las filas de la fórmula verdadera de cada consulta
+(F por pliegue de identidad, P con el modelo de todo F), incluidas las consultas S1 (clase 1), nunca usadas para
+entrenar.
+  IR0 = rasgos del motor sin los 12 de librería + fr_pub + NP-likeness de RDKit (= ISO+r)
+  IR2 = IR0 + BUN2
+Órdenes base: A = base completa con rasgos de librería (cache/base.npy, inflada en S2); B = base completa sin los
+12 rasgos de librería (cache/base_full_nolib.npy, nueva). Capa: top-25, z(1/pos) + lam z(IR), empates por posición.
+Regla fijada ahora (lam principal 0,5, el peso de ICE/GL): la capa IR2 es desplegable si en AMBAS bases supera a la
+lista sin capa con IC95 > 0 en todo y ningún panel/escenario (PS1, PS2, F1S2, F2S2, F2S1) baja de -0,002, y el
+incremento del paquete (capa IR2 - capa IR0) tiene Δ > 0 en todo en ambas bases, con IC95 > 0 en al menos una.
+lam 0,25 / 1 / 2 / inf (solo IR) son descriptivos. Control nulo: puntajes gaussianos en lugar de IR (3 semillas).
+Contrato: las predicciones de IR sobre las filas ISO reproducen las puntuaciones OOF en caché de ISO+r e
+ISO+r + BUN2.
+
+Enmienda 10 (2026-12-03 ~17:08 UTC, antes de run_bundle_loo.py; escrita mientras corre run_iso_layer.py)
+-------------------------------------------------------------------------------------------------------
+Ablación por grupos de BUN2 en ISO+r (descriptiva, para el costo del despliegue): sin K01 (kn_w4, kn_max,
+kx_xiso; = BUN1), sin BT (bt_llr, bt_nb, btml_nb) y sin FR (fr_llr, fr_prec1), cada una frente a BUN2 y a ISO+r
+entrenadas con las mismas semillas, parejas (0,1) y (4,5). Regla fijada ahora: un grupo puede quedar fuera del
+paquete desplegable si quitarlo cuesta como mucho 0,002 en todo y 0,008 en P-S2 (el nivel del ruido de
+entrenamiento) en ambas parejas de semillas.
+
+Enmienda 11 (2026-12-03 ~17:11 UTC, tras run_iso_layer.py, antes de run_iso_gate.py)
+-----------------------------------------------------------------------------------
+run_iso_layer: la regla de la Enmienda 9 falla. Con lam 0,5 la capa IR2 no mejora todo (A +0,0002 ns, B -0,0000)
+y pierde clase 1 (B: P-S1 -0,0101*, F2-S1 -0,0019*). El incremento del paquete dentro de la capa sí es positivo en
+ambas bases (IR2 - IR0, todo A +0,0009*, B +0,0011*; con lam 2 +0,0104* y +0,0108*). En S2 la capa ayuda sobre la
+base sin librería (B, IR2: P-S2 +0,0034* con lam 0,5, +0,0194* con lam 2, +0,0481* solo IR) y no sobre la base con
+librería (A, inflada en S2). Las pérdidas vienen de S1: el ranker de isómeros no ve la evidencia de librería.
+Compuerta observable: el máximo de lib_max en el top-25 separa S1 de S2 con AUC 0,88 en F y 0,87 en P.
+Prueba (run_iso_gate.py, sin reentrenar; puntajes IR de results/iso_layer/ir_scores.parquet): la capa solo se
+aplica si g = max(lib_max en el top-25) < tau. Rejilla: lam en {0,5; 1; 2; inf} y tau = cuantil p de g en las
+consultas S1 de F, p en {0,05; 0,10; 0,20; 0,30; 0,50} o sin compuerta. (lam, tau) se eligen solo en F (dentro de
+muestra para F) maximizando la mezcla de clases del test: 0,16 x Δ(S1) + 0,84 x Δ(S2). P se evalúa una vez con la
+elección de F: Δ P-S1, Δ P-S2 y la mezcla por molécula (P-S1 y P-S2 son las mismas 250 moléculas, emparejadas por
+grp; bootstrap de 2000 sobre moléculas). Regla fijada ahora: pasa si en la base B la mezcla de P tiene IC95 > 0 y
+P-S2 IC95 > 0, en la base A la mezcla de P no baja de -0,002, y el incremento del paquete (IR2 - IR0 con la misma
+compuerta y lam) tiene mezcla de P > 0 en ambas bases.
+Nota a la Enmienda 11 (2026-12-03 ~17:12 UTC): la primera corrida de run_iso_gate.py (runs/*_iso_gate, salidas
+renombradas a results/iso_layer/gate_*_bug_nanquantile.*) tuvo un error: 17 consultas sin filas de candidatos dan
+g = NaN y np.quantile devolvió tau = NaN, así que la compuerta nunca se activó (solo se evaluó "sin compuerta").
+Corregido con np.nanquantile, sin otros cambios en el diseño ni en la regla; se repite la corrida.
+
+Enmienda 12 (2026-12-03 ~17:13 UTC, tras run_iso_gate.py corregido, antes de run_iso_cont.py)
+--------------------------------------------------------------------------------------------
+run_iso_gate (corregido): la regla de la Enmienda 11 falla. Base B: F elige lam inf y tau 0,935 (p 0,3);
+en P, P-S2 +0,0481* pero P-S1 -0,1896* y mezcla +0,0101 [-0,0124,+0,0343]. Base A: lam 0,5, mezcla +0,0001. El
+incremento del paquete con esa elección es positivo (B: mezcla +0,0412 [+0,0216,+0,0621]). Causa: en F2 la
+similitud de librería de las consultas S1 llega a 1,0 (mediana 1,00) y en P (Enveda, otro instrumento) no pasa de
+0,968 (mediana 0,863); el umbral calibrado en F deja pasar casi toda la clase 1 de P.
+Variante (run_iso_cont.py, sin reentrenar): la capa usa el puntaje continuo de la base en lugar de 1/(i+1):
+z(puntaje base) + lam z(IR) dentro del grupo de la fórmula verdadera del top-25, para que la confianza de la base en
+la clase 1 frene al ranker de isómeros. lam en {0,25; 0,5; 1; 2; inf}, con y sin la compuerta de la Enmienda 11
+(mismas p), elegidos solo en F con la mezcla 0,16/0,84. Misma regla que la Enmienda 11 (base B: mezcla de P IC95 > 0
+y P-S2 IC95 > 0; base A: mezcla >= -0,002; incremento IR2 - IR0 con mezcla de P > 0 en ambas). Advertencia de
+despliegue fijada ahora: el 0.520 pasa 1/(i+1) a rerank_multi; si la variante pasa, el despliegue necesitaría un
+puntaje continuo comparable (por ejemplo, el de Engine 1) y requiere su propia prueba.
+
+Enmienda 13 (2026-12-03 ~17:16 UTC, tras run_iso_cont.py, antes de run_iso_protect.py)
+------------------------------------------------------------------------------------
+run_iso_cont: la regla falla (base A: lam 0,5, p 0,3, mezcla de P -0,0055 [-0,0147,+0,0038], P-S1 -0,0440*;
+base B: la misma elección que en la Enmienda 11). Diagnóstico descriptivo (todos los paneles, P incluido, mirado
+antes de esta enmienda): dentro del grupo de la fórmula verdadera del top-25, en S1 la respuesta es la líder de
+lib_max en el 90-92 % de las consultas (F1, F2 y P), con brecha mediana sobre la segunda de 0,47 en F2-S1 y 0,30 en
+P-S1; en S2 la respuesta no tiene espectros de librería (lib_max 0) y el líder protegido nunca es la respuesta.
+Variante (run_iso_protect.py, sin reentrenar): capa de la Enmienda 9 (z(1/pos) + lam z(IR)) en la que el líder de
+lib_max del grupo conserva su posición actual cuando su lib_max supera al segundo en al menos gap (los demás
+miembros se reordenan en las posiciones restantes; la capa no promueve al líder, solo no lo mueve). Rejilla: gap en {0,05; 0,1; 0,2; 0,3} o sin
+protección, lam en {0,5; 1; 2; inf}, elegidos solo en F con la mezcla 0,16/0,84; P se evalúa una vez. Misma regla
+que la Enmienda 11. Limitación declarada: la elección se hace en F, pero las distribuciones de la brecha en P ya se
+miraron; un pase aquí es indicio a confirmar, no prueba independiente.
+
+Enmienda 14 (2026-12-03 ~17:21 UTC, antes de recibir los kernels de ICE+GL)
+-----------------------------------------------------------------------
+run_iso_protect pasa la regla de la Enmienda 13 (base B: mezcla de P +0,0213 [+0,0008,+0,0412]; base A +0,0002;
+incremento del paquete +0,0275*), con la limitación declarada. Ablación (Enmienda 10): ningún grupo sobra.
+Solapamiento de F03 con ICE+GL (run_icegl.py ampliado; mismo subconjunto puntuado, top-20 ISO por consulta):
+base ISO+r + BUN2 (cache/base_isor_bun2.npy) frente a ISO+r, sin fusión y después de la fusión del 0.520
+z(base) + 0,5 z(ice) + 0,5 z(gl), con la base continua y como 1/rango. Lectura fijada ahora: F03 es complementario
+a ICE+GL si el incremento después de la fusión conserva al menos el 50 % del incremento sin fusión en todo y tiene
+IC95 > 0 en todo; redundante si baja del 25 % o su IC95 cruza 0 con estimación menor que el 25 %. F1 es el único
+panel limpio (P y F2 están inflados por memorización de MassSpecGym en ICE/GL); se informa por panel.
+
+Enmienda 15 (2026-12-03 ~17:23 UTC, antes de run_iso_protect_seeds.py)
+--------------------------------------------------------------------
+Réplica de la Enmienda 13 con el ranker de isómeros reentrenado con otras semillas: IR0 e IR2 con las parejas
+(4,5) y (6,7) (mismo protocolo sin fuga), misma rejilla (gap, lam) elegida solo en F con la mezcla 0,16/0,84 y una
+evaluación en P. Regla fijada ahora: el resultado de la Enmienda 13 se sostiene si en la base B la mezcla de P es
+> 0 en las dos parejas nuevas con IC95 > 0 en al menos una, y en la base A la mezcla no baja de -0,002 en ninguna.
+
+Enmienda 16 (2026-12-03 ~17:30 UTC, antes de run_iso_libir.py; Arturo autorizó usar a fondo la laptop o Runpod)
+--------------------------------------------------------------------------------------------------------
+Réplica de la Enmienda 15: se sostiene (base B, mezcla de P +0,0233* y +0,0176; base A +0,0002 en ambas).
+Problema para el despliegue: el 0.520 usa Engine 1 con rasgos de librería, como la base A, y sobre A la capa no gana.
+Los rasgos de librería descartan, dentro de la fórmula, compuestos de librería cuyo espectro no coincide; en las
+clases 2 y 3 del test eso es legítimo (la respuesta no está en la librería). IR0/IR2 no los ven. Prueba
+(run_iso_libir.py): rankers de isómeros con los 80 rasgos del motor, incluidos los 12 de librería:
+  IR0L = 80 rasgos + fr_pub + NP-likeness;  IR2L = IR0L + BUN2
+mismo protocolo sin fuga (filas ISO de S2 para entrenar; grupo de la fórmula verdadera de todas las consultas para
+predecir), semillas (0,1), y la capa con protección del líder de la Enmienda 13 (misma rejilla gap x lam elegida
+solo en F con la mezcla 0,16/0,84; P se evalúa una vez). Regla fijada ahora (la base A es la que se parece al
+0.520): pasa si en la base A la mezcla de P tiene IC95 > 0, en la base B la mezcla es > 0, y el incremento del
+paquete (IR2L - IR0L con la misma elección) tiene mezcla de P > 0 en ambas bases.
+
+Resultado de la Enmienda 16 (run_iso_libir.py, runs/20261203T173416Z_iso_libir): NO PASA. Base A: IR2L elegido en F
+(lam 2, gap 0,05) mezcla de P +0,0007 [-0,0038,+0,0066] (S1 -0,0274, S2 +0,0061); incremento del paquete +0,0023
+[-0,0006,+0,0066]. Base B: +0,0527* (lam 2, gap 0,3); incremento +0,0076*. IR2 reproduce la Enmienda 13 (A +0,0002;
+B +0,0213 [+0,0008,+0,0412]).
+
+Enmienda 17 (2026-12-03 ~17:39 UTC, decisión de despliegue, antes de run_iso_libir_seeds.py)
+-------------------------------------------------------------------------------------------
+No se sabe si el 0.520 ordena dentro de la fórmula como la base A (usa la librería) o como la B, y el banco no lo puede
+medir (el test oculto solo existe al enviar; el notebook ve 12 moléculas). Regla de elección para desplegar una sola
+configuración: maximin en F, es decir, la celda (ir, lam, gap) que maximiza min(mezcla F en A, mezcla F en B). Con las
+semillas (0,1) sale IR2L, lam 2, gap 0,05 (F: A +0,0015, B +0,0267). Limitación declarada: esa tabla se imprimió junto con
+las columnas de P (A +0,0007 [-0,0038,..], B +0,0587 [+0,0380,..]), así que P ya no es una prueba independiente de
+esta elección. Réplica fijada ahora (run_iso_libir_seeds.py): reentrenar IR0L/IR2L con las semillas (4,5) y (6,7) y
+evaluar esa configuración fija sin volver a elegir. Se sostiene si, con ambos pares, la mezcla de P es >= -0,002 en A
+y tiene IC95 > 0 en B. Si no se sostiene, no se construye la variante con IR2L.
+
+Resultado de la Enmienda 17 (run_iso_libir_seeds.py, runs/20261203T174014Z_iso_libir_seeds): SE SOSTIENE. Mezcla de P
+con IR2L, lam 2, gap 0,05 fijos: A +0,0011 [-0,0036,+0,0070] (4,5) y +0,0007 [-0,0039,+0,0065] (6,7); B +0,0565
+[+0,0373,+0,0788] y +0,0583 [+0,0378,+0,0812]. Se construye la variante (submissions/isolayer_0520), sin subir ni enviar.
+
+Enmienda 18 (2026-12-03 ~18:10 UTC, antes de recibir los datos de ICE+GL; run_icegl_layer.py)
+-------------------------------------------------------------------------------------------
+En el 0.520 la capa corre DESPUÉS de la celda 36 (ICE+GL), sobre el orden que esa celda deja. Prueba nueva con la
+configuración fija de la Enmienda 17 (IR2L fuera de pliegue, semillas (0,1), lam 2, gap 0,05), sin elegir nada, en
+las consultas S2 que puntuaron los kernels de ICE+GL (P, F1, F2). Para cada base (A y B):
+  r0 = base;
+  r1 = base -> celda 36: rerank_multi en el top 25, grupos de igual fórmula, z(1/puesto) + 0,5 z(ice) + 0,5 z(gl),
+       min_covered 2, rejilla 1e-9 cuando aportan los dos, mismos puestos; candidato sin puntaje -> z 0;
+  r2 = r1 -> capa (isolayer.layer_one del despliegue: líder de librería protegido, z(1/puesto nuevo) + 2 z(IR2L));
+  r3 = base -> capa sin ICE+GL (la capa de las Enmiendas 16-17 en las mismas consultas).
+Incremento de la capa después de ICE+GL: r2 - r1 por panel (P-S2, F1-S2, F2-S2), IC95 bootstrap por molécula.
+Descriptivo: retención (r2 - r1) / (r3 - r0); efecto propio de ICE+GL (r1 - r0); el orden inverso (capa y después
+celda 36). La celda se queda después de ICE+GL, como se construyó; el orden inverso no se elige con estos datos.
+Regla fijada ahora. La capa se mantiene en la variante si, con las semillas (0,1):
+  (a) en ambas bases, r2 - r1 >= -0,002 en F1-S2 (panel donde ICE/GL no están inflados por memorización) y en P-S2
+      (donde sí lo están: escenario de moléculas del test con espectros públicos, en el que ICE+GL acertaría
+      legítimamente y la capa no debe deshacerlo);
+  (b) en la base B, r2 - r1 > 0 con IC95 > 0 en P-S2 o en F1-S2;
+  (c) con las semillas (4,5) y (6,7), el panel que cumplió (b) sigue con r2 - r1 > 0 y ningún valor de (a) baja de
+      -0,004.
+Si falla, no se propone enviar la variante. F2-S2 se informa sin peso en la regla (ICE/GL inflados y panel de
+elección). S1 no tiene puntajes de ICE/GL: la mezcla con el S1 sin ICE+GL se informa solo como aproximación.
+Limitaciones declaradas: ICE/GL puntuaron el top 20 ISO de la base ISO+ con fuga, no todo el grupo del top 25 de A/B
+(miembros sin puntaje -> z 0, como un fallo de cobertura del 0.520); se informa la cobertura y una sensibilidad
+restringida a consultas con la verdad puntuada. Las bases A y B no son el orden real del overlay del 0.520.
+
+Resultado de la Enmienda 18 (run_icegl_layer.py, runs/20261203T185115Z_icegl_layer): PASA (a, b y c). 1866 consultas S2
+con algún puntaje de ICE/GL (P 224, F1 914, F2 728). Las 153 consultas ISO cuyos espectros no cubre ni ICE ni GL quedan
+fuera: en ellas la celda 36 no hace nada y la capa actúa como sin ICE+GL. (El log llama «matched to bench rows» a las
+29316 filas con algún puntaje finito; las 31416 filas de ICE+GL sí se emparejan todas con el banco.) Paridad de la
+celda 36 frente a gl_fuse.rerank_multi original: 0 diferencias en 1866 consultas por base. ICE/GL cubren el 62-71 % (A)
+y el 71-79 % (B) de los miembros del grupo de la fórmula verdadera dentro del top 25.
+Incremento de la capa después de ICE+GL (r2 - r1), semillas (0,1): A: P-S2 +0,0062 [-0,0002,+0,0155], F1-S2 +0,0007
+[-0,0005,+0,0028], F2-S2 +0,0051*; B: P-S2 +0,0726 [+0,0481,+0,0993], F1-S2 +0,0127 [+0,0077,+0,0181], F2-S2 +0,0518*.
+Réplicas (4,5) y (6,7): B P-S2 +0,0681 y +0,0698, F1-S2 +0,0125 y +0,0127; en A ningún valor baja de +0,0007.
+Descriptivo: retención frente a la capa sin ICE+GL: A P 97 %, B P 93 %, B F1 88 %, B F2 83 %. ICE+GL por sí sola:
+A P +0,0021 (ns), F1 -0,0004 (ns), F2 +0,0049*; B P +0,0108*, F1 +0,0022*, F2 +0,0112*. El orden inverso (capa y luego
+celda 36) no difiere (todo -0,0004 [-0,0016,+0,0008]). Con la verdad puntuada por ICE y GL: mismas conclusiones
+(A F1-S2 -0,0002 [-0,0006,+0,0000]). Mezcla aproximada de P (S1 sin ICE+GL): A +0,0008, B +0,0541.
+Lectura: la capa no se solapa con ICE+GL y conserva casi toda su ganancia después de la fusión. Sobre la base con
+librería sigue sin ganancia neta demostrada: la pérdida de la clase 1 (-0,027) se come la ganancia de S2.
+
+Resultado de la Enmienda 14 (run_icegl.py, runs/20261203T185115Z_icegl; leído después del de la Enmienda 18, ambos
+corridos a las 18:51 UTC): F03 es COMPLEMENTARIO a ICE+GL según la lectura fijada. Subconjunto puntuado: 2019
+consultas S2 (P 241, F1 969, F2 809), top 20 ISO de la base ISO+ con fuga; ICE cubre el 86-95 % de las filas, GL el
+90-94 %. Incremento de ISO+r+BUN2 frente a ISO+r en todo: sin fusión +0,0140 [+0,0091,+0,0188]; después de la fusión
+del 0.520 con la base como 1/rango (su forma real) +0,0106 [+0,0061,+0,0154], conserva el 76 %; con la base continua
++0,0072 [+0,0028,+0,0116], conserva el 51 %. Por panel (1/rango): P-S2 +0,0415* (105 %), F1-S2 -0,0006 (ns; sin fusión
++0,0013 ns), F2-S2 +0,0148* (69 %). Descriptivo: Spearman dentro de la consulta entre ICE y las señales del paquete
+0,50-0,58 (ICE-GL 0,81); ICE+GL sobre la base ISO (1/rango): todo +0,0060*, F1 +0,0026*. Las señales sueltas mezcladas
+encima de la fusión aportan poco y de forma inestable (varias negativas en P). Recordatorio: P y F2 están inflados por
+memorización de ICE/GL; en F1, el panel limpio, el paquete no gana ni antes ni después de la fusión.
+
+Enmienda 19 (2026-12-03 ~19:07 UTC, cambio de despliegue motivado por un dato del 0.520 real, antes de verificarlo)
+---------------------------------------------------------------------------------------------------------------
+Dato: en la salida pública del 0.520 (frozen_candidate_evidence.parquet de su corrida de commit, 12 moléculas del test
+visible, 300 candidatos) el 95 % del top 25 está en grupos de igual fórmula, pero solo el 65 % de esos miembros existe
+en el pool de Engine 1 (por clave de la métrica; puesto 1: 12/12, puestos 2-5: 35 %, 6-10: 54 %, 11-25: 77 %). Los
+miembros fuera del pool no tienen rasgos del motor ni IR2L. En el banco todos los miembros del grupo tenían IR2L, así
+que el régimen mixto no está medido: con z(IR2L) = 0 para los que faltan, un señuelo con IR2L alto podría saltar sobre
+un candidato sin puntaje que fuera la respuesta.
+Cambio (isolayer.layer_one, scored_only): tras apartar al líder protegido, solo se reordenan entre sí los miembros con
+IR2L finito, en los puestos que ellos ocupan; los miembros sin IR2L conservan su puesto. En el banco, donde todos los
+miembros del grupo de la fórmula verdadera tienen IR2L, el cambio no altera nada por construcción.
+Verificación fijada ahora: test_isolayer_layer.py sigue con 0 diferencias frente al banco en las dos bases, y
+run_icegl_layer.py con el código nuevo reproduce exactamente los RR por consulta de runs/20261203T185115Z_icegl_layer.
+Si no, se revierte el cambio. Limitación: en el test oculto la capa actuará sobre menos miembros que en el banco; la
+fracción real se verá en el registro de auditoría de la corrida de commit.
+
+Resultado de la Enmienda 19: la verificación pasa y el cambio se queda. test_isolayer_layer.py: 0 de 2827 consultas
+difieren del banco en A y en B. run_icegl_layer.py con el código nuevo (runs/20261203T190819Z_icegl_layer_e19check)
+reproduce idénticos los 11196 RR por consulta y la tabla de deltas de runs/20261203T185115Z_icegl_layer. Prueba de
+extremo a extremo con el 30 % de los miembros listados fuera del pool (431 de 1376 sin rasgos del motor): los 431
+conservan su puesto, la capa reordena solo a los emparejados y las 7 señales sin exclusiones siguen idénticas al banco.
+
+Enmienda 20 (2026-12-03 ~19:43 UTC, robustez de la capa a la cobertura parcial del pool; antes de correr run_coverage_layer.py)
+---------------------------------------------------------------------------------------------------------------
+Pregunta: en el 0.520 real solo una parte de los miembros de grupo tiene rasgos del motor (Enmienda 19: puesto 1 12/12,
+puestos 2-5 35 %, 6-10 54 %, 11-25 77 %). ¿Cuánto de la ganancia de la capa sobrevive con esa cobertura, y aparece daño?
+Simulación (run_coverage_layer.py): en cada top 25, cada miembro de un grupo de igual fórmula queda sin puntaje con
+probabilidad 1 - p(puesto), independiente de la respuesta. Sin puntaje significa IR2L y lib_max ausentes, y por la
+Enmienda 19 el miembro conserva su puesto. Las consultas S2 con ICE+GL usan el orden de la celda 36 simulada; P-S1 usa
+la capa sola. Modelos:
+  M0 cobertura total (reproduce la Enmienda 18);
+  M1 p = 0,65 uniforme, salvo el puesto 1, que siempre tiene puntaje;
+  M2 p por puesto como en el 0.520 real (puesto 1: 1; 2-5: 0,35; 6-10: 0,54; 11-25: 0,77).
+Cada modelo usa 20 sorteos (semillas 0-19); el RR por consulta es la media de los sorteos y el IC95 sale de un
+bootstrap emparejado por molécula. Bases A y B; IR2L con semillas (0,1) y réplica con (4,5) y (6,7). Paneles P-S2,
+F1-S2 y F2-S2. Mezcla de P = 0,16·S1 + 0,84·S2, con bootstrap conjunto por molécula (truth_key).
+Lectura fijada (no es una regla de adopción nueva): si con M2 y las semillas (0,1) la mezcla de P sobre la base A queda
+por debajo de -0,002, o F1-S2 sobre la base A tiene el IC95 entero por debajo de 0, se recomienda no enviar la variante
+tal cual. Si no, la cobertura parcial no introduce daño y la ganancia bajo M2 es la cifra de referencia para leer un
+envío. Limitación: la independencia entre cobertura y respuesta no está demostrada; en el 0.520 real la respuesta
+puede venir más a menudo de fuentes ajenas al pool (analógicos generados, PubChem), lo que bajaría la ganancia.
+
+Resultado de la Enmienda 20 (run_coverage_layer.py, runs/20261203T194437Z_coverage_layer): SIN DAÑO por cobertura
+parcial. M0 reproduce exactamente la Enmienda 18 (mismos n y deltas). Lectura fijada (M2, semillas 0,1, base A):
+mezcla de P +0,0005 [-0,0013,+0,0028]; F1-S2 +0,0005 [-0,0001,+0,0017]; no se cumple ninguna condición de daño. La
+ganancia en S2 y el costo en la clase 1 se encogen juntos con la cobertura:
+  base B, mezcla de P: M0 +0,0541 [+0,0337,+0,0760], M1 +0,0304 [+0,0191,+0,0430], M2 +0,0197 [+0,0109,+0,0299];
+  P-S1 -0,043 / -0,027 / -0,017; F1-S2 +0,0127 / +0,0068 / +0,0030 (todos IC95 > 0);
+  base A, mezcla de P: M0 +0,0008, M1 +0,0009, M2 +0,0005 (IC95 cruzan 0); P-S2 M2 +0,0023 [+0,0003,+0,0048];
+  P-S1 -0,027 / -0,015 / -0,009.
+Las réplicas con semillas (4,5) y (6,7) dan lo mismo (mezcla B-M2 +0,0201 y +0,0196; A-M2 +0,0009 y +0,0000).
+Contraste con el humo en Kaggle (jarturo/casmi26-isolayer-full-smoke v1, 3-dic 19:37-19:45 UTC). En las 12 listas
+reales del 0.520, el motor empareja el 65 % de los miembros de grupo (184/284; puesto 1 11/12; 2-5 50 %; 6-10 50 %;
+11-25 72 %), algo más que M2 en los puestos 2-5. La referencia para leer un envío queda entre M2 y M1. Sigue sin
+saberse si el 0.520 ordena dentro de la fórmula como la base A (~+0,0005) o como la B (~+0,02).
+
+Enmienda 21 (2026-12-03 ~20:35 UTC, verificación en GPU (Runpod) de la ruta de la celda; antes de crear el pod)
+---------------------------------------------------------------------------------------------------------------
+Pregunta: ¿el runner de la capa (isolayer_run.py del dataset jarturo/casmi26-isolayer v1) funciona con el motor en
+CUDA y reutilizando una caché de espectros ya construida, con los mismos números que el humo en CPU de Kaggle? ¿Cuánto
+tarda con las 400 moléculas del test visible?
+Verificación estática ya hecha: el 0.520 construye /kaggle/working/work con casmi.build.build_spec_cache del código
+casmi26-v4b-models. Lo hace dentro del runner.py del 0.465 congelado, que corre con ROOT=/kaggle/working. Los
+build.py, spectra.py, chem.py y library.py de v4b tienen el mismo sha256 que los de v3, que usan la capa y el banco.
+Ninguna celda posterior borra work/, y la extensión de referencias externas del 0.465 escribe en una carpeta temporal
+aparte. Por construcción, la caché del 0.520 debería ser igual a la que construye la capa.
+Diseño: un pod Secure de Runpod con GPU de 16-24 GB y tarifa ≤ US$0,60/h. Se prefiere la RTX 2000 Ada porque su
+potencia FP32 se parece a la de la T4. Python 3.13 con numpy 2.1.3, pandas 2.3.3, numba 0.61.2, LightGBM 4.6.0,
+RDKit 2026.3.3, pyarrow 23.0.1 y torch 2.11.0+cu130 (las versiones de la imagen del 0.520). El árbol /kaggle/input
+lleva:
+  el código casmi v3;
+  el pool casmi26-v2-pool, verificado contra el MANIFEST del dataset de reproducción;
+  los cinco FPNet fold-safe, verificados contra su SHA256SUMS;
+  el dataset casmi26-isolayer, con los .gz descomprimidos como los entrega Kaggle;
+  test.parquet.
+La caché de espectros es la del banco (data/work/spec_*), colocada como /kaggle/working/work para usar la ruta de
+reutilización. No se usa train.parquet: si la reutilización fallara, el intento de construir la caché fallaría a la
+vista. En el pod no hay credenciales de Kaggle, y la llave de Runpod solo vive en memoria local. Se usan 4 hilos de CPU,
+como en una T4 de Kaggle.
+Corridas:
+  G40: --device cuda con las mismas 40 listas de entrada del humo (submission_pre_isolayer.csv de smoke_full v1);
+  C40: lo mismo con --device cpu en el mismo pod. Separa la GPU de la plataforma y da la razón de velocidad;
+  G400: --device cuda con las 400 moléculas del test visible (listas de small_group_e7 y las 12 reales del 0.520),
+  para medir tiempos.
+Criterios fijados ahora:
+  ruta GPU: G40 termina con estado ok, el recibo del motor dice device=cuda y work=reused, y procesa 40/40 moléculas.
+  La auditoría (grupos, miembros, emparejados, fórmula) es idéntica a la del humo de Kaggle y las señales son finitas;
+  números: los rasgos del motor de C40 coinciden con el humo de Kaggle dentro de 1e-5; las diferencias de plataforma
+  ya vistas son ≤ 3,8e-6, y una caché distinta daría diferencias mucho mayores. Para G40 se informa el máximo por
+  rasgo: se espera ≤ 1e-4 relativo en los continuos, y todo rasgo que pase de 1e-3 se revisa como posible cambio
+  discreto (rango o empate). También se informa cuántas listas finales difieren de las del humo y en cuántos puestos.
+  Las diferencias en casi-empates no son fallo. Un cambio de top 1 o un rasgo continuo fuera de tolerancia sí lo son,
+  y se investigan antes de cualquier subida;
+  tiempo: con G400 se proyecta el tiempo en Kaggle (3,4 s por molécula en la CPU de Kaggle × la razón GPU/CPU del pod)
+  y se compara con el plazo del motor (presupuesto − 12 min) y la reserva de las señales.
+Presupuesto: < US$2 previstos, tope US$5. El pod se borra solo a las 3 h (temporizador interno con la credencial del
+propio pod), y un guardián local lo borra si pasa el tope de tarifa o de tiempo. Al final se descarga con sha256, se
+borra el pod, se confirma por la API que ya no existe y se informa el costo.
+Limitaciones: la CPU y la GPU del pod no son las de Kaggle (la T4 no está en Secure Cloud), así que los tiempos son
+indicativos. El tiempo que deja el 0.520 en su corrida de puntuación sigue sin poder medirse fuera de Kaggle.
+
+Resultado de la Enmienda 21 (runpod_gpu/; pod usupngqalnbfeq, RTX 2000 Ada, 3-dic 20:41-21:34 UTC, ~US$0,21): RUTA
+GPU VERIFICADA. Datos en data/runpod_gpu_v1: 108 archivos iguales a SHA256SUMS_ALL; los del lote, también contra
+SHA256SUMS. Informes en results/runpod_gpu/.
+  ruta GPU: G40, G40b, G400, la celda (CELL400) y el corte por tiempo (G400dl) terminan con estado ok, device=cuda,
+  work=reused /kaggle/working/work y 0 fallos. G40 procesa 40/40 y su auditoría es idéntica a la del humo de Kaggle
+  (107 grupos, 932 miembros, 780 emparejados, fórmula 100 %, mismos conteos de la capa). PASA.
+  números: C40 frente al humo de Kaggle: listas finales iguales (0/40) y rasgos derivados de FPNet <= 1,2e-5.
+  lib_hit, lib_max_rank y lib_top3 cambian en 1-13 filas: lib_max vale ~1e-15 en una plataforma y 0 en la otra,
+  así que son cambios discretos de plataforma. IR2L cambia en 4 miembros.
+  G40 frente a C40 se salió de la tolerancia en una molécula: m_068354, con fz_z hasta 0,32 en sus 394 candidatos,
+  IR2L distinto en 7 miembros y ninguna lista cambiada. Se investigó antes de seguir (diag_fpnet_gpu.py,
+  diag_seq_gpu.py, stress_gpu.py, seed_check.py) y no es la GPU. El motor casmi (engine.py:356) etiqueta el
+  espectro fusionado de cada modo con max(set(adducts), key=adducts.count). Si hay empate, gana el primero en el
+  orden del set, y ese orden depende de la semilla de hash del proceso (PYTHONHASHSEED, aleatoria por defecto).
+  m_068354 tiene 2 [M-H]- y 2 [M+CH2O2-H]-.
+  Con la misma semilla, GPU y CPU coinciden <= 1,5e-5 en todos los rasgos de las 40 moléculas (semillas 0 y 1).
+  Entre semillas solo cambia m_068354, y cambia igual en CPU que en GPU. En 10 procesos frescos en GPU, 6 eligieron
+  [M-H]- y 4 [M+CH2O2-H]-, siempre con los mismos dos resultados exactos. Un proceso largo que repite las 40
+  moléculas (160 llamadas al banco comparadas con la CPU) quedó <= 9,1e-6. En el test visible, 4 de 400 moléculas
+  tienen un empate así.
+  Arreglo: la celda pasa PYTHONHASHSEED=0 a su runner. Solo cambia el notebook; el dataset v1 sigue igual.
+  A escala (G400 frente a C400, 400 moléculas, semillas aleatorias) la auditoría es idéntica (9539 miembros, 9152
+  emparejados, mismos conteos de la capa). Los rasgos continuos quedan <= 1,1e-4, salvo en 4 moléculas:
+    m_62dd85: tiene un empate [M+H]+/[M+Na]+ y cada proceso eligió otro adducto. Su lista cambia 15 puestos, con el
+    mismo top 1;
+    otras tres: dos candidatos casi empatados en fz intercambian un puesto de fz_rank (1/(n-1)).
+  IR2L cambia en 27 miembros. Listas: 1/400 distinta, ningún top 1 cambiado. PASA con la lectura fijada (cambios
+  discretos en casi-empates).
+  celda: isolayer_cell.py con PYTHONHASHSEED=0, en modo de puntuación (IS_RERUN, presupuesto 3300 s), en GPU con 4
+  núcleos: estado written en 369 s. Motor 400/400 en 303 s (0,74 s por molécula), señales en 35 s. Rasgos y listas
+  idénticos a G400.
+  Corte por tiempo (G400dl, plazo de 1 min): 54 moléculas procesadas y 346 saltadas. Las 346 quedan como entraron,
+  las 54 son iguales a G400 y todas las listas son permutaciones.
+  tiempo: en el pod, la GPU tarda 0,67 veces lo que la CPU (40 moléculas), y la CPU de Kaggle es 2,15 veces más
+  lenta que la del pod. Proyección para el test oculto (~380 moléculas con grupo, ~7400 candidatos): ~10-15 min de
+  motor en la GPU de Kaggle más ~3 min de señales. Cabe en el plazo del motor (43 min con el presupuesto completo).
+  Para procesar todas las moléculas la celda necesita ~25-30 min, o sea que el 0.520 termine antes de ~8,2 h. Entre
+  ~8,2 h y 8,33 h procesa una parte (corte por tiempo verificado) y después de 8,33 h no corre. El presupuesto
+  completo de 55 min exige terminar antes de 7,70 h.
+Limitaciones:
+  * la GPU del pod no es una T4 y la proyección escala por la CPU; el tiempo que deja el 0.520 en su corrida de
+    puntuación sigue sin medirse;
+  * el pase EFFICIENT_ATTENTION de diag_seq_gpu.py no corrió: la referencia en CPU quedó dentro del contexto que solo
+    permite ese backend. Los pases por defecto y MATH sí corrieron, y diag_fpnet_gpu.py probó los tres backends en
+    4 moléculas;
+  * el tiempo de C400 está inflado por diagnósticos que corrieron a la vez, y su pico de memoria GPU (1154 MiB) es de
+    esos procesos.

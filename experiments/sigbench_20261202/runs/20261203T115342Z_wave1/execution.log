@@ -1,0 +1,52 @@
+signal rows 176534 (top-30 71668, iso 140603); queries 2810
+  corpus idf: 27000 bins over 2827 queries (1s)
+  frag signals done (193s)
+  chem signals done (28s)
+  fingerprints: 118237 in 98s, failed 0
+  fp signals 500 queries 15s
+  fp signals 1000 queries 30s
+  fp signals 1500 queries 46s
+  fp signals 2000 queries 61s
+  fp signals 2500 queries 77s
+  fp signals done (186s)
+  learned scorer fold 0: 9016 pairs, 5s
+  learned scorer fold 1: 9022 pairs, 5s
+  learned scorer fold 2: 9003 pairs, 5s
+  learned scorer fold 3: 9041 pairs, 5s
+  learned scorer fold 4: 9026 pairs, 5s
+  learned scorer fold all: 11277 pairs, 6s
+  fp learned scorer done (233s)
+signals ready (456s): ['fr_bin', 'fr_xcorr', 'fr_excl', 'fr_idfw', 'fr_idfc', 'fr_prec1', 'fr_llr', 'fr_ladder', 'fr_pub', 'ch_dehyd', 'ch_water', 'ch_radical', 'ch_ladder', 'ch_ortho', 'ch_glyco', 'ch_sulf', 'ch_quinic', 'ch_nloss', 'fp_hubz', 'fp_hubz_dot', 'fp_hubmu', 'fp_viewdis', 'fp_ll2', 'fp_learn']
+base_iso
+                   mrr       n
+panel scenario                
+F1    S2        0.9677   969.0
+F2    S2        0.8701   809.0
+P     S2        0.7930   241.0
+ALL             0.9078  2019.0
+base_iso+pub
+                   mrr       n
+panel scenario                
+F1    S2        0.9692   969.0
+F2    S2        0.9108   809.0
+P     S2        0.8541   241.0
+ALL             0.9321  2019.0
+Traceback (most recent call last):
+  File "C:\Users\Arturo\Documents\casmi26\experiments\sigbench_20261202\run_wave1.py", line 233, in <module>
+    if view == 'ISO+' and name == 'fr_pub':
+^^
+  File "C:\Users\Arturo\Documents\casmi26\experiments\sigbench_20261202\run_wave1.py", line 219, in main
+    sigs = list(S.columns) + ['ref_fr_int', 'ref_fp_ll', 'ref_np_likeness']
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Arturo\Documents\casmi26\experiments\sigbench_20261202\bench.py", line 219, in evaluate
+    json.dump(res, open(os.path.join(out_dir, f'{name}.json'), 'w'), indent=1, default=float)
+  File "C:\Users\Arturo\Diplomado\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "C:\Users\Arturo\Diplomado\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\Arturo\Diplomado\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\Arturo\Diplomado\Lib\json\encoder.py", line 377, in _iterencode_dict
+    raise TypeError(f'keys must be str, int, float, bool or None, '
+TypeError: keys must be str, int, float, bool or None, not tuple

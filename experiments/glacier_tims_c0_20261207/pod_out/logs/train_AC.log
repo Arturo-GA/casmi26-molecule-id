@@ -1,0 +1,41 @@
+Seed set to 0
+[c0] AC: 15,108,154 params; train 109107 trees (45454 units), val 2150 trees (909 units); workers 8; contrastive True
+/workspace/ms-pred/.venv/lib/python3.11/site-packages/lightning_fabric/plugins/environments/slurm.py:204: The `srun` command is available on your system but is not used. HINT: If your intention is to run Lightning on SLURM, prepend your python command with `srun` like so: srun python /workspace/c0/in/train_ft.py --data c0 --init /works ...
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+You are using a CUDA device ('NVIDIA GeForce RTX 4090') that has Tensor Cores. To properly utilize them, you should set `torch.set_float32_matmul_precision('medium' | 'high')` which will trade-off precision for performance. For more details, read https://pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html#torch.set_float32_matmul_precision
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+/workspace/ms-pred/.venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:508: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(
+[c0] initial validation {'val_loss': 0.28403958678245544, 'val_aux_spec_loss': 0.27345576882362366, 'val_aux_contr_loss': 0.009592300280928612}
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+/workspace/ms-pred/.venv/lib/python3.11/site-packages/pytorch_lightning/callbacks/model_checkpoint.py:881: Checkpoint directory /workspace/c0/runs/AC exists and is not empty.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+
+   | Name             | Type                           | Params | Mode  | FLOPs
+-------------------------------------------------------------------------------------
+0  | root_module      | GraphormerGraphEncoder         | 4.0 M  | train | 0    
+1  | embedder         | FourierFeaturizerAbsoluteSines | 2.0 K  | train | 0    
+2  | formula_mapper   | Linear                         | 102 K  | train | 0    
+3  | token_mapper     | Linear                         | 141 K  | train | 0    
+4  | fragment_decoder | SlotDecoder                    | 4.3 M  | train | 0    
+5  | frag_card_mapper | Linear                         | 1.0 K  | train | 0    
+6  | inten_decoder    | TransformerDecoder             | 4.2 M  | train | 0    
+7  | inten_encoder    | TransformerEncoder             | 2.4 M  | train | 0    
+8  | inten_activation | Sigmoid                        | 0      | train | 0    
+9  | output_map       | Linear                         | 6.7 K  | train | 0    
+10 | cos_fn           | CosineSimilarity               | 0      | train | 0    
+   | other params     | n/a                            | 420    | n/a   | n/a  
+-------------------------------------------------------------------------------------
+15.1 M    Trainable params
+2.5 K     Non-trainable params
+15.1 M    Total params
+60.433    Total estimated model params size (MB)
+242       Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+Time limit reached. Elapsed time is 1:30:00. Signaling Trainer to stop.
+[c0] done AC: best val_loss 0.28826457262039185 at /workspace/c0/runs/AC/best.ckpt; steps 17110; 258/264 tensors changed; 5548.2 s

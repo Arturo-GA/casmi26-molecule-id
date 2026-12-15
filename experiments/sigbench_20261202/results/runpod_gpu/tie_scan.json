@@ -1,0 +1,69 @@
+{
+ "test_molecules": 400,
+ "with_tie": 4,
+ "tie_positive": 2,
+ "tie_negative": 2,
+ "tied_adduct_sets": [
+  [
+   "[M+CH2O2-H]- | [M-H]-",
+   2
+  ],
+  [
+   "[M+H]+ | [M+NH4]+",
+   1
+  ],
+  [
+   "[M+H]+ | [M+Na]+",
+   1
+  ]
+ ],
+ "mids:G40": {
+  "molecules": 40,
+  "with_tie": 1,
+  "examples": [
+   "m_068354"
+  ]
+ },
+ "ties": {
+  "m_068354": {
+   "-1": {
+    "tied": [
+     "[M+CH2O2-H]-",
+     "[M-H]-"
+    ],
+    "count": 2,
+    "n_spectra": 4
+   }
+  },
+  "m_517c87": {
+   "1": {
+    "tied": [
+     "[M+H]+",
+     "[M+NH4]+"
+    ],
+    "count": 1,
+    "n_spectra": 2
+   }
+  },
+  "m_62dd85": {
+   "1": {
+    "tied": [
+     "[M+H]+",
+     "[M+Na]+"
+    ],
+    "count": 1,
+    "n_spectra": 2
+   }
+  },
+  "m_b8415b": {
+   "-1": {
+    "tied": [
+     "[M+CH2O2-H]-",
+     "[M-H]-"
+    ],
+    "count": 2,
+    "n_spectra": 4
+   }
+  }
+ }
+}
