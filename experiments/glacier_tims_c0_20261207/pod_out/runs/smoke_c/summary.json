@@ -1,0 +1,45 @@
+{
+ "arm": "smoke_c",
+ "init": "/workspace/c0/runs/smoke/runner.pt",
+ "seed": 0,
+ "lr": 0.0001,
+ "warmup": 1000,
+ "batch_size": 16,
+ "workers": 2,
+ "contrastive": true,
+ "smoke": true,
+ "params": 15108154,
+ "train_trees": 2373,
+ "val_trees": 32,
+ "train_units": 986,
+ "val_units": 14,
+ "init_val": {
+  "val_loss": 0.5765539407730103,
+  "val_aux_spec_loss": 0.5162140130996704,
+  "val_aux_contr_loss": 0.06033998727798462
+ },
+ "best_val_loss": 0.5790785551071167,
+ "best_path": "/workspace/c0/runs/smoke_c/best.ckpt",
+ "global_step": 20,
+ "epochs_done": 1,
+ "stopped_early": false,
+ "max_time_reached": false,
+ "fit_seconds": 62.6,
+ "seconds": 63.3,
+ "max_mem_gb": 3.53,
+ "extra_keys_dropped": [],
+ "tensors_changed": 258,
+ "tensors": 264,
+ "val_history": [
+  {
+   "step": 9,
+   "epoch": 0,
+   "val_loss": 0.5819315910339355
+  },
+  {
+   "step": 19,
+   "epoch": 0,
+   "val_loss": 0.5790785551071167
+  }
+ ]
+}

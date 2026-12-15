@@ -1,0 +1,27 @@
+Envío a la competencia de jarturo/casmi26-isolayer-0520 versión 1 (isolayer_0520)
+
+Aprobación: Arturo, 2026-12-05 ~00:10 UTC (4-dic 19:10 hora de Perú), con la cuota de GPU ya renovada: "ya puedes enviar submission" y "osea usar gpu para lo que quedo pendiente". Cubre un envío de la versión 1 de la variante GPU aprobada el 3-dic ("Si apruebo").
+Intento: 2026-12-05T01:06:21Z (2026-12-04 20:06 hora de Perú)  ->  fin del comando: 2026-12-05T01:06:26Z (2026-12-04 20:06 hora de Perú)
+Comando (desde la raíz del repo): kaggle -W competitions submit enveda-CASMI26-molecule-id-mass-spectra -k jarturo/casmi26-isolayer-0520 -v 1 -f submission.csv -m "..."
+Mensaje: isolayer_0520 v1 (T4 GPU): public 0.520 (kozykappa v66ag+Overlay+ICE+GL v6, 37 cells byte-identical) + one final cell, protected same-formula isomer layer: in each same-formula group of the top 25 the library leader (lib_max>0, margin>=0.05) keeps its slot and the other members with an IR2L score (LightGBM isomer ranker: 80 engine features, fr_pub, NP-likeness, BT/BTML/FR/K01 signals) are re-sorted in their own slots by z(1/rank)+2z(IR2L). Candidate set unchanged; PYTHONHASHSEED=0.
+Código de salida: 0
+Salida:
+3 submissions remaining today.
+
+Fila leída de Kaggle: {"ref": 59369484, "fileName": "submission.csv", "date": "2026-12-05T01:06:23.440000", "description": "isolayer_0520 v1 (T4 GPU): public 0.520 (kozykappa v66ag+Overlay+ICE+GL v6, 37 cells byte-identical) + one final cell, protected same-formula isomer layer: in each same-formula group of the top 25 the library leader (lib_max>0, margin>=0.05) keeps its slot and the other members with an IR2L score (LightGBM isomer ranker: 80 engine features, fr_pub, NP-likeness, BT/BTML/FR/K01 signals) are re-sorted in their own slots by z(1/rank)+2z(IR2L). Candidate set unchanged; PYTHONHASHSEED=0.", "status": "SubmissionStatus.PENDING", "publicScore": "", "privateScore": ""}
+
+submission.csv (salida del commit) sha256 847cf750f300fe7d099296b0cefbf66f0526483703195053aea168873ef66978
+Notebook sha256 f0c14845b996e582c5f3cb8a011b2c5a24f94cb0f31327fd9b01c4362d2678e4
+Celda isolayer en el commit: {"status": "written", "budget_s": 3300, "returncode": 0, "runner": {"status": "ok", "molecules_with_groups": 12, "group_members": 293, "matched": 66, "engine": {"molecules_done": 12, "molecules_failed": 0, "molecules_skipped_time": 0, "rows": 1767, "seconds": 57.18164873123169, "mean_s_per_molecule": 2.765305757522583, "device": "cuda", "work": "reused /kaggle/working/work"}, "signals": {"seconds": 58.9, "finite": {"fr_pub": 66, "np_likeness": 66, "bt_llr": 66, "bt_nb": 66, "btml_nb": 66, "fr_llr": 66, "fr_prec1": 66, "kn_w4": 66, "kn_max": 66, "kx_xiso": 66}}, "layer": {"groups": 26, "protected": 6, "resorted": 13, "moved": 31, "with_ir": 58, "unscored_kept": 227, "top1_changed": 0, "molecules_changed": 7}, "error": null}, "seconds": 129.0}
+
+Comprobaciones previas:
+  [PASS] version 1 COMPLETE on Kaggle: jarturo/casmi26-isolayer-0520 has status "KernelWorkerStatus.COMPLETE"
+  [PASS] output downloaded to submissions\isolayer_0520\output_v1: already downloaded; kept as it is
+  [PASS] output files present: all present
+  [PASS] submission.csv valid: {"rows": 400, "header": ["molecule_id", "smiles"], "bad_width": 0, "empty_ids": 0, "duplicate_ids": 0, "missing_ids": 0, "extra_ids": 0, "empty_lists": 0, "over_25": 0, "empty_tokens": 0, "candidates_min": 1, "candidates_max": 25}
+  [PASS] isolayer cell wrote its output in the commit run: {"status": "written", "budget_s": 3300, "returncode": 0, "runner": {"status": "ok", "molecules_with_groups": 12, "group_members": 293, "matched": 66, "engine": {"molecules_done": 12, "molecules_failed": 0, "molecules_skipped_time": 0, "rows": 1767, "seconds": 57.18164873123169, "mean_s_per_molecule": 2.765305757522583, "device": "cuda", "work": "reused /kaggle/working/work"}, "signals": {"seconds": 58.9, "finite": {"fr_pub": 66, "np_likeness": 66, "bt_llr": 66, "bt_nb": 66, "btml_nb": 66, "fr_llr": 66, "fr_prec1": 66, "kn_w4": 66, "kn_max": 66, "kx_xiso": 66}}, "layer": {"groups": 26, "protect
+  [PASS] submissions left today: Submissions today: 1; Lifetime submissions: 34; Remaining today: 4
+  [PASS] lock absent (no earlier attempt): submissions\isolayer_0520\submission_gpu_v1.lock
+  [PASS] ledger absent (no earlier attempt): submissions\isolayer_0520\submission_ledger.json
+
+Resultado: ENVIADO; Kaggle vuelve a ejecutar el notebook sobre el test oculto y luego publica el puntaje.

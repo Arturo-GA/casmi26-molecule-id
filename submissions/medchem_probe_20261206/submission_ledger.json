@@ -1,0 +1,18 @@
+{
+ "kernel": "jarturo/casmi26-medchem-probe",
+ "version": 2,
+ "kernel_sha256": "4df8920d501f549dc4e131e61dd421a3f74c4127ab3098333366a836155f0682",
+ "submission_csv_sha256": "aa78c8b585fd8b00672b4d04d14c9d4bf8363e77db820ebd196dd1cd66ef3de9",
+ "approval": "Arturo, 2026-12-06 ~00:50 UTC (5-dic ~19:50 hora de Peru): \"Si, subela y enviala\" (pregunta: \"Construyo la sonda en solitario solo CPU, la subo y hago 1 envio?\"). Cubre un unico envio; se envia la version 2 porque la 1 fallo al instalar RDKit sin producir salida.",
+ "message": "MEDCHEM solo probe v2 (diagnostic, not a pick): every list holds only our own medicinal-chemistry edit candidates (51 one-step edits of train parents ranked by [M+H]+ modified cosine >= 0.50, top 30 parents), methane elsewhere; no other source. Pre-registered: >= 0.010 opens an additive layer limited to enveda-180 parents; <= 0.003 closes the source.",
+ "attempt_utc": "2026-12-06T01:20:46Z (2026-12-05 20:20 hora de Peru)",
+ "command_rc": 0,
+ "command_output": "4 submissions remaining today.",
+ "submitted": true,
+ "reading_rule": "PROTOCOL.txt seccion 5: >= 0.010 abre; <= 0.003 cierra; entre ambos inconcluso",
+ "public_score": "0.000",
+ "submission_ref": "59416579",
+ "reconciliation": "2026-12-06T01:22Z: submit.py marco submitted=false (codigo 3) porque esperaba \"successfully submitted\" y el CLI 2.2.4 imprimio \"4 submissions remaining today.\"; la lista de envios leida a las 01:20:51Z muestra la ref 59416579 de las 01:20:48Z con este mensaje. El envio si se hizo; no se reintento.",
+ "scored_utc": "2026-12-06T01:30:28Z (leido por el vigilante; estado SubmissionStatus.COMPLETE)",
+ "decision": "Fuente cerrada segun la lectura fijada antes (<= 0.003 cierra)."
+}

@@ -1,0 +1,99 @@
+glacier_tims_c0_20261207 - Linea C, compuerta 0: GLACIER afinado con los espectros timsTOF de enveda-180
+Escrito el 2026-12-07 (22:58Z; 17:58 hora de Peru), despues de evaluate.py y con el pod ya borrado. Protocolo:
+PROTOCOL.txt con sus adendas A, B y C, todas escritas antes de entrenar. Puntuacion: results/evaluation.json
+(evaluate.py) y results/informative_cis.json (informative_cis.py, solo informa, escrito despues del criterio).
+
+Veredicto (seccion 7, sin reinterpretar): PASA-NEG si, PASA-POS no.
+  (iii) [M-H]-, P1 + P1b + P2 (193 moleculas): MRR C = 0,9415 frente a MetFrag-lite (F) 0,7561.
+        C - F = +0,185 (IC95 +0,143 a +0,230); C - azar = +0,717; |C2 - C| = 0,002 (el limite era 0,093). PASA.
+        Veto (12.1 y 13.3): sin las rivales con una unidad entrenada (10,5 % de las candidatas; 191 moleculas),
+        C - F = +0,182 (IC95 +0,141 a +0,224). No es dudoso.
+  (i)   [M+H]+, P1 + P1b (316): C - Z = -0,008 (IC95 -0,029 a +0,012). Hacia falta +0,03. FALLA.
+  (ii)  Guarda [M+H]+, P2 (262): C - Z = +0,063 (IC95 +0,038 a +0,091). Se cumple.
+Consecuencia (secciones 7 y 9): queda habilitado proponer C1 solo en su parte NEG, es decir, un miembro nuevo en la
+fusion de modo negativo. La ranura de modo positivo sigue con el checkpoint publico. C1 necesita su propio protocolo y
+sus pedidos (dataset privado, notebook y un envio). La compuerta solo veta: pasarla no demuestra ganancia en el tablero
+(seccion 2: ninguno de los 21 pronosticos de ganancia de paneles propios se confirmo).
+
+1. Eleccion de C (seccion 5; 500 moleculas de validacion, antes de puntuar ningun panel con A o AC)
+  MRR medio de [M+H]+ (480 items) y [M-H]- (186):
+    Z  0,820 (0,920 y 0,720)
+    A  0,952 (0,961 y 0,943)
+    AC 0,946 (0,958 y 0,933)
+  AC - A = -0,006, menor que el +0,01 que pedia la regla: C = A y C2 = A2. AC2 no se entreno. Las moleculas de
+  validacion salen de la misma libreria que el entrenamiento (separadas por andamio), por eso aqui no deciden nada.
+
+2. Entrenamiento (RTX 4090, cuota de CPU 10)
+  - N = 46.363 unidades (45.454 de entrenamiento y 909 de validacion) con 111.769 espectros. Por aducto: [M+H]+ 31.013,
+    [M-H]- 11.669, [M+CHO2]- 1.722, [M+Na]+ 1.425, [M+NH4]+ 271, [M+Cl]- 185 y [M+K]+ 78.
+  - A y A2, en paralelo en la misma GPU: los dos llegaron al tope de 3 h sin parada temprana. 12 epocas, 39.708 y
+    39.752 pasos, pico de 3,9 GB. val_loss: Z 0,5326, A 0,2746, A2 0,2746 (-48 %). Desde la epoca 10 la curva
+    queda en meseta (0,275-0,280).
+  - AC, desde A: llego al tope de 1,5 h con 17.110 pasos. val_loss inicial 0,2840 (espectro 0,2735 y contrastiva
+    0,0096); la mejor fue 0,2883. La etapa contrastiva empeoro tanto la perdida como el MRR de validacion.
+
+3. Paneles que deciden (ISO-cerca: la verdadera mas hasta 19 isomeros del pool; MRR y acierto en el puesto 1)
+                         Z               A (C)           A2 (C2)         F               azar
+  [M+H]+ P1 + P1b (316)  0,953 / 91,1 %  0,945 / 89,9 %  0,955 / 91,5 %  0,797 / 63,3 %  0,208
+  [M+H]+ P2 (262)        0,899 / 81,7 %  0,962 / 93,1 %  0,965 / 93,9 %  0,815 / 65,3 %  0,214
+  [M-H]- P1-P2 (193)     0,741 / 60,1 %  0,942 / 89,6 %  0,943 / 90,2 %  0,756 / 58,0 %  0,224
+
+4. Informativo (no decide; los IC95 de esta seccion se calcularon despues del criterio)
+  - ISO-amplio (49 isomeros al azar), P1 + P1b: [M+H]+ Z 0,969, A 0,963, F 0,796; [M-H]- (133) Z 0,720, A 0,945,
+    F 0,705.
+  - P3, enveda-np-examples (productos naturales):
+    - [M+H]+ (191): Z 0,718, A 0,598, A2 0,619, F 0,408. A - Z = -0,119 (IC95 -0,172 a -0,070). Z vio esos espectros
+      en MassSpecGym (techo contaminado). La caida mezcla el olvido de lo memorizado con un posible dano real en
+      productos naturales, y aqui no se pueden separar.
+    - [M-H]- (91): MassSpecGym no tiene modo negativo, asi que este grupo no esta contaminado para ningun brazo.
+      Z 0,428, A 0,502, A2 0,532, F 0,398. A - F = +0,104 (IC95 +0,044 a +0,164); A - Z = +0,074 (IC95 -0,009 a
+      +0,157). En productos naturales la ventaja sobre F se mantiene, pero es la mitad que en los paneles sinteticos.
+  - [M+CH2O2-H]-, todos los paneles (48): Z 0,348, A 0,653, A2 0,671, F 0,520. A - F = +0,133 (IC95 +0,046 a +0,229).
+  - [M+Na]+, todos los paneles (74): Z 0,338, A 0,384, A2 0,334, F 0,318. Sin senal clara: los IC95 cruzan 0 y las
+    semillas difieren en 0,05.
+  - Fusion z(A) + z(F): no mejora a A en ningun grupo (de -0,009 a -0,001; los IC95 cruzan 0). F no aporta sobre A.
+  - Tamano: en negativo la ganancia sobre Z aparece en los dos tramos (+0,214 hasta 25 atomos pesados y +0,132 de 26
+    a 35). En P2 positivo viene de las moleculas de hasta 25 atomos (+0,072); de 26 a 35, +0,013.
+  - Energia: en negativo la ganancia es la misma con una sola energia (+0,195) que con varias (+0,202).
+
+5. Lectura
+  - El afinado le da al modo negativo un simulador que hoy no existe en el base. En los paneles sinteticos limpios,
+    Z (nunca entrenado en negativo) da 0,741, por debajo de MetFrag-lite. A da 0,942, con las dos semillas iguales.
+    En productos naturales (P3 negativo, limpio) la ventaja sobre MetFrag-lite baja a +0,10.
+  - En [M+H]+, el checkpoint publico ya ordena casi perfecto estas listas (0,953 en P1 + P1b): el techo dejaba 0,047
+    de margen y el criterio pedia +0,03. En P2 si mejora (+0,063). En P3, productos naturales contaminados para Z,
+    empeora 0,12. Eso bastaria para no cambiar el checkpoint positivo del base aunque P1 + P1b hubiese pasado.
+  - Estas listas son mucho mas faciles que las del tablero (MRR cerca de 0,95 frente a cerca de 0,5): unos 18
+    isomeros del pool por molecula, con la formula verdadera. C0 no mide lo que vera C1 (seccion 8): las listas
+    reales del base, la fusion con los scorers de jnliang y el test de extractos.
+
+6. Desviaciones y limites
+  - Adenda C: DGL se reemplazo por el sustituto en torch puro del paquete publico (data.dgl.ai no respondia). Z cargo
+    estricto y las pruebas de humo (20 pasos, conjunta y contrastiva, y el runner con ese checkpoint) pasaron antes
+    de entrenar.
+  - N quedo en 46.363 unidades (20 % de 234.198). El piloto de 1.000 unidades subestimo unas 6 veces el ritmo de
+    subformulas: midio 30 unidades/s y la corrida completa hizo 188/s. Con el ritmo real, el limite habria sido MAGMa
+    (unas 79.000 unidades). La regla de 13.4 se aplico tal cual; no se midio si mas datos cambian el resultado.
+  - El 4090 vino con una cuota de CPU de 10, no 21 (adenda C, 14.5).
+  - Al cerrar el entrenamiento contrastivo de humo aparecio "terminate called without an active exception". El
+    proceso termino con codigo 0 y su checkpoint puntuo bien; no se repitio en A, A2 ni AC.
+
+7. Costo y tiempo
+  - Pod RTX 4090 a 0,89 USD/h: creado a las 16:37:31Z y borrado a las 22:43:44Z (confirmado por la API a las
+    22:43:50Z). 6 h 06 min, unos 5,43 USD por tarifa (tope 15 USD). RunPod acumulado en las lineas A, B y C: unos
+    9,7 USD de 80.
+  - Cronologia (UTC): entorno listo 16:57 (el primer intento fallo por DGL, 16:40); MAGMa 17:01-17:47; subformulas
+    17:47-17:51; A y A2 17:51-20:52; AC 20:52-22:25; eleccion 22:29; paneles hasta 22:43.
+
+8. Archivos
+  - pod_out/: 154 archivos verificados por sha256 (puntajes del runner, registros, resumenes, curvas, entorno con su
+    uv.lock y el diff del pyproject sin DGL) y los checkpoints runner.pt de C (A) y C2 (A2), de 60,5 MB cada uno.
+    Los .pt quedan solo en esta maquina (.gitignore).
+  - results/evaluation.json, results/informative_cis.json y results/score_F_*.json.
+
+9. Siguiente paso posible: C1-NEG (necesita pedido de Arturo; protocolo propio)
+  Dataset privado con el checkpoint A y el runner ampliado a los aductos negativos (la misma copia que puntuo C0). En
+  el notebook base mas reciente (revisar Kaggle Code antes de fijarlo; la seccion 9 nombraba el 0,531), en las listas
+  de modo negativo sin ICEBERG ni GLACIER, A entra en la fusion de isomeros con peso 0,25 y los cuatro scorers de
+  jnliang pasan a 0,75; todo lo demas queda igual. Un envio, leido como dice la seccion 9: +0,008 o mas es ganancia,
+  +0,002 o menos no lo es y entre medio decide Arturo.

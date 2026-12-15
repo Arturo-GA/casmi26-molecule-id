@@ -1,0 +1,70 @@
+{
+ "manifest_fields": [
+  "bytes",
+  "sha256"
+ ],
+ "ok": [
+  "LICENSE-NOTICE.txt",
+  "README.md",
+  "ckpt/glacier.pt",
+  "gl_fuse.py",
+  "gl_runner.py",
+  "shim/LinSATNet/__init__.py",
+  "shim/dgl/__init__.py",
+  "shim/dgl/backend/__init__.py",
+  "shim/dgl/backend/pytorch.py",
+  "shim/dgl/function.py",
+  "shim/dgl/nn/__init__.py",
+  "shim/torch_scatter/__init__.py",
+  "src/ms_pred/LICENSE",
+  "src/ms_pred/__init__.py",
+  "src/ms_pred/common/__init__.py",
+  "src/ms_pred/common/chem_utils.py",
+  "src/ms_pred/common/denoising_utils.py",
+  "src/ms_pred/common/fingerprint.py",
+  "src/ms_pred/common/misc_utils.py",
+  "src/ms_pred/common/parallel_utils.py",
+  "src/ms_pred/common/splitter.py",
+  "src/ms_pred/glacier/dataset.py",
+  "src/ms_pred/glacier/joint_model.py",
+  "src/ms_pred/graphormer/__init__.py",
+  "src/ms_pred/graphormer/graphormer_graph_encoder.py",
+  "src/ms_pred/graphormer/graphormer_graph_encoder_layer.py",
+  "src/ms_pred/graphormer/graphormer_layers.py",
+  "src/ms_pred/graphormer/multihead_attention.py",
+  "src/ms_pred/iceberg/dag_data.py",
+  "src/ms_pred/iceberg/graph_mutate.py",
+  "src/ms_pred/magma/fragmentation.py",
+  "src/ms_pred/nn_utils/__init__.py",
+  "src/ms_pred/nn_utils/dgl_graph_ops.py",
+  "src/ms_pred/nn_utils/dgl_modules.py",
+  "src/ms_pred/nn_utils/form_embedder.py",
+  "src/ms_pred/nn_utils/mol_graph.py",
+  "src/ms_pred/nn_utils/nn_utils.py",
+  "src/ms_pred/nn_utils/transformer_layer.py"
+ ],
+ "bad": [],
+ "missing": [
+  "dataset-metadata.json"
+ ],
+ "extra": [],
+ "glacier_pt": {
+  "bytes": 60531887,
+  "sha256": "9192e4c2eeafe83317d5a2c2641e1fc4d68934488757a4faafeb66f2ab397a12"
+ },
+ "runner_sha256": "5c4f74313ac54263d05d987c39d012d81ec57c5f35e1095ecd49a5bcb6440fca",
+ "manifest": {
+  "name": "casmi26-glacier",
+  "model": "GLACIER (ms-pred glacier.JointModel, MassSpecGym checkpoint)",
+  "ckpt_source_sha256": "5a47cecca707d3abd5a49c7dbac99d100aa2a586d5d4f848f1e8e35140d7db11",
+  "ckpt_params": 15108154,
+  "ms_pred_commit": "708148c2a8eb0c32120644436fefd2fe90cd2214",
+  "rdkit": "2025.3.6 via the casmi26-iceberg wheels (A1 panel scores were computed with it)"
+ },
+ "summary": {
+  "ok": 38,
+  "bad": 0,
+  "missing": 1,
+  "extra": 0
+ }
+}

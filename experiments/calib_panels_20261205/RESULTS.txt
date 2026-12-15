@@ -1,0 +1,115 @@
+CALIB_PANELS_20261205 — RESULTADOS
+==================================
+5-dic-2026, hacia las 15:30 UTC (10:30 hora de Perú). Solo lectura y CPU, 0 USD. Script calib.py; entradas
+lb_pairs.csv y predictions.csv (fuente y cita por fila); salidas en results/. Protocolo y criterio en PROTOCOL.txt,
+fijados antes de cruzar los datos.
+
+Decisión
+--------
+Ningún panel ni subgrupo cumple el criterio fijado: al menos 4 capas con predicción previa, 0 falsos positivos y al
+menos 75 % de categorías bien. Según el protocolo, el tablero queda como único juez. Las decisiones siguientes se toman
+con apuestas grandes y envíos pareados, no con capas validadas solo en paneles.
+
+Tablero: 16 capas propias con control pareado
+---------------------------------------------
+Ninguna gana. Pierden 10:
+  isolayer -0,058; HR con líder libre -0,039; DOCLEAD -0,027; REPRO -0,018; HR sobre la 0,501 -0,015;
+  HR sobre la 0,495 -0,014; EPRIOR -0,013; MIST-VOTE -0,012; STAGE -0,010; FIX3 sobre la 0,520 -0,004.
+Quedan neutras 6:
+  FM-TAIL -0,003; A1-VT -0,003; GEN 0; FIX3 sobre la 0,509 0; KEEP1F 0; GEN08 0.
+Fuera del conteo:
+* FIX3 + STAGE sobre la 0,522, -0,013 (combinación de dos piezas).
+* Dos cambios públicos ajenos: +0,001 (ensamble 0,480) y +0,002 (puesto 1 fijo del 0,522).
+Contexto: en la tabla pública de alexchilton, 5 de 79 brazos de un solo cambio ganaron más de +0,002.
+
+Predicciones previas
+--------------------
+12 de las 16 capas tenían alguna predicción registrada antes del puntaje, 46 en total. Cuatro no tenían ninguna:
+HR sobre la 0,501, REPRO, GEN08 y FIX3 sobre la 0,520. Dos predicciones heredadas de otra base se listan y no cuentan.
+
+Tabla de contingencia (46 predicciones previas; puede haber varias por capa):
+                    tablero pierde   tablero neutro
+  predijo gana            17                4
+  predijo neutro          12                7
+  predijo pierde           6                0
+* Ninguna de las 21 predicciones de "gana" se confirmó, y 17 terminaron en pérdida.
+* Las 6 predicciones de "pierde" acertaron:
+  - HR con líder libre, en R10 y en la expectativa escrita;
+  - DOCLEAD, en el banco P21 (clase 2, todas y no productos naturales);
+  - isolayer, en sigbench P-S1 (clase 1) con las bases A y B.
+
+Por familia de panel (una fila principal por capa, results/family_summary.csv):
+  estimación escrita     8 capas: 3 bien (37,5 %), 1 falso positivo
+  PN Enveda (207-250)    6 capas: 1 bien, 3 falsos positivos
+  R10                    5 capas: 1 bien, 3 falsos positivos
+  R10b                   2 capas: MIST predijo gana y perdió; GEN predijo neutro y quedó neutro
+  tablero ajeno          2 capas: KEEP1F bien; STAGE predijo neutro y perdió
+  E180, P21, sigbench, clase 3 simulada: 1 capa cada una
+El predictor trivial "siempre pierde" acierta 10 de 16 sin falsos positivos: mejor que cualquier panel.
+
+Subgrupos que acertaron
+-----------------------
+Cada uno tiene solo 1 o 2 capas, así que no hay veredicto:
+* R10b productos naturales: MIST con estimación -0,0046, neutro; GEN neutro.
+* P21 clase 2 todas: DOCLEAD -0,0255.
+* sigbench P-S1: isolayer -0,009 y -0,017.
+* PN 250 reponderado a los espectros del test visible: A1-VT +0,0013, no significativo.
+* R10 con líder libre: HR libre.
+* Casi acierta: la franja lejana no vista de E180 dio EPRIOR +0,0030 no significativo, y el tablero -0,013.
+Todos se parecen más al test (productos naturales, moléculas no vistas, espectros reponderados) o miden el daño en la
+clase 1. Es una hipótesis para un panel futuro, no un resultado.
+
+Patrón cualitativo
+------------------
+La pérdida crece con cuánto mueve la capa las listas de la base.
+* Pierden más las que reescriben los puestos 2-25 o liberan el líder: isolayer, HR libre, DOCLEAD, REPRO, HR,
+  EPRIOR, MIST y STAGE.
+* Quedan en 0 las que casi no tocan nada: GEN, GEN08, KEEP1F y FIX3 sobre la 0,509.
+* Las predicciones de "gana" se concentraron en las capas más agresivas; por eso 17 de 21 terminaron en pérdida.
+No medí el volumen de cambio de cada capa de forma homogénea: es una lectura del orden, no una regresión.
+
+Lectura
+-------
+1. Hoy ningún panel propio sirve para afirmar una ganancia. Sí sirven como veto de un solo lado: cuando un panel o
+   subgrupo predijo daño, el tablero lo confirmó (6 de 6).
+2. Las bases públicas están ajustadas al público y casi ningún cambio gana ahí: 0 de 16 de los nuestros y 5 de 79 en
+   la tabla de alexchilton. Una capa que reordena mucho necesita una señal bastante más fuerte que la de la base para
+   no perder.
+3. Para las próximas apuestas:
+   * medirlas en el tablero con control pareado;
+   * preferir cambios aditivos (traer respuestas que la base no tiene) a reordenar lo que la base ya ordena;
+   * usar los subgrupos parecidos al test y la clase 1 como veto previo.
+
+Nota sobre isolayer
+-------------------
+Su caída (-0,058) supera lo que aportaban los puestos 2-25 en la única base de esta familia con diagnóstico: el envío
+58748053, la 0,501 + HR con listas cortadas al primer puesto, dio 0,456 frente a 0,490, o sea 0,034. Si el 0,520 se
+parece, la capa tuvo que bajar también primeros puestos en el test oculto, algo que casi no hacía en las pruebas (1 de
+400). Eso mantiene abierta la posibilidad de un fallo de despliegue.
+
+Límites
+-------
+* Pocas capas, y efectos chicos frente al ruido de una molécula (~0,004).
+* Las predicciones se hicieron con criterios, bases y métricas distintos según la época.
+* Las filas principales las elegí yo según el texto de la época.
+* Algunas diferencias son derivadas y no tienen IC (HR con líder libre).
+* Los tiempos de registro salen del commit o son autodeclarados; el detalle está por fila en predictions.csv.
+* La parte privada del tablero no se ve.
+
+Fuentes y comprobaciones
+------------------------
+Las predicciones salen de dos revisiones de solo lectura de los registros: la rama
+codex/public-base-signal-roadmap-20261116 y los archivos locales. Comprobé a mano contra las fuentes:
+* exactmass_prod RESULTS 83-86, 109, 174, 250, 261, 308, 384;
+* ice_tims 28, 56-57, 82, 111;
+* mist_ft 120, 129-133;
+* eprior 9, 12-14, 154;
+* gen_insert 174;
+* fix3_variants PROTOCOL 16, 18-21;
+* sigbench PROTOCOL 308-309, 319, 360-361, 424-435;
+* fix3_0509 PROTOCOL 29-37.
+
+Archivos
+--------
+PROTOCOL.txt, lb_pairs.csv, predictions.csv, calib.py, data/kaggle_submissions_20261205.csv (lista de envíos de
+Kaggle, solo lectura) y results/{calibration_table.csv, panel_summary.csv, family_summary.csv, summary.json}.

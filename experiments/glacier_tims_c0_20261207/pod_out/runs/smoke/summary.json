@@ -1,0 +1,43 @@
+{
+ "arm": "smoke",
+ "init": "/workspace/c0/in/casmi26-glacier/ckpt/glacier.pt",
+ "seed": 0,
+ "lr": 0.0002,
+ "warmup": 1000,
+ "batch_size": 32,
+ "workers": 2,
+ "contrastive": false,
+ "smoke": true,
+ "params": 15108154,
+ "train_trees": 2373,
+ "val_trees": 32,
+ "train_units": 986,
+ "val_units": 14,
+ "init_val": {
+  "val_loss": 0.5173341035842896
+ },
+ "best_val_loss": 0.5162878036499023,
+ "best_path": "/workspace/c0/runs/smoke/best.ckpt",
+ "global_step": 20,
+ "epochs_done": 1,
+ "stopped_early": false,
+ "max_time_reached": false,
+ "fit_seconds": 37.6,
+ "seconds": 38.1,
+ "max_mem_gb": 3.36,
+ "extra_keys_dropped": [],
+ "tensors_changed": 258,
+ "tensors": 264,
+ "val_history": [
+  {
+   "step": 9,
+   "epoch": 0,
+   "val_loss": 0.5174487233161926
+  },
+  {
+   "step": 19,
+   "epoch": 0,
+   "val_loss": 0.5162878036499023
+  }
+ ]
+}

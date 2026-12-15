@@ -1,0 +1,103 @@
+LOWCONF_JUDGE_20261205 — Juez sin documentación en las listas dudosas (paso 1 del plan del 5-dic-2026)
+=====================================================================================================
+Redactado el 2026-12-05 hacia las 04:20 UTC (4-dic 23:20 hora de Perú), antes de cualquier corrida de este
+experimento. Pedido de Arturo: "Sí, empieza" (paso 1 en CPU, 0 USD, unas horas).
+
+Pregunta
+--------
+En las listas donde la base duda, ¿un juez entrenado sin evidencia de librería ni de documentación, con el paquete
+BUN2, puede reordenar el top 25 (incluido el primer puesto) y subir el MRR@25 sin dañar la clase 1?
+
+Motivación (fuentes)
+--------------------
+* Notebook público de Heliosli, medido en el tablero: en el 30 % de listas con menos confianza el líder acierta el
+  22 %; en el resto, el 56 % (research/review_20261123/FORO.md, rama codex/public-base-signal-roadmap-20261116).
+  Cambiar el líder en esas listas exige poca precisión: si el líder acierta el 22 %, basta que la nueva elección
+  acierte más de ~17-22 % según el puesto del que venga.
+* sigbench_20261202: BUN2 aprendido junto con los rasgos del motor dio P +0,023 a +0,044 en la vista ISO+r. Las capas
+  sin compuerta de confianza perdían la clase 1 (RESULTS.txt 8.6 a y b); la compuerta por lib_max calibrada en F no
+  protegió la clase 1 de P (otro instrumento).
+
+Datos
+-----
+Banco sigbench_20261202 (experiments/sigbench_20261202/data/bench): 2827 consultas y 292 013 candidatas.
+Paneles: P = 250 productos naturales de Enveda en dos escenarios (S1 = clase 1 simulada, S2 = clase 2 simulada; las
+mismas 250 moléculas), F1 = enveda-180 (1000 S2 + 12 S1), F2 = bibliotecas públicas (1000 S2 + 315 S1).
+Señales en data/signals. BUN2 = bt_llr, bt_nb, btml_nb, fr_llr, fr_prec1, kn_w4, kn_max, kx_xiso. Además fr_pub
+(re-puntuador público de fragmentos) y NP_Score de RDKit (np_rdkit.parquet).
+
+Universo de candidatas U
+------------------------
+Top 30 de la base A (cache/base.npy; fuera de pliegue en F, modelo de todo F en P). Las señales cubren el 100 % de
+esas filas. Fuera de ese top 30, las señales solo existen para la fórmula verdadera en S2, y su ausencia delataría la
+respuesta; por eso todo se evalúa dentro de U. Las respuestas fuera de U cuentan 0 en todas las bases y políticas.
+
+Bases (orden del top 25 dentro de U)
+------------------------------------
+* A: base completa con los rasgos de librería. Sensibilidad: inflada en S2 (la respuesta es la única estructura de
+  train sin espectros) y débil en S1.
+* B: base sin los 12 rasgos de librería (cache/base_full_nolib.npy). Sensibilidad.
+* C (PRIMARIA): B con una superposición de librería como la del 0.520. Las candidatas con lib_max >= 0,80 pasan al
+  principio, ordenadas por lib_max; el resto sigue el orden de B. El umbral 0,80 es el del overlay público y queda
+  fijado ahora, sin ajustarlo.
+
+Juez
+----
+J2: LightGBM lambdarank con los rasgos del motor sin los 12 de librería, más fr_pub, NP de RDKit y BUN2. Se entrena en
+las filas U de F, fuera de pliegue por grp_fold; P se puntúa con el modelo de todo F. Semillas (0, 1), parámetros de
+bench.py. J0 es igual sin BUN2.
+
+Confianza p1 (una por base)
+---------------------------
+Regresión logística estandarizada (scikit-learn, C = 1) que predice si el primer puesto de la base es la respuesta.
+Rasgos de la lista, sin etiquetas: brechas 1-2 y 1-5 y z del líder con el puntaje continuo de la base (para C, el de B
+sobre el orden de C); lib_max del líder, máximo lib_max del top 25 y si el líder viene de la superposición; fz_z,
+fz_rank, ap y best_tan del líder; número de fórmulas distintas en el top 5; tamaño del grupo de fórmula del líder en
+el top 25; log n_cand. Fuera de pliegue en F; P con el modelo de todo F.
+
+Política G(q, lam)
+------------------
+En las listas con p1 por debajo del cuantil q del conjunto evaluado, el top 25 se reordena por
+z(1/puesto) + lam * z(J). El cuantil se calcula en el pliegue de F evaluado o, en P, sobre la mezcla ponderada de
+listas (S1 con peso 0,16 y S2 con 0,84). Con lam = inf se ordena solo por J, con desempate por puesto. Las demás
+listas no cambian. Rejilla: q en {0,1; 0,2; 0,3; 0,4; 0,5; 0,7; 1,0} (1,0 = sin compuerta) y lam en
+{0,5; 1; 2; 4; inf}. Se elige de forma anidada en F por pliegue (objetivo: MRR medio de F), y P usa la elección
+hecha con todo F.
+
+Métricas
+--------
+* ΔMRR@25 frente a la base por panel y escenario, con IC95 por bootstrap emparejado por molécula (2000 remuestreos).
+* Mezcla de P = 0,16 x Δ(S1) + 0,84 x Δ(S2), por molécula (pares S1/S2 por grp).
+* Diagnóstico fijo con q = 0,3 y lam = inf (J2): listas del estrato por escenario; respuesta en el top 25; acierto
+  del líder de la base; acierto del primer puesto de J; desacuerdos (cuándo acierta cada uno); ΔMRR dentro del
+  estrato.
+
+Controles (con la misma elección anidada)
+----------------------------------------
+Juez gaussiano (3 semillas); compuerta aleatoria con J2 (3 semillas); J2 con BUN2 barajado dentro de la consulta
+(2 semillas); J0; réplica de J2 con semillas (4, 5).
+
+Regla fijada antes de correr (base C, J2, configuración elegida en F)
+--------------------------------------------------------------------
+(a) P-S1: Δ >= -0,002.
+(b) Mezcla de P: Δ >= +0,010, con el extremo inferior del IC95 > 0.
+(c) Control gaussiano (3 semillas): mezcla de P Δ <= +0,003 en cada semilla.
+(d) Réplica con semillas (4, 5): mezcla de P Δ > 0.
+PASA si se cumplen (a), (b), (c) y (d). Si pasa, sigue el paso 2: huellas de M050 en Runpod y un panel más realista.
+Si no pasa, se descarta esta forma y se documenta. Las bases A y B, J0, J2 barajado y la compuerta aleatoria se
+informan sin peso en la regla. La compuerta aleatoria mide cuánto aporta p1: si el juez fuera bueno en todas las
+listas, también ganaría con ella, así que no puede ser un control que deba fallar.
+Corrección hecha el 2026-12-05 hacia las 04:35 UTC, antes de la primera corrida: la versión inicial exigía también
+compuerta aleatoria <= +0,003.
+
+Límites conocidos
+-----------------
+* El pool del banco (train y COCONUT) no trae los miles de isómeros de PubChem del test real. Las listas son más
+  fáciles que las del test, y el estrato dudoso del banco no es el del test.
+* U hereda la composición de A, que en S2 aparta señuelos de train con espectros.
+* ICE/GL no entra: solo existe para la fórmula verdadera en S2 y sería una fuga en esta vista.
+* Una mejora aquí no es una ganancia en Kaggle.
+
+Presupuesto
+-----------
+CPU local con 6 hilos, como sigbench; menos de 1 h. Sin GPU, sin Kaggle y sin envíos.

@@ -1,0 +1,63 @@
+CALIB_PANELS_20261205 — ¿Qué panel interno anticipa el tablero?
+================================================================
+Redactado el 2026-12-05 hacia las 14:30 UTC (9:30 hora de Perú), antes de reunir las predicciones.
+Pedido de Arturo: "Sí, hazla" (tabla de calibración de paneles contra las capas ya medidas).
+
+Motivación
+----------
+El 5-dic, las cuatro capas propias medidas en el tablero perdieron frente a su control, aunque las bases se reprodujeron
+exactas. isolayer, por ejemplo, dio -0,058 cuando el banco le predecía entre +0,0005 y +0,020. En noviembre, R10 y R10b
+(listas reales de bases públicas) también predijeron ganancias que el tablero negó. Antes de usar cualquier panel como
+compuerta, hay que ver si alguno acertó el signo de las capas ya medidas.
+
+Pregunta
+--------
+En las capas propias medidas en el tablero público con un control pareado, ¿algún panel interno, o algún subgrupo de
+un panel, anticipó el signo del cambio?
+
+Unidades
+--------
+Una capa es un envío propio que difiere de otro envío de control en una sola pieza nuestra. El control debe ser un envío
+propio de la misma base; si solo existe la cifra de la página pública, se marca como control débil. Se listan pero no
+cuentan: diagnósticos (p. ej. listas cortadas al top 1), copias de bases y cambios públicos de terceros (KEEP1 /
+FUSE_KEEP1, el ensamble 0.480). Las combinaciones de dos piezas ya medidas por separado se informan aparte.
+
+Medida del tablero
+------------------
+Δ = puntaje público del brazo menos el del control, a tres decimales. Una molécula pública que pasa del puesto 1 al 2
+vale ~0,004. Categorías: "pierde" si Δ <= -0,004; "neutro" si |Δ| < 0,004; "gana" si Δ >= +0,004.
+
+Predicciones
+------------
+Por capa, cada panel y subgrupo con predicción registrada: Δ, IC95 si existe, n y fuente (archivo y línea). Solo
+cuentan las predicciones registradas antes de conocer el puntaje. Las posteriores se listan como retrospectivas.
+Categoría de la predicción:
+* "gana" si el IC95 queda por encima de 0 (sin IC: Δ >= +0,004);
+* "pierde" si el IC95 queda por debajo de 0 (sin IC: Δ <= -0,004);
+* "neutro" en los demás casos.
+
+Criterio fijado antes de cruzar los datos
+-----------------------------------------
+Un panel (o subgrupo) es candidato a compuerta si:
+(a) tiene predicción previa en al menos 4 capas;
+(b) no tiene falsos positivos: nunca predijo "gana" en una capa que en el tablero "pierde";
+(c) acierta la categoría en al menos el 75 % de sus capas.
+Con menos de 4 capas se informa sin veredicto. Si ningún panel cumple, el tablero queda como único juez: las decisiones
+siguientes se toman con apuestas grandes y envíos pareados, no con capas validadas solo en paneles.
+
+Límites conocidos
+-----------------
+* Pocas capas, y la mayoría con efectos pequeños frente al ruido de una molécula.
+* El público tiene ~125 moléculas y las bases públicas se ajustaron contra él. Un cambio neutro tiende a perder en el
+  público por el sesgo del ganador, y la parte privada, que decide, no se ve.
+* Las predicciones se registraron con métricas, bases y criterios distintos según la época.
+* No todas las capas tienen predicción en todos los paneles; no se rellenan huecos con cálculos nuevos en esta fase.
+
+Fuentes
+-------
+Lista de envíos de Kaggle (solo lectura), experiments/STATUS.txt local y el de la rama
+codex/public-base-signal-roadmap-20261116, y los RESULTS/README de cada experimento.
+
+Presupuesto
+-----------
+CPU y lectura, 0 USD. Sin envíos, sin GPU, sin Runpod y sin descargas.
