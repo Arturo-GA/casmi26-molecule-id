@@ -1,0 +1,15 @@
+{
+  "fuente": "github.com/enveda/tims-bench, benchmarking/constants.py (DATASET_DESCRIPTORS), leido 2026-12-12",
+  "paper": "Rajkumar et al. 2026, bioRxiv 10.64898/2026.05.23.724673",
+  "datos": "Zenodo 10.5281/zenodo.20816379 (el repo no versiona data/)",
+  "python_objetivo_del_repo": ">=3.13.5",
+  "metodos_de_anotacion_que_comparan": ["Spectral Entropy", "Cosine Similarity", "DreaMS Similarity"],
+  "conjuntos_con_verdad_conocida": {
+    "MSV000098263": "Reframe Drug Library, 4723 farmacos en 753 muestras, timsTOF Pro 2, verdad completa",
+    "plant_spikein": "Individual Plant Natural Products, 45 estandares de planta a 50/100/200 ng, timsTOF Pro 2, verdad completa, accesion MSV000101619",
+    "NIST_SRM": "NIST SRM 1950, plasma humano con 126 metabolitos anadidos (120 en resultados), solo recall. Es un material de referencia, NO la biblioteca espectral de NIST"
+  },
+  "conjuntos_publicos_timstof": ["MSV000090327","MSV000091642","MSV000095813","MSV000097967","MSV000097015","MSV000096291","MSV000096189","ST002402","MSV000084402","MTBLS12332"],
+  "nota": "Cinco de los diez son timsTOF flex y cinco Pro/Pro 2; cubren plantas, tejidos animales, ambientales, microorganismos, lineas celulares, estandares y humanos. 2898 estructuras anotadas unicas por InChIKey14 segun MZmine, 1764 MetaboScape, 1814 MS-DIAL.",
+  "uso_previsto": "Material para construir un panel planta + timsTOF + no memorizada. Compuerta: cuantos InChIKey14 estan ya en train.parquet. El coste real del carril es reejecutar el pipeline, no la descarga: MassIVE permite descarga selectiva por archivo."
+}

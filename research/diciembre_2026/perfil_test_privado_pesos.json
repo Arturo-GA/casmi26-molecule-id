@@ -1,0 +1,43 @@
+{
+  "_doc": "Pesos para el panel de validacion parecido al test privado de CASMI 2026. Ver perfil_test_privado_20261209.md. 'fuente' = dato | inferencia. Usar escenario 'base' para elegir y 'estres' como sensibilidad: preferir el candidato que no pierde en ninguno.",
+  "novedad_clase": {
+    "fuente": "inferencia (ajustes de participantes al LB publico; el anfitrion no da proporciones)",
+    "escenarios": {
+      "base":   {"clase1": 0.28, "clase2": 0.20, "clase3": 0.52, "origen": "welshonionman, hilo 748524, ajustado con varios envios"},
+      "alt":    {"clase1": 0.16, "clase2": 0.45, "clase3": 0.39, "origen": "hilo 741597, sondeo inicial; el 45/39 no sale de ninguna ecuacion"},
+      "estres": {"clase1": 0.15, "clase2": 0.25, "clase3": 0.60, "origen": "propio: privado enriquecido en clase 3 (split 31:69, hipotesis de 755039)"}
+    },
+    "definicion_mascaras": {
+      "clase1": "quitar solo los espectros de la verdad de la biblioteca de origen",
+      "clase2": "quitar todos los espectros de la verdad; la estructura sigue en candidatos",
+      "clase3": "quitar espectros y candidatos de toda estructura con Tanimoto >= 0.7 a la verdad (y la verdad)"
+    }
+  },
+  "polaridad_por_molecula": {
+    "fuente": "dato (enveda-np-examples, mismo instrumento y pipeline, 250 moleculas)",
+    "solo_positivo": 0.45, "ambas": 0.39, "solo_negativo": 0.16
+  },
+  "aducto_por_consulta": {
+    "fuente": "dato (enveda-np-examples, consultas molecula-aducto, n=519)",
+    "[M+H]+": 0.405, "[M-H]-": 0.235, "[M+Na]+": 0.116, "[M+CH2O2-H]-": 0.077, "[M+NH4]+": 0.069,
+    "[M-H2O+H]+": 0.042, "[M+K]+": 0.031, "[M-2H2O+H]+": 0.013, "[M+Cl]-": 0.010, "[M-H2O-H]-": 0.002
+  },
+  "via_quimica": {
+    "fuente_base": "dato (NPClassifier de enveda-np-examples, 250)",
+    "fuente_privado": "inferencia (terpenoides enriquecidos: son la clase mas frecuente entre NP nuevos y las tres series patentadas por Enveda son terpenoides)",
+    "base":    {"shikimato_fenilpropanoide": 0.252, "alcaloide": 0.236, "terpenoide": 0.164, "policetido": 0.068, "aminoacido_peptido": 0.048, "acido_graso": 0.032, "carbohidrato": 0.020, "sin_via": 0.180},
+    "privado": {"shikimato_fenilpropanoide": 0.22, "alcaloide": 0.20, "terpenoide": 0.25, "policetido": 0.08, "aminoacido_peptido": 0.04, "acido_graso": 0.03, "carbohidrato": 0.02, "sin_via": 0.16}
+  },
+  "masa_neutra": {
+    "fuente": "dato (pagina de datos: 157-1159 Da, mediana 348; np-examples mediana 354)",
+    "rango_da": [157, 1159], "mediana_da": 348,
+    "instruccion": "muestrear con la distribucion de masa de enveda-np-examples; los paneles Rypar (mediana 450) y CIeaD deben reponderarse a esa distribucion"
+  },
+  "espectros_por_molecula": {"fuente": "dato (test: 1-16, mediana 3; np-examples mediana 4)", "mediana": 3, "rango": [1, 16]},
+  "bloques_de_panel": {
+    "fuente": "inferencia",
+    "un_solo_extracto_congeneres": 0.25,
+    "estandares_variados": 0.75,
+    "nota": "Rypar/MFSA imitan series de congeneres de un extracto (clase 3 probable); CIeaD/Myco imitan estandares variados"
+  }
+}
